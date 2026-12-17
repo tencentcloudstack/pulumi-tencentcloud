@@ -217,11 +217,33 @@ jobs:
       - if: ${{ matrix.language == 'nodejs' }}
         name: Rename NPM package for V2
         run: |
-          sed -i 's|"@tencentcloud_iac/pulumi"|"@tencentcloud-infra/pulumi"|' ${{github.workspace}}/sdk/nodejs/bin/package.json
+          cd ${{github.workspace}}/sdk/nodejs/bin
+          # stale from the Makefile sed -i.bak; do not ship it
+          rm -f package.json.bak
+          sed -i 's|"@tencentcloud_iac/pulumi"|"@tencentcloud-infra/pulumi"|' package.json
+          # generated comments/docs also reference the package by its own name
+          # grep exits 1 when nothing matches; tolerate only grep's no-match
+          # status under pipefail while still failing on grep/sed errors
+          grep -rlZ --include="*.js" --include="*.d.ts" "@tencentcloud_iac/pulumi" . \
+            | xargs -0 -r sed -i 's|@tencentcloud_iac/pulumi|@tencentcloud-infra/pulumi|g' \
+            || [ ${PIPESTATUS[0]} -eq 1 ]
           # hard assertion: fail fast if the rename did not take effect,
           # otherwise the V1-named package would be published to NPM
-          grep -q '"name": "@tencentcloud-infra/pulumi"' ${{github.workspace}}/sdk/nodejs/bin/package.json
-          grep '"name"' ${{github.workspace}}/sdk/nodejs/bin/package.json
+          grep -q '"name": "@tencentcloud-infra/pulumi"' package.json
+          grep '"name"' package.json
+          if grep -rq --include="*.js" --include="*.d.ts" --include="package.json" "@tencentcloud_iac/pulumi" .; then
+            >&2 echo "error: V1 NPM package name @tencentcloud_iac/pulumi still referenced"
+            grep -rl --include="*.js" --include="*.d.ts" --include="package.json" "@tencentcloud_iac/pulumi" . | head -20
+            exit 1
+          fi
+          # smoke test: pack, install into a clean project, and import it
+          tmpdir=$(mktemp -d)
+          npm pack --pack-destination "$tmpdir" --silent >/dev/null
+          mkdir -p "$tmpdir/app"
+          cd "$tmpdir/app"
+          npm init -y >/dev/null
+          npm install --silent "$tmpdir"/tencentcloud-infra-pulumi-*.tgz
+          node -e 'const tc = require("@tencentcloud-infra/pulumi"); if (!tc.vpc || !tc.vpc.Instance) { throw new Error("vpc.Instance missing"); }'
       - if: ${{ matrix.language == 'python' }}
         name: Rename PyPI package for V2
         run: |
@@ -231,8 +253,11 @@ jobs:
           # the generated modules import the package by its own name
           # (imports, lazy_import() calls, resource module "fqn" entries),
           # so the rename must be applied inside the package as well
+          # grep exits 1 when nothing matches; tolerate only grep's no-match
+          # status under pipefail while still failing on grep/sed errors
           grep -rlZ tencentcloud_iac_pulumi tencentcloud_infra_pulumi \
-            | xargs -0 -r sed -i "s/tencentcloud_iac_pulumi/tencentcloud_infra_pulumi/g"
+            | xargs -0 -r sed -i "s/tencentcloud_iac_pulumi/tencentcloud_infra_pulumi/g" \
+            || [ ${PIPESTATUS[0]} -eq 1 ]
           # hard assertion: no reference to the V1 module name may remain
           if grep -rq tencentcloud_iac_pulumi tencentcloud_infra_pulumi setup.py; then
             >&2 echo "error: V1 module name tencentcloud_iac_pulumi still referenced"
@@ -248,7 +273,9 @@ jobs:
           # smoke test: the built sdist must be importable in a clean venv
           python3 -m venv /tmp/v2-smoke
           /tmp/v2-smoke/bin/pip install --quiet dist/tencentcloud_infra_pulumi-*.tar.gz
-          /tmp/v2-smoke/bin/python -c "import tencentcloud_infra_pulumi; from tencentcloud_infra_pulumi import mysql, vpc"
+          # run from a neutral directory so Python does not import the
+          # source tree in the current directory instead of the installed sdist
+          (cd /tmp && /tmp/v2-smoke/bin/python -c "import tencentcloud_infra_pulumi; from tencentcloud_infra_pulumi import mysql, vpc; assert vpc.Instance and mysql.Instance")
       - if: ${{ matrix.language == 'dotnet' }}
         name: Rename NuGet package for V2
         run: |
@@ -267,6 +294,41 @@ jobs:
               git diff
               exit 1
           fi
+      - if: ${{ matrix.language == 'go' }}
+        name: Smoke test Go SDK
+        run: |
+          cd ${{github.workspace}}/sdk
+          # Go keeps the same module/import path in V1 and V2, so check it
+          # explicitly and prove the generated SDK still compiles and imports.
+          grep -qx 'module github.com/tencentcloudstack/pulumi-tencentcloud/sdk' go.mod
+          go build ./go/tencentcloud/...
+          tmp=$(mktemp -d)
+          cat > "$tmp/go.mod" <<EOF
+          module smoke
+
+          go 1.24
+
+          require github.com/tencentcloudstack/pulumi-tencentcloud/sdk v0.0.0
+
+          replace github.com/tencentcloudstack/pulumi-tencentcloud/sdk => ${{github.workspace}}/sdk
+          EOF
+          cat > "$tmp/main.go" <<'EOF'
+          package main
+
+          import (
+              "fmt"
+
+              "github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+          )
+
+          func main() {
+              var _ *vpc.Instance
+              fmt.Println("go sdk import ok")
+          }
+          EOF
+          cd "$tmp"
+          go mod tidy
+          go run .
       - if: ${{ matrix.language == 'python' && env.PUBLISH_PYPI_V2 == 'true' }}
         name: Publish package to PyPI (V2)
         uses: pypa/gh-action-pypi-publish@release/v1
