@@ -1,32 +1,40 @@
 name: release
+
 on:
   push:
     tags:
       - v*.*.*
       - "!v*.*.*-**"
+
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 jobs:
   publish_binary:
     name: publish
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout Repo
-      uses: actions/checkout@v4
-    - name: Unshallow clone for tags
-      run: git fetch --prune --unshallow --tags
-    - name: Install Go
-      uses: actions/setup-go@v5
-      with:
-        # bridge v3.137+ requires go >= 1.25.11 (provider/go.mod declares it)
-        go-version: ${{matrix.goversion}}
-    - name: Install pulumictl
-      uses: jaxxstorm/action-install-gh-release@v1.5.0
-      with:
-        repo: pulumi/pulumictl
-        tag: v0.0.46
-    - name: Set PreRelease Version
-      run: echo "GORELEASER_CURRENT_TAG=v$(pulumictl get version --language generic)" >> $GITHUB_ENV
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Unshallow clone for tags
+        run: git fetch --prune --unshallow --tags
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          # bridge v3.137+ requires go >= 1.25.11 (provider/go.mod declares it)
+          go-version: ${{ matrix.goversion }}
+
+      - name: Install pulumictl
+        uses: jaxxstorm/action-install-gh-release@v1.5.0
+        with:
+          repo: pulumi/pulumictl
+          tag: v0.0.46
+
+      - name: Set PreRelease Version
+        run: echo "GORELEASER_CURRENT_TAG=v$(pulumictl get version --language generic)" >> $GITHUB_ENV
+
 #    - name: Run GoReleaser
 #      uses: goreleaser/goreleaser-action@v4
 #      with:
@@ -34,72 +42,87 @@ jobs:
 #        version: latest
 #      env:
 #        GITHUB_TOKEN: ${{ secrets.PULUMI_GITHUB_TOKEN }}
+
     strategy:
       fail-fast: true
       matrix:
         goversion:
-        - 1.25.11
+          - 1.25.11
+
+  # ============================================================
+  # V1: Original release workflow preserved in full.
+  # Only a job-level switch is added; no internal publish logic is changed.
+  # Delete this entire job once all SDKs have migrated to V2.
+  # ============================================================
   publish_sdk:
-    name: Publish SDKs
+    name: Publish SDKs (V1)
+    if: ${{ vars.PUBLISH_SDK_V1 == 'true' }}
     runs-on: ubuntu-latest
     needs: publish_binary
-    # ==================== V1 publish configuration (legacy accounts, non-blocking) ====================
-    # Scoped to this job only; zero sharing with V2. When deprecating V1,
-    # delete this job (including its env block) as a whole.
+
     env:
       # node
       NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN }}
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-      # publish switches are read from repository variables
-      # (Settings > Secrets and variables > Actions > Variables); an unset
-      # variable evaluates to empty and disables the publish step
       PUBLISH_NPM: ${{ vars.PUBLISH_NPM }}
       NPM_REGISTRY_URL: https://registry.npmjs.org
+
       # dotnet
       NUGET_PUBLISH_KEY: ${{ secrets.NUGET_PUBLISH_KEY }}
       NUGET_FEED_URL: https://api.nuget.org/v3/index.json
       PUBLISH_NUGET: ${{ vars.PUBLISH_NUGET }}
+
       # python
       PYPI_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
       PYPI_USERNAME: ${{ secrets.PYPI_USERNAME }}
       PYPI_REPOSITORY_URL: ""
       PUBLISH_PYPI: ${{ vars.PUBLISH_PYPI }}
+
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
+
       - name: Unshallow clone for tags
         run: git fetch --prune --unshallow --tags
+
       - name: Install Go
         uses: actions/setup-go@v5
         with:
           go-version: ${{ matrix.goversion }}
+
       - name: Install pulumictl
         uses: jaxxstorm/action-install-gh-release@v1.5.0
         with:
           repo: pulumi/pulumictl
           tag: v0.0.46
+
       - name: Install Pulumi CLI
         uses: pulumi/action-install-pulumi-cli@v2.0.0
         with:
           # recent CLI required by tfgen's gen-sdk subprocess
           pulumi-version: 3.259.0
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: ${{matrix.nodeversion}}
-          registry-url: ${{env.NPM_REGISTRY_URL}}
+          node-version: ${{ matrix.nodeversion }}
+          registry-url: ${{ env.NPM_REGISTRY_URL }}
+
       - name: Setup DotNet
         uses: actions/setup-dotnet@v4
         with:
-          # fixed typo: was matrix.dotnetverson (missing 'i'), which
-          # resolved to an empty version
-          dotnet-version: ${{matrix.dotnetversion}}
+          # fixed typo: was matrix.dotnetverson (missing 'i'),
+          # which resolved to an empty version
+          dotnet-version: ${{ matrix.dotnetversion }}
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{matrix.pythonversion}}
+          python-version: ${{ matrix.pythonversion }}
+
       - name: Build SDK
         run: make build_${{ matrix.language }}
+
       - name: Check worktree clean
         run: |
           git update-index -q --refresh
@@ -109,7 +132,9 @@ jobs:
               git diff
               exit 1
           fi
-      # V1 publishing (legacy accounts): best-effort compatibility publish, failures must not block the pipeline
+
+      # V1 publishing (legacy accounts): best-effort compatibility publish,
+      # failures must not block the pipeline.
       - if: ${{ matrix.language == 'python' && env.PUBLISH_PYPI == 'true' }}
         name: Publish package to PyPI (V1, non-blocking)
         continue-on-error: true
@@ -117,7 +142,8 @@ jobs:
         with:
           user: ${{ env.PYPI_USERNAME }}
           password: ${{ env.PYPI_PASSWORD }}
-          packages_dir: ${{github.workspace}}/sdk/python/bin/dist
+          packages_dir: ${{ github.workspace }}/sdk/python/bin/dist
+
       - if: ${{ matrix.language == 'nodejs' && env.PUBLISH_NPM == 'true' }}
         name: Publish to NPM (V1, non-blocking)
         continue-on-error: true
@@ -125,13 +151,15 @@ jobs:
         with:
           access: "public"
           token: ${{ env.NPM_TOKEN }}
-          package: ${{github.workspace}}/sdk/nodejs/bin/package.json
+          package: ${{ github.workspace }}/sdk/nodejs/bin/package.json
+
       - if: ${{ matrix.language == 'dotnet' && env.PUBLISH_NUGET == 'true' }}
         name: publish nuget package (V1, non-blocking)
         continue-on-error: true
         run: |
-          dotnet nuget push ${{github.workspace}}/sdk/dotnet/bin/Debug/*.nupkg -s ${{ env.NUGET_FEED_URL }} -k ${{ env.NUGET_PUBLISH_KEY }}
+          dotnet nuget push ${{ github.workspace }}/sdk/dotnet/bin/Debug/*.nupkg -s ${{ env.NUGET_FEED_URL }} -k ${{ env.NUGET_PUBLISH_KEY }}
           echo "done publishing packages"
+
     strategy:
       fail-fast: true
       matrix:
@@ -148,161 +176,180 @@ jobs:
           - 22.23.2
         pythonversion:
           - "3.13"
+
+  # ============================================================
+  # V2: Unified release workflow for the new accounts and package names.
+  # Go keeps the original module path and is not renamed.
+  # Python / Node.js use the new package names and publish accounts.
+  # ============================================================
   publish_sdk_v2:
     name: Publish SDKs (V2)
+    if: ${{ vars.PUBLISH_SDK_V2 == 'true' }}
     runs-on: ubuntu-latest
     needs: publish_binary
-    # ==================== V2 publish configuration (new accounts, blocking) ====================
-    # Scoped to this job only; zero sharing with V1. This is the sole
-    # official release channel once V1 is removed.
+
     env:
       # node
-      NODE_AUTH_TOKEN_V2: ${{ secrets.NODE_AUTH_TOKEN_V2 }}
+      # setup-node requires NODE_AUTH_TOKEN for registry authentication.
+      # The value is sourced from the V2 secret to keep V1 and V2 isolated.
+      NODE_AUTH_TOKEN: ${{ secrets.NODE_AUTH_TOKEN_V2 }}
       NPM_TOKEN_V2: ${{ secrets.NPM_TOKEN_V2 }}
-      # publish switches are read from repository variables; an unset
-      # variable evaluates to empty and disables the publish step.
-      # NOTE: PUBLISH_NUGET_V2 stays unset until the NuGet account is
-      # provisioned, otherwise the dotnet matrix job fails and blocks
-      # the whole release.
       PUBLISH_NPM_V2: ${{ vars.PUBLISH_NPM_V2 }}
       NPM_REGISTRY_URL_V2: https://registry.npmjs.org
-      # dotnet
-      NUGET_PUBLISH_KEY_V2: ${{ secrets.NUGET_PUBLISH_KEY_V2 }}
-      NUGET_FEED_URL_V2: https://api.nuget.org/v3/index.json
-      PUBLISH_NUGET_V2: ${{ vars.PUBLISH_NUGET_V2 }}
+
       # python
       PYPI_PASSWORD_V2: ${{ secrets.PYPI_PASSWORD_V2 }}
       PYPI_USERNAME_V2: ${{ secrets.PYPI_USERNAME_V2 }}
-      PYPI_REPOSITORY_URL_V2: ""
       PUBLISH_PYPI_V2: ${{ vars.PUBLISH_PYPI_V2 }}
+
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
+
       - name: Unshallow clone for tags
         run: git fetch --prune --unshallow --tags
+
       - name: Install Go
         uses: actions/setup-go@v5
         with:
           go-version: ${{ matrix.goversion }}
+
       - name: Install pulumictl
         uses: jaxxstorm/action-install-gh-release@v1.5.0
         with:
           repo: pulumi/pulumictl
           tag: v0.0.46
+
       - name: Install Pulumi CLI
         uses: pulumi/action-install-pulumi-cli@v2.0.0
         with:
           # recent CLI required by tfgen's gen-sdk subprocess
           pulumi-version: 3.259.0
-      - name: Setup Node
+
+      - if: ${{ matrix.language == 'nodejs' }}
+        name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: ${{matrix.nodeversion}}
-          registry-url: ${{env.NPM_REGISTRY_URL_V2}}
-      - name: Setup DotNet
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: ${{matrix.dotnetversion}}
-      - name: Setup Python
+          node-version: ${{ matrix.nodeversion }}
+          registry-url: ${{ env.NPM_REGISTRY_URL_V2 }}
+
+      - if: ${{ matrix.language == 'python' }}
+        name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: ${{matrix.pythonversion}}
+          python-version: ${{ matrix.pythonversion }}
+
       - name: Build SDK
         run: make build_${{ matrix.language }}
-      # V2 packages are functionally identical to V1, differing only in name
-      # (same content published under new accounts). Remove V2 if the V1
-      # accounts are recovered; otherwise remove V1.
-      # Packages are renamed inside the gitignored bin/ output directories,
-      # so the "worktree clean" check is unaffected.
+
+      # ------------------------------------------------------------
+      # Node.js V2 package rename and smoke test
+      # ------------------------------------------------------------
       - if: ${{ matrix.language == 'nodejs' }}
         name: Rename NPM package for V2
         run: |
-          cd ${{github.workspace}}/sdk/nodejs/bin
-          # stale from the Makefile sed -i.bak; do not ship it
+          cd "${{ github.workspace }}/sdk/nodejs/bin"
+
+          # Remove backup files generated by sed -i.bak, if any.
           rm -f package.json.bak
+
+          # Rename the package itself.
           sed -i 's|"@tencentcloud_iac/pulumi"|"@tencentcloud-infra/pulumi"|' package.json
-          # generated comments/docs also reference the package by its own name
-          # grep exits 1 when nothing matches; tolerate only grep's no-match
-          # status under pipefail while still failing on grep/sed errors
+
+          # Rename references in generated JavaScript and declaration files.
+          # grep exits 1 when nothing matches; under pipefail tolerate only
+          # grep's no-match status while still failing on grep/sed errors.
           grep -rlZ --include="*.js" --include="*.d.ts" "@tencentcloud_iac/pulumi" . \
             | xargs -0 -r sed -i 's|@tencentcloud_iac/pulumi|@tencentcloud-infra/pulumi|g' \
             || [ ${PIPESTATUS[0]} -eq 1 ]
-          # hard assertion: fail fast if the rename did not take effect,
-          # otherwise the V1-named package would be published to NPM
+
+          # Assert that the package name was changed.
           grep -q '"name": "@tencentcloud-infra/pulumi"' package.json
           grep '"name"' package.json
+
+          # Ensure no V1 package reference remains in generated package files.
           if grep -rq --include="*.js" --include="*.d.ts" --include="package.json" "@tencentcloud_iac/pulumi" .; then
             >&2 echo "error: V1 NPM package name @tencentcloud_iac/pulumi still referenced"
             grep -rl --include="*.js" --include="*.d.ts" --include="package.json" "@tencentcloud_iac/pulumi" . | head -20
             exit 1
           fi
-          # smoke test: pack, install into a clean project, and import it
+
+          # Smoke test: pack, install into a clean project, and import it.
           tmpdir=$(mktemp -d)
           npm pack --pack-destination "$tmpdir" --silent >/dev/null
+
           mkdir -p "$tmpdir/app"
           cd "$tmpdir/app"
           npm init -y >/dev/null
           npm install --silent "$tmpdir"/tencentcloud-infra-pulumi-*.tgz
+
           node -e 'const tc = require("@tencentcloud-infra/pulumi"); if (!tc.vpc || !tc.vpc.Instance) { throw new Error("vpc.Instance missing"); }'
+
+      # ------------------------------------------------------------
+      # Python V2 package rename and smoke test
+      # ------------------------------------------------------------
       - if: ${{ matrix.language == 'python' }}
         name: Rename PyPI package for V2
         run: |
-          cd ${{github.workspace}}/sdk/python/bin
+          cd "${{ github.workspace }}/sdk/python/bin"
+
+          # Rename the generated Python package directory.
           mv tencentcloud_iac_pulumi tencentcloud_infra_pulumi
+
+          # Rename package metadata.
           sed -i "s/tencentcloud_iac_pulumi/tencentcloud_infra_pulumi/g" setup.py
-          # the generated modules import the package by its own name
-          # (imports, lazy_import() calls, resource module "fqn" entries),
-          # so the rename must be applied inside the package as well
-          # grep exits 1 when nothing matches; tolerate only grep's no-match
-          # status under pipefail while still failing on grep/sed errors
+
+          # Rename internal imports and generated references.
+          # grep exits 1 when nothing matches; under pipefail tolerate only
+          # grep's no-match status while still failing on grep/sed errors.
           grep -rlZ tencentcloud_iac_pulumi tencentcloud_infra_pulumi \
             | xargs -0 -r sed -i "s/tencentcloud_iac_pulumi/tencentcloud_infra_pulumi/g" \
             || [ ${PIPESTATUS[0]} -eq 1 ]
-          # hard assertion: no reference to the V1 module name may remain
+
+          # Assert that no V1 module name remains.
           if grep -rq tencentcloud_iac_pulumi tencentcloud_infra_pulumi setup.py; then
             >&2 echo "error: V1 module name tencentcloud_iac_pulumi still referenced"
             grep -rl tencentcloud_iac_pulumi tencentcloud_infra_pulumi setup.py | head -20
             exit 1
           fi
+
+          # Build the V2 source distribution.
           rm -rf dist build *.egg-info
           python3 -m pip install --quiet --upgrade setuptools wheel
           python3 setup.py build sdist
-          # assertion: the sdist must carry the V2 package name
-          # (normalized to the "tencentcloud-infra-pulumi" project on PyPI)
+
+          # Assert that the sdist carries the V2 package name.
           ls dist/tencentcloud_infra_pulumi-*.tar.gz
-          # smoke test: the built sdist must be importable in a clean venv
+
+          # Smoke test: install the sdist into a clean virtual environment.
           python3 -m venv /tmp/v2-smoke
           /tmp/v2-smoke/bin/pip install --quiet dist/tencentcloud_infra_pulumi-*.tar.gz
-          # run from a neutral directory so Python does not import the
-          # source tree in the current directory instead of the installed sdist
-          (cd /tmp && /tmp/v2-smoke/bin/python -c "import tencentcloud_infra_pulumi; from tencentcloud_infra_pulumi import mysql, vpc; assert vpc.Instance and mysql.Instance")
-      - if: ${{ matrix.language == 'dotnet' }}
-        name: Rename NuGet package for V2
-        run: |
-          cd ${{github.workspace}}/sdk/dotnet
-          sed -i 's|<GeneratePackageOnBuild>|<PackageId>TencentCloudIAC.PulumiPackage.V2</PackageId><GeneratePackageOnBuild>|' TencentCloudIAC.PulumiPackage.Tencentcloud.csproj
-          rm -f bin/Debug/*.nupkg
-          dotnet build /p:Version=$(cat version.txt)
-          # assertion: only V2-named packages must remain in the output
-          ls bin/Debug/TencentCloudIAC.PulumiPackage.V2.*.nupkg
-      - name: Check worktree clean
-        run: |
-          git update-index -q --refresh
-          if ! git diff-files --quiet; then
-              >&2 echo "error: working tree is not clean, aborting!"
-              git status
-              git diff
-              exit 1
-          fi
+
+          # Run from a neutral directory to avoid importing the source tree.
+          (
+            cd /tmp
+            /tmp/v2-smoke/bin/python -c "import tencentcloud_infra_pulumi; from tencentcloud_infra_pulumi import mysql, vpc; assert vpc.Instance and mysql.Instance"
+          )
+
+      # ------------------------------------------------------------
+      # Go V2: keep the original Go Module Path and verify imports.
+      # Go module publishing is driven by the Git tag; no separate
+      # package rename or registry publish step is needed here.
+      # ------------------------------------------------------------
       - if: ${{ matrix.language == 'go' }}
         name: Smoke test Go SDK
         run: |
-          cd ${{github.workspace}}/sdk
-          # Go keeps the same module/import path in V1 and V2, so check it
-          # explicitly and prove the generated SDK still compiles and imports.
+          cd "${{ github.workspace }}/sdk"
+
+          # Verify the original module path remains unchanged.
           grep -qx 'module github.com/tencentcloudstack/pulumi-tencentcloud/sdk' go.mod
+
+          # Compile the generated Go SDK.
           go build ./go/tencentcloud/...
+
+          # Create a clean external consumer module.
           tmp=$(mktemp -d)
+
           cat > "$tmp/go.mod" <<EOF
           module smoke
 
@@ -310,8 +357,9 @@ jobs:
 
           require github.com/tencentcloudstack/pulumi-tencentcloud/sdk v0.0.0
 
-          replace github.com/tencentcloudstack/pulumi-tencentcloud/sdk => ${{github.workspace}}/sdk
+          replace github.com/tencentcloudstack/pulumi-tencentcloud/sdk => ${{ github.workspace }}/sdk
           EOF
+
           cat > "$tmp/main.go" <<'EOF'
           package main
 
@@ -326,42 +374,56 @@ jobs:
               fmt.Println("go sdk import ok")
           }
           EOF
+
           cd "$tmp"
           go mod tidy
           go run .
+
+      # ------------------------------------------------------------
+      # Check the repository after all builds, renames and smoke tests.
+      # This must run before any package is published.
+      # ------------------------------------------------------------
+      - name: Check worktree clean
+        run: |
+          git update-index -q --refresh
+
+          if [[ -n "$(git status --porcelain)" ]]; then
+            >&2 echo "::error::Working tree is not clean after SDK build."
+            git status --short
+            git diff
+            git diff --cached
+            exit 1
+          fi
+
+      # ------------------------------------------------------------
+      # V2 publishing
+      # ------------------------------------------------------------
       - if: ${{ matrix.language == 'python' && env.PUBLISH_PYPI_V2 == 'true' }}
         name: Publish package to PyPI (V2)
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           user: ${{ env.PYPI_USERNAME_V2 }}
           password: ${{ env.PYPI_PASSWORD_V2 }}
-          repository_url: ${{ env.PYPI_REPOSITORY_URL_V2 }}
-          packages_dir: ${{github.workspace}}/sdk/python/bin/dist
+          packages_dir: ${{ github.workspace }}/sdk/python/bin/dist
+
       - if: ${{ matrix.language == 'nodejs' && env.PUBLISH_NPM_V2 == 'true' }}
         name: Publish to NPM (V2)
         uses: JS-DevTools/npm-publish@v1
         with:
           access: "public"
           token: ${{ env.NPM_TOKEN_V2 }}
-          package: ${{github.workspace}}/sdk/nodejs/bin/package.json
-      - if: ${{ matrix.language == 'dotnet' && env.PUBLISH_NUGET_V2 == 'true' }}
-        name: publish nuget package (V2)
-        run: |
-          dotnet nuget push ${{github.workspace}}/sdk/dotnet/bin/Debug/*.nupkg -s ${{ env.NUGET_FEED_URL_V2 }} -k ${{ env.NUGET_PUBLISH_KEY_V2 }}
-          echo "done publishing packages"
-    # Each language publishes independently: one language's failure must not
-    # cancel the other in-flight publishes. All failures are reported at the end.
+          package: ${{ github.workspace }}/sdk/nodejs/bin/package.json
+
+    # Each language publishes independently. One language's failure
+    # must not cancel the other in-flight publishes.
     strategy:
       fail-fast: false
       matrix:
-        dotnetversion:
-          - 6.0.418
         goversion:
           - 1.25.11
         language:
           - nodejs
           - python
-          - dotnet
           - go
         nodeversion:
           - 22.23.2
