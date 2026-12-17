@@ -228,12 +228,27 @@ jobs:
           cd ${{github.workspace}}/sdk/python/bin
           mv tencentcloud_iac_pulumi tencentcloud_infra_pulumi
           sed -i "s/tencentcloud_iac_pulumi/tencentcloud_infra_pulumi/g" setup.py
+          # the generated modules import the package by its own name
+          # (imports, lazy_import() calls, resource module "fqn" entries),
+          # so the rename must be applied inside the package as well
+          grep -rlZ tencentcloud_iac_pulumi tencentcloud_infra_pulumi \
+            | xargs -0 -r sed -i "s/tencentcloud_iac_pulumi/tencentcloud_infra_pulumi/g"
+          # hard assertion: no reference to the V1 module name may remain
+          if grep -rq tencentcloud_iac_pulumi tencentcloud_infra_pulumi setup.py; then
+            >&2 echo "error: V1 module name tencentcloud_iac_pulumi still referenced"
+            grep -rl tencentcloud_iac_pulumi tencentcloud_infra_pulumi setup.py | head -20
+            exit 1
+          fi
           rm -rf dist build *.egg-info
           python3 -m pip install --quiet --upgrade setuptools wheel
           python3 setup.py build sdist
           # assertion: the sdist must carry the V2 package name
           # (normalized to the "tencentcloud-infra-pulumi" project on PyPI)
           ls dist/tencentcloud_infra_pulumi-*.tar.gz
+          # smoke test: the built sdist must be importable in a clean venv
+          python3 -m venv /tmp/v2-smoke
+          /tmp/v2-smoke/bin/pip install --quiet dist/tencentcloud_infra_pulumi-*.tar.gz
+          /tmp/v2-smoke/bin/python -c "import tencentcloud_infra_pulumi; from tencentcloud_infra_pulumi import mysql, vpc"
       - if: ${{ matrix.language == 'dotnet' }}
         name: Rename NuGet package for V2
         run: |
