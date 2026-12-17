@@ -10,6 +10,46 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dlc
 {
+    /// <summary>
+    /// Provides a resource to create a DLC detach work group policy operation
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Dlc.DetachWorkGroupPolicyOperation("example", new()
+    ///     {
+    ///         WorkGroupId = 23184,
+    ///         PolicySets = new[]
+    ///         {
+    ///             new Tencentcloud.Dlc.Inputs.DetachWorkGroupPolicyOperationPolicySetArgs
+    ///             {
+    ///                 Database = "tf_example_db",
+    ///                 Catalog = "DataLakeCatalog",
+    ///                 Table = "tf_example_table",
+    ///                 Operation = "ASSAYER",
+    ///                 PolicyType = "DATABASE",
+    ///                 Source = "USER",
+    ///                 Mode = "COMMON",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [DetachWorkGroupPolicy](https://www.tencentcloud.com/document/api/1155/62664)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Dlc/detachWorkGroupPolicyOperation:DetachWorkGroupPolicyOperation")]
     public partial class DetachWorkGroupPolicyOperation : global::Pulumi.CustomResource
     {

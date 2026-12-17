@@ -107,7 +107,23 @@ def get_replication_instance_create_tasks(replication_region_id: Optional[_built
                                           result_output_file: Optional[_builtins.str] = None,
                                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetReplicationInstanceCreateTasksResult:
     """
-    Use this data source to query detailed information of tcr replication_instance_create_tasks
+    Use this data source to query detailed information of tcr replication instance create tasks
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.tcr.get_replication_instance_create_tasks(replication_registry_id="tcr-dg284imq-5-os5gcu",
+        replication_region_id=5)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeReplicationInstanceCreateTasks](https://www.tencentcloud.com/document/api/1051/42672)
 
 
     :param _builtins.int replication_region_id: synchronization instance region Id, see ReplicationRegionId in DescribeReplicationInstances.
@@ -133,7 +149,23 @@ def get_replication_instance_create_tasks_output(replication_region_id: pulumi.I
                                                  result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReplicationInstanceCreateTasksResult]:
     """
-    Use this data source to query detailed information of tcr replication_instance_create_tasks
+    Use this data source to query detailed information of tcr replication instance create tasks
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.tcr.get_replication_instance_create_tasks(replication_registry_id="tcr-dg284imq-5-os5gcu",
+        replication_region_id=5)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeReplicationInstanceCreateTasks](https://www.tencentcloud.com/document/api/1051/42672)
 
 
     :param _builtins.int replication_region_id: synchronization instance region Id, see ReplicationRegionId in DescribeReplicationInstances.

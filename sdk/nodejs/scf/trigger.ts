@@ -210,6 +210,13 @@ import * as utilities from "../utilities";
  * ```
  *
  * Or use Terraform 1.5+ `import` block:
+ *
+ * ```sh
+ * import {
+ *   to = tencentcloud_scf_trigger.http
+ *   id = "tf-example-function#default#tf-example-trigger"
+ * }
+ * ```
  */
 export class Trigger extends pulumi.CustomResource {
     /**

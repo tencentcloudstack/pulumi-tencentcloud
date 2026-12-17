@@ -11,14 +11,93 @@ using Pulumi;
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Scf
 {
     /// <summary>
-    /// Provides a resource to create a scf FunctionAlias
+    /// Provides a resource to create a scf function alias
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ### Route by weight
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Scf.FunctionAlias("example", new()
+    ///     {
+    ///         Description = "weight test",
+    ///         FunctionName = "keep-1676351130",
+    ///         FunctionVersion = "$LATEST",
+    ///         Name = "weight",
+    ///         Namespace = "default",
+    ///         RoutingConfig = new Tencentcloud.Scf.Inputs.FunctionAliasRoutingConfigArgs
+    ///         {
+    ///             AdditionalVersionWeights = new[]
+    ///             {
+    ///                 new Tencentcloud.Scf.Inputs.FunctionAliasRoutingConfigAdditionalVersionWeightArgs
+    ///                 {
+    ///                     Version = "2",
+    ///                     Weight = 0.4,
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Route by matching rules
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Scf.FunctionAlias("example", new()
+    ///     {
+    ///         Description = "matchs for test",
+    ///         FunctionName = "keep-1676351130",
+    ///         FunctionVersion = "3",
+    ///         Name = "matchs",
+    ///         Namespace = "default",
+    ///         RoutingConfig = new Tencentcloud.Scf.Inputs.FunctionAliasRoutingConfigArgs
+    ///         {
+    ///             AdditionalVersionMatches = new[]
+    ///             {
+    ///                 new Tencentcloud.Scf.Inputs.FunctionAliasRoutingConfigAdditionalVersionMatchArgs
+    ///                 {
+    ///                     Expression = "testuser",
+    ///                     Key = "invoke.headers.User",
+    ///                     Method = "exact",
+    ///                     Version = "2",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateAlias](https://www.tencentcloud.com/document/api/583/36325)
+    /// * Read: [GetAlias](https://www.tencentcloud.com/document/api/583/36323)
+    /// * Update: [UpdateAlias](https://www.tencentcloud.com/document/api/583/36321)
+    /// * Delete: [DeleteAlias](https://www.tencentcloud.com/document/api/583/36324)
     /// 
     /// ## Import
     /// 
     /// scf FunctionAlias can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias function_alias namespace#functionName#name
+    /// $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias example namespace#functionName#name
     /// ```
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Scf/functionAlias:FunctionAlias")]

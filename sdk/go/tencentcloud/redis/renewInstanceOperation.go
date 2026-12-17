@@ -15,6 +15,135 @@ import (
 // Provides a resource to create a redis renew instance operation
 //
 // ## Example Usage
+//
+// ### Renew Subscription Instances
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/redis"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zone, err := redis.GetZoneConfig(ctx, &redis.GetZoneConfigArgs{
+//				TypeId: pulumi.IntRef(7),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.GetInstances(ctx, &vpc.GetInstancesArgs{
+//				Name: pulumi.StringRef("Default-VPC"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			subnet, err := vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+//				VpcId:            pulumi.StringRef(vpc2.InstanceLists[0].VpcId),
+//				AvailabilityZone: pulumi.StringRef(zone.Lists[1].Zone),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			securityGroup, err := security.NewGroup(ctx, "security_group", &security.GroupArgs{
+//				Name: pulumi.String("tf-redis-sg"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := security.NewGroupRuleSet(ctx, "example", &security.GroupRuleSetArgs{
+//				SecurityGroupId: securityGroup.ID().ToIDOutput().ToStringOutput(),
+//				Ingresses: security.GroupRuleSetIngressArray{
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("192.168.1.0/24"),
+//						Protocol:  pulumi.String("TCP"),
+//						Port:      pulumi.String("80"),
+//					},
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("8.8.8.8"),
+//						Protocol:  pulumi.String("UDP"),
+//						Port:      pulumi.String("80,90"),
+//					},
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("0.0.0.0/0"),
+//						Protocol:  pulumi.String("TCP"),
+//						Port:      pulumi.String("80-90"),
+//					},
+//				},
+//				Egresses: security.GroupRuleSetEgressArray{
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("192.168.0.0/16"),
+//						Protocol:  pulumi.String("TCP"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("10.0.0.0/8"),
+//						Protocol:  pulumi.String("ICMP"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("0.0.0.0/0"),
+//						Protocol:  pulumi.String("ALL"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleInstance, err := redis.NewInstance(ctx, "example", &redis.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zone.Lists[0].Zone),
+//				TypeId:           pulumi.Int(zone.Lists[0].TypeId),
+//				Password:         pulumi.String("Password@123"),
+//				MemSize:          pulumi.Int(8192),
+//				RedisShardNum:    pulumi.Int(zone.Lists[0].RedisShardNums[0]),
+//				RedisReplicasNum: pulumi.Int(zone.Lists[0].RedisReplicasNums[0]),
+//				Name:             pulumi.String("tf_example"),
+//				Port:             pulumi.Int(6379),
+//				VpcId:            pulumi.String(vpc2.InstanceLists[0].VpcId),
+//				SubnetId:         pulumi.String(subnet.InstanceLists[0].SubnetId),
+//				SecurityGroups: pulumi.StringArray{
+//					example.ID().ToIDOutput().ToStringOutput(),
+//				},
+//				ChargeType:    pulumi.String("PREPAID"),
+//				PrepaidPeriod: pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = redis.NewRenewInstanceOperation(ctx, "example", &redis.RenewInstanceOperationArgs{
+//				InstanceId:    exampleInstance.ID().ToIDOutput().ToStringOutput(),
+//				Period:        pulumi.Int(1),
+//				ModifyPayMode: pulumi.String("prepaid"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [DescribeInstances](https://www.tencentcloud.com/document/api/239/32065)
+//   - [RenewInstance](https://www.tencentcloud.com/document/api/239/32055)
 type RenewInstanceOperation struct {
 	pulumi.CustomResourceState
 

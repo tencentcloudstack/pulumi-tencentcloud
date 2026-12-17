@@ -6,6 +6,49 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a WeData code permissions
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.wedata.CodePermissions("example", {
+ *     projectId: "3108707295180644352",
+ *     authorizePermissionObjects: [{
+ *         resource: {
+ *             resourceType: "",
+ *             resourceId: "",
+ *             resourceIdForPath: "",
+ *             resourceCfsPath: "",
+ *         },
+ *         authorizeSubjects: [{
+ *             subjectType: "",
+ *             subjectValues: [],
+ *             privileges: [],
+ *         }],
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateCodePermissions](https://www.tencentcloud.com/document/api/1174/77907)
+ * * Read: [ListCodePermissions](https://www.tencentcloud.com/document/api/1174/77902)
+ * * Delete: [DeleteCodePermissions](https://www.tencentcloud.com/document/api/1174/77906)
+ *
+ * ## Import
+ *
+ * WeData code permissions can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Wedata/codePermissions:CodePermissions example wedata_code_permissions_id
+ * ```
+ */
 export class CodePermissions extends pulumi.CustomResource {
     /**
      * Get an existing CodePermissions resource's state with the given name, ID, and optional extra

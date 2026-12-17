@@ -12,6 +12,57 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a cynosdb resourcePackage
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cynosdb"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cynosdb.NewResourcePackage(ctx, "resource_package", &cynosdb.ResourcePackageArgs{
+//				InstanceType:   pulumi.String("cdb"),
+//				PackageRegion:  pulumi.String("china"),
+//				PackageType:    pulumi.String("CCU"),
+//				PackageVersion: pulumi.String("base"),
+//				PackageSpec:    pulumi.Float64(1),
+//				ExpireDay:      pulumi.Int(180),
+//				PackageCount:   pulumi.Int(1),
+//				PackageName:    pulumi.String("PackageName"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateResourcePackage](https://www.tencentcloud.com/document/api/1098/55899)
+// * Read: [DescribeResourcePackageDetail](https://www.tencentcloud.com/document/api/1098/55898)
+// * Update: [ModifyResourcePackageName](https://www.tencentcloud.com/document/api/1098/55894)
+// * Delete: [RefundResourcePackage](https://www.tencentcloud.com/document/api/1098/55893)
+//
+// ## Import
+//
+// cynosdb resourcePackage can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Cynosdb/resourcePackage:ResourcePackage resource_package resource_package_id
+// ```
 type ResourcePackage struct {
 	pulumi.CustomResourceState
 

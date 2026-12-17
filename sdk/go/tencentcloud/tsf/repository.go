@@ -12,6 +12,55 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a TSF repository
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tsf"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tsf.NewRepository(ctx, "example", &tsf.RepositoryArgs{
+//				RepositoryName: pulumi.String("tf-example"),
+//				RepositoryType: pulumi.String("default"),
+//				BucketName:     pulumi.String("tf-example-1308919341"),
+//				BucketRegion:   pulumi.String("ap-guangzhou"),
+//				Directory:      pulumi.String("/"),
+//				RepositoryDesc: pulumi.String("desc."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateRepository](https://www.tencentcloud.com/search/?wd=CreateRepository&type=document&lang=en)
+// * Read: [DescribeRepository](https://www.tencentcloud.com/search/?wd=DescribeRepository&type=document&lang=en)
+// * Update: [UpdateRepository](https://www.tencentcloud.com/search/?wd=UpdateRepository&type=document&lang=en)
+// * Delete: [DeleteRepository](https://www.tencentcloud.com/search/?wd=DeleteRepository&type=document&lang=en)
+//
+// ## Import
+//
+// TSF repository can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Tsf/repository:Repository example repository-xxxxxxxx
+// ```
 type Repository struct {
 	pulumi.CustomResourceState
 

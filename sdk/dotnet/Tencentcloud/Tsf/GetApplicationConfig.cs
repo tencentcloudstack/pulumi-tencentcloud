@@ -14,18 +14,111 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tsf
     {
         /// <summary>
         /// Use this data source to query detailed information of tsf ApplicationConfig
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var applicationConfig = Tencentcloud.Tsf.GetApplicationConfig.Invoke(new()
+        ///     {
+        ///         ApplicationId = "app-123456",
+        ///         ConfigId = "config-123456",
+        ///         ConfigIdLists = new[]
+        ///         {
+        ///             "config-123456",
+        ///         },
+        ///         ConfigName = "test-config",
+        ///         ConfigVersion = "1.0",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeConfigs](https://www.tencentcloud.com/search/?wd=DescribeConfigs&amp;type=document&amp;lang=en)
         /// </summary>
         public static Task<GetApplicationConfigResult> InvokeAsync(GetApplicationConfigArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetApplicationConfigResult>("tencentcloud:Tsf/getApplicationConfig:getApplicationConfig", args ?? new GetApplicationConfigArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of tsf ApplicationConfig
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var applicationConfig = Tencentcloud.Tsf.GetApplicationConfig.Invoke(new()
+        ///     {
+        ///         ApplicationId = "app-123456",
+        ///         ConfigId = "config-123456",
+        ///         ConfigIdLists = new[]
+        ///         {
+        ///             "config-123456",
+        ///         },
+        ///         ConfigName = "test-config",
+        ///         ConfigVersion = "1.0",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeConfigs](https://www.tencentcloud.com/search/?wd=DescribeConfigs&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetApplicationConfigResult> Invoke(GetApplicationConfigInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetApplicationConfigResult>("tencentcloud:Tsf/getApplicationConfig:getApplicationConfig", args ?? new GetApplicationConfigInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of tsf ApplicationConfig
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var applicationConfig = Tencentcloud.Tsf.GetApplicationConfig.Invoke(new()
+        ///     {
+        ///         ApplicationId = "app-123456",
+        ///         ConfigId = "config-123456",
+        ///         ConfigIdLists = new[]
+        ///         {
+        ///             "config-123456",
+        ///         },
+        ///         ConfigName = "test-config",
+        ///         ConfigVersion = "1.0",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeConfigs](https://www.tencentcloud.com/search/?wd=DescribeConfigs&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetApplicationConfigResult> Invoke(GetApplicationConfigInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetApplicationConfigResult>("tencentcloud:Tsf/getApplicationConfig:getApplicationConfig", args ?? new GetApplicationConfigInvokeArgs(), options.WithDefaults());

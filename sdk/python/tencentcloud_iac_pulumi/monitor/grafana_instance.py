@@ -23,6 +23,7 @@ class GrafanaInstanceArgs:
     def __init__(__self__, *,
                  instance_name: pulumi.Input[_builtins.str],
                  auto_voucher: pulumi.Input[Optional[_builtins.bool]] = None,
+                 docker_image: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
                  grafana_init_password: pulumi.Input[Optional[_builtins.str]] = None,
                  is_destroy: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -35,6 +36,7 @@ class GrafanaInstanceArgs:
 
         :param pulumi.Input[_builtins.str] instance_name: Instance name.
         :param pulumi.Input[_builtins.bool] auto_voucher: Whether to automatically use vouchers.
+        :param pulumi.Input[_builtins.str] docker_image: Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
         :param pulumi.Input[_builtins.bool] enable_internet: Control whether grafana could be accessed by internet.
         :param pulumi.Input[_builtins.str] grafana_init_password: Grafana server admin password.
         :param pulumi.Input[_builtins.bool] is_destroy: Whether to clean up completely, the default is false.
@@ -46,6 +48,8 @@ class GrafanaInstanceArgs:
         pulumi.set(__self__, "instance_name", instance_name)
         if auto_voucher is not None:
             pulumi.set(__self__, "auto_voucher", auto_voucher)
+        if docker_image is not None:
+            pulumi.set(__self__, "docker_image", docker_image)
         if enable_internet is not None:
             pulumi.set(__self__, "enable_internet", enable_internet)
         if grafana_init_password is not None:
@@ -87,6 +91,18 @@ class GrafanaInstanceArgs:
     @auto_voucher.setter
     def auto_voucher(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "auto_voucher", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dockerImage")
+    def docker_image(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+        """
+        return pulumi.get(self, "docker_image")
+
+    @docker_image.setter
+    def docker_image(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "docker_image", value)
 
     @_builtins.property
     @pulumi.getter(name="enableInternet")
@@ -178,6 +194,7 @@ class GrafanaInstanceArgs:
 class _GrafanaInstanceState:
     def __init__(__self__, *,
                  auto_voucher: pulumi.Input[Optional[_builtins.bool]] = None,
+                 docker_image: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
                  grafana_init_password: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -195,6 +212,7 @@ class _GrafanaInstanceState:
         Input properties used for looking up and filtering GrafanaInstance resources.
 
         :param pulumi.Input[_builtins.bool] auto_voucher: Whether to automatically use vouchers.
+        :param pulumi.Input[_builtins.str] docker_image: Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
         :param pulumi.Input[_builtins.bool] enable_internet: Control whether grafana could be accessed by internet.
         :param pulumi.Input[_builtins.str] grafana_init_password: Grafana server admin password.
         :param pulumi.Input[_builtins.str] instance_id: Grafana instance id.
@@ -211,6 +229,8 @@ class _GrafanaInstanceState:
         """
         if auto_voucher is not None:
             pulumi.set(__self__, "auto_voucher", auto_voucher)
+        if docker_image is not None:
+            pulumi.set(__self__, "docker_image", docker_image)
         if enable_internet is not None:
             pulumi.set(__self__, "enable_internet", enable_internet)
         if grafana_init_password is not None:
@@ -252,6 +272,18 @@ class _GrafanaInstanceState:
     @auto_voucher.setter
     def auto_voucher(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "auto_voucher", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dockerImage")
+    def docker_image(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+        """
+        return pulumi.get(self, "docker_image")
+
+    @docker_image.setter
+    def docker_image(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "docker_image", value)
 
     @_builtins.property
     @pulumi.getter(name="enableInternet")
@@ -418,6 +450,7 @@ class GrafanaInstance(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  auto_voucher: pulumi.Input[Optional[_builtins.bool]] = None,
+                 docker_image: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
                  grafana_init_password: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -448,15 +481,15 @@ class GrafanaInstance(pulumi.CustomResource):
             availability_zone=availability_zone,
             name="tf_monitor_subnet",
             cidr_block="10.0.1.0/24")
-        foo = tencentcloud.monitor.GrafanaInstance("foo",
-            instance_name="test-grafana",
+        example = tencentcloud.monitor.GrafanaInstance("example",
+            instance_name="tf-example",
             vpc_id=vpc.id,
             subnet_ids=[subnet.id],
             grafana_init_password="1234567890",
             enable_internet=False,
             is_destroy=True,
             tags={
-                "createdBy": "test",
+                "createdBy": "Terraform",
             })
         ```
 
@@ -483,14 +516,16 @@ class GrafanaInstance(pulumi.CustomResource):
         ## Import
 
         monitor grafanaInstance can be imported using the id, e.g.
+
         ```sh
-        $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance foo grafanaInstance_id
+        $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance example grafana-ab6g4fgh
         ```
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_voucher: Whether to automatically use vouchers.
+        :param pulumi.Input[_builtins.str] docker_image: Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
         :param pulumi.Input[_builtins.bool] enable_internet: Control whether grafana could be accessed by internet.
         :param pulumi.Input[_builtins.str] grafana_init_password: Grafana server admin password.
         :param pulumi.Input[_builtins.str] instance_name: Instance name.
@@ -527,15 +562,15 @@ class GrafanaInstance(pulumi.CustomResource):
             availability_zone=availability_zone,
             name="tf_monitor_subnet",
             cidr_block="10.0.1.0/24")
-        foo = tencentcloud.monitor.GrafanaInstance("foo",
-            instance_name="test-grafana",
+        example = tencentcloud.monitor.GrafanaInstance("example",
+            instance_name="tf-example",
             vpc_id=vpc.id,
             subnet_ids=[subnet.id],
             grafana_init_password="1234567890",
             enable_internet=False,
             is_destroy=True,
             tags={
-                "createdBy": "test",
+                "createdBy": "Terraform",
             })
         ```
 
@@ -562,8 +597,9 @@ class GrafanaInstance(pulumi.CustomResource):
         ## Import
 
         monitor grafanaInstance can be imported using the id, e.g.
+
         ```sh
-        $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance foo grafanaInstance_id
+        $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance example grafana-ab6g4fgh
         ```
 
 
@@ -583,6 +619,7 @@ class GrafanaInstance(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  auto_voucher: pulumi.Input[Optional[_builtins.bool]] = None,
+                 docker_image: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
                  grafana_init_password: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -601,6 +638,7 @@ class GrafanaInstance(pulumi.CustomResource):
             __props__ = GrafanaInstanceArgs.__new__(GrafanaInstanceArgs)
 
             __props__.__dict__["auto_voucher"] = auto_voucher
+            __props__.__dict__["docker_image"] = docker_image
             __props__.__dict__["enable_internet"] = enable_internet
             __props__.__dict__["grafana_init_password"] = grafana_init_password
             if instance_name is None and not opts.urn:
@@ -627,6 +665,7 @@ class GrafanaInstance(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             auto_voucher: pulumi.Input[Optional[_builtins.bool]] = None,
+            docker_image: pulumi.Input[Optional[_builtins.str]] = None,
             enable_internet: pulumi.Input[Optional[_builtins.bool]] = None,
             grafana_init_password: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -648,6 +687,7 @@ class GrafanaInstance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_voucher: Whether to automatically use vouchers.
+        :param pulumi.Input[_builtins.str] docker_image: Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
         :param pulumi.Input[_builtins.bool] enable_internet: Control whether grafana could be accessed by internet.
         :param pulumi.Input[_builtins.str] grafana_init_password: Grafana server admin password.
         :param pulumi.Input[_builtins.str] instance_id: Grafana instance id.
@@ -667,6 +707,7 @@ class GrafanaInstance(pulumi.CustomResource):
         __props__ = _GrafanaInstanceState.__new__(_GrafanaInstanceState)
 
         __props__.__dict__["auto_voucher"] = auto_voucher
+        __props__.__dict__["docker_image"] = docker_image
         __props__.__dict__["enable_internet"] = enable_internet
         __props__.__dict__["grafana_init_password"] = grafana_init_password
         __props__.__dict__["instance_id"] = instance_id
@@ -689,6 +730,14 @@ class GrafanaInstance(pulumi.CustomResource):
         Whether to automatically use vouchers.
         """
         return pulumi.get(self, "auto_voucher")
+
+    @_builtins.property
+    @pulumi.getter(name="dockerImage")
+    def docker_image(self) -> pulumi.Output[_builtins.str]:
+        """
+        Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+        """
+        return pulumi.get(self, "docker_image")
 
     @_builtins.property
     @pulumi.getter(name="enableInternet")

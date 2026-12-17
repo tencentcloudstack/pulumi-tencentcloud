@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { ClusterArgs, ClusterState } from "./cluster";
+export type Cluster = import("./cluster").Cluster;
+export const Cluster: typeof import("./cluster").Cluster = null as any;
+utilities.lazyLoad(exports, ["Cluster"], () => require("./cluster"));
+
 export { FolderArgs, FolderState } from "./folder";
 export type Folder = import("./folder").Folder;
 export const Folder: typeof import("./folder").Folder = null as any;
@@ -115,6 +120,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "tencentcloud:Oceanus/cluster:Cluster":
+                return new Cluster(name, <any>undefined, { urn })
             case "tencentcloud:Oceanus/folder:Folder":
                 return new Folder(name, <any>undefined, { urn })
             case "tencentcloud:Oceanus/job:Job":
@@ -140,6 +147,7 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("tencentcloud", "Oceanus/cluster", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Oceanus/folder", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Oceanus/job", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Oceanus/jobConfig", _module)

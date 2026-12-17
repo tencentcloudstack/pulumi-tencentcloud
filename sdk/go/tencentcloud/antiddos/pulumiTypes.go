@@ -2741,6 +2741,4197 @@ func (o PortAclConfigAclConfigPtrOutput) SPortStart() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+type ProtectionPolicyProtectionPolicy struct {
+	// Connection attack protection configuration.
+	ConnectionProtection *ProtectionPolicyProtectionPolicyConnectionProtection `pulumi:"connectionProtection"`
+	// Default protection configuration.
+	DefaultProtection *ProtectionPolicyProtectionPolicyDefaultProtection `pulumi:"defaultProtection"`
+	// Region blocking configuration.
+	GeoBlocking *ProtectionPolicyProtectionPolicyGeoBlocking `pulumi:"geoBlocking"`
+	// IP allowlist/blocklist rule list.
+	IpAclRules *ProtectionPolicyProtectionPolicyIpAclRules `pulumi:"ipAclRules"`
+	// Packet feature filtering rule list.
+	PacketFilterRules *ProtectionPolicyProtectionPolicyPacketFilterRules `pulumi:"packetFilterRules"`
+	// Port filtering rule list.
+	PortAclRules *ProtectionPolicyProtectionPolicyPortAclRules `pulumi:"portAclRules"`
+	// Protocol blocking configuration.
+	ProtocolBlocking *ProtectionPolicyProtectionPolicyProtocolBlocking `pulumi:"protocolBlocking"`
+	// Rate limiting rule list.
+	SpeedLimitRules *ProtectionPolicyProtectionPolicySpeedLimitRules `pulumi:"speedLimitRules"`
+	// Traffic signature configuration.
+	TrafficSignature *ProtectionPolicyProtectionPolicyTrafficSignature `pulumi:"trafficSignature"`
+}
+
+// ProtectionPolicyProtectionPolicyInput is an input type that accepts ProtectionPolicyProtectionPolicyArgs and ProtectionPolicyProtectionPolicyOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyInput` via:
+//
+//	ProtectionPolicyProtectionPolicyArgs{...}
+type ProtectionPolicyProtectionPolicyInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyOutput() ProtectionPolicyProtectionPolicyOutput
+	ToProtectionPolicyProtectionPolicyOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyOutput
+}
+
+type ProtectionPolicyProtectionPolicyArgs struct {
+	// Connection attack protection configuration.
+	ConnectionProtection ProtectionPolicyProtectionPolicyConnectionProtectionPtrInput `pulumi:"connectionProtection"`
+	// Default protection configuration.
+	DefaultProtection ProtectionPolicyProtectionPolicyDefaultProtectionPtrInput `pulumi:"defaultProtection"`
+	// Region blocking configuration.
+	GeoBlocking ProtectionPolicyProtectionPolicyGeoBlockingPtrInput `pulumi:"geoBlocking"`
+	// IP allowlist/blocklist rule list.
+	IpAclRules ProtectionPolicyProtectionPolicyIpAclRulesPtrInput `pulumi:"ipAclRules"`
+	// Packet feature filtering rule list.
+	PacketFilterRules ProtectionPolicyProtectionPolicyPacketFilterRulesPtrInput `pulumi:"packetFilterRules"`
+	// Port filtering rule list.
+	PortAclRules ProtectionPolicyProtectionPolicyPortAclRulesPtrInput `pulumi:"portAclRules"`
+	// Protocol blocking configuration.
+	ProtocolBlocking ProtectionPolicyProtectionPolicyProtocolBlockingPtrInput `pulumi:"protocolBlocking"`
+	// Rate limiting rule list.
+	SpeedLimitRules ProtectionPolicyProtectionPolicySpeedLimitRulesPtrInput `pulumi:"speedLimitRules"`
+	// Traffic signature configuration.
+	TrafficSignature ProtectionPolicyProtectionPolicyTrafficSignaturePtrInput `pulumi:"trafficSignature"`
+}
+
+func (ProtectionPolicyProtectionPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicy)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyArgs) ToProtectionPolicyProtectionPolicyOutput() ProtectionPolicyProtectionPolicyOutput {
+	return i.ToProtectionPolicyProtectionPolicyOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyArgs) ToProtectionPolicyProtectionPolicyOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyArgs) ToProtectionPolicyProtectionPolicyPtrOutput() ProtectionPolicyProtectionPolicyPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyArgs) ToProtectionPolicyProtectionPolicyPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyOutput).ToProtectionPolicyProtectionPolicyPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyArgs, ProtectionPolicyProtectionPolicyPtr and ProtectionPolicyProtectionPolicyPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPtrOutput() ProtectionPolicyProtectionPolicyPtrOutput
+	ToProtectionPolicyProtectionPolicyPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPtrOutput
+}
+
+type protectionPolicyProtectionPolicyPtrType ProtectionPolicyProtectionPolicyArgs
+
+func ProtectionPolicyProtectionPolicyPtr(v *ProtectionPolicyProtectionPolicyArgs) ProtectionPolicyProtectionPolicyPtrInput {
+	return (*protectionPolicyProtectionPolicyPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicy)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyPtrType) ToProtectionPolicyProtectionPolicyPtrOutput() ProtectionPolicyProtectionPolicyPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyPtrType) ToProtectionPolicyProtectionPolicyPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicy)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyOutput) ToProtectionPolicyProtectionPolicyOutput() ProtectionPolicyProtectionPolicyOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyOutput) ToProtectionPolicyProtectionPolicyOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyOutput) ToProtectionPolicyProtectionPolicyPtrOutput() ProtectionPolicyProtectionPolicyPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyOutput) ToProtectionPolicyProtectionPolicyPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicy {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyPtrOutput)
+}
+
+// Connection attack protection configuration.
+func (o ProtectionPolicyProtectionPolicyOutput) ConnectionProtection() ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyConnectionProtection {
+		return v.ConnectionProtection
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput)
+}
+
+// Default protection configuration.
+func (o ProtectionPolicyProtectionPolicyOutput) DefaultProtection() ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyDefaultProtection {
+		return v.DefaultProtection
+	}).(ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput)
+}
+
+// Region blocking configuration.
+func (o ProtectionPolicyProtectionPolicyOutput) GeoBlocking() ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyGeoBlocking {
+		return v.GeoBlocking
+	}).(ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput)
+}
+
+// IP allowlist/blocklist rule list.
+func (o ProtectionPolicyProtectionPolicyOutput) IpAclRules() ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyIpAclRules {
+		return v.IpAclRules
+	}).(ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput)
+}
+
+// Packet feature filtering rule list.
+func (o ProtectionPolicyProtectionPolicyOutput) PacketFilterRules() ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyPacketFilterRules {
+		return v.PacketFilterRules
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput)
+}
+
+// Port filtering rule list.
+func (o ProtectionPolicyProtectionPolicyOutput) PortAclRules() ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyPortAclRules {
+		return v.PortAclRules
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput)
+}
+
+// Protocol blocking configuration.
+func (o ProtectionPolicyProtectionPolicyOutput) ProtocolBlocking() ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyProtocolBlocking {
+		return v.ProtocolBlocking
+	}).(ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput)
+}
+
+// Rate limiting rule list.
+func (o ProtectionPolicyProtectionPolicyOutput) SpeedLimitRules() ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicySpeedLimitRules {
+		return v.SpeedLimitRules
+	}).(ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput)
+}
+
+// Traffic signature configuration.
+func (o ProtectionPolicyProtectionPolicyOutput) TrafficSignature() ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyTrafficSignature {
+		return v.TrafficSignature
+	}).(ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicy)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPtrOutput) ToProtectionPolicyProtectionPolicyPtrOutput() ProtectionPolicyProtectionPolicyPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPtrOutput) ToProtectionPolicyProtectionPolicyPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPtrOutput) Elem() ProtectionPolicyProtectionPolicyOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) ProtectionPolicyProtectionPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicy
+		return ret
+	}).(ProtectionPolicyProtectionPolicyOutput)
+}
+
+// Connection attack protection configuration.
+func (o ProtectionPolicyProtectionPolicyPtrOutput) ConnectionProtection() ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyConnectionProtection {
+		if v == nil {
+			return nil
+		}
+		return v.ConnectionProtection
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput)
+}
+
+// Default protection configuration.
+func (o ProtectionPolicyProtectionPolicyPtrOutput) DefaultProtection() ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyDefaultProtection {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultProtection
+	}).(ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput)
+}
+
+// Region blocking configuration.
+func (o ProtectionPolicyProtectionPolicyPtrOutput) GeoBlocking() ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyGeoBlocking {
+		if v == nil {
+			return nil
+		}
+		return v.GeoBlocking
+	}).(ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput)
+}
+
+// IP allowlist/blocklist rule list.
+func (o ProtectionPolicyProtectionPolicyPtrOutput) IpAclRules() ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyIpAclRules {
+		if v == nil {
+			return nil
+		}
+		return v.IpAclRules
+	}).(ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput)
+}
+
+// Packet feature filtering rule list.
+func (o ProtectionPolicyProtectionPolicyPtrOutput) PacketFilterRules() ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyPacketFilterRules {
+		if v == nil {
+			return nil
+		}
+		return v.PacketFilterRules
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput)
+}
+
+// Port filtering rule list.
+func (o ProtectionPolicyProtectionPolicyPtrOutput) PortAclRules() ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyPortAclRules {
+		if v == nil {
+			return nil
+		}
+		return v.PortAclRules
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput)
+}
+
+// Protocol blocking configuration.
+func (o ProtectionPolicyProtectionPolicyPtrOutput) ProtocolBlocking() ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyProtocolBlocking {
+		if v == nil {
+			return nil
+		}
+		return v.ProtocolBlocking
+	}).(ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput)
+}
+
+// Rate limiting rule list.
+func (o ProtectionPolicyProtectionPolicyPtrOutput) SpeedLimitRules() ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicySpeedLimitRules {
+		if v == nil {
+			return nil
+		}
+		return v.SpeedLimitRules
+	}).(ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput)
+}
+
+// Traffic signature configuration.
+func (o ProtectionPolicyProtectionPolicyPtrOutput) TrafficSignature() ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicy) *ProtectionPolicyProtectionPolicyTrafficSignature {
+		if v == nil {
+			return nil
+		}
+		return v.TrafficSignature
+	}).(ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtection struct {
+	// Source IP abnormal connection limit.
+	AbnormalConnectionLimit *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit `pulumi:"abnormalConnectionLimit"`
+	// Destination IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+	DestinationIpConcurrentConnectionLimit *int `pulumi:"destinationIpConcurrentConnectionLimit"`
+	// Destination IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+	DestinationIpNewConnectionLimit *int `pulumi:"destinationIpNewConnectionLimit"`
+	// Source IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+	SourceIpConcurrentConnectionLimit *int `pulumi:"sourceIpConcurrentConnectionLimit"`
+	// Source IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+	SourceIpNewConnectionLimit *int `pulumi:"sourceIpNewConnectionLimit"`
+}
+
+// ProtectionPolicyProtectionPolicyConnectionProtectionInput is an input type that accepts ProtectionPolicyProtectionPolicyConnectionProtectionArgs and ProtectionPolicyProtectionPolicyConnectionProtectionOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyConnectionProtectionInput` via:
+//
+//	ProtectionPolicyProtectionPolicyConnectionProtectionArgs{...}
+type ProtectionPolicyProtectionPolicyConnectionProtectionInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyConnectionProtectionOutput() ProtectionPolicyProtectionPolicyConnectionProtectionOutput
+	ToProtectionPolicyProtectionPolicyConnectionProtectionOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionOutput
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionArgs struct {
+	// Source IP abnormal connection limit.
+	AbnormalConnectionLimit ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrInput `pulumi:"abnormalConnectionLimit"`
+	// Destination IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+	DestinationIpConcurrentConnectionLimit pulumi.IntPtrInput `pulumi:"destinationIpConcurrentConnectionLimit"`
+	// Destination IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+	DestinationIpNewConnectionLimit pulumi.IntPtrInput `pulumi:"destinationIpNewConnectionLimit"`
+	// Source IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+	SourceIpConcurrentConnectionLimit pulumi.IntPtrInput `pulumi:"sourceIpConcurrentConnectionLimit"`
+	// Source IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+	SourceIpNewConnectionLimit pulumi.IntPtrInput `pulumi:"sourceIpNewConnectionLimit"`
+}
+
+func (ProtectionPolicyProtectionPolicyConnectionProtectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtection)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionOutput() ProtectionPolicyProtectionPolicyConnectionProtectionOutput {
+	return i.ToProtectionPolicyProtectionPolicyConnectionProtectionOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyConnectionProtectionOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyConnectionProtectionOutput).ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyConnectionProtectionPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyConnectionProtectionArgs, ProtectionPolicyProtectionPolicyConnectionProtectionPtr and ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyConnectionProtectionPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyConnectionProtectionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyConnectionProtectionPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput
+	ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput
+}
+
+type protectionPolicyProtectionPolicyConnectionProtectionPtrType ProtectionPolicyProtectionPolicyConnectionProtectionArgs
+
+func ProtectionPolicyProtectionPolicyConnectionProtectionPtr(v *ProtectionPolicyProtectionPolicyConnectionProtectionArgs) ProtectionPolicyProtectionPolicyConnectionProtectionPtrInput {
+	return (*protectionPolicyProtectionPolicyConnectionProtectionPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyConnectionProtectionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyConnectionProtection)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyConnectionProtectionPtrType) ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyConnectionProtectionPtrType) ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyConnectionProtectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtection)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionOutput() ProtectionPolicyProtectionPolicyConnectionProtectionOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyConnectionProtection) *ProtectionPolicyProtectionPolicyConnectionProtection {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput)
+}
+
+// Source IP abnormal connection limit.
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionOutput) AbnormalConnectionLimit() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtection) *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit {
+		return v.AbnormalConnectionLimit
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput)
+}
+
+// Destination IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionOutput) DestinationIpConcurrentConnectionLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtection) *int {
+		return v.DestinationIpConcurrentConnectionLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+// Destination IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionOutput) DestinationIpNewConnectionLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtection) *int {
+		return v.DestinationIpNewConnectionLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+// Source IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionOutput) SourceIpConcurrentConnectionLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtection) *int {
+		return v.SourceIpConcurrentConnectionLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+// Source IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionOutput) SourceIpNewConnectionLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtection) *int { return v.SourceIpNewConnectionLimit }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyConnectionProtection)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput) Elem() ProtectionPolicyProtectionPolicyConnectionProtectionOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtection) ProtectionPolicyProtectionPolicyConnectionProtection {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyConnectionProtection
+		return ret
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionOutput)
+}
+
+// Source IP abnormal connection limit.
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput) AbnormalConnectionLimit() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtection) *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit {
+		if v == nil {
+			return nil
+		}
+		return v.AbnormalConnectionLimit
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput)
+}
+
+// Destination IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput) DestinationIpConcurrentConnectionLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtection) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DestinationIpConcurrentConnectionLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+// Destination IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput) DestinationIpNewConnectionLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtection) *int {
+		if v == nil {
+			return nil
+		}
+		return v.DestinationIpNewConnectionLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+// Source IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput) SourceIpConcurrentConnectionLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtection) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SourceIpConcurrentConnectionLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+// Source IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput) SourceIpNewConnectionLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtection) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SourceIpNewConnectionLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit struct {
+	// Abnormal connection determination conditions. A connection is counted as one abnormal statistic when any condition is met.
+	AbnormalConnectCondition *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition `pulumi:"abnormalConnectCondition"`
+	// Abnormal connection limit, which limits the number of abnormal connections of a single source IP at the same time. 0 means not enabled. Value range: [0, 4294967295].
+	AbnormalConnectThreshold *int `pulumi:"abnormalConnectThreshold"`
+}
+
+// ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitInput is an input type that accepts ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs and ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitInput` via:
+//
+//	ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs{...}
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput
+	ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs struct {
+	// Abnormal connection determination conditions. A connection is counted as one abnormal statistic when any condition is met.
+	AbnormalConnectCondition ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrInput `pulumi:"abnormalConnectCondition"`
+	// Abnormal connection limit, which limits the number of abnormal connections of a single source IP at the same time. 0 means not enabled. Value range: [0, 4294967295].
+	AbnormalConnectThreshold pulumi.IntPtrInput `pulumi:"abnormalConnectThreshold"`
+}
+
+func (ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput {
+	return i.ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput).ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs, ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtr and ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput
+	ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput
+}
+
+type protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrType ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs
+
+func ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtr(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrInput {
+	return (*protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrType) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrType) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit) *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput)
+}
+
+// Abnormal connection determination conditions. A connection is counted as one abnormal statistic when any condition is met.
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput) AbnormalConnectCondition() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit) *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition {
+		return v.AbnormalConnectCondition
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput)
+}
+
+// Abnormal connection limit, which limits the number of abnormal connections of a single source IP at the same time. 0 means not enabled. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput) AbnormalConnectThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit) *int {
+		return v.AbnormalConnectThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput) Elem() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit
+		return ret
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput)
+}
+
+// Abnormal connection determination conditions. A connection is counted as one abnormal statistic when any condition is met.
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput) AbnormalConnectCondition() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit) *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition {
+		if v == nil {
+			return nil
+		}
+		return v.AbnormalConnectCondition
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput)
+}
+
+// Abnormal connection limit, which limits the number of abnormal connections of a single source IP at the same time. 0 means not enabled. Value range: [0, 4294967295].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput) AbnormalConnectThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AbnormalConnectThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition struct {
+	// Connection timeout (seconds). 0 means no check. A connection that receives no data within the configured time is handled as an abnormal connection. Value range: [0, 65535].
+	ConnectTimeout *int `pulumi:"connectTimeout"`
+	// Whether to enable empty connection protection. A client that holds a relatively large number of empty connections is handled as an abnormal connection. Valid values: `on` (enable), `off` (disable).
+	EmptyConnection *string `pulumi:"emptyConnection"`
+	// SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 65535].
+	SynCountThreshold *int `pulumi:"synCountThreshold"`
+	// SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 100].
+	SynRatioThreshold *int `pulumi:"synRatioThreshold"`
+}
+
+// ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionInput is an input type that accepts ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs and ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionInput` via:
+//
+//	ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs{...}
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput
+	ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs struct {
+	// Connection timeout (seconds). 0 means no check. A connection that receives no data within the configured time is handled as an abnormal connection. Value range: [0, 65535].
+	ConnectTimeout pulumi.IntPtrInput `pulumi:"connectTimeout"`
+	// Whether to enable empty connection protection. A client that holds a relatively large number of empty connections is handled as an abnormal connection. Valid values: `on` (enable), `off` (disable).
+	EmptyConnection pulumi.StringPtrInput `pulumi:"emptyConnection"`
+	// SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 65535].
+	SynCountThreshold pulumi.IntPtrInput `pulumi:"synCountThreshold"`
+	// SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 100].
+	SynRatioThreshold pulumi.IntPtrInput `pulumi:"synRatioThreshold"`
+}
+
+func (ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput {
+	return i.ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput).ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs, ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtr and ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput
+	ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput
+}
+
+type protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrType ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs
+
+func ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtr(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrInput {
+	return (*protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrType) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrType) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput)
+}
+
+// Connection timeout (seconds). 0 means no check. A connection that receives no data within the configured time is handled as an abnormal connection. Value range: [0, 65535].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput) ConnectTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) *int {
+		return v.ConnectTimeout
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable empty connection protection. A client that holds a relatively large number of empty connections is handled as an abnormal connection. Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput) EmptyConnection() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) *string {
+		return v.EmptyConnection
+	}).(pulumi.StringPtrOutput)
+}
+
+// SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 65535].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput) SynCountThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) *int {
+		return v.SynCountThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 100].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput) SynRatioThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) *int {
+		return v.SynRatioThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput) ToProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput) Elem() ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition
+		return ret
+	}).(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput)
+}
+
+// Connection timeout (seconds). 0 means no check. A connection that receives no data within the configured time is handled as an abnormal connection. Value range: [0, 65535].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput) ConnectTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ConnectTimeout
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable empty connection protection. A client that holds a relatively large number of empty connections is handled as an abnormal connection. Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput) EmptyConnection() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.EmptyConnection
+	}).(pulumi.StringPtrOutput)
+}
+
+// SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 65535].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput) SynCountThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SynCountThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 100].
+func (o ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput) SynRatioThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SynRatioThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyDefaultProtection struct {
+	// DDoS protection level configuration, which determines the sensitivity of the scrubbing policy. Valid values: `high` (high sensitivity, the scrubbing policy is relatively strict and is recommended when attack traffic is passed through in normal mode), `medium` (medium sensitivity, the default value; the scrubbing policy fits most businesses and protects against common attacks), `low` (loose sensitivity, the scrubbing policy is relatively loose and only protects against attack packets with clear attack characteristics).
+	SensitivityLevel *string `pulumi:"sensitivityLevel"`
+}
+
+// ProtectionPolicyProtectionPolicyDefaultProtectionInput is an input type that accepts ProtectionPolicyProtectionPolicyDefaultProtectionArgs and ProtectionPolicyProtectionPolicyDefaultProtectionOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyDefaultProtectionInput` via:
+//
+//	ProtectionPolicyProtectionPolicyDefaultProtectionArgs{...}
+type ProtectionPolicyProtectionPolicyDefaultProtectionInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyDefaultProtectionOutput() ProtectionPolicyProtectionPolicyDefaultProtectionOutput
+	ToProtectionPolicyProtectionPolicyDefaultProtectionOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyDefaultProtectionOutput
+}
+
+type ProtectionPolicyProtectionPolicyDefaultProtectionArgs struct {
+	// DDoS protection level configuration, which determines the sensitivity of the scrubbing policy. Valid values: `high` (high sensitivity, the scrubbing policy is relatively strict and is recommended when attack traffic is passed through in normal mode), `medium` (medium sensitivity, the default value; the scrubbing policy fits most businesses and protects against common attacks), `low` (loose sensitivity, the scrubbing policy is relatively loose and only protects against attack packets with clear attack characteristics).
+	SensitivityLevel pulumi.StringPtrInput `pulumi:"sensitivityLevel"`
+}
+
+func (ProtectionPolicyProtectionPolicyDefaultProtectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyDefaultProtection)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyDefaultProtectionArgs) ToProtectionPolicyProtectionPolicyDefaultProtectionOutput() ProtectionPolicyProtectionPolicyDefaultProtectionOutput {
+	return i.ToProtectionPolicyProtectionPolicyDefaultProtectionOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyDefaultProtectionArgs) ToProtectionPolicyProtectionPolicyDefaultProtectionOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyDefaultProtectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyDefaultProtectionOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyDefaultProtectionArgs) ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput() ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyDefaultProtectionArgs) ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyDefaultProtectionOutput).ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyDefaultProtectionPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyDefaultProtectionArgs, ProtectionPolicyProtectionPolicyDefaultProtectionPtr and ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyDefaultProtectionPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyDefaultProtectionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyDefaultProtectionPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput() ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput
+	ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput
+}
+
+type protectionPolicyProtectionPolicyDefaultProtectionPtrType ProtectionPolicyProtectionPolicyDefaultProtectionArgs
+
+func ProtectionPolicyProtectionPolicyDefaultProtectionPtr(v *ProtectionPolicyProtectionPolicyDefaultProtectionArgs) ProtectionPolicyProtectionPolicyDefaultProtectionPtrInput {
+	return (*protectionPolicyProtectionPolicyDefaultProtectionPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyDefaultProtectionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyDefaultProtection)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyDefaultProtectionPtrType) ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput() ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyDefaultProtectionPtrType) ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyDefaultProtectionOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyDefaultProtectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyDefaultProtection)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyDefaultProtectionOutput) ToProtectionPolicyProtectionPolicyDefaultProtectionOutput() ProtectionPolicyProtectionPolicyDefaultProtectionOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyDefaultProtectionOutput) ToProtectionPolicyProtectionPolicyDefaultProtectionOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyDefaultProtectionOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyDefaultProtectionOutput) ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput() ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyDefaultProtectionOutput) ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyDefaultProtection) *ProtectionPolicyProtectionPolicyDefaultProtection {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput)
+}
+
+// DDoS protection level configuration, which determines the sensitivity of the scrubbing policy. Valid values: `high` (high sensitivity, the scrubbing policy is relatively strict and is recommended when attack traffic is passed through in normal mode), `medium` (medium sensitivity, the default value; the scrubbing policy fits most businesses and protects against common attacks), `low` (loose sensitivity, the scrubbing policy is relatively loose and only protects against attack packets with clear attack characteristics).
+func (o ProtectionPolicyProtectionPolicyDefaultProtectionOutput) SensitivityLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyDefaultProtection) *string { return v.SensitivityLevel }).(pulumi.StringPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyDefaultProtection)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput) ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput() ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput) ToProtectionPolicyProtectionPolicyDefaultProtectionPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput) Elem() ProtectionPolicyProtectionPolicyDefaultProtectionOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyDefaultProtection) ProtectionPolicyProtectionPolicyDefaultProtection {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyDefaultProtection
+		return ret
+	}).(ProtectionPolicyProtectionPolicyDefaultProtectionOutput)
+}
+
+// DDoS protection level configuration, which determines the sensitivity of the scrubbing policy. Valid values: `high` (high sensitivity, the scrubbing policy is relatively strict and is recommended when attack traffic is passed through in normal mode), `medium` (medium sensitivity, the default value; the scrubbing policy fits most businesses and protects against common attacks), `low` (loose sensitivity, the scrubbing policy is relatively loose and only protects against attack packets with clear attack characteristics).
+func (o ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput) SensitivityLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyDefaultProtection) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SensitivityLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyGeoBlocking struct {
+	// Blocked region list. Two-letter codes of the ISO 3166-1 alpha-2 standard are used.
+	GeoCodes []string `pulumi:"geoCodes"`
+}
+
+// ProtectionPolicyProtectionPolicyGeoBlockingInput is an input type that accepts ProtectionPolicyProtectionPolicyGeoBlockingArgs and ProtectionPolicyProtectionPolicyGeoBlockingOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyGeoBlockingInput` via:
+//
+//	ProtectionPolicyProtectionPolicyGeoBlockingArgs{...}
+type ProtectionPolicyProtectionPolicyGeoBlockingInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyGeoBlockingOutput() ProtectionPolicyProtectionPolicyGeoBlockingOutput
+	ToProtectionPolicyProtectionPolicyGeoBlockingOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyGeoBlockingOutput
+}
+
+type ProtectionPolicyProtectionPolicyGeoBlockingArgs struct {
+	// Blocked region list. Two-letter codes of the ISO 3166-1 alpha-2 standard are used.
+	GeoCodes pulumi.StringArrayInput `pulumi:"geoCodes"`
+}
+
+func (ProtectionPolicyProtectionPolicyGeoBlockingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyGeoBlocking)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyGeoBlockingArgs) ToProtectionPolicyProtectionPolicyGeoBlockingOutput() ProtectionPolicyProtectionPolicyGeoBlockingOutput {
+	return i.ToProtectionPolicyProtectionPolicyGeoBlockingOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyGeoBlockingArgs) ToProtectionPolicyProtectionPolicyGeoBlockingOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyGeoBlockingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyGeoBlockingOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyGeoBlockingArgs) ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutput() ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyGeoBlockingArgs) ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyGeoBlockingOutput).ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyGeoBlockingPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyGeoBlockingArgs, ProtectionPolicyProtectionPolicyGeoBlockingPtr and ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyGeoBlockingPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyGeoBlockingArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyGeoBlockingPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutput() ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput
+	ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput
+}
+
+type protectionPolicyProtectionPolicyGeoBlockingPtrType ProtectionPolicyProtectionPolicyGeoBlockingArgs
+
+func ProtectionPolicyProtectionPolicyGeoBlockingPtr(v *ProtectionPolicyProtectionPolicyGeoBlockingArgs) ProtectionPolicyProtectionPolicyGeoBlockingPtrInput {
+	return (*protectionPolicyProtectionPolicyGeoBlockingPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyGeoBlockingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyGeoBlocking)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyGeoBlockingPtrType) ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutput() ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyGeoBlockingPtrType) ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyGeoBlockingOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyGeoBlockingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyGeoBlocking)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyGeoBlockingOutput) ToProtectionPolicyProtectionPolicyGeoBlockingOutput() ProtectionPolicyProtectionPolicyGeoBlockingOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyGeoBlockingOutput) ToProtectionPolicyProtectionPolicyGeoBlockingOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyGeoBlockingOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyGeoBlockingOutput) ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutput() ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyGeoBlockingOutput) ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyGeoBlocking) *ProtectionPolicyProtectionPolicyGeoBlocking {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput)
+}
+
+// Blocked region list. Two-letter codes of the ISO 3166-1 alpha-2 standard are used.
+func (o ProtectionPolicyProtectionPolicyGeoBlockingOutput) GeoCodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyGeoBlocking) []string { return v.GeoCodes }).(pulumi.StringArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyGeoBlocking)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput) ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutput() ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput) ToProtectionPolicyProtectionPolicyGeoBlockingPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput) Elem() ProtectionPolicyProtectionPolicyGeoBlockingOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyGeoBlocking) ProtectionPolicyProtectionPolicyGeoBlocking {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyGeoBlocking
+		return ret
+	}).(ProtectionPolicyProtectionPolicyGeoBlockingOutput)
+}
+
+// Blocked region list. Two-letter codes of the ISO 3166-1 alpha-2 standard are used.
+func (o ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput) GeoCodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyGeoBlocking) []string {
+		if v == nil {
+			return nil
+		}
+		return v.GeoCodes
+	}).(pulumi.StringArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyIpAclRules struct {
+	// IP allowlist/blocklist rule list.
+	Rules []ProtectionPolicyProtectionPolicyIpAclRulesRule `pulumi:"rules"`
+}
+
+// ProtectionPolicyProtectionPolicyIpAclRulesInput is an input type that accepts ProtectionPolicyProtectionPolicyIpAclRulesArgs and ProtectionPolicyProtectionPolicyIpAclRulesOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyIpAclRulesInput` via:
+//
+//	ProtectionPolicyProtectionPolicyIpAclRulesArgs{...}
+type ProtectionPolicyProtectionPolicyIpAclRulesInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyIpAclRulesOutput() ProtectionPolicyProtectionPolicyIpAclRulesOutput
+	ToProtectionPolicyProtectionPolicyIpAclRulesOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyIpAclRulesOutput
+}
+
+type ProtectionPolicyProtectionPolicyIpAclRulesArgs struct {
+	// IP allowlist/blocklist rule list.
+	Rules ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayInput `pulumi:"rules"`
+}
+
+func (ProtectionPolicyProtectionPolicyIpAclRulesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyIpAclRules)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyIpAclRulesArgs) ToProtectionPolicyProtectionPolicyIpAclRulesOutput() ProtectionPolicyProtectionPolicyIpAclRulesOutput {
+	return i.ToProtectionPolicyProtectionPolicyIpAclRulesOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyIpAclRulesArgs) ToProtectionPolicyProtectionPolicyIpAclRulesOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyIpAclRulesOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyIpAclRulesArgs) ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutput() ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyIpAclRulesArgs) ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyIpAclRulesOutput).ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyIpAclRulesPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyIpAclRulesArgs, ProtectionPolicyProtectionPolicyIpAclRulesPtr and ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyIpAclRulesPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyIpAclRulesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyIpAclRulesPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutput() ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput
+	ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput
+}
+
+type protectionPolicyProtectionPolicyIpAclRulesPtrType ProtectionPolicyProtectionPolicyIpAclRulesArgs
+
+func ProtectionPolicyProtectionPolicyIpAclRulesPtr(v *ProtectionPolicyProtectionPolicyIpAclRulesArgs) ProtectionPolicyProtectionPolicyIpAclRulesPtrInput {
+	return (*protectionPolicyProtectionPolicyIpAclRulesPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyIpAclRulesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyIpAclRules)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyIpAclRulesPtrType) ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutput() ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyIpAclRulesPtrType) ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyIpAclRulesOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyIpAclRulesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyIpAclRules)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesOutput) ToProtectionPolicyProtectionPolicyIpAclRulesOutput() ProtectionPolicyProtectionPolicyIpAclRulesOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesOutput) ToProtectionPolicyProtectionPolicyIpAclRulesOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesOutput) ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutput() ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesOutput) ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyIpAclRules) *ProtectionPolicyProtectionPolicyIpAclRules {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput)
+}
+
+// IP allowlist/blocklist rule list.
+func (o ProtectionPolicyProtectionPolicyIpAclRulesOutput) Rules() ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyIpAclRules) []ProtectionPolicyProtectionPolicyIpAclRulesRule {
+		return v.Rules
+	}).(ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyIpAclRules)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput) ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutput() ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput) ToProtectionPolicyProtectionPolicyIpAclRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput) Elem() ProtectionPolicyProtectionPolicyIpAclRulesOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyIpAclRules) ProtectionPolicyProtectionPolicyIpAclRules {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyIpAclRules
+		return ret
+	}).(ProtectionPolicyProtectionPolicyIpAclRulesOutput)
+}
+
+// IP allowlist/blocklist rule list.
+func (o ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput) Rules() ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyIpAclRules) []ProtectionPolicyProtectionPolicyIpAclRulesRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyIpAclRulesRule struct {
+	// Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+	Action *string `pulumi:"action"`
+	// IP list. Supported formats: IPv4, IPv6 and CIDR.
+	Ips []string `pulumi:"ips"`
+}
+
+// ProtectionPolicyProtectionPolicyIpAclRulesRuleInput is an input type that accepts ProtectionPolicyProtectionPolicyIpAclRulesRuleArgs and ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyIpAclRulesRuleInput` via:
+//
+//	ProtectionPolicyProtectionPolicyIpAclRulesRuleArgs{...}
+type ProtectionPolicyProtectionPolicyIpAclRulesRuleInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyIpAclRulesRuleOutput() ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput
+	ToProtectionPolicyProtectionPolicyIpAclRulesRuleOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput
+}
+
+type ProtectionPolicyProtectionPolicyIpAclRulesRuleArgs struct {
+	// Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// IP list. Supported formats: IPv4, IPv6 and CIDR.
+	Ips pulumi.StringArrayInput `pulumi:"ips"`
+}
+
+func (ProtectionPolicyProtectionPolicyIpAclRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyIpAclRulesRule)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyIpAclRulesRuleArgs) ToProtectionPolicyProtectionPolicyIpAclRulesRuleOutput() ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput {
+	return i.ToProtectionPolicyProtectionPolicyIpAclRulesRuleOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyIpAclRulesRuleArgs) ToProtectionPolicyProtectionPolicyIpAclRulesRuleOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput)
+}
+
+// ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayInput is an input type that accepts ProtectionPolicyProtectionPolicyIpAclRulesRuleArray and ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayInput` via:
+//
+//	ProtectionPolicyProtectionPolicyIpAclRulesRuleArray{ ProtectionPolicyProtectionPolicyIpAclRulesRuleArgs{...} }
+type ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput() ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput
+	ToProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput
+}
+
+type ProtectionPolicyProtectionPolicyIpAclRulesRuleArray []ProtectionPolicyProtectionPolicyIpAclRulesRuleInput
+
+func (ProtectionPolicyProtectionPolicyIpAclRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyIpAclRulesRule)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyIpAclRulesRuleArray) ToProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput() ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput {
+	return i.ToProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyIpAclRulesRuleArray) ToProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyIpAclRulesRule)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput) ToProtectionPolicyProtectionPolicyIpAclRulesRuleOutput() ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput) ToProtectionPolicyProtectionPolicyIpAclRulesRuleOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput {
+	return o
+}
+
+// Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+func (o ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyIpAclRulesRule) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// IP list. Supported formats: IPv4, IPv6 and CIDR.
+func (o ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput) Ips() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyIpAclRulesRule) []string { return v.Ips }).(pulumi.StringArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyIpAclRulesRule)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput) ToProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput() ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput) ToProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput) Index(i pulumi.IntInput) ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProtectionPolicyProtectionPolicyIpAclRulesRule {
+		return vs[0].([]ProtectionPolicyProtectionPolicyIpAclRulesRule)[vs[1].(int)]
+	}).(ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRules struct {
+	// Feature filtering rule list.
+	Rules []ProtectionPolicyProtectionPolicyPacketFilterRulesRule `pulumi:"rules"`
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesArgs and ProtectionPolicyProtectionPolicyPacketFilterRulesOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPacketFilterRulesArgs{...}
+type ProtectionPolicyProtectionPolicyPacketFilterRulesInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesOutput
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesArgs struct {
+	// Feature filtering rule list.
+	Rules ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayInput `pulumi:"rules"`
+}
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRules)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesOutput).ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesArgs, ProtectionPolicyProtectionPolicyPacketFilterRulesPtr and ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyPacketFilterRulesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyPacketFilterRulesPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput
+}
+
+type protectionPolicyProtectionPolicyPacketFilterRulesPtrType ProtectionPolicyProtectionPolicyPacketFilterRulesArgs
+
+func ProtectionPolicyProtectionPolicyPacketFilterRulesPtr(v *ProtectionPolicyProtectionPolicyPacketFilterRulesArgs) ProtectionPolicyProtectionPolicyPacketFilterRulesPtrInput {
+	return (*protectionPolicyProtectionPolicyPacketFilterRulesPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyPacketFilterRulesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRules)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesPtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesPtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRules)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyPacketFilterRules) *ProtectionPolicyProtectionPolicyPacketFilterRules {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput)
+}
+
+// Feature filtering rule list.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesOutput) Rules() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRules) []ProtectionPolicyProtectionPolicyPacketFilterRulesRule {
+		return v.Rules
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRules)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput) Elem() ProtectionPolicyProtectionPolicyPacketFilterRulesOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRules) ProtectionPolicyProtectionPolicyPacketFilterRules {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyPacketFilterRules
+		return ret
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesOutput)
+}
+
+// Feature filtering rule list.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput) Rules() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRules) []ProtectionPolicyProtectionPolicyPacketFilterRulesRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRule struct {
+	// Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+	Action *string `pulumi:"action"`
+	// Destination port range.
+	DestinationPortRange *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange `pulumi:"destinationPortRange"`
+	// Packet matching condition list.
+	PacketFilterConditions []ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition `pulumi:"packetFilterConditions"`
+	// Packet length range.
+	PacketSizeRange *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange `pulumi:"packetSizeRange"`
+	// Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+	Protocol *string `pulumi:"protocol"`
+	// Source port range.
+	SourcePortRange *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange `pulumi:"sourcePortRange"`
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRuleInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArgs and ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRuleInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArgs{...}
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArgs struct {
+	// Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// Destination port range.
+	DestinationPortRange ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrInput `pulumi:"destinationPortRange"`
+	// Packet matching condition list.
+	PacketFilterConditions ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayInput `pulumi:"packetFilterConditions"`
+	// Packet length range.
+	PacketSizeRange ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrInput `pulumi:"packetSizeRange"`
+	// Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// Source port range.
+	SourcePortRange ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrInput `pulumi:"sourcePortRange"`
+}
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRule)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput)
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArray and ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArray{ ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArgs{...} }
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArray []ProtectionPolicyProtectionPolicyPacketFilterRulesRuleInput
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyPacketFilterRulesRule)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArray) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArray) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRule)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput {
+	return o
+}
+
+// Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRule) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// Destination port range.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput) DestinationPortRange() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRule) *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange {
+		return v.DestinationPortRange
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput)
+}
+
+// Packet matching condition list.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput) PacketFilterConditions() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRule) []ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition {
+		return v.PacketFilterConditions
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput)
+}
+
+// Packet length range.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput) PacketSizeRange() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRule) *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange {
+		return v.PacketSizeRange
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput)
+}
+
+// Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRule) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// Source port range.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput) SourcePortRange() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRule) *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange {
+		return v.SourcePortRange
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyPacketFilterRulesRule)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput) Index(i pulumi.IntInput) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProtectionPolicyProtectionPolicyPacketFilterRulesRule {
+		return vs[0].([]ProtectionPolicyProtectionPolicyPacketFilterRulesRule)[vs[1].(int)]
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort *int `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort *int `pulumi:"toPort"`
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs and ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs{...}
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort pulumi.IntPtrInput `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort pulumi.IntPtrInput `pulumi:"toPort"`
+}
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput).ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs, ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtr and ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput
+}
+
+type protectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrType ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs
+
+func ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtr(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrInput {
+	return (*protectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange) *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput)
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange) *int {
+		return v.FromPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange) *int {
+		return v.ToPort
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput) Elem() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange
+		return ret
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput)
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FromPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ToPort
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition struct {
+	// Packet matching content.
+	Content *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent `pulumi:"content"`
+	// Start position of packet matching. Valid values: `ipHeader` (match from the IP header), `transportHeader` (match from the TCP/UDP header), `payload` (match from the application layer payload).
+	MatchBegin *string `pulumi:"matchBegin"`
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArgs and ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArgs{...}
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArgs struct {
+	// Packet matching content.
+	Content ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrInput `pulumi:"content"`
+	// Start position of packet matching. Valid values: `ipHeader` (match from the IP header), `transportHeader` (match from the TCP/UDP header), `payload` (match from the application layer payload).
+	MatchBegin pulumi.StringPtrInput `pulumi:"matchBegin"`
+}
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput)
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArray and ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArray{ ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArgs{...} }
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArray []ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionInput
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArray) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArray) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput {
+	return o
+}
+
+// Packet matching content.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput) Content() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition) *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent {
+		return v.Content
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput)
+}
+
+// Start position of packet matching. Valid values: `ipHeader` (match from the IP header), `transportHeader` (match from the TCP/UDP header), `payload` (match from the application layer payload).
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput) MatchBegin() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition) *string {
+		return v.MatchBegin
+	}).(pulumi.StringPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput) Index(i pulumi.IntInput) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition {
+		return vs[0].([]ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition)[vs[1].(int)]
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent struct {
+	// Check depth, namely the maximum number of bytes to check from `offset`. Value range: [0, 1500]. Unit: byte.
+	Depth *int `pulumi:"depth"`
+	// Start offset of matching, calculated from the matching start position (`matchBegin`). Value range: [0, 1500]. Unit: byte.
+	Offset *int `pulumi:"offset"`
+	// Format type of the matching value. Valid values: `string` (plain string), `hex` (hexadecimal string).
+	Type *string `pulumi:"type"`
+	// Matching value. When `type` is `string` it is a plain string, for example `GET /index`; when `type` is `hex` it is a hexadecimal string, for example `0x7e2f68656c6c6f`.
+	Value *string `pulumi:"value"`
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs and ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs{...}
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs struct {
+	// Check depth, namely the maximum number of bytes to check from `offset`. Value range: [0, 1500]. Unit: byte.
+	Depth pulumi.IntPtrInput `pulumi:"depth"`
+	// Start offset of matching, calculated from the matching start position (`matchBegin`). Value range: [0, 1500]. Unit: byte.
+	Offset pulumi.IntPtrInput `pulumi:"offset"`
+	// Format type of the matching value. Valid values: `string` (plain string), `hex` (hexadecimal string).
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Matching value. When `type` is `string` it is a plain string, for example `GET /index`; when `type` is `hex` it is a hexadecimal string, for example `0x7e2f68656c6c6f`.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput).ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs, ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtr and ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput
+}
+
+type protectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrType ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs
+
+func ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtr(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrInput {
+	return (*protectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput)
+}
+
+// Check depth, namely the maximum number of bytes to check from `offset`. Value range: [0, 1500]. Unit: byte.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput) Depth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) *int {
+		return v.Depth
+	}).(pulumi.IntPtrOutput)
+}
+
+// Start offset of matching, calculated from the matching start position (`matchBegin`). Value range: [0, 1500]. Unit: byte.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput) Offset() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) *int {
+		return v.Offset
+	}).(pulumi.IntPtrOutput)
+}
+
+// Format type of the matching value. Valid values: `string` (plain string), `hex` (hexadecimal string).
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) *string {
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Matching value. When `type` is `string` it is a plain string, for example `GET /index`; when `type` is `hex` it is a hexadecimal string, for example `0x7e2f68656c6c6f`.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) *string {
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput) Elem() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent
+		return ret
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput)
+}
+
+// Check depth, namely the maximum number of bytes to check from `offset`. Value range: [0, 1500]. Unit: byte.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput) Depth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Depth
+	}).(pulumi.IntPtrOutput)
+}
+
+// Start offset of matching, calculated from the matching start position (`matchBegin`). Value range: [0, 1500]. Unit: byte.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput) Offset() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Offset
+	}).(pulumi.IntPtrOutput)
+}
+
+// Format type of the matching value. Valid values: `string` (plain string), `hex` (hexadecimal string).
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Matching value. When `type` is `string` it is a plain string, for example `GET /index`; when `type` is `hex` it is a hexadecimal string, for example `0x7e2f68656c6c6f`.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange struct {
+	// Maximum value.
+	Max *int `pulumi:"max"`
+	// Minimum value. It means a single value when it is the same as `max`.
+	Min *int `pulumi:"min"`
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs and ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs{...}
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs struct {
+	// Maximum value.
+	Max pulumi.IntPtrInput `pulumi:"max"`
+	// Minimum value. It means a single value when it is the same as `max`.
+	Min pulumi.IntPtrInput `pulumi:"min"`
+}
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput).ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs, ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtr and ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput
+}
+
+type protectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrType ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs
+
+func ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtr(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrInput {
+	return (*protectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange) *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput)
+}
+
+// Maximum value.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput) Max() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange) *int { return v.Max }).(pulumi.IntPtrOutput)
+}
+
+// Minimum value. It means a single value when it is the same as `max`.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput) Min() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange) *int { return v.Min }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput) Elem() ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange) ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange
+		return ret
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput)
+}
+
+// Maximum value.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput) Max() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Max
+	}).(pulumi.IntPtrOutput)
+}
+
+// Minimum value. It means a single value when it is the same as `max`.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput) Min() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Min
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort *int `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort *int `pulumi:"toPort"`
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs and ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs{...}
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort pulumi.IntPtrInput `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort pulumi.IntPtrInput `pulumi:"toPort"`
+}
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput).ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrInput is an input type that accepts ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs, ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtr and ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput
+	ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput
+}
+
+type protectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrType ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs
+
+func ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtr(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrInput {
+	return (*protectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrType) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange) *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput)
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange) *int { return v.FromPort }).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange) *int { return v.ToPort }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput) ToProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput) Elem() ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange) ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange
+		return ret
+	}).(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput)
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FromPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ToPort
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRules struct {
+	// Port filtering rule list.
+	Rules []ProtectionPolicyProtectionPolicyPortAclRulesRule `pulumi:"rules"`
+}
+
+// ProtectionPolicyProtectionPolicyPortAclRulesInput is an input type that accepts ProtectionPolicyProtectionPolicyPortAclRulesArgs and ProtectionPolicyProtectionPolicyPortAclRulesOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPortAclRulesInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPortAclRulesArgs{...}
+type ProtectionPolicyProtectionPolicyPortAclRulesInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPortAclRulesOutput() ProtectionPolicyProtectionPolicyPortAclRulesOutput
+	ToProtectionPolicyProtectionPolicyPortAclRulesOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPortAclRulesOutput
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesArgs struct {
+	// Port filtering rule list.
+	Rules ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayInput `pulumi:"rules"`
+}
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRules)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesArgs) ToProtectionPolicyProtectionPolicyPortAclRulesOutput() ProtectionPolicyProtectionPolicyPortAclRulesOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesArgs) ToProtectionPolicyProtectionPolicyPortAclRulesOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesArgs) ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesArgs) ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesOutput).ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyPortAclRulesPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyPortAclRulesArgs, ProtectionPolicyProtectionPolicyPortAclRulesPtr and ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPortAclRulesPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyPortAclRulesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyPortAclRulesPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput
+	ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput
+}
+
+type protectionPolicyProtectionPolicyPortAclRulesPtrType ProtectionPolicyProtectionPolicyPortAclRulesArgs
+
+func ProtectionPolicyProtectionPolicyPortAclRulesPtr(v *ProtectionPolicyProtectionPolicyPortAclRulesArgs) ProtectionPolicyProtectionPolicyPortAclRulesPtrInput {
+	return (*protectionPolicyProtectionPolicyPortAclRulesPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyPortAclRulesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPortAclRules)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyPortAclRulesPtrType) ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyPortAclRulesPtrType) ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRules)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesOutput) ToProtectionPolicyProtectionPolicyPortAclRulesOutput() ProtectionPolicyProtectionPolicyPortAclRulesOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesOutput) ToProtectionPolicyProtectionPolicyPortAclRulesOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesOutput) ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesOutput) ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyPortAclRules) *ProtectionPolicyProtectionPolicyPortAclRules {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput)
+}
+
+// Port filtering rule list.
+func (o ProtectionPolicyProtectionPolicyPortAclRulesOutput) Rules() ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPortAclRules) []ProtectionPolicyProtectionPolicyPortAclRulesRule {
+		return v.Rules
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPortAclRules)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput) ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput) ToProtectionPolicyProtectionPolicyPortAclRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput) Elem() ProtectionPolicyProtectionPolicyPortAclRulesOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPortAclRules) ProtectionPolicyProtectionPolicyPortAclRules {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyPortAclRules
+		return ret
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesOutput)
+}
+
+// Port filtering rule list.
+func (o ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput) Rules() ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPortAclRules) []ProtectionPolicyProtectionPolicyPortAclRulesRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRule struct {
+	// Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+	Action *string `pulumi:"action"`
+	// Destination port range.
+	DestinationPortRange *ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange `pulumi:"destinationPortRange"`
+	// Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+	Protocol *string `pulumi:"protocol"`
+	// Source port range.
+	SourcePortRange *ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange `pulumi:"sourcePortRange"`
+}
+
+// ProtectionPolicyProtectionPolicyPortAclRulesRuleInput is an input type that accepts ProtectionPolicyProtectionPolicyPortAclRulesRuleArgs and ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPortAclRulesRuleInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPortAclRulesRuleArgs{...}
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleArgs struct {
+	// Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+	Action pulumi.StringPtrInput `pulumi:"action"`
+	// Destination port range.
+	DestinationPortRange ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrInput `pulumi:"destinationPortRange"`
+	// Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// Source port range.
+	SourcePortRange ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrInput `pulumi:"sourcePortRange"`
+}
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRule)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesRuleOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput)
+}
+
+// ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayInput is an input type that accepts ProtectionPolicyProtectionPolicyPortAclRulesRuleArray and ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPortAclRulesRuleArray{ ProtectionPolicyProtectionPolicyPortAclRulesRuleArgs{...} }
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleArray []ProtectionPolicyProtectionPolicyPortAclRulesRuleInput
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyPortAclRulesRule)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleArray) ToProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleArray) ToProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRule)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput {
+	return o
+}
+
+// Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput) Action() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPortAclRulesRule) *string { return v.Action }).(pulumi.StringPtrOutput)
+}
+
+// Destination port range.
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput) DestinationPortRange() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPortAclRulesRule) *ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange {
+		return v.DestinationPortRange
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput)
+}
+
+// Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPortAclRulesRule) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// Source port range.
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput) SourcePortRange() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPortAclRulesRule) *ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange {
+		return v.SourcePortRange
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyPortAclRulesRule)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput) Index(i pulumi.IntInput) ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProtectionPolicyProtectionPolicyPortAclRulesRule {
+		return vs[0].([]ProtectionPolicyProtectionPolicyPortAclRulesRule)[vs[1].(int)]
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort *int `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort *int `pulumi:"toPort"`
+}
+
+// ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeInput is an input type that accepts ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs and ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs{...}
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort pulumi.IntPtrInput `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort pulumi.IntPtrInput `pulumi:"toPort"`
+}
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput).ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrInput is an input type that accepts ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs, ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtr and ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput
+}
+
+type protectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrType ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs
+
+func ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtr(v *ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrInput {
+	return (*protectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrType) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrType) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange) *ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput)
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange) *int { return v.FromPort }).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange) *int { return v.ToPort }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput) Elem() ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange) ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange
+		return ret
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput)
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FromPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ToPort
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort *int `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort *int `pulumi:"toPort"`
+}
+
+// ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeInput is an input type that accepts ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs and ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeInput` via:
+//
+//	ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs{...}
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort pulumi.IntPtrInput `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort pulumi.IntPtrInput `pulumi:"toPort"`
+}
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput).ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrInput is an input type that accepts ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs, ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtr and ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput
+	ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput
+}
+
+type protectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrType ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs
+
+func ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtr(v *ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrInput {
+	return (*protectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrType) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrType) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange) *ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput)
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange) *int { return v.FromPort }).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange) *int { return v.ToPort }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput) ToProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput) Elem() ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange) ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange
+		return ret
+	}).(ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput)
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FromPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ToPort
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyProtocolBlocking struct {
+	// ICMP protocol blocking. Valid values: `on` (enable), `off` (disable).
+	IcmpProtocol *string `pulumi:"icmpProtocol"`
+	// Blocking of the other protocols (the protocols other than TCP/UDP/ICMP). Valid values: `on` (enable), `off` (disable).
+	OtherProtocol *string `pulumi:"otherProtocol"`
+	// TCP protocol blocking. Valid values: `on` (enable), `off` (disable).
+	TcpProtocol *string `pulumi:"tcpProtocol"`
+	// UDP protocol blocking. Valid values: `on` (enable), `off` (disable).
+	UdpProtocol *string `pulumi:"udpProtocol"`
+}
+
+// ProtectionPolicyProtectionPolicyProtocolBlockingInput is an input type that accepts ProtectionPolicyProtectionPolicyProtocolBlockingArgs and ProtectionPolicyProtectionPolicyProtocolBlockingOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyProtocolBlockingInput` via:
+//
+//	ProtectionPolicyProtectionPolicyProtocolBlockingArgs{...}
+type ProtectionPolicyProtectionPolicyProtocolBlockingInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyProtocolBlockingOutput() ProtectionPolicyProtectionPolicyProtocolBlockingOutput
+	ToProtectionPolicyProtectionPolicyProtocolBlockingOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyProtocolBlockingOutput
+}
+
+type ProtectionPolicyProtectionPolicyProtocolBlockingArgs struct {
+	// ICMP protocol blocking. Valid values: `on` (enable), `off` (disable).
+	IcmpProtocol pulumi.StringPtrInput `pulumi:"icmpProtocol"`
+	// Blocking of the other protocols (the protocols other than TCP/UDP/ICMP). Valid values: `on` (enable), `off` (disable).
+	OtherProtocol pulumi.StringPtrInput `pulumi:"otherProtocol"`
+	// TCP protocol blocking. Valid values: `on` (enable), `off` (disable).
+	TcpProtocol pulumi.StringPtrInput `pulumi:"tcpProtocol"`
+	// UDP protocol blocking. Valid values: `on` (enable), `off` (disable).
+	UdpProtocol pulumi.StringPtrInput `pulumi:"udpProtocol"`
+}
+
+func (ProtectionPolicyProtectionPolicyProtocolBlockingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyProtocolBlocking)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyProtocolBlockingArgs) ToProtectionPolicyProtectionPolicyProtocolBlockingOutput() ProtectionPolicyProtectionPolicyProtocolBlockingOutput {
+	return i.ToProtectionPolicyProtectionPolicyProtocolBlockingOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyProtocolBlockingArgs) ToProtectionPolicyProtectionPolicyProtocolBlockingOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyProtocolBlockingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyProtocolBlockingOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyProtocolBlockingArgs) ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput() ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyProtocolBlockingArgs) ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyProtocolBlockingOutput).ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyProtocolBlockingPtrInput is an input type that accepts ProtectionPolicyProtectionPolicyProtocolBlockingArgs, ProtectionPolicyProtectionPolicyProtocolBlockingPtr and ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyProtocolBlockingPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyProtocolBlockingArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyProtocolBlockingPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput() ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput
+	ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput
+}
+
+type protectionPolicyProtectionPolicyProtocolBlockingPtrType ProtectionPolicyProtectionPolicyProtocolBlockingArgs
+
+func ProtectionPolicyProtectionPolicyProtocolBlockingPtr(v *ProtectionPolicyProtectionPolicyProtocolBlockingArgs) ProtectionPolicyProtectionPolicyProtocolBlockingPtrInput {
+	return (*protectionPolicyProtectionPolicyProtocolBlockingPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyProtocolBlockingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyProtocolBlocking)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyProtocolBlockingPtrType) ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput() ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyProtocolBlockingPtrType) ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyProtocolBlockingOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyProtocolBlockingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyProtocolBlocking)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingOutput) ToProtectionPolicyProtectionPolicyProtocolBlockingOutput() ProtectionPolicyProtectionPolicyProtocolBlockingOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingOutput) ToProtectionPolicyProtectionPolicyProtocolBlockingOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyProtocolBlockingOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingOutput) ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput() ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingOutput) ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyProtocolBlocking) *ProtectionPolicyProtectionPolicyProtocolBlocking {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput)
+}
+
+// ICMP protocol blocking. Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingOutput) IcmpProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyProtocolBlocking) *string { return v.IcmpProtocol }).(pulumi.StringPtrOutput)
+}
+
+// Blocking of the other protocols (the protocols other than TCP/UDP/ICMP). Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingOutput) OtherProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyProtocolBlocking) *string { return v.OtherProtocol }).(pulumi.StringPtrOutput)
+}
+
+// TCP protocol blocking. Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingOutput) TcpProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyProtocolBlocking) *string { return v.TcpProtocol }).(pulumi.StringPtrOutput)
+}
+
+// UDP protocol blocking. Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingOutput) UdpProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyProtocolBlocking) *string { return v.UdpProtocol }).(pulumi.StringPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyProtocolBlocking)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput) ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput() ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput) ToProtectionPolicyProtectionPolicyProtocolBlockingPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput) Elem() ProtectionPolicyProtectionPolicyProtocolBlockingOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyProtocolBlocking) ProtectionPolicyProtectionPolicyProtocolBlocking {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyProtocolBlocking
+		return ret
+	}).(ProtectionPolicyProtectionPolicyProtocolBlockingOutput)
+}
+
+// ICMP protocol blocking. Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput) IcmpProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyProtocolBlocking) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IcmpProtocol
+	}).(pulumi.StringPtrOutput)
+}
+
+// Blocking of the other protocols (the protocols other than TCP/UDP/ICMP). Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput) OtherProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyProtocolBlocking) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OtherProtocol
+	}).(pulumi.StringPtrOutput)
+}
+
+// TCP protocol blocking. Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput) TcpProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyProtocolBlocking) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TcpProtocol
+	}).(pulumi.StringPtrOutput)
+}
+
+// UDP protocol blocking. Valid values: `on` (enable), `off` (disable).
+func (o ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput) UdpProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyProtocolBlocking) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UdpProtocol
+	}).(pulumi.StringPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRules struct {
+	// Port rate limiting rule list.
+	Rules []ProtectionPolicyProtectionPolicySpeedLimitRulesRule `pulumi:"rules"`
+}
+
+// ProtectionPolicyProtectionPolicySpeedLimitRulesInput is an input type that accepts ProtectionPolicyProtectionPolicySpeedLimitRulesArgs and ProtectionPolicyProtectionPolicySpeedLimitRulesOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicySpeedLimitRulesInput` via:
+//
+//	ProtectionPolicyProtectionPolicySpeedLimitRulesArgs{...}
+type ProtectionPolicyProtectionPolicySpeedLimitRulesInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesOutput
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesOutputWithContext(context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesOutput
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesArgs struct {
+	// Port rate limiting rule list.
+	Rules ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayInput `pulumi:"rules"`
+}
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRules)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesArgs) ToProtectionPolicyProtectionPolicySpeedLimitRulesOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesOutput {
+	return i.ToProtectionPolicyProtectionPolicySpeedLimitRulesOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesArgs) ToProtectionPolicyProtectionPolicySpeedLimitRulesOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicySpeedLimitRulesOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesArgs) ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesArgs) ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicySpeedLimitRulesOutput).ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicySpeedLimitRulesPtrInput is an input type that accepts ProtectionPolicyProtectionPolicySpeedLimitRulesArgs, ProtectionPolicyProtectionPolicySpeedLimitRulesPtr and ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicySpeedLimitRulesPtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicySpeedLimitRulesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicySpeedLimitRulesPtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput
+}
+
+type protectionPolicyProtectionPolicySpeedLimitRulesPtrType ProtectionPolicyProtectionPolicySpeedLimitRulesArgs
+
+func ProtectionPolicyProtectionPolicySpeedLimitRulesPtr(v *ProtectionPolicyProtectionPolicySpeedLimitRulesArgs) ProtectionPolicyProtectionPolicySpeedLimitRulesPtrInput {
+	return (*protectionPolicyProtectionPolicySpeedLimitRulesPtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicySpeedLimitRulesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicySpeedLimitRules)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicySpeedLimitRulesPtrType) ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return i.ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicySpeedLimitRulesPtrType) ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRules)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return o.ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicySpeedLimitRules) *ProtectionPolicyProtectionPolicySpeedLimitRules {
+		return &v
+	}).(ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput)
+}
+
+// Port rate limiting rule list.
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesOutput) Rules() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicySpeedLimitRules) []ProtectionPolicyProtectionPolicySpeedLimitRulesRule {
+		return v.Rules
+	}).(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicySpeedLimitRules)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput) Elem() ProtectionPolicyProtectionPolicySpeedLimitRulesOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicySpeedLimitRules) ProtectionPolicyProtectionPolicySpeedLimitRules {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicySpeedLimitRules
+		return ret
+	}).(ProtectionPolicyProtectionPolicySpeedLimitRulesOutput)
+}
+
+// Port rate limiting rule list.
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput) Rules() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicySpeedLimitRules) []ProtectionPolicyProtectionPolicySpeedLimitRulesRule {
+		if v == nil {
+			return nil
+		}
+		return v.Rules
+	}).(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRule struct {
+	// Traffic bandwidth limit. Value range: [0, 4294967295]. Unit: bps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+	BandwidthLimit *int `pulumi:"bandwidthLimit"`
+	// Destination port range list.
+	DestinationPortRanges []ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange `pulumi:"destinationPortRanges"`
+	// IP protocol numbers. Refer to the IP protocol number list. Format: numbers in the range of 0-255. A single IP protocol number and an IP protocol number range are supported. `0-255` means all protocols.
+	IpProtocolNumbers []string `pulumi:"ipProtocolNumbers"`
+	// Rate limiting statistics dimension. Valid values: `destinationIp` (statistics by destination IP), `sourceDestinationIp` (statistics by source IP + destination IP).
+	Mode *string `pulumi:"mode"`
+	// Packet rate limit. Value range: [0, 4294967295]. Unit: pps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+	PacketRateLimit *int `pulumi:"packetRateLimit"`
+}
+
+// ProtectionPolicyProtectionPolicySpeedLimitRulesRuleInput is an input type that accepts ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArgs and ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicySpeedLimitRulesRuleInput` via:
+//
+//	ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArgs{...}
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutputWithContext(context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArgs struct {
+	// Traffic bandwidth limit. Value range: [0, 4294967295]. Unit: bps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+	BandwidthLimit pulumi.IntPtrInput `pulumi:"bandwidthLimit"`
+	// Destination port range list.
+	DestinationPortRanges ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayInput `pulumi:"destinationPortRanges"`
+	// IP protocol numbers. Refer to the IP protocol number list. Format: numbers in the range of 0-255. A single IP protocol number and an IP protocol number range are supported. `0-255` means all protocols.
+	IpProtocolNumbers pulumi.StringArrayInput `pulumi:"ipProtocolNumbers"`
+	// Rate limiting statistics dimension. Valid values: `destinationIp` (statistics by destination IP), `sourceDestinationIp` (statistics by source IP + destination IP).
+	Mode pulumi.StringPtrInput `pulumi:"mode"`
+	// Packet rate limit. Value range: [0, 4294967295]. Unit: pps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+	PacketRateLimit pulumi.IntPtrInput `pulumi:"packetRateLimit"`
+}
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesRule)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArgs) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput {
+	return i.ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArgs) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput)
+}
+
+// ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayInput is an input type that accepts ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArray and ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayInput` via:
+//
+//	ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArray{ ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArgs{...} }
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutputWithContext(context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArray []ProtectionPolicyProtectionPolicySpeedLimitRulesRuleInput
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicySpeedLimitRulesRule)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArray) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput {
+	return i.ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArray) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesRule)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput {
+	return o
+}
+
+// Traffic bandwidth limit. Value range: [0, 4294967295]. Unit: bps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput) BandwidthLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicySpeedLimitRulesRule) *int { return v.BandwidthLimit }).(pulumi.IntPtrOutput)
+}
+
+// Destination port range list.
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput) DestinationPortRanges() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicySpeedLimitRulesRule) []ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange {
+		return v.DestinationPortRanges
+	}).(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput)
+}
+
+// IP protocol numbers. Refer to the IP protocol number list. Format: numbers in the range of 0-255. A single IP protocol number and an IP protocol number range are supported. `0-255` means all protocols.
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput) IpProtocolNumbers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicySpeedLimitRulesRule) []string { return v.IpProtocolNumbers }).(pulumi.StringArrayOutput)
+}
+
+// Rate limiting statistics dimension. Valid values: `destinationIp` (statistics by destination IP), `sourceDestinationIp` (statistics by source IP + destination IP).
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput) Mode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicySpeedLimitRulesRule) *string { return v.Mode }).(pulumi.StringPtrOutput)
+}
+
+// Packet rate limit. Value range: [0, 4294967295]. Unit: pps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput) PacketRateLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicySpeedLimitRulesRule) *int { return v.PacketRateLimit }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicySpeedLimitRulesRule)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput) Index(i pulumi.IntInput) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProtectionPolicyProtectionPolicySpeedLimitRulesRule {
+		return vs[0].([]ProtectionPolicyProtectionPolicySpeedLimitRulesRule)[vs[1].(int)]
+	}).(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput)
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort *int `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort *int `pulumi:"toPort"`
+}
+
+// ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeInput is an input type that accepts ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArgs and ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeInput` via:
+//
+//	ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArgs{...}
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutputWithContext(context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArgs struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort pulumi.IntPtrInput `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort pulumi.IntPtrInput `pulumi:"toPort"`
+}
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput {
+	return i.ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArgs) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput)
+}
+
+// ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayInput is an input type that accepts ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArray and ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayInput` via:
+//
+//	ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArray{ ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArgs{...} }
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput
+	ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutputWithContext(context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArray []ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeInput
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArray) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput {
+	return i.ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArray) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput {
+	return o
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange) *int {
+		return v.FromPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange) *int { return v.ToPort }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput() ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput) ToProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput) Index(i pulumi.IntInput) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange {
+		return vs[0].([]ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange)[vs[1].(int)]
+	}).(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput)
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignature struct {
+	// Traffic signature configuration switch.
+	Switch *string `pulumi:"switch"`
+	// Port ranges checked for the TCP protocol. Multiple ports or port ranges can be entered.
+	TcpCheckPortRanges []ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange `pulumi:"tcpCheckPortRanges"`
+	// Start offset of the signature in the packet payload under the TCP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+	TcpTrafficSignatureOffset *int `pulumi:"tcpTrafficSignatureOffset"`
+	// Traffic signature keys.
+	TrafficSignatureKeys []string `pulumi:"trafficSignatureKeys"`
+	// Port ranges checked for the UDP protocol. Multiple ports or port ranges can be entered.
+	UdpCheckPortRanges []ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange `pulumi:"udpCheckPortRanges"`
+	// Start offset of the signature in the packet payload under the UDP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+	UdpTrafficSignatureOffset *int `pulumi:"udpTrafficSignatureOffset"`
+}
+
+// ProtectionPolicyProtectionPolicyTrafficSignatureInput is an input type that accepts ProtectionPolicyProtectionPolicyTrafficSignatureArgs and ProtectionPolicyProtectionPolicyTrafficSignatureOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyTrafficSignatureInput` via:
+//
+//	ProtectionPolicyProtectionPolicyTrafficSignatureArgs{...}
+type ProtectionPolicyProtectionPolicyTrafficSignatureInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyTrafficSignatureOutput() ProtectionPolicyProtectionPolicyTrafficSignatureOutput
+	ToProtectionPolicyProtectionPolicyTrafficSignatureOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureOutput
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureArgs struct {
+	// Traffic signature configuration switch.
+	Switch pulumi.StringPtrInput `pulumi:"switch"`
+	// Port ranges checked for the TCP protocol. Multiple ports or port ranges can be entered.
+	TcpCheckPortRanges ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayInput `pulumi:"tcpCheckPortRanges"`
+	// Start offset of the signature in the packet payload under the TCP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+	TcpTrafficSignatureOffset pulumi.IntPtrInput `pulumi:"tcpTrafficSignatureOffset"`
+	// Traffic signature keys.
+	TrafficSignatureKeys pulumi.StringArrayInput `pulumi:"trafficSignatureKeys"`
+	// Port ranges checked for the UDP protocol. Multiple ports or port ranges can be entered.
+	UdpCheckPortRanges ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayInput `pulumi:"udpCheckPortRanges"`
+	// Start offset of the signature in the packet payload under the UDP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+	UdpTrafficSignatureOffset pulumi.IntPtrInput `pulumi:"udpTrafficSignatureOffset"`
+}
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignature)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureArgs) ToProtectionPolicyProtectionPolicyTrafficSignatureOutput() ProtectionPolicyProtectionPolicyTrafficSignatureOutput {
+	return i.ToProtectionPolicyProtectionPolicyTrafficSignatureOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureArgs) ToProtectionPolicyProtectionPolicyTrafficSignatureOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyTrafficSignatureOutput)
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureArgs) ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput() ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureArgs) ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyTrafficSignatureOutput).ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutputWithContext(ctx)
+}
+
+// ProtectionPolicyProtectionPolicyTrafficSignaturePtrInput is an input type that accepts ProtectionPolicyProtectionPolicyTrafficSignatureArgs, ProtectionPolicyProtectionPolicyTrafficSignaturePtr and ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyTrafficSignaturePtrInput` via:
+//
+//	        ProtectionPolicyProtectionPolicyTrafficSignatureArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProtectionPolicyProtectionPolicyTrafficSignaturePtrInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput() ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput
+	ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput
+}
+
+type protectionPolicyProtectionPolicyTrafficSignaturePtrType ProtectionPolicyProtectionPolicyTrafficSignatureArgs
+
+func ProtectionPolicyProtectionPolicyTrafficSignaturePtr(v *ProtectionPolicyProtectionPolicyTrafficSignatureArgs) ProtectionPolicyProtectionPolicyTrafficSignaturePtrInput {
+	return (*protectionPolicyProtectionPolicyTrafficSignaturePtrType)(v)
+}
+
+func (*protectionPolicyProtectionPolicyTrafficSignaturePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyTrafficSignature)(nil)).Elem()
+}
+
+func (i *protectionPolicyProtectionPolicyTrafficSignaturePtrType) ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput() ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return i.ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutputWithContext(context.Background())
+}
+
+func (i *protectionPolicyProtectionPolicyTrafficSignaturePtrType) ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignature)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureOutput() ProtectionPolicyProtectionPolicyTrafficSignatureOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput() ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return o.ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutputWithContext(context.Background())
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProtectionPolicyProtectionPolicyTrafficSignature) *ProtectionPolicyProtectionPolicyTrafficSignature {
+		return &v
+	}).(ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput)
+}
+
+// Traffic signature configuration switch.
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) Switch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignature) *string { return v.Switch }).(pulumi.StringPtrOutput)
+}
+
+// Port ranges checked for the TCP protocol. Multiple ports or port ranges can be entered.
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) TcpCheckPortRanges() ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignature) []ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange {
+		return v.TcpCheckPortRanges
+	}).(ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput)
+}
+
+// Start offset of the signature in the packet payload under the TCP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) TcpTrafficSignatureOffset() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignature) *int { return v.TcpTrafficSignatureOffset }).(pulumi.IntPtrOutput)
+}
+
+// Traffic signature keys.
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) TrafficSignatureKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignature) []string { return v.TrafficSignatureKeys }).(pulumi.StringArrayOutput)
+}
+
+// Port ranges checked for the UDP protocol. Multiple ports or port ranges can be entered.
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) UdpCheckPortRanges() ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignature) []ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange {
+		return v.UdpCheckPortRanges
+	}).(ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput)
+}
+
+// Start offset of the signature in the packet payload under the UDP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureOutput) UdpTrafficSignatureOffset() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignature) *int { return v.UdpTrafficSignatureOffset }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProtectionPolicyProtectionPolicyTrafficSignature)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput() ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) ToProtectionPolicyProtectionPolicyTrafficSignaturePtrOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) Elem() ProtectionPolicyProtectionPolicyTrafficSignatureOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyTrafficSignature) ProtectionPolicyProtectionPolicyTrafficSignature {
+		if v != nil {
+			return *v
+		}
+		var ret ProtectionPolicyProtectionPolicyTrafficSignature
+		return ret
+	}).(ProtectionPolicyProtectionPolicyTrafficSignatureOutput)
+}
+
+// Traffic signature configuration switch.
+func (o ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) Switch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyTrafficSignature) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Switch
+	}).(pulumi.StringPtrOutput)
+}
+
+// Port ranges checked for the TCP protocol. Multiple ports or port ranges can be entered.
+func (o ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) TcpCheckPortRanges() ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyTrafficSignature) []ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange {
+		if v == nil {
+			return nil
+		}
+		return v.TcpCheckPortRanges
+	}).(ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput)
+}
+
+// Start offset of the signature in the packet payload under the TCP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+func (o ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) TcpTrafficSignatureOffset() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyTrafficSignature) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TcpTrafficSignatureOffset
+	}).(pulumi.IntPtrOutput)
+}
+
+// Traffic signature keys.
+func (o ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) TrafficSignatureKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyTrafficSignature) []string {
+		if v == nil {
+			return nil
+		}
+		return v.TrafficSignatureKeys
+	}).(pulumi.StringArrayOutput)
+}
+
+// Port ranges checked for the UDP protocol. Multiple ports or port ranges can be entered.
+func (o ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) UdpCheckPortRanges() ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyTrafficSignature) []ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange {
+		if v == nil {
+			return nil
+		}
+		return v.UdpCheckPortRanges
+	}).(ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput)
+}
+
+// Start offset of the signature in the packet payload under the UDP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+func (o ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput) UdpTrafficSignatureOffset() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProtectionPolicyProtectionPolicyTrafficSignature) *int {
+		if v == nil {
+			return nil
+		}
+		return v.UdpTrafficSignatureOffset
+	}).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort *int `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort *int `pulumi:"toPort"`
+}
+
+// ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeInput is an input type that accepts ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArgs and ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeInput` via:
+//
+//	ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArgs{...}
+type ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput() ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput
+	ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArgs struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort pulumi.IntPtrInput `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort pulumi.IntPtrInput `pulumi:"toPort"`
+}
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArgs) ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput() ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput {
+	return i.ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArgs) ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput)
+}
+
+// ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayInput is an input type that accepts ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArray and ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayInput` via:
+//
+//	ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArray{ ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArgs{...} }
+type ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput() ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput
+	ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArray []ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeInput
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArray) ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput() ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput {
+	return i.ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArray) ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput() ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput {
+	return o
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange) *int { return v.FromPort }).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange) *int { return v.ToPort }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput() ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput) Index(i pulumi.IntInput) ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange {
+		return vs[0].([]ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange)[vs[1].(int)]
+	}).(ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput)
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort *int `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort *int `pulumi:"toPort"`
+}
+
+// ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeInput is an input type that accepts ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArgs and ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeInput` via:
+//
+//	ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArgs{...}
+type ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput() ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput
+	ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArgs struct {
+	// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+	FromPort pulumi.IntPtrInput `pulumi:"fromPort"`
+	// End port. Value range: [1, 65535].
+	ToPort pulumi.IntPtrInput `pulumi:"toPort"`
+}
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArgs) ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput() ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput {
+	return i.ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArgs) ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput)
+}
+
+// ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayInput is an input type that accepts ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArray and ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput values.
+// You can construct a concrete instance of `ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayInput` via:
+//
+//	ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArray{ ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArgs{...} }
+type ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayInput interface {
+	pulumi.Input
+
+	ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput() ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput
+	ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutputWithContext(context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArray []ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeInput
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange)(nil)).Elem()
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArray) ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput() ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput {
+	return i.ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutputWithContext(context.Background())
+}
+
+func (i ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArray) ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput)
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput() ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput {
+	return o
+}
+
+// Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput) FromPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange) *int { return v.FromPort }).(pulumi.IntPtrOutput)
+}
+
+// End port. Value range: [1, 65535].
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput) ToPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange) *int { return v.ToPort }).(pulumi.IntPtrOutput)
+}
+
+type ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput struct{ *pulumi.OutputState }
+
+func (ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange)(nil)).Elem()
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput() ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput) ToProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutputWithContext(ctx context.Context) ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput {
+	return o
+}
+
+func (o ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput) Index(i pulumi.IntInput) ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange {
+		return vs[0].([]ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange)[vs[1].(int)]
+	}).(ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput)
+}
+
+type ProtectionTag struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// ProtectionTagInput is an input type that accepts ProtectionTagArgs and ProtectionTagOutput values.
+// You can construct a concrete instance of `ProtectionTagInput` via:
+//
+//	ProtectionTagArgs{...}
+type ProtectionTagInput interface {
+	pulumi.Input
+
+	ToProtectionTagOutput() ProtectionTagOutput
+	ToProtectionTagOutputWithContext(context.Context) ProtectionTagOutput
+}
+
+type ProtectionTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (ProtectionTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionTag)(nil)).Elem()
+}
+
+func (i ProtectionTagArgs) ToProtectionTagOutput() ProtectionTagOutput {
+	return i.ToProtectionTagOutputWithContext(context.Background())
+}
+
+func (i ProtectionTagArgs) ToProtectionTagOutputWithContext(ctx context.Context) ProtectionTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionTagOutput)
+}
+
+// ProtectionTagArrayInput is an input type that accepts ProtectionTagArray and ProtectionTagArrayOutput values.
+// You can construct a concrete instance of `ProtectionTagArrayInput` via:
+//
+//	ProtectionTagArray{ ProtectionTagArgs{...} }
+type ProtectionTagArrayInput interface {
+	pulumi.Input
+
+	ToProtectionTagArrayOutput() ProtectionTagArrayOutput
+	ToProtectionTagArrayOutputWithContext(context.Context) ProtectionTagArrayOutput
+}
+
+type ProtectionTagArray []ProtectionTagInput
+
+func (ProtectionTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionTag)(nil)).Elem()
+}
+
+func (i ProtectionTagArray) ToProtectionTagArrayOutput() ProtectionTagArrayOutput {
+	return i.ToProtectionTagArrayOutputWithContext(context.Background())
+}
+
+func (i ProtectionTagArray) ToProtectionTagArrayOutputWithContext(ctx context.Context) ProtectionTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProtectionTagArrayOutput)
+}
+
+type ProtectionTagOutput struct{ *pulumi.OutputState }
+
+func (ProtectionTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProtectionTag)(nil)).Elem()
+}
+
+func (o ProtectionTagOutput) ToProtectionTagOutput() ProtectionTagOutput {
+	return o
+}
+
+func (o ProtectionTagOutput) ToProtectionTagOutputWithContext(ctx context.Context) ProtectionTagOutput {
+	return o
+}
+
+// Tag key.
+func (o ProtectionTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v ProtectionTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o ProtectionTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v ProtectionTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type ProtectionTagArrayOutput struct{ *pulumi.OutputState }
+
+func (ProtectionTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ProtectionTag)(nil)).Elem()
+}
+
+func (o ProtectionTagArrayOutput) ToProtectionTagArrayOutput() ProtectionTagArrayOutput {
+	return o
+}
+
+func (o ProtectionTagArrayOutput) ToProtectionTagArrayOutputWithContext(ctx context.Context) ProtectionTagArrayOutput {
+	return o
+}
+
+func (o ProtectionTagArrayOutput) Index(i pulumi.IntInput) ProtectionTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProtectionTag {
+		return vs[0].([]ProtectionTag)[vs[1].(int)]
+	}).(ProtectionTagOutput)
+}
+
 type GetBasicDeviceStatusClbData struct {
 	// Properties name.
 	Key string `pulumi:"key"`
@@ -5539,6 +9730,60 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PacketFilterConfigPacketFilterConfigPtrInput)(nil)).Elem(), PacketFilterConfigPacketFilterConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PortAclConfigAclConfigInput)(nil)).Elem(), PortAclConfigAclConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PortAclConfigAclConfigPtrInput)(nil)).Elem(), PortAclConfigAclConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyConnectionProtectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyConnectionProtectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyDefaultProtectionInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyDefaultProtectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyDefaultProtectionPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyDefaultProtectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyGeoBlockingInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyGeoBlockingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyGeoBlockingPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyGeoBlockingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyIpAclRulesInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyIpAclRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyIpAclRulesPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyIpAclRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyIpAclRulesRuleInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyIpAclRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyIpAclRulesRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPortAclRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPortAclRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPortAclRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPortAclRulesRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyProtocolBlockingInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyProtocolBlockingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyProtocolBlockingPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyProtocolBlockingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesInput)(nil)).Elem(), ProtectionPolicyProtectionPolicySpeedLimitRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesPtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicySpeedLimitRulesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesRuleInput)(nil)).Elem(), ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayInput)(nil)).Elem(), ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeInput)(nil)).Elem(), ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayInput)(nil)).Elem(), ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignatureInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyTrafficSignatureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignaturePtrInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyTrafficSignatureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayInput)(nil)).Elem(), ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionTagInput)(nil)).Elem(), ProtectionTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProtectionTagArrayInput)(nil)).Elem(), ProtectionTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBasicDeviceStatusClbDataInput)(nil)).Elem(), GetBasicDeviceStatusClbDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBasicDeviceStatusClbDataArrayInput)(nil)).Elem(), GetBasicDeviceStatusClbDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBasicDeviceStatusDataInput)(nil)).Elem(), GetBasicDeviceStatusDataArgs{})
@@ -5611,6 +9856,60 @@ func init() {
 	pulumi.RegisterOutputType(PacketFilterConfigPacketFilterConfigPtrOutput{})
 	pulumi.RegisterOutputType(PortAclConfigAclConfigOutput{})
 	pulumi.RegisterOutputType(PortAclConfigAclConfigPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyConnectionProtectionOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyConnectionProtectionPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyDefaultProtectionOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyDefaultProtectionPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyGeoBlockingOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyGeoBlockingPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyIpAclRulesOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyIpAclRulesPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyIpAclRulesRuleOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyIpAclRulesRuleArrayOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArrayOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangePtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArrayOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangePtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangePtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPortAclRulesOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPortAclRulesPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPortAclRulesRuleOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPortAclRulesRuleArrayOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangePtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangePtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyProtocolBlockingOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyProtocolBlockingPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicySpeedLimitRulesOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicySpeedLimitRulesPtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArrayOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArrayOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyTrafficSignatureOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyTrafficSignaturePtrOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArrayOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeOutput{})
+	pulumi.RegisterOutputType(ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArrayOutput{})
+	pulumi.RegisterOutputType(ProtectionTagOutput{})
+	pulumi.RegisterOutputType(ProtectionTagArrayOutput{})
 	pulumi.RegisterOutputType(GetBasicDeviceStatusClbDataOutput{})
 	pulumi.RegisterOutputType(GetBasicDeviceStatusClbDataArrayOutput{})
 	pulumi.RegisterOutputType(GetBasicDeviceStatusDataOutput{})

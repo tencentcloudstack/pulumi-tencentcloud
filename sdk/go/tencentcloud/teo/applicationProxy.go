@@ -12,10 +12,72 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a teo application proxy
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/teo"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := teo.NewApplicationProxy(ctx, "example", &teo.ApplicationProxyArgs{
+//				AccelerateType:     pulumi.Int(0),
+//				PlatType:           pulumi.String("domain"),
+//				ProxyName:          pulumi.String("test"),
+//				ProxyType:          pulumi.String("instance"),
+//				SecurityType:       pulumi.Int(1),
+//				SessionPersistTime: pulumi.Int(0),
+//				Status:             pulumi.String("online"),
+//				ZoneId:             pulumi.String("zone-2o0l8g7zisgt"),
+//				Ipv6: &teo.ApplicationProxyIpv6Args{
+//					Switch: pulumi.String("off"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [CreateApplicationProxy](https://www.tencentcloud.com/document/api/1145/50985)
+//   - [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+//   - [DescribeZones](https://www.tencentcloud.com/document/api/1145/50481)
+//
+// * Read: [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+// * Update:
+//   - [ModifyApplicationProxy](https://www.tencentcloud.com/document/api/1145/50980)
+//   - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+//
+// * Delete:
+//   - [DeleteApplicationProxy](https://www.tencentcloud.com/document/api/1145/50983)
+//   - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+//
+// ## Import
+//
+// teo applicationProxy can be imported using the zoneId#proxyId, e.g.
+// ```sh
+// $ pulumi import tencentcloud:Teo/applicationProxy:ApplicationProxy example zone-2983wizgxqvm#proxy-6972528a-373a-11ed-afca-52540044a456
+// ```
 type ApplicationProxy struct {
 	pulumi.CustomResourceState
 
-	// - `0`: Disable acceleration.- `1`: Enable acceleration.
+	// `0`: Disable acceleration.- `1`: Enable acceleration.
 	AccelerateType pulumi.IntOutput `pulumi:"accelerateType"`
 	// Acceleration area. Valid values: `mainland`, `overseas`.
 	Area pulumi.StringOutput `pulumi:"area"`
@@ -35,7 +97,7 @@ type ApplicationProxy struct {
 	ProxyType pulumi.StringOutput `pulumi:"proxyType"`
 	// Scheduling information.
 	ScheduleValues pulumi.StringArrayOutput `pulumi:"scheduleValues"`
-	// - `0`: Disable security protection.- `1`: Enable security protection.
+	// `0`: Disable security protection.- `1`: Enable security protection.
 	SecurityType pulumi.IntOutput `pulumi:"securityType"`
 	// Session persistence duration. Value range: 30-3600 (in seconds), default value is 600.
 	SessionPersistTime pulumi.IntOutput `pulumi:"sessionPersistTime"`
@@ -92,7 +154,7 @@ func GetApplicationProxy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ApplicationProxy resources.
 type applicationProxyState struct {
-	// - `0`: Disable acceleration.- `1`: Enable acceleration.
+	// `0`: Disable acceleration.- `1`: Enable acceleration.
 	AccelerateType *int `pulumi:"accelerateType"`
 	// Acceleration area. Valid values: `mainland`, `overseas`.
 	Area *string `pulumi:"area"`
@@ -112,7 +174,7 @@ type applicationProxyState struct {
 	ProxyType *string `pulumi:"proxyType"`
 	// Scheduling information.
 	ScheduleValues []string `pulumi:"scheduleValues"`
-	// - `0`: Disable security protection.- `1`: Enable security protection.
+	// `0`: Disable security protection.- `1`: Enable security protection.
 	SecurityType *int `pulumi:"securityType"`
 	// Session persistence duration. Value range: 30-3600 (in seconds), default value is 600.
 	SessionPersistTime *int `pulumi:"sessionPersistTime"`
@@ -125,7 +187,7 @@ type applicationProxyState struct {
 }
 
 type ApplicationProxyState struct {
-	// - `0`: Disable acceleration.- `1`: Enable acceleration.
+	// `0`: Disable acceleration.- `1`: Enable acceleration.
 	AccelerateType pulumi.IntPtrInput
 	// Acceleration area. Valid values: `mainland`, `overseas`.
 	Area pulumi.StringPtrInput
@@ -145,7 +207,7 @@ type ApplicationProxyState struct {
 	ProxyType pulumi.StringPtrInput
 	// Scheduling information.
 	ScheduleValues pulumi.StringArrayInput
-	// - `0`: Disable security protection.- `1`: Enable security protection.
+	// `0`: Disable security protection.- `1`: Enable security protection.
 	SecurityType pulumi.IntPtrInput
 	// Session persistence duration. Value range: 30-3600 (in seconds), default value is 600.
 	SessionPersistTime pulumi.IntPtrInput
@@ -162,7 +224,7 @@ func (ApplicationProxyState) ElementType() reflect.Type {
 }
 
 type applicationProxyArgs struct {
-	// - `0`: Disable acceleration.- `1`: Enable acceleration.
+	// `0`: Disable acceleration.- `1`: Enable acceleration.
 	AccelerateType int `pulumi:"accelerateType"`
 	// IPv6 access configuration.
 	Ipv6 *ApplicationProxyIpv6 `pulumi:"ipv6"`
@@ -172,7 +234,7 @@ type applicationProxyArgs struct {
 	ProxyName string `pulumi:"proxyName"`
 	// Layer 4 proxy mode. Valid values:- `hostname`: subdomain mode.- `instance`: instance mode.
 	ProxyType *string `pulumi:"proxyType"`
-	// - `0`: Disable security protection.- `1`: Enable security protection.
+	// `0`: Disable security protection.- `1`: Enable security protection.
 	SecurityType int `pulumi:"securityType"`
 	// Session persistence duration. Value range: 30-3600 (in seconds), default value is 600.
 	SessionPersistTime *int `pulumi:"sessionPersistTime"`
@@ -184,7 +246,7 @@ type applicationProxyArgs struct {
 
 // The set of arguments for constructing a ApplicationProxy resource.
 type ApplicationProxyArgs struct {
-	// - `0`: Disable acceleration.- `1`: Enable acceleration.
+	// `0`: Disable acceleration.- `1`: Enable acceleration.
 	AccelerateType pulumi.IntInput
 	// IPv6 access configuration.
 	Ipv6 ApplicationProxyIpv6PtrInput
@@ -194,7 +256,7 @@ type ApplicationProxyArgs struct {
 	ProxyName pulumi.StringInput
 	// Layer 4 proxy mode. Valid values:- `hostname`: subdomain mode.- `instance`: instance mode.
 	ProxyType pulumi.StringPtrInput
-	// - `0`: Disable security protection.- `1`: Enable security protection.
+	// `0`: Disable security protection.- `1`: Enable security protection.
 	SecurityType pulumi.IntInput
 	// Session persistence duration. Value range: 30-3600 (in seconds), default value is 600.
 	SessionPersistTime pulumi.IntPtrInput
@@ -291,7 +353,7 @@ func (o ApplicationProxyOutput) ToApplicationProxyOutputWithContext(ctx context.
 	return o
 }
 
-// - `0`: Disable acceleration.- `1`: Enable acceleration.
+// `0`: Disable acceleration.- `1`: Enable acceleration.
 func (o ApplicationProxyOutput) AccelerateType() pulumi.IntOutput {
 	return o.ApplyT(func(v *ApplicationProxy) pulumi.IntOutput { return v.AccelerateType }).(pulumi.IntOutput)
 }
@@ -341,7 +403,7 @@ func (o ApplicationProxyOutput) ScheduleValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ApplicationProxy) pulumi.StringArrayOutput { return v.ScheduleValues }).(pulumi.StringArrayOutput)
 }
 
-// - `0`: Disable security protection.- `1`: Enable security protection.
+// `0`: Disable security protection.- `1`: Enable security protection.
 func (o ApplicationProxyOutput) SecurityType() pulumi.IntOutput {
 	return o.ApplyT(func(v *ApplicationProxy) pulumi.IntOutput { return v.SecurityType }).(pulumi.IntOutput)
 }

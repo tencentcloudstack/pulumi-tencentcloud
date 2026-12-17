@@ -15,6 +15,35 @@ else:
     pass
 
 __all__ = [
+    'GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationResult',
+    'GetSandboxInstancesInstanceSetComputerConfigurationResult',
+    'GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationResult',
+    'GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigResult',
+    'GetSandboxInstancesInstanceSetCustomConfigurationEnvResult',
+    'GetSandboxInstancesInstanceSetCustomConfigurationPortResult',
+    'GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetResult',
+    'GetSandboxInstancesInstanceSetCustomConfigurationProbeResult',
+    'GetSandboxInstancesInstanceSetCustomConfigurationResourcesResult',
+    'GetSandboxInstancesInstanceSetCustomConfigurationResult',
+    'GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesResult',
+    'GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextResult',
+    'GetSandboxInstancesInstanceSetMetadataResult',
+    'GetSandboxInstancesInstanceSetMountOptionResult',
+    'GetSandboxInstancesInstanceSetResult',
+    'SandboxInstanceComputerConfiguration',
+    'SandboxInstanceComputerConfigurationOsWorldConfiguration',
+    'SandboxInstanceComputerConfigurationWaaConfiguration',
+    'SandboxInstanceCustomConfiguration',
+    'SandboxInstanceCustomConfigurationDnsConfig',
+    'SandboxInstanceCustomConfigurationEnv',
+    'SandboxInstanceCustomConfigurationPort',
+    'SandboxInstanceCustomConfigurationProbe',
+    'SandboxInstanceCustomConfigurationProbeHttpGet',
+    'SandboxInstanceCustomConfigurationResources',
+    'SandboxInstanceCustomConfigurationSecurityContext',
+    'SandboxInstanceCustomConfigurationSecurityContextCapabilities',
+    'SandboxInstanceMetadata',
+    'SandboxInstanceMountOption',
     'SandboxToolComputerConfiguration',
     'SandboxToolComputerConfigurationOsWorldConfiguration',
     'SandboxToolComputerConfigurationWaaConfiguration',
@@ -42,6 +71,736 @@ __all__ = [
     'SandboxToolStorageMountVolumeTemplate',
     'SandboxToolTag',
 ]
+
+@pulumi.output_type
+class SandboxInstanceComputerConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "osWorldConfiguration":
+            suggest = "os_world_configuration"
+        elif key == "waaConfiguration":
+            suggest = "waa_configuration"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxInstanceComputerConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxInstanceComputerConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxInstanceComputerConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 os_world_configuration: Optional['outputs.SandboxInstanceComputerConfigurationOsWorldConfiguration'] = None,
+                 waa_configuration: Optional['outputs.SandboxInstanceComputerConfigurationWaaConfiguration'] = None):
+        """
+        :param 'SandboxInstanceComputerConfigurationOsWorldConfigurationArgs' os_world_configuration: Built-in OSWorld configuration.
+        :param 'SandboxInstanceComputerConfigurationWaaConfigurationArgs' waa_configuration: WAA sandbox configuration.
+        """
+        if os_world_configuration is not None:
+            pulumi.set(__self__, "os_world_configuration", os_world_configuration)
+        if waa_configuration is not None:
+            pulumi.set(__self__, "waa_configuration", waa_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="osWorldConfiguration")
+    def os_world_configuration(self) -> Optional['outputs.SandboxInstanceComputerConfigurationOsWorldConfiguration']:
+        """
+        Built-in OSWorld configuration.
+        """
+        return pulumi.get(self, "os_world_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="waaConfiguration")
+    def waa_configuration(self) -> Optional['outputs.SandboxInstanceComputerConfigurationWaaConfiguration']:
+        """
+        WAA sandbox configuration.
+        """
+        return pulumi.get(self, "waa_configuration")
+
+
+@pulumi.output_type
+class SandboxInstanceComputerConfigurationOsWorldConfiguration(dict):
+    def __init__(__self__, *,
+                 version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str version: Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+        """
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class SandboxInstanceComputerConfigurationWaaConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "imageId":
+            suggest = "image_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxInstanceComputerConfigurationWaaConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxInstanceComputerConfigurationWaaConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxInstanceComputerConfigurationWaaConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 image_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str image_id: Custom WAA image id.
+        """
+        if image_id is not None:
+            pulumi.set(__self__, "image_id", image_id)
+
+    @_builtins.property
+    @pulumi.getter(name="imageId")
+    def image_id(self) -> Optional[_builtins.str]:
+        """
+        Custom WAA image id.
+        """
+        return pulumi.get(self, "image_id")
+
+
+@pulumi.output_type
+class SandboxInstanceCustomConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dnsConfig":
+            suggest = "dns_config"
+        elif key == "imageRegistryType":
+            suggest = "image_registry_type"
+        elif key == "securityContext":
+            suggest = "security_context"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxInstanceCustomConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxInstanceCustomConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxInstanceCustomConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 args: Optional[Sequence[_builtins.str]] = None,
+                 commands: Optional[Sequence[_builtins.str]] = None,
+                 dns_config: Optional['outputs.SandboxInstanceCustomConfigurationDnsConfig'] = None,
+                 envs: Optional[Sequence['outputs.SandboxInstanceCustomConfigurationEnv']] = None,
+                 image: Optional[_builtins.str] = None,
+                 image_registry_type: Optional[_builtins.str] = None,
+                 ports: Optional[Sequence['outputs.SandboxInstanceCustomConfigurationPort']] = None,
+                 probe: Optional['outputs.SandboxInstanceCustomConfigurationProbe'] = None,
+                 resources: Optional['outputs.SandboxInstanceCustomConfigurationResources'] = None,
+                 security_context: Optional['outputs.SandboxInstanceCustomConfigurationSecurityContext'] = None):
+        """
+        :param Sequence[_builtins.str] args: Startup arguments. The order is preserved.
+        :param Sequence[_builtins.str] commands: Startup command.
+        :param 'SandboxInstanceCustomConfigurationDnsConfigArgs' dns_config: Sandbox DNS configuration.
+        :param Sequence['SandboxInstanceCustomConfigurationEnvArgs'] envs: Environment variables.
+        :param _builtins.str image: Image address.
+        :param _builtins.str image_registry_type: Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+        :param Sequence['SandboxInstanceCustomConfigurationPortArgs'] ports: Port configuration.
+        :param 'SandboxInstanceCustomConfigurationProbeArgs' probe: Probe configuration.
+        :param 'SandboxInstanceCustomConfigurationResourcesArgs' resources: Resource configuration.
+        :param 'SandboxInstanceCustomConfigurationSecurityContextArgs' security_context: Sandbox security context.
+        """
+        if args is not None:
+            pulumi.set(__self__, "args", args)
+        if commands is not None:
+            pulumi.set(__self__, "commands", commands)
+        if dns_config is not None:
+            pulumi.set(__self__, "dns_config", dns_config)
+        if envs is not None:
+            pulumi.set(__self__, "envs", envs)
+        if image is not None:
+            pulumi.set(__self__, "image", image)
+        if image_registry_type is not None:
+            pulumi.set(__self__, "image_registry_type", image_registry_type)
+        if ports is not None:
+            pulumi.set(__self__, "ports", ports)
+        if probe is not None:
+            pulumi.set(__self__, "probe", probe)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
+        if security_context is not None:
+            pulumi.set(__self__, "security_context", security_context)
+
+    @_builtins.property
+    @pulumi.getter
+    def args(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Startup arguments. The order is preserved.
+        """
+        return pulumi.get(self, "args")
+
+    @_builtins.property
+    @pulumi.getter
+    def commands(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Startup command.
+        """
+        return pulumi.get(self, "commands")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsConfig")
+    def dns_config(self) -> Optional['outputs.SandboxInstanceCustomConfigurationDnsConfig']:
+        """
+        Sandbox DNS configuration.
+        """
+        return pulumi.get(self, "dns_config")
+
+    @_builtins.property
+    @pulumi.getter
+    def envs(self) -> Optional[Sequence['outputs.SandboxInstanceCustomConfigurationEnv']]:
+        """
+        Environment variables.
+        """
+        return pulumi.get(self, "envs")
+
+    @_builtins.property
+    @pulumi.getter
+    def image(self) -> Optional[_builtins.str]:
+        """
+        Image address.
+        """
+        return pulumi.get(self, "image")
+
+    @_builtins.property
+    @pulumi.getter(name="imageRegistryType")
+    def image_registry_type(self) -> Optional[_builtins.str]:
+        """
+        Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+        """
+        return pulumi.get(self, "image_registry_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> Optional[Sequence['outputs.SandboxInstanceCustomConfigurationPort']]:
+        """
+        Port configuration.
+        """
+        return pulumi.get(self, "ports")
+
+    @_builtins.property
+    @pulumi.getter
+    def probe(self) -> Optional['outputs.SandboxInstanceCustomConfigurationProbe']:
+        """
+        Probe configuration.
+        """
+        return pulumi.get(self, "probe")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> Optional['outputs.SandboxInstanceCustomConfigurationResources']:
+        """
+        Resource configuration.
+        """
+        return pulumi.get(self, "resources")
+
+    @_builtins.property
+    @pulumi.getter(name="securityContext")
+    def security_context(self) -> Optional['outputs.SandboxInstanceCustomConfigurationSecurityContext']:
+        """
+        Sandbox security context.
+        """
+        return pulumi.get(self, "security_context")
+
+
+@pulumi.output_type
+class SandboxInstanceCustomConfigurationDnsConfig(dict):
+    def __init__(__self__, *,
+                 servers: Sequence[_builtins.str],
+                 options: Optional[Sequence[_builtins.str]] = None,
+                 searches: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] servers: DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+        :param Sequence[_builtins.str] options: Options, corresponding to the options of resolv.conf.
+        :param Sequence[_builtins.str] searches: Search domains, corresponding to the `search` directive of resolv.conf.
+        """
+        pulumi.set(__self__, "servers", servers)
+        if options is not None:
+            pulumi.set(__self__, "options", options)
+        if searches is not None:
+            pulumi.set(__self__, "searches", searches)
+
+    @_builtins.property
+    @pulumi.getter
+    def servers(self) -> Sequence[_builtins.str]:
+        """
+        DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+        """
+        return pulumi.get(self, "servers")
+
+    @_builtins.property
+    @pulumi.getter
+    def options(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Options, corresponding to the options of resolv.conf.
+        """
+        return pulumi.get(self, "options")
+
+    @_builtins.property
+    @pulumi.getter
+    def searches(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Search domains, corresponding to the `search` directive of resolv.conf.
+        """
+        return pulumi.get(self, "searches")
+
+
+@pulumi.output_type
+class SandboxInstanceCustomConfigurationEnv(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Environment variable name.
+        :param _builtins.str value: Environment variable value.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Environment variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Environment variable value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class SandboxInstanceCustomConfigurationPort(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 protocol: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Port name.
+        :param _builtins.int port: Port number.
+        :param _builtins.str protocol: Protocol.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Port name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        Port number.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        Protocol.
+        """
+        return pulumi.get(self, "protocol")
+
+
+@pulumi.output_type
+class SandboxInstanceCustomConfigurationProbe(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "failureThreshold":
+            suggest = "failure_threshold"
+        elif key == "httpGet":
+            suggest = "http_get"
+        elif key == "probePeriodMs":
+            suggest = "probe_period_ms"
+        elif key == "probeTimeoutMs":
+            suggest = "probe_timeout_ms"
+        elif key == "readyTimeoutMs":
+            suggest = "ready_timeout_ms"
+        elif key == "successThreshold":
+            suggest = "success_threshold"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxInstanceCustomConfigurationProbe. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxInstanceCustomConfigurationProbe.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxInstanceCustomConfigurationProbe.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 failure_threshold: Optional[_builtins.int] = None,
+                 http_get: Optional['outputs.SandboxInstanceCustomConfigurationProbeHttpGet'] = None,
+                 probe_period_ms: Optional[_builtins.int] = None,
+                 probe_timeout_ms: Optional[_builtins.int] = None,
+                 ready_timeout_ms: Optional[_builtins.int] = None,
+                 success_threshold: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int failure_threshold: Number of consecutive failures required to mark the probe as unhealthy.
+        :param 'SandboxInstanceCustomConfigurationProbeHttpGetArgs' http_get: HTTP GET probe configuration.
+        :param _builtins.int probe_period_ms: Interval in milliseconds between two probes.
+        :param _builtins.int probe_timeout_ms: Timeout in milliseconds of a single probe.
+        :param _builtins.int ready_timeout_ms: Timeout in milliseconds for the probe to become ready.
+        :param _builtins.int success_threshold: Number of consecutive successes required to mark the probe as healthy.
+        """
+        if failure_threshold is not None:
+            pulumi.set(__self__, "failure_threshold", failure_threshold)
+        if http_get is not None:
+            pulumi.set(__self__, "http_get", http_get)
+        if probe_period_ms is not None:
+            pulumi.set(__self__, "probe_period_ms", probe_period_ms)
+        if probe_timeout_ms is not None:
+            pulumi.set(__self__, "probe_timeout_ms", probe_timeout_ms)
+        if ready_timeout_ms is not None:
+            pulumi.set(__self__, "ready_timeout_ms", ready_timeout_ms)
+        if success_threshold is not None:
+            pulumi.set(__self__, "success_threshold", success_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="failureThreshold")
+    def failure_threshold(self) -> Optional[_builtins.int]:
+        """
+        Number of consecutive failures required to mark the probe as unhealthy.
+        """
+        return pulumi.get(self, "failure_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="httpGet")
+    def http_get(self) -> Optional['outputs.SandboxInstanceCustomConfigurationProbeHttpGet']:
+        """
+        HTTP GET probe configuration.
+        """
+        return pulumi.get(self, "http_get")
+
+    @_builtins.property
+    @pulumi.getter(name="probePeriodMs")
+    def probe_period_ms(self) -> Optional[_builtins.int]:
+        """
+        Interval in milliseconds between two probes.
+        """
+        return pulumi.get(self, "probe_period_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="probeTimeoutMs")
+    def probe_timeout_ms(self) -> Optional[_builtins.int]:
+        """
+        Timeout in milliseconds of a single probe.
+        """
+        return pulumi.get(self, "probe_timeout_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="readyTimeoutMs")
+    def ready_timeout_ms(self) -> Optional[_builtins.int]:
+        """
+        Timeout in milliseconds for the probe to become ready.
+        """
+        return pulumi.get(self, "ready_timeout_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="successThreshold")
+    def success_threshold(self) -> Optional[_builtins.int]:
+        """
+        Number of consecutive successes required to mark the probe as healthy.
+        """
+        return pulumi.get(self, "success_threshold")
+
+
+@pulumi.output_type
+class SandboxInstanceCustomConfigurationProbeHttpGet(dict):
+    def __init__(__self__, *,
+                 path: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None,
+                 scheme: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str path: Request path.
+        :param _builtins.int port: Request port.
+        :param _builtins.str scheme: Request scheme.
+        """
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if scheme is not None:
+            pulumi.set(__self__, "scheme", scheme)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> Optional[_builtins.str]:
+        """
+        Request path.
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        Request port.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def scheme(self) -> Optional[_builtins.str]:
+        """
+        Request scheme.
+        """
+        return pulumi.get(self, "scheme")
+
+
+@pulumi.output_type
+class SandboxInstanceCustomConfigurationResources(dict):
+    def __init__(__self__, *,
+                 cpu: Optional[_builtins.str] = None,
+                 memory: Optional[_builtins.str] = None,
+                 storage: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str cpu: Amount of cpu resources.
+        :param _builtins.str memory: Amount of memory resources.
+        :param _builtins.str storage: Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+        """
+        if cpu is not None:
+            pulumi.set(__self__, "cpu", cpu)
+        if memory is not None:
+            pulumi.set(__self__, "memory", memory)
+        if storage is not None:
+            pulumi.set(__self__, "storage", storage)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> Optional[_builtins.str]:
+        """
+        Amount of cpu resources.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter
+    def memory(self) -> Optional[_builtins.str]:
+        """
+        Amount of memory resources.
+        """
+        return pulumi.get(self, "memory")
+
+    @_builtins.property
+    @pulumi.getter
+    def storage(self) -> Optional[_builtins.str]:
+        """
+        Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+        """
+        return pulumi.get(self, "storage")
+
+
+@pulumi.output_type
+class SandboxInstanceCustomConfigurationSecurityContext(dict):
+    def __init__(__self__, *,
+                 capabilities: Optional['outputs.SandboxInstanceCustomConfigurationSecurityContextCapabilities'] = None,
+                 privileged: Optional[_builtins.bool] = None):
+        """
+        :param 'SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs' capabilities: POSIX capabilities that can be added to or removed from the running container.
+        :param _builtins.bool privileged: Whether the sandbox runs in privileged mode. Default value: `true`.
+        """
+        if capabilities is not None:
+            pulumi.set(__self__, "capabilities", capabilities)
+        if privileged is not None:
+            pulumi.set(__self__, "privileged", privileged)
+
+    @_builtins.property
+    @pulumi.getter
+    def capabilities(self) -> Optional['outputs.SandboxInstanceCustomConfigurationSecurityContextCapabilities']:
+        """
+        POSIX capabilities that can be added to or removed from the running container.
+        """
+        return pulumi.get(self, "capabilities")
+
+    @_builtins.property
+    @pulumi.getter
+    def privileged(self) -> Optional[_builtins.bool]:
+        """
+        Whether the sandbox runs in privileged mode. Default value: `true`.
+        """
+        return pulumi.get(self, "privileged")
+
+
+@pulumi.output_type
+class SandboxInstanceCustomConfigurationSecurityContextCapabilities(dict):
+    def __init__(__self__, *,
+                 adds: Optional[Sequence[_builtins.str]] = None,
+                 drops: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] adds: Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+        :param Sequence[_builtins.str] drops: Capabilities to drop. Reference value: `["ALL"]`.
+        """
+        if adds is not None:
+            pulumi.set(__self__, "adds", adds)
+        if drops is not None:
+            pulumi.set(__self__, "drops", drops)
+
+    @_builtins.property
+    @pulumi.getter
+    def adds(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+        """
+        return pulumi.get(self, "adds")
+
+    @_builtins.property
+    @pulumi.getter
+    def drops(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Capabilities to drop. Reference value: `["ALL"]`.
+        """
+        return pulumi.get(self, "drops")
+
+
+@pulumi.output_type
+class SandboxInstanceMetadata(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+        :param _builtins.str value: Metadata value.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Metadata value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class SandboxInstanceMountOption(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "mountPath":
+            suggest = "mount_path"
+        elif key == "readOnly":
+            suggest = "read_only"
+        elif key == "subPath":
+            suggest = "sub_path"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SandboxInstanceMountOption. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SandboxInstanceMountOption.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SandboxInstanceMountOption.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 mount_path: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 read_only: Optional[_builtins.bool] = None,
+                 sub_path: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str mount_path: Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+        :param _builtins.str name: Name of the storage configuration in the sandbox tool.
+        :param _builtins.bool read_only: Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+        :param _builtins.str sub_path: Sub path of the storage mounted into the sandbox instance.
+        """
+        if mount_path is not None:
+            pulumi.set(__self__, "mount_path", mount_path)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if read_only is not None:
+            pulumi.set(__self__, "read_only", read_only)
+        if sub_path is not None:
+            pulumi.set(__self__, "sub_path", sub_path)
+
+    @_builtins.property
+    @pulumi.getter(name="mountPath")
+    def mount_path(self) -> Optional[_builtins.str]:
+        """
+        Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+        """
+        return pulumi.get(self, "mount_path")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Name of the storage configuration in the sandbox tool.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="readOnly")
+    def read_only(self) -> Optional[_builtins.bool]:
+        """
+        Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+        """
+        return pulumi.get(self, "read_only")
+
+    @_builtins.property
+    @pulumi.getter(name="subPath")
+    def sub_path(self) -> Optional[_builtins.str]:
+        """
+        Sub path of the storage mounted into the sandbox instance.
+        """
+        return pulumi.get(self, "sub_path")
+
 
 @pulumi.output_type
 class SandboxToolComputerConfiguration(dict):
@@ -183,7 +942,7 @@ class SandboxToolCustomConfiguration(dict):
                  resources: Optional['outputs.SandboxToolCustomConfigurationResources'] = None,
                  security_context: Optional['outputs.SandboxToolCustomConfigurationSecurityContext'] = None):
         """
-        :param Sequence[_builtins.str] args: Startup arguments.
+        :param Sequence[_builtins.str] args: Startup arguments. The order is preserved.
         :param Sequence[_builtins.str] commands: Startup command.
         :param 'SandboxToolCustomConfigurationDnsConfigArgs' dns_config: Sandbox DNS configuration.
         :param Sequence['SandboxToolCustomConfigurationEnvArgs'] envs: Environment variables.
@@ -219,7 +978,7 @@ class SandboxToolCustomConfiguration(dict):
     @pulumi.getter
     def args(self) -> Optional[Sequence[_builtins.str]]:
         """
-        Startup arguments.
+        Startup arguments. The order is preserved.
         """
         return pulumi.get(self, "args")
 
@@ -1420,5 +2179,781 @@ class SandboxToolTag(dict):
         Tag value.
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetResult(dict):
+    def __init__(__self__, *,
+                 auth_mode: _builtins.str,
+                 computer_configuration: 'outputs.GetSandboxInstancesInstanceSetComputerConfigurationResult',
+                 create_time: _builtins.str,
+                 custom_configuration: 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationResult',
+                 expires_at: _builtins.str,
+                 instance_id: _builtins.str,
+                 metadatas: Sequence['outputs.GetSandboxInstancesInstanceSetMetadataResult'],
+                 mount_options: Sequence['outputs.GetSandboxInstancesInstanceSetMountOptionResult'],
+                 network_mode: _builtins.str,
+                 persistent: _builtins.bool,
+                 status: _builtins.str,
+                 stop_reason: _builtins.str,
+                 timeout_seconds: _builtins.int,
+                 tool_id: _builtins.str,
+                 tool_name: _builtins.str,
+                 update_time: _builtins.str):
+        """
+        :param _builtins.str auth_mode: Sandbox access authentication mode. Valid values: `DEFAULT` (default, i.e. TOKEN authentication), `TOKEN` (Token authentication, all port access requires a TOKEN), `NONE` (no authentication, all port access does not require a TOKEN), `PUBLIC` (public mode, the ENVD management port (49983) access requires a TOKEN while other ports do not). Default value: `DEFAULT`.
+        :param 'GetSandboxInstancesInstanceSetComputerConfigurationArgs' computer_configuration: Sandbox configuration of desktop computer environments.
+        :param _builtins.str create_time: Creation time in ISO 8601 format.
+        :param 'GetSandboxInstancesInstanceSetCustomConfigurationArgs' custom_configuration: Custom configuration of the sandbox instance.
+        :param _builtins.str expires_at: Expiration time in ISO 8601 format. Null means no expiration time.
+        :param _builtins.str instance_id: Unique identifier of the sandbox instance.
+        :param Sequence['GetSandboxInstancesInstanceSetMetadataArgs'] metadatas: Sandbox instance metadata.
+        :param Sequence['GetSandboxInstancesInstanceSetMountOptionArgs'] mount_options: Storage mount options.
+        :param _builtins.str network_mode: Network mode. Valid values: `PUBLIC` (public network access), `SANDBOX` (no network), `INTERNAL_SERVICE` (Tencent Cloud internal public services). It can override the network configuration at the tool level, but it is ineffective if the tool itself does not support VPC networks.
+        :param _builtins.bool persistent: Whether the instance is persistent.
+        :param _builtins.str status: Instance status. Valid values: `STARTING` (starting), `RUNNING` (running), `STOPPING` (stopping), `STOPPED` (stopped), `STOP_FAILED` (stop failed), `FAILED` (failed), `RESIZING` (updating instance specifications).
+        :param _builtins.str stop_reason: Stop reason: `manual` (manual), `timeout` (timeout), `error` (error), `system` (system). It has a value only when the status is `STOPPED`, `STOP_FAILED` or `FAILED`. When the provider fails to stop the instance, the status is `STOP_FAILED` and the reason is `error`.
+        :param _builtins.int timeout_seconds: Timeout in seconds. Null means no timeout is set.
+        :param _builtins.str tool_id: Id of the sandbox tool the instance belongs to.
+        :param _builtins.str tool_name: Name of the sandbox tool the instance belongs to.
+        :param _builtins.str update_time: Last updated time in ISO 8601 format.
+        """
+        pulumi.set(__self__, "auth_mode", auth_mode)
+        pulumi.set(__self__, "computer_configuration", computer_configuration)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "custom_configuration", custom_configuration)
+        pulumi.set(__self__, "expires_at", expires_at)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "metadatas", metadatas)
+        pulumi.set(__self__, "mount_options", mount_options)
+        pulumi.set(__self__, "network_mode", network_mode)
+        pulumi.set(__self__, "persistent", persistent)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "stop_reason", stop_reason)
+        pulumi.set(__self__, "timeout_seconds", timeout_seconds)
+        pulumi.set(__self__, "tool_id", tool_id)
+        pulumi.set(__self__, "tool_name", tool_name)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="authMode")
+    def auth_mode(self) -> _builtins.str:
+        """
+        Sandbox access authentication mode. Valid values: `DEFAULT` (default, i.e. TOKEN authentication), `TOKEN` (Token authentication, all port access requires a TOKEN), `NONE` (no authentication, all port access does not require a TOKEN), `PUBLIC` (public mode, the ENVD management port (49983) access requires a TOKEN while other ports do not). Default value: `DEFAULT`.
+        """
+        return pulumi.get(self, "auth_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="computerConfiguration")
+    def computer_configuration(self) -> 'outputs.GetSandboxInstancesInstanceSetComputerConfigurationResult':
+        """
+        Sandbox configuration of desktop computer environments.
+        """
+        return pulumi.get(self, "computer_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        Creation time in ISO 8601 format.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="customConfiguration")
+    def custom_configuration(self) -> 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationResult':
+        """
+        Custom configuration of the sandbox instance.
+        """
+        return pulumi.get(self, "custom_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="expiresAt")
+    def expires_at(self) -> _builtins.str:
+        """
+        Expiration time in ISO 8601 format. Null means no expiration time.
+        """
+        return pulumi.get(self, "expires_at")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Unique identifier of the sandbox instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def metadatas(self) -> Sequence['outputs.GetSandboxInstancesInstanceSetMetadataResult']:
+        """
+        Sandbox instance metadata.
+        """
+        return pulumi.get(self, "metadatas")
+
+    @_builtins.property
+    @pulumi.getter(name="mountOptions")
+    def mount_options(self) -> Sequence['outputs.GetSandboxInstancesInstanceSetMountOptionResult']:
+        """
+        Storage mount options.
+        """
+        return pulumi.get(self, "mount_options")
+
+    @_builtins.property
+    @pulumi.getter(name="networkMode")
+    def network_mode(self) -> _builtins.str:
+        """
+        Network mode. Valid values: `PUBLIC` (public network access), `SANDBOX` (no network), `INTERNAL_SERVICE` (Tencent Cloud internal public services). It can override the network configuration at the tool level, but it is ineffective if the tool itself does not support VPC networks.
+        """
+        return pulumi.get(self, "network_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def persistent(self) -> _builtins.bool:
+        """
+        Whether the instance is persistent.
+        """
+        return pulumi.get(self, "persistent")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Instance status. Valid values: `STARTING` (starting), `RUNNING` (running), `STOPPING` (stopping), `STOPPED` (stopped), `STOP_FAILED` (stop failed), `FAILED` (failed), `RESIZING` (updating instance specifications).
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="stopReason")
+    def stop_reason(self) -> _builtins.str:
+        """
+        Stop reason: `manual` (manual), `timeout` (timeout), `error` (error), `system` (system). It has a value only when the status is `STOPPED`, `STOP_FAILED` or `FAILED`. When the provider fails to stop the instance, the status is `STOP_FAILED` and the reason is `error`.
+        """
+        return pulumi.get(self, "stop_reason")
+
+    @_builtins.property
+    @pulumi.getter(name="timeoutSeconds")
+    def timeout_seconds(self) -> _builtins.int:
+        """
+        Timeout in seconds. Null means no timeout is set.
+        """
+        return pulumi.get(self, "timeout_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="toolId")
+    def tool_id(self) -> _builtins.str:
+        """
+        Id of the sandbox tool the instance belongs to.
+        """
+        return pulumi.get(self, "tool_id")
+
+    @_builtins.property
+    @pulumi.getter(name="toolName")
+    def tool_name(self) -> _builtins.str:
+        """
+        Name of the sandbox tool the instance belongs to.
+        """
+        return pulumi.get(self, "tool_name")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        Last updated time in ISO 8601 format.
+        """
+        return pulumi.get(self, "update_time")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetComputerConfigurationResult(dict):
+    def __init__(__self__, *,
+                 os_world_configuration: 'outputs.GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationResult',
+                 waa_configuration: 'outputs.GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationResult'):
+        """
+        :param 'GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationArgs' os_world_configuration: Built-in OSWorld configuration.
+        :param 'GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationArgs' waa_configuration: WAA sandbox tool configuration.
+        """
+        pulumi.set(__self__, "os_world_configuration", os_world_configuration)
+        pulumi.set(__self__, "waa_configuration", waa_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="osWorldConfiguration")
+    def os_world_configuration(self) -> 'outputs.GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationResult':
+        """
+        Built-in OSWorld configuration.
+        """
+        return pulumi.get(self, "os_world_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="waaConfiguration")
+    def waa_configuration(self) -> 'outputs.GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationResult':
+        """
+        WAA sandbox tool configuration.
+        """
+        return pulumi.get(self, "waa_configuration")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationResult(dict):
+    def __init__(__self__, *,
+                 version: _builtins.str):
+        """
+        :param _builtins.str version: Built-in OSWorld version. Valid values: `osworld1` (osworld v1), `osworld2` (osworld v2). Default value: `osworld1`.
+        """
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        Built-in OSWorld version. Valid values: `osworld1` (osworld v1), `osworld2` (osworld v2). Default value: `osworld1`.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationResult(dict):
+    def __init__(__self__, *,
+                 image_id: _builtins.str):
+        """
+        :param _builtins.str image_id: Id of the custom WAA image.
+        """
+        pulumi.set(__self__, "image_id", image_id)
+
+    @_builtins.property
+    @pulumi.getter(name="imageId")
+    def image_id(self) -> _builtins.str:
+        """
+        Id of the custom WAA image.
+        """
+        return pulumi.get(self, "image_id")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetCustomConfigurationResult(dict):
+    def __init__(__self__, *,
+                 args: Sequence[_builtins.str],
+                 commands: Sequence[_builtins.str],
+                 dns_config: 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigResult',
+                 envs: Sequence['outputs.GetSandboxInstancesInstanceSetCustomConfigurationEnvResult'],
+                 image: _builtins.str,
+                 image_digest: _builtins.str,
+                 image_registry_type: _builtins.str,
+                 ports: Sequence['outputs.GetSandboxInstancesInstanceSetCustomConfigurationPortResult'],
+                 probe: 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationProbeResult',
+                 resources: 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationResourcesResult',
+                 security_context: 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextResult'):
+        """
+        :param Sequence[_builtins.str] args: Startup arguments.
+        :param Sequence[_builtins.str] commands: Startup command.
+        :param 'GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigArgs' dns_config: Sandbox DNS configuration.
+        :param Sequence['GetSandboxInstancesInstanceSetCustomConfigurationEnvArgs'] envs: Environment variables.
+        :param _builtins.str image: Image address.
+        :param _builtins.str image_digest: Image digest.
+        :param _builtins.str image_registry_type: Image registry type. Valid values: `enterprise`, `personal`, `custom`. `enterprise`: TCR enterprise container image service; `personal`: CCR personal container image service.
+        :param Sequence['GetSandboxInstancesInstanceSetCustomConfigurationPortArgs'] ports: Port configuration.
+        :param 'GetSandboxInstancesInstanceSetCustomConfigurationProbeArgs' probe: Probe configuration.
+        :param 'GetSandboxInstancesInstanceSetCustomConfigurationResourcesArgs' resources: Resource configuration.
+        :param 'GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextArgs' security_context: Sandbox security context.
+        """
+        pulumi.set(__self__, "args", args)
+        pulumi.set(__self__, "commands", commands)
+        pulumi.set(__self__, "dns_config", dns_config)
+        pulumi.set(__self__, "envs", envs)
+        pulumi.set(__self__, "image", image)
+        pulumi.set(__self__, "image_digest", image_digest)
+        pulumi.set(__self__, "image_registry_type", image_registry_type)
+        pulumi.set(__self__, "ports", ports)
+        pulumi.set(__self__, "probe", probe)
+        pulumi.set(__self__, "resources", resources)
+        pulumi.set(__self__, "security_context", security_context)
+
+    @_builtins.property
+    @pulumi.getter
+    def args(self) -> Sequence[_builtins.str]:
+        """
+        Startup arguments.
+        """
+        return pulumi.get(self, "args")
+
+    @_builtins.property
+    @pulumi.getter
+    def commands(self) -> Sequence[_builtins.str]:
+        """
+        Startup command.
+        """
+        return pulumi.get(self, "commands")
+
+    @_builtins.property
+    @pulumi.getter(name="dnsConfig")
+    def dns_config(self) -> 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigResult':
+        """
+        Sandbox DNS configuration.
+        """
+        return pulumi.get(self, "dns_config")
+
+    @_builtins.property
+    @pulumi.getter
+    def envs(self) -> Sequence['outputs.GetSandboxInstancesInstanceSetCustomConfigurationEnvResult']:
+        """
+        Environment variables.
+        """
+        return pulumi.get(self, "envs")
+
+    @_builtins.property
+    @pulumi.getter
+    def image(self) -> _builtins.str:
+        """
+        Image address.
+        """
+        return pulumi.get(self, "image")
+
+    @_builtins.property
+    @pulumi.getter(name="imageDigest")
+    def image_digest(self) -> _builtins.str:
+        """
+        Image digest.
+        """
+        return pulumi.get(self, "image_digest")
+
+    @_builtins.property
+    @pulumi.getter(name="imageRegistryType")
+    def image_registry_type(self) -> _builtins.str:
+        """
+        Image registry type. Valid values: `enterprise`, `personal`, `custom`. `enterprise`: TCR enterprise container image service; `personal`: CCR personal container image service.
+        """
+        return pulumi.get(self, "image_registry_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> Sequence['outputs.GetSandboxInstancesInstanceSetCustomConfigurationPortResult']:
+        """
+        Port configuration.
+        """
+        return pulumi.get(self, "ports")
+
+    @_builtins.property
+    @pulumi.getter
+    def probe(self) -> 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationProbeResult':
+        """
+        Probe configuration.
+        """
+        return pulumi.get(self, "probe")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationResourcesResult':
+        """
+        Resource configuration.
+        """
+        return pulumi.get(self, "resources")
+
+    @_builtins.property
+    @pulumi.getter(name="securityContext")
+    def security_context(self) -> 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextResult':
+        """
+        Sandbox security context.
+        """
+        return pulumi.get(self, "security_context")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigResult(dict):
+    def __init__(__self__, *,
+                 options: Sequence[_builtins.str],
+                 searches: Sequence[_builtins.str],
+                 servers: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] options: Configuration options, corresponding to the options of resolv.conf.
+        :param Sequence[_builtins.str] searches: Search domains, corresponding to the `search` directive of resolv.conf.
+        :param Sequence[_builtins.str] servers: DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+        """
+        pulumi.set(__self__, "options", options)
+        pulumi.set(__self__, "searches", searches)
+        pulumi.set(__self__, "servers", servers)
+
+    @_builtins.property
+    @pulumi.getter
+    def options(self) -> Sequence[_builtins.str]:
+        """
+        Configuration options, corresponding to the options of resolv.conf.
+        """
+        return pulumi.get(self, "options")
+
+    @_builtins.property
+    @pulumi.getter
+    def searches(self) -> Sequence[_builtins.str]:
+        """
+        Search domains, corresponding to the `search` directive of resolv.conf.
+        """
+        return pulumi.get(self, "searches")
+
+    @_builtins.property
+    @pulumi.getter
+    def servers(self) -> Sequence[_builtins.str]:
+        """
+        DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+        """
+        return pulumi.get(self, "servers")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetCustomConfigurationEnvResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: Name of the storage configuration in the sandbox tool.
+        :param _builtins.str value: Metadata value.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the storage configuration in the sandbox tool.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Metadata value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetCustomConfigurationPortResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 port: _builtins.int,
+                 protocol: _builtins.str):
+        """
+        :param _builtins.str name: Name of the storage configuration in the sandbox tool.
+        :param _builtins.int port: Port number.
+        :param _builtins.str protocol: Protocol.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the storage configuration in the sandbox tool.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Port number.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> _builtins.str:
+        """
+        Protocol.
+        """
+        return pulumi.get(self, "protocol")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetCustomConfigurationProbeResult(dict):
+    def __init__(__self__, *,
+                 failure_threshold: _builtins.int,
+                 http_get: 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetResult',
+                 probe_period_ms: _builtins.int,
+                 probe_timeout_ms: _builtins.int,
+                 ready_timeout_ms: _builtins.int,
+                 success_threshold: _builtins.int):
+        """
+        :param _builtins.int failure_threshold: Failure threshold of the health check.
+        :param 'GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetArgs' http_get: HTTP GET probe configuration.
+        :param _builtins.int probe_period_ms: Interval in milliseconds between two health check probes.
+        :param _builtins.int probe_timeout_ms: Timeout in milliseconds of a single health check probe.
+        :param _builtins.int ready_timeout_ms: Timeout in milliseconds for the health check to become ready.
+        :param _builtins.int success_threshold: Success threshold of the health check.
+        """
+        pulumi.set(__self__, "failure_threshold", failure_threshold)
+        pulumi.set(__self__, "http_get", http_get)
+        pulumi.set(__self__, "probe_period_ms", probe_period_ms)
+        pulumi.set(__self__, "probe_timeout_ms", probe_timeout_ms)
+        pulumi.set(__self__, "ready_timeout_ms", ready_timeout_ms)
+        pulumi.set(__self__, "success_threshold", success_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="failureThreshold")
+    def failure_threshold(self) -> _builtins.int:
+        """
+        Failure threshold of the health check.
+        """
+        return pulumi.get(self, "failure_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="httpGet")
+    def http_get(self) -> 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetResult':
+        """
+        HTTP GET probe configuration.
+        """
+        return pulumi.get(self, "http_get")
+
+    @_builtins.property
+    @pulumi.getter(name="probePeriodMs")
+    def probe_period_ms(self) -> _builtins.int:
+        """
+        Interval in milliseconds between two health check probes.
+        """
+        return pulumi.get(self, "probe_period_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="probeTimeoutMs")
+    def probe_timeout_ms(self) -> _builtins.int:
+        """
+        Timeout in milliseconds of a single health check probe.
+        """
+        return pulumi.get(self, "probe_timeout_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="readyTimeoutMs")
+    def ready_timeout_ms(self) -> _builtins.int:
+        """
+        Timeout in milliseconds for the health check to become ready.
+        """
+        return pulumi.get(self, "ready_timeout_ms")
+
+    @_builtins.property
+    @pulumi.getter(name="successThreshold")
+    def success_threshold(self) -> _builtins.int:
+        """
+        Success threshold of the health check.
+        """
+        return pulumi.get(self, "success_threshold")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetResult(dict):
+    def __init__(__self__, *,
+                 path: _builtins.str,
+                 port: _builtins.int,
+                 scheme: _builtins.str):
+        """
+        :param _builtins.str path: Request path.
+        :param _builtins.int port: Port number.
+        :param _builtins.str scheme: Request scheme.
+        """
+        pulumi.set(__self__, "path", path)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "scheme", scheme)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        """
+        Request path.
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.int:
+        """
+        Port number.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def scheme(self) -> _builtins.str:
+        """
+        Request scheme.
+        """
+        return pulumi.get(self, "scheme")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetCustomConfigurationResourcesResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.str,
+                 memory: _builtins.str,
+                 storage: _builtins.str):
+        """
+        :param _builtins.str cpu: Amount of cpu resources.
+        :param _builtins.str memory: Amount of memory resources.
+        :param _builtins.str storage: Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`. Note: this field may return null, which indicates no valid value.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "memory", memory)
+        pulumi.set(__self__, "storage", storage)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.str:
+        """
+        Amount of cpu resources.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter
+    def memory(self) -> _builtins.str:
+        """
+        Amount of memory resources.
+        """
+        return pulumi.get(self, "memory")
+
+    @_builtins.property
+    @pulumi.getter
+    def storage(self) -> _builtins.str:
+        """
+        Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`. Note: this field may return null, which indicates no valid value.
+        """
+        return pulumi.get(self, "storage")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextResult(dict):
+    def __init__(__self__, *,
+                 capabilities: 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesResult',
+                 privileged: _builtins.bool):
+        """
+        :param 'GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesArgs' capabilities: POSIX capabilities that can be added to or removed from the running container.
+        :param _builtins.bool privileged: Whether privileged mode is enabled. Default value: `true`.
+        """
+        pulumi.set(__self__, "capabilities", capabilities)
+        pulumi.set(__self__, "privileged", privileged)
+
+    @_builtins.property
+    @pulumi.getter
+    def capabilities(self) -> 'outputs.GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesResult':
+        """
+        POSIX capabilities that can be added to or removed from the running container.
+        """
+        return pulumi.get(self, "capabilities")
+
+    @_builtins.property
+    @pulumi.getter
+    def privileged(self) -> _builtins.bool:
+        """
+        Whether privileged mode is enabled. Default value: `true`.
+        """
+        return pulumi.get(self, "privileged")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesResult(dict):
+    def __init__(__self__, *,
+                 adds: Sequence[_builtins.str],
+                 drops: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] adds: Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+        :param Sequence[_builtins.str] drops: Capabilities to drop. Reference value: `["ALL"]`.
+        """
+        pulumi.set(__self__, "adds", adds)
+        pulumi.set(__self__, "drops", drops)
+
+    @_builtins.property
+    @pulumi.getter
+    def adds(self) -> Sequence[_builtins.str]:
+        """
+        Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+        """
+        return pulumi.get(self, "adds")
+
+    @_builtins.property
+    @pulumi.getter
+    def drops(self) -> Sequence[_builtins.str]:
+        """
+        Capabilities to drop. Reference value: `["ALL"]`.
+        """
+        return pulumi.get(self, "drops")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetMetadataResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: Name of the storage configuration in the sandbox tool.
+        :param _builtins.str value: Metadata value.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the storage configuration in the sandbox tool.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Metadata value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetSandboxInstancesInstanceSetMountOptionResult(dict):
+    def __init__(__self__, *,
+                 mount_path: _builtins.str,
+                 name: _builtins.str,
+                 read_only: _builtins.bool,
+                 sub_path: _builtins.str):
+        """
+        :param _builtins.str mount_path: Local mount path of the sandbox instance (optional). By default it inherits the storage configuration of the tool.
+        :param _builtins.str name: Name of the storage configuration in the sandbox tool.
+        :param _builtins.bool read_only: Read and write permission of the sandbox instance storage mount (optional). By default it inherits the storage configuration of the tool.
+        :param _builtins.str sub_path: Sub path of the sandbox instance storage mount (optional).
+        """
+        pulumi.set(__self__, "mount_path", mount_path)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "read_only", read_only)
+        pulumi.set(__self__, "sub_path", sub_path)
+
+    @_builtins.property
+    @pulumi.getter(name="mountPath")
+    def mount_path(self) -> _builtins.str:
+        """
+        Local mount path of the sandbox instance (optional). By default it inherits the storage configuration of the tool.
+        """
+        return pulumi.get(self, "mount_path")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name of the storage configuration in the sandbox tool.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="readOnly")
+    def read_only(self) -> _builtins.bool:
+        """
+        Read and write permission of the sandbox instance storage mount (optional). By default it inherits the storage configuration of the tool.
+        """
+        return pulumi.get(self, "read_only")
+
+    @_builtins.property
+    @pulumi.getter(name="subPath")
+    def sub_path(self) -> _builtins.str:
+        """
+        Sub path of the sandbox instance storage mount (optional).
+        """
+        return pulumi.get(self, "sub_path")
 
 

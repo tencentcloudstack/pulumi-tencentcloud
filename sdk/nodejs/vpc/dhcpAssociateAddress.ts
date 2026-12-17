@@ -4,6 +4,57 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a vpc dhcp associate address
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "subnet-example",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const example = new tencentcloud.vpc.DhcpIp("example", {
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     dhcpIpName: "tf-example",
+ * });
+ * const eip = new tencentcloud.eip.Instance("eip", {name: "example-eip"});
+ * const exampleDhcpAssociateAddress = new tencentcloud.vpc.DhcpAssociateAddress("example", {
+ *     dhcpIpId: example.id,
+ *     addressIp: eip.publicIp,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [AssociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=AssociateDhcpIpWithAddressIp&type=document&lang=en)
+ * * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&type=document&lang=en)
+ * * Delete: [DisassociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=DisassociateDhcpIpWithAddressIp&type=document&lang=en)
+ *
+ * ## Import
+ *
+ * vpc dhcpAssociateAddress can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Vpc/dhcpAssociateAddress:DhcpAssociateAddress dhcp_associate_address dhcp_associate_address_id
+ * ```
+ */
 export class DhcpAssociateAddress extends pulumi.CustomResource {
     /**
      * Get an existing DhcpAssociateAddress resource's state with the given name, ID, and optional extra

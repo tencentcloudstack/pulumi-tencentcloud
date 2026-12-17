@@ -67,6 +67,12 @@ import * as utilities from "../utilities";
  *     },
  * });
  * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [ReplaceCertForLoadBalancers](https://www.tencentcloud.com/document/api/214/33799)
  */
 export class ReplaceCertForLbs extends pulumi.CustomResource {
     /**

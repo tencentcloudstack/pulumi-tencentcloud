@@ -8,6 +8,40 @@ import * as utilities from "../utilities";
 
 /**
  * Use this data source to query detailed information of dcdb instances
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const instances1 = tencentcloud.dcdb.getInstances({
+ *     instanceIds: ["your_dcdb_instance1_id"],
+ *     searchName: "instancename",
+ *     searchKey: "search_key",
+ *     projectIds: [0],
+ *     exclusterType: 0,
+ *     isFilterExcluster: true,
+ *     isFilterVpc: true,
+ *     vpcId: "your_vpc_id",
+ *     subnetId: "your_subnet_id",
+ * });
+ * const instances2 = tencentcloud.dcdb.getInstances({
+ *     instanceIds: ["your_dcdb_instance2_id"],
+ * });
+ * const instances3 = tencentcloud.dcdb.getInstances({
+ *     searchName: "instancename",
+ *     searchKey: "instances3",
+ *     isFilterExcluster: false,
+ *     exclusterType: 2,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
  */
 export function getInstances(args?: GetInstancesArgs, opts?: pulumi.InvokeOptions): Promise<GetInstancesResult> {
     args = args || {};
@@ -103,6 +137,40 @@ export interface GetInstancesResult {
 }
 /**
  * Use this data source to query detailed information of dcdb instances
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const instances1 = tencentcloud.dcdb.getInstances({
+ *     instanceIds: ["your_dcdb_instance1_id"],
+ *     searchName: "instancename",
+ *     searchKey: "search_key",
+ *     projectIds: [0],
+ *     exclusterType: 0,
+ *     isFilterExcluster: true,
+ *     isFilterVpc: true,
+ *     vpcId: "your_vpc_id",
+ *     subnetId: "your_subnet_id",
+ * });
+ * const instances2 = tencentcloud.dcdb.getInstances({
+ *     instanceIds: ["your_dcdb_instance2_id"],
+ * });
+ * const instances3 = tencentcloud.dcdb.getInstances({
+ *     searchName: "instancename",
+ *     searchKey: "instances3",
+ *     isFilterExcluster: false,
+ *     exclusterType: 2,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
  */
 export function getInstancesOutput(args?: GetInstancesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetInstancesResult> {
     args = args || {};

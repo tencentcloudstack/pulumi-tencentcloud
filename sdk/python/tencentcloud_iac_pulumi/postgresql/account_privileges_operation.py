@@ -141,7 +141,40 @@ class AccountPrivilegesOperation(pulumi.CustomResource):
                  user_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a AccountPrivilegesOperation resource with the given unique name, props, and options.
+        Provides a resource to modify the privileges of a PostgreSQL account (one-time operation)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.postgresql.AccountPrivilegesOperation("example",
+            db_instance_id="postgres-4wdeb0zv",
+            user_name="tf_example",
+            modify_privilege_sets=[{
+                "modify_type": "grantObject",
+                "database_privilege": {
+                    "object": {
+                        "object_type": "table",
+                        "object_name": "tf_table",
+                        "database_name": "tf_db",
+                        "schema_name": "public",
+                    },
+                    "privilege_sets": [
+                        "SELECT",
+                        "INSERT",
+                    ],
+                },
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/409/78816)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -156,7 +189,40 @@ class AccountPrivilegesOperation(pulumi.CustomResource):
                  args: AccountPrivilegesOperationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a AccountPrivilegesOperation resource with the given unique name, props, and options.
+        Provides a resource to modify the privileges of a PostgreSQL account (one-time operation)
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.postgresql.AccountPrivilegesOperation("example",
+            db_instance_id="postgres-4wdeb0zv",
+            user_name="tf_example",
+            modify_privilege_sets=[{
+                "modify_type": "grantObject",
+                "database_privilege": {
+                    "object": {
+                        "object_type": "table",
+                        "object_name": "tf_table",
+                        "database_name": "tf_db",
+                        "schema_name": "public",
+                    },
+                    "privilege_sets": [
+                        "SELECT",
+                        "INSERT",
+                    ],
+                },
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/409/78816)
+
 
         :param str resource_name: The name of the resource.
         :param AccountPrivilegesOperationArgs args: The arguments to use to populate this resource's properties.

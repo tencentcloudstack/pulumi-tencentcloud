@@ -77,6 +77,8 @@ __all__ = [
     'FunctionRuleFunctionRuleConditionRuleConditionArgsDict',
     'FunctionRuntimeEnvironmentEnvironmentVariableArgs',
     'FunctionRuntimeEnvironmentEnvironmentVariableArgsDict',
+    'GetAvailableOriginAclFamilyFilterArgs',
+    'GetAvailableOriginAclFamilyFilterArgsDict',
     'GetBillingDataFilterArgs',
     'GetBillingDataFilterArgsDict',
     'GetConfigGroupVersionsFilterArgs',
@@ -2803,6 +2805,30 @@ __all__ = [
     'SecurityPolicyConfigSecurityPolicyBotManagementBrowserImpersonationDetectionActionClientBehaviorDetectionChallengeTimeoutActionRedirectActionParametersArgsDict',
     'SecurityPolicyConfigSecurityPolicyBotManagementBrowserImpersonationDetectionArgs',
     'SecurityPolicyConfigSecurityPolicyBotManagementBrowserImpersonationDetectionArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgsDict',
     'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgs',
     'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgsDict',
     'SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileArgs',
@@ -3011,6 +3037,24 @@ __all__ = [
     'SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgsDict',
     'SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionArgs',
     'SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionArgsDict',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesArgs',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesArgsDict',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataArgs',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataArgsDict',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetailArgs',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetailArgsDict',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionArgs',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionArgsDict',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParametersArgs',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParametersArgsDict',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionArgs',
+    'SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionArgsDict',
     'SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs',
     'SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgsDict',
     'SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs',
@@ -3027,6 +3071,8 @@ __all__ = [
     'SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgsDict',
     'SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs',
     'SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgsDict',
+    'SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgs',
+    'SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgsDict',
     'SharedCnameIpsslSettingArgs',
     'SharedCnameIpsslSettingArgsDict',
     'WebSecurityTemplateSecurityPolicyArgs',
@@ -3796,7 +3842,7 @@ class AccelerationDomainOriginInfoPrivateParameterArgs:
 class ApplicationProxyIpv6ArgsDict(TypedDict):
     switch: pulumi.Input[_builtins.str]
     """
-    - `on`: Enable.- `off`: Disable.
+    `on`: Enable.- `off`: Disable.
     """
 
 @pulumi.input_type
@@ -3804,7 +3850,7 @@ class ApplicationProxyIpv6Args:
     def __init__(__self__, *,
                  switch: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] switch: - `on`: Enable.- `off`: Disable.
+        :param pulumi.Input[_builtins.str] switch: `on`: Enable.- `off`: Disable.
         """
         pulumi.set(__self__, "switch", switch)
 
@@ -3812,7 +3858,7 @@ class ApplicationProxyIpv6Args:
     @pulumi.getter
     def switch(self) -> pulumi.Input[_builtins.str]:
         """
-        - `on`: Enable.- `off`: Disable.
+        `on`: Enable.- `off`: Disable.
         """
         return pulumi.get(self, "switch")
 
@@ -94869,7 +94915,7 @@ class SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimit
     """
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Rule description. Output-only.
+    Rule description.
     """
     rule_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -94891,7 +94937,7 @@ class SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimit
         """
         :param pulumi.Input[_builtins.str] action: Action. Valid values: `skip`, `scan`. Output-only.
         :param pulumi.Input[Sequence[pulumi.Input['SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitRuleConditionArgs']]] conditions: Rule conditions. Output-only.
-        :param pulumi.Input[_builtins.str] description: Rule description. Output-only.
+        :param pulumi.Input[_builtins.str] description: Rule description.
         :param pulumi.Input[_builtins.int] rule_id: Rule ID. Output-only.
         :param pulumi.Input[_builtins.str] rule_name: Rule name. Output-only.
         """
@@ -94934,7 +94980,7 @@ class SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimit
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule description. Output-only.
+        Rule description.
         """
         return pulumi.get(self, "description")
 
@@ -97892,6 +97938,10 @@ class SecurityPolicyConfigSecurityPolicyArgsDict(TypedDict):
     """
     Rate limiting rule configuration.
     """
+    security_headers_to_origin: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgsDict']]]
+    """
+    Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+    """
 
 @pulumi.input_type
 class SecurityPolicyConfigSecurityPolicyArgs:
@@ -97903,7 +97953,8 @@ class SecurityPolicyConfigSecurityPolicyArgs:
                  exception_rules: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyExceptionRulesArgs']] = None,
                  http_ddos_protection: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionArgs']] = None,
                  managed_rules: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesArgs']] = None,
-                 rate_limiting_rules: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs']] = None):
+                 rate_limiting_rules: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs']] = None,
+                 security_headers_to_origin: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgs']] = None):
         """
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementArgs'] bot_management: Bot management configuration.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementLiteArgs'] bot_management_lite: Basic Bot management configuration.
@@ -97913,6 +97964,7 @@ class SecurityPolicyConfigSecurityPolicyArgs:
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionArgs'] http_ddos_protection: HTTP DDOS protection configuration.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesArgs'] managed_rules: Managed rule configuration.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs'] rate_limiting_rules: Rate limiting rule configuration.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgs'] security_headers_to_origin: Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
         """
         if bot_management is not None:
             pulumi.set(__self__, "bot_management", bot_management)
@@ -97930,6 +97982,8 @@ class SecurityPolicyConfigSecurityPolicyArgs:
             pulumi.set(__self__, "managed_rules", managed_rules)
         if rate_limiting_rules is not None:
             pulumi.set(__self__, "rate_limiting_rules", rate_limiting_rules)
+        if security_headers_to_origin is not None:
+            pulumi.set(__self__, "security_headers_to_origin", security_headers_to_origin)
 
     @_builtins.property
     @pulumi.getter(name="botManagement")
@@ -98026,6 +98080,18 @@ class SecurityPolicyConfigSecurityPolicyArgs:
     @rate_limiting_rules.setter
     def rate_limiting_rules(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs']]):
         pulumi.set(self, "rate_limiting_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityHeadersToOrigin")
+    def security_headers_to_origin(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgs']]:
+        """
+        Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+        """
+        return pulumi.get(self, "security_headers_to_origin")
+
+    @security_headers_to_origin.setter
+    def security_headers_to_origin(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgs']]):
+        pulumi.set(self, "security_headers_to_origin", value)
 
 
 class SecurityPolicyConfigSecurityPolicyBotManagementArgsDict(TypedDict):
@@ -107285,6 +107351,10 @@ class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgsDi
     """
     Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
     """
+    account_protection_settings: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgsDict']]]
+    """
+    Account protection configuration.
+    """
     attester_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Client authentication method ID.
@@ -107312,6 +107382,7 @@ class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgs:
                  condition: pulumi.Input[_builtins.str],
                  enabled: pulumi.Input[_builtins.str],
                  name: pulumi.Input[_builtins.str],
+                 account_protection_settings: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs']] = None,
                  attester_id: pulumi.Input[Optional[_builtins.str]] = None,
                  device_profiles: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileArgs']]]] = None,
                  id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -107321,6 +107392,7 @@ class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgs:
         :param pulumi.Input[_builtins.str] condition: Rule condition in expression syntax.
         :param pulumi.Input[_builtins.str] enabled: Whether the rule is enabled. Valid values: `on`, `off`.
         :param pulumi.Input[_builtins.str] name: Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs'] account_protection_settings: Account protection configuration.
         :param pulumi.Input[_builtins.str] attester_id: Client authentication method ID.
         :param pulumi.Input[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileArgs']]] device_profiles: Client device configurations. One profile per client type.
         :param pulumi.Input[_builtins.str] id: Rule ID.
@@ -107330,6 +107402,8 @@ class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgs:
         pulumi.set(__self__, "condition", condition)
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "name", name)
+        if account_protection_settings is not None:
+            pulumi.set(__self__, "account_protection_settings", account_protection_settings)
         if attester_id is not None:
             pulumi.set(__self__, "attester_id", attester_id)
         if device_profiles is not None:
@@ -107376,6 +107450,18 @@ class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accountProtectionSettings")
+    def account_protection_settings(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs']]:
+        """
+        Account protection configuration.
+        """
+        return pulumi.get(self, "account_protection_settings")
+
+    @account_protection_settings.setter
+    def account_protection_settings(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs']]):
+        pulumi.set(self, "account_protection_settings", value)
 
     @_builtins.property
     @pulumi.getter(name="attesterId")
@@ -107436,6 +107522,950 @@ class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgs:
     @priority.setter
     def priority(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "priority", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgsDict(TypedDict):
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether the account protection feature is enabled. Valid values: `on`, `off`. Defaults to `off`.
+    """
+    request_purpose: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The request purpose, used to identify the business operation scenario of the request, e.g. `ACCOUNT.LOGIN`, `ACCOUNT.REGISTER`, `PAYMENT.MAKE_PAYMENT`.
+    """
+    user_id_source: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. `http.request.cookies["key"]`, `http.request.headers["key"]`, `http.request.uri.args["key"]`.
+    """
+    user_risk_profile: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgsDict']]]
+    """
+    User risk level configuration.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.str]] = None,
+                 request_purpose: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_id_source: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_risk_profile: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] enabled: Whether the account protection feature is enabled. Valid values: `on`, `off`. Defaults to `off`.
+        :param pulumi.Input[_builtins.str] request_purpose: The request purpose, used to identify the business operation scenario of the request, e.g. `ACCOUNT.LOGIN`, `ACCOUNT.REGISTER`, `PAYMENT.MAKE_PAYMENT`.
+        :param pulumi.Input[_builtins.str] user_id_source: The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. `http.request.cookies["key"]`, `http.request.headers["key"]`, `http.request.uri.args["key"]`.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs'] user_risk_profile: User risk level configuration.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if request_purpose is not None:
+            pulumi.set(__self__, "request_purpose", request_purpose)
+        if user_id_source is not None:
+            pulumi.set(__self__, "user_id_source", user_id_source)
+        if user_risk_profile is not None:
+            pulumi.set(__self__, "user_risk_profile", user_risk_profile)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether the account protection feature is enabled. Valid values: `on`, `off`. Defaults to `off`.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="requestPurpose")
+    def request_purpose(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The request purpose, used to identify the business operation scenario of the request, e.g. `ACCOUNT.LOGIN`, `ACCOUNT.REGISTER`, `PAYMENT.MAKE_PAYMENT`.
+        """
+        return pulumi.get(self, "request_purpose")
+
+    @request_purpose.setter
+    def request_purpose(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "request_purpose", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userIdSource")
+    def user_id_source(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. `http.request.cookies["key"]`, `http.request.headers["key"]`, `http.request.uri.args["key"]`.
+        """
+        return pulumi.get(self, "user_id_source")
+
+    @user_id_source.setter
+    def user_id_source(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_id_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userRiskProfile")
+    def user_risk_profile(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs']]:
+        """
+        User risk level configuration.
+        """
+        return pulumi.get(self, "user_risk_profile")
+
+    @user_risk_profile.setter
+    def user_risk_profile(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs']]):
+        pulumi.set(self, "user_risk_profile", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgsDict(TypedDict):
+    high_risk_min_score: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.
+    """
+    high_risk_request_action: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgsDict']]]
+    """
+    The handling action for high-risk requests. Defaults to `Monitor`.
+    """
+    medium_risk_min_score: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.
+    """
+    medium_risk_request_action: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgsDict']]]
+    """
+    The handling action for medium-risk requests. Defaults to `Monitor`.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs:
+    def __init__(__self__, *,
+                 high_risk_min_score: pulumi.Input[Optional[_builtins.int]] = None,
+                 high_risk_request_action: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs']] = None,
+                 medium_risk_min_score: pulumi.Input[Optional[_builtins.int]] = None,
+                 medium_risk_request_action: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.int] high_risk_min_score: The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs'] high_risk_request_action: The handling action for high-risk requests. Defaults to `Monitor`.
+        :param pulumi.Input[_builtins.int] medium_risk_min_score: The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs'] medium_risk_request_action: The handling action for medium-risk requests. Defaults to `Monitor`.
+        """
+        if high_risk_min_score is not None:
+            pulumi.set(__self__, "high_risk_min_score", high_risk_min_score)
+        if high_risk_request_action is not None:
+            pulumi.set(__self__, "high_risk_request_action", high_risk_request_action)
+        if medium_risk_min_score is not None:
+            pulumi.set(__self__, "medium_risk_min_score", medium_risk_min_score)
+        if medium_risk_request_action is not None:
+            pulumi.set(__self__, "medium_risk_request_action", medium_risk_request_action)
+
+    @_builtins.property
+    @pulumi.getter(name="highRiskMinScore")
+    def high_risk_min_score(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.
+        """
+        return pulumi.get(self, "high_risk_min_score")
+
+    @high_risk_min_score.setter
+    def high_risk_min_score(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "high_risk_min_score", value)
+
+    @_builtins.property
+    @pulumi.getter(name="highRiskRequestAction")
+    def high_risk_request_action(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs']]:
+        """
+        The handling action for high-risk requests. Defaults to `Monitor`.
+        """
+        return pulumi.get(self, "high_risk_request_action")
+
+    @high_risk_request_action.setter
+    def high_risk_request_action(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs']]):
+        pulumi.set(self, "high_risk_request_action", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mediumRiskMinScore")
+    def medium_risk_min_score(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.
+        """
+        return pulumi.get(self, "medium_risk_min_score")
+
+    @medium_risk_min_score.setter
+    def medium_risk_min_score(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "medium_risk_min_score", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mediumRiskRequestAction")
+    def medium_risk_request_action(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs']]:
+        """
+        The handling action for medium-risk requests. Defaults to `Monitor`.
+        """
+        return pulumi.get(self, "medium_risk_request_action")
+
+    @medium_risk_request_action.setter
+    def medium_risk_request_action(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs']]):
+        pulumi.set(self, "medium_risk_request_action", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgsDict(TypedDict):
+    allow_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Allow.
+    """
+    challenge_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Challenge.
+    """
+    deny_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Deny.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+    """
+    redirect_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Redirect.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs:
+    def __init__(__self__, *,
+                 allow_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs']] = None,
+                 challenge_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs']] = None,
+                 deny_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs']] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 redirect_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs']] = None):
+        """
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs'] allow_action_parameters: Additional parameters when Name is Allow.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs'] challenge_action_parameters: Additional parameters when Name is Challenge.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs'] deny_action_parameters: Additional parameters when Name is Deny.
+        :param pulumi.Input[_builtins.str] name: Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs'] redirect_action_parameters: Additional parameters when Name is Redirect.
+        """
+        if allow_action_parameters is not None:
+            pulumi.set(__self__, "allow_action_parameters", allow_action_parameters)
+        if challenge_action_parameters is not None:
+            pulumi.set(__self__, "challenge_action_parameters", challenge_action_parameters)
+        if deny_action_parameters is not None:
+            pulumi.set(__self__, "deny_action_parameters", deny_action_parameters)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if redirect_action_parameters is not None:
+            pulumi.set(__self__, "redirect_action_parameters", redirect_action_parameters)
+
+    @_builtins.property
+    @pulumi.getter(name="allowActionParameters")
+    def allow_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs']]:
+        """
+        Additional parameters when Name is Allow.
+        """
+        return pulumi.get(self, "allow_action_parameters")
+
+    @allow_action_parameters.setter
+    def allow_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs']]):
+        pulumi.set(self, "allow_action_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="challengeActionParameters")
+    def challenge_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs']]:
+        """
+        Additional parameters when Name is Challenge.
+        """
+        return pulumi.get(self, "challenge_action_parameters")
+
+    @challenge_action_parameters.setter
+    def challenge_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs']]):
+        pulumi.set(self, "challenge_action_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="denyActionParameters")
+    def deny_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs']]:
+        """
+        Additional parameters when Name is Deny.
+        """
+        return pulumi.get(self, "deny_action_parameters")
+
+    @deny_action_parameters.setter
+    def deny_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs']]):
+        pulumi.set(self, "deny_action_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="redirectActionParameters")
+    def redirect_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs']]:
+        """
+        Additional parameters when Name is Redirect.
+        """
+        return pulumi.get(self, "redirect_action_parameters")
+
+    @redirect_action_parameters.setter
+    def redirect_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs']]):
+        pulumi.set(self, "redirect_action_parameters", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgsDict(TypedDict):
+    max_delay_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Maximum delay response time. Supported unit: seconds, range 5-10.
+    """
+    min_delay_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Minimum delay response time. Supported unit: seconds, range 0-5.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs:
+    def __init__(__self__, *,
+                 max_delay_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 min_delay_time: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] max_delay_time: Maximum delay response time. Supported unit: seconds, range 5-10.
+        :param pulumi.Input[_builtins.str] min_delay_time: Minimum delay response time. Supported unit: seconds, range 0-5.
+        """
+        if max_delay_time is not None:
+            pulumi.set(__self__, "max_delay_time", max_delay_time)
+        if min_delay_time is not None:
+            pulumi.set(__self__, "min_delay_time", min_delay_time)
+
+    @_builtins.property
+    @pulumi.getter(name="maxDelayTime")
+    def max_delay_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Maximum delay response time. Supported unit: seconds, range 5-10.
+        """
+        return pulumi.get(self, "max_delay_time")
+
+    @max_delay_time.setter
+    def max_delay_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "max_delay_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minDelayTime")
+    def min_delay_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Minimum delay response time. Supported unit: seconds, range 0-5.
+        """
+        return pulumi.get(self, "min_delay_time")
+
+    @min_delay_time.setter
+    def min_delay_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "min_delay_time", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgsDict(TypedDict):
+    challenge_option: pulumi.Input[_builtins.str]
+    """
+    The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+    """
+    attester_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Client authentication method ID.
+    """
+    interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The time interval for repeating the challenge.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs:
+    def __init__(__self__, *,
+                 challenge_option: pulumi.Input[_builtins.str],
+                 attester_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] challenge_option: The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+        :param pulumi.Input[_builtins.str] attester_id: Client authentication method ID.
+        :param pulumi.Input[_builtins.str] interval: The time interval for repeating the challenge.
+        """
+        pulumi.set(__self__, "challenge_option", challenge_option)
+        if attester_id is not None:
+            pulumi.set(__self__, "attester_id", attester_id)
+        if interval is not None:
+            pulumi.set(__self__, "interval", interval)
+
+    @_builtins.property
+    @pulumi.getter(name="challengeOption")
+    def challenge_option(self) -> pulumi.Input[_builtins.str]:
+        """
+        The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+        """
+        return pulumi.get(self, "challenge_option")
+
+    @challenge_option.setter
+    def challenge_option(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "challenge_option", value)
+
+    @_builtins.property
+    @pulumi.getter(name="attesterId")
+    def attester_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Client authentication method ID.
+        """
+        return pulumi.get(self, "attester_id")
+
+    @attester_id.setter
+    def attester_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "attester_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The time interval for repeating the challenge.
+        """
+        return pulumi.get(self, "interval")
+
+    @interval.setter
+    def interval(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "interval", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgsDict(TypedDict):
+    block_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+    """
+    block_ip_duration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    IP blocking duration when BlockIP is on.
+    """
+    error_page_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The PageId of the custom page.
+    """
+    response_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Customize the status code of the page.
+    """
+    return_custom_page: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether to use custom pages. Valid values: `on`, `off`.
+    """
+    stall: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether to ignore the request source suspension. Valid values: `on`, `off`.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs:
+    def __init__(__self__, *,
+                 block_ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 block_ip_duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_page_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 response_code: pulumi.Input[Optional[_builtins.str]] = None,
+                 return_custom_page: pulumi.Input[Optional[_builtins.str]] = None,
+                 stall: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] block_ip: Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] block_ip_duration: IP blocking duration when BlockIP is on.
+        :param pulumi.Input[_builtins.str] error_page_id: The PageId of the custom page.
+        :param pulumi.Input[_builtins.str] response_code: Customize the status code of the page.
+        :param pulumi.Input[_builtins.str] return_custom_page: Whether to use custom pages. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] stall: Whether to ignore the request source suspension. Valid values: `on`, `off`.
+        """
+        if block_ip is not None:
+            pulumi.set(__self__, "block_ip", block_ip)
+        if block_ip_duration is not None:
+            pulumi.set(__self__, "block_ip_duration", block_ip_duration)
+        if error_page_id is not None:
+            pulumi.set(__self__, "error_page_id", error_page_id)
+        if response_code is not None:
+            pulumi.set(__self__, "response_code", response_code)
+        if return_custom_page is not None:
+            pulumi.set(__self__, "return_custom_page", return_custom_page)
+        if stall is not None:
+            pulumi.set(__self__, "stall", stall)
+
+    @_builtins.property
+    @pulumi.getter(name="blockIp")
+    def block_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "block_ip")
+
+    @block_ip.setter
+    def block_ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "block_ip", value)
+
+    @_builtins.property
+    @pulumi.getter(name="blockIpDuration")
+    def block_ip_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IP blocking duration when BlockIP is on.
+        """
+        return pulumi.get(self, "block_ip_duration")
+
+    @block_ip_duration.setter
+    def block_ip_duration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "block_ip_duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorPageId")
+    def error_page_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The PageId of the custom page.
+        """
+        return pulumi.get(self, "error_page_id")
+
+    @error_page_id.setter
+    def error_page_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_page_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="responseCode")
+    def response_code(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Customize the status code of the page.
+        """
+        return pulumi.get(self, "response_code")
+
+    @response_code.setter
+    def response_code(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "response_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="returnCustomPage")
+    def return_custom_page(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to use custom pages. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "return_custom_page")
+
+    @return_custom_page.setter
+    def return_custom_page(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "return_custom_page", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def stall(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to ignore the request source suspension. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "stall")
+
+    @stall.setter
+    def stall(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "stall", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgsDict(TypedDict):
+    url: pulumi.Input[_builtins.str]
+    """
+    The URL to redirect.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs:
+    def __init__(__self__, *,
+                 url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] url: The URL to redirect.
+        """
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The URL to redirect.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgsDict(TypedDict):
+    allow_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Allow.
+    """
+    challenge_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Challenge.
+    """
+    deny_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Deny.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+    """
+    redirect_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Redirect.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs:
+    def __init__(__self__, *,
+                 allow_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs']] = None,
+                 challenge_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs']] = None,
+                 deny_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs']] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 redirect_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs']] = None):
+        """
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs'] allow_action_parameters: Additional parameters when Name is Allow.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs'] challenge_action_parameters: Additional parameters when Name is Challenge.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs'] deny_action_parameters: Additional parameters when Name is Deny.
+        :param pulumi.Input[_builtins.str] name: Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs'] redirect_action_parameters: Additional parameters when Name is Redirect.
+        """
+        if allow_action_parameters is not None:
+            pulumi.set(__self__, "allow_action_parameters", allow_action_parameters)
+        if challenge_action_parameters is not None:
+            pulumi.set(__self__, "challenge_action_parameters", challenge_action_parameters)
+        if deny_action_parameters is not None:
+            pulumi.set(__self__, "deny_action_parameters", deny_action_parameters)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if redirect_action_parameters is not None:
+            pulumi.set(__self__, "redirect_action_parameters", redirect_action_parameters)
+
+    @_builtins.property
+    @pulumi.getter(name="allowActionParameters")
+    def allow_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs']]:
+        """
+        Additional parameters when Name is Allow.
+        """
+        return pulumi.get(self, "allow_action_parameters")
+
+    @allow_action_parameters.setter
+    def allow_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs']]):
+        pulumi.set(self, "allow_action_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="challengeActionParameters")
+    def challenge_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs']]:
+        """
+        Additional parameters when Name is Challenge.
+        """
+        return pulumi.get(self, "challenge_action_parameters")
+
+    @challenge_action_parameters.setter
+    def challenge_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs']]):
+        pulumi.set(self, "challenge_action_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="denyActionParameters")
+    def deny_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs']]:
+        """
+        Additional parameters when Name is Deny.
+        """
+        return pulumi.get(self, "deny_action_parameters")
+
+    @deny_action_parameters.setter
+    def deny_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs']]):
+        pulumi.set(self, "deny_action_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="redirectActionParameters")
+    def redirect_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs']]:
+        """
+        Additional parameters when Name is Redirect.
+        """
+        return pulumi.get(self, "redirect_action_parameters")
+
+    @redirect_action_parameters.setter
+    def redirect_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs']]):
+        pulumi.set(self, "redirect_action_parameters", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgsDict(TypedDict):
+    max_delay_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Maximum delay response time. Supported unit: seconds, range 5-10.
+    """
+    min_delay_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Minimum delay response time. Supported unit: seconds, range 0-5.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs:
+    def __init__(__self__, *,
+                 max_delay_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 min_delay_time: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] max_delay_time: Maximum delay response time. Supported unit: seconds, range 5-10.
+        :param pulumi.Input[_builtins.str] min_delay_time: Minimum delay response time. Supported unit: seconds, range 0-5.
+        """
+        if max_delay_time is not None:
+            pulumi.set(__self__, "max_delay_time", max_delay_time)
+        if min_delay_time is not None:
+            pulumi.set(__self__, "min_delay_time", min_delay_time)
+
+    @_builtins.property
+    @pulumi.getter(name="maxDelayTime")
+    def max_delay_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Maximum delay response time. Supported unit: seconds, range 5-10.
+        """
+        return pulumi.get(self, "max_delay_time")
+
+    @max_delay_time.setter
+    def max_delay_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "max_delay_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minDelayTime")
+    def min_delay_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Minimum delay response time. Supported unit: seconds, range 0-5.
+        """
+        return pulumi.get(self, "min_delay_time")
+
+    @min_delay_time.setter
+    def min_delay_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "min_delay_time", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgsDict(TypedDict):
+    challenge_option: pulumi.Input[_builtins.str]
+    """
+    The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+    """
+    attester_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Client authentication method ID.
+    """
+    interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The time interval for repeating the challenge.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs:
+    def __init__(__self__, *,
+                 challenge_option: pulumi.Input[_builtins.str],
+                 attester_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] challenge_option: The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+        :param pulumi.Input[_builtins.str] attester_id: Client authentication method ID.
+        :param pulumi.Input[_builtins.str] interval: The time interval for repeating the challenge.
+        """
+        pulumi.set(__self__, "challenge_option", challenge_option)
+        if attester_id is not None:
+            pulumi.set(__self__, "attester_id", attester_id)
+        if interval is not None:
+            pulumi.set(__self__, "interval", interval)
+
+    @_builtins.property
+    @pulumi.getter(name="challengeOption")
+    def challenge_option(self) -> pulumi.Input[_builtins.str]:
+        """
+        The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+        """
+        return pulumi.get(self, "challenge_option")
+
+    @challenge_option.setter
+    def challenge_option(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "challenge_option", value)
+
+    @_builtins.property
+    @pulumi.getter(name="attesterId")
+    def attester_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Client authentication method ID.
+        """
+        return pulumi.get(self, "attester_id")
+
+    @attester_id.setter
+    def attester_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "attester_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The time interval for repeating the challenge.
+        """
+        return pulumi.get(self, "interval")
+
+    @interval.setter
+    def interval(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "interval", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgsDict(TypedDict):
+    block_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+    """
+    block_ip_duration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    IP blocking duration when BlockIP is on.
+    """
+    error_page_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The PageId of the custom page.
+    """
+    response_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Customize the status code of the page.
+    """
+    return_custom_page: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether to use custom pages. Valid values: `on`, `off`.
+    """
+    stall: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether to ignore the request source suspension. Valid values: `on`, `off`.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs:
+    def __init__(__self__, *,
+                 block_ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 block_ip_duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_page_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 response_code: pulumi.Input[Optional[_builtins.str]] = None,
+                 return_custom_page: pulumi.Input[Optional[_builtins.str]] = None,
+                 stall: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] block_ip: Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] block_ip_duration: IP blocking duration when BlockIP is on.
+        :param pulumi.Input[_builtins.str] error_page_id: The PageId of the custom page.
+        :param pulumi.Input[_builtins.str] response_code: Customize the status code of the page.
+        :param pulumi.Input[_builtins.str] return_custom_page: Whether to use custom pages. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] stall: Whether to ignore the request source suspension. Valid values: `on`, `off`.
+        """
+        if block_ip is not None:
+            pulumi.set(__self__, "block_ip", block_ip)
+        if block_ip_duration is not None:
+            pulumi.set(__self__, "block_ip_duration", block_ip_duration)
+        if error_page_id is not None:
+            pulumi.set(__self__, "error_page_id", error_page_id)
+        if response_code is not None:
+            pulumi.set(__self__, "response_code", response_code)
+        if return_custom_page is not None:
+            pulumi.set(__self__, "return_custom_page", return_custom_page)
+        if stall is not None:
+            pulumi.set(__self__, "stall", stall)
+
+    @_builtins.property
+    @pulumi.getter(name="blockIp")
+    def block_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "block_ip")
+
+    @block_ip.setter
+    def block_ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "block_ip", value)
+
+    @_builtins.property
+    @pulumi.getter(name="blockIpDuration")
+    def block_ip_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IP blocking duration when BlockIP is on.
+        """
+        return pulumi.get(self, "block_ip_duration")
+
+    @block_ip_duration.setter
+    def block_ip_duration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "block_ip_duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorPageId")
+    def error_page_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The PageId of the custom page.
+        """
+        return pulumi.get(self, "error_page_id")
+
+    @error_page_id.setter
+    def error_page_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_page_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="responseCode")
+    def response_code(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Customize the status code of the page.
+        """
+        return pulumi.get(self, "response_code")
+
+    @response_code.setter
+    def response_code(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "response_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="returnCustomPage")
+    def return_custom_page(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to use custom pages. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "return_custom_page")
+
+    @return_custom_page.setter
+    def return_custom_page(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "return_custom_page", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def stall(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to ignore the request source suspension. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "stall")
+
+    @stall.setter
+    def stall(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "stall", value)
+
+
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgsDict(TypedDict):
+    url: pulumi.Input[_builtins.str]
+    """
+    The URL to redirect.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs:
+    def __init__(__self__, *,
+                 url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] url: The URL to redirect.
+        """
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The URL to redirect.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
 
 
 class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileArgsDict(TypedDict):
@@ -111712,6 +112742,10 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyContr
     """
     The handling method of adaptive frequency control. When Enabled is on, this field is required. SecurityAction's Name value supports: <li>Monitor: Observe; </li><li>Deny: Intercept; </li><li>Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. </li>.
     """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rule ID of adaptive frequency control, output only.
+    """
     sensitivity: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The restriction level of adaptive frequency control. When Enabled is on, this field is required. The values are: <li>Loose: loose; </li><li>Moderate: moderate; </li><li>Strict: strict. </li>.
@@ -111722,15 +112756,19 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyContr
     def __init__(__self__, *,
                  enabled: pulumi.Input[_builtins.str],
                  action: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControlActionArgs']] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
                  sensitivity: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] enabled: Whether adaptive frequency control is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControlActionArgs'] action: The handling method of adaptive frequency control. When Enabled is on, this field is required. SecurityAction's Name value supports: <li>Monitor: Observe; </li><li>Deny: Intercept; </li><li>Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. </li>.
+        :param pulumi.Input[_builtins.str] id: Rule ID of adaptive frequency control, output only.
         :param pulumi.Input[_builtins.str] sensitivity: The restriction level of adaptive frequency control. When Enabled is on, this field is required. The values are: <li>Loose: loose; </li><li>Moderate: moderate; </li><li>Strict: strict. </li>.
         """
         pulumi.set(__self__, "enabled", enabled)
         if action is not None:
             pulumi.set(__self__, "action", action)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
         if sensitivity is not None:
             pulumi.set(__self__, "sensitivity", sensitivity)
 
@@ -111757,6 +112795,18 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyContr
     @action.setter
     def action(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControlActionArgs']]):
         pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rule ID of adaptive frequency control, output only.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -112238,19 +113288,27 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseA
     """
     The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <li>Monitor: Observe; </li><li>Deny: Intercept; </li><li>Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. </li>.
     """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rule ID of traffic anti-theft protection, output only.
+    """
 
 @pulumi.input_type
 class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[_builtins.str],
-                 action: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseActionArgs']] = None):
+                 action: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseActionArgs']] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] enabled: Whether the anti-theft feature (only applicable to mainland China) is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseActionArgs'] action: The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <li>Monitor: Observe; </li><li>Deny: Intercept; </li><li>Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. </li>.
+        :param pulumi.Input[_builtins.str] id: Rule ID of traffic anti-theft protection, output only.
         """
         pulumi.set(__self__, "enabled", enabled)
         if action is not None:
             pulumi.set(__self__, "action", action)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
 
     @_builtins.property
     @pulumi.getter
@@ -112275,6 +113333,18 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseA
     @action.setter
     def action(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseActionArgs']]):
         pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rule ID of traffic anti-theft protection, output only.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
 
 
 class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseActionArgsDict(TypedDict):
@@ -112744,19 +113814,27 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringArgsDic
     """
     The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <li>Monitor: Observe; </li><li>Deny: Intercept; </li><li>Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. </li>.
     """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rule ID of intelligent client filtering, output only.
+    """
 
 @pulumi.input_type
 class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[_builtins.str],
-                 action: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringActionArgs']] = None):
+                 action: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringActionArgs']] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] enabled: Whether smart client filtering is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringActionArgs'] action: The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <li>Monitor: Observe; </li><li>Deny: Intercept; </li><li>Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. </li>.
+        :param pulumi.Input[_builtins.str] id: Rule ID of intelligent client filtering, output only.
         """
         pulumi.set(__self__, "enabled", enabled)
         if action is not None:
             pulumi.set(__self__, "action", action)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
 
     @_builtins.property
     @pulumi.getter
@@ -112781,6 +113859,18 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringArgs:
     @action.setter
     def action(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringActionArgs']]):
         pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rule ID of intelligent client filtering, output only.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
 
 
 class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringActionArgsDict(TypedDict):
@@ -113250,6 +114340,10 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseArgsD
     """
     The handling method of slow attack protection. When Enabled is on, this field is required. SecurityAction Name value supports: <li>Monitor: Observe; </li><li>Deny: Intercept; </li>.
     """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rule ID of slow attack protection, output only.
+    """
     minimal_request_body_transfer_rate: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseMinimalRequestBodyTransferRateArgsDict']]]
     """
     Specific configuration of the minimum rate threshold for text transmission. This field is required when Enabled is on.
@@ -113264,17 +114358,21 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[_builtins.str],
                  action: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseActionArgs']] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
                  minimal_request_body_transfer_rate: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseMinimalRequestBodyTransferRateArgs']] = None,
                  request_body_transfer_timeout: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseRequestBodyTransferTimeoutArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] enabled: Whether slow attack protection is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseActionArgs'] action: The handling method of slow attack protection. When Enabled is on, this field is required. SecurityAction Name value supports: <li>Monitor: Observe; </li><li>Deny: Intercept; </li>.
+        :param pulumi.Input[_builtins.str] id: Rule ID of slow attack protection, output only.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseMinimalRequestBodyTransferRateArgs'] minimal_request_body_transfer_rate: Specific configuration of the minimum rate threshold for text transmission. This field is required when Enabled is on.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseRequestBodyTransferTimeoutArgs'] request_body_transfer_timeout: Specific configuration of the text transmission timeout. When Enabled is on, this field is required.
         """
         pulumi.set(__self__, "enabled", enabled)
         if action is not None:
             pulumi.set(__self__, "action", action)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
         if minimal_request_body_transfer_rate is not None:
             pulumi.set(__self__, "minimal_request_body_transfer_rate", minimal_request_body_transfer_rate)
         if request_body_transfer_timeout is not None:
@@ -113303,6 +114401,18 @@ class SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseArgs:
     @action.setter
     def action(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseActionArgs']]):
         pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rule ID of slow attack protection, output only.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
 
     @_builtins.property
     @pulumi.getter(name="minimalRequestBodyTransferRate")
@@ -113907,7 +115017,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesArgsDict(TypedDict):
     """
     enabled: pulumi.Input[_builtins.str]
     """
-    Indicates whether the managed rule is enabled. valid values: <li>on: enabled. all managed rules take effect as configured;</li> <li>off: disabled. all managed rules do not take effect.</li>.
+    Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
     """
     auto_update: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesAutoUpdateArgsDict']]]
     """
@@ -113925,6 +115035,10 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesArgsDict(TypedDict):
     """
     Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <li>on: enable. perform semantic analysis on requests before processing them;</li> <li>off: disable. process requests directly without semantic analysis.</li> <br/>default off.
     """
+    semantic_analysis_rules: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesArgsDict']]]
+    """
+    Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+    """
 
 @pulumi.input_type
 class SecurityPolicyConfigSecurityPolicyManagedRulesArgs:
@@ -113934,14 +115048,16 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesArgs:
                  auto_update: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesAutoUpdateArgs']] = None,
                  frequent_scanning_protection: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesFrequentScanningProtectionArgs']] = None,
                  managed_rule_groups: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupArgs']]]] = None,
-                 semantic_analysis: pulumi.Input[Optional[_builtins.str]] = None):
+                 semantic_analysis: pulumi.Input[Optional[_builtins.str]] = None,
+                 semantic_analysis_rules: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] detection_only: Indicates whether the evaluation mode is Enabled. it is valid only when the Enabled parameter is set to on. valid values: <li>on: Enabled. all managed rules take effect in observation mode.</li> <li>off: disabled. all managed rules take effect according to the actual configuration.</li>.
-        :param pulumi.Input[_builtins.str] enabled: Indicates whether the managed rule is enabled. valid values: <li>on: enabled. all managed rules take effect as configured;</li> <li>off: disabled. all managed rules do not take effect.</li>.
+        :param pulumi.Input[_builtins.str] enabled: Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesAutoUpdateArgs'] auto_update: Managed rule automatic update option.
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesFrequentScanningProtectionArgs'] frequent_scanning_protection: High-frequency scan protection configuration option. When a visitor's frequent requests hit the managed rule configured as block within a period of time, all requests from that visitor are blocked.
         :param pulumi.Input[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupArgs']]] managed_rule_groups: Configuration of the managed rule group. if this structure is passed as an empty array or the GroupId is not included in the list, it will be processed based on the default method.
         :param pulumi.Input[_builtins.str] semantic_analysis: Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <li>on: enable. perform semantic analysis on requests before processing them;</li> <li>off: disable. process requests directly without semantic analysis.</li> <br/>default off.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesArgs'] semantic_analysis_rules: Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
         """
         pulumi.set(__self__, "detection_only", detection_only)
         pulumi.set(__self__, "enabled", enabled)
@@ -113953,6 +115069,8 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesArgs:
             pulumi.set(__self__, "managed_rule_groups", managed_rule_groups)
         if semantic_analysis is not None:
             pulumi.set(__self__, "semantic_analysis", semantic_analysis)
+        if semantic_analysis_rules is not None:
+            pulumi.set(__self__, "semantic_analysis_rules", semantic_analysis_rules)
 
     @_builtins.property
     @pulumi.getter(name="detectionOnly")
@@ -113970,7 +115088,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[_builtins.str]:
         """
-        Indicates whether the managed rule is enabled. valid values: <li>on: enabled. all managed rules take effect as configured;</li> <li>off: disabled. all managed rules do not take effect.</li>.
+        Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "enabled")
 
@@ -114025,6 +115143,18 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesArgs:
     @semantic_analysis.setter
     def semantic_analysis(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "semantic_analysis", value)
+
+    @_builtins.property
+    @pulumi.getter(name="semanticAnalysisRules")
+    def semantic_analysis_rules(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesArgs']]:
+        """
+        Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+        """
+        return pulumi.get(self, "semantic_analysis_rules")
+
+    @semantic_analysis_rules.setter
+    def semantic_analysis_rules(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesArgs']]):
+        pulumi.set(self, "semantic_analysis_rules", value)
 
 
 class SecurityPolicyConfigSecurityPolicyManagedRulesAutoUpdateArgsDict(TypedDict):
@@ -114652,7 +115782,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupArgsDict(Typ
     """
     meta_datas: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataArgsDict']]]]]
     """
-    Managed rule group information, for output only.
+    Semantic analysis configuration information, for output only.
     """
     rule_actions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionArgsDict']]]]]
     """
@@ -114671,7 +115801,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupArgs:
         :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupActionArgs'] action: Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <li>Deny: block and respond with an interception page;</li> <li>Monitor: observe, do not process the request and record the security event in logs;</li> <li>Disabled: Disabled, do not scan the request and skip this rule.</li>.
         :param pulumi.Input[_builtins.str] group_id: Group name of the managed rule. if the rule group for the configuration is not specified, it will be processed based on the default configuration. refer to product documentation for the specific value of GroupId.
         :param pulumi.Input[_builtins.str] sensitivity_level: Protection level of the managed rule group. valid values: <li>loose: lenient, only contains ultra-high risk rules. at this point, configure Action, and RuleActions configuration is invalid;</li> <li>normal: normal, contains ultra-high risk and high-risk rules. at this point, configure Action, and RuleActions configuration is invalid;</li> <li>strict: strict, contains ultra-high risk, high-risk and medium-risk rules. at this point, configure Action, and RuleActions configuration is invalid;</li> <li>extreme: super strict, contains ultra-high risk, high-risk, medium-risk and low-risk rules. at this point, configure Action, and RuleActions configuration is invalid;</li> <li>custom: custom, refined strategy. configure the disposal method for each individual rule. at this point, the Action field is invalid. use RuleActions to configure the refined strategy for each individual rule.</li>.
-        :param pulumi.Input[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataArgs']]] meta_datas: Managed rule group information, for output only.
+        :param pulumi.Input[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataArgs']]] meta_datas: Semantic analysis configuration information, for output only.
         :param pulumi.Input[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionArgs']]] rule_actions: Specific configuration of rule items under the managed rule group. the configuration is effective only when SensitivityLevel is custom.
         """
         pulumi.set(__self__, "action", action)
@@ -114722,7 +115852,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupArgs:
     @pulumi.getter(name="metaDatas")
     def meta_datas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataArgs']]]]:
         """
-        Managed rule group information, for output only.
+        Semantic analysis configuration information, for output only.
         """
         return pulumi.get(self, "meta_datas")
 
@@ -115036,11 +116166,11 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataArgs
 class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetailArgsDict(TypedDict):
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Rule description. Output-only.
+    Rule description.
     """
     risk_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Protection level of managed rules. valid values: <li>low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.</li> <li>medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.</li> <li>high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.</li> <li>extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.</li>.
+    Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
     """
     rule_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -115052,7 +116182,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRule
     """
     tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Rule tag. some types of rules do not have tags.
+    Rule tag. Some types of rules do not have tags.
     """
 
 @pulumi.input_type
@@ -115064,11 +116194,11 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRule
                  rule_version: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] description: Rule description. Output-only.
-        :param pulumi.Input[_builtins.str] risk_level: Protection level of managed rules. valid values: <li>low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.</li> <li>medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.</li> <li>high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.</li> <li>extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.</li>.
+        :param pulumi.Input[_builtins.str] description: Rule description.
+        :param pulumi.Input[_builtins.str] risk_level: Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
         :param pulumi.Input[_builtins.str] rule_id: Rule ID. Output-only.
         :param pulumi.Input[_builtins.str] rule_version: Rule ownership version.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Rule tag. some types of rules do not have tags.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Rule tag. Some types of rules do not have tags.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -115085,7 +116215,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRule
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule description. Output-only.
+        Rule description.
         """
         return pulumi.get(self, "description")
 
@@ -115097,7 +116227,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRule
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Protection level of managed rules. valid values: <li>low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.</li> <li>medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.</li> <li>high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.</li> <li>extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.</li>.
+        Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
         """
         return pulumi.get(self, "risk_level")
 
@@ -115133,7 +116263,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRule
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Rule tag. some types of rules do not have tags.
+        Rule tag. Some types of rules do not have tags.
         """
         return pulumi.get(self, "tags")
 
@@ -115145,11 +116275,11 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRule
 class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionArgsDict(TypedDict):
     action: pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionArgsDict']
     """
-    Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <li>Deny: block and respond with an interception page;</li> <li>Monitor: observe, do not process the request and record the security event in logs;</li> <li>Disabled: Disabled, do not scan the request and skip this rule.</li>.
+    Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
     """
     rule_id: pulumi.Input[_builtins.str]
     """
-    Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.
+    Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
     """
 
 @pulumi.input_type
@@ -115158,8 +116288,8 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionAr
                  action: pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionArgs'],
                  rule_id: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionArgs'] action: Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <li>Deny: block and respond with an interception page;</li> <li>Monitor: observe, do not process the request and record the security event in logs;</li> <li>Disabled: Disabled, do not scan the request and skip this rule.</li>.
-        :param pulumi.Input[_builtins.str] rule_id: Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionArgs'] action: Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
+        :param pulumi.Input[_builtins.str] rule_id: Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
         """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "rule_id", rule_id)
@@ -115168,7 +116298,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionAr
     @pulumi.getter
     def action(self) -> pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionArgs']:
         """
-        Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <li>Deny: block and respond with an interception page;</li> <li>Monitor: observe, do not process the request and record the security event in logs;</li> <li>Disabled: Disabled, do not scan the request and skip this rule.</li>.
+        Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
         """
         return pulumi.get(self, "action")
 
@@ -115180,7 +116310,7 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionAr
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Input[_builtins.str]:
         """
-        Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.
+        Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
         """
         return pulumi.get(self, "rule_id")
 
@@ -115410,6 +116540,713 @@ class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionAc
         pulumi.set(self, "response_code", value)
 
 
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesArgsDict(TypedDict):
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
+    """
+    meta_datas: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataArgsDict']]]]]
+    """
+    Semantic analysis configuration information, for output only.
+    """
+    rule_actions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionArgsDict']]]]]
+    """
+    Specific configuration of rule items under semantic analysis.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesArgs:
+    def __init__(__self__, *,
+                 enabled: pulumi.Input[Optional[_builtins.str]] = None,
+                 meta_datas: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataArgs']]]] = None,
+                 rule_actions: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] enabled: Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
+        :param pulumi.Input[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataArgs']]] meta_datas: Semantic analysis configuration information, for output only.
+        :param pulumi.Input[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionArgs']]] rule_actions: Specific configuration of rule items under semantic analysis.
+        """
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+        if meta_datas is not None:
+            pulumi.set(__self__, "meta_datas", meta_datas)
+        if rule_actions is not None:
+            pulumi.set(__self__, "rule_actions", rule_actions)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metaDatas")
+    def meta_datas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataArgs']]]]:
+        """
+        Semantic analysis configuration information, for output only.
+        """
+        return pulumi.get(self, "meta_datas")
+
+    @meta_datas.setter
+    def meta_datas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataArgs']]]]):
+        pulumi.set(self, "meta_datas", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ruleActions")
+    def rule_actions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionArgs']]]]:
+        """
+        Specific configuration of rule items under semantic analysis.
+        """
+        return pulumi.get(self, "rule_actions")
+
+    @rule_actions.setter
+    def rule_actions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionArgs']]]]):
+        pulumi.set(self, "rule_actions", value)
+
+
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataArgsDict(TypedDict):
+    group_detail: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Managed rule group description, for output only.
+    """
+    group_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Managed rule group name, for output only.
+    """
+    rule_details: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetailArgsDict']]]]]
+    """
+    All sub-rule information under the current managed rule group, for output only.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataArgs:
+    def __init__(__self__, *,
+                 group_detail: pulumi.Input[Optional[_builtins.str]] = None,
+                 group_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 rule_details: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetailArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] group_detail: Managed rule group description, for output only.
+        :param pulumi.Input[_builtins.str] group_name: Managed rule group name, for output only.
+        :param pulumi.Input[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetailArgs']]] rule_details: All sub-rule information under the current managed rule group, for output only.
+        """
+        if group_detail is not None:
+            pulumi.set(__self__, "group_detail", group_detail)
+        if group_name is not None:
+            pulumi.set(__self__, "group_name", group_name)
+        if rule_details is not None:
+            pulumi.set(__self__, "rule_details", rule_details)
+
+    @_builtins.property
+    @pulumi.getter(name="groupDetail")
+    def group_detail(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Managed rule group description, for output only.
+        """
+        return pulumi.get(self, "group_detail")
+
+    @group_detail.setter
+    def group_detail(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "group_detail", value)
+
+    @_builtins.property
+    @pulumi.getter(name="groupName")
+    def group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Managed rule group name, for output only.
+        """
+        return pulumi.get(self, "group_name")
+
+    @group_name.setter
+    def group_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "group_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ruleDetails")
+    def rule_details(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetailArgs']]]]:
+        """
+        All sub-rule information under the current managed rule group, for output only.
+        """
+        return pulumi.get(self, "rule_details")
+
+    @rule_details.setter
+    def rule_details(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetailArgs']]]]):
+        pulumi.set(self, "rule_details", value)
+
+
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetailArgsDict(TypedDict):
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rule description.
+    """
+    risk_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
+    """
+    rule_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rule ID. Output-only.
+    """
+    rule_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rule ownership version.
+    """
+    tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Rule tag. Some types of rules do not have tags.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetailArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 risk_level: pulumi.Input[Optional[_builtins.str]] = None,
+                 rule_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 rule_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: Rule description.
+        :param pulumi.Input[_builtins.str] risk_level: Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
+        :param pulumi.Input[_builtins.str] rule_id: Rule ID. Output-only.
+        :param pulumi.Input[_builtins.str] rule_version: Rule ownership version.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tags: Rule tag. Some types of rules do not have tags.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if risk_level is not None:
+            pulumi.set(__self__, "risk_level", risk_level)
+        if rule_id is not None:
+            pulumi.set(__self__, "rule_id", rule_id)
+        if rule_version is not None:
+            pulumi.set(__self__, "rule_version", rule_version)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rule description.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="riskLevel")
+    def risk_level(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
+        """
+        return pulumi.get(self, "risk_level")
+
+    @risk_level.setter
+    def risk_level(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "risk_level", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rule ID. Output-only.
+        """
+        return pulumi.get(self, "rule_id")
+
+    @rule_id.setter
+    def rule_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rule_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ruleVersion")
+    def rule_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rule ownership version.
+        """
+        return pulumi.get(self, "rule_version")
+
+    @rule_version.setter
+    def rule_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rule_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Rule tag. Some types of rules do not have tags.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "tags", value)
+
+
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionArgsDict(TypedDict):
+    action: pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionArgsDict']
+    """
+    Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
+    """
+    rule_id: pulumi.Input[_builtins.str]
+    """
+    Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionArgs'],
+                 rule_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionArgs'] action: Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
+        :param pulumi.Input[_builtins.str] rule_id: Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "rule_id", rule_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionArgs']:
+        """
+        Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionArgs']):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
+        """
+        return pulumi.get(self, "rule_id")
+
+    @rule_id.setter
+    def rule_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "rule_id", value)
+
+
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionArgsDict(TypedDict):
+    allow_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Allow.
+    """
+    challenge_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Challenge.
+    """
+    deny_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Deny.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The specific action of security execution. The values are:
+    <li>Deny: intercept, block the request to access site resources;</li>
+    <li>Monitor: observe, only record logs;</li>
+    <li>Redirect: redirect to URL;</li>
+    <li>Disabled: disabled, do not enable the specified rule;</li>
+    <li>Allow: allow access, but delay processing requests;</li>
+    <li>Challenge: challenge, respond to challenge content;</li>
+    <li>BlockIP: to be abandoned, IP ban;</li>
+    <li>ReturnCustomPage: to be abandoned, use the specified page to intercept;</li>
+    <li>JSChallenge: to be abandoned, JavaScript challenge;</li>
+    <li>ManagedChallenge: to be abandoned, managed challenge.</li>.
+    """
+    redirect_action_parameters: NotRequired[pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParametersArgsDict']]]
+    """
+    Additional parameters when Name is Redirect.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionArgs:
+    def __init__(__self__, *,
+                 allow_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParametersArgs']] = None,
+                 challenge_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParametersArgs']] = None,
+                 deny_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParametersArgs']] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 redirect_action_parameters: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParametersArgs']] = None):
+        """
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParametersArgs'] allow_action_parameters: Additional parameters when Name is Allow.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParametersArgs'] challenge_action_parameters: Additional parameters when Name is Challenge.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParametersArgs'] deny_action_parameters: Additional parameters when Name is Deny.
+        :param pulumi.Input[_builtins.str] name: The specific action of security execution. The values are:
+               <li>Deny: intercept, block the request to access site resources;</li>
+               <li>Monitor: observe, only record logs;</li>
+               <li>Redirect: redirect to URL;</li>
+               <li>Disabled: disabled, do not enable the specified rule;</li>
+               <li>Allow: allow access, but delay processing requests;</li>
+               <li>Challenge: challenge, respond to challenge content;</li>
+               <li>BlockIP: to be abandoned, IP ban;</li>
+               <li>ReturnCustomPage: to be abandoned, use the specified page to intercept;</li>
+               <li>JSChallenge: to be abandoned, JavaScript challenge;</li>
+               <li>ManagedChallenge: to be abandoned, managed challenge.</li>.
+        :param pulumi.Input['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParametersArgs'] redirect_action_parameters: Additional parameters when Name is Redirect.
+        """
+        if allow_action_parameters is not None:
+            pulumi.set(__self__, "allow_action_parameters", allow_action_parameters)
+        if challenge_action_parameters is not None:
+            pulumi.set(__self__, "challenge_action_parameters", challenge_action_parameters)
+        if deny_action_parameters is not None:
+            pulumi.set(__self__, "deny_action_parameters", deny_action_parameters)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if redirect_action_parameters is not None:
+            pulumi.set(__self__, "redirect_action_parameters", redirect_action_parameters)
+
+    @_builtins.property
+    @pulumi.getter(name="allowActionParameters")
+    def allow_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParametersArgs']]:
+        """
+        Additional parameters when Name is Allow.
+        """
+        return pulumi.get(self, "allow_action_parameters")
+
+    @allow_action_parameters.setter
+    def allow_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParametersArgs']]):
+        pulumi.set(self, "allow_action_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="challengeActionParameters")
+    def challenge_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParametersArgs']]:
+        """
+        Additional parameters when Name is Challenge.
+        """
+        return pulumi.get(self, "challenge_action_parameters")
+
+    @challenge_action_parameters.setter
+    def challenge_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParametersArgs']]):
+        pulumi.set(self, "challenge_action_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="denyActionParameters")
+    def deny_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParametersArgs']]:
+        """
+        Additional parameters when Name is Deny.
+        """
+        return pulumi.get(self, "deny_action_parameters")
+
+    @deny_action_parameters.setter
+    def deny_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParametersArgs']]):
+        pulumi.set(self, "deny_action_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The specific action of security execution. The values are:
+        <li>Deny: intercept, block the request to access site resources;</li>
+        <li>Monitor: observe, only record logs;</li>
+        <li>Redirect: redirect to URL;</li>
+        <li>Disabled: disabled, do not enable the specified rule;</li>
+        <li>Allow: allow access, but delay processing requests;</li>
+        <li>Challenge: challenge, respond to challenge content;</li>
+        <li>BlockIP: to be abandoned, IP ban;</li>
+        <li>ReturnCustomPage: to be abandoned, use the specified page to intercept;</li>
+        <li>JSChallenge: to be abandoned, JavaScript challenge;</li>
+        <li>ManagedChallenge: to be abandoned, managed challenge.</li>.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="redirectActionParameters")
+    def redirect_action_parameters(self) -> pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParametersArgs']]:
+        """
+        Additional parameters when Name is Redirect.
+        """
+        return pulumi.get(self, "redirect_action_parameters")
+
+    @redirect_action_parameters.setter
+    def redirect_action_parameters(self, value: pulumi.Input[Optional['SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParametersArgs']]):
+        pulumi.set(self, "redirect_action_parameters", value)
+
+
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParametersArgsDict(TypedDict):
+    max_delay_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Maximum delay response time. Supported unit: seconds, range 5-10.
+    """
+    min_delay_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Minimum delay response time. Supported unit: seconds, range 0-5.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParametersArgs:
+    def __init__(__self__, *,
+                 max_delay_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 min_delay_time: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] max_delay_time: Maximum delay response time. Supported unit: seconds, range 5-10.
+        :param pulumi.Input[_builtins.str] min_delay_time: Minimum delay response time. Supported unit: seconds, range 0-5.
+        """
+        if max_delay_time is not None:
+            pulumi.set(__self__, "max_delay_time", max_delay_time)
+        if min_delay_time is not None:
+            pulumi.set(__self__, "min_delay_time", min_delay_time)
+
+    @_builtins.property
+    @pulumi.getter(name="maxDelayTime")
+    def max_delay_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Maximum delay response time. Supported unit: seconds, range 5-10.
+        """
+        return pulumi.get(self, "max_delay_time")
+
+    @max_delay_time.setter
+    def max_delay_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "max_delay_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minDelayTime")
+    def min_delay_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Minimum delay response time. Supported unit: seconds, range 0-5.
+        """
+        return pulumi.get(self, "min_delay_time")
+
+    @min_delay_time.setter
+    def min_delay_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "min_delay_time", value)
+
+
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParametersArgsDict(TypedDict):
+    challenge_option: pulumi.Input[_builtins.str]
+    """
+    The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+    """
+    attester_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Client authentication method ID.
+    """
+    interval: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The time interval for repeating the challenge.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParametersArgs:
+    def __init__(__self__, *,
+                 challenge_option: pulumi.Input[_builtins.str],
+                 attester_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 interval: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] challenge_option: The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+        :param pulumi.Input[_builtins.str] attester_id: Client authentication method ID.
+        :param pulumi.Input[_builtins.str] interval: The time interval for repeating the challenge.
+        """
+        pulumi.set(__self__, "challenge_option", challenge_option)
+        if attester_id is not None:
+            pulumi.set(__self__, "attester_id", attester_id)
+        if interval is not None:
+            pulumi.set(__self__, "interval", interval)
+
+    @_builtins.property
+    @pulumi.getter(name="challengeOption")
+    def challenge_option(self) -> pulumi.Input[_builtins.str]:
+        """
+        The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+        """
+        return pulumi.get(self, "challenge_option")
+
+    @challenge_option.setter
+    def challenge_option(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "challenge_option", value)
+
+    @_builtins.property
+    @pulumi.getter(name="attesterId")
+    def attester_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Client authentication method ID.
+        """
+        return pulumi.get(self, "attester_id")
+
+    @attester_id.setter
+    def attester_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "attester_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The time interval for repeating the challenge.
+        """
+        return pulumi.get(self, "interval")
+
+    @interval.setter
+    def interval(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "interval", value)
+
+
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParametersArgsDict(TypedDict):
+    block_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+    """
+    block_ip_duration: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    IP blocking duration when BlockIP is on.
+    """
+    error_page_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The PageId of the custom page.
+    """
+    response_code: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Customize the status code of the page.
+    """
+    return_custom_page: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether to use custom pages. Valid values: `on`, `off`.
+    """
+    stall: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Whether to ignore the request source suspension. Valid values: `on`, `off`.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParametersArgs:
+    def __init__(__self__, *,
+                 block_ip: pulumi.Input[Optional[_builtins.str]] = None,
+                 block_ip_duration: pulumi.Input[Optional[_builtins.str]] = None,
+                 error_page_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 response_code: pulumi.Input[Optional[_builtins.str]] = None,
+                 return_custom_page: pulumi.Input[Optional[_builtins.str]] = None,
+                 stall: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] block_ip: Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] block_ip_duration: IP blocking duration when BlockIP is on.
+        :param pulumi.Input[_builtins.str] error_page_id: The PageId of the custom page.
+        :param pulumi.Input[_builtins.str] response_code: Customize the status code of the page.
+        :param pulumi.Input[_builtins.str] return_custom_page: Whether to use custom pages. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] stall: Whether to ignore the request source suspension. Valid values: `on`, `off`.
+        """
+        if block_ip is not None:
+            pulumi.set(__self__, "block_ip", block_ip)
+        if block_ip_duration is not None:
+            pulumi.set(__self__, "block_ip_duration", block_ip_duration)
+        if error_page_id is not None:
+            pulumi.set(__self__, "error_page_id", error_page_id)
+        if response_code is not None:
+            pulumi.set(__self__, "response_code", response_code)
+        if return_custom_page is not None:
+            pulumi.set(__self__, "return_custom_page", return_custom_page)
+        if stall is not None:
+            pulumi.set(__self__, "stall", stall)
+
+    @_builtins.property
+    @pulumi.getter(name="blockIp")
+    def block_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "block_ip")
+
+    @block_ip.setter
+    def block_ip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "block_ip", value)
+
+    @_builtins.property
+    @pulumi.getter(name="blockIpDuration")
+    def block_ip_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IP blocking duration when BlockIP is on.
+        """
+        return pulumi.get(self, "block_ip_duration")
+
+    @block_ip_duration.setter
+    def block_ip_duration(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "block_ip_duration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorPageId")
+    def error_page_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The PageId of the custom page.
+        """
+        return pulumi.get(self, "error_page_id")
+
+    @error_page_id.setter
+    def error_page_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "error_page_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="responseCode")
+    def response_code(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Customize the status code of the page.
+        """
+        return pulumi.get(self, "response_code")
+
+    @response_code.setter
+    def response_code(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "response_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="returnCustomPage")
+    def return_custom_page(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to use custom pages. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "return_custom_page")
+
+    @return_custom_page.setter
+    def return_custom_page(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "return_custom_page", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def stall(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to ignore the request source suspension. Valid values: `on`, `off`.
+        """
+        return pulumi.get(self, "stall")
+
+    @stall.setter
+    def stall(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "stall", value)
+
+
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParametersArgsDict(TypedDict):
+    url: pulumi.Input[_builtins.str]
+    """
+    The URL to redirect.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParametersArgs:
+    def __init__(__self__, *,
+                 url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] url: The URL to redirect.
+        """
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The URL to redirect.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "url", value)
+
+
 class SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgsDict(TypedDict):
     rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgsDict']]]]]
     """
@@ -115472,6 +117309,10 @@ class SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgsDict(TypedDict)
     """
     The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.
     """
+    mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rate limit mode. Valid values: <li>Block: block the access source; </li><li>Throttle: only dispose of excess requests. </li>Defaults to `Block`.
+    """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The name of the precise rate limit.
@@ -115492,6 +117333,7 @@ class SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs:
                  enabled: pulumi.Input[Optional[_builtins.str]] = None,
                  id: pulumi.Input[Optional[_builtins.str]] = None,
                  max_request_threshold: pulumi.Input[Optional[_builtins.int]] = None,
+                 mode: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  priority: pulumi.Input[Optional[_builtins.int]] = None):
         """
@@ -115503,6 +117345,7 @@ class SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs:
         :param pulumi.Input[_builtins.str] enabled: Whether the precise rate limit rule is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
         :param pulumi.Input[_builtins.str] id: The ID of the precise rate limit. <br>The rule ID can support different rule configuration operations: <br> <li> <b>Add</b> a new rule: the ID is empty or the ID parameter is not specified; </li><li> <b>Modify</b> an existing rule: specify the rule ID to be updated/modified; </li><li> <b>Delete</b> an existing rule: in the RateLimitingRules parameter, the existing rules not included in the Rules list will be deleted. </li>.
         :param pulumi.Input[_builtins.int] max_request_threshold: The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.
+        :param pulumi.Input[_builtins.str] mode: Rate limit mode. Valid values: <li>Block: block the access source; </li><li>Throttle: only dispose of excess requests. </li>Defaults to `Block`.
         :param pulumi.Input[_builtins.str] name: The name of the precise rate limit.
         :param pulumi.Input[_builtins.int] priority: The priority of precise rate limiting ranges from 0 to 100, and the default is 0.
         """
@@ -115522,6 +117365,8 @@ class SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs:
             pulumi.set(__self__, "id", id)
         if max_request_threshold is not None:
             pulumi.set(__self__, "max_request_threshold", max_request_threshold)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if priority is not None:
@@ -115622,6 +117467,18 @@ class SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs:
     @max_request_threshold.setter
     def max_request_threshold(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_request_threshold", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rate limit mode. Valid values: <li>Block: block the access source; </li><li>Throttle: only dispose of excess requests. </li>Defaults to `Block`.
+        """
+        return pulumi.get(self, "mode")
+
+    @mode.setter
+    def mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mode", value)
 
     @_builtins.property
     @pulumi.getter
@@ -116104,6 +117961,75 @@ class SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomP
     @response_code.setter
     def response_code(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "response_code", value)
+
+
+class SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgsDict(TypedDict):
+    bot_identification_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Bot identification headers carried in origin requests. Valid values: `EO-Bot-Botnet-ID`.
+    """
+    bot_management_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Advanced bot management module identification result headers carried in origin requests. Valid values: `EO-Bot-Client-Attestation`, `EO-Bot-Client-Risk`, `EO-Bot-Intelligence`, `EO-Bot-IP-Reputation`, `EO-Bot-Known-Tool`, `EO-Bot-Search-Engine`, `EO-Bot-Source-IDC`, `EO-Bot-User-Risk`.
+    """
+    client_fingerprint_headers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Client fingerprint headers carried in origin requests. Valid values: `EO-Bot-Fingerprint`.
+    """
+
+@pulumi.input_type
+class SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgs:
+    def __init__(__self__, *,
+                 bot_identification_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 bot_management_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 client_fingerprint_headers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bot_identification_headers: Bot identification headers carried in origin requests. Valid values: `EO-Bot-Botnet-ID`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bot_management_headers: Advanced bot management module identification result headers carried in origin requests. Valid values: `EO-Bot-Client-Attestation`, `EO-Bot-Client-Risk`, `EO-Bot-Intelligence`, `EO-Bot-IP-Reputation`, `EO-Bot-Known-Tool`, `EO-Bot-Search-Engine`, `EO-Bot-Source-IDC`, `EO-Bot-User-Risk`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_fingerprint_headers: Client fingerprint headers carried in origin requests. Valid values: `EO-Bot-Fingerprint`.
+        """
+        if bot_identification_headers is not None:
+            pulumi.set(__self__, "bot_identification_headers", bot_identification_headers)
+        if bot_management_headers is not None:
+            pulumi.set(__self__, "bot_management_headers", bot_management_headers)
+        if client_fingerprint_headers is not None:
+            pulumi.set(__self__, "client_fingerprint_headers", client_fingerprint_headers)
+
+    @_builtins.property
+    @pulumi.getter(name="botIdentificationHeaders")
+    def bot_identification_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Bot identification headers carried in origin requests. Valid values: `EO-Bot-Botnet-ID`.
+        """
+        return pulumi.get(self, "bot_identification_headers")
+
+    @bot_identification_headers.setter
+    def bot_identification_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "bot_identification_headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="botManagementHeaders")
+    def bot_management_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Advanced bot management module identification result headers carried in origin requests. Valid values: `EO-Bot-Client-Attestation`, `EO-Bot-Client-Risk`, `EO-Bot-Intelligence`, `EO-Bot-IP-Reputation`, `EO-Bot-Known-Tool`, `EO-Bot-Search-Engine`, `EO-Bot-Source-IDC`, `EO-Bot-User-Risk`.
+        """
+        return pulumi.get(self, "bot_management_headers")
+
+    @bot_management_headers.setter
+    def bot_management_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "bot_management_headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientFingerprintHeaders")
+    def client_fingerprint_headers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Client fingerprint headers carried in origin requests. Valid values: `EO-Bot-Fingerprint`.
+        """
+        return pulumi.get(self, "client_fingerprint_headers")
+
+    @client_fingerprint_headers.setter
+    def client_fingerprint_headers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "client_fingerprint_headers", value)
 
 
 class SharedCnameIpsslSettingArgsDict(TypedDict):
@@ -135985,6 +137911,53 @@ class ZoneWorkModeInfoArgs:
     @work_mode.setter
     def work_mode(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "work_mode", value)
+
+
+class GetAvailableOriginAclFamilyFilterArgsDict(TypedDict):
+    name: _builtins.str
+    """
+    Field to be filtered.
+    """
+    values: Sequence[_builtins.str]
+    """
+    Value of the filtered field.
+    """
+
+@pulumi.input_type
+class GetAvailableOriginAclFamilyFilterArgs:
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str name: Field to be filtered.
+        :param Sequence[_builtins.str] values: Value of the filtered field.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Field to be filtered.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: _builtins.str):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Value of the filtered field.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: Sequence[_builtins.str]):
+        pulumi.set(self, "values", value)
 
 
 class GetBillingDataFilterArgsDict(TypedDict):

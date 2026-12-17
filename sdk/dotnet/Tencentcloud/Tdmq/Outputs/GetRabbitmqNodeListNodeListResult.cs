@@ -27,7 +27,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq.Outputs
         /// </summary>
         public readonly int Memory;
         /// <summary>
-        /// node nameNote: This field may return null, indicating that no valid value can be obtained.
+        /// Fuzzy search node name.
         /// </summary>
         public readonly string NodeName;
         /// <summary>

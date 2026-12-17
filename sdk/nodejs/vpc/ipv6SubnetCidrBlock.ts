@@ -9,6 +9,44 @@ import * as utilities from "../utilities";
 /**
  * Provides a resource to create a vpc ipv6SubnetCidrBlock
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "subnet-example",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const example = new tencentcloud.vpc.Ipv6CidrBlock("example", {vpcId: vpc.id});
+ * const exampleIpv6SubnetCidrBlock = new tencentcloud.vpc.Ipv6SubnetCidrBlock("example", {
+ *     vpcId: vpc.id,
+ *     ipv6SubnetCidrBlocks: {
+ *         subnetId: subnet.id,
+ *         ipv6CidrBlock: "xxxxxxxxx",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [AssignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34800)
+ * * Read: [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+ * * Delete: [UnassignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34798)
+ *
  * ## Import
  *
  * vpc ipv6SubnetCidrBlock can be imported using the id, e.g.

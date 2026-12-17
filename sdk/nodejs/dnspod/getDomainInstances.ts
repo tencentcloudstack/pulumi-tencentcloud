@@ -6,6 +6,26 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of dnspod domain instances
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.dnspod.getDomainInstances({
+ *     domain: "example.com",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDomain](https://www.tencentcloud.com/document/api/1157/49038)
+ */
 export function getDomainInstances(args: GetDomainInstancesArgs, opts?: pulumi.InvokeOptions): Promise<GetDomainInstancesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Dnspod/getDomainInstances:getDomainInstances", {
@@ -18,7 +38,13 @@ export function getDomainInstances(args: GetDomainInstancesArgs, opts?: pulumi.I
  * A collection of arguments for invoking getDomainInstances.
  */
 export interface GetDomainInstancesArgs {
+    /**
+     * Domain.
+     */
     domain: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -26,14 +52,40 @@ export interface GetDomainInstancesArgs {
  * A collection of values returned by getDomainInstances.
  */
 export interface GetDomainInstancesResult {
+    /**
+     * The Domain.
+     */
     readonly domain: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * Domain list.
+     */
     readonly instanceLists: outputs.Dnspod.GetDomainInstancesInstanceList[];
     readonly resultOutputFile?: string;
 }
+/**
+ * Use this data source to query detailed information of dnspod domain instances
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.dnspod.getDomainInstances({
+ *     domain: "example.com",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDomain](https://www.tencentcloud.com/document/api/1157/49038)
+ */
 export function getDomainInstancesOutput(args: GetDomainInstancesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDomainInstancesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Dnspod/getDomainInstances:getDomainInstances", {
@@ -46,6 +98,12 @@ export function getDomainInstancesOutput(args: GetDomainInstancesOutputArgs, opt
  * A collection of arguments for invoking getDomainInstances.
  */
 export interface GetDomainInstancesOutputArgs {
+    /**
+     * Domain.
+     */
     domain: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

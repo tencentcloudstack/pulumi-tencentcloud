@@ -11,6 +11,40 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of cynosdb backupDownloadUrl
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cynosdb"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cynosdb.GetBackupDownloadUrl(ctx, &cynosdb.GetBackupDownloadUrlArgs{
+//				ClusterId: "cynosdbmysql-bws8h88b",
+//				BackupId:  480782,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeBackupDownloadUrl](https://www.tencentcloud.com/document/api/1098/48597)
 func GetBackupDownloadUrl(ctx *pulumi.Context, args *GetBackupDownloadUrlArgs, opts ...pulumi.InvokeOption) (*GetBackupDownloadUrlResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetBackupDownloadUrlResult
@@ -23,15 +57,19 @@ func GetBackupDownloadUrl(ctx *pulumi.Context, args *GetBackupDownloadUrlArgs, o
 
 // A collection of arguments for invoking getBackupDownloadUrl.
 type GetBackupDownloadUrlArgs struct {
-	BackupId         int     `pulumi:"backupId"`
-	ClusterId        string  `pulumi:"clusterId"`
+	// Backup ID.
+	BackupId int `pulumi:"backupId"`
+	// Cluster ID.
+	ClusterId string `pulumi:"clusterId"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getBackupDownloadUrl.
 type GetBackupDownloadUrlResult struct {
-	BackupId    int    `pulumi:"backupId"`
-	ClusterId   string `pulumi:"clusterId"`
+	BackupId  int    `pulumi:"backupId"`
+	ClusterId string `pulumi:"clusterId"`
+	// Backup download address.
 	DownloadUrl string `pulumi:"downloadUrl"`
 	// The provider-assigned unique ID for this managed resource.
 	Id               string  `pulumi:"id"`
@@ -45,8 +83,11 @@ func GetBackupDownloadUrlOutput(ctx *pulumi.Context, args GetBackupDownloadUrlOu
 
 // A collection of arguments for invoking getBackupDownloadUrl.
 type GetBackupDownloadUrlOutputArgs struct {
-	BackupId         pulumi.IntInput       `pulumi:"backupId"`
-	ClusterId        pulumi.StringInput    `pulumi:"clusterId"`
+	// Backup ID.
+	BackupId pulumi.IntInput `pulumi:"backupId"`
+	// Cluster ID.
+	ClusterId pulumi.StringInput `pulumi:"clusterId"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
@@ -77,6 +118,7 @@ func (o GetBackupDownloadUrlResultOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupDownloadUrlResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
+// Backup download address.
 func (o GetBackupDownloadUrlResultOutput) DownloadUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupDownloadUrlResult) string { return v.DownloadUrl }).(pulumi.StringOutput)
 }

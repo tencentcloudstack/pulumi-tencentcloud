@@ -22,15 +22,22 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// Whether the anti-theft feature (only applicable to mainland China) is enabled. The possible values are: &lt;li&gt;on: enabled; &lt;/li&gt;&lt;li&gt;off: disabled. &lt;/li&gt;.
         /// </summary>
         public readonly string Enabled;
+        /// <summary>
+        /// Rule ID of traffic anti-theft protection, output only.
+        /// </summary>
+        public readonly string? Id;
 
         [OutputConstructor]
         private SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefense(
             Outputs.SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseAction? action,
 
-            string enabled)
+            string enabled,
+
+            string? id)
         {
             Action = action;
             Enabled = enabled;
+            Id = id;
         }
     }
 }

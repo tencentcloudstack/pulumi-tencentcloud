@@ -26,6 +26,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
         public Input<string> Enabled { get; set; } = null!;
 
         /// <summary>
+        /// Rule ID of adaptive frequency control, output only.
+        /// </summary>
+        [Input("id")]
+        public Input<string>? Id { get; set; }
+
+        /// <summary>
         /// The restriction level of adaptive frequency control. When Enabled is on, this field is required. The values are: &lt;li&gt;Loose: loose; &lt;/li&gt;&lt;li&gt;Moderate: moderate; &lt;/li&gt;&lt;li&gt;Strict: strict. &lt;/li&gt;.
         /// </summary>
         [Input("sensitivity")]

@@ -89,7 +89,6 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/redis"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
@@ -127,17 +126,47 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_, err = tencentcloud.NewSecurityGroupLiteRule(ctx, "sg_rule", &tencentcloud.SecurityGroupLiteRuleArgs{
-//				SecurityGroupId: securityGroup.ID(),
-//				Ingresses: []string{
-//					"ACCEPT#192.168.1.0/24#80#TCP",
-//					"DROP#8.8.8.8#80,90#UDP",
-//					"DROP#0.0.0.0/0#80-90#TCP",
+//			sgRule, err := security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
+//				SecurityGroupId: securityGroup.ID().ToIDOutput().ToStringOutput(),
+//				Ingresses: security.GroupRuleSetIngressArray{
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("192.168.1.0/24"),
+//						Protocol:  pulumi.String("TCP"),
+//						Port:      pulumi.String("80"),
+//					},
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("8.8.8.8"),
+//						Protocol:  pulumi.String("UDP"),
+//						Port:      pulumi.String("80,90"),
+//					},
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("0.0.0.0/0"),
+//						Protocol:  pulumi.String("TCP"),
+//						Port:      pulumi.String("80-90"),
+//					},
 //				},
-//				Egresses: []string{
-//					"ACCEPT#192.168.0.0/16#ALL#TCP",
-//					"ACCEPT#10.0.0.0/8#ALL#ICMP",
-//					"DROP#0.0.0.0/0#ALL#ALL",
+//				Egresses: security.GroupRuleSetEgressArray{
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("192.168.0.0/16"),
+//						Protocol:  pulumi.String("TCP"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("10.0.0.0/8"),
+//						Protocol:  pulumi.String("ICMP"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("0.0.0.0/0"),
+//						Protocol:  pulumi.String("ALL"),
+//						Port:      pulumi.String("ALL"),
+//					},
 //				},
 //			})
 //			if err != nil {
@@ -155,7 +184,7 @@ import (
 //				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
 //				SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
 //				SecurityGroups: pulumi.StringArray{
-//					securityGroup.ID().ToIDOutput().ToStringOutput(),
+//					sgRule.ID().ToIDOutput().ToStringOutput(),
 //				},
 //				ChargeType:    pulumi.String("PREPAID"),
 //				PrepaidPeriod: pulumi.Int(1),
@@ -178,7 +207,6 @@ import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/redis"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
@@ -225,17 +253,47 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_, err = tencentcloud.NewSecurityGroupLiteRule(ctx, "sg_rule", &tencentcloud.SecurityGroupLiteRuleArgs{
-//				SecurityGroupId: securityGroup.ID(),
-//				Ingresses: []string{
-//					"ACCEPT#192.168.1.0/24#80#TCP",
-//					"DROP#8.8.8.8#80,90#UDP",
-//					"DROP#0.0.0.0/0#80-90#TCP",
+//			sgRule, err := security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
+//				SecurityGroupId: securityGroup.ID().ToIDOutput().ToStringOutput(),
+//				Ingresses: security.GroupRuleSetIngressArray{
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("192.168.1.0/24"),
+//						Protocol:  pulumi.String("TCP"),
+//						Port:      pulumi.String("80"),
+//					},
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("8.8.8.8"),
+//						Protocol:  pulumi.String("UDP"),
+//						Port:      pulumi.String("80,90"),
+//					},
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("0.0.0.0/0"),
+//						Protocol:  pulumi.String("TCP"),
+//						Port:      pulumi.String("80-90"),
+//					},
 //				},
-//				Egresses: []string{
-//					"ACCEPT#192.168.0.0/16#ALL#TCP",
-//					"ACCEPT#10.0.0.0/8#ALL#ICMP",
-//					"DROP#0.0.0.0/0#ALL#ALL",
+//				Egresses: security.GroupRuleSetEgressArray{
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("192.168.0.0/16"),
+//						Protocol:  pulumi.String("TCP"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("10.0.0.0/8"),
+//						Protocol:  pulumi.String("ICMP"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("0.0.0.0/0"),
+//						Protocol:  pulumi.String("ALL"),
+//						Port:      pulumi.String("ALL"),
+//					},
 //				},
 //			})
 //			if err != nil {
@@ -254,7 +312,7 @@ import (
 //				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
 //				SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
 //				SecurityGroups: pulumi.StringArray{
-//					securityGroup.ID().ToIDOutput().ToStringOutput(),
+//					sgRule.ID().ToIDOutput().ToStringOutput(),
 //				},
 //			})
 //			if err != nil {
@@ -321,7 +379,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_, err = security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
+//			sgRule, err := security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
 //				SecurityGroupId: securityGroup.ID().ToIDOutput().ToStringOutput(),
 //				Ingresses: security.GroupRuleSetIngressArray{
 //					&security.GroupRuleSetIngressArgs{
@@ -370,7 +428,7 @@ import (
 //				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
 //				SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
 //				SecurityGroups: pulumi.StringArray{
-//					securityGroup.ID().ToIDOutput().ToStringOutput(),
+//					sgRule.ID().ToIDOutput().ToStringOutput(),
 //				},
 //				ForceDelete: pulumi.Bool(true),
 //			})

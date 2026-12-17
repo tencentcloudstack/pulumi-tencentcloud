@@ -16,6 +16,35 @@ import (
 //
 // ## Example Usage
 //
+// ### Create a ses text template
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ses"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := ses.NewTemplate(ctx, "example", &ses.TemplateArgs{
+//				TemplateName: pulumi.String("tf_example_ses_temp"),
+//				TemplateContent: &ses.TemplateTemplateContentArgs{
+//					Text: pulumi.String("example for the ses template"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### Create a ses html template
 //
 // ```go
@@ -81,6 +110,7 @@ import (
 // ## Import
 //
 // ses template can be imported using the id, e.g.
+//
 // ```sh
 // $ pulumi import tencentcloud:Ses/template:Template example template_id
 // ```

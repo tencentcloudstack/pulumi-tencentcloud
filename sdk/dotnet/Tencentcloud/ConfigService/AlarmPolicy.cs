@@ -10,6 +10,66 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.ConfigService
 {
+    /// <summary>
+    /// Provides a resource to create a Config alarm policy.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.ConfigService.AlarmPolicy("example", new()
+    ///     {
+    ///         Name = "tf-example",
+    ///         Type = 1,
+    ///         EventScopes = new[]
+    ///         {
+    ///             1,
+    ///         },
+    ///         RiskLevels = new[]
+    ///         {
+    ///             1,
+    ///             2,
+    ///         },
+    ///         NoticeTime = "09:30:00~23:30:00",
+    ///         NotificationMechanism = "Send in real time",
+    ///         Status = 1,
+    ///         NoticePeriods = new[]
+    ///         {
+    ///             1,
+    ///             2,
+    ///             3,
+    ///             4,
+    ///             5,
+    ///         },
+    ///         Description = "tf example alarm policy",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [AddAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85014)
+    /// * Read: [ListAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85013)
+    /// * Update: [UpdateAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85012)
+    /// * Delete: [DeleteAlarmPolicy](https://www.tencentcloud.com/document/api/1164/84988)
+    /// 
+    /// ## Import
+    /// 
+    /// Config alarm policy can be imported using the alarmPolicyId, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Config/alarmPolicy:AlarmPolicy example 65
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Config/alarmPolicy:AlarmPolicy")]
     public partial class AlarmPolicy : global::Pulumi.CustomResource
     {

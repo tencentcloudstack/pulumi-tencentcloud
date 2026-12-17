@@ -10,6 +10,40 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 {
+    /// <summary>
+    /// Provides a resource to create a sqlserver InstanceSsl
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Sqlserver.InstanceSsl("example", new()
+    ///     {
+    ///         InstanceId = "mssql-qelbzgwf",
+    ///         Type = "enable",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+    ///   - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
+    /// * Read: [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+    /// * Update:
+    ///   - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+    ///   - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Sqlserver/instanceSsl:InstanceSsl")]
     public partial class InstanceSsl : global::Pulumi.CustomResource
     {

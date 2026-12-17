@@ -38,6 +38,46 @@ import (
 //	}
 //
 // ```
+//
+// ### Filtered Queries
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/apigateway"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := apigateway.GetUpstreams(ctx, &apigateway.GetUpstreamsArgs{
+//				UpstreamId: "upstream-4n5bfklc",
+//				Filters: []apigateway.GetUpstreamsFilter{
+//					{
+//						Name: "ServiceId",
+//						Values: []string{
+//							"service-hvg0uueg",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeUpstreamBindApis](https://www.tencentcloud.com/search/?wd=DescribeUpstreamBindApis&type=document&lang=en)
 func LookupUpstreams(ctx *pulumi.Context, args *LookupUpstreamsArgs, opts ...pulumi.InvokeOption) (*LookupUpstreamsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupUpstreamsResult

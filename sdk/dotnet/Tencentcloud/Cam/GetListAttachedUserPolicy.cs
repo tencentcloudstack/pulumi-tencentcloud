@@ -12,12 +12,96 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cam
 {
     public static class GetListAttachedUserPolicy
     {
+        /// <summary>
+        /// Use this data source to query detailed information of cam ListAttachedUserPolicy
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var listAttachedUserPolicy = Tencentcloud.Cam.GetListAttachedUserPolicy.Invoke(new()
+        ///     {
+        ///         TargetUin = 100032767426,
+        ///         AttachType = 0,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [ListAttachedUserAllPolicies](https://www.tencentcloud.com/document/api/598/44834)
+        /// </summary>
         public static Task<GetListAttachedUserPolicyResult> InvokeAsync(GetListAttachedUserPolicyArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetListAttachedUserPolicyResult>("tencentcloud:Cam/getListAttachedUserPolicy:getListAttachedUserPolicy", args ?? new GetListAttachedUserPolicyArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of cam ListAttachedUserPolicy
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var listAttachedUserPolicy = Tencentcloud.Cam.GetListAttachedUserPolicy.Invoke(new()
+        ///     {
+        ///         TargetUin = 100032767426,
+        ///         AttachType = 0,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [ListAttachedUserAllPolicies](https://www.tencentcloud.com/document/api/598/44834)
+        /// </summary>
         public static Output<GetListAttachedUserPolicyResult> Invoke(GetListAttachedUserPolicyInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetListAttachedUserPolicyResult>("tencentcloud:Cam/getListAttachedUserPolicy:getListAttachedUserPolicy", args ?? new GetListAttachedUserPolicyInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of cam ListAttachedUserPolicy
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var listAttachedUserPolicy = Tencentcloud.Cam.GetListAttachedUserPolicy.Invoke(new()
+        ///     {
+        ///         TargetUin = 100032767426,
+        ///         AttachType = 0,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [ListAttachedUserAllPolicies](https://www.tencentcloud.com/document/api/598/44834)
+        /// </summary>
         public static Output<GetListAttachedUserPolicyResult> Invoke(GetListAttachedUserPolicyInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetListAttachedUserPolicyResult>("tencentcloud:Cam/getListAttachedUserPolicy:getListAttachedUserPolicy", args ?? new GetListAttachedUserPolicyInvokeArgs(), options.WithDefaults());
     }
@@ -25,18 +109,33 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cam
 
     public sealed class GetListAttachedUserPolicyArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// 0: Return direct association and group association policies, 1: Only return direct association policies, 2: Only return group association policies.
+        /// </summary>
         [Input("attachType", required: true)]
         public int AttachType { get; set; }
 
+        /// <summary>
+        /// Search Keywords.
+        /// </summary>
         [Input("keyword")]
         public string? Keyword { get; set; }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Policy type.
+        /// </summary>
         [Input("strategyType")]
         public int? StrategyType { get; set; }
 
+        /// <summary>
+        /// Target User ID.
+        /// </summary>
         [Input("targetUin", required: true)]
         public int TargetUin { get; set; }
 
@@ -48,18 +147,33 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cam
 
     public sealed class GetListAttachedUserPolicyInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// 0: Return direct association and group association policies, 1: Only return direct association policies, 2: Only return group association policies.
+        /// </summary>
         [Input("attachType", required: true)]
         public Input<int> AttachType { get; set; } = null!;
 
+        /// <summary>
+        /// Search Keywords.
+        /// </summary>
         [Input("keyword")]
         public Input<string>? Keyword { get; set; }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Policy type.
+        /// </summary>
         [Input("strategyType")]
         public Input<int>? StrategyType { get; set; }
 
+        /// <summary>
+        /// Target User ID.
+        /// </summary>
         [Input("targetUin", required: true)]
         public Input<int> TargetUin { get; set; } = null!;
 
@@ -79,8 +193,14 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cam
         /// </summary>
         public readonly string Id;
         public readonly string? Keyword;
+        /// <summary>
+        /// Policy List Data.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetListAttachedUserPolicyPolicyListResult> PolicyLists;
         public readonly string? ResultOutputFile;
+        /// <summary>
+        /// Policy type (1 represents custom policy, 2 represents preset policy).
+        /// </summary>
         public readonly int? StrategyType;
         public readonly int TargetUin;
 

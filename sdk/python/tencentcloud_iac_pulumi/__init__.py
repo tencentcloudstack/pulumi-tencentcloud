@@ -19,6 +19,8 @@ if typing.TYPE_CHECKING:
     advisor = __advisor
     import tencentcloud_iac_pulumi.ags as __ags
     ags = __ags
+    import tencentcloud_iac_pulumi.alb as __alb
+    alb = __alb
     import tencentcloud_iac_pulumi.antiddos as __antiddos
     antiddos = __antiddos
     import tencentcloud_iac_pulumi.apigateway as __apigateway
@@ -65,6 +67,8 @@ if typing.TYPE_CHECKING:
     cdwdoris = __cdwdoris
     import tencentcloud_iac_pulumi.cdwpg as __cdwpg
     cdwpg = __cdwpg
+    import tencentcloud_iac_pulumi.cetcd as __cetcd
+    cetcd = __cetcd
     import tencentcloud_iac_pulumi.cfs as __cfs
     cfs = __cfs
     import tencentcloud_iac_pulumi.cfw as __cfw
@@ -103,6 +107,8 @@ if typing.TYPE_CHECKING:
     cynosdb = __cynosdb
     import tencentcloud_iac_pulumi.dasb as __dasb
     dasb = __dasb
+    import tencentcloud_iac_pulumi.databuddy as __databuddy
+    databuddy = __databuddy
     import tencentcloud_iac_pulumi.dayu as __dayu
     dayu = __dayu
     import tencentcloud_iac_pulumi.dbbrain as __dbbrain
@@ -185,6 +191,8 @@ if typing.TYPE_CHECKING:
     kubernetes = __kubernetes
     import tencentcloud_iac_pulumi.lighthouse as __lighthouse
     lighthouse = __lighthouse
+    import tencentcloud_iac_pulumi.makers as __makers
+    makers = __makers
     import tencentcloud_iac_pulumi.mariadb as __mariadb
     mariadb = __mariadb
     import tencentcloud_iac_pulumi.mdl as __mdl
@@ -297,6 +305,8 @@ if typing.TYPE_CHECKING:
     teo = __teo
     import tencentcloud_iac_pulumi.thpc as __thpc
     thpc = __thpc
+    import tencentcloud_iac_pulumi.tokenhub as __tokenhub
+    tokenhub = __tokenhub
     import tencentcloud_iac_pulumi.trocket as __trocket
     trocket = __trocket
     import tencentcloud_iac_pulumi.tse as __tse
@@ -326,6 +336,7 @@ else:
     address = _utilities.lazy_import('tencentcloud_iac_pulumi.address')
     advisor = _utilities.lazy_import('tencentcloud_iac_pulumi.advisor')
     ags = _utilities.lazy_import('tencentcloud_iac_pulumi.ags')
+    alb = _utilities.lazy_import('tencentcloud_iac_pulumi.alb')
     antiddos = _utilities.lazy_import('tencentcloud_iac_pulumi.antiddos')
     apigateway = _utilities.lazy_import('tencentcloud_iac_pulumi.apigateway')
     apm = _utilities.lazy_import('tencentcloud_iac_pulumi.apm')
@@ -349,6 +360,7 @@ else:
     cdn = _utilities.lazy_import('tencentcloud_iac_pulumi.cdn')
     cdwdoris = _utilities.lazy_import('tencentcloud_iac_pulumi.cdwdoris')
     cdwpg = _utilities.lazy_import('tencentcloud_iac_pulumi.cdwpg')
+    cetcd = _utilities.lazy_import('tencentcloud_iac_pulumi.cetcd')
     cfs = _utilities.lazy_import('tencentcloud_iac_pulumi.cfs')
     cfw = _utilities.lazy_import('tencentcloud_iac_pulumi.cfw')
     chdfs = _utilities.lazy_import('tencentcloud_iac_pulumi.chdfs')
@@ -368,6 +380,7 @@ else:
     cwp = _utilities.lazy_import('tencentcloud_iac_pulumi.cwp')
     cynosdb = _utilities.lazy_import('tencentcloud_iac_pulumi.cynosdb')
     dasb = _utilities.lazy_import('tencentcloud_iac_pulumi.dasb')
+    databuddy = _utilities.lazy_import('tencentcloud_iac_pulumi.databuddy')
     dayu = _utilities.lazy_import('tencentcloud_iac_pulumi.dayu')
     dbbrain = _utilities.lazy_import('tencentcloud_iac_pulumi.dbbrain')
     dbdc = _utilities.lazy_import('tencentcloud_iac_pulumi.dbdc')
@@ -409,6 +422,7 @@ else:
     kms = _utilities.lazy_import('tencentcloud_iac_pulumi.kms')
     kubernetes = _utilities.lazy_import('tencentcloud_iac_pulumi.kubernetes')
     lighthouse = _utilities.lazy_import('tencentcloud_iac_pulumi.lighthouse')
+    makers = _utilities.lazy_import('tencentcloud_iac_pulumi.makers')
     mariadb = _utilities.lazy_import('tencentcloud_iac_pulumi.mariadb')
     mdl = _utilities.lazy_import('tencentcloud_iac_pulumi.mdl')
     mongodb = _utilities.lazy_import('tencentcloud_iac_pulumi.mongodb')
@@ -465,6 +479,7 @@ else:
     tem = _utilities.lazy_import('tencentcloud_iac_pulumi.tem')
     teo = _utilities.lazy_import('tencentcloud_iac_pulumi.teo')
     thpc = _utilities.lazy_import('tencentcloud_iac_pulumi.thpc')
+    tokenhub = _utilities.lazy_import('tencentcloud_iac_pulumi.tokenhub')
     trocket = _utilities.lazy_import('tencentcloud_iac_pulumi.trocket')
     tse = _utilities.lazy_import('tencentcloud_iac_pulumi.tse')
     tsf = _utilities.lazy_import('tencentcloud_iac_pulumi.tsf')
@@ -523,10 +538,26 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Ags/sandboxInstance",
+  "fqn": "tencentcloud_iac_pulumi.ags",
+  "classes": {
+   "tencentcloud:Ags/sandboxInstance:SandboxInstance": "SandboxInstance"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Ags/sandboxTool",
   "fqn": "tencentcloud_iac_pulumi.ags",
   "classes": {
    "tencentcloud:Ags/sandboxTool:SandboxTool": "SandboxTool"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Alb/loadBalancer",
+  "fqn": "tencentcloud_iac_pulumi.alb",
+  "classes": {
+   "tencentcloud:Alb/loadBalancer:LoadBalancer": "LoadBalancer"
   }
  },
  {
@@ -607,6 +638,30 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.antiddos",
   "classes": {
    "tencentcloud:Antiddos/portAclConfig:PortAclConfig": "PortAclConfig"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Antiddos/protection",
+  "fqn": "tencentcloud_iac_pulumi.antiddos",
+  "classes": {
+   "tencentcloud:Antiddos/protection:Protection": "Protection"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Antiddos/protectionPolicy",
+  "fqn": "tencentcloud_iac_pulumi.antiddos",
+  "classes": {
+   "tencentcloud:Antiddos/protectionPolicy:ProtectionPolicy": "ProtectionPolicy"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Antiddos/protectionResource",
+  "fqn": "tencentcloud_iac_pulumi.antiddos",
+  "classes": {
+   "tencentcloud:Antiddos/protectionResource:ProtectionResource": "ProtectionResource"
   }
  },
  {
@@ -1415,6 +1470,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.cam",
   "classes": {
    "tencentcloud:Cam/userSamlConfig:UserSamlConfig": "UserSamlConfig"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Cam/userWo",
+  "fqn": "tencentcloud_iac_pulumi.cam",
+  "classes": {
+   "tencentcloud:Cam/userWo:UserWo": "UserWo"
   }
  },
  {
@@ -2955,6 +3018,30 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Cos/vectorBucket",
+  "fqn": "tencentcloud_iac_pulumi.cos",
+  "classes": {
+   "tencentcloud:Cos/vectorBucket:VectorBucket": "VectorBucket"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Cos/vectorBucketPolicy",
+  "fqn": "tencentcloud_iac_pulumi.cos",
+  "classes": {
+   "tencentcloud:Cos/vectorBucketPolicy:VectorBucketPolicy": "VectorBucketPolicy"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Cos/vectorIndex",
+  "fqn": "tencentcloud_iac_pulumi.cos",
+  "classes": {
+   "tencentcloud:Cos/vectorIndex:VectorIndex": "VectorIndex"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Csip/riskCenter",
   "fqn": "tencentcloud_iac_pulumi.csip",
   "classes": {
@@ -3711,6 +3798,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.dasb",
   "classes": {
    "tencentcloud:Dasb/userGroupMembers:UserGroupMembers": "UserGroupMembers"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Databuddy/analysisSpace",
+  "fqn": "tencentcloud_iac_pulumi.databuddy",
+  "classes": {
+   "tencentcloud:Databuddy/analysisSpace:AnalysisSpace": "AnalysisSpace"
   }
  },
  {
@@ -4931,6 +5026,14 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Fwm/edgeAclRuleOrderConfig",
+  "fqn": "tencentcloud_iac_pulumi.fwm",
+  "classes": {
+   "tencentcloud:Fwm/edgeAclRuleOrderConfig:EdgeAclRuleOrderConfig": "EdgeAclRuleOrderConfig"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Fwm/memberGroupConfig",
   "fqn": "tencentcloud_iac_pulumi.fwm",
   "classes": {
@@ -4943,6 +5046,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.fwm",
   "classes": {
    "tencentcloud:Fwm/natAclRule:NatAclRule": "NatAclRule"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Fwm/natAclRuleOrderConfig",
+  "fqn": "tencentcloud_iac_pulumi.fwm",
+  "classes": {
+   "tencentcloud:Fwm/natAclRuleOrderConfig:NatAclRuleOrderConfig": "NatAclRuleOrderConfig"
   }
  },
  {
@@ -4963,6 +5074,14 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Fwm/securityGroupRuleOrderConfig",
+  "fqn": "tencentcloud_iac_pulumi.fwm",
+  "classes": {
+   "tencentcloud:Fwm/securityGroupRuleOrderConfig:SecurityGroupRuleOrderConfig": "SecurityGroupRuleOrderConfig"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Fwm/strategy",
   "fqn": "tencentcloud_iac_pulumi.fwm",
   "classes": {
@@ -4971,10 +5090,26 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Fwm/strategyOrderConfig",
+  "fqn": "tencentcloud_iac_pulumi.fwm",
+  "classes": {
+   "tencentcloud:Fwm/strategyOrderConfig:StrategyOrderConfig": "StrategyOrderConfig"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Fwm/vpcAclRule",
   "fqn": "tencentcloud_iac_pulumi.fwm",
   "classes": {
    "tencentcloud:Fwm/vpcAclRule:VpcAclRule": "VpcAclRule"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Fwm/vpcAclRuleOrderConfig",
+  "fqn": "tencentcloud_iac_pulumi.fwm",
+  "classes": {
+   "tencentcloud:Fwm/vpcAclRuleOrderConfig:VpcAclRuleOrderConfig": "VpcAclRuleOrderConfig"
   }
  },
  {
@@ -5827,6 +5962,30 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Makers/project",
+  "fqn": "tencentcloud_iac_pulumi.makers",
+  "classes": {
+   "tencentcloud:Makers/project:Project": "Project"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Makers/projectEnvs",
+  "fqn": "tencentcloud_iac_pulumi.makers",
+  "classes": {
+   "tencentcloud:Makers/projectEnvs:ProjectEnvs": "ProjectEnvs"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Makers/zoneCustomDomain",
+  "fqn": "tencentcloud_iac_pulumi.makers",
+  "classes": {
+   "tencentcloud:Makers/zoneCustomDomain:ZoneCustomDomain": "ZoneCustomDomain"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Mariadb/account",
   "fqn": "tencentcloud_iac_pulumi.mariadb",
   "classes": {
@@ -6119,6 +6278,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.monitor",
   "classes": {
    "tencentcloud:Monitor/bindingReceiver:BindingReceiver": "BindingReceiver"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Monitor/dispenseExternalRule",
+  "fqn": "tencentcloud_iac_pulumi.monitor",
+  "classes": {
+   "tencentcloud:Monitor/dispenseExternalRule:DispenseExternalRule": "DispenseExternalRule"
   }
  },
  {
@@ -7047,6 +7214,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.nat",
   "classes": {
    "tencentcloud:Nat/refreshNatDcRoute:RefreshNatDcRoute": "RefreshNatDcRoute"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Oceanus/cluster",
+  "fqn": "tencentcloud_iac_pulumi.oceanus",
+  "classes": {
+   "tencentcloud:Oceanus/cluster:Cluster": "Cluster"
   }
  },
  {
@@ -9267,10 +9442,58 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Tdmysql/cloneInstance",
+  "fqn": "tencentcloud_iac_pulumi.tdmysql",
+  "classes": {
+   "tencentcloud:Tdmysql/cloneInstance:CloneInstance": "CloneInstance"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Tdmysql/dbInstance",
   "fqn": "tencentcloud_iac_pulumi.tdmysql",
   "classes": {
    "tencentcloud:Tdmysql/dbInstance:DbInstance": "DbInstance"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tdmysql/dbsBackup",
+  "fqn": "tencentcloud_iac_pulumi.tdmysql",
+  "classes": {
+   "tencentcloud:Tdmysql/dbsBackup:DbsBackup": "DbsBackup"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tdmysql/dbsBackupPolicyConfig",
+  "fqn": "tencentcloud_iac_pulumi.tdmysql",
+  "classes": {
+   "tencentcloud:Tdmysql/dbsBackupPolicyConfig:DbsBackupPolicyConfig": "DbsBackupPolicyConfig"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tdmysql/standbyDbInstance",
+  "fqn": "tencentcloud_iac_pulumi.tdmysql",
+  "classes": {
+   "tencentcloud:Tdmysql/standbyDbInstance:StandbyDbInstance": "StandbyDbInstance"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tdmysql/user",
+  "fqn": "tencentcloud_iac_pulumi.tdmysql",
+  "classes": {
+   "tencentcloud:Tdmysql/user:User": "User"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tdmysql/userPrivilegeConfig",
+  "fqn": "tencentcloud_iac_pulumi.tdmysql",
+  "classes": {
+   "tencentcloud:Tdmysql/userPrivilegeConfig:UserPrivilegeConfig": "UserPrivilegeConfig"
   }
  },
  {
@@ -9799,6 +10022,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.thpc",
   "classes": {
    "tencentcloud:Thpc/workspaces:Workspaces": "Workspaces"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tokenhub/apiKey",
+  "fqn": "tencentcloud_iac_pulumi.tokenhub",
+  "classes": {
+   "tencentcloud:Tokenhub/apiKey:ApiKey": "ApiKey"
   }
  },
  {

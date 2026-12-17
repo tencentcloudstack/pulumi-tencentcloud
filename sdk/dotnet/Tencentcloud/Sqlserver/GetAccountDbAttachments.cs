@@ -14,18 +14,336 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
     {
         /// <summary>
         /// Use this data source to query the list of SQL Server account DB privileges.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+        ///     {
+        ///         Product = "sqlserver",
+        ///     });
+        /// 
+        ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+        ///     {
+        ///         Name = "example-vpc",
+        ///         CidrBlock = "10.0.0.0/16",
+        ///     });
+        /// 
+        ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+        ///     {
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+        ///         Name = "example-vpc",
+        ///         VpcId = vpc.Id,
+        ///         CidrBlock = "10.0.0.0/16",
+        ///         IsMulticast = false,
+        ///     });
+        /// 
+        ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+        ///     {
+        ///         Name = "example-sg",
+        ///         Description = "desc.",
+        ///     });
+        /// 
+        ///     var example = new Tencentcloud.Sqlserver.Instance("example", new()
+        ///     {
+        ///         Name = "tf_example_sql",
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+        ///         ChargeType = "POSTPAID_BY_HOUR",
+        ///         Period = 1,
+        ///         VpcId = vpc.Id,
+        ///         SubnetId = subnet.Id,
+        ///         SecurityGroups = new[]
+        ///         {
+        ///             securityGroup.Id,
+        ///         },
+        ///         ProjectId = 0,
+        ///         Memory = 2,
+        ///         Storage = 20,
+        ///         MaintenanceWeekSets = new[]
+        ///         {
+        ///             1,
+        ///             2,
+        ///             3,
+        ///         },
+        ///         MaintenanceStartTime = "01:00",
+        ///         MaintenanceTimeSpan = 3,
+        ///         Tags = 
+        ///         {
+        ///             { "createBy", "tfExample" },
+        ///         },
+        ///     });
+        /// 
+        ///     var exampleDb = new Tencentcloud.Sqlserver.Db("example", new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         Name = "tfExampleDb",
+        ///         Charset = "Chinese_PRC_BIN",
+        ///         Remark = "remark desc.",
+        ///     });
+        /// 
+        ///     var exampleAccount = new Tencentcloud.Sqlserver.Account("example", new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         Name = "tf_example_account",
+        ///         Password = "PassWord@123",
+        ///         Remark = "remark desc.",
+        ///     });
+        /// 
+        ///     var exampleAccountDbAttachment = new Tencentcloud.Sqlserver.AccountDbAttachment("example", new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         AccountName = exampleAccount.Name,
+        ///         DbName = exampleDb.Name,
+        ///         Privilege = "ReadWrite",
+        ///     });
+        /// 
+        ///     var test = Tencentcloud.Sqlserver.GetAccountDbAttachments.Invoke(new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         AccountName = exampleAccountDbAttachment.AccountName,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeAccounts](https://www.tencentcloud.com/document/api/238/32116)
+        ///   - [DescribeDBs](https://www.tencentcloud.com/document/api/238/32114)
         /// </summary>
         public static Task<GetAccountDbAttachmentsResult> InvokeAsync(GetAccountDbAttachmentsArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetAccountDbAttachmentsResult>("tencentcloud:Sqlserver/getAccountDbAttachments:getAccountDbAttachments", args ?? new GetAccountDbAttachmentsArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query the list of SQL Server account DB privileges.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+        ///     {
+        ///         Product = "sqlserver",
+        ///     });
+        /// 
+        ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+        ///     {
+        ///         Name = "example-vpc",
+        ///         CidrBlock = "10.0.0.0/16",
+        ///     });
+        /// 
+        ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+        ///     {
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+        ///         Name = "example-vpc",
+        ///         VpcId = vpc.Id,
+        ///         CidrBlock = "10.0.0.0/16",
+        ///         IsMulticast = false,
+        ///     });
+        /// 
+        ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+        ///     {
+        ///         Name = "example-sg",
+        ///         Description = "desc.",
+        ///     });
+        /// 
+        ///     var example = new Tencentcloud.Sqlserver.Instance("example", new()
+        ///     {
+        ///         Name = "tf_example_sql",
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+        ///         ChargeType = "POSTPAID_BY_HOUR",
+        ///         Period = 1,
+        ///         VpcId = vpc.Id,
+        ///         SubnetId = subnet.Id,
+        ///         SecurityGroups = new[]
+        ///         {
+        ///             securityGroup.Id,
+        ///         },
+        ///         ProjectId = 0,
+        ///         Memory = 2,
+        ///         Storage = 20,
+        ///         MaintenanceWeekSets = new[]
+        ///         {
+        ///             1,
+        ///             2,
+        ///             3,
+        ///         },
+        ///         MaintenanceStartTime = "01:00",
+        ///         MaintenanceTimeSpan = 3,
+        ///         Tags = 
+        ///         {
+        ///             { "createBy", "tfExample" },
+        ///         },
+        ///     });
+        /// 
+        ///     var exampleDb = new Tencentcloud.Sqlserver.Db("example", new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         Name = "tfExampleDb",
+        ///         Charset = "Chinese_PRC_BIN",
+        ///         Remark = "remark desc.",
+        ///     });
+        /// 
+        ///     var exampleAccount = new Tencentcloud.Sqlserver.Account("example", new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         Name = "tf_example_account",
+        ///         Password = "PassWord@123",
+        ///         Remark = "remark desc.",
+        ///     });
+        /// 
+        ///     var exampleAccountDbAttachment = new Tencentcloud.Sqlserver.AccountDbAttachment("example", new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         AccountName = exampleAccount.Name,
+        ///         DbName = exampleDb.Name,
+        ///         Privilege = "ReadWrite",
+        ///     });
+        /// 
+        ///     var test = Tencentcloud.Sqlserver.GetAccountDbAttachments.Invoke(new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         AccountName = exampleAccountDbAttachment.AccountName,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeAccounts](https://www.tencentcloud.com/document/api/238/32116)
+        ///   - [DescribeDBs](https://www.tencentcloud.com/document/api/238/32114)
         /// </summary>
         public static Output<GetAccountDbAttachmentsResult> Invoke(GetAccountDbAttachmentsInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetAccountDbAttachmentsResult>("tencentcloud:Sqlserver/getAccountDbAttachments:getAccountDbAttachments", args ?? new GetAccountDbAttachmentsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query the list of SQL Server account DB privileges.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+        ///     {
+        ///         Product = "sqlserver",
+        ///     });
+        /// 
+        ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+        ///     {
+        ///         Name = "example-vpc",
+        ///         CidrBlock = "10.0.0.0/16",
+        ///     });
+        /// 
+        ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+        ///     {
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+        ///         Name = "example-vpc",
+        ///         VpcId = vpc.Id,
+        ///         CidrBlock = "10.0.0.0/16",
+        ///         IsMulticast = false,
+        ///     });
+        /// 
+        ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+        ///     {
+        ///         Name = "example-sg",
+        ///         Description = "desc.",
+        ///     });
+        /// 
+        ///     var example = new Tencentcloud.Sqlserver.Instance("example", new()
+        ///     {
+        ///         Name = "tf_example_sql",
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+        ///         ChargeType = "POSTPAID_BY_HOUR",
+        ///         Period = 1,
+        ///         VpcId = vpc.Id,
+        ///         SubnetId = subnet.Id,
+        ///         SecurityGroups = new[]
+        ///         {
+        ///             securityGroup.Id,
+        ///         },
+        ///         ProjectId = 0,
+        ///         Memory = 2,
+        ///         Storage = 20,
+        ///         MaintenanceWeekSets = new[]
+        ///         {
+        ///             1,
+        ///             2,
+        ///             3,
+        ///         },
+        ///         MaintenanceStartTime = "01:00",
+        ///         MaintenanceTimeSpan = 3,
+        ///         Tags = 
+        ///         {
+        ///             { "createBy", "tfExample" },
+        ///         },
+        ///     });
+        /// 
+        ///     var exampleDb = new Tencentcloud.Sqlserver.Db("example", new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         Name = "tfExampleDb",
+        ///         Charset = "Chinese_PRC_BIN",
+        ///         Remark = "remark desc.",
+        ///     });
+        /// 
+        ///     var exampleAccount = new Tencentcloud.Sqlserver.Account("example", new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         Name = "tf_example_account",
+        ///         Password = "PassWord@123",
+        ///         Remark = "remark desc.",
+        ///     });
+        /// 
+        ///     var exampleAccountDbAttachment = new Tencentcloud.Sqlserver.AccountDbAttachment("example", new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         AccountName = exampleAccount.Name,
+        ///         DbName = exampleDb.Name,
+        ///         Privilege = "ReadWrite",
+        ///     });
+        /// 
+        ///     var test = Tencentcloud.Sqlserver.GetAccountDbAttachments.Invoke(new()
+        ///     {
+        ///         InstanceId = example.Id,
+        ///         AccountName = exampleAccountDbAttachment.AccountName,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeAccounts](https://www.tencentcloud.com/document/api/238/32116)
+        ///   - [DescribeDBs](https://www.tencentcloud.com/document/api/238/32114)
         /// </summary>
         public static Output<GetAccountDbAttachmentsResult> Invoke(GetAccountDbAttachmentsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetAccountDbAttachmentsResult>("tencentcloud:Sqlserver/getAccountDbAttachments:getAccountDbAttachments", args ?? new GetAccountDbAttachmentsInvokeArgs(), options.WithDefaults());

@@ -87,9 +87,10 @@ func frameworkResourceOutputs() []*ResourceOutput {
 		}
 		module, entity := transform.ResolveModuleEntity(resp.TypeName)
 		outputs = append(outputs, &ResourceOutput{
-			Key:      resp.TypeName,
-			Module:   transform.ToPascal(module),
-			Resource: transform.ToPascal(entity),
+			Key:          resp.TypeName,
+			Module:       transform.ToPascal(module),
+			Resource:     transform.ToPascal(entity),
+			CsharpAlters: transform.GetConflictFieldOfCsharpModule(resp.TypeName, nil),
 		})
 	}
 	return outputs
@@ -142,9 +143,10 @@ func frameworkDataSourceOutputs() []*DataSourceOutput {
 		}
 		module, entity := transform.ResolveModuleEntity(resp.TypeName)
 		outputs = append(outputs, &DataSourceOutput{
-			Key:        resp.TypeName,
-			Module:     transform.ToPascal(module),
-			DataSource: "get" + transform.ToPascal(entity),
+			Key:          resp.TypeName,
+			Module:       transform.ToPascal(module),
+			DataSource:   "get" + transform.ToPascal(entity),
+			CsharpAlters: transform.GetConflictFieldOfCsharpModule(resp.TypeName, nil),
 		})
 	}
 	return outputs

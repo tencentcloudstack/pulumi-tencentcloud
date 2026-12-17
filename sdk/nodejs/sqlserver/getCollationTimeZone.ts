@@ -4,6 +4,26 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of sqlserver datasourceCollationTimeZone
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const sqlserverCollationTimeZone = tencentcloud.sqlserver.getCollationTimeZone({
+ *     machineType: "CLOUD_PREMIUM",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeCollationTimeZone](https://www.tencentcloud.com/document/api/238/72700)
+ */
 export function getCollationTimeZone(args?: GetCollationTimeZoneArgs, opts?: pulumi.InvokeOptions): Promise<GetCollationTimeZoneResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -18,8 +38,17 @@ export function getCollationTimeZone(args?: GetCollationTimeZoneArgs, opts?: pul
  * A collection of arguments for invoking getCollationTimeZone.
  */
 export interface GetCollationTimeZoneArgs {
+    /**
+     * Purchase instance version number.
+     */
     dbVersion?: string;
+    /**
+     * The host type of the purchased instance, PM-physical machine, CLOUD_PREMIUM-cloud server high-performance cloud disk, CLOUD_SSD-cloud server SSD cloud disk, CLOUD_HSSD-cloud server enhanced SSD cloud disk, CLOUD_TSSD-cloud server ultra-fast SSD cloud disk, CLOUD_BSSD-cloud server general SSD cloud disk, CLOUD_BASIC-cloud server cloud hard disk, the default value is PM.
+     */
     machineType?: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -27,6 +56,9 @@ export interface GetCollationTimeZoneArgs {
  * A collection of values returned by getCollationTimeZone.
  */
 export interface GetCollationTimeZoneResult {
+    /**
+     * List of system character set collations.
+     */
     readonly collations: string[];
     readonly dbVersion?: string;
     /**
@@ -35,8 +67,31 @@ export interface GetCollationTimeZoneResult {
     readonly id: string;
     readonly machineType?: string;
     readonly resultOutputFile?: string;
+    /**
+     * System time zone list.
+     */
     readonly timeZones: string[];
 }
+/**
+ * Use this data source to query detailed information of sqlserver datasourceCollationTimeZone
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const sqlserverCollationTimeZone = tencentcloud.sqlserver.getCollationTimeZone({
+ *     machineType: "CLOUD_PREMIUM",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeCollationTimeZone](https://www.tencentcloud.com/document/api/238/72700)
+ */
 export function getCollationTimeZoneOutput(args?: GetCollationTimeZoneOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCollationTimeZoneResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -51,7 +106,16 @@ export function getCollationTimeZoneOutput(args?: GetCollationTimeZoneOutputArgs
  * A collection of arguments for invoking getCollationTimeZone.
  */
 export interface GetCollationTimeZoneOutputArgs {
+    /**
+     * Purchase instance version number.
+     */
     dbVersion?: pulumi.Input<string | undefined>;
+    /**
+     * The host type of the purchased instance, PM-physical machine, CLOUD_PREMIUM-cloud server high-performance cloud disk, CLOUD_SSD-cloud server SSD cloud disk, CLOUD_HSSD-cloud server enhanced SSD cloud disk, CLOUD_TSSD-cloud server ultra-fast SSD cloud disk, CLOUD_BSSD-cloud server general SSD cloud disk, CLOUD_BASIC-cloud server cloud hard disk, the default value is PM.
+     */
     machineType?: pulumi.Input<string | undefined>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

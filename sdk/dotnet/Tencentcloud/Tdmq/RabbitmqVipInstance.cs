@@ -13,6 +13,88 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
     /// <summary>
     /// Provides a resource to create a TDMQ rabbitmq vip instance
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///         Name = "ap-guangzhou-6",
+    ///     });
+    /// 
+    ///     // create vpc
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     // create vpc subnet
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         Name = "subnet",
+    ///         VpcId = vpc.Id,
+    ///         AvailabilityZone = "ap-guangzhou-6",
+    ///         CidrBlock = "10.0.20.0/28",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     // create rabbitmq instance
+    ///     var example = new Tencentcloud.Tdmq.RabbitmqVipInstance("example", new()
+    ///     {
+    ///         ZoneIds = new[]
+    ///         {
+    ///             zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Id),
+    ///         },
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         ClusterName = "tf-example-rabbitmq-vip-instance",
+    ///         NodeSpec = "rabbit-vip-basic-1",
+    ///         NodeNum = 1,
+    ///         StorageSize = 200,
+    ///         EnableCreateDefaultHaMirrorQueue = false,
+    ///         AutoRenewFlag = true,
+    ///         TimeSpan = 1,
+    ///     });
+    /// 
+    ///     // create postpaid rabbitmq instance
+    ///     var example2 = new Tencentcloud.Tdmq.RabbitmqVipInstance("example2", new()
+    ///     {
+    ///         ZoneIds = new[]
+    ///         {
+    ///             zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Id),
+    ///         },
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         ClusterName = "tf-example-rabbitmq-vip-instance",
+    ///         NodeSpec = "rabbit-vip-basic-1",
+    ///         NodeNum = 1,
+    ///         StorageSize = 200,
+    ///         EnableCreateDefaultHaMirrorQueue = false,
+    ///         AutoRenewFlag = true,
+    ///         TimeSpan = 1,
+    ///         PayMode = 0,
+    ///         ClusterVersion = "3.11.8",
+    ///         ResourceTags = new[]
+    ///         {
+    ///             new Tencentcloud.Tdmq.Inputs.RabbitmqVipInstanceResourceTagArgs
+    ///             {
+    ///                 TagKey = "tagKey",
+    ///                 TagValue = "tagValue",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ### Enable public network access
     /// 
     /// ```csharp

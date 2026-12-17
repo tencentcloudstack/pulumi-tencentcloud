@@ -11,6 +11,42 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of sqlserver descHaLog
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := sqlserver.GetDescHaLog(ctx, &sqlserver.GetDescHaLogArgs{
+//				InstanceId: "mssql-jdk2pwld",
+//				StartTime:  "2023-12-01 00:00:00",
+//				EndTime:    "2023-12-15 00:00:00",
+//				SwitchType: pulumi.IntRef(1),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeHASwitchLog](https://www.tencentcloud.com/document/api/238/72752)
 func GetDescHaLog(ctx *pulumi.Context, args *GetDescHaLogArgs, opts ...pulumi.InvokeOption) (*GetDescHaLogResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetDescHaLogResult
@@ -23,23 +59,32 @@ func GetDescHaLog(ctx *pulumi.Context, args *GetDescHaLogArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getDescHaLog.
 type GetDescHaLogArgs struct {
-	EndTime          string  `pulumi:"endTime"`
-	InstanceId       string  `pulumi:"instanceId"`
+	// End time (yyyy-MM-dd HH:mm:ss).
+	EndTime string `pulumi:"endTime"`
+	// Instance ID.
+	InstanceId string `pulumi:"instanceId"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
-	StartTime        string  `pulumi:"startTime"`
-	SwitchType       *int    `pulumi:"switchType"`
+	// Start time (yyyy-MM-dd HH:mm:ss).
+	StartTime string `pulumi:"startTime"`
+	// Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
+	SwitchType *int `pulumi:"switchType"`
 }
 
 // A collection of values returned by getDescHaLog.
 type GetDescHaLogResult struct {
+	// Switch end time Note: This field may return null, indicating that no valid value can be obtained.
 	EndTime string `pulumi:"endTime"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string                  `pulumi:"id"`
-	InstanceId       string                  `pulumi:"instanceId"`
-	ResultOutputFile *string                 `pulumi:"resultOutputFile"`
-	StartTime        string                  `pulumi:"startTime"`
-	SwitchLogs       []GetDescHaLogSwitchLog `pulumi:"switchLogs"`
-	SwitchType       *int                    `pulumi:"switchType"`
+	Id               string  `pulumi:"id"`
+	InstanceId       string  `pulumi:"instanceId"`
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
+	// Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+	StartTime string `pulumi:"startTime"`
+	// Master/Slave switching log.
+	SwitchLogs []GetDescHaLogSwitchLog `pulumi:"switchLogs"`
+	// Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+	SwitchType *int `pulumi:"switchType"`
 }
 
 func GetDescHaLogOutput(ctx *pulumi.Context, args GetDescHaLogOutputArgs, opts ...pulumi.InvokeOption) GetDescHaLogResultOutput {
@@ -49,11 +94,16 @@ func GetDescHaLogOutput(ctx *pulumi.Context, args GetDescHaLogOutputArgs, opts .
 
 // A collection of arguments for invoking getDescHaLog.
 type GetDescHaLogOutputArgs struct {
-	EndTime          pulumi.StringInput    `pulumi:"endTime"`
-	InstanceId       pulumi.StringInput    `pulumi:"instanceId"`
+	// End time (yyyy-MM-dd HH:mm:ss).
+	EndTime pulumi.StringInput `pulumi:"endTime"`
+	// Instance ID.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
-	StartTime        pulumi.StringInput    `pulumi:"startTime"`
-	SwitchType       pulumi.IntPtrInput    `pulumi:"switchType"`
+	// Start time (yyyy-MM-dd HH:mm:ss).
+	StartTime pulumi.StringInput `pulumi:"startTime"`
+	// Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
+	SwitchType pulumi.IntPtrInput `pulumi:"switchType"`
 }
 
 func (GetDescHaLogOutputArgs) ElementType() reflect.Type {
@@ -75,6 +125,7 @@ func (o GetDescHaLogResultOutput) ToGetDescHaLogResultOutputWithContext(ctx cont
 	return o
 }
 
+// Switch end time Note: This field may return null, indicating that no valid value can be obtained.
 func (o GetDescHaLogResultOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDescHaLogResult) string { return v.EndTime }).(pulumi.StringOutput)
 }
@@ -92,14 +143,17 @@ func (o GetDescHaLogResultOutput) ResultOutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDescHaLogResult) *string { return v.ResultOutputFile }).(pulumi.StringPtrOutput)
 }
 
+// Switch start time Note: This field may return null, indicating that no valid value can be obtained.
 func (o GetDescHaLogResultOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDescHaLogResult) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
+// Master/Slave switching log.
 func (o GetDescHaLogResultOutput) SwitchLogs() GetDescHaLogSwitchLogArrayOutput {
 	return o.ApplyT(func(v GetDescHaLogResult) []GetDescHaLogSwitchLog { return v.SwitchLogs }).(GetDescHaLogSwitchLogArrayOutput)
 }
 
+// Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
 func (o GetDescHaLogResultOutput) SwitchType() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetDescHaLogResult) *int { return v.SwitchType }).(pulumi.IntPtrOutput)
 }

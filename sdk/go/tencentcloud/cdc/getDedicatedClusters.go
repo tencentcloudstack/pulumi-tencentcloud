@@ -38,6 +38,74 @@ import (
 //	}
 //
 // ```
+//
+// ### Query dedicated clusters by filters
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cdc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+//				Name: pulumi.StringRef("tf-example"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+//				DedicatedClusterIds: []string{
+//					"cluster-aiaui7ei",
+//					"cluster-262n63e8",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+//				Zones: []string{
+//					"ap-guangzhou-2",
+//					"ap-guangzhou-6",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+//				SiteIds: []string{
+//					"site-2qu42ele",
+//					"site-fp8gp962",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+//				LifecycleStatuses: []string{
+//					"PENDING",
+//					"RUNNING",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeDedicatedClusters](https://www.tencentcloud.com/document/api/1226/66388)
 func GetDedicatedClusters(ctx *pulumi.Context, args *GetDedicatedClustersArgs, opts ...pulumi.InvokeOption) (*GetDedicatedClustersResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetDedicatedClustersResult

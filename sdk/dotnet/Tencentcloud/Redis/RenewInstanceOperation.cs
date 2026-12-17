@@ -14,6 +14,128 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     /// Provides a resource to create a redis renew instance operation
     /// 
     /// ## Example Usage
+    /// 
+    /// ### Renew Subscription Instances
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zone = Tencentcloud.Redis.GetZoneConfig.Invoke(new()
+    ///     {
+    ///         TypeId = 7,
+    ///     });
+    /// 
+    ///     var vpc = Tencentcloud.Vpc.GetInstances.Invoke(new()
+    ///     {
+    ///         Name = "Default-VPC",
+    ///     });
+    /// 
+    ///     var subnet = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+    ///     {
+    ///         VpcId = vpc.Apply(getInstancesResult =&gt; getInstancesResult.InstanceLists[0]?.VpcId),
+    ///         AvailabilityZone = zone.Apply(getZoneConfigResult =&gt; getZoneConfigResult.Lists[1]?.Zone),
+    ///     });
+    /// 
+    ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+    ///     {
+    ///         Name = "tf-redis-sg",
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Security.GroupRuleSet("example", new()
+    ///     {
+    ///         SecurityGroupId = securityGroup.Id,
+    ///         Ingresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "192.168.1.0/24",
+    ///                 Protocol = "TCP",
+    ///                 Port = "80",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "8.8.8.8",
+    ///                 Protocol = "UDP",
+    ///                 Port = "80,90",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "TCP",
+    ///                 Port = "80-90",
+    ///             },
+    ///         },
+    ///         Egresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "192.168.0.0/16",
+    ///                 Protocol = "TCP",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "10.0.0.0/8",
+    ///                 Protocol = "ICMP",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleInstance = new Tencentcloud.Redis.Instance("example", new()
+    ///     {
+    ///         AvailabilityZone = zone.Apply(getZoneConfigResult =&gt; getZoneConfigResult.Lists[0]?.Zone),
+    ///         TypeId = zone.Apply(getZoneConfigResult =&gt; getZoneConfigResult.Lists[0]?.TypeId),
+    ///         Password = "Password@123",
+    ///         MemSize = 8192,
+    ///         RedisShardNum = zone.Apply(getZoneConfigResult =&gt; getZoneConfigResult.Lists[0]?.RedisShardNums[0]),
+    ///         RedisReplicasNum = zone.Apply(getZoneConfigResult =&gt; getZoneConfigResult.Lists[0]?.RedisReplicasNums[0]),
+    ///         Name = "tf_example",
+    ///         Port = 6379,
+    ///         VpcId = vpc.Apply(getInstancesResult =&gt; getInstancesResult.InstanceLists[0]?.VpcId),
+    ///         SubnetId = subnet.Apply(getSubnetsResult =&gt; getSubnetsResult.InstanceLists[0]?.SubnetId),
+    ///         SecurityGroups = new[]
+    ///         {
+    ///             example.Id,
+    ///         },
+    ///         ChargeType = "PREPAID",
+    ///         PrepaidPeriod = 1,
+    ///     });
+    /// 
+    ///     var exampleRenewInstanceOperation = new Tencentcloud.Redis.RenewInstanceOperation("example", new()
+    ///     {
+    ///         InstanceId = exampleInstance.Id,
+    ///         Period = 1,
+    ///         ModifyPayMode = "prepaid",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [DescribeInstances](https://www.tencentcloud.com/document/api/239/32065)
+    ///   - [RenewInstance](https://www.tencentcloud.com/document/api/239/32055)
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Redis/renewInstanceOperation:RenewInstanceOperation")]
     public partial class RenewInstanceOperation : global::Pulumi.CustomResource

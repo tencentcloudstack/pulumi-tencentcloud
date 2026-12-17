@@ -172,6 +172,70 @@ class TargetGroupInstanceAttachment(pulumi.CustomResource):
         """
         Provides a resource to create a CLB target group instance attachment.
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        default = tencentcloud.availability.get_zones_by_product(product="cvm")
+        images = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="centos")
+        instance_types = tencentcloud.instance.get_types(cpu_core_count=2,
+            memory_size=4,
+            filters=[{
+                "name": "instance-family",
+                "values": ["S5"],
+            }])
+        vpc = tencentcloud.vpc.Instance("vpc",
+            cidr_block="10.0.0.0/16",
+            name="vpc")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            availability_zone=default.zones[0].name,
+            name="subnet",
+            cidr_block="10.0.1.0/24")
+        example = tencentcloud.instance.Instance("example",
+            instance_name="tf-example",
+            availability_zone=default.zones[0].name,
+            image_id=images.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            system_disk_size=50,
+            hostname="user",
+            project_id=0,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            internet_max_bandwidth_out=100,
+            data_disks=[{
+                "data_disk_type": "CLOUD_PREMIUM",
+                "data_disk_size": 50,
+                "encrypt": False,
+            }],
+            tags={
+                "tagKey": "tagValue",
+            })
+        instances = tencentcloud.instances.get_instance_output(instance_id=example.id)
+        example_target_group = tencentcloud.clb.TargetGroup("example",
+            target_group_name="tf-example",
+            vpc_id=vpc.id)
+        example_target_group_instance_attachment = tencentcloud.clb.TargetGroupInstanceAttachment("example",
+            target_group_id=example_target_group.id,
+            bind_ip=instances.instance_lists[0].private_ip,
+            port=8080,
+            weight=10)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [RegisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33810)
+        * Read: [DescribeTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33828)
+        * Update: [ModifyTargetGroupInstancesWeight](https://www.tencentcloud.com/document/api/214/33813)
+        * Delete: [DeregisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33833)
+
         ## Import
 
         CLB target group instance attachment can be imported using the id, e.g.
@@ -196,6 +260,70 @@ class TargetGroupInstanceAttachment(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a CLB target group instance attachment.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        default = tencentcloud.availability.get_zones_by_product(product="cvm")
+        images = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="centos")
+        instance_types = tencentcloud.instance.get_types(cpu_core_count=2,
+            memory_size=4,
+            filters=[{
+                "name": "instance-family",
+                "values": ["S5"],
+            }])
+        vpc = tencentcloud.vpc.Instance("vpc",
+            cidr_block="10.0.0.0/16",
+            name="vpc")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            availability_zone=default.zones[0].name,
+            name="subnet",
+            cidr_block="10.0.1.0/24")
+        example = tencentcloud.instance.Instance("example",
+            instance_name="tf-example",
+            availability_zone=default.zones[0].name,
+            image_id=images.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            system_disk_size=50,
+            hostname="user",
+            project_id=0,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            internet_max_bandwidth_out=100,
+            data_disks=[{
+                "data_disk_type": "CLOUD_PREMIUM",
+                "data_disk_size": 50,
+                "encrypt": False,
+            }],
+            tags={
+                "tagKey": "tagValue",
+            })
+        instances = tencentcloud.instances.get_instance_output(instance_id=example.id)
+        example_target_group = tencentcloud.clb.TargetGroup("example",
+            target_group_name="tf-example",
+            vpc_id=vpc.id)
+        example_target_group_instance_attachment = tencentcloud.clb.TargetGroupInstanceAttachment("example",
+            target_group_id=example_target_group.id,
+            bind_ip=instances.instance_lists[0].private_ip,
+            port=8080,
+            weight=10)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [RegisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33810)
+        * Read: [DescribeTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33828)
+        * Update: [ModifyTargetGroupInstancesWeight](https://www.tencentcloud.com/document/api/214/33813)
+        * Delete: [DeregisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33833)
 
         ## Import
 

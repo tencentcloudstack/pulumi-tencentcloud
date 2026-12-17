@@ -11,6 +11,18 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const nameSelect = tencentcloud.dc.getInstances({
+ *     name: "t",
+ * });
+ * const id = tencentcloud.dc.getInstances({
+ *     dcId: "dc-kax48sg7",
+ * });
+ * ```
+ *
  * ## API Reference
  *
  * This data source queries the following TencentCloud APIs:
@@ -71,6 +83,18 @@ export interface GetInstancesResult {
  * Use this data source to query detailed information of DC instances.
  *
  * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const nameSelect = tencentcloud.dc.getInstances({
+ *     name: "t",
+ * });
+ * const id = tencentcloud.dc.getInstances({
+ *     dcId: "dc-kax48sg7",
+ * });
+ * ```
  *
  * ## API Reference
  *

@@ -73,6 +73,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdn.Inputs
         [Input("originType", required: true)]
         public Input<string> OriginType { get; set; } = null!;
 
+        [Input("pathBasedOrigins")]
+        private InputList<Inputs.DomainOriginPathBasedOriginGetArgs>? _pathBasedOrigins;
+
+        /// <summary>
+        /// Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
+        /// </summary>
+        public InputList<Inputs.DomainOriginPathBasedOriginGetArgs> PathBasedOrigins
+        {
+            get => _pathBasedOrigins ?? (_pathBasedOrigins = new InputList<Inputs.DomainOriginPathBasedOriginGetArgs>());
+            set => _pathBasedOrigins = value;
+        }
+
         [Input("pathRules")]
         private InputList<Inputs.DomainOriginPathRuleGetArgs>? _pathRules;
 

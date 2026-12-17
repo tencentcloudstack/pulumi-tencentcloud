@@ -25,7 +25,6 @@ import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ccn"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
@@ -86,12 +85,12 @@ import (
 //				return err
 //			}
 //			// attachment instance
-//			_, err = tencentcloud.NewCcnAttachment(ctx, "attachment", &tencentcloud.CcnAttachmentArgs{
-//				CcnId:          example.ID(),
-//				InstanceId:     vpc2.ID(),
-//				InstanceType:   "VPC",
-//				InstanceRegion: region,
-//				RouteTableId:   exampleRouteTable.ID(),
+//			_, err = ccn.NewAttachmentV2(ctx, "attachment", &ccn.AttachmentV2Args{
+//				CcnId:          example.ID().ToIDOutput().ToStringOutput(),
+//				InstanceId:     vpc2.ID().ToIDOutput().ToStringOutput(),
+//				InstanceType:   pulumi.String("VPC"),
+//				InstanceRegion: pulumi.String(region),
+//				RouteTableId:   exampleRouteTable.ID().ToIDOutput().ToStringOutput(),
 //			})
 //			if err != nil {
 //				return err

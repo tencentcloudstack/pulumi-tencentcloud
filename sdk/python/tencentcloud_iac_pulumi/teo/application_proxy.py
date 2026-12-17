@@ -34,10 +34,10 @@ class ApplicationProxyArgs:
         """
         The set of arguments for constructing a ApplicationProxy resource.
 
-        :param pulumi.Input[_builtins.int] accelerate_type: - `0`: Disable acceleration.- `1`: Enable acceleration.
+        :param pulumi.Input[_builtins.int] accelerate_type: `0`: Disable acceleration.- `1`: Enable acceleration.
         :param pulumi.Input[_builtins.str] plat_type: Scheduling mode.- `ip`: Anycast IP.- `domain`: CNAME.
         :param pulumi.Input[_builtins.str] proxy_name: When `ProxyType` is hostname, `ProxyName` is the domain or subdomain name.When `ProxyType` is instance, `ProxyName` is the name of proxy application.
-        :param pulumi.Input[_builtins.int] security_type: - `0`: Disable security protection.- `1`: Enable security protection.
+        :param pulumi.Input[_builtins.int] security_type: `0`: Disable security protection.- `1`: Enable security protection.
         :param pulumi.Input[_builtins.str] zone_id: Site ID.
         :param pulumi.Input['ApplicationProxyIpv6Args'] ipv6: IPv6 access configuration.
         :param pulumi.Input[_builtins.str] proxy_type: Layer 4 proxy mode. Valid values:- `hostname`: subdomain mode.- `instance`: instance mode.
@@ -62,7 +62,7 @@ class ApplicationProxyArgs:
     @pulumi.getter(name="accelerateType")
     def accelerate_type(self) -> pulumi.Input[_builtins.int]:
         """
-        - `0`: Disable acceleration.- `1`: Enable acceleration.
+        `0`: Disable acceleration.- `1`: Enable acceleration.
         """
         return pulumi.get(self, "accelerate_type")
 
@@ -98,7 +98,7 @@ class ApplicationProxyArgs:
     @pulumi.getter(name="securityType")
     def security_type(self) -> pulumi.Input[_builtins.int]:
         """
-        - `0`: Disable security protection.- `1`: Enable security protection.
+        `0`: Disable security protection.- `1`: Enable security protection.
         """
         return pulumi.get(self, "security_type")
 
@@ -188,7 +188,7 @@ class _ApplicationProxyState:
         """
         Input properties used for looking up and filtering ApplicationProxy resources.
 
-        :param pulumi.Input[_builtins.int] accelerate_type: - `0`: Disable acceleration.- `1`: Enable acceleration.
+        :param pulumi.Input[_builtins.int] accelerate_type: `0`: Disable acceleration.- `1`: Enable acceleration.
         :param pulumi.Input[_builtins.str] area: Acceleration area. Valid values: `mainland`, `overseas`.
         :param pulumi.Input[_builtins.str] ban_status: Application proxy block status. Valid values: `banned`, `banning`, `recover`, `recovering`.
         :param pulumi.Input[_builtins.str] host_id: When `ProxyType` is hostname, this field is the ID of the subdomain.
@@ -198,7 +198,7 @@ class _ApplicationProxyState:
         :param pulumi.Input[_builtins.str] proxy_name: When `ProxyType` is hostname, `ProxyName` is the domain or subdomain name.When `ProxyType` is instance, `ProxyName` is the name of proxy application.
         :param pulumi.Input[_builtins.str] proxy_type: Layer 4 proxy mode. Valid values:- `hostname`: subdomain mode.- `instance`: instance mode.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_values: Scheduling information.
-        :param pulumi.Input[_builtins.int] security_type: - `0`: Disable security protection.- `1`: Enable security protection.
+        :param pulumi.Input[_builtins.int] security_type: `0`: Disable security protection.- `1`: Enable security protection.
         :param pulumi.Input[_builtins.int] session_persist_time: Session persistence duration. Value range: 30-3600 (in seconds), default value is 600.
         :param pulumi.Input[_builtins.str] status: Status of this application proxy. Valid values to set is `online` and `offline`.- `online`: Enable.- `offline`: Disable.- `progress`: Deploying.- `stopping`: Deactivating.- `fail`: Deploy or deactivate failed.
         :param pulumi.Input[_builtins.str] update_time: Last modification date.
@@ -239,7 +239,7 @@ class _ApplicationProxyState:
     @pulumi.getter(name="accelerateType")
     def accelerate_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        - `0`: Disable acceleration.- `1`: Enable acceleration.
+        `0`: Disable acceleration.- `1`: Enable acceleration.
         """
         return pulumi.get(self, "accelerate_type")
 
@@ -359,7 +359,7 @@ class _ApplicationProxyState:
     @pulumi.getter(name="securityType")
     def security_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        - `0`: Disable security protection.- `1`: Enable security protection.
+        `0`: Disable security protection.- `1`: Enable security protection.
         """
         return pulumi.get(self, "security_type")
 
@@ -433,16 +433,60 @@ class ApplicationProxy(pulumi.CustomResource):
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a ApplicationProxy resource with the given unique name, props, and options.
+        Provides a resource to create a teo application proxy
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.teo.ApplicationProxy("example",
+            accelerate_type=0,
+            plat_type="domain",
+            proxy_name="test",
+            proxy_type="instance",
+            security_type=1,
+            session_persist_time=0,
+            status="online",
+            zone_id="zone-2o0l8g7zisgt",
+            ipv6={
+                "switch": "off",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateApplicationProxy](https://www.tencentcloud.com/document/api/1145/50985)
+          - [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+          - [DescribeZones](https://www.tencentcloud.com/document/api/1145/50481)
+        * Read: [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+        * Update:
+          - [ModifyApplicationProxy](https://www.tencentcloud.com/document/api/1145/50980)
+          - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+        * Delete:
+          - [DeleteApplicationProxy](https://www.tencentcloud.com/document/api/1145/50983)
+          - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+
+        ## Import
+
+        teo application_proxy can be imported using the zoneId#proxyId, e.g.
+        ```sh
+        $ pulumi import tencentcloud:Teo/applicationProxy:ApplicationProxy example zone-2983wizgxqvm#proxy-6972528a-373a-11ed-afca-52540044a456
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] accelerate_type: - `0`: Disable acceleration.- `1`: Enable acceleration.
+        :param pulumi.Input[_builtins.int] accelerate_type: `0`: Disable acceleration.- `1`: Enable acceleration.
         :param pulumi.Input[Union['ApplicationProxyIpv6Args', 'ApplicationProxyIpv6ArgsDict']] ipv6: IPv6 access configuration.
         :param pulumi.Input[_builtins.str] plat_type: Scheduling mode.- `ip`: Anycast IP.- `domain`: CNAME.
         :param pulumi.Input[_builtins.str] proxy_name: When `ProxyType` is hostname, `ProxyName` is the domain or subdomain name.When `ProxyType` is instance, `ProxyName` is the name of proxy application.
         :param pulumi.Input[_builtins.str] proxy_type: Layer 4 proxy mode. Valid values:- `hostname`: subdomain mode.- `instance`: instance mode.
-        :param pulumi.Input[_builtins.int] security_type: - `0`: Disable security protection.- `1`: Enable security protection.
+        :param pulumi.Input[_builtins.int] security_type: `0`: Disable security protection.- `1`: Enable security protection.
         :param pulumi.Input[_builtins.int] session_persist_time: Session persistence duration. Value range: 30-3600 (in seconds), default value is 600.
         :param pulumi.Input[_builtins.str] status: Status of this application proxy. Valid values to set is `online` and `offline`.- `online`: Enable.- `offline`: Disable.- `progress`: Deploying.- `stopping`: Deactivating.- `fail`: Deploy or deactivate failed.
         :param pulumi.Input[_builtins.str] zone_id: Site ID.
@@ -454,7 +498,51 @@ class ApplicationProxy(pulumi.CustomResource):
                  args: ApplicationProxyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ApplicationProxy resource with the given unique name, props, and options.
+        Provides a resource to create a teo application proxy
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.teo.ApplicationProxy("example",
+            accelerate_type=0,
+            plat_type="domain",
+            proxy_name="test",
+            proxy_type="instance",
+            security_type=1,
+            session_persist_time=0,
+            status="online",
+            zone_id="zone-2o0l8g7zisgt",
+            ipv6={
+                "switch": "off",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateApplicationProxy](https://www.tencentcloud.com/document/api/1145/50985)
+          - [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+          - [DescribeZones](https://www.tencentcloud.com/document/api/1145/50481)
+        * Read: [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+        * Update:
+          - [ModifyApplicationProxy](https://www.tencentcloud.com/document/api/1145/50980)
+          - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+        * Delete:
+          - [DeleteApplicationProxy](https://www.tencentcloud.com/document/api/1145/50983)
+          - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+
+        ## Import
+
+        teo application_proxy can be imported using the zoneId#proxyId, e.g.
+        ```sh
+        $ pulumi import tencentcloud:Teo/applicationProxy:ApplicationProxy example zone-2983wizgxqvm#proxy-6972528a-373a-11ed-afca-52540044a456
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ApplicationProxyArgs args: The arguments to use to populate this resource's properties.
@@ -546,7 +634,7 @@ class ApplicationProxy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] accelerate_type: - `0`: Disable acceleration.- `1`: Enable acceleration.
+        :param pulumi.Input[_builtins.int] accelerate_type: `0`: Disable acceleration.- `1`: Enable acceleration.
         :param pulumi.Input[_builtins.str] area: Acceleration area. Valid values: `mainland`, `overseas`.
         :param pulumi.Input[_builtins.str] ban_status: Application proxy block status. Valid values: `banned`, `banning`, `recover`, `recovering`.
         :param pulumi.Input[_builtins.str] host_id: When `ProxyType` is hostname, this field is the ID of the subdomain.
@@ -556,7 +644,7 @@ class ApplicationProxy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] proxy_name: When `ProxyType` is hostname, `ProxyName` is the domain or subdomain name.When `ProxyType` is instance, `ProxyName` is the name of proxy application.
         :param pulumi.Input[_builtins.str] proxy_type: Layer 4 proxy mode. Valid values:- `hostname`: subdomain mode.- `instance`: instance mode.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] schedule_values: Scheduling information.
-        :param pulumi.Input[_builtins.int] security_type: - `0`: Disable security protection.- `1`: Enable security protection.
+        :param pulumi.Input[_builtins.int] security_type: `0`: Disable security protection.- `1`: Enable security protection.
         :param pulumi.Input[_builtins.int] session_persist_time: Session persistence duration. Value range: 30-3600 (in seconds), default value is 600.
         :param pulumi.Input[_builtins.str] status: Status of this application proxy. Valid values to set is `online` and `offline`.- `online`: Enable.- `offline`: Disable.- `progress`: Deploying.- `stopping`: Deactivating.- `fail`: Deploy or deactivate failed.
         :param pulumi.Input[_builtins.str] update_time: Last modification date.
@@ -587,7 +675,7 @@ class ApplicationProxy(pulumi.CustomResource):
     @pulumi.getter(name="accelerateType")
     def accelerate_type(self) -> pulumi.Output[_builtins.int]:
         """
-        - `0`: Disable acceleration.- `1`: Enable acceleration.
+        `0`: Disable acceleration.- `1`: Enable acceleration.
         """
         return pulumi.get(self, "accelerate_type")
 
@@ -667,7 +755,7 @@ class ApplicationProxy(pulumi.CustomResource):
     @pulumi.getter(name="securityType")
     def security_type(self) -> pulumi.Output[_builtins.int]:
         """
-        - `0`: Disable security protection.- `1`: Enable security protection.
+        `0`: Disable security protection.- `1`: Enable security protection.
         """
         return pulumi.get(self, "security_type")
 

@@ -12,6 +12,29 @@ import * as utilities from "../utilities";
  * > **NOTE — Read is a no-op:** The BH service does not currently provide a query API for the kubeconfig binding. Read does not call any SDK; state is authoritative. External drift (e.g. credential rotation in the web console) is invisible to Terraform — re-apply will overwrite the backend with the HCL value.
  *
  * > **NOTE — Delete is a no-op:** The BH service does not provide an unbind API. `terraform destroy` removes the resource from local state but does NOT remove the kubeconfig binding on the backend. Manage with care.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as std from "@pulumi/std";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.bh.BindDeviceAccountKubeconfig("example", {
+ *     accountId: 12345,
+ *     kubeconfig: std.file({
+ *         input: "kubeconfig.yaml",
+ *     }).then(invoke => invoke.result),
+ *     manageDimension: 1,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&type=document&lang=en)
+ * * Update: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&type=document&lang=en)
  */
 export class BindDeviceAccountKubeconfig extends pulumi.CustomResource {
     /**

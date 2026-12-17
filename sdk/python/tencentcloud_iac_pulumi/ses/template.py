@@ -112,6 +112,19 @@ class Template(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Create a ses text template
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.ses.Template("example",
+            template_name="tf_example_ses_temp",
+            template_content={
+                "text": "example for the ses template",
+            })
+        ```
+
         ### Create a ses html template
 
         ```python
@@ -155,6 +168,7 @@ class Template(pulumi.CustomResource):
         ## Import
 
         ses template can be imported using the id, e.g.
+
         ```sh
         $ pulumi import tencentcloud:Ses/template:Template example template_id
         ```
@@ -176,6 +190,19 @@ class Template(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Create a ses text template
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.ses.Template("example",
+            template_name="tf_example_ses_temp",
+            template_content={
+                "text": "example for the ses template",
+            })
+        ```
+
         ### Create a ses html template
 
         ```python
@@ -219,6 +246,7 @@ class Template(pulumi.CustomResource):
         ## Import
 
         ses template can be imported using the id, e.g.
+
         ```sh
         $ pulumi import tencentcloud:Ses/template:Template example template_id
         ```

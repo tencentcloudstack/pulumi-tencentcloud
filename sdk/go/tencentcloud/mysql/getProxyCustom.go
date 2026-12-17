@@ -11,6 +11,39 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of mysql proxyCustom
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/mysql"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := mysql.GetProxyCustom(ctx, &mysql.GetProxyCustomArgs{
+//				InstanceId: "cdb-fitq5t9h",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeProxyCustomConf](https://www.tencentcloud.com/document/api/236/45195)
 func GetProxyCustom(ctx *pulumi.Context, args *GetProxyCustomArgs, opts ...pulumi.InvokeOption) (*GetProxyCustomResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetProxyCustomResult
@@ -23,18 +56,22 @@ func GetProxyCustom(ctx *pulumi.Context, args *GetProxyCustomArgs, opts ...pulum
 
 // A collection of arguments for invoking getProxyCustom.
 type GetProxyCustomArgs struct {
-	InstanceId       string  `pulumi:"instanceId"`
+	// instanced id.
+	InstanceId string `pulumi:"instanceId"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getProxyCustom.
 type GetProxyCustomResult struct {
+	// proxy configuration.
 	CustomConfs []GetProxyCustomCustomConf `pulumi:"customConfs"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string                     `pulumi:"id"`
-	InstanceId       string                     `pulumi:"instanceId"`
-	ResultOutputFile *string                    `pulumi:"resultOutputFile"`
-	WeightRules      []GetProxyCustomWeightRule `pulumi:"weightRules"`
+	Id               string  `pulumi:"id"`
+	InstanceId       string  `pulumi:"instanceId"`
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
+	// weight limit.
+	WeightRules []GetProxyCustomWeightRule `pulumi:"weightRules"`
 }
 
 func GetProxyCustomOutput(ctx *pulumi.Context, args GetProxyCustomOutputArgs, opts ...pulumi.InvokeOption) GetProxyCustomResultOutput {
@@ -44,7 +81,9 @@ func GetProxyCustomOutput(ctx *pulumi.Context, args GetProxyCustomOutputArgs, op
 
 // A collection of arguments for invoking getProxyCustom.
 type GetProxyCustomOutputArgs struct {
-	InstanceId       pulumi.StringInput    `pulumi:"instanceId"`
+	// instanced id.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
@@ -67,6 +106,7 @@ func (o GetProxyCustomResultOutput) ToGetProxyCustomResultOutputWithContext(ctx 
 	return o
 }
 
+// proxy configuration.
 func (o GetProxyCustomResultOutput) CustomConfs() GetProxyCustomCustomConfArrayOutput {
 	return o.ApplyT(func(v GetProxyCustomResult) []GetProxyCustomCustomConf { return v.CustomConfs }).(GetProxyCustomCustomConfArrayOutput)
 }
@@ -84,6 +124,7 @@ func (o GetProxyCustomResultOutput) ResultOutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetProxyCustomResult) *string { return v.ResultOutputFile }).(pulumi.StringPtrOutput)
 }
 
+// weight limit.
 func (o GetProxyCustomResultOutput) WeightRules() GetProxyCustomWeightRuleArrayOutput {
 	return o.ApplyT(func(v GetProxyCustomResult) []GetProxyCustomWeightRule { return v.WeightRules }).(GetProxyCustomWeightRuleArrayOutput)
 }

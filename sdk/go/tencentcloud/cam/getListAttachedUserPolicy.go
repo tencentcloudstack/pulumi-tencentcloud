@@ -11,6 +11,40 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of cam listAttachedUserPolicy
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cam"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cam.GetListAttachedUserPolicy(ctx, &cam.GetListAttachedUserPolicyArgs{
+//				TargetUin:  100032767426,
+//				AttachType: 0,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [ListAttachedUserAllPolicies](https://www.tencentcloud.com/document/api/598/44834)
 func GetListAttachedUserPolicy(ctx *pulumi.Context, args *GetListAttachedUserPolicyArgs, opts ...pulumi.InvokeOption) (*GetListAttachedUserPolicyResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetListAttachedUserPolicyResult
@@ -23,23 +57,30 @@ func GetListAttachedUserPolicy(ctx *pulumi.Context, args *GetListAttachedUserPol
 
 // A collection of arguments for invoking getListAttachedUserPolicy.
 type GetListAttachedUserPolicyArgs struct {
-	AttachType       int     `pulumi:"attachType"`
-	Keyword          *string `pulumi:"keyword"`
+	// 0: Return direct association and group association policies, 1: Only return direct association policies, 2: Only return group association policies.
+	AttachType int `pulumi:"attachType"`
+	// Search Keywords.
+	Keyword *string `pulumi:"keyword"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
-	StrategyType     *int    `pulumi:"strategyType"`
-	TargetUin        int     `pulumi:"targetUin"`
+	// Policy type.
+	StrategyType *int `pulumi:"strategyType"`
+	// Target User ID.
+	TargetUin int `pulumi:"targetUin"`
 }
 
 // A collection of values returned by getListAttachedUserPolicy.
 type GetListAttachedUserPolicyResult struct {
 	AttachType int `pulumi:"attachType"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string                                `pulumi:"id"`
-	Keyword          *string                               `pulumi:"keyword"`
+	Id      string  `pulumi:"id"`
+	Keyword *string `pulumi:"keyword"`
+	// Policy List Data.
 	PolicyLists      []GetListAttachedUserPolicyPolicyList `pulumi:"policyLists"`
 	ResultOutputFile *string                               `pulumi:"resultOutputFile"`
-	StrategyType     *int                                  `pulumi:"strategyType"`
-	TargetUin        int                                   `pulumi:"targetUin"`
+	// Policy type (1 represents custom policy, 2 represents preset policy).
+	StrategyType *int `pulumi:"strategyType"`
+	TargetUin    int  `pulumi:"targetUin"`
 }
 
 func GetListAttachedUserPolicyOutput(ctx *pulumi.Context, args GetListAttachedUserPolicyOutputArgs, opts ...pulumi.InvokeOption) GetListAttachedUserPolicyResultOutput {
@@ -49,11 +90,16 @@ func GetListAttachedUserPolicyOutput(ctx *pulumi.Context, args GetListAttachedUs
 
 // A collection of arguments for invoking getListAttachedUserPolicy.
 type GetListAttachedUserPolicyOutputArgs struct {
-	AttachType       pulumi.IntInput       `pulumi:"attachType"`
-	Keyword          pulumi.StringPtrInput `pulumi:"keyword"`
+	// 0: Return direct association and group association policies, 1: Only return direct association policies, 2: Only return group association policies.
+	AttachType pulumi.IntInput `pulumi:"attachType"`
+	// Search Keywords.
+	Keyword pulumi.StringPtrInput `pulumi:"keyword"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
-	StrategyType     pulumi.IntPtrInput    `pulumi:"strategyType"`
-	TargetUin        pulumi.IntInput       `pulumi:"targetUin"`
+	// Policy type.
+	StrategyType pulumi.IntPtrInput `pulumi:"strategyType"`
+	// Target User ID.
+	TargetUin pulumi.IntInput `pulumi:"targetUin"`
 }
 
 func (GetListAttachedUserPolicyOutputArgs) ElementType() reflect.Type {
@@ -88,6 +134,7 @@ func (o GetListAttachedUserPolicyResultOutput) Keyword() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetListAttachedUserPolicyResult) *string { return v.Keyword }).(pulumi.StringPtrOutput)
 }
 
+// Policy List Data.
 func (o GetListAttachedUserPolicyResultOutput) PolicyLists() GetListAttachedUserPolicyPolicyListArrayOutput {
 	return o.ApplyT(func(v GetListAttachedUserPolicyResult) []GetListAttachedUserPolicyPolicyList { return v.PolicyLists }).(GetListAttachedUserPolicyPolicyListArrayOutput)
 }
@@ -96,6 +143,7 @@ func (o GetListAttachedUserPolicyResultOutput) ResultOutputFile() pulumi.StringP
 	return o.ApplyT(func(v GetListAttachedUserPolicyResult) *string { return v.ResultOutputFile }).(pulumi.StringPtrOutput)
 }
 
+// Policy type (1 represents custom policy, 2 represents preset policy).
 func (o GetListAttachedUserPolicyResultOutput) StrategyType() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetListAttachedUserPolicyResult) *int { return v.StrategyType }).(pulumi.IntPtrOutput)
 }

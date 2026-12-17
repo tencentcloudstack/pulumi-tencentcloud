@@ -5,7 +5,7 @@ import builtins as _builtins
 import sys
 import warnings
 from collections.abc import Mapping
-from typing import Optional, overload
+from typing import Optional, Union, overload
 
 import pulumi
 import pulumi.runtime
@@ -15,6 +15,8 @@ if sys.version_info >= (3, 11):
 else:
     pass
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['CloudProductLogTaskV2', 'CloudProductLogTaskV2Args']
 
@@ -33,6 +35,7 @@ class CloudProductLogTaskV2Args:
                  logset_id: pulumi.Input[Optional[_builtins.str]] = None,
                  logset_name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 topic_config: pulumi.Input[Optional['CloudProductLogTaskV2TopicConfigArgs']] = None,
                  topic_id: pulumi.Input[Optional[_builtins.str]] = None,
                  topic_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -75,6 +78,7 @@ class CloudProductLogTaskV2Args:
         :param pulumi.Input[_builtins.str] logset_id: Log set ID. Obtain it via the DescribeLogsets API.
         :param pulumi.Input[_builtins.str] logset_name: Log set name, required when `logset_id` is not specified. If the log set does not exist, it will be created automatically.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+        :param pulumi.Input['CloudProductLogTaskV2TopicConfigArgs'] topic_config: Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
         :param pulumi.Input[_builtins.str] topic_id: Log topic ID. Obtain it via the DescribeTopics API.
         :param pulumi.Input[_builtins.str] topic_name: Log topic name, required when `topic_id` is not specified. If the log topic does not exist, it will be created automatically.
         """
@@ -100,6 +104,8 @@ class CloudProductLogTaskV2Args:
             pulumi.set(__self__, "logset_name", logset_name)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if topic_config is not None:
+            pulumi.set(__self__, "topic_config", topic_config)
         if topic_id is not None:
             pulumi.set(__self__, "topic_id", topic_id)
         if topic_name is not None:
@@ -276,6 +282,18 @@ class CloudProductLogTaskV2Args:
         pulumi.set(self, "tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="topicConfig")
+    def topic_config(self) -> pulumi.Input[Optional['CloudProductLogTaskV2TopicConfigArgs']]:
+        """
+        Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
+        """
+        return pulumi.get(self, "topic_config")
+
+    @topic_config.setter
+    def topic_config(self, value: pulumi.Input[Optional['CloudProductLogTaskV2TopicConfigArgs']]):
+        pulumi.set(self, "topic_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="topicId")
     def topic_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -315,6 +333,7 @@ class _CloudProductLogTaskV2State:
                  logset_id: pulumi.Input[Optional[_builtins.str]] = None,
                  logset_name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 topic_config: pulumi.Input[Optional['CloudProductLogTaskV2TopicConfigArgs']] = None,
                  topic_id: pulumi.Input[Optional[_builtins.str]] = None,
                  topic_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -357,6 +376,7 @@ class _CloudProductLogTaskV2State:
         :param pulumi.Input[_builtins.str] logset_id: Log set ID. Obtain it via the DescribeLogsets API.
         :param pulumi.Input[_builtins.str] logset_name: Log set name, required when `logset_id` is not specified. If the log set does not exist, it will be created automatically.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+        :param pulumi.Input['CloudProductLogTaskV2TopicConfigArgs'] topic_config: Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
         :param pulumi.Input[_builtins.str] topic_id: Log topic ID. Obtain it via the DescribeTopics API.
         :param pulumi.Input[_builtins.str] topic_name: Log topic name, required when `topic_id` is not specified. If the log topic does not exist, it will be created automatically.
         """
@@ -387,6 +407,8 @@ class _CloudProductLogTaskV2State:
             pulumi.set(__self__, "logset_name", logset_name)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if topic_config is not None:
+            pulumi.set(__self__, "topic_config", topic_config)
         if topic_id is not None:
             pulumi.set(__self__, "topic_id", topic_id)
         if topic_name is not None:
@@ -563,6 +585,18 @@ class _CloudProductLogTaskV2State:
         pulumi.set(self, "tags", value)
 
     @_builtins.property
+    @pulumi.getter(name="topicConfig")
+    def topic_config(self) -> pulumi.Input[Optional['CloudProductLogTaskV2TopicConfigArgs']]:
+        """
+        Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
+        """
+        return pulumi.get(self, "topic_config")
+
+    @topic_config.setter
+    def topic_config(self, value: pulumi.Input[Optional['CloudProductLogTaskV2TopicConfigArgs']]):
+        pulumi.set(self, "topic_config", value)
+
+    @_builtins.property
     @pulumi.getter(name="topicId")
     def topic_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -605,6 +639,7 @@ class CloudProductLogTaskV2(pulumi.CustomResource):
                  logset_id: pulumi.Input[Optional[_builtins.str]] = None,
                  logset_name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 topic_config: pulumi.Input[Optional[Union['CloudProductLogTaskV2TopicConfigArgs', 'CloudProductLogTaskV2TopicConfigArgsDict']]] = None,
                  topic_id: pulumi.Input[Optional[_builtins.str]] = None,
                  topic_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -735,6 +770,7 @@ class CloudProductLogTaskV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] logset_id: Log set ID. Obtain it via the DescribeLogsets API.
         :param pulumi.Input[_builtins.str] logset_name: Log set name, required when `logset_id` is not specified. If the log set does not exist, it will be created automatically.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+        :param pulumi.Input[Union['CloudProductLogTaskV2TopicConfigArgs', 'CloudProductLogTaskV2TopicConfigArgsDict']] topic_config: Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
         :param pulumi.Input[_builtins.str] topic_id: Log topic ID. Obtain it via the DescribeTopics API.
         :param pulumi.Input[_builtins.str] topic_name: Log topic name, required when `topic_id` is not specified. If the log topic does not exist, it will be created automatically.
         """
@@ -859,6 +895,7 @@ class CloudProductLogTaskV2(pulumi.CustomResource):
                  logset_id: pulumi.Input[Optional[_builtins.str]] = None,
                  logset_name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 topic_config: pulumi.Input[Optional[Union['CloudProductLogTaskV2TopicConfigArgs', 'CloudProductLogTaskV2TopicConfigArgsDict']]] = None,
                  topic_id: pulumi.Input[Optional[_builtins.str]] = None,
                  topic_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -892,6 +929,7 @@ class CloudProductLogTaskV2(pulumi.CustomResource):
             __props__.__dict__["logset_id"] = logset_id
             __props__.__dict__["logset_name"] = logset_name
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["topic_config"] = topic_config
             __props__.__dict__["topic_id"] = topic_id
             __props__.__dict__["topic_name"] = topic_name
         super(CloudProductLogTaskV2, __self__).__init__(
@@ -916,6 +954,7 @@ class CloudProductLogTaskV2(pulumi.CustomResource):
             logset_id: pulumi.Input[Optional[_builtins.str]] = None,
             logset_name: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+            topic_config: pulumi.Input[Optional[Union['CloudProductLogTaskV2TopicConfigArgs', 'CloudProductLogTaskV2TopicConfigArgsDict']]] = None,
             topic_id: pulumi.Input[Optional[_builtins.str]] = None,
             topic_name: pulumi.Input[Optional[_builtins.str]] = None) -> 'CloudProductLogTaskV2':
         """
@@ -962,6 +1001,7 @@ class CloudProductLogTaskV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] logset_id: Log set ID. Obtain it via the DescribeLogsets API.
         :param pulumi.Input[_builtins.str] logset_name: Log set name, required when `logset_id` is not specified. If the log set does not exist, it will be created automatically.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
+        :param pulumi.Input[Union['CloudProductLogTaskV2TopicConfigArgs', 'CloudProductLogTaskV2TopicConfigArgsDict']] topic_config: Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
         :param pulumi.Input[_builtins.str] topic_id: Log topic ID. Obtain it via the DescribeTopics API.
         :param pulumi.Input[_builtins.str] topic_name: Log topic name, required when `topic_id` is not specified. If the log topic does not exist, it will be created automatically.
         """
@@ -981,6 +1021,7 @@ class CloudProductLogTaskV2(pulumi.CustomResource):
         __props__.__dict__["logset_id"] = logset_id
         __props__.__dict__["logset_name"] = logset_name
         __props__.__dict__["tags"] = tags
+        __props__.__dict__["topic_config"] = topic_config
         __props__.__dict__["topic_id"] = topic_id
         __props__.__dict__["topic_name"] = topic_name
         return CloudProductLogTaskV2(resource_name, opts=opts, __props__=__props__)
@@ -1106,6 +1147,14 @@ class CloudProductLogTaskV2(pulumi.CustomResource):
         Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
         """
         return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="topicConfig")
+    def topic_config(self) -> pulumi.Output[Optional['outputs.CloudProductLogTaskV2TopicConfig']]:
+        """
+        Log topic information. When creating a cloud product log task with `topic_name` specified, a log topic with these attributes will be created.
+        """
+        return pulumi.get(self, "topic_config")
 
     @_builtins.property
     @pulumi.getter(name="topicId")

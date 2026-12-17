@@ -45,6 +45,9 @@ class GetDomainInstancesResult:
     @_builtins.property
     @pulumi.getter
     def domain(self) -> _builtins.str:
+        """
+        The Domain.
+        """
         return pulumi.get(self, "domain")
 
     @_builtins.property
@@ -58,6 +61,9 @@ class GetDomainInstancesResult:
     @_builtins.property
     @pulumi.getter(name="instanceLists")
     def instance_lists(self) -> Sequence['outputs.GetDomainInstancesInstanceListResult']:
+        """
+        Domain list.
+        """
         return pulumi.get(self, "instance_lists")
 
     @_builtins.property
@@ -82,7 +88,26 @@ def get_domain_instances(domain: Optional[_builtins.str] = None,
                          result_output_file: Optional[_builtins.str] = None,
                          opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDomainInstancesResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of dnspod domain instances
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.dnspod.get_domain_instances(domain="example.com")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDomain](https://www.tencentcloud.com/document/api/1157/49038)
+
+
+    :param _builtins.str domain: Domain.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['domain'] = domain
@@ -99,7 +124,26 @@ def get_domain_instances_output(domain: pulumi.Input[Optional[_builtins.str]] = 
                                 result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                 opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDomainInstancesResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of dnspod domain instances
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.dnspod.get_domain_instances(domain="example.com")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDomain](https://www.tencentcloud.com/document/api/1157/49038)
+
+
+    :param _builtins.str domain: Domain.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['domain'] = domain

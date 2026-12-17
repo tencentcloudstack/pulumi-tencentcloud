@@ -51,7 +51,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc.Outputs
         /// </summary>
         public readonly string? Protocol;
         /// <summary>
-        /// 源CIDR。.
+        /// Source CIDR.
         /// </summary>
         public readonly string? SourceCidr;
         /// <summary>

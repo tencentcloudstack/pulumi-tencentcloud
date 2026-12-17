@@ -13,6 +13,92 @@ import (
 )
 
 // Provides a resource to create a vpc bandwidthPackageAttachment
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/clb"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				Name:             pulumi.String("subnet-example"),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := vpc.NewBandwidthPackage(ctx, "example", &vpc.BandwidthPackageArgs{
+//				NetworkType:          pulumi.String("BGP"),
+//				ChargeType:           pulumi.String("TOP5_POSTPAID_BY_MONTH"),
+//				BandwidthPackageName: pulumi.String("tf-example"),
+//				Tags: pulumi.StringMap{
+//					"createdBy": pulumi.String("terraform"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleInstance, err := clb.NewInstance(ctx, "example", &clb.InstanceArgs{
+//				NetworkType: pulumi.String("INTERNAL"),
+//				ClbName:     pulumi.String("tf-example"),
+//				ProjectId:   pulumi.Int(0),
+//				VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:    subnet2.ID().ToIDOutput().ToStringOutput(),
+//				Tags: pulumi.StringMap{
+//					"createdBy": pulumi.String("terraform"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewBandwidthPackageAttachment(ctx, "attachment", &vpc.BandwidthPackageAttachmentArgs{
+//				ResourceId:         exampleInstance.ID().ToIDOutput().ToStringOutput(),
+//				BandwidthPackageId: example.ID().ToIDOutput().ToStringOutput(),
+//				NetworkType:        pulumi.String("BGP"),
+//				ResourceType:       pulumi.String("LoadBalance"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [AddBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36923)
+// * Read: [DescribeBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/38516)
+// * Delete: [RemoveBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36917)
 type BandwidthPackageAttachment struct {
 	pulumi.CustomResourceState
 

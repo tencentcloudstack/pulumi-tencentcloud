@@ -14,6 +14,134 @@ import (
 
 // Provides a resource to create a CLB target group instance attachment.
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/clb"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instances"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_default, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cvm",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			images2, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+//				ImageTypes: []string{
+//					"PUBLIC_IMAGE",
+//				},
+//				OsName: pulumi.StringRef("centos"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+//				CpuCoreCount: pulumi.IntRef(2),
+//				MemorySize:   pulumi.IntRef(4),
+//				Filters: []instance.GetTypesFilter{
+//					{
+//						Name: "instance-family",
+//						Values: []string{
+//							"S5",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//				Name:      pulumi.String("vpc"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				AvailabilityZone: pulumi.String(_default.Zones[0].Name),
+//				Name:             pulumi.String("subnet"),
+//				CidrBlock:        pulumi.String("10.0.1.0/24"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+//				InstanceName:            pulumi.String("tf-example"),
+//				AvailabilityZone:        pulumi.String(_default.Zones[0].Name),
+//				ImageId:                 pulumi.String(images2.Images[0].ImageId),
+//				InstanceType:            pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+//				SystemDiskType:          pulumi.String("CLOUD_PREMIUM"),
+//				SystemDiskSize:          pulumi.Int(50),
+//				Hostname:                pulumi.String("user"),
+//				ProjectId:               pulumi.Int(0),
+//				VpcId:                   vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                subnet2.ID().ToIDOutput().ToStringOutput(),
+//				InternetMaxBandwidthOut: pulumi.Int(100),
+//				DataDisks: instance.InstanceDataDiskArray{
+//					&instance.InstanceDataDiskArgs{
+//						DataDiskType: pulumi.String("CLOUD_PREMIUM"),
+//						DataDiskSize: pulumi.Int(50),
+//						Encrypt:      pulumi.Bool(false),
+//					},
+//				},
+//				Tags: pulumi.StringMap{
+//					"tagKey": pulumi.String("tagValue"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			instances2 := instances.GetInstanceOutput(ctx, instances.GetInstanceOutputArgs{
+//				InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+//			}, nil)
+//			exampleTargetGroup, err := clb.NewTargetGroup(ctx, "example", &clb.TargetGroupArgs{
+//				TargetGroupName: pulumi.String("tf-example"),
+//				VpcId:           vpc2.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = clb.NewTargetGroupInstanceAttachment(ctx, "example", &clb.TargetGroupInstanceAttachmentArgs{
+//				TargetGroupId: exampleTargetGroup.ID().ToIDOutput().ToStringOutput(),
+//				BindIp: instances2.ApplyT(func(instances instances.GetInstanceResult) (*string, error) {
+//					return instances2.InstanceLists[0].PrivateIp, nil
+//				}).(pulumi.StringPtrOutput),
+//				Port:   pulumi.Int(8080),
+//				Weight: pulumi.Int(10),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [RegisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33810)
+// * Read: [DescribeTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33828)
+// * Update: [ModifyTargetGroupInstancesWeight](https://www.tencentcloud.com/document/api/214/33813)
+// * Delete: [DeregisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33833)
+//
 // ## Import
 //
 // CLB target group instance attachment can be imported using the id, e.g.

@@ -10,6 +10,48 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata
 {
+    /// <summary>
+    /// Provides a resource to create a WeData data source
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Wedata.WeDataDataSource("example", new()
+    ///     {
+    ///         ProjectId = "2983848457986924544",
+    ///         Name = "tf_example",
+    ///         Type = "MYSQL",
+    ///         ProdConProperties = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["deployType"] = "CONNSTR_PUBLICDB",
+    ///             ["url"] = "jdbc:mysql://1.1.1.1:1111/database",
+    ///             ["username"] = "root",
+    ///             ["password"] = "root",
+    ///         }),
+    ///         DisplayName = "display_name",
+    ///         Description = "description",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateDataSource](https://www.tencentcloud.com/document/api/1174/61095)
+    /// * Read: [GetDataSource](https://www.tencentcloud.com/document/api/1174/77870)
+    /// * Update: [UpdateDataSource](https://www.tencentcloud.com/document/api/1174/77860)
+    /// * Delete: [DeleteDataSource](https://www.tencentcloud.com/document/api/1174/77874)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Wedata/weDataDataSource:WeDataDataSource")]
     public partial class WeDataDataSource : global::Pulumi.CustomResource
     {
@@ -52,118 +94,118 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata
         /// <summary>
         /// Data source configuration information, stored in JSON KV format, with different KV storage information for each data source type.
         /// 
-        /// &gt; deployType: 
-        /// CONNSTR_PUBLICDB(Public network instance) 
+        /// &gt; deployType:
+        /// CONNSTR_PUBLICDB(Public network instance)
         /// CONNSTR_CVMDB(Self-built instance)
         /// INSTANCE(Cloud instance)
         /// 
-        /// ```
+        /// \`\`\`
         /// mysql: Self-built instance
         /// {
-        ///     "deployType": "CONNSTR_CVMDB",
-        ///     "url": "jdbc:mysql://1.1.1.1:1111/database",
-        ///     "username": "root",
-        ///     "password": "root",
-        ///     "region": "ap-shanghai",
-        ///     "vpcId": "vpc-kprq42yo",
-        ///     "type": "MYSQL"
+        /// "deployType": "CONNSTR_CVMDB",
+        /// "url": "jdbc:mysql://1.1.1.1:1111/database",
+        /// "username": "root",
+        /// "password": "root",
+        /// "region": "ap-shanghai",
+        /// "vpcId": "vpc-kprq42yo",
+        /// "type": "MYSQL"
         /// }
         /// mysql: Cloud instance
         /// {
-        ///     "instanceid": "cdb-12uxdo5e",
-        ///     "db": "db",
-        ///     "region": "ap-shanghai",
-        ///     "username": "msyql",
-        ///     "password": "mysql",
-        ///     "deployType": "INSTANCE",
-        ///     "type": "TENCENT_MYSQL"
+        /// "instanceid": "cdb-12uxdo5e",
+        /// "db": "db",
+        /// "region": "ap-shanghai",
+        /// "username": "msyql",
+        /// "password": "mysql",
+        /// "deployType": "INSTANCE",
+        /// "type": "TENCENT_MYSQL"
         /// }
-        /// sql_server: 
+        /// sql_server:
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-        ///     "username": "User1",
-        ///     "password": "Pass2",
-        ///     "type": "SQLSERVER"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+        /// "username": "User1",
+        /// "password": "Pass2",
+        /// "type": "SQLSERVER"
         /// }
         /// redis:
-        ///     redisType:
-        ///     -NO_ACCOUT(No account)
-        ///     -SELF_ACCOUNT(Custom account)
+        /// redisType:
+        /// -NO_ACCOUT(No account)
+        /// -SELF_ACCOUNT(Custom account)
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "username":""
-        ///     "password": "pass",
-        ///     "ip": "1.1.1.1",
-        ///     "port": "6379",
-        ///     "redisType": "NO_ACCOUT",
-        ///     "type": "REDIS"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "username":""
+        /// "password": "pass",
+        /// "ip": "1.1.1.1",
+        /// "port": "6379",
+        /// "redisType": "NO_ACCOUT",
+        /// "type": "REDIS"
         /// }
-        /// oracle: 
+        /// oracle:
         /// {
-        ///     "deployType": "CONNSTR_CVMDB",
-        ///     "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-        ///     "username": "oracle",
-        ///     "password": "pass",
-        ///     "region": "ap-shanghai",
-        ///     "vpcId": "vpc-kprq42yo",
-        ///     "type": "ORACLE"
+        /// "deployType": "CONNSTR_CVMDB",
+        /// "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+        /// "username": "oracle",
+        /// "password": "pass",
+        /// "region": "ap-shanghai",
+        /// "vpcId": "vpc-kprq42yo",
+        /// "type": "ORACLE"
         /// }
         /// mongodb:
-        ///     advanceParams(Custom parameters, will be appended to the URL)
+        /// advanceParams(Custom parameters, will be appended to the URL)
         /// {
-        ///     "advanceParams": [
-        ///         {
-        ///             "key": "authSource",
-        ///             "value": "auth"
-        ///         }
-        ///     ],
-        ///     "db": "admin",
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "username": "user",
-        ///     "password": "pass",
-        ///     "type": "MONGODB",
-        ///     "host": "1.1.1.1:9200"
+        /// "advanceParams": [
+        /// {
+        /// "key": "authSource",
+        /// "value": "auth"
+        /// }
+        /// ],
+        /// "db": "admin",
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "username": "user",
+        /// "password": "pass",
+        /// "type": "MONGODB",
+        /// "host": "1.1.1.1:9200"
         /// }
         /// postgresql:
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "url": "jdbc:postgresql://1.1.1.1:1921/database",
-        ///     "username": "user",
-        ///     "password": "pass",
-        ///     "type": "POSTGRE"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "url": "jdbc:postgresql://1.1.1.1:1921/database",
+        /// "username": "user",
+        /// "password": "pass",
+        /// "type": "POSTGRE"
         /// }
         /// kafka:
-        ///     authType:
-        ///         - sasl
-        ///         - jaas
-        ///         - SaslPlaintext
-        ///         - SaslSsl
-        ///         - GSSAPI
-        ///     ssl:
-        ///         -PLAIN
-        ///         -GSSAPI
+        /// authType:
+        /// - sasl
+        /// - jaas
+        /// - SaslPlaintext
+        /// - SaslSsl
+        /// - GSSAPI
+        /// ssl:
+        /// -PLAIN
+        /// -GSSAPI
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "host": "1.1.1.1:9092",
-        ///     "ssl": "GSSAPI",
-        ///     "authType": "sasl",
-        ///     "type": "KAFKA",
-        ///     "principal": "aaaa",
-        ///     "serviceName": "kafka"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "host": "1.1.1.1:9092",
+        /// "ssl": "GSSAPI",
+        /// "authType": "sasl",
+        /// "type": "KAFKA",
+        /// "principal": "aaaa",
+        /// "serviceName": "kafka"
         /// }
         /// 
         /// cos:
         /// {
-        ///     "region": "ap-shanghai",
-        ///     "deployType": "INSTANCE",
-        ///     "secretId": "aaaaa",
-        ///     "secretKey": "sssssss",
-        ///     "bucket": "aaa",
-        ///     "type": "COS"
+        /// "region": "ap-shanghai",
+        /// "deployType": "INSTANCE",
+        /// "secretId": "aaaaa",
+        /// "secretKey": "sssssss",
+        /// "bucket": "aaa",
+        /// "type": "COS"
         /// }
         /// 
-        /// ```.```
+        /// \`\`\`.
         /// </summary>
         [Output("prodConProperties")]
         public Output<string> ProdConProperties { get; private set; } = null!;
@@ -323,118 +365,118 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata
         /// <summary>
         /// Data source configuration information, stored in JSON KV format, with different KV storage information for each data source type.
         /// 
-        /// &gt; deployType: 
-        /// CONNSTR_PUBLICDB(Public network instance) 
+        /// &gt; deployType:
+        /// CONNSTR_PUBLICDB(Public network instance)
         /// CONNSTR_CVMDB(Self-built instance)
         /// INSTANCE(Cloud instance)
         /// 
-        /// ```
+        /// \`\`\`
         /// mysql: Self-built instance
         /// {
-        ///     "deployType": "CONNSTR_CVMDB",
-        ///     "url": "jdbc:mysql://1.1.1.1:1111/database",
-        ///     "username": "root",
-        ///     "password": "root",
-        ///     "region": "ap-shanghai",
-        ///     "vpcId": "vpc-kprq42yo",
-        ///     "type": "MYSQL"
+        /// "deployType": "CONNSTR_CVMDB",
+        /// "url": "jdbc:mysql://1.1.1.1:1111/database",
+        /// "username": "root",
+        /// "password": "root",
+        /// "region": "ap-shanghai",
+        /// "vpcId": "vpc-kprq42yo",
+        /// "type": "MYSQL"
         /// }
         /// mysql: Cloud instance
         /// {
-        ///     "instanceid": "cdb-12uxdo5e",
-        ///     "db": "db",
-        ///     "region": "ap-shanghai",
-        ///     "username": "msyql",
-        ///     "password": "mysql",
-        ///     "deployType": "INSTANCE",
-        ///     "type": "TENCENT_MYSQL"
+        /// "instanceid": "cdb-12uxdo5e",
+        /// "db": "db",
+        /// "region": "ap-shanghai",
+        /// "username": "msyql",
+        /// "password": "mysql",
+        /// "deployType": "INSTANCE",
+        /// "type": "TENCENT_MYSQL"
         /// }
-        /// sql_server: 
+        /// sql_server:
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-        ///     "username": "User1",
-        ///     "password": "Pass2",
-        ///     "type": "SQLSERVER"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+        /// "username": "User1",
+        /// "password": "Pass2",
+        /// "type": "SQLSERVER"
         /// }
         /// redis:
-        ///     redisType:
-        ///     -NO_ACCOUT(No account)
-        ///     -SELF_ACCOUNT(Custom account)
+        /// redisType:
+        /// -NO_ACCOUT(No account)
+        /// -SELF_ACCOUNT(Custom account)
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "username":""
-        ///     "password": "pass",
-        ///     "ip": "1.1.1.1",
-        ///     "port": "6379",
-        ///     "redisType": "NO_ACCOUT",
-        ///     "type": "REDIS"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "username":""
+        /// "password": "pass",
+        /// "ip": "1.1.1.1",
+        /// "port": "6379",
+        /// "redisType": "NO_ACCOUT",
+        /// "type": "REDIS"
         /// }
-        /// oracle: 
+        /// oracle:
         /// {
-        ///     "deployType": "CONNSTR_CVMDB",
-        ///     "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-        ///     "username": "oracle",
-        ///     "password": "pass",
-        ///     "region": "ap-shanghai",
-        ///     "vpcId": "vpc-kprq42yo",
-        ///     "type": "ORACLE"
+        /// "deployType": "CONNSTR_CVMDB",
+        /// "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+        /// "username": "oracle",
+        /// "password": "pass",
+        /// "region": "ap-shanghai",
+        /// "vpcId": "vpc-kprq42yo",
+        /// "type": "ORACLE"
         /// }
         /// mongodb:
-        ///     advanceParams(Custom parameters, will be appended to the URL)
+        /// advanceParams(Custom parameters, will be appended to the URL)
         /// {
-        ///     "advanceParams": [
-        ///         {
-        ///             "key": "authSource",
-        ///             "value": "auth"
-        ///         }
-        ///     ],
-        ///     "db": "admin",
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "username": "user",
-        ///     "password": "pass",
-        ///     "type": "MONGODB",
-        ///     "host": "1.1.1.1:9200"
+        /// "advanceParams": [
+        /// {
+        /// "key": "authSource",
+        /// "value": "auth"
+        /// }
+        /// ],
+        /// "db": "admin",
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "username": "user",
+        /// "password": "pass",
+        /// "type": "MONGODB",
+        /// "host": "1.1.1.1:9200"
         /// }
         /// postgresql:
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "url": "jdbc:postgresql://1.1.1.1:1921/database",
-        ///     "username": "user",
-        ///     "password": "pass",
-        ///     "type": "POSTGRE"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "url": "jdbc:postgresql://1.1.1.1:1921/database",
+        /// "username": "user",
+        /// "password": "pass",
+        /// "type": "POSTGRE"
         /// }
         /// kafka:
-        ///     authType:
-        ///         - sasl
-        ///         - jaas
-        ///         - SaslPlaintext
-        ///         - SaslSsl
-        ///         - GSSAPI
-        ///     ssl:
-        ///         -PLAIN
-        ///         -GSSAPI
+        /// authType:
+        /// - sasl
+        /// - jaas
+        /// - SaslPlaintext
+        /// - SaslSsl
+        /// - GSSAPI
+        /// ssl:
+        /// -PLAIN
+        /// -GSSAPI
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "host": "1.1.1.1:9092",
-        ///     "ssl": "GSSAPI",
-        ///     "authType": "sasl",
-        ///     "type": "KAFKA",
-        ///     "principal": "aaaa",
-        ///     "serviceName": "kafka"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "host": "1.1.1.1:9092",
+        /// "ssl": "GSSAPI",
+        /// "authType": "sasl",
+        /// "type": "KAFKA",
+        /// "principal": "aaaa",
+        /// "serviceName": "kafka"
         /// }
         /// 
         /// cos:
         /// {
-        ///     "region": "ap-shanghai",
-        ///     "deployType": "INSTANCE",
-        ///     "secretId": "aaaaa",
-        ///     "secretKey": "sssssss",
-        ///     "bucket": "aaa",
-        ///     "type": "COS"
+        /// "region": "ap-shanghai",
+        /// "deployType": "INSTANCE",
+        /// "secretId": "aaaaa",
+        /// "secretKey": "sssssss",
+        /// "bucket": "aaa",
+        /// "type": "COS"
         /// }
         /// 
-        /// ```.```
+        /// \`\`\`.
         /// </summary>
         [Input("prodConProperties", required: true)]
         public Input<string> ProdConProperties { get; set; } = null!;
@@ -561,118 +603,118 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata
         /// <summary>
         /// Data source configuration information, stored in JSON KV format, with different KV storage information for each data source type.
         /// 
-        /// &gt; deployType: 
-        /// CONNSTR_PUBLICDB(Public network instance) 
+        /// &gt; deployType:
+        /// CONNSTR_PUBLICDB(Public network instance)
         /// CONNSTR_CVMDB(Self-built instance)
         /// INSTANCE(Cloud instance)
         /// 
-        /// ```
+        /// \`\`\`
         /// mysql: Self-built instance
         /// {
-        ///     "deployType": "CONNSTR_CVMDB",
-        ///     "url": "jdbc:mysql://1.1.1.1:1111/database",
-        ///     "username": "root",
-        ///     "password": "root",
-        ///     "region": "ap-shanghai",
-        ///     "vpcId": "vpc-kprq42yo",
-        ///     "type": "MYSQL"
+        /// "deployType": "CONNSTR_CVMDB",
+        /// "url": "jdbc:mysql://1.1.1.1:1111/database",
+        /// "username": "root",
+        /// "password": "root",
+        /// "region": "ap-shanghai",
+        /// "vpcId": "vpc-kprq42yo",
+        /// "type": "MYSQL"
         /// }
         /// mysql: Cloud instance
         /// {
-        ///     "instanceid": "cdb-12uxdo5e",
-        ///     "db": "db",
-        ///     "region": "ap-shanghai",
-        ///     "username": "msyql",
-        ///     "password": "mysql",
-        ///     "deployType": "INSTANCE",
-        ///     "type": "TENCENT_MYSQL"
+        /// "instanceid": "cdb-12uxdo5e",
+        /// "db": "db",
+        /// "region": "ap-shanghai",
+        /// "username": "msyql",
+        /// "password": "mysql",
+        /// "deployType": "INSTANCE",
+        /// "type": "TENCENT_MYSQL"
         /// }
-        /// sql_server: 
+        /// sql_server:
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-        ///     "username": "User1",
-        ///     "password": "Pass2",
-        ///     "type": "SQLSERVER"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+        /// "username": "User1",
+        /// "password": "Pass2",
+        /// "type": "SQLSERVER"
         /// }
         /// redis:
-        ///     redisType:
-        ///     -NO_ACCOUT(No account)
-        ///     -SELF_ACCOUNT(Custom account)
+        /// redisType:
+        /// -NO_ACCOUT(No account)
+        /// -SELF_ACCOUNT(Custom account)
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "username":""
-        ///     "password": "pass",
-        ///     "ip": "1.1.1.1",
-        ///     "port": "6379",
-        ///     "redisType": "NO_ACCOUT",
-        ///     "type": "REDIS"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "username":""
+        /// "password": "pass",
+        /// "ip": "1.1.1.1",
+        /// "port": "6379",
+        /// "redisType": "NO_ACCOUT",
+        /// "type": "REDIS"
         /// }
-        /// oracle: 
+        /// oracle:
         /// {
-        ///     "deployType": "CONNSTR_CVMDB",
-        ///     "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-        ///     "username": "oracle",
-        ///     "password": "pass",
-        ///     "region": "ap-shanghai",
-        ///     "vpcId": "vpc-kprq42yo",
-        ///     "type": "ORACLE"
+        /// "deployType": "CONNSTR_CVMDB",
+        /// "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+        /// "username": "oracle",
+        /// "password": "pass",
+        /// "region": "ap-shanghai",
+        /// "vpcId": "vpc-kprq42yo",
+        /// "type": "ORACLE"
         /// }
         /// mongodb:
-        ///     advanceParams(Custom parameters, will be appended to the URL)
+        /// advanceParams(Custom parameters, will be appended to the URL)
         /// {
-        ///     "advanceParams": [
-        ///         {
-        ///             "key": "authSource",
-        ///             "value": "auth"
-        ///         }
-        ///     ],
-        ///     "db": "admin",
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "username": "user",
-        ///     "password": "pass",
-        ///     "type": "MONGODB",
-        ///     "host": "1.1.1.1:9200"
+        /// "advanceParams": [
+        /// {
+        /// "key": "authSource",
+        /// "value": "auth"
+        /// }
+        /// ],
+        /// "db": "admin",
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "username": "user",
+        /// "password": "pass",
+        /// "type": "MONGODB",
+        /// "host": "1.1.1.1:9200"
         /// }
         /// postgresql:
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "url": "jdbc:postgresql://1.1.1.1:1921/database",
-        ///     "username": "user",
-        ///     "password": "pass",
-        ///     "type": "POSTGRE"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "url": "jdbc:postgresql://1.1.1.1:1921/database",
+        /// "username": "user",
+        /// "password": "pass",
+        /// "type": "POSTGRE"
         /// }
         /// kafka:
-        ///     authType:
-        ///         - sasl
-        ///         - jaas
-        ///         - SaslPlaintext
-        ///         - SaslSsl
-        ///         - GSSAPI
-        ///     ssl:
-        ///         -PLAIN
-        ///         -GSSAPI
+        /// authType:
+        /// - sasl
+        /// - jaas
+        /// - SaslPlaintext
+        /// - SaslSsl
+        /// - GSSAPI
+        /// ssl:
+        /// -PLAIN
+        /// -GSSAPI
         /// {
-        ///     "deployType": "CONNSTR_PUBLICDB",
-        ///     "host": "1.1.1.1:9092",
-        ///     "ssl": "GSSAPI",
-        ///     "authType": "sasl",
-        ///     "type": "KAFKA",
-        ///     "principal": "aaaa",
-        ///     "serviceName": "kafka"
+        /// "deployType": "CONNSTR_PUBLICDB",
+        /// "host": "1.1.1.1:9092",
+        /// "ssl": "GSSAPI",
+        /// "authType": "sasl",
+        /// "type": "KAFKA",
+        /// "principal": "aaaa",
+        /// "serviceName": "kafka"
         /// }
         /// 
         /// cos:
         /// {
-        ///     "region": "ap-shanghai",
-        ///     "deployType": "INSTANCE",
-        ///     "secretId": "aaaaa",
-        ///     "secretKey": "sssssss",
-        ///     "bucket": "aaa",
-        ///     "type": "COS"
+        /// "region": "ap-shanghai",
+        /// "deployType": "INSTANCE",
+        /// "secretId": "aaaaa",
+        /// "secretKey": "sssssss",
+        /// "bucket": "aaa",
+        /// "type": "COS"
         /// }
         /// 
-        /// ```.```
+        /// \`\`\`.
         /// </summary>
         [Input("prodConProperties")]
         public Input<string>? ProdConProperties { get; set; }

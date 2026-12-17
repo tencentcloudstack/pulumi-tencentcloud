@@ -12,6 +12,58 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create security group rule.
+//
+// > **NOTE:** It is recommended to use `Security.GroupRuleSet` to manage multiple security group rules, because the index number of a single rule changes dynamically as other rules change.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := security.NewGroup(ctx, "example", &security.GroupArgs{
+//				Name:        pulumi.String("tf-example"),
+//				Description: pulumi.String("security group example."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = security.NewGroupRule(ctx, "example", &security.GroupRuleArgs{
+//				SecurityGroupId: example.ID().ToIDOutput().ToStringOutput(),
+//				Type:            pulumi.String("ingress"),
+//				CidrIp:          pulumi.String("10.0.0.0/16"),
+//				IpProtocol:      pulumi.String("TCP"),
+//				PortRange:       pulumi.String("80,8080"),
+//				Policy:          pulumi.String("ACCEPT"),
+//				Description:     pulumi.String("allow access to the web service."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15807)
+// * Read: [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+// * Delete:
+//   - [DeleteSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15809)
+//   - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
 type GroupRule struct {
 	pulumi.CustomResourceState
 

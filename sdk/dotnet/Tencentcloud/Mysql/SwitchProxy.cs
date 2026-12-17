@@ -10,6 +10,119 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
 {
+    /// <summary>
+    /// Provides a resource to create a mysql SwitchProxy
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "cdb",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-mysql",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "subnet-mysql",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+    ///     {
+    ///         Name = "sg-mysql",
+    ///         Description = "mysql test",
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Mysql.Instance("example", new()
+    ///     {
+    ///         InternetService = 1,
+    ///         EngineVersion = "5.7",
+    ///         ChargeType = "POSTPAID",
+    ///         RootPassword = "PassWord123",
+    ///         SlaveDeployMode = 1,
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         FirstSlaveZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[1]?.Name),
+    ///         SlaveSyncMode = 1,
+    ///         InstanceName = "tf-example-mysql",
+    ///         MemSize = 4000,
+    ///         VolumeSize = 200,
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         IntranetPort = 3306,
+    ///         SecurityGroups = new[]
+    ///         {
+    ///             securityGroup.Id,
+    ///         },
+    ///         Tags = 
+    ///         {
+    ///             { "name", "test" },
+    ///         },
+    ///         Parameters = 
+    ///         {
+    ///             { "character_set_server", "utf8" },
+    ///             { "max_connections", "1000" },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleProxy = new Tencentcloud.Mysql.Proxy("example", new()
+    ///     {
+    ///         InstanceId = example.Id,
+    ///         UniqVpcId = vpc.Id,
+    ///         UniqSubnetId = subnet.Id,
+    ///         ProxyNodeCustoms = new[]
+    ///         {
+    ///             new Tencentcloud.Mysql.Inputs.ProxyProxyNodeCustomArgs
+    ///             {
+    ///                 NodeCount = 2,
+    ///                 Cpu = 2,
+    ///                 Mem = 4000,
+    ///                 Region = "ap-guangzhou",
+    ///                 Zone = "ap-guangzhou-3",
+    ///             },
+    ///         },
+    ///         SecurityGroups = new[]
+    ///         {
+    ///             securityGroup.Id,
+    ///         },
+    ///         Desc = "desc.",
+    ///         ConnectionPoolLimit = 2,
+    ///         Vip = "10.0.0.120",
+    ///         Vport = 3306,
+    ///     });
+    /// 
+    ///     var switchProxy = new Tencentcloud.Mysql.SwitchProxy("switch_proxy", new()
+    ///     {
+    ///         InstanceId = example.Id,
+    ///         ProxyGroupId = exampleProxy.ProxyGroupId,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [DescribeCdbProxyInfo](https://www.tencentcloud.com/document/api/236/55487)
+    ///   - [SwitchCDBProxy](https://www.tencentcloud.com/document/api/236/45188)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Mysql/switchProxy:SwitchProxy")]
     public partial class SwitchProxy : global::Pulumi.CustomResource
     {

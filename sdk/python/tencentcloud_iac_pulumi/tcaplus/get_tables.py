@@ -126,6 +126,32 @@ def get_tables(cluster_id: Optional[_builtins.str] = None,
     """
     Use this data source to query TcaplusDB tables.
 
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    by_cluster = tencentcloud.tcaplus.get_tables(cluster_id="19162256624")
+    tablegroup = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+        tablegroup_id="19162256624:3")
+    name = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+        tablegroup_id="19162256624:3",
+        table_name="guagua")
+    id = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+        table_id="tcaplus-faa65eb7")
+    all = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+        tablegroup_id="19162256624:3",
+        table_id="tcaplus-faa65eb7",
+        table_name="guagua")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeTables](https://www.tencentcloud.com/document/api/1016/35036)
+
 
     :param _builtins.str cluster_id: ID of the TcaplusDB cluster to be query.
     :param _builtins.str result_output_file: File for saving results.
@@ -158,6 +184,32 @@ def get_tables_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTablesResult]:
     """
     Use this data source to query TcaplusDB tables.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    by_cluster = tencentcloud.tcaplus.get_tables(cluster_id="19162256624")
+    tablegroup = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+        tablegroup_id="19162256624:3")
+    name = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+        tablegroup_id="19162256624:3",
+        table_name="guagua")
+    id = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+        table_id="tcaplus-faa65eb7")
+    all = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+        tablegroup_id="19162256624:3",
+        table_id="tcaplus-faa65eb7",
+        table_name="guagua")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeTables](https://www.tencentcloud.com/document/api/1016/35036)
 
 
     :param _builtins.str cluster_id: ID of the TcaplusDB cluster to be query.

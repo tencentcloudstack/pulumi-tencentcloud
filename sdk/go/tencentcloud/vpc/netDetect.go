@@ -16,6 +16,374 @@ import (
 //
 // ## Example Usage
 //
+// ### Create a basic Net Detect
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				Name:             pulumi.String("subnet-example"),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+//				NetDetectName: pulumi.String("tf-example"),
+//				VpcId:         vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:      subnet2.ID().ToIDOutput().ToStringOutput(),
+//				DetectDestinationIps: pulumi.StringArray{
+//					pulumi.String("10.0.0.1"),
+//					pulumi.String("10.0.0.2"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpn"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			vpn2, err := vpn.NewGateway(ctx, "vpn", &vpn.GatewayArgs{
+//				Name:      pulumi.String("tf-example"),
+//				Bandwidth: pulumi.Int(100),
+//				Zone:      pulumi.Any(zones.Zones[0].Name),
+//				Type:      pulumi.String("SSL"),
+//				VpcId:     pulumi.Any(vpc.Id),
+//				Tags: pulumi.StringMap{
+//					"test": pulumi.String("test"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+//				NetDetectName:      pulumi.String("tf-example"),
+//				VpcId:              pulumi.Any(vpc.Id),
+//				SubnetId:           pulumi.Any(subnet.Id),
+//				NextHopType:        pulumi.String("VPN"),
+//				NextHopDestination: vpn2.ID().ToIDOutput().ToStringOutput(),
+//				DetectDestinationIps: pulumi.StringArray{
+//					pulumi.String("192.16.10.10"),
+//					pulumi.String("172.16.10.22"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dc"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := dc.NewGateway(ctx, "example", &dc.GatewayArgs{
+//				Name:              pulumi.String("ci-cdg-vpc-test"),
+//				NetworkInstanceId: pulumi.Any(vpc.Id),
+//				NetworkType:       pulumi.String("VPC"),
+//				GatewayType:       pulumi.String("NAT"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+//				NetDetectName:      pulumi.String("tf-example"),
+//				VpcId:              pulumi.Any(vpc.Id),
+//				SubnetId:           pulumi.Any(subnet.Id),
+//				NextHopType:        pulumi.String("DIRECTCONNECT"),
+//				NextHopDestination: example.ID().ToIDOutput().ToStringOutput(),
+//				DetectDestinationIps: pulumi.StringArray{
+//					pulumi.String("192.16.10.10"),
+//					pulumi.String("172.16.10.22"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eip"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/nat"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			eipExample1, err := eip.NewInstance(ctx, "eip_example1", &eip.InstanceArgs{
+//				Name: pulumi.String("tf_nat_gateway_eip1"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			eipExample2, err := eip.NewInstance(ctx, "eip_example2", &eip.InstanceArgs{
+//				Name: pulumi.String("tf_nat_gateway_eip2"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := nat.NewGateway(ctx, "example", &nat.GatewayArgs{
+//				Name:          pulumi.String("tf_example_nat_gateway"),
+//				VpcId:         pulumi.Any(vpc.Id),
+//				Bandwidth:     pulumi.Int(100),
+//				MaxConcurrent: pulumi.Int(1000000),
+//				AssignedEipSets: pulumi.StringArray{
+//					eipExample1.PublicIp,
+//					eipExample2.PublicIp,
+//				},
+//				Tags: pulumi.StringMap{
+//					"tf_tag_key": pulumi.String("tf_tag_value"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+//				NetDetectName:      pulumi.String("tf-example"),
+//				VpcId:              pulumi.Any(vpc.Id),
+//				SubnetId:           pulumi.Any(subnet.Id),
+//				NextHopType:        pulumi.String("NAT"),
+//				NextHopDestination: example.ID().ToIDOutput().ToStringOutput(),
+//				DetectDestinationIps: pulumi.StringArray{
+//					pulumi.String("192.16.10.10"),
+//					pulumi.String("172.16.10.22"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			image, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+//				ImageTypes: []string{
+//					"PUBLIC_IMAGE",
+//				},
+//				OsName: pulumi.StringRef("TencentOS Server 3.2 (Final)"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+//				Filters: []instance.GetTypesFilter{
+//					{
+//						Name: "zone",
+//						Values: pulumi.StringArray{
+//							zones.Zones[0].Name,
+//						},
+//					},
+//					{
+//						Name: "instance-family",
+//						Values: []string{
+//							"S5",
+//						},
+//					},
+//				},
+//				CpuCoreCount:   pulumi.IntRef(2),
+//				ExcludeSoldOut: pulumi.BoolRef(true),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			example, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+//				InstanceName:     pulumi.String("tf_example"),
+//				AvailabilityZone: pulumi.Any(zones.Zones[0].Name),
+//				ImageId:          pulumi.String(image.Images[0].ImageId),
+//				InstanceType:     pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+//				SystemDiskType:   pulumi.String("CLOUD_PREMIUM"),
+//				SystemDiskSize:   pulumi.Int(50),
+//				Hostname:         pulumi.String("user"),
+//				ProjectId:        pulumi.Int(0),
+//				VpcId:            pulumi.Any(vpc.Id),
+//				SubnetId:         pulumi.Any(subnet.Id),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+//				NetDetectName:      pulumi.String("tf-example"),
+//				VpcId:              pulumi.Any(vpc.Id),
+//				SubnetId:           pulumi.Any(subnet.Id),
+//				NextHopType:        pulumi.String("NORMAL_CVM"),
+//				NextHopDestination: example.PrivateIp,
+//				DetectDestinationIps: pulumi.StringArray{
+//					pulumi.String("192.16.10.10"),
+//					pulumi.String("172.16.10.22"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ccn"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := ccn.NewInstance(ctx, "example", &ccn.InstanceArgs{
+//				Name:               pulumi.String("tf-example"),
+//				Description:        pulumi.String("desc."),
+//				Qos:                pulumi.String("AU"),
+//				ChargeType:         pulumi.String("POSTPAID"),
+//				BandwidthLimitType: pulumi.String("OUTER_REGION_LIMIT"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+//				NetDetectName:      pulumi.String("tf-example"),
+//				VpcId:              pulumi.Any(vpc.Id),
+//				SubnetId:           pulumi.Any(subnet.Id),
+//				NextHopType:        pulumi.String("CCN"),
+//				NextHopDestination: example.ID().ToIDOutput().ToStringOutput(),
+//				DetectDestinationIps: pulumi.StringArray{
+//					pulumi.String("172.10.0.1"),
+//					pulumi.String("172.10.0.2"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+//				NetDetectName: pulumi.String("tf-example"),
+//				VpcId:         pulumi.Any(vpc.Id),
+//				SubnetId:      pulumi.Any(subnet.Id),
+//				NextHopType:   pulumi.String("NONEXTHOP"),
+//				DetectDestinationIps: pulumi.StringArray{
+//					pulumi.String("10.0.0.1"),
+//					pulumi.String("10.0.0.2"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateNetDetect](https://www.tencentcloud.com/document/api/215/34745)
+// * Read: [DescribeNetDetects](https://www.tencentcloud.com/document/api/215/34742)
+// * Update: [ModifyNetDetect](https://www.tencentcloud.com/document/api/215/34741)
+// * Delete: [DeleteNetDetect](https://www.tencentcloud.com/document/api/215/34744)
+//
 // ## Import
 //
 // vpc netDetect can be imported using the id, e.g.

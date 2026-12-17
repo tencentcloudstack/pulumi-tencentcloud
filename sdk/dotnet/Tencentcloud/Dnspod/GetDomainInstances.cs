@@ -12,12 +12,93 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dnspod
 {
     public static class GetDomainInstances
     {
+        /// <summary>
+        /// Use this data source to query detailed information of dnspod domain instances
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Dnspod.GetDomainInstances.Invoke(new()
+        ///     {
+        ///         Domain = "example.com",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDomain](https://www.tencentcloud.com/document/api/1157/49038)
+        /// </summary>
         public static Task<GetDomainInstancesResult> InvokeAsync(GetDomainInstancesArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDomainInstancesResult>("tencentcloud:Dnspod/getDomainInstances:getDomainInstances", args ?? new GetDomainInstancesArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of dnspod domain instances
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Dnspod.GetDomainInstances.Invoke(new()
+        ///     {
+        ///         Domain = "example.com",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDomain](https://www.tencentcloud.com/document/api/1157/49038)
+        /// </summary>
         public static Output<GetDomainInstancesResult> Invoke(GetDomainInstancesInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetDomainInstancesResult>("tencentcloud:Dnspod/getDomainInstances:getDomainInstances", args ?? new GetDomainInstancesInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of dnspod domain instances
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Dnspod.GetDomainInstances.Invoke(new()
+        ///     {
+        ///         Domain = "example.com",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDomain](https://www.tencentcloud.com/document/api/1157/49038)
+        /// </summary>
         public static Output<GetDomainInstancesResult> Invoke(GetDomainInstancesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetDomainInstancesResult>("tencentcloud:Dnspod/getDomainInstances:getDomainInstances", args ?? new GetDomainInstancesInvokeArgs(), options.WithDefaults());
     }
@@ -25,9 +106,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dnspod
 
     public sealed class GetDomainInstancesArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Domain.
+        /// </summary>
         [Input("domain", required: true)]
         public string Domain { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -39,9 +126,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dnspod
 
     public sealed class GetDomainInstancesInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Domain.
+        /// </summary>
         [Input("domain", required: true)]
         public Input<string> Domain { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -55,11 +148,17 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dnspod
     [OutputType]
     public sealed class GetDomainInstancesResult
     {
+        /// <summary>
+        /// The Domain.
+        /// </summary>
         public readonly string Domain;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Domain list.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainInstancesInstanceListResult> InstanceLists;
         public readonly string? ResultOutputFile;
 

@@ -19,6 +19,32 @@ import * as utilities from "../utilities";
  *
  * const haVips = tencentcloud.ha.getVips({});
  * ```
+ *
+ * ### Query HA vips by filters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const haVips = tencentcloud.ha.getVips({
+ *     name: "tf-example",
+ * });
+ * const haVips2 = tencentcloud.ha.getVips({
+ *     id: "havip-rg9y1k2c",
+ * });
+ * const haVips3 = tencentcloud.ha.getVips({
+ *     vpcId: "vpc-q23dnivj",
+ * });
+ * const haVips4 = tencentcloud.ha.getVips({
+ *     subnetId: "subnet-g6c7yi7o",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeHaVips](https://www.tencentcloud.com/document/api/215/34762)
  */
 export function getVips(args?: GetVipsArgs, opts?: pulumi.InvokeOptions): Promise<GetVipsResult> {
     args = args || {};
@@ -106,6 +132,32 @@ export interface GetVipsResult {
  *
  * const haVips = tencentcloud.ha.getVips({});
  * ```
+ *
+ * ### Query HA vips by filters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const haVips = tencentcloud.ha.getVips({
+ *     name: "tf-example",
+ * });
+ * const haVips2 = tencentcloud.ha.getVips({
+ *     id: "havip-rg9y1k2c",
+ * });
+ * const haVips3 = tencentcloud.ha.getVips({
+ *     vpcId: "vpc-q23dnivj",
+ * });
+ * const haVips4 = tencentcloud.ha.getVips({
+ *     subnetId: "subnet-g6c7yi7o",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeHaVips](https://www.tencentcloud.com/document/api/215/34762)
  */
 export function getVipsOutput(args?: GetVipsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVipsResult> {
     args = args || {};

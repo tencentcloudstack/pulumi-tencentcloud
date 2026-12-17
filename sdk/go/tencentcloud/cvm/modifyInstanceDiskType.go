@@ -12,6 +12,58 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a cvm modifyInstanceDiskType
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cvm"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cvm.NewModifyInstanceDiskType(ctx, "modify_instance_disk_type", &cvm.ModifyInstanceDiskTypeArgs{
+//				InstanceId: pulumi.String("ins-r8hr2upy"),
+//				DataDisks: cvm.ModifyInstanceDiskTypeDataDiskArray{
+//					&cvm.ModifyInstanceDiskTypeDataDiskArgs{
+//						DiskSize:              pulumi.Int(50),
+//						DiskType:              pulumi.String("CLOUD_BASIC"),
+//						DiskId:                pulumi.String("disk-hrsd0u81"),
+//						DeleteWithInstance:    pulumi.Bool(true),
+//						SnapshotId:            pulumi.String("snap-r9unnd89"),
+//						Encrypt:               pulumi.Bool(false),
+//						KmsKeyId:              pulumi.String("kms-abcd1234"),
+//						ThroughputPerformance: pulumi.Int(2),
+//						CdcId:                 pulumi.String("cdc-b9pbd3px"),
+//					},
+//				},
+//				SystemDisk: &cvm.ModifyInstanceDiskTypeSystemDiskArgs{
+//					DiskType: pulumi.String("CLOUD_PREMIUM"),
+//					DiskId:   pulumi.String("disk-1drr53sd"),
+//					DiskSize: pulumi.Int(50),
+//					CdcId:    pulumi.String("cdc-b9pbd3px"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [ModifyInstanceDiskType](https://www.tencentcloud.com/search/?wd=ModifyInstanceDiskType&type=document&lang=en)
 type ModifyInstanceDiskType struct {
 	pulumi.CustomResourceState
 

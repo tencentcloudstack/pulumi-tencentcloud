@@ -143,6 +143,88 @@ class RenewInstanceOperation(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Renew Subscription Instances
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zone = tencentcloud.redis.get_zone_config(type_id=7)
+        vpc = tencentcloud.vpc.get_instances(name="Default-VPC")
+        subnet = tencentcloud.vpc.get_subnets(vpc_id=vpc.instance_lists[0].vpc_id,
+            availability_zone=zone.lists[1].zone)
+        security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
+        example = tencentcloud.security.GroupRuleSet("example",
+            security_group_id=security_group.id,
+            ingresses=[
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.1.0/24",
+                    "protocol": "TCP",
+                    "port": "80",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "8.8.8.8",
+                    "protocol": "UDP",
+                    "port": "80,90",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "TCP",
+                    "port": "80-90",
+                },
+            ],
+            egresses=[
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.0.0/16",
+                    "protocol": "TCP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "10.0.0.0/8",
+                    "protocol": "ICMP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
+            ])
+        example_instance = tencentcloud.redis.Instance("example",
+            availability_zone=zone.lists[0].zone,
+            type_id=zone.lists[0].type_id,
+            password="Password@123",
+            mem_size=8192,
+            redis_shard_num=zone.lists[0].redis_shard_nums[0],
+            redis_replicas_num=zone.lists[0].redis_replicas_nums[0],
+            name="tf_example",
+            port=6379,
+            vpc_id=vpc.instance_lists[0].vpc_id,
+            subnet_id=subnet.instance_lists[0].subnet_id,
+            security_groups=[example.id],
+            charge_type="PREPAID",
+            prepaid_period=1)
+        example_renew_instance_operation = tencentcloud.redis.RenewInstanceOperation("example",
+            instance_id=example_instance.id,
+            period=1,
+            modify_pay_mode="prepaid")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [DescribeInstances](https://www.tencentcloud.com/document/api/239/32065)
+          - [RenewInstance](https://www.tencentcloud.com/document/api/239/32055)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -160,6 +242,88 @@ class RenewInstanceOperation(pulumi.CustomResource):
         Provides a resource to create a redis renew instance operation
 
         ## Example Usage
+
+        ### Renew Subscription Instances
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zone = tencentcloud.redis.get_zone_config(type_id=7)
+        vpc = tencentcloud.vpc.get_instances(name="Default-VPC")
+        subnet = tencentcloud.vpc.get_subnets(vpc_id=vpc.instance_lists[0].vpc_id,
+            availability_zone=zone.lists[1].zone)
+        security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
+        example = tencentcloud.security.GroupRuleSet("example",
+            security_group_id=security_group.id,
+            ingresses=[
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.1.0/24",
+                    "protocol": "TCP",
+                    "port": "80",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "8.8.8.8",
+                    "protocol": "UDP",
+                    "port": "80,90",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "TCP",
+                    "port": "80-90",
+                },
+            ],
+            egresses=[
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.0.0/16",
+                    "protocol": "TCP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "10.0.0.0/8",
+                    "protocol": "ICMP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
+            ])
+        example_instance = tencentcloud.redis.Instance("example",
+            availability_zone=zone.lists[0].zone,
+            type_id=zone.lists[0].type_id,
+            password="Password@123",
+            mem_size=8192,
+            redis_shard_num=zone.lists[0].redis_shard_nums[0],
+            redis_replicas_num=zone.lists[0].redis_replicas_nums[0],
+            name="tf_example",
+            port=6379,
+            vpc_id=vpc.instance_lists[0].vpc_id,
+            subnet_id=subnet.instance_lists[0].subnet_id,
+            security_groups=[example.id],
+            charge_type="PREPAID",
+            prepaid_period=1)
+        example_renew_instance_operation = tencentcloud.redis.RenewInstanceOperation("example",
+            instance_id=example_instance.id,
+            period=1,
+            modify_pay_mode="prepaid")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [DescribeInstances](https://www.tencentcloud.com/document/api/239/32065)
+          - [RenewInstance](https://www.tencentcloud.com/document/api/239/32055)
 
 
         :param str resource_name: The name of the resource.

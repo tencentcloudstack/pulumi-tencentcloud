@@ -10,6 +10,65 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dayu
 {
+    /// <summary>
+    /// Use this resource to create dayu layer 4 rule
+    /// 
+    /// &gt; **NOTE:** This resource only support resource Anti-DDoS of type `Bgpip` and `Net`
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var testRule = new Tencentcloud.Dayu.L4Rule("test_rule", new()
+    ///     {
+    ///         ResourceType = "bgpip",
+    ///         ResourceId = "bgpip-00000294",
+    ///         Name = "rule_test",
+    ///         Protocol = "TCP",
+    ///         SPort = 80,
+    ///         DPort = 60,
+    ///         SourceType = 2,
+    ///         HealthCheckSwitch = true,
+    ///         HealthCheckTimeout = 30,
+    ///         HealthCheckInterval = 35,
+    ///         HealthCheckHealthNum = 5,
+    ///         HealthCheckUnhealthNum = 10,
+    ///         SessionSwitch = false,
+    ///         SessionTime = 300,
+    ///         SourceLists = new[]
+    ///         {
+    ///             new Tencentcloud.Dayu.Inputs.L4RuleSourceListArgs
+    ///             {
+    ///                 Source = "1.1.1.1",
+    ///                 Weight = 100,
+    ///             },
+    ///             new Tencentcloud.Dayu.Inputs.L4RuleSourceListArgs
+    ///             {
+    ///                 Source = "2.2.2.2",
+    ///                 Weight = 50,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateNewL4Rules](https://www.tencentcloud.com/search/?wd=CreateNewL4Rules&amp;type=document&amp;lang=en)
+    /// * Read: [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&amp;type=document&amp;lang=en)
+    /// * Delete:
+    ///   - [DeleteNewL4Rules](https://www.tencentcloud.com/search/?wd=DeleteNewL4Rules&amp;type=document&amp;lang=en)
+    ///   - [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&amp;type=document&amp;lang=en)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Dayu/l4RuleV2:L4RuleV2")]
     public partial class L4RuleV2 : global::Pulumi.CustomResource
     {

@@ -17,9 +17,15 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as tencentcloud from "@tencentcloud_iac/pulumi";
  *
- * const myEmr = tencentcloud.emr.getInstance({
+ * const example = tencentcloud.emr.getInstance({
  *     displayStrategy: "clusterList",
- *     instanceIds: ["emr-rnzqrleq"],
+ *     instanceIds: [
+ *         "emr-rnzqrleq",
+ *         "emr-3dn6ylu0",
+ *     ],
+ *     projectId: -1,
+ *     orderField: "addTime",
+ *     asc: 0,
  * });
  * ```
  *
@@ -32,8 +38,10 @@ import * as utilities from "../utilities";
 export function getInstance(args: GetInstanceArgs, opts?: pulumi.InvokeOptions): Promise<GetInstanceResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Emr/getInstance:getInstance", {
+        "asc": args.asc,
         "displayStrategy": args.displayStrategy,
         "instanceIds": args.instanceIds,
+        "orderField": args.orderField,
         "projectId": args.projectId,
         "resultOutputFile": args.resultOutputFile,
     }, opts);
@@ -44,15 +52,23 @@ export function getInstance(args: GetInstanceArgs, opts?: pulumi.InvokeOptions):
  */
 export interface GetInstanceArgs {
     /**
-     * Display strategy(e.g.:clusterList, monitorManage).
+     * Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.
+     */
+    asc?: number;
+    /**
+     * Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).
      */
     displayStrategy: string;
     /**
-     * fetch all instances with same prefix(e.g.:emr-xxxxxx).
+     * Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.
      */
     instanceIds?: string[];
     /**
-     * Fetch all instances which owner same project. Default 0 meaning use default project id.
+     * Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).
+     */
+    orderField?: string;
+    /**
+     * Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
      */
     projectId?: number;
     /**
@@ -65,6 +81,7 @@ export interface GetInstanceArgs {
  * A collection of values returned by getInstance.
  */
 export interface GetInstanceResult {
+    readonly asc?: number;
     /**
      * A list of clusters will be exported and its every element contains the following attributes:
      */
@@ -75,8 +92,9 @@ export interface GetInstanceResult {
      */
     readonly id: string;
     readonly instanceIds?: string[];
+    readonly orderField?: string;
     /**
-     * Project id of instance.
+     * Project ID of instance.
      */
     readonly projectId?: number;
     readonly resultOutputFile?: string;
@@ -92,9 +110,15 @@ export interface GetInstanceResult {
  * import * as pulumi from "@pulumi/pulumi";
  * import * as tencentcloud from "@tencentcloud_iac/pulumi";
  *
- * const myEmr = tencentcloud.emr.getInstance({
+ * const example = tencentcloud.emr.getInstance({
  *     displayStrategy: "clusterList",
- *     instanceIds: ["emr-rnzqrleq"],
+ *     instanceIds: [
+ *         "emr-rnzqrleq",
+ *         "emr-3dn6ylu0",
+ *     ],
+ *     projectId: -1,
+ *     orderField: "addTime",
+ *     asc: 0,
  * });
  * ```
  *
@@ -107,8 +131,10 @@ export interface GetInstanceResult {
 export function getInstanceOutput(args: GetInstanceOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetInstanceResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Emr/getInstance:getInstance", {
+        "asc": args.asc,
         "displayStrategy": args.displayStrategy,
         "instanceIds": args.instanceIds,
+        "orderField": args.orderField,
         "projectId": args.projectId,
         "resultOutputFile": args.resultOutputFile,
     }, opts);
@@ -119,15 +145,23 @@ export function getInstanceOutput(args: GetInstanceOutputArgs, opts?: pulumi.Inv
  */
 export interface GetInstanceOutputArgs {
     /**
-     * Display strategy(e.g.:clusterList, monitorManage).
+     * Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.
+     */
+    asc?: pulumi.Input<number | undefined>;
+    /**
+     * Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).
      */
     displayStrategy: pulumi.Input<string>;
     /**
-     * fetch all instances with same prefix(e.g.:emr-xxxxxx).
+     * Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.
      */
     instanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Fetch all instances which owner same project. Default 0 meaning use default project id.
+     * Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).
+     */
+    orderField?: pulumi.Input<string | undefined>;
+    /**
+     * Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
      */
     projectId?: pulumi.Input<number | undefined>;
     /**

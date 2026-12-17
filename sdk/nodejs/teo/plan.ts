@@ -6,6 +6,44 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a TEO plan
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.teo.Plan("example", {
+ *     planType: "personal",
+ *     prepaidPlanParam: {
+ *         period: 1,
+ *         renewFlag: "off",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreatePlan](https://www.tencentcloud.com/document/api/1145/60514)
+ * * Read: [DescribePlans](https://www.tencentcloud.com/document/api/1145/72310)
+ * * Update:
+ *   - [ModifyPlan](https://www.tencentcloud.com/document/api/1145/60511)
+ *   - [RenewPlan](https://www.tencentcloud.com/document/api/1145/60510)
+ *   - [UpgradePlan](https://www.tencentcloud.com/document/api/1145/60509)
+ * * Delete: [DestroyPlan](https://www.tencentcloud.com/document/api/1145/60513)
+ *
+ * ## Import
+ *
+ * TEO plan can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Teo/plan:Plan example edgeone-2o1xvpmq7nn
+ * ```
+ */
 export class Plan extends pulumi.CustomResource {
     /**
      * Get an existing Plan resource's state with the given name, ID, and optional extra

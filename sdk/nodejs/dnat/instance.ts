@@ -7,6 +7,94 @@ import * as utilities from "../utilities";
 /**
  * Provides a resource to create a NAT forwarding.
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cvm",
+ * });
+ * const example = tencentcloud.images.getInstance({
+ *     imageTypes: ["PUBLIC_IMAGE"],
+ *     osName: "TencentOS Server 3.2 (Final)",
+ * });
+ * const instanceTypes = zones.then(zones => tencentcloud.instance.getTypes({
+ *     filters: [
+ *         {
+ *             name: "zone",
+ *             values: [zones.zones?.[0]?.name],
+ *         },
+ *         {
+ *             name: "instance-family",
+ *             values: ["S5"],
+ *         },
+ *     ],
+ *     cpuCoreCount: 2,
+ *     excludeSoldOut: true,
+ * }));
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "example-vpc",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const eipExample = new tencentcloud.eip.Instance("eip_example", {name: "tf_nat_gateway_eip"});
+ * const exampleGateway = new tencentcloud.nat.Gateway("example", {
+ *     name: "tf_example_nat_gateway",
+ *     vpcId: vpc.id,
+ *     bandwidth: 100,
+ *     maxConcurrent: 1000000,
+ *     assignedEipSets: [eipExample.publicIp],
+ *     tags: {
+ *         tf_tag_key: "tf_tag_value",
+ *     },
+ * });
+ * const exampleInstance = new tencentcloud.instance.Instance("example", {
+ *     instanceName: "tf_example_instance",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     imageId: example.then(example => example.images?.[0]?.imageId),
+ *     instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+ *     systemDiskType: "CLOUD_PREMIUM",
+ *     systemDiskSize: 50,
+ *     allocatePublicIp: true,
+ *     internetMaxBandwidthOut: 10,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ * });
+ * const exampleInstance2 = new tencentcloud.dnat.Instance("example", {
+ *     vpcId: vpc.id,
+ *     natId: exampleGateway.id,
+ *     protocol: "TCP",
+ *     elasticIp: eipExample.publicIp,
+ *     elasticPort: "80",
+ *     privateIp: exampleInstance.privateIp,
+ *     privatePort: "9090",
+ *     description: "desc.",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [CreateNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34756)
+ *   - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+ * * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+ * * Update:
+ *   - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+ *   - [ModifyNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34749)
+ * * Delete:
+ *   - [DeleteNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34754)
+ *   - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+ *
  * ## Import
  *
  * NAT forwarding can be imported using the id, e.g.

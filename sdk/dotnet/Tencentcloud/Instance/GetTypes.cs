@@ -170,9 +170,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Instance
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["localDiskTypes"] = .Where(instance =&gt; instance.LocalDiskTypeList.Length &gt; 0).Select(instance =&gt; 
+        ///         ["localDiskTypes"] = .Where(instance =&gt; instance.LocalDiskTypeLists.Length &gt; 0).Select(instance =&gt; 
         ///         {
-        ///             return instance.LocalDiskTypeList;
+        ///             return instance.LocalDiskTypeLists;
         ///         }).ToList(),
         ///     };
         /// });
@@ -202,7 +202,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Instance
         ///             return 
         ///             {
         ///                 { "type", instance.InstanceType },
-        ///                 { "price", instance.Price.Length &gt; 0 ? instance.Price[0] : null },
+        ///                 { "prices", instance.Prices.Length &gt; 0 ? instance.Prices[0] : null },
         ///             };
         ///         }).ToList(),
         ///     };
@@ -378,9 +378,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Instance
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["localDiskTypes"] = .Where(instance =&gt; instance.LocalDiskTypeList.Length &gt; 0).Select(instance =&gt; 
+        ///         ["localDiskTypes"] = .Where(instance =&gt; instance.LocalDiskTypeLists.Length &gt; 0).Select(instance =&gt; 
         ///         {
-        ///             return instance.LocalDiskTypeList;
+        ///             return instance.LocalDiskTypeLists;
         ///         }).ToList(),
         ///     };
         /// });
@@ -410,7 +410,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Instance
         ///             return 
         ///             {
         ///                 { "type", instance.InstanceType },
-        ///                 { "price", instance.Price.Length &gt; 0 ? instance.Price[0] : null },
+        ///                 { "prices", instance.Prices.Length &gt; 0 ? instance.Prices[0] : null },
         ///             };
         ///         }).ToList(),
         ///     };
@@ -586,9 +586,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Instance
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
         ///     {
-        ///         ["localDiskTypes"] = .Where(instance =&gt; instance.LocalDiskTypeList.Length &gt; 0).Select(instance =&gt; 
+        ///         ["localDiskTypes"] = .Where(instance =&gt; instance.LocalDiskTypeLists.Length &gt; 0).Select(instance =&gt; 
         ///         {
-        ///             return instance.LocalDiskTypeList;
+        ///             return instance.LocalDiskTypeLists;
         ///         }).ToList(),
         ///     };
         /// });
@@ -618,7 +618,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Instance
         ///             return 
         ///             {
         ///                 { "type", instance.InstanceType },
-        ///                 { "price", instance.Price.Length &gt; 0 ? instance.Price[0] : null },
+        ///                 { "prices", instance.Prices.Length &gt; 0 ? instance.Prices[0] : null },
         ///             };
         ///         }).ToList(),
         ///     };

@@ -68,7 +68,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc.Inputs
         public Input<string>? Protocol { get; set; }
 
         /// <summary>
-        /// 源CIDR。.
+        /// Source CIDR.
         /// </summary>
         [Input("sourceCidr")]
         public Input<string>? SourceCidr { get; set; }

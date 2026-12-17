@@ -7,6 +7,82 @@ import * as utilities from "../utilities";
 /**
  * Provides a resource to create a CLB target group instance attachment.
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const _default = tencentcloud.availability.getZonesByProduct({
+ *     product: "cvm",
+ * });
+ * const images = tencentcloud.images.getInstance({
+ *     imageTypes: ["PUBLIC_IMAGE"],
+ *     osName: "centos",
+ * });
+ * const instanceTypes = tencentcloud.instance.getTypes({
+ *     cpuCoreCount: 2,
+ *     memorySize: 4,
+ *     filters: [{
+ *         name: "instance-family",
+ *         values: ["S5"],
+ *     }],
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     cidrBlock: "10.0.0.0/16",
+ *     name: "vpc",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     vpcId: vpc.id,
+ *     availabilityZone: _default.then(_default => _default.zones?.[0]?.name),
+ *     name: "subnet",
+ *     cidrBlock: "10.0.1.0/24",
+ * });
+ * const example = new tencentcloud.instance.Instance("example", {
+ *     instanceName: "tf-example",
+ *     availabilityZone: _default.then(_default => _default.zones?.[0]?.name),
+ *     imageId: images.then(images => images.images?.[0]?.imageId),
+ *     instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+ *     systemDiskType: "CLOUD_PREMIUM",
+ *     systemDiskSize: 50,
+ *     hostname: "user",
+ *     projectId: 0,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     internetMaxBandwidthOut: 100,
+ *     dataDisks: [{
+ *         dataDiskType: "CLOUD_PREMIUM",
+ *         dataDiskSize: 50,
+ *         encrypt: false,
+ *     }],
+ *     tags: {
+ *         tagKey: "tagValue",
+ *     },
+ * });
+ * const instances = tencentcloud.instances.getInstanceOutput({
+ *     instanceId: example.id,
+ * });
+ * const exampleTargetGroup = new tencentcloud.clb.TargetGroup("example", {
+ *     targetGroupName: "tf-example",
+ *     vpcId: vpc.id,
+ * });
+ * const exampleTargetGroupInstanceAttachment = new tencentcloud.clb.TargetGroupInstanceAttachment("example", {
+ *     targetGroupId: exampleTargetGroup.id,
+ *     bindIp: instances.apply(instances => instances.instanceLists?.[0]?.privateIp),
+ *     port: 8080,
+ *     weight: 10,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [RegisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33810)
+ * * Read: [DescribeTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33828)
+ * * Update: [ModifyTargetGroupInstancesWeight](https://www.tencentcloud.com/document/api/214/33813)
+ * * Delete: [DeregisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33833)
+ *
  * ## Import
  *
  * CLB target group instance attachment can be imported using the id, e.g.

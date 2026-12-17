@@ -112,55 +112,90 @@ import (
 //	"encoding/json"
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/monitor"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
 //
 // )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
-// Name: pulumi.String("vpc"),
-// CidrBlock: pulumi.String("10.2.0.0/16"),
-// })
-// if err != nil {
-// return err
-// }
-// subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
-// VpcId: vpc2.ID().ToIDOutput().ToStringOutput(),
-// Name: pulumi.String("subnet"),
-// CidrBlock: pulumi.String("10.2.11.0/24"),
-// AvailabilityZone: pulumi.String("ap-guangzhou-6"),
-// })
-// if err != nil {
-// return err
-// }
-// example, err := monitor.NewTmpInstance(ctx, "example", &monitor.TmpInstanceArgs{
-// InstanceName: pulumi.String("tf-example"),
-// VpcId: vpc2.ID().ToIDOutput().ToStringOutput(),
-// SubnetId: subnet2.ID().ToIDOutput().ToStringOutput(),
-// DataRetentionTime: pulumi.Int(15),
-// Zone: pulumi.String("ap-guangzhou-6"),
-// Tags: pulumi.StringMap{
-// "createdBy": pulumi.String("Terraform"),
-// },
-// })
-// if err != nil {
-// return err
-// }
-// // Integration Center: CVM Scrape Job
-// _, err = tencentcloud.NewMonitorTmpExporterIntegration(ctx, "example", &tencentcloud.MonitorTmpExporterIntegrationArgs{
-// InstanceId: example.ID(),
-// Kind: "cvm-http-sd-exporter",
-// Content: %!v(PANIC=Format method: fatal: An assertion has failed: unlowered function toJSON),
-// })
-// if err != nil {
-// return err
-// }
-// return nil
-// })
-// }
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc"),
+//				CidrBlock: pulumi.String("10.2.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				Name:             pulumi.String("subnet"),
+//				CidrBlock:        pulumi.String("10.2.11.0/24"),
+//				AvailabilityZone: pulumi.String("ap-guangzhou-6"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := monitor.NewTmpInstance(ctx, "example", &monitor.TmpInstanceArgs{
+//				InstanceName:      pulumi.String("tf-example"),
+//				VpcId:             vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:          subnet2.ID().ToIDOutput().ToStringOutput(),
+//				DataRetentionTime: pulumi.Int(15),
+//				Zone:              pulumi.String("ap-guangzhou-6"),
+//				Tags: pulumi.StringMap{
+//					"createdBy": pulumi.String("Terraform"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"kind": "cvm-http-sd-exporter",
+//				"spec": map[string]string{
+//					"job": `job_name: example-cvm-job-name
+//
+// metrics_path: /metrics
+// cvm_sd_configs:
+//   - region: ap-guangzhou
+//     ports:
+//   - 9100
+//     filters:
+//   - name: tag:YOUR_TAG_KEY
+//     values:
+//   - YOUR_TAG_VALUE
+//
+// relabel_configs:
+//   - source_labels: [__meta_cvm_instance_state]
+//     regex: RUNNING
+//     action: keep
+//   - regex: __meta_cvm_tag_(.*)
+//     replacement: $1
+//     action: labelmap
+//   - source_labels: [__meta_cvm_region]
+//     target_label: region
+//     action: replace
+//
+// `,
+//
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			// Integration Center: CVM Scrape Job
+//			_, err = monitor.NewTmpExporterIntegrationV2(ctx, "example", &monitor.TmpExporterIntegrationV2Args{
+//				InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+//				Kind:       pulumi.String("cvm-http-sd-exporter"),
+//				Content:    pulumi.String(json0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
 // ```
 //
 // ### With clusterId

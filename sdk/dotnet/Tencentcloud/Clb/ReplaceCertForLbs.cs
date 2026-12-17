@@ -97,6 +97,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Clb
     /// 
     /// });
     /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [ReplaceCertForLoadBalancers](https://www.tencentcloud.com/document/api/214/33799)
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Clb/replaceCertForLbs:ReplaceCertForLbs")]
     public partial class ReplaceCertForLbs : global::Pulumi.CustomResource

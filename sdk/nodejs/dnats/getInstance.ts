@@ -8,6 +8,32 @@ import * as utilities from "../utilities";
 
 /**
  * Use this data source to query detailed information of DNATs.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * // query by nat gateway id
+ * const foo = tencentcloud.dnats.getInstance({
+ *     natId: "nat-xfaq1",
+ * });
+ * // query by vpc id
+ * const foo2 = tencentcloud.dnats.getInstance({
+ *     vpcId: "vpc-xfqag",
+ * });
+ * // query by elastic ip
+ * const foo3 = tencentcloud.dnats.getInstance({
+ *     elasticIp: "123.207.115.136",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
  */
 export function getInstance(args?: GetInstanceArgs, opts?: pulumi.InvokeOptions): Promise<GetInstanceResult> {
     args = args || {};
@@ -103,6 +129,32 @@ export interface GetInstanceResult {
 }
 /**
  * Use this data source to query detailed information of DNATs.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * // query by nat gateway id
+ * const foo = tencentcloud.dnats.getInstance({
+ *     natId: "nat-xfaq1",
+ * });
+ * // query by vpc id
+ * const foo2 = tencentcloud.dnats.getInstance({
+ *     vpcId: "vpc-xfqag",
+ * });
+ * // query by elastic ip
+ * const foo3 = tencentcloud.dnats.getInstance({
+ *     elasticIp: "123.207.115.136",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
  */
 export function getInstanceOutput(args?: GetInstanceOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetInstanceResult> {
     args = args || {};

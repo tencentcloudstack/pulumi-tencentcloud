@@ -38,6 +38,62 @@ import (
 //	}
 //
 // ```
+//
+// ### Query security groups by filter
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := security.GetGroups(ctx, &security.GetGroupsArgs{
+//				SecurityGroupId: pulumi.StringRef("sg-e699atb7"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = security.GetGroups(ctx, &security.GetGroupsArgs{
+//				Name: pulumi.StringRef("tf-example"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = security.GetGroups(ctx, &security.GetGroupsArgs{
+//				ProjectId: pulumi.IntRef(0),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = security.GetGroups(ctx, &security.GetGroupsArgs{
+//				Tags: map[string]string{
+//					"createBy": "Terraform",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read:
+//   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+//   - [DescribeSecurityGroupAssociationStatistics](https://www.tencentcloud.com/document/api/215/17799)
+//   - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+//   - [DescribeSecurityGroups](https://www.tencentcloud.com/document/api/215/15808)
 func GetGroups(ctx *pulumi.Context, args *GetGroupsArgs, opts ...pulumi.InvokeOption) (*GetGroupsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetGroupsResult

@@ -24,6 +24,7 @@ import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
 //
@@ -35,6 +36,12 @@ import (
 //			availabilityZone := "ap-guangzhou-3"
 //			if param := cfg.Get("availabilityZone"); param != "" {
 //				availabilityZone = param
+//			}
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
 //			}
 //			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
 //				Name:      pulumi.String("vpc"),
@@ -61,7 +68,7 @@ import (
 //				Name:             pulumi.String("subnet2"),
 //				CidrBlock:        pulumi.String("10.0.0.0/16"),
 //				CdcId:            pulumi.String("cluster-lchwgxhs"),
-//				AvailabilityZone: pulumi.Any(zones.Zones[0].Name),
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
 //				IsMulticast:      pulumi.Bool(false),
 //			})
 //			if err != nil {
@@ -96,6 +103,64 @@ import (
 //	}
 //
 // ```
+//
+// ### Query subnets by filter
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+//				VpcId: pulumi.StringRef(vpc.Id),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+//				SubnetId: pulumi.StringRef(subnet.Id),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+//				Name: pulumi.StringRef(subnet.Name),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+//				Tags: pulumi.ToMap(subnet.Tags),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+//				CdcId: pulumi.StringRef(subnetCDC.CdcId),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read:
+//   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+//   - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
 func GetSubnets(ctx *pulumi.Context, args *GetSubnetsArgs, opts ...pulumi.InvokeOption) (*GetSubnetsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetSubnetsResult

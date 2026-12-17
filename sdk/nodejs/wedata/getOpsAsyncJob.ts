@@ -6,6 +6,27 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of wedata ops workflow
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const wedataOpsAsyncJob = tencentcloud.wedata.getOpsAsyncJob({
+ *     projectId: "1859317240494305280",
+ *     asyncId: "9ba294ff-46d9-4a77-ae4a-acd0b4bdca3c",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [GetOpsAsyncJob](https://www.tencentcloud.com/document/api/1174/73832)
+ */
 export function getOpsAsyncJob(args: GetOpsAsyncJobArgs, opts?: pulumi.InvokeOptions): Promise<GetOpsAsyncJobResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Wedata/getOpsAsyncJob:getOpsAsyncJob", {
@@ -19,8 +40,17 @@ export function getOpsAsyncJob(args: GetOpsAsyncJobArgs, opts?: pulumi.InvokeOpt
  * A collection of arguments for invoking getOpsAsyncJob.
  */
 export interface GetOpsAsyncJobArgs {
+    /**
+     * Asynchronous operation ID.
+     */
     asyncId: string;
+    /**
+     * Project ID.
+     */
     projectId: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -29,6 +59,9 @@ export interface GetOpsAsyncJobArgs {
  */
 export interface GetOpsAsyncJobResult {
     readonly asyncId: string;
+    /**
+     * Asynchronous operation detail result.
+     */
     readonly datas: outputs.Wedata.GetOpsAsyncJobData[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -37,6 +70,27 @@ export interface GetOpsAsyncJobResult {
     readonly projectId: string;
     readonly resultOutputFile?: string;
 }
+/**
+ * Use this data source to query detailed information of wedata ops workflow
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const wedataOpsAsyncJob = tencentcloud.wedata.getOpsAsyncJob({
+ *     projectId: "1859317240494305280",
+ *     asyncId: "9ba294ff-46d9-4a77-ae4a-acd0b4bdca3c",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [GetOpsAsyncJob](https://www.tencentcloud.com/document/api/1174/73832)
+ */
 export function getOpsAsyncJobOutput(args: GetOpsAsyncJobOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetOpsAsyncJobResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Wedata/getOpsAsyncJob:getOpsAsyncJob", {
@@ -50,7 +104,16 @@ export function getOpsAsyncJobOutput(args: GetOpsAsyncJobOutputArgs, opts?: pulu
  * A collection of arguments for invoking getOpsAsyncJob.
  */
 export interface GetOpsAsyncJobOutputArgs {
+    /**
+     * Asynchronous operation ID.
+     */
     asyncId: pulumi.Input<string>;
+    /**
+     * Project ID.
+     */
     projectId: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

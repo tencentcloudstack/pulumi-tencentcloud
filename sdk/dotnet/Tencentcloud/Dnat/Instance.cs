@@ -13,6 +13,135 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dnat
     /// <summary>
     /// Provides a resource to create a NAT forwarding.
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "cvm",
+    ///     });
+    /// 
+    ///     var example = Tencentcloud.Images.GetInstance.Invoke(new()
+    ///     {
+    ///         ImageTypes = new[]
+    ///         {
+    ///             "PUBLIC_IMAGE",
+    ///         },
+    ///         OsName = "TencentOS Server 3.2 (Final)",
+    ///     });
+    /// 
+    ///     var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    ///     {
+    ///         Filters = new[]
+    ///         {
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "zone",
+    ///                 Values = new[]
+    ///                 {
+    ///                     zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///                 },
+    ///             },
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "instance-family",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "S5",
+    ///                 },
+    ///             },
+    ///         },
+    ///         CpuCoreCount = 2,
+    ///         ExcludeSoldOut = true,
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "example-vpc",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var eipExample = new Tencentcloud.Eip.Instance("eip_example", new()
+    ///     {
+    ///         Name = "tf_nat_gateway_eip",
+    ///     });
+    /// 
+    ///     var exampleGateway = new Tencentcloud.Nat.Gateway("example", new()
+    ///     {
+    ///         Name = "tf_example_nat_gateway",
+    ///         VpcId = vpc.Id,
+    ///         Bandwidth = 100,
+    ///         MaxConcurrent = 1000000,
+    ///         AssignedEipSets = new[]
+    ///         {
+    ///             eipExample.PublicIp,
+    ///         },
+    ///         Tags = 
+    ///         {
+    ///             { "tf_tag_key", "tf_tag_value" },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleInstance = new Tencentcloud.Instance.Instance("example", new()
+    ///     {
+    ///         InstanceName = "tf_example_instance",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         ImageId = example.Apply(getInstanceResult =&gt; getInstanceResult.Images[0]?.ImageId),
+    ///         InstanceType = instanceTypes.Apply(getTypesResult =&gt; getTypesResult.InstanceTypes[0]?.InstanceType),
+    ///         SystemDiskType = "CLOUD_PREMIUM",
+    ///         SystemDiskSize = 50,
+    ///         AllocatePublicIp = true,
+    ///         InternetMaxBandwidthOut = 10,
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///     });
+    /// 
+    ///     var exampleInstance2 = new Tencentcloud.Dnat.Instance("example", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         NatId = exampleGateway.Id,
+    ///         Protocol = "TCP",
+    ///         ElasticIp = eipExample.PublicIp,
+    ///         ElasticPort = "80",
+    ///         PrivateIp = exampleInstance.PrivateIp,
+    ///         PrivatePort = "9090",
+    ///         Description = "desc.",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [CreateNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34756)
+    ///   - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+    /// * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+    /// * Update:
+    ///   - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+    ///   - [ModifyNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34749)
+    /// * Delete:
+    ///   - [DeleteNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34754)
+    ///   - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+    /// 
     /// ## Import
     /// 
     /// NAT forwarding can be imported using the id, e.g.

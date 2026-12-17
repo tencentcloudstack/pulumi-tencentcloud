@@ -20,16 +20,16 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls.Inputs
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// instance name.
+        /// instance name.If the delivery task is created using a Role ARN, this field can be left empty.
         /// </summary>
-        [Input("instanceName", required: true)]
-        public Input<string> InstanceName { get; set; } = null!;
+        [Input("instanceName")]
+        public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// topic id of ckafka.
+        /// topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
         /// </summary>
-        [Input("topicId", required: true)]
-        public Input<string> TopicId { get; set; } = null!;
+        [Input("topicId")]
+        public Input<string>? TopicId { get; set; }
 
         /// <summary>
         /// topic name of ckafka.
@@ -38,16 +38,16 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls.Inputs
         public Input<string> TopicName { get; set; } = null!;
 
         /// <summary>
-        /// vip.
+        /// vip.If the delivery task is created using a Role ARN, this field can be left empty.
         /// </summary>
-        [Input("vip", required: true)]
-        public Input<string> Vip { get; set; } = null!;
+        [Input("vip")]
+        public Input<string>? Vip { get; set; }
 
         /// <summary>
-        /// vport.
+        /// vport.If the delivery task is created using a Role ARN, this field can be left empty.
         /// </summary>
-        [Input("vport", required: true)]
-        public Input<string> Vport { get; set; } = null!;
+        [Input("vport")]
+        public Input<string>? Vport { get; set; }
 
         public CkafkaConsumerCkafkaArgs()
         {

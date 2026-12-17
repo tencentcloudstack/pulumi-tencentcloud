@@ -128,6 +128,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes.Inputs
         public Input<Inputs.NativeNodePoolNativeManagementArgs>? Management { get; set; }
 
         /// <summary>
+        /// Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
+        /// </summary>
+        [Input("registry")]
+        public Input<Inputs.NativeNodePoolNativeRegistryArgs>? Registry { get; set; }
+
+        /// <summary>
         /// Desired number of nodes.
         /// </summary>
         [Input("replicas")]

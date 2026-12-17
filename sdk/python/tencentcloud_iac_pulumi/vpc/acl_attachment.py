@@ -108,6 +108,46 @@ class AclAttachment(pulumi.CustomResource):
         """
         Provide a resource to attach an existing subnet to Network ACL.
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name)
+        example = tencentcloud.vpc.Acl("example",
+            vpc_id=vpc.id,
+            name="tf-example",
+            ingresses=[
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP",
+            ],
+            egresses=[
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP",
+            ])
+        attachment = tencentcloud.vpc.AclAttachment("attachment",
+            acl_id=example.id,
+            subnet_id=subnet.id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AssociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35623)
+        * Read: [DescribeNetworkAcls](https://www.tencentcloud.com/document/api/215/35620)
+        * Delete: [DisassociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35619)
+
         ## Import
 
         Acl attachment can be imported using the id, e.g.
@@ -130,6 +170,46 @@ class AclAttachment(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provide a resource to attach an existing subnet to Network ACL.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name)
+        example = tencentcloud.vpc.Acl("example",
+            vpc_id=vpc.id,
+            name="tf-example",
+            ingresses=[
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP",
+            ],
+            egresses=[
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP",
+            ])
+        attachment = tencentcloud.vpc.AclAttachment("attachment",
+            acl_id=example.id,
+            subnet_id=subnet.id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AssociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35623)
+        * Read: [DescribeNetworkAcls](https://www.tencentcloud.com/document/api/215/35620)
+        * Delete: [DisassociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35619)
 
         ## Import
 

@@ -13,19 +13,94 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.ApiGateway
     public static class GetApiApps
     {
         /// <summary>
-        /// Use this data source to query list information of ApiGateway api_app
+        /// Use this data source to query list information of api gateway api app
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.ApiGateway.GetApiApps.Invoke(new()
+        ///     {
+        ///         ApiAppId = "app-rj8t6zx3",
+        ///         ApiAppName = "app_test",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeApiAppsStatus](https://www.tencentcloud.com/search/?wd=DescribeApiAppsStatus&amp;type=document&amp;lang=en)
         /// </summary>
         public static Task<GetApiAppsResult> InvokeAsync(GetApiAppsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetApiAppsResult>("tencentcloud:ApiGateway/getApiApps:getApiApps", args ?? new GetApiAppsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query list information of ApiGateway api_app
+        /// Use this data source to query list information of api gateway api app
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.ApiGateway.GetApiApps.Invoke(new()
+        ///     {
+        ///         ApiAppId = "app-rj8t6zx3",
+        ///         ApiAppName = "app_test",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeApiAppsStatus](https://www.tencentcloud.com/search/?wd=DescribeApiAppsStatus&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetApiAppsResult> Invoke(GetApiAppsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetApiAppsResult>("tencentcloud:ApiGateway/getApiApps:getApiApps", args ?? new GetApiAppsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query list information of ApiGateway api_app
+        /// Use this data source to query list information of api gateway api app
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.ApiGateway.GetApiApps.Invoke(new()
+        ///     {
+        ///         ApiAppId = "app-rj8t6zx3",
+        ///         ApiAppName = "app_test",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeApiAppsStatus](https://www.tencentcloud.com/search/?wd=DescribeApiAppsStatus&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetApiAppsResult> Invoke(GetApiAppsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetApiAppsResult>("tencentcloud:ApiGateway/getApiApps:getApiApps", args ?? new GetApiAppsInvokeArgs(), options.WithDefaults());

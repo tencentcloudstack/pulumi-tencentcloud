@@ -27,9 +27,13 @@ class CustomRuleArgs:
                  expire_time: pulumi.Input[_builtins.str],
                  sort_id: pulumi.Input[_builtins.str],
                  strategies: pulumi.Input[Sequence[pulumi.Input['CustomRuleStrategyArgs']]],
+                 action_ratio: pulumi.Input[Optional[_builtins.int]] = None,
                  job_date_time: pulumi.Input[Optional['CustomRuleJobDateTimeArgs']] = None,
                  job_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 logical_op: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preview: pulumi.Input[Optional[_builtins.int]] = None,
                  redirect: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -40,9 +44,13 @@ class CustomRuleArgs:
         :param pulumi.Input[_builtins.str] expire_time: Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
         :param pulumi.Input[_builtins.str] sort_id: Priority, value range 0-100.
         :param pulumi.Input[Sequence[pulumi.Input['CustomRuleStrategyArgs']]] strategies: Strategies detail.
+        :param pulumi.Input[_builtins.int] action_ratio: Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
         :param pulumi.Input['CustomRuleJobDateTimeArgs'] job_date_time: Rule execution time.
         :param pulumi.Input[_builtins.str] job_type: Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+        :param pulumi.Input[_builtins.str] logical_op: Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
         :param pulumi.Input[_builtins.str] name: Rule Name.
+        :param pulumi.Input[_builtins.str] page_id: ID of the blocked page.
+        :param pulumi.Input[_builtins.int] preview: Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
         :param pulumi.Input[_builtins.str] redirect: If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
         :param pulumi.Input[_builtins.str] status: The status of the rule, 1(open), 0(close).
         """
@@ -51,12 +59,20 @@ class CustomRuleArgs:
         pulumi.set(__self__, "expire_time", expire_time)
         pulumi.set(__self__, "sort_id", sort_id)
         pulumi.set(__self__, "strategies", strategies)
+        if action_ratio is not None:
+            pulumi.set(__self__, "action_ratio", action_ratio)
         if job_date_time is not None:
             pulumi.set(__self__, "job_date_time", job_date_time)
         if job_type is not None:
             pulumi.set(__self__, "job_type", job_type)
+        if logical_op is not None:
+            pulumi.set(__self__, "logical_op", logical_op)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if page_id is not None:
+            pulumi.set(__self__, "page_id", page_id)
+        if preview is not None:
+            pulumi.set(__self__, "preview", preview)
         if redirect is not None:
             pulumi.set(__self__, "redirect", redirect)
         if status is not None:
@@ -123,6 +139,18 @@ class CustomRuleArgs:
         pulumi.set(self, "strategies", value)
 
     @_builtins.property
+    @pulumi.getter(name="actionRatio")
+    def action_ratio(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+        """
+        return pulumi.get(self, "action_ratio")
+
+    @action_ratio.setter
+    def action_ratio(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "action_ratio", value)
+
+    @_builtins.property
     @pulumi.getter(name="jobDateTime")
     def job_date_time(self) -> pulumi.Input[Optional['CustomRuleJobDateTimeArgs']]:
         """
@@ -147,6 +175,18 @@ class CustomRuleArgs:
         pulumi.set(self, "job_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="logicalOp")
+    def logical_op(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+        """
+        return pulumi.get(self, "logical_op")
+
+    @logical_op.setter
+    def logical_op(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "logical_op", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -157,6 +197,30 @@ class CustomRuleArgs:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pageId")
+    def page_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the blocked page.
+        """
+        return pulumi.get(self, "page_id")
+
+    @page_id.setter
+    def page_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "page_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def preview(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+        """
+        return pulumi.get(self, "preview")
+
+    @preview.setter
+    def preview(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "preview", value)
 
     @_builtins.property
     @pulumi.getter
@@ -186,12 +250,16 @@ class CustomRuleArgs:
 @pulumi.input_type
 class _CustomRuleState:
     def __init__(__self__, *,
+                 action_ratio: pulumi.Input[Optional[_builtins.int]] = None,
                  action_type: pulumi.Input[Optional[_builtins.str]] = None,
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  expire_time: pulumi.Input[Optional[_builtins.str]] = None,
                  job_date_time: pulumi.Input[Optional['CustomRuleJobDateTimeArgs']] = None,
                  job_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 logical_op: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preview: pulumi.Input[Optional[_builtins.int]] = None,
                  redirect: pulumi.Input[Optional[_builtins.str]] = None,
                  rule_id: pulumi.Input[Optional[_builtins.str]] = None,
                  sort_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -200,18 +268,24 @@ class _CustomRuleState:
         """
         Input properties used for looking up and filtering CustomRule resources.
 
+        :param pulumi.Input[_builtins.int] action_ratio: Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
         :param pulumi.Input[_builtins.str] action_type: Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
         :param pulumi.Input[_builtins.str] domain: Domain.
         :param pulumi.Input[_builtins.str] expire_time: Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
         :param pulumi.Input['CustomRuleJobDateTimeArgs'] job_date_time: Rule execution time.
         :param pulumi.Input[_builtins.str] job_type: Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+        :param pulumi.Input[_builtins.str] logical_op: Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
         :param pulumi.Input[_builtins.str] name: Rule Name.
+        :param pulumi.Input[_builtins.str] page_id: ID of the blocked page.
+        :param pulumi.Input[_builtins.int] preview: Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
         :param pulumi.Input[_builtins.str] redirect: If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
         :param pulumi.Input[_builtins.str] rule_id: rule ID.
         :param pulumi.Input[_builtins.str] sort_id: Priority, value range 0-100.
         :param pulumi.Input[_builtins.str] status: The status of the rule, 1(open), 0(close).
         :param pulumi.Input[Sequence[pulumi.Input['CustomRuleStrategyArgs']]] strategies: Strategies detail.
         """
+        if action_ratio is not None:
+            pulumi.set(__self__, "action_ratio", action_ratio)
         if action_type is not None:
             pulumi.set(__self__, "action_type", action_type)
         if domain is not None:
@@ -222,8 +296,14 @@ class _CustomRuleState:
             pulumi.set(__self__, "job_date_time", job_date_time)
         if job_type is not None:
             pulumi.set(__self__, "job_type", job_type)
+        if logical_op is not None:
+            pulumi.set(__self__, "logical_op", logical_op)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if page_id is not None:
+            pulumi.set(__self__, "page_id", page_id)
+        if preview is not None:
+            pulumi.set(__self__, "preview", preview)
         if redirect is not None:
             pulumi.set(__self__, "redirect", redirect)
         if rule_id is not None:
@@ -234,6 +314,18 @@ class _CustomRuleState:
             pulumi.set(__self__, "status", status)
         if strategies is not None:
             pulumi.set(__self__, "strategies", strategies)
+
+    @_builtins.property
+    @pulumi.getter(name="actionRatio")
+    def action_ratio(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+        """
+        return pulumi.get(self, "action_ratio")
+
+    @action_ratio.setter
+    def action_ratio(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "action_ratio", value)
 
     @_builtins.property
     @pulumi.getter(name="actionType")
@@ -296,6 +388,18 @@ class _CustomRuleState:
         pulumi.set(self, "job_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="logicalOp")
+    def logical_op(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+        """
+        return pulumi.get(self, "logical_op")
+
+    @logical_op.setter
+    def logical_op(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "logical_op", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -306,6 +410,30 @@ class _CustomRuleState:
     @name.setter
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pageId")
+    def page_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the blocked page.
+        """
+        return pulumi.get(self, "page_id")
+
+    @page_id.setter
+    def page_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "page_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def preview(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+        """
+        return pulumi.get(self, "preview")
+
+    @preview.setter
+    def preview(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "preview", value)
 
     @_builtins.property
     @pulumi.getter
@@ -374,12 +502,16 @@ class CustomRule(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 action_ratio: pulumi.Input[Optional[_builtins.int]] = None,
                  action_type: pulumi.Input[Optional[_builtins.str]] = None,
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  expire_time: pulumi.Input[Optional[_builtins.str]] = None,
                  job_date_time: pulumi.Input[Optional[Union['CustomRuleJobDateTimeArgs', 'CustomRuleJobDateTimeArgsDict']]] = None,
                  job_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 logical_op: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preview: pulumi.Input[Optional[_builtins.int]] = None,
                  redirect: pulumi.Input[Optional[_builtins.str]] = None,
                  sort_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -524,7 +656,7 @@ class CustomRule(pulumi.CustomResource):
 
         ## Import
 
-        waf custom rule can be imported using the id, e.g.
+        waf custom rule can be imported using the domain#ruleId, e.g.
 
         ```sh
         $ pulumi import tencentcloud:Waf/customRule:CustomRule example test.com#1100310609
@@ -533,12 +665,16 @@ class CustomRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] action_ratio: Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
         :param pulumi.Input[_builtins.str] action_type: Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
         :param pulumi.Input[_builtins.str] domain: Domain.
         :param pulumi.Input[_builtins.str] expire_time: Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
         :param pulumi.Input[Union['CustomRuleJobDateTimeArgs', 'CustomRuleJobDateTimeArgsDict']] job_date_time: Rule execution time.
         :param pulumi.Input[_builtins.str] job_type: Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+        :param pulumi.Input[_builtins.str] logical_op: Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
         :param pulumi.Input[_builtins.str] name: Rule Name.
+        :param pulumi.Input[_builtins.str] page_id: ID of the blocked page.
+        :param pulumi.Input[_builtins.int] preview: Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
         :param pulumi.Input[_builtins.str] redirect: If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
         :param pulumi.Input[_builtins.str] sort_id: Priority, value range 0-100.
         :param pulumi.Input[_builtins.str] status: The status of the rule, 1(open), 0(close).
@@ -689,7 +825,7 @@ class CustomRule(pulumi.CustomResource):
 
         ## Import
 
-        waf custom rule can be imported using the id, e.g.
+        waf custom rule can be imported using the domain#ruleId, e.g.
 
         ```sh
         $ pulumi import tencentcloud:Waf/customRule:CustomRule example test.com#1100310609
@@ -711,12 +847,16 @@ class CustomRule(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 action_ratio: pulumi.Input[Optional[_builtins.int]] = None,
                  action_type: pulumi.Input[Optional[_builtins.str]] = None,
                  domain: pulumi.Input[Optional[_builtins.str]] = None,
                  expire_time: pulumi.Input[Optional[_builtins.str]] = None,
                  job_date_time: pulumi.Input[Optional[Union['CustomRuleJobDateTimeArgs', 'CustomRuleJobDateTimeArgsDict']]] = None,
                  job_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 logical_op: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 page_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preview: pulumi.Input[Optional[_builtins.int]] = None,
                  redirect: pulumi.Input[Optional[_builtins.str]] = None,
                  sort_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -730,6 +870,7 @@ class CustomRule(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = CustomRuleArgs.__new__(CustomRuleArgs)
 
+            __props__.__dict__["action_ratio"] = action_ratio
             if action_type is None and not opts.urn:
                 raise TypeError("Missing required property 'action_type'")
             __props__.__dict__["action_type"] = action_type
@@ -741,7 +882,10 @@ class CustomRule(pulumi.CustomResource):
             __props__.__dict__["expire_time"] = expire_time
             __props__.__dict__["job_date_time"] = job_date_time
             __props__.__dict__["job_type"] = job_type
+            __props__.__dict__["logical_op"] = logical_op
             __props__.__dict__["name"] = name
+            __props__.__dict__["page_id"] = page_id
+            __props__.__dict__["preview"] = preview
             __props__.__dict__["redirect"] = redirect
             if sort_id is None and not opts.urn:
                 raise TypeError("Missing required property 'sort_id'")
@@ -761,12 +905,16 @@ class CustomRule(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            action_ratio: pulumi.Input[Optional[_builtins.int]] = None,
             action_type: pulumi.Input[Optional[_builtins.str]] = None,
             domain: pulumi.Input[Optional[_builtins.str]] = None,
             expire_time: pulumi.Input[Optional[_builtins.str]] = None,
             job_date_time: pulumi.Input[Optional[Union['CustomRuleJobDateTimeArgs', 'CustomRuleJobDateTimeArgsDict']]] = None,
             job_type: pulumi.Input[Optional[_builtins.str]] = None,
+            logical_op: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
+            page_id: pulumi.Input[Optional[_builtins.str]] = None,
+            preview: pulumi.Input[Optional[_builtins.int]] = None,
             redirect: pulumi.Input[Optional[_builtins.str]] = None,
             rule_id: pulumi.Input[Optional[_builtins.str]] = None,
             sort_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -779,12 +927,16 @@ class CustomRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] action_ratio: Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
         :param pulumi.Input[_builtins.str] action_type: Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
         :param pulumi.Input[_builtins.str] domain: Domain.
         :param pulumi.Input[_builtins.str] expire_time: Expiration time in second-level timestamp, for example, 1677254399 indicates the expiration time is 2023-02-24 23:59:59; 0 indicates it will never expire.
         :param pulumi.Input[Union['CustomRuleJobDateTimeArgs', 'CustomRuleJobDateTimeArgsDict']] job_date_time: Rule execution time.
         :param pulumi.Input[_builtins.str] job_type: Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
+        :param pulumi.Input[_builtins.str] logical_op: Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
         :param pulumi.Input[_builtins.str] name: Rule Name.
+        :param pulumi.Input[_builtins.str] page_id: ID of the blocked page.
+        :param pulumi.Input[_builtins.int] preview: Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
         :param pulumi.Input[_builtins.str] redirect: If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
         :param pulumi.Input[_builtins.str] rule_id: rule ID.
         :param pulumi.Input[_builtins.str] sort_id: Priority, value range 0-100.
@@ -795,18 +947,30 @@ class CustomRule(pulumi.CustomResource):
 
         __props__ = _CustomRuleState.__new__(_CustomRuleState)
 
+        __props__.__dict__["action_ratio"] = action_ratio
         __props__.__dict__["action_type"] = action_type
         __props__.__dict__["domain"] = domain
         __props__.__dict__["expire_time"] = expire_time
         __props__.__dict__["job_date_time"] = job_date_time
         __props__.__dict__["job_type"] = job_type
+        __props__.__dict__["logical_op"] = logical_op
         __props__.__dict__["name"] = name
+        __props__.__dict__["page_id"] = page_id
+        __props__.__dict__["preview"] = preview
         __props__.__dict__["redirect"] = redirect
         __props__.__dict__["rule_id"] = rule_id
         __props__.__dict__["sort_id"] = sort_id
         __props__.__dict__["status"] = status
         __props__.__dict__["strategies"] = strategies
         return CustomRule(resource_name, opts=opts, __props__=__props__)
+
+    @_builtins.property
+    @pulumi.getter(name="actionRatio")
+    def action_ratio(self) -> pulumi.Output[_builtins.int]:
+        """
+        Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+        """
+        return pulumi.get(self, "action_ratio")
 
     @_builtins.property
     @pulumi.getter(name="actionType")
@@ -849,12 +1013,36 @@ class CustomRule(pulumi.CustomResource):
         return pulumi.get(self, "job_type")
 
     @_builtins.property
+    @pulumi.getter(name="logicalOp")
+    def logical_op(self) -> pulumi.Output[_builtins.str]:
+        """
+        Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+        """
+        return pulumi.get(self, "logical_op")
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
         Rule Name.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="pageId")
+    def page_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        ID of the blocked page.
+        """
+        return pulumi.get(self, "page_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def preview(self) -> pulumi.Output[_builtins.int]:
+        """
+        Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+        """
+        return pulumi.get(self, "preview")
 
     @_builtins.property
     @pulumi.getter

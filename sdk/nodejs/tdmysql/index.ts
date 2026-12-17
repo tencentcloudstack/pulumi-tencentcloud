@@ -5,21 +5,84 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { CloneInstanceArgs, CloneInstanceState } from "./cloneInstance";
+export type CloneInstance = import("./cloneInstance").CloneInstance;
+export const CloneInstance: typeof import("./cloneInstance").CloneInstance = null as any;
+utilities.lazyLoad(exports, ["CloneInstance"], () => require("./cloneInstance"));
+
 export { DbInstanceArgs, DbInstanceState } from "./dbInstance";
 export type DbInstance = import("./dbInstance").DbInstance;
 export const DbInstance: typeof import("./dbInstance").DbInstance = null as any;
 utilities.lazyLoad(exports, ["DbInstance"], () => require("./dbInstance"));
+
+export { DbsBackupArgs, DbsBackupState } from "./dbsBackup";
+export type DbsBackup = import("./dbsBackup").DbsBackup;
+export const DbsBackup: typeof import("./dbsBackup").DbsBackup = null as any;
+utilities.lazyLoad(exports, ["DbsBackup"], () => require("./dbsBackup"));
+
+export { DbsBackupPolicyConfigArgs, DbsBackupPolicyConfigState } from "./dbsBackupPolicyConfig";
+export type DbsBackupPolicyConfig = import("./dbsBackupPolicyConfig").DbsBackupPolicyConfig;
+export const DbsBackupPolicyConfig: typeof import("./dbsBackupPolicyConfig").DbsBackupPolicyConfig = null as any;
+utilities.lazyLoad(exports, ["DbsBackupPolicyConfig"], () => require("./dbsBackupPolicyConfig"));
+
+export { GetDbEnginesResult } from "./getDbEngines";
+export const getDbEngines: typeof import("./getDbEngines").getDbEngines = null as any;
+export const getDbEnginesOutput: typeof import("./getDbEngines").getDbEnginesOutput = null as any;
+utilities.lazyLoad(exports, ["getDbEngines","getDbEnginesOutput"], () => require("./getDbEngines"));
+
+export { GetSaleInfoArgs, GetSaleInfoResult, GetSaleInfoOutputArgs } from "./getSaleInfo";
+export const getSaleInfo: typeof import("./getSaleInfo").getSaleInfo = null as any;
+export const getSaleInfoOutput: typeof import("./getSaleInfo").getSaleInfoOutput = null as any;
+utilities.lazyLoad(exports, ["getSaleInfo","getSaleInfoOutput"], () => require("./getSaleInfo"));
+
+export { GetSpecsArgs, GetSpecsResult, GetSpecsOutputArgs } from "./getSpecs";
+export const getSpecs: typeof import("./getSpecs").getSpecs = null as any;
+export const getSpecsOutput: typeof import("./getSpecs").getSpecsOutput = null as any;
+utilities.lazyLoad(exports, ["getSpecs","getSpecsOutput"], () => require("./getSpecs"));
+
+export { StandbyDbInstanceArgs, StandbyDbInstanceState } from "./standbyDbInstance";
+export type StandbyDbInstance = import("./standbyDbInstance").StandbyDbInstance;
+export const StandbyDbInstance: typeof import("./standbyDbInstance").StandbyDbInstance = null as any;
+utilities.lazyLoad(exports, ["StandbyDbInstance"], () => require("./standbyDbInstance"));
+
+export { UserArgs, UserState } from "./user";
+export type User = import("./user").User;
+export const User: typeof import("./user").User = null as any;
+utilities.lazyLoad(exports, ["User"], () => require("./user"));
+
+export { UserPrivilegeConfigArgs, UserPrivilegeConfigState } from "./userPrivilegeConfig";
+export type UserPrivilegeConfig = import("./userPrivilegeConfig").UserPrivilegeConfig;
+export const UserPrivilegeConfig: typeof import("./userPrivilegeConfig").UserPrivilegeConfig = null as any;
+utilities.lazyLoad(exports, ["UserPrivilegeConfig"], () => require("./userPrivilegeConfig"));
 
 
 const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "tencentcloud:Tdmysql/cloneInstance:CloneInstance":
+                return new CloneInstance(name, <any>undefined, { urn })
             case "tencentcloud:Tdmysql/dbInstance:DbInstance":
                 return new DbInstance(name, <any>undefined, { urn })
+            case "tencentcloud:Tdmysql/dbsBackup:DbsBackup":
+                return new DbsBackup(name, <any>undefined, { urn })
+            case "tencentcloud:Tdmysql/dbsBackupPolicyConfig:DbsBackupPolicyConfig":
+                return new DbsBackupPolicyConfig(name, <any>undefined, { urn })
+            case "tencentcloud:Tdmysql/standbyDbInstance:StandbyDbInstance":
+                return new StandbyDbInstance(name, <any>undefined, { urn })
+            case "tencentcloud:Tdmysql/user:User":
+                return new User(name, <any>undefined, { urn })
+            case "tencentcloud:Tdmysql/userPrivilegeConfig:UserPrivilegeConfig":
+                return new UserPrivilegeConfig(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
+pulumi.runtime.registerResourceModule("tencentcloud", "Tdmysql/cloneInstance", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Tdmysql/dbInstance", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Tdmysql/dbsBackup", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Tdmysql/dbsBackupPolicyConfig", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Tdmysql/standbyDbInstance", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Tdmysql/user", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Tdmysql/userPrivilegeConfig", _module)

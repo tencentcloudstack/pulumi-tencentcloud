@@ -12,6 +12,39 @@ import (
 )
 
 // Use this data source to query detailed information of tcmq subscribe
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcmq"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tcmq.GetSubscribe(ctx, &tcmq.GetSubscribeArgs{
+//				TopicName:        "topic_name",
+//				SubscriptionName: pulumi.StringRef("subscription_name"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
 func LookupSubscribe(ctx *pulumi.Context, args *LookupSubscribeArgs, opts ...pulumi.InvokeOption) (*LookupSubscribeResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupSubscribeResult

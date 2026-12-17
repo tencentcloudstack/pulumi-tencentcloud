@@ -5,9 +5,106 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Provides a resource to create a vpc flowLogConfig
+ * Provides a resource to create a vpc flow log config
  *
  * ## Example Usage
+ *
+ * ### If disable FlowLogs
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cvm",
+ * });
+ * const image = tencentcloud.images.getInstance({
+ *     imageTypes: ["PUBLIC_IMAGE"],
+ *     imageNameRegex: "Final",
+ * });
+ * const instanceTypes = zones.then(zones => tencentcloud.instance.getTypes({
+ *     filters: [
+ *         {
+ *             name: "zone",
+ *             values: [zones.zones?.[0]?.name],
+ *         },
+ *         {
+ *             name: "instance-family",
+ *             values: ["S5"],
+ *         },
+ *     ],
+ *     cpuCoreCount: 2,
+ *     excludeSoldOut: true,
+ * }));
+ * const logset = new tencentcloud.cls.Logset("logset", {
+ *     logsetName: "delogsetmo",
+ *     tags: {
+ *         test: "test",
+ *     },
+ * });
+ * const topic = new tencentcloud.cls.Topic("topic", {
+ *     topicName: "topic",
+ *     logsetId: logset.id,
+ *     autoSplit: false,
+ *     maxSplitPartitions: 20,
+ *     partitionCount: 1,
+ *     period: 10,
+ *     storageType: "hot",
+ *     tags: {
+ *         test: "test",
+ *     },
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-flow-log-vpc",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "vpc-flow-log-subnet",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const example = new tencentcloud.eni.Instance("example", {
+ *     name: "vpc-flow-log-eni",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     description: "eni desc",
+ *     ipv4Count: 1,
+ * });
+ * const exampleInstance = new tencentcloud.instance.Instance("example", {
+ *     instanceName: "ci-test-eni-attach",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     imageId: image.then(image => image.images?.[0]?.imageId),
+ *     instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+ *     systemDiskType: "CLOUD_PREMIUM",
+ *     disableSecurityService: true,
+ *     disableMonitorService: true,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ * });
+ * const exampleAttachment = new tencentcloud.eni.Attachment("example", {
+ *     eniId: example.id,
+ *     instanceId: exampleInstance.id,
+ * });
+ * const exampleFlowLog = new tencentcloud.vpc.FlowLog("example", {
+ *     flowLogName: "tf-example-vpc-flow-log",
+ *     resourceType: "NETWORKINTERFACE",
+ *     resourceId: exampleAttachment.eniId,
+ *     trafficType: "ACCEPT",
+ *     vpcId: vpc.id,
+ *     flowLogDescription: "this is a testing flow log",
+ *     cloudLogId: topic.id,
+ *     storageType: "cls",
+ *     tags: {
+ *         testKey: "testValue",
+ *     },
+ * });
+ * const config = new tencentcloud.vpc.FlowLogConfig("config", {
+ *     flowLogId: exampleFlowLog.id,
+ *     enable: false,
+ * });
+ * ```
  *
  * ### If enable FlowLogs
  *

@@ -11,6 +11,52 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of monitor statisticData
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/monitor"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := monitor.GetStatisticData(ctx, &monitor.GetStatisticDataArgs{
+//				Module:    "monitor",
+//				Namespace: "QCE/TKE2",
+//				MetricNames: []string{
+//					"cpu_usage",
+//				},
+//				Conditions: []monitor.GetStatisticDataCondition{
+//					{
+//						Key:      "tke_cluster_instance_id",
+//						Operator: "=",
+//						Values: []string{
+//							"cls-mw2w40s7",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeStatisticData](https://www.tencentcloud.com/document/api/248/39481)
 func GetStatisticData(ctx *pulumi.Context, args *GetStatisticDataArgs, opts ...pulumi.InvokeOption) (*GetStatisticDataResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetStatisticDataResult
@@ -23,28 +69,38 @@ func GetStatisticData(ctx *pulumi.Context, args *GetStatisticDataArgs, opts ...p
 
 // A collection of arguments for invoking getStatisticData.
 type GetStatisticDataArgs struct {
-	Conditions       []GetStatisticDataCondition `pulumi:"conditions"`
-	GroupBys         []string                    `pulumi:"groupBys"`
-	MetricNames      []string                    `pulumi:"metricNames"`
-	Module           string                      `pulumi:"module"`
-	Namespace        string                      `pulumi:"namespace"`
-	ResultOutputFile *string                     `pulumi:"resultOutputFile"`
+	// Dimension condition. The = and in operators are supported.
+	Conditions []GetStatisticDataCondition `pulumi:"conditions"`
+	// GroupBy by the specified dimension.
+	GroupBys []string `pulumi:"groupBys"`
+	// Metric name list.
+	MetricNames []string `pulumi:"metricNames"`
+	// Module, whose value is fixed at monitor.
+	Module string `pulumi:"module"`
+	// Namespace. Valid values: QCE, TKE2.
+	Namespace string `pulumi:"namespace"`
+	// Used to save results.
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getStatisticData.
 type GetStatisticDataResult struct {
 	Conditions []GetStatisticDataCondition `pulumi:"conditions"`
-	Datas      []GetStatisticDataData      `pulumi:"datas"`
-	EndTime    string                      `pulumi:"endTime"`
-	GroupBys   []string                    `pulumi:"groupBys"`
+	// Monitoring data.
+	Datas []GetStatisticDataData `pulumi:"datas"`
+	// End time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
+	EndTime  string   `pulumi:"endTime"`
+	GroupBys []string `pulumi:"groupBys"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string   `pulumi:"id"`
-	MetricNames      []string `pulumi:"metricNames"`
-	Module           string   `pulumi:"module"`
-	Namespace        string   `pulumi:"namespace"`
-	Period           int      `pulumi:"period"`
-	ResultOutputFile *string  `pulumi:"resultOutputFile"`
-	StartTime        string   `pulumi:"startTime"`
+	Id          string   `pulumi:"id"`
+	MetricNames []string `pulumi:"metricNames"`
+	Module      string   `pulumi:"module"`
+	Namespace   string   `pulumi:"namespace"`
+	// Statistical period in seconds. Default value: 300. Optional values: 60, 300, 3,600, and 86,400.Due to the storage period limit, the statistical period is subject to the time range of statistics:60s: The time range is less than 12 hours, and the timespan between StartTime and the current time cannot exceed 15 days.300s: The time range is less than three days, and the timespan between StartTime and the current time cannot exceed 31 days.3,600s: The time range is less than 30 days, and the timespan between StartTime and the current time cannot exceed 93 days.86,400s: The time range is less than 186 days, and the timespan between StartTime and the current time cannot exceed 186 days.
+	Period           int     `pulumi:"period"`
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
+	// Start time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
+	StartTime string `pulumi:"startTime"`
 }
 
 func GetStatisticDataOutput(ctx *pulumi.Context, args GetStatisticDataOutputArgs, opts ...pulumi.InvokeOption) GetStatisticDataResultOutput {
@@ -54,12 +110,18 @@ func GetStatisticDataOutput(ctx *pulumi.Context, args GetStatisticDataOutputArgs
 
 // A collection of arguments for invoking getStatisticData.
 type GetStatisticDataOutputArgs struct {
-	Conditions       GetStatisticDataConditionArrayInput `pulumi:"conditions"`
-	GroupBys         pulumi.StringArrayInput             `pulumi:"groupBys"`
-	MetricNames      pulumi.StringArrayInput             `pulumi:"metricNames"`
-	Module           pulumi.StringInput                  `pulumi:"module"`
-	Namespace        pulumi.StringInput                  `pulumi:"namespace"`
-	ResultOutputFile pulumi.StringPtrInput               `pulumi:"resultOutputFile"`
+	// Dimension condition. The = and in operators are supported.
+	Conditions GetStatisticDataConditionArrayInput `pulumi:"conditions"`
+	// GroupBy by the specified dimension.
+	GroupBys pulumi.StringArrayInput `pulumi:"groupBys"`
+	// Metric name list.
+	MetricNames pulumi.StringArrayInput `pulumi:"metricNames"`
+	// Module, whose value is fixed at monitor.
+	Module pulumi.StringInput `pulumi:"module"`
+	// Namespace. Valid values: QCE, TKE2.
+	Namespace pulumi.StringInput `pulumi:"namespace"`
+	// Used to save results.
+	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
 func (GetStatisticDataOutputArgs) ElementType() reflect.Type {
@@ -85,10 +147,12 @@ func (o GetStatisticDataResultOutput) Conditions() GetStatisticDataConditionArra
 	return o.ApplyT(func(v GetStatisticDataResult) []GetStatisticDataCondition { return v.Conditions }).(GetStatisticDataConditionArrayOutput)
 }
 
+// Monitoring data.
 func (o GetStatisticDataResultOutput) Datas() GetStatisticDataDataArrayOutput {
 	return o.ApplyT(func(v GetStatisticDataResult) []GetStatisticDataData { return v.Datas }).(GetStatisticDataDataArrayOutput)
 }
 
+// End time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
 func (o GetStatisticDataResultOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatisticDataResult) string { return v.EndTime }).(pulumi.StringOutput)
 }
@@ -114,6 +178,7 @@ func (o GetStatisticDataResultOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatisticDataResult) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
+// Statistical period in seconds. Default value: 300. Optional values: 60, 300, 3,600, and 86,400.Due to the storage period limit, the statistical period is subject to the time range of statistics:60s: The time range is less than 12 hours, and the timespan between StartTime and the current time cannot exceed 15 days.300s: The time range is less than three days, and the timespan between StartTime and the current time cannot exceed 31 days.3,600s: The time range is less than 30 days, and the timespan between StartTime and the current time cannot exceed 93 days.86,400s: The time range is less than 186 days, and the timespan between StartTime and the current time cannot exceed 186 days.
 func (o GetStatisticDataResultOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v GetStatisticDataResult) int { return v.Period }).(pulumi.IntOutput)
 }
@@ -122,6 +187,7 @@ func (o GetStatisticDataResultOutput) ResultOutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetStatisticDataResult) *string { return v.ResultOutputFile }).(pulumi.StringPtrOutput)
 }
 
+// Start time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
 func (o GetStatisticDataResultOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatisticDataResult) string { return v.StartTime }).(pulumi.StringOutput)
 }

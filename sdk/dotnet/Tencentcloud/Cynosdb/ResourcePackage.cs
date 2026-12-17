@@ -10,6 +10,51 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
 {
+    /// <summary>
+    /// Provides a resource to create a cynosdb ResourcePackage
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var resourcePackage = new Tencentcloud.Cynosdb.ResourcePackage("resource_package", new()
+    ///     {
+    ///         InstanceType = "cdb",
+    ///         PackageRegion = "china",
+    ///         PackageType = "CCU",
+    ///         PackageVersion = "base",
+    ///         PackageSpec = 1,
+    ///         ExpireDay = 180,
+    ///         PackageCount = 1,
+    ///         PackageName = "PackageName",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateResourcePackage](https://www.tencentcloud.com/document/api/1098/55899)
+    /// * Read: [DescribeResourcePackageDetail](https://www.tencentcloud.com/document/api/1098/55898)
+    /// * Update: [ModifyResourcePackageName](https://www.tencentcloud.com/document/api/1098/55894)
+    /// * Delete: [RefundResourcePackage](https://www.tencentcloud.com/document/api/1098/55893)
+    /// 
+    /// ## Import
+    /// 
+    /// cynosdb ResourcePackage can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Cynosdb/resourcePackage:ResourcePackage resource_package resource_package_id
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Cynosdb/resourcePackage:ResourcePackage")]
     public partial class ResourcePackage : global::Pulumi.CustomResource
     {

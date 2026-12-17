@@ -59,6 +59,9 @@ class GetBackupsResult:
     @_builtins.property
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
+        """
+        End time of the backup.
+        """
         return pulumi.get(self, "end_time")
 
     @_builtins.property
@@ -72,11 +75,17 @@ class GetBackupsResult:
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
+        """
+        Instance ID.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter
     def lists(self) -> Sequence['outputs.GetBackupsListResult']:
+        """
+        A list of SQL Server backup. Each element contains the following attributes:
+        """
         return pulumi.get(self, "lists")
 
     @_builtins.property
@@ -87,6 +96,9 @@ class GetBackupsResult:
     @_builtins.property
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
+        """
+        Start time of the backup.
+        """
         return pulumi.get(self, "start_time")
 
 
@@ -112,7 +124,88 @@ def get_backups(backup_name: Optional[_builtins.str] = None,
                 start_time: Optional[_builtins.str] = None,
                 opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetBackupsResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query the list of SQL Server backups.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+    import tencentcloud_iac_pulumi as tencentcloud
+
+    zones = tencentcloud.availability.get_zones_by_product(product="sqlserver")
+    vpc = tencentcloud.vpc.Instance("vpc",
+        name="vpc-example",
+        cidr_block="10.0.0.0/16")
+    subnet = tencentcloud.subnet.Instance("subnet",
+        availability_zone=zones.zones[4].name,
+        name="subnet-example",
+        vpc_id=vpc.id,
+        cidr_block="10.0.0.0/16",
+        is_multicast=False)
+    security_group = tencentcloud.security.Group("security_group",
+        name="sg-example",
+        description="desc.")
+    example_basic_instance = tencentcloud.sqlserver.BasicInstance("example",
+        name="tf-example",
+        availability_zone=zones.zones[4].name,
+        charge_type="POSTPAID_BY_HOUR",
+        vpc_id=vpc.id,
+        subnet_id=subnet.id,
+        project_id=0,
+        memory=4,
+        storage=100,
+        cpu=2,
+        machine_type="CLOUD_PREMIUM",
+        maintenance_week_sets=[
+            1,
+            2,
+            3,
+        ],
+        maintenance_start_time="09:00",
+        maintenance_time_span=3,
+        security_groups=[security_group.id],
+        tags={
+            "test": "test",
+        })
+    example_db = tencentcloud.sqlserver.Db("example",
+        instance_id=example_basic_instance.id,
+        name="tf_example_db",
+        charset="Chinese_PRC_BIN",
+        remark="test-remark")
+    example_general_backup = tencentcloud.sqlserver.GeneralBackup("example",
+        instance_id=example_db.instance_id,
+        backup_name="tf_example_backup",
+        strategy=0)
+    example = tencentcloud.sqlserver.get_backups_output(instance_id=example_general_backup.instance_id,
+        start_time="2023-08-01 00:00:00",
+        end_time="2023-08-07 00:00:00")
+    ```
+
+    ### Filter by backup name
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.sqlserver.get_backups(instance_id=example_tencentcloud_sqlserver_general_backup["instanceId"],
+        start_time="2023-08-01 00:00:00",
+        end_time="2023-08-07 00:00:00",
+        backup_name="tf-example-backup")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeBackups](https://www.tencentcloud.com/document/api/238/32127)
+
+
+    :param _builtins.str backup_name: Filter by backup name, do not filter if left blank.
+    :param _builtins.str end_time: End time of the instance list, like yyyy-MM-dd HH:mm:ss.
+    :param _builtins.str instance_id: Instance ID.
+    :param _builtins.str result_output_file: Used to store results.
+    :param _builtins.str start_time: Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
     """
     __args__ = {}
     __args__['backupName'] = backup_name
@@ -138,7 +231,88 @@ def get_backups_output(backup_name: pulumi.Input[Optional[Optional[_builtins.str
                        start_time: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBackupsResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query the list of SQL Server backups.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+    import tencentcloud_iac_pulumi as tencentcloud
+
+    zones = tencentcloud.availability.get_zones_by_product(product="sqlserver")
+    vpc = tencentcloud.vpc.Instance("vpc",
+        name="vpc-example",
+        cidr_block="10.0.0.0/16")
+    subnet = tencentcloud.subnet.Instance("subnet",
+        availability_zone=zones.zones[4].name,
+        name="subnet-example",
+        vpc_id=vpc.id,
+        cidr_block="10.0.0.0/16",
+        is_multicast=False)
+    security_group = tencentcloud.security.Group("security_group",
+        name="sg-example",
+        description="desc.")
+    example_basic_instance = tencentcloud.sqlserver.BasicInstance("example",
+        name="tf-example",
+        availability_zone=zones.zones[4].name,
+        charge_type="POSTPAID_BY_HOUR",
+        vpc_id=vpc.id,
+        subnet_id=subnet.id,
+        project_id=0,
+        memory=4,
+        storage=100,
+        cpu=2,
+        machine_type="CLOUD_PREMIUM",
+        maintenance_week_sets=[
+            1,
+            2,
+            3,
+        ],
+        maintenance_start_time="09:00",
+        maintenance_time_span=3,
+        security_groups=[security_group.id],
+        tags={
+            "test": "test",
+        })
+    example_db = tencentcloud.sqlserver.Db("example",
+        instance_id=example_basic_instance.id,
+        name="tf_example_db",
+        charset="Chinese_PRC_BIN",
+        remark="test-remark")
+    example_general_backup = tencentcloud.sqlserver.GeneralBackup("example",
+        instance_id=example_db.instance_id,
+        backup_name="tf_example_backup",
+        strategy=0)
+    example = tencentcloud.sqlserver.get_backups_output(instance_id=example_general_backup.instance_id,
+        start_time="2023-08-01 00:00:00",
+        end_time="2023-08-07 00:00:00")
+    ```
+
+    ### Filter by backup name
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.sqlserver.get_backups(instance_id=example_tencentcloud_sqlserver_general_backup["instanceId"],
+        start_time="2023-08-01 00:00:00",
+        end_time="2023-08-07 00:00:00",
+        backup_name="tf-example-backup")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeBackups](https://www.tencentcloud.com/document/api/238/32127)
+
+
+    :param _builtins.str backup_name: Filter by backup name, do not filter if left blank.
+    :param _builtins.str end_time: End time of the instance list, like yyyy-MM-dd HH:mm:ss.
+    :param _builtins.str instance_id: Instance ID.
+    :param _builtins.str result_output_file: Used to store results.
+    :param _builtins.str start_time: Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
     """
     __args__ = {}
     __args__['backupName'] = backup_name

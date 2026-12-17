@@ -7,7 +7,25 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Use this data source to query list information of apiGateway api_app
+ * Use this data source to query list information of api gateway api app
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.apigateway.getApiApps({
+ *     apiAppId: "app-rj8t6zx3",
+ *     apiAppName: "app_test",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeApiAppsStatus](https://www.tencentcloud.com/search/?wd=DescribeApiAppsStatus&type=document&lang=en)
  */
 export function getApiApps(args?: GetApiAppsArgs, opts?: pulumi.InvokeOptions): Promise<GetApiAppsResult> {
     args = args || {};
@@ -60,7 +78,25 @@ export interface GetApiAppsResult {
     readonly resultOutputFile?: string;
 }
 /**
- * Use this data source to query list information of apiGateway api_app
+ * Use this data source to query list information of api gateway api app
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.apigateway.getApiApps({
+ *     apiAppId: "app-rj8t6zx3",
+ *     apiAppName: "app_test",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeApiAppsStatus](https://www.tencentcloud.com/search/?wd=DescribeApiAppsStatus&type=document&lang=en)
  */
 export function getApiAppsOutput(args?: GetApiAppsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetApiAppsResult> {
     args = args || {};

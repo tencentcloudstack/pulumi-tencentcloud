@@ -11,6 +11,17 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.tcr.getRepositories({
+ *     instanceId: "tcr-12345678",
+ *     namespaceName: "tf_test_ns",
+ *     repositoryName: "test",
+ * });
+ * ```
+ *
  * ## API Reference
  *
  * This data source queries the following TencentCloud APIs:
@@ -75,6 +86,17 @@ export interface GetRepositoriesResult {
  * Use this data source to query detailed information of TCR repositories.
  *
  * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.tcr.getRepositories({
+ *     instanceId: "tcr-12345678",
+ *     namespaceName: "tf_test_ns",
+ *     repositoryName: "test",
+ * });
+ * ```
  *
  * ## API Reference
  *

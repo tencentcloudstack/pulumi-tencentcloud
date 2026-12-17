@@ -13,9 +13,9 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as tencentcloud from "@tencentcloud_iac/pulumi";
  *
- * const attach = new tencentcloud.postgresql.ReadonlyAttachment("attach", {
- *     dbInstanceId: foo.id,
- *     readOnlyGroupId: group.id,
+ * const example = new tencentcloud.postgresql.ReadonlyAttachment("example", {
+ *     dbInstanceId: "pgro-k95qzetn",
+ *     readOnlyGroupId: "pgrogrp-test",
  * });
  * ```
  *

@@ -32,7 +32,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
         }
 
         /// <summary>
-        /// Rule description. Output-only.
+        /// Rule description.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }

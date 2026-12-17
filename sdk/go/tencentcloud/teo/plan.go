@@ -12,6 +12,58 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a TEO plan
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/teo"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := teo.NewPlan(ctx, "example", &teo.PlanArgs{
+//				PlanType: pulumi.String("personal"),
+//				PrepaidPlanParam: &teo.PlanPrepaidPlanParamArgs{
+//					Period:    pulumi.Int(1),
+//					RenewFlag: pulumi.String("off"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreatePlan](https://www.tencentcloud.com/document/api/1145/60514)
+// * Read: [DescribePlans](https://www.tencentcloud.com/document/api/1145/72310)
+// * Update:
+//   - [ModifyPlan](https://www.tencentcloud.com/document/api/1145/60511)
+//   - [RenewPlan](https://www.tencentcloud.com/document/api/1145/60510)
+//   - [UpgradePlan](https://www.tencentcloud.com/document/api/1145/60509)
+//
+// * Delete: [DestroyPlan](https://www.tencentcloud.com/document/api/1145/60513)
+//
+// ## Import
+//
+// TEO plan can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Teo/plan:Plan example edgeone-2o1xvpmq7nn
+// ```
 type Plan struct {
 	pulumi.CustomResourceState
 

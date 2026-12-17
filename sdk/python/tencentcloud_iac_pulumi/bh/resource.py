@@ -35,6 +35,9 @@ class ResourceArgs:
                  client_access: pulumi.Input[Optional[_builtins.int]] = None,
                  external_access: pulumi.Input[Optional[_builtins.int]] = None,
                  intranet_access: pulumi.Input[Optional[_builtins.int]] = None,
+                 ioa_resource: pulumi.Input[Optional[_builtins.int]] = None,
+                 package_ioa_bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+                 package_ioa_user_count: pulumi.Input[Optional[_builtins.int]] = None,
                  share_clb: pulumi.Input[Optional[_builtins.int]] = None,
                  trial: pulumi.Input[Optional[_builtins.int]] = None,
                  web_access: pulumi.Input[Optional[_builtins.int]] = None):
@@ -56,6 +59,9 @@ class ResourceArgs:
         :param pulumi.Input[_builtins.int] client_access: 0 - Disable client access to the bastion host; 1 - Enable client access to the bastion host.
         :param pulumi.Input[_builtins.int] external_access: 0 - Disable public network access to the bastion host; 1 - Enable public network access to the bastion host.
         :param pulumi.Input[_builtins.int] intranet_access: 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
+        :param pulumi.Input[_builtins.int] ioa_resource: Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        :param pulumi.Input[_builtins.int] package_ioa_bandwidth: Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        :param pulumi.Input[_builtins.int] package_ioa_user_count: Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
         :param pulumi.Input[_builtins.int] share_clb: Whether to share CLB, 0: not shared, 1: shared.
         :param pulumi.Input[_builtins.int] trial: 0 for non-trial version, 1 for trial version.
         :param pulumi.Input[_builtins.int] web_access: 0 - Disable web access bastion host; 1 - Enable web access bastion host.
@@ -78,6 +84,12 @@ class ResourceArgs:
             pulumi.set(__self__, "external_access", external_access)
         if intranet_access is not None:
             pulumi.set(__self__, "intranet_access", intranet_access)
+        if ioa_resource is not None:
+            pulumi.set(__self__, "ioa_resource", ioa_resource)
+        if package_ioa_bandwidth is not None:
+            pulumi.set(__self__, "package_ioa_bandwidth", package_ioa_bandwidth)
+        if package_ioa_user_count is not None:
+            pulumi.set(__self__, "package_ioa_user_count", package_ioa_user_count)
         if share_clb is not None:
             pulumi.set(__self__, "share_clb", share_clb)
         if trial is not None:
@@ -266,6 +278,42 @@ class ResourceArgs:
         pulumi.set(self, "intranet_access", value)
 
     @_builtins.property
+    @pulumi.getter(name="ioaResource")
+    def ioa_resource(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        """
+        return pulumi.get(self, "ioa_resource")
+
+    @ioa_resource.setter
+    def ioa_resource(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "ioa_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="packageIoaBandwidth")
+    def package_ioa_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        """
+        return pulumi.get(self, "package_ioa_bandwidth")
+
+    @package_ioa_bandwidth.setter
+    def package_ioa_bandwidth(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "package_ioa_bandwidth", value)
+
+    @_builtins.property
+    @pulumi.getter(name="packageIoaUserCount")
+    def package_ioa_user_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+        """
+        return pulumi.get(self, "package_ioa_user_count")
+
+    @package_ioa_user_count.setter
+    def package_ioa_user_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "package_ioa_user_count", value)
+
+    @_builtins.property
     @pulumi.getter(name="shareClb")
     def share_clb(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -312,6 +360,9 @@ class _ResourceState:
                  deploy_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  external_access: pulumi.Input[Optional[_builtins.int]] = None,
                  intranet_access: pulumi.Input[Optional[_builtins.int]] = None,
+                 ioa_resource: pulumi.Input[Optional[_builtins.int]] = None,
+                 package_ioa_bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+                 package_ioa_user_count: pulumi.Input[Optional[_builtins.int]] = None,
                  pay_mode: pulumi.Input[Optional[_builtins.int]] = None,
                  private_ip_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  public_ip_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -336,6 +387,9 @@ class _ResourceState:
         :param pulumi.Input[_builtins.str] deploy_zone: Deployment zone.
         :param pulumi.Input[_builtins.int] external_access: 0 - Disable public network access to the bastion host; 1 - Enable public network access to the bastion host.
         :param pulumi.Input[_builtins.int] intranet_access: 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
+        :param pulumi.Input[_builtins.int] ioa_resource: Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        :param pulumi.Input[_builtins.int] package_ioa_bandwidth: Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        :param pulumi.Input[_builtins.int] package_ioa_user_count: Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
         :param pulumi.Input[_builtins.int] pay_mode: Billing mode, 1 for prepaid.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_sets: Private IP address list of the bastion host instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_ip_sets: Public IP address list of the bastion host instance.
@@ -365,6 +419,12 @@ class _ResourceState:
             pulumi.set(__self__, "external_access", external_access)
         if intranet_access is not None:
             pulumi.set(__self__, "intranet_access", intranet_access)
+        if ioa_resource is not None:
+            pulumi.set(__self__, "ioa_resource", ioa_resource)
+        if package_ioa_bandwidth is not None:
+            pulumi.set(__self__, "package_ioa_bandwidth", package_ioa_bandwidth)
+        if package_ioa_user_count is not None:
+            pulumi.set(__self__, "package_ioa_user_count", package_ioa_user_count)
         if pay_mode is not None:
             pulumi.set(__self__, "pay_mode", pay_mode)
         if private_ip_sets is not None:
@@ -477,6 +537,42 @@ class _ResourceState:
     @intranet_access.setter
     def intranet_access(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "intranet_access", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ioaResource")
+    def ioa_resource(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        """
+        return pulumi.get(self, "ioa_resource")
+
+    @ioa_resource.setter
+    def ioa_resource(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "ioa_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="packageIoaBandwidth")
+    def package_ioa_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        """
+        return pulumi.get(self, "package_ioa_bandwidth")
+
+    @package_ioa_bandwidth.setter
+    def package_ioa_bandwidth(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "package_ioa_bandwidth", value)
+
+    @_builtins.property
+    @pulumi.getter(name="packageIoaUserCount")
+    def package_ioa_user_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+        """
+        return pulumi.get(self, "package_ioa_user_count")
+
+    @package_ioa_user_count.setter
+    def package_ioa_user_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "package_ioa_user_count", value)
 
     @_builtins.property
     @pulumi.getter(name="payMode")
@@ -660,6 +756,9 @@ class Resource(pulumi.CustomResource):
                  deploy_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  external_access: pulumi.Input[Optional[_builtins.int]] = None,
                  intranet_access: pulumi.Input[Optional[_builtins.int]] = None,
+                 ioa_resource: pulumi.Input[Optional[_builtins.int]] = None,
+                 package_ioa_bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+                 package_ioa_user_count: pulumi.Input[Optional[_builtins.int]] = None,
                  pay_mode: pulumi.Input[Optional[_builtins.int]] = None,
                  resource_edition: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_node: pulumi.Input[Optional[_builtins.int]] = None,
@@ -764,6 +863,9 @@ class Resource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] deploy_zone: Deployment zone.
         :param pulumi.Input[_builtins.int] external_access: 0 - Disable public network access to the bastion host; 1 - Enable public network access to the bastion host.
         :param pulumi.Input[_builtins.int] intranet_access: 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
+        :param pulumi.Input[_builtins.int] ioa_resource: Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        :param pulumi.Input[_builtins.int] package_ioa_bandwidth: Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        :param pulumi.Input[_builtins.int] package_ioa_user_count: Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
         :param pulumi.Input[_builtins.int] pay_mode: Billing mode, 1 for prepaid.
         :param pulumi.Input[_builtins.str] resource_edition: Resource type. Values: standard/pro.
         :param pulumi.Input[_builtins.int] resource_node: Number of resource nodes.
@@ -887,6 +989,9 @@ class Resource(pulumi.CustomResource):
                  deploy_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  external_access: pulumi.Input[Optional[_builtins.int]] = None,
                  intranet_access: pulumi.Input[Optional[_builtins.int]] = None,
+                 ioa_resource: pulumi.Input[Optional[_builtins.int]] = None,
+                 package_ioa_bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+                 package_ioa_user_count: pulumi.Input[Optional[_builtins.int]] = None,
                  pay_mode: pulumi.Input[Optional[_builtins.int]] = None,
                  resource_edition: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_node: pulumi.Input[Optional[_builtins.int]] = None,
@@ -922,6 +1027,9 @@ class Resource(pulumi.CustomResource):
             __props__.__dict__["deploy_zone"] = deploy_zone
             __props__.__dict__["external_access"] = external_access
             __props__.__dict__["intranet_access"] = intranet_access
+            __props__.__dict__["ioa_resource"] = ioa_resource
+            __props__.__dict__["package_ioa_bandwidth"] = package_ioa_bandwidth
+            __props__.__dict__["package_ioa_user_count"] = package_ioa_user_count
             if pay_mode is None and not opts.urn:
                 raise TypeError("Missing required property 'pay_mode'")
             __props__.__dict__["pay_mode"] = pay_mode
@@ -969,6 +1077,9 @@ class Resource(pulumi.CustomResource):
             deploy_zone: pulumi.Input[Optional[_builtins.str]] = None,
             external_access: pulumi.Input[Optional[_builtins.int]] = None,
             intranet_access: pulumi.Input[Optional[_builtins.int]] = None,
+            ioa_resource: pulumi.Input[Optional[_builtins.int]] = None,
+            package_ioa_bandwidth: pulumi.Input[Optional[_builtins.int]] = None,
+            package_ioa_user_count: pulumi.Input[Optional[_builtins.int]] = None,
             pay_mode: pulumi.Input[Optional[_builtins.int]] = None,
             private_ip_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             public_ip_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -997,6 +1108,9 @@ class Resource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] deploy_zone: Deployment zone.
         :param pulumi.Input[_builtins.int] external_access: 0 - Disable public network access to the bastion host; 1 - Enable public network access to the bastion host.
         :param pulumi.Input[_builtins.int] intranet_access: 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
+        :param pulumi.Input[_builtins.int] ioa_resource: Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        :param pulumi.Input[_builtins.int] package_ioa_bandwidth: Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        :param pulumi.Input[_builtins.int] package_ioa_user_count: Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
         :param pulumi.Input[_builtins.int] pay_mode: Billing mode, 1 for prepaid.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] private_ip_sets: Private IP address list of the bastion host instance.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] public_ip_sets: Public IP address list of the bastion host instance.
@@ -1023,6 +1137,9 @@ class Resource(pulumi.CustomResource):
         __props__.__dict__["deploy_zone"] = deploy_zone
         __props__.__dict__["external_access"] = external_access
         __props__.__dict__["intranet_access"] = intranet_access
+        __props__.__dict__["ioa_resource"] = ioa_resource
+        __props__.__dict__["package_ioa_bandwidth"] = package_ioa_bandwidth
+        __props__.__dict__["package_ioa_user_count"] = package_ioa_user_count
         __props__.__dict__["pay_mode"] = pay_mode
         __props__.__dict__["private_ip_sets"] = private_ip_sets
         __props__.__dict__["public_ip_sets"] = public_ip_sets
@@ -1094,6 +1211,30 @@ class Resource(pulumi.CustomResource):
         0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
         """
         return pulumi.get(self, "intranet_access")
+
+    @_builtins.property
+    @pulumi.getter(name="ioaResource")
+    def ioa_resource(self) -> pulumi.Output[_builtins.int]:
+        """
+        Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        """
+        return pulumi.get(self, "ioa_resource")
+
+    @_builtins.property
+    @pulumi.getter(name="packageIoaBandwidth")
+    def package_ioa_bandwidth(self) -> pulumi.Output[_builtins.int]:
+        """
+        Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        """
+        return pulumi.get(self, "package_ioa_bandwidth")
+
+    @_builtins.property
+    @pulumi.getter(name="packageIoaUserCount")
+    def package_ioa_user_count(self) -> pulumi.Output[_builtins.int]:
+        """
+        Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+        """
+        return pulumi.get(self, "package_ioa_user_count")
 
     @_builtins.property
     @pulumi.getter(name="payMode")

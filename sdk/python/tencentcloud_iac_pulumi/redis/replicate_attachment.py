@@ -159,17 +159,47 @@ class ReplicateAttachment(pulumi.CustomResource):
             name="tf_redis_subnet",
             cidr_block="10.0.1.0/24")
         security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
-        example = tencentcloud.SecurityGroupLiteRule("example",
+        example = tencentcloud.security.GroupRuleSet("example",
             security_group_id=security_group.id,
             ingresses=[
-                ACCEPT#192.168.1.0/24#80#TCP,
-                DROP#8.8.8.8#80,90#UDP,
-                DROP#0.0.0.0/0#80-90#TCP,
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.1.0/24",
+                    "protocol": "TCP",
+                    "port": "80",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "8.8.8.8",
+                    "protocol": "UDP",
+                    "port": "80,90",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "TCP",
+                    "port": "80-90",
+                },
             ],
             egresses=[
-                ACCEPT#192.168.0.0/16#ALL#TCP,
-                ACCEPT#10.0.0.0/8#ALL#ICMP,
-                DROP#0.0.0.0/0#ALL#ALL,
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.0.0/16",
+                    "protocol": "TCP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "10.0.0.0/8",
+                    "protocol": "ICMP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
             ])
         example1 = tencentcloud.redis.Instance("example1",
             availability_zone=zone.lists[2].zone,
@@ -182,7 +212,7 @@ class ReplicateAttachment(pulumi.CustomResource):
             port=6379,
             vpc_id=vpc.id,
             subnet_id=subnet.id,
-            security_groups=[security_group.id])
+            security_groups=[example.id])
         example2 = tencentcloud.redis.Instance("example2",
             availability_zone=zone.lists[2].zone,
             type_id=zone.lists[2].type_id,
@@ -194,7 +224,7 @@ class ReplicateAttachment(pulumi.CustomResource):
             port=6379,
             vpc_id=vpc.id,
             subnet_id=subnet.id,
-            security_groups=[security_group.id])
+            security_groups=[example.id])
         example_replicate_attachment = tencentcloud.redis.ReplicateAttachment("example",
             group_id="crs-rpl-orfiwmn5",
             master_instance_id=example1.id,
@@ -261,17 +291,47 @@ class ReplicateAttachment(pulumi.CustomResource):
             name="tf_redis_subnet",
             cidr_block="10.0.1.0/24")
         security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
-        example = tencentcloud.SecurityGroupLiteRule("example",
+        example = tencentcloud.security.GroupRuleSet("example",
             security_group_id=security_group.id,
             ingresses=[
-                ACCEPT#192.168.1.0/24#80#TCP,
-                DROP#8.8.8.8#80,90#UDP,
-                DROP#0.0.0.0/0#80-90#TCP,
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.1.0/24",
+                    "protocol": "TCP",
+                    "port": "80",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "8.8.8.8",
+                    "protocol": "UDP",
+                    "port": "80,90",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "TCP",
+                    "port": "80-90",
+                },
             ],
             egresses=[
-                ACCEPT#192.168.0.0/16#ALL#TCP,
-                ACCEPT#10.0.0.0/8#ALL#ICMP,
-                DROP#0.0.0.0/0#ALL#ALL,
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.0.0/16",
+                    "protocol": "TCP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "10.0.0.0/8",
+                    "protocol": "ICMP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
             ])
         example1 = tencentcloud.redis.Instance("example1",
             availability_zone=zone.lists[2].zone,
@@ -284,7 +344,7 @@ class ReplicateAttachment(pulumi.CustomResource):
             port=6379,
             vpc_id=vpc.id,
             subnet_id=subnet.id,
-            security_groups=[security_group.id])
+            security_groups=[example.id])
         example2 = tencentcloud.redis.Instance("example2",
             availability_zone=zone.lists[2].zone,
             type_id=zone.lists[2].type_id,
@@ -296,7 +356,7 @@ class ReplicateAttachment(pulumi.CustomResource):
             port=6379,
             vpc_id=vpc.id,
             subnet_id=subnet.id,
-            security_groups=[security_group.id])
+            security_groups=[example.id])
         example_replicate_attachment = tencentcloud.redis.ReplicateAttachment("example",
             group_id="crs-rpl-orfiwmn5",
             master_instance_id=example1.id,

@@ -407,7 +407,104 @@ class SuperPlayerConfig(pulumi.CustomResource):
                  sub_app_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Create a SuperPlayerConfig resource with the given unique name, props, and options.
+        Provide a resource to create a VOD super player config.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        foo = tencentcloud.vod.AdaptiveDynamicStreamingTemplate("foo",
+            format="HLS",
+            name="tf-adaptive",
+            drm_type="SimpleAES",
+            disable_higher_video_bitrate=False,
+            disable_higher_video_resolution=False,
+            comment="test",
+            stream_infos=[
+                {
+                    "video": {
+                        "codec": "libx265",
+                        "fps": 4,
+                        "bitrate": 129,
+                        "resolution_adaptive": False,
+                        "width": 128,
+                        "height": 128,
+                        "fill_type": "stretch",
+                    },
+                    "audio": {
+                        "codec": "libmp3lame",
+                        "bitrate": 129,
+                        "sample_rate": 44100,
+                        "audio_channel": "dual",
+                    },
+                    "remove_audio": False,
+                },
+                {
+                    "video": {
+                        "codec": "libx264",
+                        "fps": 4,
+                        "bitrate": 256,
+                    },
+                    "audio": {
+                        "codec": "libfdk_aac",
+                        "bitrate": 256,
+                        "sample_rate": 44100,
+                    },
+                    "remove_audio": True,
+                },
+            ])
+        foo_image_sprite_template = tencentcloud.vod.ImageSpriteTemplate("foo",
+            sample_type="Percent",
+            sample_interval=10,
+            row_count=3,
+            column_count=3,
+            name="tf-sprite",
+            comment="test",
+            fill_type="stretch",
+            width=128,
+            height=128,
+            resolution_adaptive=False)
+        foo_super_player_config = tencentcloud.vod.SuperPlayerConfig("foo",
+            name="tf-super-player",
+            drm_switch=True,
+            drm_streaming_info={
+                "simple_aes_definition": foo.id,
+            },
+            image_sprite_definition=foo_image_sprite_template.id,
+            resolution_names=[
+                {
+                    "min_edge_length": 889,
+                    "name": "test1",
+                },
+                {
+                    "min_edge_length": 890,
+                    "name": "test2",
+                },
+            ],
+            domain="Default",
+            scheme="Default",
+            comment="test")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateSuperPlayerConfig](https://www.tencentcloud.com/search/?wd=CreateSuperPlayerConfig&type=document&lang=en)
+        * Read: [DescribeSuperPlayerConfigs](https://www.tencentcloud.com/search/?wd=DescribeSuperPlayerConfigs&type=document&lang=en)
+        * Update: [ModifySuperPlayerConfig](https://www.tencentcloud.com/search/?wd=ModifySuperPlayerConfig&type=document&lang=en)
+        * Delete: [DeleteSuperPlayerConfig](https://www.tencentcloud.com/search/?wd=DeleteSuperPlayerConfig&type=document&lang=en)
+
+        ## Import
+
+        VOD super player config can be imported using the name, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Vod/superPlayerConfig:SuperPlayerConfig foo tf-super-player
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -429,7 +526,104 @@ class SuperPlayerConfig(pulumi.CustomResource):
                  args: Optional[SuperPlayerConfigArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a SuperPlayerConfig resource with the given unique name, props, and options.
+        Provide a resource to create a VOD super player config.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        foo = tencentcloud.vod.AdaptiveDynamicStreamingTemplate("foo",
+            format="HLS",
+            name="tf-adaptive",
+            drm_type="SimpleAES",
+            disable_higher_video_bitrate=False,
+            disable_higher_video_resolution=False,
+            comment="test",
+            stream_infos=[
+                {
+                    "video": {
+                        "codec": "libx265",
+                        "fps": 4,
+                        "bitrate": 129,
+                        "resolution_adaptive": False,
+                        "width": 128,
+                        "height": 128,
+                        "fill_type": "stretch",
+                    },
+                    "audio": {
+                        "codec": "libmp3lame",
+                        "bitrate": 129,
+                        "sample_rate": 44100,
+                        "audio_channel": "dual",
+                    },
+                    "remove_audio": False,
+                },
+                {
+                    "video": {
+                        "codec": "libx264",
+                        "fps": 4,
+                        "bitrate": 256,
+                    },
+                    "audio": {
+                        "codec": "libfdk_aac",
+                        "bitrate": 256,
+                        "sample_rate": 44100,
+                    },
+                    "remove_audio": True,
+                },
+            ])
+        foo_image_sprite_template = tencentcloud.vod.ImageSpriteTemplate("foo",
+            sample_type="Percent",
+            sample_interval=10,
+            row_count=3,
+            column_count=3,
+            name="tf-sprite",
+            comment="test",
+            fill_type="stretch",
+            width=128,
+            height=128,
+            resolution_adaptive=False)
+        foo_super_player_config = tencentcloud.vod.SuperPlayerConfig("foo",
+            name="tf-super-player",
+            drm_switch=True,
+            drm_streaming_info={
+                "simple_aes_definition": foo.id,
+            },
+            image_sprite_definition=foo_image_sprite_template.id,
+            resolution_names=[
+                {
+                    "min_edge_length": 889,
+                    "name": "test1",
+                },
+                {
+                    "min_edge_length": 890,
+                    "name": "test2",
+                },
+            ],
+            domain="Default",
+            scheme="Default",
+            comment="test")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateSuperPlayerConfig](https://www.tencentcloud.com/search/?wd=CreateSuperPlayerConfig&type=document&lang=en)
+        * Read: [DescribeSuperPlayerConfigs](https://www.tencentcloud.com/search/?wd=DescribeSuperPlayerConfigs&type=document&lang=en)
+        * Update: [ModifySuperPlayerConfig](https://www.tencentcloud.com/search/?wd=ModifySuperPlayerConfig&type=document&lang=en)
+        * Delete: [DeleteSuperPlayerConfig](https://www.tencentcloud.com/search/?wd=DeleteSuperPlayerConfig&type=document&lang=en)
+
+        ## Import
+
+        VOD super player config can be imported using the name, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Vod/superPlayerConfig:SuperPlayerConfig foo tf-super-player
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param SuperPlayerConfigArgs args: The arguments to use to populate this resource's properties.

@@ -68,7 +68,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ccn
     ///     });
     /// 
     ///     // attachment instance
-    ///     var attachment = new Tencentcloud.CcnAttachment("attachment", new()
+    ///     var attachment = new Tencentcloud.Ccn.AttachmentV2("attachment", new()
     ///     {
     ///         CcnId = example.Id,
     ///         InstanceId = vpc.Id,

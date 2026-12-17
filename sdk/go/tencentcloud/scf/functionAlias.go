@@ -12,14 +12,103 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Provides a resource to create a scf functionAlias
+// Provides a resource to create a scf function alias
+//
+// ## Example Usage
+//
+// ### Route by weight
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/scf"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := scf.NewFunctionAlias(ctx, "example", &scf.FunctionAliasArgs{
+//				Description:     pulumi.String("weight test"),
+//				FunctionName:    pulumi.String("keep-1676351130"),
+//				FunctionVersion: pulumi.String("$LATEST"),
+//				Name:            pulumi.String("weight"),
+//				Namespace:       pulumi.String("default"),
+//				RoutingConfig: &scf.FunctionAliasRoutingConfigArgs{
+//					AdditionalVersionWeights: scf.FunctionAliasRoutingConfigAdditionalVersionWeightArray{
+//						&scf.FunctionAliasRoutingConfigAdditionalVersionWeightArgs{
+//							Version: pulumi.String("2"),
+//							Weight:  pulumi.Float64(0.4),
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Route by matching rules
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/scf"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := scf.NewFunctionAlias(ctx, "example", &scf.FunctionAliasArgs{
+//				Description:     pulumi.String("matchs for test"),
+//				FunctionName:    pulumi.String("keep-1676351130"),
+//				FunctionVersion: pulumi.String("3"),
+//				Name:            pulumi.String("matchs"),
+//				Namespace:       pulumi.String("default"),
+//				RoutingConfig: &scf.FunctionAliasRoutingConfigArgs{
+//					AdditionalVersionMatches: scf.FunctionAliasRoutingConfigAdditionalVersionMatchArray{
+//						&scf.FunctionAliasRoutingConfigAdditionalVersionMatchArgs{
+//							Expression: pulumi.String("testuser"),
+//							Key:        pulumi.String("invoke.headers.User"),
+//							Method:     pulumi.String("exact"),
+//							Version:    pulumi.String("2"),
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateAlias](https://www.tencentcloud.com/document/api/583/36325)
+// * Read: [GetAlias](https://www.tencentcloud.com/document/api/583/36323)
+// * Update: [UpdateAlias](https://www.tencentcloud.com/document/api/583/36321)
+// * Delete: [DeleteAlias](https://www.tencentcloud.com/document/api/583/36324)
 //
 // ## Import
 //
 // scf functionAlias can be imported using the id, e.g.
 //
 // ```sh
-// $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias function_alias namespace#functionName#name
+// $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias example namespace#functionName#name
 // ```
 type FunctionAlias struct {
 	pulumi.CustomResourceState

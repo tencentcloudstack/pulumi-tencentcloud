@@ -698,7 +698,7 @@ class GetListAttachedUserPolicyPolicyListResult(dict):
         :param Sequence['GetListAttachedUserPolicyPolicyListGroupArgs'] groups: Associated information with groupNote: This field may return null, indicating that a valid value cannot be obtained.
         :param _builtins.str policy_id: Policy ID.
         :param _builtins.str policy_name: Policy Name.
-        :param _builtins.str strategy_type: Policy type (1 represents custom policy, 2 represents preset policy).
+        :param _builtins.str strategy_type: Policy type.
         """
         pulumi.set(__self__, "add_time", add_time)
         pulumi.set(__self__, "create_mode", create_mode)
@@ -778,7 +778,7 @@ class GetListAttachedUserPolicyPolicyListResult(dict):
     @pulumi.getter(name="strategyType")
     def strategy_type(self) -> _builtins.str:
         """
-        Policy type (1 represents custom policy, 2 represents preset policy).
+        Policy type.
         """
         return pulumi.get(self, "strategy_type")
 

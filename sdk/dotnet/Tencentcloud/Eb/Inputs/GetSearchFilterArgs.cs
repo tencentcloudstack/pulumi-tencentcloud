@@ -32,7 +32,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eb.Inputs
         public Input<string>? Key { get; set; }
 
         /// <summary>
-        /// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+        /// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
         /// </summary>
         [Input("operator")]
         public Input<string>? Operator { get; set; }
@@ -44,7 +44,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eb.Inputs
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// Filter value, range operation needs to enter two values at the same time, separated by commas.
+        /// Filter values, range operations need to enter two values at the same time, separated by commas.
         /// </summary>
         [Input("value")]
         public Input<string>? Value { get; set; }

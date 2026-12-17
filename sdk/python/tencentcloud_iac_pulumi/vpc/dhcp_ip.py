@@ -140,6 +140,38 @@ class DhcpIp(pulumi.CustomResource):
         """
         Provides a resource to create a vpc dhcp_ip
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.vpc.DhcpIp("example",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            dhcp_ip_name="tf-example")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateDhcpIp](https://www.tencentcloud.com/search/?wd=CreateDhcpIp&type=document&lang=en)
+        * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&type=document&lang=en)
+        * Update: [ModifyDhcpIpAttribute](https://www.tencentcloud.com/search/?wd=ModifyDhcpIpAttribute&type=document&lang=en)
+        * Delete: [DeleteDhcpIp](https://www.tencentcloud.com/search/?wd=DeleteDhcpIp&type=document&lang=en)
+
         ## Import
 
         vpc dhcp_ip can be imported using the id, e.g.
@@ -163,6 +195,38 @@ class DhcpIp(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a vpc dhcp_ip
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.vpc.DhcpIp("example",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            dhcp_ip_name="tf-example")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateDhcpIp](https://www.tencentcloud.com/search/?wd=CreateDhcpIp&type=document&lang=en)
+        * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&type=document&lang=en)
+        * Update: [ModifyDhcpIpAttribute](https://www.tencentcloud.com/search/?wd=ModifyDhcpIpAttribute&type=document&lang=en)
+        * Delete: [DeleteDhcpIp](https://www.tencentcloud.com/search/?wd=DeleteDhcpIp&type=document&lang=en)
 
         ## Import
 

@@ -21,6 +21,25 @@ import * as utilities from "../utilities";
  *     status: "Enabled",
  * });
  * ```
+ *
+ * ### Query the specified one.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const schedules = tencentcloud.mps.getSchedules({
+ *     scheduleIds: [12345],
+ *     triggerType: "CosFileUpload",
+ *     status: "Enabled",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeSchedules](https://www.tencentcloud.com/document/api/1041/54033)
  */
 export function getSchedules(args?: GetSchedulesArgs, opts?: pulumi.InvokeOptions): Promise<GetSchedulesResult> {
     args = args || {};
@@ -90,6 +109,25 @@ export interface GetSchedulesResult {
  *     status: "Enabled",
  * });
  * ```
+ *
+ * ### Query the specified one.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const schedules = tencentcloud.mps.getSchedules({
+ *     scheduleIds: [12345],
+ *     triggerType: "CosFileUpload",
+ *     status: "Enabled",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeSchedules](https://www.tencentcloud.com/document/api/1041/54033)
  */
 export function getSchedulesOutput(args?: GetSchedulesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSchedulesResult> {
     args = args || {};

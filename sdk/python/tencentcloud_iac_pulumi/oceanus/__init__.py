@@ -3,6 +3,7 @@
 
 # Export this package's modules as members:
 from ._inputs import *
+from .cluster import *
 from .folder import *
 from .get_check_savepoint import *
 from .get_clusters import *

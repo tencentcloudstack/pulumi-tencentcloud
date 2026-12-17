@@ -92,6 +92,9 @@ class GetLogExportResult:
     @_builtins.property
     @pulumi.getter
     def result(self) -> _builtins.str:
+        """
+        Return result.
+        """
         return pulumi.get(self, "result")
 
     @_builtins.property
@@ -131,7 +134,35 @@ def get_log_export(end_time: Optional[_builtins.str] = None,
                    start_time: Optional[_builtins.str] = None,
                    opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetLogExportResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of rum log_export
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    log_export = tencentcloud.rum.get_log_export(name="log",
+        start_time="1692594840000",
+        query="id:123 AND type: \\"log\\"",
+        end_time="1692609240000",
+        project_id=1)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRumLogExport](https://www.tencentcloud.com/document/api/1131/53810)
+
+
+    :param _builtins.str end_time: End timestamp, in milliseconds.
+    :param Sequence[_builtins.str] fields: Log fields.
+    :param _builtins.str name: Export flag name.
+    :param _builtins.int project_id: Project ID.
+    :param _builtins.str query: Log Query syntax statement.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.str start_time: Start timestamp, in milliseconds.
     """
     __args__ = {}
     __args__['endTime'] = end_time
@@ -163,7 +194,35 @@ def get_log_export_output(end_time: pulumi.Input[Optional[_builtins.str]] = None
                           start_time: pulumi.Input[Optional[_builtins.str]] = None,
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogExportResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of rum log_export
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    log_export = tencentcloud.rum.get_log_export(name="log",
+        start_time="1692594840000",
+        query="id:123 AND type: \\"log\\"",
+        end_time="1692609240000",
+        project_id=1)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRumLogExport](https://www.tencentcloud.com/document/api/1131/53810)
+
+
+    :param _builtins.str end_time: End timestamp, in milliseconds.
+    :param Sequence[_builtins.str] fields: Log fields.
+    :param _builtins.str name: Export flag name.
+    :param _builtins.int project_id: Project ID.
+    :param _builtins.str query: Log Query syntax statement.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.str start_time: Start timestamp, in milliseconds.
     """
     __args__ = {}
     __args__['endTime'] = end_time

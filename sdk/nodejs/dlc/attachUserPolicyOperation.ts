@@ -6,6 +6,35 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a DLC attach user policy operation
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.dlc.AttachUserPolicyOperation("example", {
+ *     userId: "100032676511",
+ *     policySets: [{
+ *         database: "tf_example_db",
+ *         catalog: "DataLakeCatalog",
+ *         table: "tf_example_table",
+ *         operation: "ASSAYER",
+ *         policyType: "DATABASE",
+ *         source: "USER",
+ *         mode: "COMMON",
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [AttachUserPolicy](https://www.tencentcloud.com/document/api/1155/62678)
+ */
 export class AttachUserPolicyOperation extends pulumi.CustomResource {
     /**
      * Get an existing AttachUserPolicyOperation resource's state with the given name, ID, and optional extra

@@ -6,6 +6,88 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a vpc network acl quintuple
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     vpcId: vpc.id,
+ *     name: "subnet-example",
+ *     cidrBlock: "10.0.0.0/16",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ * });
+ * const example = new tencentcloud.vpc.Acl("example", {
+ *     vpcId: vpc.id,
+ *     name: "tf-example",
+ *     ingresses: [
+ *         "ACCEPT#192.168.1.0/24#800#TCP",
+ *         "ACCEPT#192.168.1.0/24#800-900#TCP",
+ *     ],
+ *     egresses: [
+ *         "ACCEPT#192.168.1.0/24#800#TCP",
+ *         "ACCEPT#192.168.1.0/24#800-900#TCP",
+ *     ],
+ * });
+ * const networkAclQuintuple = new tencentcloud.vpc.NetworkAclQuintuple("network_acl_quintuple", {
+ *     networkAclId: example.id,
+ *     networkAclQuintupleSet: {
+ *         ingresses: [{
+ *             protocol: "TCP",
+ *             description: "ingress desc.",
+ *             sourcePort: "80",
+ *             sourceCidr: "192.168.0.0/24",
+ *             destinationPort: "8080",
+ *             destinationCidr: "192.168.0.0/24",
+ *             action: "DROP",
+ *             networkAclQuintupleEntryId: "acli45-q1phngkz",
+ *             priority: 1,
+ *             networkAclDirection: "INGRESS",
+ *         }],
+ *         egresses: [{
+ *             protocol: "TCP",
+ *             description: "egress desc.",
+ *             sourcePort: "80",
+ *             sourceCidr: "192.168.0.0/24",
+ *             destinationPort: "8080",
+ *             destinationCidr: "192.168.0.0/24",
+ *             action: "DROP",
+ *             networkAclQuintupleEntryId: "acli45-q1phngkz",
+ *             priority: 1,
+ *             networkAclDirection: "EGRESS",
+ *         }],
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49661)
+ * * Read: [DescribeNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49659)
+ * * Update: [ModifyNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49658)
+ * * Delete: [DeleteNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49660)
+ *
+ * ## Import
+ *
+ * vpc networkAclQuintuple can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Vpc/networkAclQuintuple:NetworkAclQuintuple network_acl_quintuple network_acl_quintuple_id
+ * ```
+ */
 export class NetworkAclQuintuple extends pulumi.CustomResource {
     /**
      * Get an existing NetworkAclQuintuple resource's state with the given name, ID, and optional extra

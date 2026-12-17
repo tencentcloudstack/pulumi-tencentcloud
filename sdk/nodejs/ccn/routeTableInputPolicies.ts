@@ -51,7 +51,7 @@ import * as utilities from "../utilities";
  *     description: "desc.",
  * });
  * // attachment instance
- * const attachment = new tencentcloud.index.CcnAttachment("attachment", {
+ * const attachment = new tencentcloud.ccn.AttachmentV2("attachment", {
  *     ccnId: example.id,
  *     instanceId: vpc.id,
  *     instanceType: "VPC",

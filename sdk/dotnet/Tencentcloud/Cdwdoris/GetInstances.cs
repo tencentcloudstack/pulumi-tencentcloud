@@ -31,6 +31,51 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query cdwdoris instances by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     // by instance Id
+        ///     var example = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchInstanceId = "cdwdoris-rhbflamd",
+        ///     });
+        /// 
+        ///     // by instance name
+        ///     var example2 = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchInstanceName = "tf-example",
+        ///     });
+        /// 
+        ///     // by instance tags
+        ///     var example3 = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchTags = new[]
+        ///         {
+        ///             new Tencentcloud.Cdwdoris.Inputs.GetInstancesSearchTagInputArgs
+        ///             {
+        ///                 TagKey = "createBy",
+        ///                 TagValue = "Terraform",
+        ///                 AllValue = 0,
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&amp;type=document&amp;lang=en)
         /// </summary>
         public static Task<GetInstancesResult> InvokeAsync(GetInstancesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetInstancesResult>("tencentcloud:Cdwdoris/getInstances:getInstances", args ?? new GetInstancesArgs(), options.WithDefaults());
@@ -54,6 +99,51 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query cdwdoris instances by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     // by instance Id
+        ///     var example = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchInstanceId = "cdwdoris-rhbflamd",
+        ///     });
+        /// 
+        ///     // by instance name
+        ///     var example2 = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchInstanceName = "tf-example",
+        ///     });
+        /// 
+        ///     // by instance tags
+        ///     var example3 = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchTags = new[]
+        ///         {
+        ///             new Tencentcloud.Cdwdoris.Inputs.GetInstancesSearchTagInputArgs
+        ///             {
+        ///                 TagKey = "createBy",
+        ///                 TagValue = "Terraform",
+        ///                 AllValue = 0,
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetInstancesResult> Invoke(GetInstancesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstancesResult>("tencentcloud:Cdwdoris/getInstances:getInstances", args ?? new GetInstancesInvokeArgs(), options.WithDefaults());
@@ -77,6 +167,51 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query cdwdoris instances by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     // by instance Id
+        ///     var example = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchInstanceId = "cdwdoris-rhbflamd",
+        ///     });
+        /// 
+        ///     // by instance name
+        ///     var example2 = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchInstanceName = "tf-example",
+        ///     });
+        /// 
+        ///     // by instance tags
+        ///     var example3 = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchTags = new[]
+        ///         {
+        ///             new Tencentcloud.Cdwdoris.Inputs.GetInstancesSearchTagInputArgs
+        ///             {
+        ///                 TagKey = "createBy",
+        ///                 TagValue = "Terraform",
+        ///                 AllValue = 0,
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetInstancesResult> Invoke(GetInstancesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstancesResult>("tencentcloud:Cdwdoris/getInstances:getInstances", args ?? new GetInstancesInvokeArgs(), options.WithDefaults());

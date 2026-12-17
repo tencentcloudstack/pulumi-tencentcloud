@@ -19,11 +19,31 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr.Outputs
         /// </summary>
         public readonly string AddTime;
         /// <summary>
-        /// Charge type of instance.
+        /// Cluster error status alarm information.
+        /// </summary>
+        public readonly string AlarmInfo;
+        /// <summary>
+        /// Serialized aliases of all cluster nodes.
+        /// </summary>
+        public readonly string AliasInfo;
+        /// <summary>
+        /// User APPID.
+        /// </summary>
+        public readonly int AppId;
+        /// <summary>
+        /// Number of file systems bound to the cluster.
+        /// </summary>
+        public readonly int BindFileSystemNum;
+        /// <summary>
+        /// Charge type.
         /// </summary>
         public readonly int ChargeType;
         /// <summary>
-        /// Cluster id of instance.
+        /// Cluster dependency information.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetInstanceClusterClusterExternalServiceInfoResult> ClusterExternalServiceInfos;
+        /// <summary>
+        /// Cluster ID of instance.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
@@ -31,35 +51,163 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr.Outputs
         /// </summary>
         public readonly string ClusterName;
         /// <summary>
+        /// RSS cluster binding list.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetInstanceClusterClusterRelationInfoListResult> ClusterRelationInfoLists;
+        /// <summary>
+        /// Cluster title.
+        /// </summary>
+        public readonly string ClusterTitle;
+        /// <summary>
+        /// Cluster product configuration detail.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetInstanceClusterConfigDetailResult> ConfigDetails;
+        /// <summary>
+        /// Cluster product configuration information. It is deprecated, use `ConfigDetail` instead.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetInstanceClusterConfigResult> Configs;
+        /// <summary>
+        /// Scene display name.
+        /// </summary>
+        public readonly string DisplayName;
+        /// <summary>
+        /// EMR version.
+        /// </summary>
+        public readonly string EmrVersion;
+        /// <summary>
         /// Title of instance.
         /// </summary>
         public readonly string Ftitle;
         /// <summary>
-        /// Id of instance.
+        /// Hive metadata information.
+        /// </summary>
+        public readonly string HiveMetaDb;
+        /// <summary>
+        /// ID of instance.
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// Master ip of instance.
+        /// Whether automatic compensation for abnormal nodes is enabled.
+        /// </summary>
+        public readonly bool IsCvmReplace;
+        /// <summary>
+        /// Whether IO hang self-recovery is enabled.
+        /// </summary>
+        public readonly bool IsIoHungSelfRecovery;
+        /// <summary>
+        /// Whether it is a multi-AZ cluster.
+        /// </summary>
+        public readonly bool IsMultiZoneCluster;
+        /// <summary>
+        /// Whether it is a billed cluster.
+        /// </summary>
+        public readonly int IsTradeCluster;
+        /// <summary>
+        /// Whether the new architecture is used.
+        /// </summary>
+        public readonly int IsWoodpeckerCluster;
+        /// <summary>
+        /// Master node public IP of instance.
         /// </summary>
         public readonly string MasterIp;
         /// <summary>
-        /// Fetch all instances which owner same project. Default 0 meaning use default project id.
+        /// Metadata database information.
+        /// </summary>
+        public readonly string MetaDb;
+        /// <summary>
+        /// Metadata database group information.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetInstanceClusterMetaDbGroupInfoResult> MetaDbGroupInfos;
+        /// <summary>
+        /// Cluster version ID.
+        /// </summary>
+        public readonly int ProductId;
+        /// <summary>
+        /// Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
         /// </summary>
         public readonly int ProjectId;
         /// <summary>
-        /// Region id of instance.
+        /// Redis information.
+        /// </summary>
+        public readonly string RedisId;
+        /// <summary>
+        /// Region ID of instance.
         /// </summary>
         public readonly int RegionId;
         /// <summary>
-        /// Status of instance.
+        /// Resource order ID.
+        /// </summary>
+        public readonly int ResourceOrderId;
+        /// <summary>
+        /// Running time of instance.
+        /// </summary>
+        public readonly string RunTime;
+        /// <summary>
+        /// Scene EMR version.
+        /// </summary>
+        public readonly string SceneEmrVersion;
+        /// <summary>
+        /// Scene name.
+        /// </summary>
+        public readonly string SceneName;
+        /// <summary>
+        /// Scene cluster type.
+        /// </summary>
+        public readonly string SceneServiceClass;
+        /// <summary>
+        /// Cluster type: EMR, CLICKHOUSE, DRUID.
+        /// </summary>
+        public readonly string ServiceClass;
+        /// <summary>
+        /// Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.
         /// </summary>
         public readonly int Status;
+        /// <summary>
+        /// Subnet ID.
+        /// </summary>
+        public readonly int SubnetId;
+        /// <summary>
+        /// Subnet name.
+        /// </summary>
+        public readonly string SubnetName;
+        /// <summary>
+        /// Tag information.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetInstanceClusterTagResult> Tags;
+        /// <summary>
+        /// Node topology information.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetInstanceClusterTopologyInfoListResult> TopologyInfoLists;
+        /// <summary>
+        /// Trade version.
+        /// </summary>
+        public readonly int TradeVersion;
+        /// <summary>
+        /// User UIN.
+        /// </summary>
+        public readonly string Uin;
+        /// <summary>
+        /// Subnet ID in string format.
+        /// </summary>
+        public readonly string UniqSubnetId;
+        /// <summary>
+        /// Cluster VPC ID in string format.
+        /// </summary>
+        public readonly string UniqVpcId;
+        /// <summary>
+        /// Cluster VPC ID.
+        /// </summary>
+        public readonly int VpcId;
+        /// <summary>
+        /// VPC name.
+        /// </summary>
+        public readonly string VpcName;
         /// <summary>
         /// Zone of instance.
         /// </summary>
         public readonly string Zone;
         /// <summary>
-        /// Zone id of instance.
+        /// Zone ID of instance.
         /// </summary>
         public readonly int ZoneId;
 
@@ -67,38 +215,149 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr.Outputs
         private GetInstanceClusterResult(
             string addTime,
 
+            string alarmInfo,
+
+            string aliasInfo,
+
+            int appId,
+
+            int bindFileSystemNum,
+
             int chargeType,
+
+            ImmutableArray<Outputs.GetInstanceClusterClusterExternalServiceInfoResult> clusterExternalServiceInfos,
 
             string clusterId,
 
             string clusterName,
 
+            ImmutableArray<Outputs.GetInstanceClusterClusterRelationInfoListResult> clusterRelationInfoLists,
+
+            string clusterTitle,
+
+            ImmutableArray<Outputs.GetInstanceClusterConfigDetailResult> configDetails,
+
+            ImmutableArray<Outputs.GetInstanceClusterConfigResult> configs,
+
+            string displayName,
+
+            string emrVersion,
+
             string ftitle,
+
+            string hiveMetaDb,
 
             int id,
 
+            bool isCvmReplace,
+
+            bool isIoHungSelfRecovery,
+
+            bool isMultiZoneCluster,
+
+            int isTradeCluster,
+
+            int isWoodpeckerCluster,
+
             string masterIp,
+
+            string metaDb,
+
+            ImmutableArray<Outputs.GetInstanceClusterMetaDbGroupInfoResult> metaDbGroupInfos,
+
+            int productId,
 
             int projectId,
 
+            string redisId,
+
             int regionId,
 
+            int resourceOrderId,
+
+            string runTime,
+
+            string sceneEmrVersion,
+
+            string sceneName,
+
+            string sceneServiceClass,
+
+            string serviceClass,
+
             int status,
+
+            int subnetId,
+
+            string subnetName,
+
+            ImmutableArray<Outputs.GetInstanceClusterTagResult> tags,
+
+            ImmutableArray<Outputs.GetInstanceClusterTopologyInfoListResult> topologyInfoLists,
+
+            int tradeVersion,
+
+            string uin,
+
+            string uniqSubnetId,
+
+            string uniqVpcId,
+
+            int vpcId,
+
+            string vpcName,
 
             string zone,
 
             int zoneId)
         {
             AddTime = addTime;
+            AlarmInfo = alarmInfo;
+            AliasInfo = aliasInfo;
+            AppId = appId;
+            BindFileSystemNum = bindFileSystemNum;
             ChargeType = chargeType;
+            ClusterExternalServiceInfos = clusterExternalServiceInfos;
             ClusterId = clusterId;
             ClusterName = clusterName;
+            ClusterRelationInfoLists = clusterRelationInfoLists;
+            ClusterTitle = clusterTitle;
+            ConfigDetails = configDetails;
+            Configs = configs;
+            DisplayName = displayName;
+            EmrVersion = emrVersion;
             Ftitle = ftitle;
+            HiveMetaDb = hiveMetaDb;
             Id = id;
+            IsCvmReplace = isCvmReplace;
+            IsIoHungSelfRecovery = isIoHungSelfRecovery;
+            IsMultiZoneCluster = isMultiZoneCluster;
+            IsTradeCluster = isTradeCluster;
+            IsWoodpeckerCluster = isWoodpeckerCluster;
             MasterIp = masterIp;
+            MetaDb = metaDb;
+            MetaDbGroupInfos = metaDbGroupInfos;
+            ProductId = productId;
             ProjectId = projectId;
+            RedisId = redisId;
             RegionId = regionId;
+            ResourceOrderId = resourceOrderId;
+            RunTime = runTime;
+            SceneEmrVersion = sceneEmrVersion;
+            SceneName = sceneName;
+            SceneServiceClass = sceneServiceClass;
+            ServiceClass = serviceClass;
             Status = status;
+            SubnetId = subnetId;
+            SubnetName = subnetName;
+            Tags = tags;
+            TopologyInfoLists = topologyInfoLists;
+            TradeVersion = tradeVersion;
+            Uin = uin;
+            UniqSubnetId = uniqSubnetId;
+            UniqVpcId = uniqVpcId;
+            VpcId = vpcId;
+            VpcName = vpcName;
             Zone = zone;
             ZoneId = zoneId;
         }

@@ -17,7 +17,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ags.Inputs
         private InputList<string>? _args;
 
         /// <summary>
-        /// Startup arguments.
+        /// Startup arguments. The order is preserved.
         /// </summary>
         public InputList<string> Args
         {

@@ -12,14 +12,87 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Provides a resource to create a dcdb accountPrivileges
+// Provides a resource to create a dcdb account privileges
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dcdb"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := dcdb.NewAccountPrivileges(ctx, "example", &dcdb.AccountPrivilegesArgs{
+//				InstanceId: pulumi.String("tdsqlshard-xxxxxxxx"),
+//				Account: &dcdb.AccountPrivilegesAccountArgs{
+//					User: pulumi.String("tf_test"),
+//					Host: pulumi.String("127.0.0.1"),
+//				},
+//				GlobalPrivileges: pulumi.StringArray{
+//					pulumi.String("SHOW DATABASES"),
+//					pulumi.String("SHOW VIEW"),
+//				},
+//				DatabasePrivileges: &dcdb.AccountPrivilegesDatabasePrivilegesArgs{
+//					Privileges: pulumi.StringArray{
+//						pulumi.String("SELECT"),
+//						pulumi.String("INSERT"),
+//						pulumi.String("UPDATE"),
+//						pulumi.String("DELETE"),
+//						pulumi.String("CREATE"),
+//					},
+//					Database: pulumi.String("tf_test_db"),
+//				},
+//				TablePrivileges: &dcdb.AccountPrivilegesTablePrivilegesArgs{
+//					Database: pulumi.String("tf_test_db"),
+//					Table:    pulumi.String("tf_test_table"),
+//					Privileges: pulumi.StringArray{
+//						pulumi.String("SELECT"),
+//						pulumi.String("INSERT"),
+//						pulumi.String("UPDATE"),
+//						pulumi.String("DELETE"),
+//						pulumi.String("CREATE"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+//   - [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/1042/52376)
+//
+// * Read:
+//   - [DescribeAccountPrivileges](https://www.tencentcloud.com/document/api/1042/34447)
+//   - [DescribeDatabaseObjects](https://www.tencentcloud.com/document/api/1042/34440)
+//   - [DescribeDatabaseTable](https://www.tencentcloud.com/document/api/1042/34439)
+//   - [DescribeDatabases](https://www.tencentcloud.com/document/api/1042/34438)
+//
+// * Update:
+//   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+//   - [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/1042/52376)
 //
 // ## Import
 //
 // dcdb accountPrivileges can be imported using the id, e.g.
 //
 // ```sh
-// $ pulumi import tencentcloud:Dcdb/accountPrivileges:AccountPrivileges account_privileges instanceId#userName#host#dbName#tabName#viewName#colName
+// $ pulumi import tencentcloud:Dcdb/accountPrivileges:AccountPrivileges example instanceId#userName#host#dbName#tabName#viewName#colName
 // ```
 type AccountPrivileges struct {
 	pulumi.CustomResourceState

@@ -6,6 +6,26 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of mysql proxyCustom
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const proxyCustom = tencentcloud.mysql.getProxyCustom({
+ *     instanceId: "cdb-fitq5t9h",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeProxyCustomConf](https://www.tencentcloud.com/document/api/236/45195)
+ */
 export function getProxyCustom(args: GetProxyCustomArgs, opts?: pulumi.InvokeOptions): Promise<GetProxyCustomResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Mysql/getProxyCustom:getProxyCustom", {
@@ -18,7 +38,13 @@ export function getProxyCustom(args: GetProxyCustomArgs, opts?: pulumi.InvokeOpt
  * A collection of arguments for invoking getProxyCustom.
  */
 export interface GetProxyCustomArgs {
+    /**
+     * instanced id.
+     */
     instanceId: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -26,6 +52,9 @@ export interface GetProxyCustomArgs {
  * A collection of values returned by getProxyCustom.
  */
 export interface GetProxyCustomResult {
+    /**
+     * proxy configuration.
+     */
     readonly customConfs: outputs.Mysql.GetProxyCustomCustomConf[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -33,8 +62,31 @@ export interface GetProxyCustomResult {
     readonly id: string;
     readonly instanceId: string;
     readonly resultOutputFile?: string;
+    /**
+     * weight limit.
+     */
     readonly weightRules: outputs.Mysql.GetProxyCustomWeightRule[];
 }
+/**
+ * Use this data source to query detailed information of mysql proxyCustom
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const proxyCustom = tencentcloud.mysql.getProxyCustom({
+ *     instanceId: "cdb-fitq5t9h",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeProxyCustomConf](https://www.tencentcloud.com/document/api/236/45195)
+ */
 export function getProxyCustomOutput(args: GetProxyCustomOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProxyCustomResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Mysql/getProxyCustom:getProxyCustom", {
@@ -47,6 +99,12 @@ export function getProxyCustomOutput(args: GetProxyCustomOutputArgs, opts?: pulu
  * A collection of arguments for invoking getProxyCustom.
  */
 export interface GetProxyCustomOutputArgs {
+    /**
+     * instanced id.
+     */
     instanceId: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

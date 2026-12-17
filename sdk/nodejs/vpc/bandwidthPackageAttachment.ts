@@ -6,6 +6,59 @@ import * as utilities from "../utilities";
 
 /**
  * Provides a resource to create a vpc bandwidthPackageAttachment
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     vpcId: vpc.id,
+ *     name: "subnet-example",
+ *     cidrBlock: "10.0.0.0/16",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ * });
+ * const example = new tencentcloud.vpc.BandwidthPackage("example", {
+ *     networkType: "BGP",
+ *     chargeType: "TOP5_POSTPAID_BY_MONTH",
+ *     bandwidthPackageName: "tf-example",
+ *     tags: {
+ *         createdBy: "terraform",
+ *     },
+ * });
+ * const exampleInstance = new tencentcloud.clb.Instance("example", {
+ *     networkType: "INTERNAL",
+ *     clbName: "tf-example",
+ *     projectId: 0,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     tags: {
+ *         createdBy: "terraform",
+ *     },
+ * });
+ * const attachment = new tencentcloud.vpc.BandwidthPackageAttachment("attachment", {
+ *     resourceId: exampleInstance.id,
+ *     bandwidthPackageId: example.id,
+ *     networkType: "BGP",
+ *     resourceType: "LoadBalance",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [AddBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36923)
+ * * Read: [DescribeBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/38516)
+ * * Delete: [RemoveBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36917)
  */
 export class BandwidthPackageAttachment extends pulumi.CustomResource {
     /**

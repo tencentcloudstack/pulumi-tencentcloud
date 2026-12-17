@@ -21,8 +21,20 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "tencentcloud:Tdmysql/cloneInstance:CloneInstance":
+		r = &CloneInstance{}
 	case "tencentcloud:Tdmysql/dbInstance:DbInstance":
 		r = &DbInstance{}
+	case "tencentcloud:Tdmysql/dbsBackup:DbsBackup":
+		r = &DbsBackup{}
+	case "tencentcloud:Tdmysql/dbsBackupPolicyConfig:DbsBackupPolicyConfig":
+		r = &DbsBackupPolicyConfig{}
+	case "tencentcloud:Tdmysql/standbyDbInstance:StandbyDbInstance":
+		r = &StandbyDbInstance{}
+	case "tencentcloud:Tdmysql/user:User":
+		r = &User{}
+	case "tencentcloud:Tdmysql/userPrivilegeConfig:UserPrivilegeConfig":
+		r = &UserPrivilegeConfig{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -38,7 +50,37 @@ func init() {
 	}
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
+		"Tdmysql/cloneInstance",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
 		"Tdmysql/dbInstance",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Tdmysql/dbsBackup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Tdmysql/dbsBackupPolicyConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Tdmysql/standbyDbInstance",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Tdmysql/user",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Tdmysql/userPrivilegeConfig",
 		&module{version},
 	)
 }

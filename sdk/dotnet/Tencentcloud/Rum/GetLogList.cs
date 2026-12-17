@@ -12,12 +12,105 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
 {
     public static class GetLogList
     {
+        /// <summary>
+        /// Use this data source to query detailed information of rum LogList
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var logList = Tencentcloud.Rum.GetLogList.Invoke(new()
+        ///     {
+        ///         OrderBy = "desc",
+        ///         StartTime = "1625444040000",
+        ///         Query = "id:123 AND type:\"log\"",
+        ///         EndTime = "1625454840000",
+        ///         ProjectId = 1,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRumLogList](https://www.tencentcloud.com/document/api/1131/53259)
+        /// </summary>
         public static Task<GetLogListResult> InvokeAsync(GetLogListArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetLogListResult>("tencentcloud:Rum/getLogList:getLogList", args ?? new GetLogListArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of rum LogList
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var logList = Tencentcloud.Rum.GetLogList.Invoke(new()
+        ///     {
+        ///         OrderBy = "desc",
+        ///         StartTime = "1625444040000",
+        ///         Query = "id:123 AND type:\"log\"",
+        ///         EndTime = "1625454840000",
+        ///         ProjectId = 1,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRumLogList](https://www.tencentcloud.com/document/api/1131/53259)
+        /// </summary>
         public static Output<GetLogListResult> Invoke(GetLogListInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetLogListResult>("tencentcloud:Rum/getLogList:getLogList", args ?? new GetLogListInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of rum LogList
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var logList = Tencentcloud.Rum.GetLogList.Invoke(new()
+        ///     {
+        ///         OrderBy = "desc",
+        ///         StartTime = "1625444040000",
+        ///         Query = "id:123 AND type:\"log\"",
+        ///         EndTime = "1625454840000",
+        ///         ProjectId = 1,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRumLogList](https://www.tencentcloud.com/document/api/1131/53259)
+        /// </summary>
         public static Output<GetLogListResult> Invoke(GetLogListInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetLogListResult>("tencentcloud:Rum/getLogList:getLogList", args ?? new GetLogListInvokeArgs(), options.WithDefaults());
     }
@@ -25,21 +118,39 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
 
     public sealed class GetLogListArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// End time but is represented using a timestamp in milliseconds.
+        /// </summary>
         [Input("endTime", required: true)]
         public string EndTime { get; set; } = null!;
 
+        /// <summary>
+        /// Sorting method. `Desc`:Descending order; `Asc`: Ascending order.
+        /// </summary>
         [Input("orderBy", required: true)]
         public string OrderBy { get; set; } = null!;
 
+        /// <summary>
+        /// Project ID.
+        /// </summary>
         [Input("projectId", required: true)]
         public int ProjectId { get; set; }
 
+        /// <summary>
+        /// Log Query syntax statement.
+        /// </summary>
         [Input("query", required: true)]
         public string Query { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Start time but is represented using a timestamp in milliseconds.
+        /// </summary>
         [Input("startTime", required: true)]
         public string StartTime { get; set; } = null!;
 
@@ -51,21 +162,39 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
 
     public sealed class GetLogListInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// End time but is represented using a timestamp in milliseconds.
+        /// </summary>
         [Input("endTime", required: true)]
         public Input<string> EndTime { get; set; } = null!;
 
+        /// <summary>
+        /// Sorting method. `Desc`:Descending order; `Asc`: Ascending order.
+        /// </summary>
         [Input("orderBy", required: true)]
         public Input<string> OrderBy { get; set; } = null!;
 
+        /// <summary>
+        /// Project ID.
+        /// </summary>
         [Input("projectId", required: true)]
         public Input<int> ProjectId { get; set; } = null!;
 
+        /// <summary>
+        /// Log Query syntax statement.
+        /// </summary>
         [Input("query", required: true)]
         public Input<string> Query { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Start time but is represented using a timestamp in milliseconds.
+        /// </summary>
         [Input("startTime", required: true)]
         public Input<string> StartTime { get; set; } = null!;
 
@@ -87,6 +216,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
         public readonly string OrderBy;
         public readonly int ProjectId;
         public readonly string Query;
+        /// <summary>
+        /// Return value.
+        /// </summary>
         public readonly string Result;
         public readonly string? ResultOutputFile;
         public readonly string StartTime;

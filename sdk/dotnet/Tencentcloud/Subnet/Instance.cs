@@ -17,6 +17,95 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Subnet
     /// 
     /// ## Example Usage
     /// 
+    /// ### Create a normal VPC subnet
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         Name = "subnet-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Create a CDC instance VPC subnet
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         Name = "subnet-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         CdcId = "cluster-lchwgxhs",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [CreateSubnet](https://www.tencentcloud.com/document/api/215/15782)
+    ///   - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+    ///   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+    ///   - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+    ///   - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+    /// * Read:
+    ///   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+    ///   - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+    /// * Update:
+    ///   - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+    ///   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+    ///   - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+    ///   - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+    /// * Delete: [DeleteSubnet](https://www.tencentcloud.com/document/api/215/15783)
+    /// 
     /// ## Import
     /// 
     /// Vpc subnet instance can be imported, e.g.

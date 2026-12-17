@@ -14,6 +14,61 @@ import (
 
 // Provides a resource to create a antiddos packet filter config
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/antiddos"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := antiddos.NewPacketFilterConfig(ctx, "packet_filter_config", &antiddos.PacketFilterConfigArgs{
+//				InstanceId: pulumi.String("bgp-00000ry7"),
+//				PacketFilterConfig: &antiddos.PacketFilterConfigPacketFilterConfigArgs{
+//					Action:     pulumi.String("drop"),
+//					Depth:      pulumi.Int(1),
+//					DportStart: pulumi.Int(80),
+//					DportEnd:   pulumi.Int(80),
+//					IsNot:      pulumi.Int(0),
+//					MatchBegin: pulumi.String("begin_l5"),
+//					MatchType:  pulumi.String("pcre"),
+//					Offset:     pulumi.Int(1),
+//					PktlenMin:  pulumi.Int(1400),
+//					PktlenMax:  pulumi.Int(1400),
+//					Protocol:   pulumi.String("all"),
+//					SportStart: pulumi.Int(8080),
+//					SportEnd:   pulumi.Int(8080),
+//					Str:        pulumi.String("a"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [CreatePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61378)
+//   - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+//
+// * Read: [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+// * Delete:
+//   - [DeletePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61370)
+//   - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+//
 // ## Import
 //
 // antiddos packetFilterConfig can be imported using the id, e.g.

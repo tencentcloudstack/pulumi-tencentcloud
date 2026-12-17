@@ -28,9 +28,9 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := postgresql.NewReadonlyAttachment(ctx, "attach", &postgresql.ReadonlyAttachmentArgs{
-//				DbInstanceId:    pulumi.Any(foo.Id),
-//				ReadOnlyGroupId: pulumi.Any(group.Id),
+//			_, err := postgresql.NewReadonlyAttachment(ctx, "example", &postgresql.ReadonlyAttachmentArgs{
+//				DbInstanceId:    pulumi.String("pgro-k95qzetn"),
+//				ReadOnlyGroupId: pulumi.String("pgrogrp-test"),
 //			})
 //			if err != nil {
 //				return err

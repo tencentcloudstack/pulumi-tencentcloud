@@ -10,6 +10,76 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
 {
+    /// <summary>
+    /// Provides a resource to create a vpc dhcp associate address
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "subnet-example",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Vpc.DhcpIp("example", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         DhcpIpName = "tf-example",
+    ///     });
+    /// 
+    ///     var eip = new Tencentcloud.Eip.Instance("eip", new()
+    ///     {
+    ///         Name = "example-eip",
+    ///     });
+    /// 
+    ///     var exampleDhcpAssociateAddress = new Tencentcloud.Vpc.DhcpAssociateAddress("example", new()
+    ///     {
+    ///         DhcpIpId = example.Id,
+    ///         AddressIp = eip.PublicIp,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [AssociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=AssociateDhcpIpWithAddressIp&amp;type=document&amp;lang=en)
+    /// * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&amp;type=document&amp;lang=en)
+    /// * Delete: [DisassociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=DisassociateDhcpIpWithAddressIp&amp;type=document&amp;lang=en)
+    /// 
+    /// ## Import
+    /// 
+    /// vpc DhcpAssociateAddress can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Vpc/dhcpAssociateAddress:DhcpAssociateAddress dhcp_associate_address dhcp_associate_address_id
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Vpc/dhcpAssociateAddress:DhcpAssociateAddress")]
     public partial class DhcpAssociateAddress : global::Pulumi.CustomResource
     {

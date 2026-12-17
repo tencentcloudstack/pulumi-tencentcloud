@@ -12,6 +12,59 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a WeData data source
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/wedata"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]string{
+//				"deployType": "CONNSTR_PUBLICDB",
+//				"url":        "jdbc:mysql://1.1.1.1:1111/database",
+//				"username":   "root",
+//				"password":   "root",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = wedata.NewWeDataDataSource(ctx, "example", &wedata.WeDataDataSourceArgs{
+//				ProjectId:         pulumi.String("2983848457986924544"),
+//				Name:              pulumi.String("tf_example"),
+//				Type:              pulumi.String("MYSQL"),
+//				ProdConProperties: pulumi.String(json0),
+//				DisplayName:       pulumi.String("display_name"),
+//				Description:       pulumi.String("description"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateDataSource](https://www.tencentcloud.com/document/api/1174/61095)
+// * Read: [GetDataSource](https://www.tencentcloud.com/document/api/1174/77870)
+// * Update: [UpdateDataSource](https://www.tencentcloud.com/document/api/1174/77860)
+// * Delete: [DeleteDataSource](https://www.tencentcloud.com/document/api/1174/77874)
 type WeDataDataSource struct {
 	pulumi.CustomResourceState
 
@@ -33,6 +86,114 @@ type WeDataDataSource struct {
 	// CONNSTR_PUBLICDB(Public network instance)
 	// CONNSTR_CVMDB(Self-built instance)
 	// INSTANCE(Cloud instance)
+	//
+	// \`\`\`
+	// mysql: Self-built instance
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:mysql://1.1.1.1:1111/database",
+	// "username": "root",
+	// "password": "root",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "MYSQL"
+	// }
+	// mysql: Cloud instance
+	// {
+	// "instanceid": "cdb-12uxdo5e",
+	// "db": "db",
+	// "region": "ap-shanghai",
+	// "username": "msyql",
+	// "password": "mysql",
+	// "deployType": "INSTANCE",
+	// "type": "TENCENT_MYSQL"
+	// }
+	// sql_server:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+	// "username": "user1",
+	// "password": "pass2",
+	// "type": "SQLSERVER"
+	// }
+	// redis:
+	// redisType:
+	// -NO_ACCOUT(No account)
+	// -SELF_ACCOUNT(Custom account)
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username":""
+	// "password": "pass",
+	// "ip": "1.1.1.1",
+	// "port": "6379",
+	// "redisType": "NO_ACCOUT",
+	// "type": "REDIS"
+	// }
+	// oracle:
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+	// "username": "oracle",
+	// "password": "pass",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "ORACLE"
+	// }
+	// mongodb:
+	// advanceParams(Custom parameters, will be appended to the URL)
+	// {
+	// "advanceParams": [
+	// {
+	// "key": "authSource",
+	// "value": "auth"
+	// }
+	// ],
+	// "db": "admin",
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "MONGODB",
+	// "host": "1.1.1.1:9200"
+	// }
+	// postgresql:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:postgresql://1.1.1.1:1921/database",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "POSTGRE"
+	// }
+	// kafka:
+	// authType:
+	// - sasl
+	// - jaas
+	// - saslPlaintext
+	// - saslSsl
+	// - GSSAPI
+	//   ssl:
+	//   -PLAIN
+	//   -GSSAPI
+	//   {
+	//   "deployType": "CONNSTR_PUBLICDB",
+	//   "host": "1.1.1.1:9092",
+	//   "ssl": "GSSAPI",
+	//   "authType": "sasl",
+	//   "type": "KAFKA",
+	//   "principal": "aaaa",
+	//   "serviceName": "kafka"
+	//   }
+	//
+	// cos:
+	// {
+	// "region": "ap-shanghai",
+	// "deployType": "INSTANCE",
+	// "secretId": "aaaaa",
+	// "secretKey": "sssssss",
+	// "bucket": "aaa",
+	// "type": "COS"
+	// }
+	//
+	// \`\`\`.
 	ProdConProperties pulumi.StringOutput `pulumi:"prodConProperties"`
 	// Production environment data source file upload.
 	ProdFileUpload WeDataDataSourceProdFileUploadPtrOutput `pulumi:"prodFileUpload"`
@@ -156,6 +317,114 @@ type weDataDataSourceState struct {
 	// CONNSTR_PUBLICDB(Public network instance)
 	// CONNSTR_CVMDB(Self-built instance)
 	// INSTANCE(Cloud instance)
+	//
+	// \`\`\`
+	// mysql: Self-built instance
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:mysql://1.1.1.1:1111/database",
+	// "username": "root",
+	// "password": "root",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "MYSQL"
+	// }
+	// mysql: Cloud instance
+	// {
+	// "instanceid": "cdb-12uxdo5e",
+	// "db": "db",
+	// "region": "ap-shanghai",
+	// "username": "msyql",
+	// "password": "mysql",
+	// "deployType": "INSTANCE",
+	// "type": "TENCENT_MYSQL"
+	// }
+	// sql_server:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+	// "username": "user1",
+	// "password": "pass2",
+	// "type": "SQLSERVER"
+	// }
+	// redis:
+	// redisType:
+	// -NO_ACCOUT(No account)
+	// -SELF_ACCOUNT(Custom account)
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username":""
+	// "password": "pass",
+	// "ip": "1.1.1.1",
+	// "port": "6379",
+	// "redisType": "NO_ACCOUT",
+	// "type": "REDIS"
+	// }
+	// oracle:
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+	// "username": "oracle",
+	// "password": "pass",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "ORACLE"
+	// }
+	// mongodb:
+	// advanceParams(Custom parameters, will be appended to the URL)
+	// {
+	// "advanceParams": [
+	// {
+	// "key": "authSource",
+	// "value": "auth"
+	// }
+	// ],
+	// "db": "admin",
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "MONGODB",
+	// "host": "1.1.1.1:9200"
+	// }
+	// postgresql:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:postgresql://1.1.1.1:1921/database",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "POSTGRE"
+	// }
+	// kafka:
+	// authType:
+	// - sasl
+	// - jaas
+	// - saslPlaintext
+	// - saslSsl
+	// - GSSAPI
+	//   ssl:
+	//   -PLAIN
+	//   -GSSAPI
+	//   {
+	//   "deployType": "CONNSTR_PUBLICDB",
+	//   "host": "1.1.1.1:9092",
+	//   "ssl": "GSSAPI",
+	//   "authType": "sasl",
+	//   "type": "KAFKA",
+	//   "principal": "aaaa",
+	//   "serviceName": "kafka"
+	//   }
+	//
+	// cos:
+	// {
+	// "region": "ap-shanghai",
+	// "deployType": "INSTANCE",
+	// "secretId": "aaaaa",
+	// "secretKey": "sssssss",
+	// "bucket": "aaa",
+	// "type": "COS"
+	// }
+	//
+	// \`\`\`.
 	ProdConProperties *string `pulumi:"prodConProperties"`
 	// Production environment data source file upload.
 	ProdFileUpload *WeDataDataSourceProdFileUpload `pulumi:"prodFileUpload"`
@@ -241,6 +510,114 @@ type WeDataDataSourceState struct {
 	// CONNSTR_PUBLICDB(Public network instance)
 	// CONNSTR_CVMDB(Self-built instance)
 	// INSTANCE(Cloud instance)
+	//
+	// \`\`\`
+	// mysql: Self-built instance
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:mysql://1.1.1.1:1111/database",
+	// "username": "root",
+	// "password": "root",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "MYSQL"
+	// }
+	// mysql: Cloud instance
+	// {
+	// "instanceid": "cdb-12uxdo5e",
+	// "db": "db",
+	// "region": "ap-shanghai",
+	// "username": "msyql",
+	// "password": "mysql",
+	// "deployType": "INSTANCE",
+	// "type": "TENCENT_MYSQL"
+	// }
+	// sql_server:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+	// "username": "user1",
+	// "password": "pass2",
+	// "type": "SQLSERVER"
+	// }
+	// redis:
+	// redisType:
+	// -NO_ACCOUT(No account)
+	// -SELF_ACCOUNT(Custom account)
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username":""
+	// "password": "pass",
+	// "ip": "1.1.1.1",
+	// "port": "6379",
+	// "redisType": "NO_ACCOUT",
+	// "type": "REDIS"
+	// }
+	// oracle:
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+	// "username": "oracle",
+	// "password": "pass",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "ORACLE"
+	// }
+	// mongodb:
+	// advanceParams(Custom parameters, will be appended to the URL)
+	// {
+	// "advanceParams": [
+	// {
+	// "key": "authSource",
+	// "value": "auth"
+	// }
+	// ],
+	// "db": "admin",
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "MONGODB",
+	// "host": "1.1.1.1:9200"
+	// }
+	// postgresql:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:postgresql://1.1.1.1:1921/database",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "POSTGRE"
+	// }
+	// kafka:
+	// authType:
+	// - sasl
+	// - jaas
+	// - saslPlaintext
+	// - saslSsl
+	// - GSSAPI
+	//   ssl:
+	//   -PLAIN
+	//   -GSSAPI
+	//   {
+	//   "deployType": "CONNSTR_PUBLICDB",
+	//   "host": "1.1.1.1:9092",
+	//   "ssl": "GSSAPI",
+	//   "authType": "sasl",
+	//   "type": "KAFKA",
+	//   "principal": "aaaa",
+	//   "serviceName": "kafka"
+	//   }
+	//
+	// cos:
+	// {
+	// "region": "ap-shanghai",
+	// "deployType": "INSTANCE",
+	// "secretId": "aaaaa",
+	// "secretKey": "sssssss",
+	// "bucket": "aaa",
+	// "type": "COS"
+	// }
+	//
+	// \`\`\`.
 	ProdConProperties pulumi.StringPtrInput
 	// Production environment data source file upload.
 	ProdFileUpload WeDataDataSourceProdFileUploadPtrInput
@@ -328,6 +705,114 @@ type weDataDataSourceArgs struct {
 	// CONNSTR_PUBLICDB(Public network instance)
 	// CONNSTR_CVMDB(Self-built instance)
 	// INSTANCE(Cloud instance)
+	//
+	// \`\`\`
+	// mysql: Self-built instance
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:mysql://1.1.1.1:1111/database",
+	// "username": "root",
+	// "password": "root",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "MYSQL"
+	// }
+	// mysql: Cloud instance
+	// {
+	// "instanceid": "cdb-12uxdo5e",
+	// "db": "db",
+	// "region": "ap-shanghai",
+	// "username": "msyql",
+	// "password": "mysql",
+	// "deployType": "INSTANCE",
+	// "type": "TENCENT_MYSQL"
+	// }
+	// sql_server:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+	// "username": "user1",
+	// "password": "pass2",
+	// "type": "SQLSERVER"
+	// }
+	// redis:
+	// redisType:
+	// -NO_ACCOUT(No account)
+	// -SELF_ACCOUNT(Custom account)
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username":""
+	// "password": "pass",
+	// "ip": "1.1.1.1",
+	// "port": "6379",
+	// "redisType": "NO_ACCOUT",
+	// "type": "REDIS"
+	// }
+	// oracle:
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+	// "username": "oracle",
+	// "password": "pass",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "ORACLE"
+	// }
+	// mongodb:
+	// advanceParams(Custom parameters, will be appended to the URL)
+	// {
+	// "advanceParams": [
+	// {
+	// "key": "authSource",
+	// "value": "auth"
+	// }
+	// ],
+	// "db": "admin",
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "MONGODB",
+	// "host": "1.1.1.1:9200"
+	// }
+	// postgresql:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:postgresql://1.1.1.1:1921/database",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "POSTGRE"
+	// }
+	// kafka:
+	// authType:
+	// - sasl
+	// - jaas
+	// - saslPlaintext
+	// - saslSsl
+	// - GSSAPI
+	//   ssl:
+	//   -PLAIN
+	//   -GSSAPI
+	//   {
+	//   "deployType": "CONNSTR_PUBLICDB",
+	//   "host": "1.1.1.1:9092",
+	//   "ssl": "GSSAPI",
+	//   "authType": "sasl",
+	//   "type": "KAFKA",
+	//   "principal": "aaaa",
+	//   "serviceName": "kafka"
+	//   }
+	//
+	// cos:
+	// {
+	// "region": "ap-shanghai",
+	// "deployType": "INSTANCE",
+	// "secretId": "aaaaa",
+	// "secretKey": "sssssss",
+	// "bucket": "aaa",
+	// "type": "COS"
+	// }
+	//
+	// \`\`\`.
 	ProdConProperties string `pulumi:"prodConProperties"`
 	// Production environment data source file upload.
 	ProdFileUpload *WeDataDataSourceProdFileUpload `pulumi:"prodFileUpload"`
@@ -412,6 +897,114 @@ type WeDataDataSourceArgs struct {
 	// CONNSTR_PUBLICDB(Public network instance)
 	// CONNSTR_CVMDB(Self-built instance)
 	// INSTANCE(Cloud instance)
+	//
+	// \`\`\`
+	// mysql: Self-built instance
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:mysql://1.1.1.1:1111/database",
+	// "username": "root",
+	// "password": "root",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "MYSQL"
+	// }
+	// mysql: Cloud instance
+	// {
+	// "instanceid": "cdb-12uxdo5e",
+	// "db": "db",
+	// "region": "ap-shanghai",
+	// "username": "msyql",
+	// "password": "mysql",
+	// "deployType": "INSTANCE",
+	// "type": "TENCENT_MYSQL"
+	// }
+	// sql_server:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+	// "username": "user1",
+	// "password": "pass2",
+	// "type": "SQLSERVER"
+	// }
+	// redis:
+	// redisType:
+	// -NO_ACCOUT(No account)
+	// -SELF_ACCOUNT(Custom account)
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username":""
+	// "password": "pass",
+	// "ip": "1.1.1.1",
+	// "port": "6379",
+	// "redisType": "NO_ACCOUT",
+	// "type": "REDIS"
+	// }
+	// oracle:
+	// {
+	// "deployType": "CONNSTR_CVMDB",
+	// "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+	// "username": "oracle",
+	// "password": "pass",
+	// "region": "ap-shanghai",
+	// "vpcId": "vpc-kprq42yo",
+	// "type": "ORACLE"
+	// }
+	// mongodb:
+	// advanceParams(Custom parameters, will be appended to the URL)
+	// {
+	// "advanceParams": [
+	// {
+	// "key": "authSource",
+	// "value": "auth"
+	// }
+	// ],
+	// "db": "admin",
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "MONGODB",
+	// "host": "1.1.1.1:9200"
+	// }
+	// postgresql:
+	// {
+	// "deployType": "CONNSTR_PUBLICDB",
+	// "url": "jdbc:postgresql://1.1.1.1:1921/database",
+	// "username": "user",
+	// "password": "pass",
+	// "type": "POSTGRE"
+	// }
+	// kafka:
+	// authType:
+	// - sasl
+	// - jaas
+	// - saslPlaintext
+	// - saslSsl
+	// - GSSAPI
+	//   ssl:
+	//   -PLAIN
+	//   -GSSAPI
+	//   {
+	//   "deployType": "CONNSTR_PUBLICDB",
+	//   "host": "1.1.1.1:9092",
+	//   "ssl": "GSSAPI",
+	//   "authType": "sasl",
+	//   "type": "KAFKA",
+	//   "principal": "aaaa",
+	//   "serviceName": "kafka"
+	//   }
+	//
+	// cos:
+	// {
+	// "region": "ap-shanghai",
+	// "deployType": "INSTANCE",
+	// "secretId": "aaaaa",
+	// "secretKey": "sssssss",
+	// "bucket": "aaa",
+	// "type": "COS"
+	// }
+	//
+	// \`\`\`.
 	ProdConProperties pulumi.StringInput
 	// Production environment data source file upload.
 	ProdFileUpload WeDataDataSourceProdFileUploadPtrInput
@@ -601,6 +1194,114 @@ func (o WeDataDataSourceOutput) Name() pulumi.StringOutput {
 // CONNSTR_PUBLICDB(Public network instance)
 // CONNSTR_CVMDB(Self-built instance)
 // INSTANCE(Cloud instance)
+//
+// \`\`\`
+// mysql: Self-built instance
+// {
+// "deployType": "CONNSTR_CVMDB",
+// "url": "jdbc:mysql://1.1.1.1:1111/database",
+// "username": "root",
+// "password": "root",
+// "region": "ap-shanghai",
+// "vpcId": "vpc-kprq42yo",
+// "type": "MYSQL"
+// }
+// mysql: Cloud instance
+// {
+// "instanceid": "cdb-12uxdo5e",
+// "db": "db",
+// "region": "ap-shanghai",
+// "username": "msyql",
+// "password": "mysql",
+// "deployType": "INSTANCE",
+// "type": "TENCENT_MYSQL"
+// }
+// sql_server:
+// {
+// "deployType": "CONNSTR_PUBLICDB",
+// "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+// "username": "user1",
+// "password": "pass2",
+// "type": "SQLSERVER"
+// }
+// redis:
+// redisType:
+// -NO_ACCOUT(No account)
+// -SELF_ACCOUNT(Custom account)
+// {
+// "deployType": "CONNSTR_PUBLICDB",
+// "username":""
+// "password": "pass",
+// "ip": "1.1.1.1",
+// "port": "6379",
+// "redisType": "NO_ACCOUT",
+// "type": "REDIS"
+// }
+// oracle:
+// {
+// "deployType": "CONNSTR_CVMDB",
+// "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+// "username": "oracle",
+// "password": "pass",
+// "region": "ap-shanghai",
+// "vpcId": "vpc-kprq42yo",
+// "type": "ORACLE"
+// }
+// mongodb:
+// advanceParams(Custom parameters, will be appended to the URL)
+// {
+// "advanceParams": [
+// {
+// "key": "authSource",
+// "value": "auth"
+// }
+// ],
+// "db": "admin",
+// "deployType": "CONNSTR_PUBLICDB",
+// "username": "user",
+// "password": "pass",
+// "type": "MONGODB",
+// "host": "1.1.1.1:9200"
+// }
+// postgresql:
+// {
+// "deployType": "CONNSTR_PUBLICDB",
+// "url": "jdbc:postgresql://1.1.1.1:1921/database",
+// "username": "user",
+// "password": "pass",
+// "type": "POSTGRE"
+// }
+// kafka:
+// authType:
+//   - sasl
+//   - jaas
+//   - saslPlaintext
+//   - saslSsl
+//   - GSSAPI
+//     ssl:
+//     -PLAIN
+//     -GSSAPI
+//     {
+//     "deployType": "CONNSTR_PUBLICDB",
+//     "host": "1.1.1.1:9092",
+//     "ssl": "GSSAPI",
+//     "authType": "sasl",
+//     "type": "KAFKA",
+//     "principal": "aaaa",
+//     "serviceName": "kafka"
+//     }
+//
+// cos:
+// {
+// "region": "ap-shanghai",
+// "deployType": "INSTANCE",
+// "secretId": "aaaaa",
+// "secretKey": "sssssss",
+// "bucket": "aaa",
+// "type": "COS"
+// }
+//
+// \`\`\`.
 func (o WeDataDataSourceOutput) ProdConProperties() pulumi.StringOutput {
 	return o.ApplyT(func(v *WeDataDataSource) pulumi.StringOutput { return v.ProdConProperties }).(pulumi.StringOutput)
 }

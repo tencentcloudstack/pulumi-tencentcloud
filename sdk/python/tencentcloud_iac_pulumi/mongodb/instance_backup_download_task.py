@@ -141,7 +141,37 @@ class InstanceBackupDownloadTask(pulumi.CustomResource):
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a InstanceBackupDownloadTask resource with the given unique name, props, and options.
+        Provides a resource to create a mongodb instance_backup_download_task
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        instance_backup_download_task = tencentcloud.mongodb.InstanceBackupDownloadTask("instance_backup_download_task",
+            instance_id="cmgo-b43i3wkj",
+            backup_name="cmgo-b43i3wkj_2023-05-09 14:54",
+            backup_sets=[{
+                "replica_set_id": "cmgo-b43i3wkj_0",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40343)
+        * Read: [DescribeBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40342)
+
+        ## Import
+
+        mongodb instance_backup_download_task can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Mongodb/instanceBackupDownloadTask:InstanceBackupDownloadTask instance_backup_download_task instanceId#backupName
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -156,7 +186,37 @@ class InstanceBackupDownloadTask(pulumi.CustomResource):
                  args: InstanceBackupDownloadTaskArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a InstanceBackupDownloadTask resource with the given unique name, props, and options.
+        Provides a resource to create a mongodb instance_backup_download_task
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        instance_backup_download_task = tencentcloud.mongodb.InstanceBackupDownloadTask("instance_backup_download_task",
+            instance_id="cmgo-b43i3wkj",
+            backup_name="cmgo-b43i3wkj_2023-05-09 14:54",
+            backup_sets=[{
+                "replica_set_id": "cmgo-b43i3wkj_0",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40343)
+        * Read: [DescribeBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40342)
+
+        ## Import
+
+        mongodb instance_backup_download_task can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Mongodb/instanceBackupDownloadTask:InstanceBackupDownloadTask instance_backup_download_task instanceId#backupName
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param InstanceBackupDownloadTaskArgs args: The arguments to use to populate this resource's properties.

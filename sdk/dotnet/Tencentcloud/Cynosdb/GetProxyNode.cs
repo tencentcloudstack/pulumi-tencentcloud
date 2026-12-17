@@ -14,18 +14,141 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
     {
         /// <summary>
         /// Use this data source to query detailed information of cynosdb ProxyNode
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var proxyNode = Tencentcloud.Cynosdb.GetProxyNode.Invoke(new()
+        ///     {
+        ///         OrderBy = "CREATETIME",
+        ///         OrderByType = "DESC",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cynosdb.Inputs.GetProxyNodeFilterInputArgs
+        ///             {
+        ///                 Names = new[]
+        ///                 {
+        ///                     "ClusterId",
+        ///                 },
+        ///                 Values = new[]
+        ///                 {
+        ///                     "cynosdbmysql-cgd2gpwr",
+        ///                 },
+        ///                 ExactMatch = false,
+        ///                 Name = "ClusterId",
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeProxyNodes](https://www.tencentcloud.com/document/api/1098/56557)
         /// </summary>
         public static Task<GetProxyNodeResult> InvokeAsync(GetProxyNodeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetProxyNodeResult>("tencentcloud:Cynosdb/getProxyNode:getProxyNode", args ?? new GetProxyNodeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of cynosdb ProxyNode
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var proxyNode = Tencentcloud.Cynosdb.GetProxyNode.Invoke(new()
+        ///     {
+        ///         OrderBy = "CREATETIME",
+        ///         OrderByType = "DESC",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cynosdb.Inputs.GetProxyNodeFilterInputArgs
+        ///             {
+        ///                 Names = new[]
+        ///                 {
+        ///                     "ClusterId",
+        ///                 },
+        ///                 Values = new[]
+        ///                 {
+        ///                     "cynosdbmysql-cgd2gpwr",
+        ///                 },
+        ///                 ExactMatch = false,
+        ///                 Name = "ClusterId",
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeProxyNodes](https://www.tencentcloud.com/document/api/1098/56557)
         /// </summary>
         public static Output<GetProxyNodeResult> Invoke(GetProxyNodeInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetProxyNodeResult>("tencentcloud:Cynosdb/getProxyNode:getProxyNode", args ?? new GetProxyNodeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of cynosdb ProxyNode
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var proxyNode = Tencentcloud.Cynosdb.GetProxyNode.Invoke(new()
+        ///     {
+        ///         OrderBy = "CREATETIME",
+        ///         OrderByType = "DESC",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cynosdb.Inputs.GetProxyNodeFilterInputArgs
+        ///             {
+        ///                 Names = new[]
+        ///                 {
+        ///                     "ClusterId",
+        ///                 },
+        ///                 Values = new[]
+        ///                 {
+        ///                     "cynosdbmysql-cgd2gpwr",
+        ///                 },
+        ///                 ExactMatch = false,
+        ///                 Name = "ClusterId",
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeProxyNodes](https://www.tencentcloud.com/document/api/1098/56557)
         /// </summary>
         public static Output<GetProxyNodeResult> Invoke(GetProxyNodeInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetProxyNodeResult>("tencentcloud:Cynosdb/getProxyNode:getProxyNode", args ?? new GetProxyNodeInvokeArgs(), options.WithDefaults());

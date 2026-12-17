@@ -118,7 +118,9 @@ import * as utilities from "../utilities";
  *   - [DescribeTransparentDataEncryptionStatus](https://www.tencentcloud.com/search/?wd=DescribeTransparentDataEncryptionStatus&type=document&lang=en)
  * * Update:
  *   - [AssignProject](https://www.tencentcloud.com/document/api/240/34705)
+ *   - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
  *   - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
+ *   - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
  *   - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
  *   - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
  *   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
@@ -206,6 +208,7 @@ export class ReadonlyInstance extends pulumi.CustomResource {
      * - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
      * - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
      * - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+     * - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
@@ -467,6 +470,7 @@ export interface ReadonlyInstanceState {
      * - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
      * - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
      * - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+     * - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -611,6 +615,7 @@ export interface ReadonlyInstanceArgs {
      * - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
      * - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
      * - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+     * - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
      */
     engineVersion: pulumi.Input<string>;
     /**

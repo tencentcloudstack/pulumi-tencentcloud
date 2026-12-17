@@ -7,7 +7,35 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Use this data source to query detailed information of postgresql baseBackups
+ * Use this data source to query detailed information of postgresql base backups
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const baseBackups = tencentcloud.postgresql.getBaseBackups({
+ *     minFinishTime: "%s",
+ *     maxFinishTime: "%s",
+ *     orderBy: "StartTime",
+ *     orderByType: "asc",
+ * });
+ * const baseBackups2 = tencentcloud.postgresql.getBaseBackups({
+ *     filters: [{
+ *         name: "db-instance-id",
+ *         values: ["postgres-gzg9jb2n"],
+ *     }],
+ *     orderBy: "Size",
+ *     orderByType: "asc",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeBaseBackups](https://www.tencentcloud.com/document/api/409/54343)
  */
 export function getBaseBackups(args?: GetBaseBackupsArgs, opts?: pulumi.InvokeOptions): Promise<GetBaseBackupsResult> {
     args = args || {};
@@ -72,7 +100,35 @@ export interface GetBaseBackupsResult {
     readonly resultOutputFile?: string;
 }
 /**
- * Use this data source to query detailed information of postgresql baseBackups
+ * Use this data source to query detailed information of postgresql base backups
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const baseBackups = tencentcloud.postgresql.getBaseBackups({
+ *     minFinishTime: "%s",
+ *     maxFinishTime: "%s",
+ *     orderBy: "StartTime",
+ *     orderByType: "asc",
+ * });
+ * const baseBackups2 = tencentcloud.postgresql.getBaseBackups({
+ *     filters: [{
+ *         name: "db-instance-id",
+ *         values: ["postgres-gzg9jb2n"],
+ *     }],
+ *     orderBy: "Size",
+ *     orderByType: "asc",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeBaseBackups](https://www.tencentcloud.com/document/api/409/54343)
  */
 export function getBaseBackupsOutput(args?: GetBaseBackupsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetBaseBackupsResult> {
     args = args || {};

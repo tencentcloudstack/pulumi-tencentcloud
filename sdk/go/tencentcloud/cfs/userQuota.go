@@ -12,6 +12,53 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a cfs userQuota
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cfs"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cfs.NewUserQuota(ctx, "user_quota", &cfs.UserQuotaArgs{
+//				FileSystemId:      pulumi.String("cfs-4636029bc"),
+//				UserType:          pulumi.String("Uid"),
+//				UserId:            pulumi.String("2159973417"),
+//				CapacityHardLimit: pulumi.Int(10),
+//				FileHardLimit:     pulumi.Int(10000),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [SetUserQuota](https://www.tencentcloud.com/search/?wd=SetUserQuota&type=document&lang=en)
+// * Read: [DescribeUserQuota](https://www.tencentcloud.com/search/?wd=DescribeUserQuota&type=document&lang=en)
+// * Delete: [DeleteUserQuota](https://www.tencentcloud.com/search/?wd=DeleteUserQuota&type=document&lang=en)
+//
+// ## Import
+//
+// cfs userQuota can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Cfs/userQuota:UserQuota user_quota fileSystemId#userType#userId
+// ```
 type UserQuota struct {
 	pulumi.CustomResourceState
 

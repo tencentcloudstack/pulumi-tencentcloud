@@ -110,6 +110,21 @@ export type PortAclConfig = import("./portAclConfig").PortAclConfig;
 export const PortAclConfig: typeof import("./portAclConfig").PortAclConfig = null as any;
 utilities.lazyLoad(exports, ["PortAclConfig"], () => require("./portAclConfig"));
 
+export { ProtectionArgs, ProtectionState } from "./protection";
+export type Protection = import("./protection").Protection;
+export const Protection: typeof import("./protection").Protection = null as any;
+utilities.lazyLoad(exports, ["Protection"], () => require("./protection"));
+
+export { ProtectionPolicyArgs, ProtectionPolicyState } from "./protectionPolicy";
+export type ProtectionPolicy = import("./protectionPolicy").ProtectionPolicy;
+export const ProtectionPolicy: typeof import("./protectionPolicy").ProtectionPolicy = null as any;
+utilities.lazyLoad(exports, ["ProtectionPolicy"], () => require("./protectionPolicy"));
+
+export { ProtectionResourceArgs, ProtectionResourceState } from "./protectionResource";
+export type ProtectionResource = import("./protectionResource").ProtectionResource;
+export const ProtectionResource: typeof import("./protectionResource").ProtectionResource = null as any;
+utilities.lazyLoad(exports, ["ProtectionResource"], () => require("./protectionResource"));
+
 export { SchedulingDomainUserNameArgs, SchedulingDomainUserNameState } from "./schedulingDomainUserName";
 export type SchedulingDomainUserName = import("./schedulingDomainUserName").SchedulingDomainUserName;
 export const SchedulingDomainUserName: typeof import("./schedulingDomainUserName").SchedulingDomainUserName = null as any;
@@ -140,6 +155,12 @@ const _module = {
                 return new PacketFilterConfig(name, <any>undefined, { urn })
             case "tencentcloud:Antiddos/portAclConfig:PortAclConfig":
                 return new PortAclConfig(name, <any>undefined, { urn })
+            case "tencentcloud:Antiddos/protection:Protection":
+                return new Protection(name, <any>undefined, { urn })
+            case "tencentcloud:Antiddos/protectionPolicy:ProtectionPolicy":
+                return new ProtectionPolicy(name, <any>undefined, { urn })
+            case "tencentcloud:Antiddos/protectionResource:ProtectionResource":
+                return new ProtectionResource(name, <any>undefined, { urn })
             case "tencentcloud:Antiddos/schedulingDomainUserName:SchedulingDomainUserName":
                 return new SchedulingDomainUserName(name, <any>undefined, { urn })
             default:
@@ -157,4 +178,7 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Antiddos/defaultAlarmThre
 pulumi.runtime.registerResourceModule("tencentcloud", "Antiddos/ipAlarmThresholdConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Antiddos/packetFilterConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Antiddos/portAclConfig", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Antiddos/protection", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Antiddos/protectionPolicy", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Antiddos/protectionResource", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Antiddos/schedulingDomainUserName", _module)

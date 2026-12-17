@@ -17,7 +17,26 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dc
         /// 
         /// ## Example Usage
         /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
         /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var nameSelect = Tencentcloud.Dc.GetInstances.Invoke(new()
+        ///     {
+        ///         Name = "t",
+        ///     });
+        /// 
+        ///     var id = Tencentcloud.Dc.GetInstances.Invoke(new()
+        ///     {
+        ///         DcId = "dc-kax48sg7",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// 
         /// ## API Reference
         /// 
@@ -33,7 +52,26 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dc
         /// 
         /// ## Example Usage
         /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
         /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var nameSelect = Tencentcloud.Dc.GetInstances.Invoke(new()
+        ///     {
+        ///         Name = "t",
+        ///     });
+        /// 
+        ///     var id = Tencentcloud.Dc.GetInstances.Invoke(new()
+        ///     {
+        ///         DcId = "dc-kax48sg7",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// 
         /// ## API Reference
         /// 
@@ -49,7 +87,26 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dc
         /// 
         /// ## Example Usage
         /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
         /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var nameSelect = Tencentcloud.Dc.GetInstances.Invoke(new()
+        ///     {
+        ///         Name = "t",
+        ///     });
+        /// 
+        ///     var id = Tencentcloud.Dc.GetInstances.Invoke(new()
+        ///     {
+        ///         DcId = "dc-kax48sg7",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// 
         /// ## API Reference
         /// 

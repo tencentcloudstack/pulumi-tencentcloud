@@ -4,6 +4,44 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a cynosdb resourcePackage
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const resourcePackage = new tencentcloud.cynosdb.ResourcePackage("resource_package", {
+ *     instanceType: "cdb",
+ *     packageRegion: "china",
+ *     packageType: "CCU",
+ *     packageVersion: "base",
+ *     packageSpec: 1,
+ *     expireDay: 180,
+ *     packageCount: 1,
+ *     packageName: "PackageName",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateResourcePackage](https://www.tencentcloud.com/document/api/1098/55899)
+ * * Read: [DescribeResourcePackageDetail](https://www.tencentcloud.com/document/api/1098/55898)
+ * * Update: [ModifyResourcePackageName](https://www.tencentcloud.com/document/api/1098/55894)
+ * * Delete: [RefundResourcePackage](https://www.tencentcloud.com/document/api/1098/55893)
+ *
+ * ## Import
+ *
+ * cynosdb resourcePackage can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Cynosdb/resourcePackage:ResourcePackage resource_package resource_package_id
+ * ```
+ */
 export class ResourcePackage extends pulumi.CustomResource {
     /**
      * Get an existing ResourcePackage resource's state with the given name, ID, and optional extra

@@ -5,7 +5,9 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Provides a resource to create a sqlserver instanceTde
+ * Provides a resource to create a sqlserver instance tde
+ *
+ * > **NOTE:** All instances under the same account (uin) can only choose the same key source, and cannot be changed when other instances are opened, Once TDE is activated, it cannot be deactivated
  *
  * ## Example Usage
  *
@@ -74,7 +76,7 @@ import * as utilities from "../utilities";
  *
  * ## Import
  *
- * sqlserver instanceTde can be imported using the id, e.g.
+ * sqlserver instance tde can be imported using the id, e.g.
  *
  * ```sh
  * $ pulumi import tencentcloud:Sqlserver/instanceTde:InstanceTde example mssql-farjz9tz
@@ -117,6 +119,14 @@ export class InstanceTde extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
+     * Required when CertificateAttribution is kms.
+     */
+    declare public readonly keyId: pulumi.Output<string>;
+    /**
+     * Required when CertificateAttribution is kms.
+     */
+    declare public readonly keyRegion: pulumi.Output<string>;
+    /**
      * Other referenced main account IDs, required when CertificateAttribute is others.
      */
     declare public readonly quoteUin: pulumi.Output<string | undefined>;
@@ -136,6 +146,8 @@ export class InstanceTde extends pulumi.CustomResource {
             const state = argsOrState as InstanceTdeState | undefined;
             resourceInputs["certificateAttribution"] = state?.certificateAttribution;
             resourceInputs["instanceId"] = state?.instanceId;
+            resourceInputs["keyId"] = state?.keyId;
+            resourceInputs["keyRegion"] = state?.keyRegion;
             resourceInputs["quoteUin"] = state?.quoteUin;
         } else {
             const args = argsOrState as InstanceTdeArgs | undefined;
@@ -147,6 +159,8 @@ export class InstanceTde extends pulumi.CustomResource {
             }
             resourceInputs["certificateAttribution"] = args?.certificateAttribution;
             resourceInputs["instanceId"] = args?.instanceId;
+            resourceInputs["keyId"] = args?.keyId;
+            resourceInputs["keyRegion"] = args?.keyRegion;
             resourceInputs["quoteUin"] = args?.quoteUin;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -167,6 +181,14 @@ export interface InstanceTdeState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
+     * Required when CertificateAttribution is kms.
+     */
+    keyId?: pulumi.Input<string | undefined>;
+    /**
+     * Required when CertificateAttribution is kms.
+     */
+    keyRegion?: pulumi.Input<string | undefined>;
+    /**
      * Other referenced main account IDs, required when CertificateAttribute is others.
      */
     quoteUin?: pulumi.Input<string | undefined>;
@@ -184,6 +206,14 @@ export interface InstanceTdeArgs {
      * Instance ID.
      */
     instanceId: pulumi.Input<string>;
+    /**
+     * Required when CertificateAttribution is kms.
+     */
+    keyId?: pulumi.Input<string | undefined>;
+    /**
+     * Required when CertificateAttribution is kms.
+     */
+    keyRegion?: pulumi.Input<string | undefined>;
     /**
      * Other referenced main account IDs, required when CertificateAttribute is others.
      */

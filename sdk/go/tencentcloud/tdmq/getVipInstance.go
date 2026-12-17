@@ -11,6 +11,39 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of tdmq vipInstance
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tdmq"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tdmq.GetVipInstance(ctx, &tdmq.GetVipInstanceArgs{
+//				ClusterId: "rocketmq-rd3545bkkj49",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
 func GetVipInstance(ctx *pulumi.Context, args *GetVipInstanceArgs, opts ...pulumi.InvokeOption) (*GetVipInstanceResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetVipInstanceResult
@@ -23,16 +56,21 @@ func GetVipInstance(ctx *pulumi.Context, args *GetVipInstanceArgs, opts ...pulum
 
 // A collection of arguments for invoking getVipInstance.
 type GetVipInstanceArgs struct {
-	ClusterId        string  `pulumi:"clusterId"`
+	// Cluster ID.
+	ClusterId string `pulumi:"clusterId"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getVipInstance.
 type GetVipInstanceResult struct {
-	ClusterId    string                      `pulumi:"clusterId"`
+	// Cluster ID.
+	ClusterId string `pulumi:"clusterId"`
+	// Cluster information.
 	ClusterInfos []GetVipInstanceClusterInfo `pulumi:"clusterInfos"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string                         `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// Cluster configuration.
 	InstanceConfigs  []GetVipInstanceInstanceConfig `pulumi:"instanceConfigs"`
 	ResultOutputFile *string                        `pulumi:"resultOutputFile"`
 }
@@ -44,7 +82,9 @@ func GetVipInstanceOutput(ctx *pulumi.Context, args GetVipInstanceOutputArgs, op
 
 // A collection of arguments for invoking getVipInstance.
 type GetVipInstanceOutputArgs struct {
-	ClusterId        pulumi.StringInput    `pulumi:"clusterId"`
+	// Cluster ID.
+	ClusterId pulumi.StringInput `pulumi:"clusterId"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
@@ -67,10 +107,12 @@ func (o GetVipInstanceResultOutput) ToGetVipInstanceResultOutputWithContext(ctx 
 	return o
 }
 
+// Cluster ID.
 func (o GetVipInstanceResultOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVipInstanceResult) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
+// Cluster information.
 func (o GetVipInstanceResultOutput) ClusterInfos() GetVipInstanceClusterInfoArrayOutput {
 	return o.ApplyT(func(v GetVipInstanceResult) []GetVipInstanceClusterInfo { return v.ClusterInfos }).(GetVipInstanceClusterInfoArrayOutput)
 }
@@ -80,6 +122,7 @@ func (o GetVipInstanceResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVipInstanceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Cluster configuration.
 func (o GetVipInstanceResultOutput) InstanceConfigs() GetVipInstanceInstanceConfigArrayOutput {
 	return o.ApplyT(func(v GetVipInstanceResult) []GetVipInstanceInstanceConfig { return v.InstanceConfigs }).(GetVipInstanceInstanceConfigArrayOutput)
 }

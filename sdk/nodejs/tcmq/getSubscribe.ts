@@ -8,6 +8,24 @@ import * as utilities from "../utilities";
 
 /**
  * Use this data source to query detailed information of tcmq subscribe
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const subscribe = tencentcloud.tcmq.getSubscribe({
+ *     topicName: "topic_name",
+ *     subscriptionName: "subscription_name",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
  */
 export function getSubscribe(args: GetSubscribeArgs, opts?: pulumi.InvokeOptions): Promise<GetSubscribeResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -69,6 +87,24 @@ export interface GetSubscribeResult {
 }
 /**
  * Use this data source to query detailed information of tcmq subscribe
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const subscribe = tencentcloud.tcmq.getSubscribe({
+ *     topicName: "topic_name",
+ *     subscriptionName: "subscription_name",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
  */
 export function getSubscribeOutput(args: GetSubscribeOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSubscribeResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

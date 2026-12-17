@@ -118,6 +118,23 @@ def get_charts(arch: Optional[_builtins.str] = None,
     example = tencentcloud.kubernetes.get_charts()
     ```
 
+    ### Query kubernetes charts by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.kubernetes.get_charts(kind="network",
+        arch="amd64",
+        cluster_type="tke")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [GetTkeAppChartList](https://www.tencentcloud.com/document/api/457/69893)
+
 
     :param _builtins.str arch: Operation system app supported. Available values: `arm32`, `arm64`, `amd64`.
     :param _builtins.str cluster_type: Cluster type. Available values: `tke`, `eks`.
@@ -157,6 +174,23 @@ def get_charts_output(arch: pulumi.Input[Optional[Optional[_builtins.str]]] = No
 
     example = tencentcloud.kubernetes.get_charts()
     ```
+
+    ### Query kubernetes charts by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.kubernetes.get_charts(kind="network",
+        arch="amd64",
+        cluster_type="tke")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [GetTkeAppChartList](https://www.tencentcloud.com/document/api/457/69893)
 
 
     :param _builtins.str arch: Operation system app supported. Available values: `arm32`, `arm64`, `amd64`.

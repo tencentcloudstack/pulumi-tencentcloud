@@ -14,6 +14,120 @@ import (
 
 // Provides a resource to detailed information of attached backend server to an ENI.
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eni"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			images2, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+//				ImageTypes: []string{
+//					"PUBLIC_IMAGE",
+//				},
+//				OsName: pulumi.StringRef("centos"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+//				Filters: []instance.GetTypesFilter{
+//					{
+//						Name: "instance-family",
+//						Values: []string{
+//							"S3",
+//						},
+//					},
+//				},
+//				CpuCoreCount: pulumi.IntRef(1),
+//				MemorySize:   pulumi.IntRef(1),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cvm",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("ci-test-eni-vpc"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String("ap-guangzhou-3"),
+//				Name:             pulumi.String("ci-test-eni-subnet"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			eni2, err := eni.NewInstance(ctx, "eni", &eni.InstanceArgs{
+//				Name:        pulumi.String("ci-test-eni"),
+//				VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:    subnet2.ID().ToIDOutput().ToStringOutput(),
+//				Description: pulumi.String("eni desc"),
+//				Ipv4Count:   pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+//				InstanceName:           pulumi.String("ci-test-eni-attach"),
+//				AvailabilityZone:       pulumi.String(zones.Zones[0].Name),
+//				ImageId:                pulumi.String(images2.Images[0].ImageId),
+//				InstanceType:           pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+//				SystemDiskType:         pulumi.String("CLOUD_PREMIUM"),
+//				DisableSecurityService: pulumi.Bool(true),
+//				DisableMonitorService:  pulumi.Bool(true),
+//				VpcId:                  vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               subnet2.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = eni.NewAttachment(ctx, "example", &eni.AttachmentArgs{
+//				EniId:      eni2.ID().ToIDOutput().ToStringOutput(),
+//				InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [AttachNetworkInterface](https://www.tencentcloud.com/document/api/215/15819)
+//   - [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+//
+// * Read: [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+// * Delete: [DetachNetworkInterface](https://www.tencentcloud.com/document/api/215/15816)
+//
 // ## Import
 //
 // ENI attachment can be imported using the id, e.g.

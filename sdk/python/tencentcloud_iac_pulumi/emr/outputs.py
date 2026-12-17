@@ -88,7 +88,24 @@ __all__ = [
     'GetCvmQuotaEksQuotaSetResult',
     'GetCvmQuotaPostPaidQuotaSetResult',
     'GetCvmQuotaSpotPaidQuotaSetResult',
+    'GetInstanceClusterClusterExternalServiceInfoResult',
+    'GetInstanceClusterClusterRelationInfoListResult',
+    'GetInstanceClusterConfigComResourceResult',
+    'GetInstanceClusterConfigCoreResourceResult',
+    'GetInstanceClusterConfigDetailComResourceResult',
+    'GetInstanceClusterConfigDetailCoreResourceResult',
+    'GetInstanceClusterConfigDetailMasterResourceResult',
+    'GetInstanceClusterConfigDetailResult',
+    'GetInstanceClusterConfigDetailTaskResourceResult',
+    'GetInstanceClusterConfigMasterResourceResult',
+    'GetInstanceClusterConfigResult',
+    'GetInstanceClusterConfigTaskResourceResult',
+    'GetInstanceClusterMetaDbGroupInfoResult',
     'GetInstanceClusterResult',
+    'GetInstanceClusterTagResult',
+    'GetInstanceClusterTopologyInfoListNodeInfoListResult',
+    'GetInstanceClusterTopologyInfoListResult',
+    'GetInstanceClusterTopologyInfoListSubnetInfoListResult',
     'GetJobStatusDetailFlowDescResult',
     'GetJobStatusDetailFlowExtraDetailDetailResult',
     'GetJobStatusDetailFlowExtraDetailResult',
@@ -6472,41 +6489,152 @@ class GetCvmQuotaSpotPaidQuotaSetResult(dict):
 class GetInstanceClusterResult(dict):
     def __init__(__self__, *,
                  add_time: _builtins.str,
+                 alarm_info: _builtins.str,
+                 alias_info: _builtins.str,
+                 app_id: _builtins.int,
+                 bind_file_system_num: _builtins.int,
                  charge_type: _builtins.int,
+                 cluster_external_service_infos: Sequence['outputs.GetInstanceClusterClusterExternalServiceInfoResult'],
                  cluster_id: _builtins.str,
                  cluster_name: _builtins.str,
+                 cluster_relation_info_lists: Sequence['outputs.GetInstanceClusterClusterRelationInfoListResult'],
+                 cluster_title: _builtins.str,
+                 config_details: Sequence['outputs.GetInstanceClusterConfigDetailResult'],
+                 configs: Sequence['outputs.GetInstanceClusterConfigResult'],
+                 display_name: _builtins.str,
+                 emr_version: _builtins.str,
                  ftitle: _builtins.str,
+                 hive_meta_db: _builtins.str,
                  id: _builtins.int,
+                 is_cvm_replace: _builtins.bool,
+                 is_io_hung_self_recovery: _builtins.bool,
+                 is_multi_zone_cluster: _builtins.bool,
+                 is_trade_cluster: _builtins.int,
+                 is_woodpecker_cluster: _builtins.int,
                  master_ip: _builtins.str,
+                 meta_db: _builtins.str,
+                 meta_db_group_infos: Sequence['outputs.GetInstanceClusterMetaDbGroupInfoResult'],
+                 product_id: _builtins.int,
                  project_id: _builtins.int,
+                 redis_id: _builtins.str,
                  region_id: _builtins.int,
+                 resource_order_id: _builtins.int,
+                 run_time: _builtins.str,
+                 scene_emr_version: _builtins.str,
+                 scene_name: _builtins.str,
+                 scene_service_class: _builtins.str,
+                 service_class: _builtins.str,
                  status: _builtins.int,
+                 subnet_id: _builtins.int,
+                 subnet_name: _builtins.str,
+                 tags: Sequence['outputs.GetInstanceClusterTagResult'],
+                 topology_info_lists: Sequence['outputs.GetInstanceClusterTopologyInfoListResult'],
+                 trade_version: _builtins.int,
+                 uin: _builtins.str,
+                 uniq_subnet_id: _builtins.str,
+                 uniq_vpc_id: _builtins.str,
+                 vpc_id: _builtins.int,
+                 vpc_name: _builtins.str,
                  zone: _builtins.str,
                  zone_id: _builtins.int):
         """
         :param _builtins.str add_time: Add time of instance.
-        :param _builtins.int charge_type: Charge type of instance.
-        :param _builtins.str cluster_id: Cluster id of instance.
+        :param _builtins.str alarm_info: Cluster error status alarm information.
+        :param _builtins.str alias_info: Serialized aliases of all cluster nodes.
+        :param _builtins.int app_id: User APPID.
+        :param _builtins.int bind_file_system_num: Number of file systems bound to the cluster.
+        :param _builtins.int charge_type: Charge type.
+        :param Sequence['GetInstanceClusterClusterExternalServiceInfoArgs'] cluster_external_service_infos: Cluster dependency information.
+        :param _builtins.str cluster_id: Cluster ID of instance.
         :param _builtins.str cluster_name: Cluster name of instance.
+        :param Sequence['GetInstanceClusterClusterRelationInfoListArgs'] cluster_relation_info_lists: RSS cluster binding list.
+        :param _builtins.str cluster_title: Cluster title.
+        :param Sequence['GetInstanceClusterConfigDetailArgs'] config_details: Cluster product configuration detail.
+        :param Sequence['GetInstanceClusterConfigArgs'] configs: Cluster product configuration information. It is deprecated, use `config_detail` instead.
+        :param _builtins.str display_name: Scene display name.
+        :param _builtins.str emr_version: EMR version.
         :param _builtins.str ftitle: Title of instance.
-        :param _builtins.int id: Id of instance.
-        :param _builtins.str master_ip: Master ip of instance.
-        :param _builtins.int project_id: Fetch all instances which owner same project. Default 0 meaning use default project id.
-        :param _builtins.int region_id: Region id of instance.
-        :param _builtins.int status: Status of instance.
+        :param _builtins.str hive_meta_db: Hive metadata information.
+        :param _builtins.int id: ID of instance.
+        :param _builtins.bool is_cvm_replace: Whether automatic compensation for abnormal nodes is enabled.
+        :param _builtins.bool is_io_hung_self_recovery: Whether IO hang self-recovery is enabled.
+        :param _builtins.bool is_multi_zone_cluster: Whether it is a multi-AZ cluster.
+        :param _builtins.int is_trade_cluster: Whether it is a billed cluster.
+        :param _builtins.int is_woodpecker_cluster: Whether the new architecture is used.
+        :param _builtins.str master_ip: Master node public IP of instance.
+        :param _builtins.str meta_db: Metadata database information.
+        :param Sequence['GetInstanceClusterMetaDbGroupInfoArgs'] meta_db_group_infos: Metadata database group information.
+        :param _builtins.int product_id: Cluster version ID.
+        :param _builtins.int project_id: Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
+        :param _builtins.str redis_id: Redis information.
+        :param _builtins.int region_id: Region ID of instance.
+        :param _builtins.int resource_order_id: Resource order ID.
+        :param _builtins.str run_time: Running time of instance.
+        :param _builtins.str scene_emr_version: Scene EMR version.
+        :param _builtins.str scene_name: Scene name.
+        :param _builtins.str scene_service_class: Scene cluster type.
+        :param _builtins.str service_class: Cluster type: EMR, CLICKHOUSE, DRUID.
+        :param _builtins.int status: Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.
+        :param _builtins.int subnet_id: Subnet ID.
+        :param _builtins.str subnet_name: Subnet name.
+        :param Sequence['GetInstanceClusterTagArgs'] tags: Tag information.
+        :param Sequence['GetInstanceClusterTopologyInfoListArgs'] topology_info_lists: Node topology information.
+        :param _builtins.int trade_version: Trade version.
+        :param _builtins.str uin: User UIN.
+        :param _builtins.str uniq_subnet_id: Subnet ID in string format.
+        :param _builtins.str uniq_vpc_id: Cluster VPC ID in string format.
+        :param _builtins.int vpc_id: Cluster VPC ID.
+        :param _builtins.str vpc_name: VPC name.
         :param _builtins.str zone: Zone of instance.
-        :param _builtins.int zone_id: Zone id of instance.
+        :param _builtins.int zone_id: Zone ID of instance.
         """
         pulumi.set(__self__, "add_time", add_time)
+        pulumi.set(__self__, "alarm_info", alarm_info)
+        pulumi.set(__self__, "alias_info", alias_info)
+        pulumi.set(__self__, "app_id", app_id)
+        pulumi.set(__self__, "bind_file_system_num", bind_file_system_num)
         pulumi.set(__self__, "charge_type", charge_type)
+        pulumi.set(__self__, "cluster_external_service_infos", cluster_external_service_infos)
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "cluster_name", cluster_name)
+        pulumi.set(__self__, "cluster_relation_info_lists", cluster_relation_info_lists)
+        pulumi.set(__self__, "cluster_title", cluster_title)
+        pulumi.set(__self__, "config_details", config_details)
+        pulumi.set(__self__, "configs", configs)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "emr_version", emr_version)
         pulumi.set(__self__, "ftitle", ftitle)
+        pulumi.set(__self__, "hive_meta_db", hive_meta_db)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "is_cvm_replace", is_cvm_replace)
+        pulumi.set(__self__, "is_io_hung_self_recovery", is_io_hung_self_recovery)
+        pulumi.set(__self__, "is_multi_zone_cluster", is_multi_zone_cluster)
+        pulumi.set(__self__, "is_trade_cluster", is_trade_cluster)
+        pulumi.set(__self__, "is_woodpecker_cluster", is_woodpecker_cluster)
         pulumi.set(__self__, "master_ip", master_ip)
+        pulumi.set(__self__, "meta_db", meta_db)
+        pulumi.set(__self__, "meta_db_group_infos", meta_db_group_infos)
+        pulumi.set(__self__, "product_id", product_id)
         pulumi.set(__self__, "project_id", project_id)
+        pulumi.set(__self__, "redis_id", redis_id)
         pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "resource_order_id", resource_order_id)
+        pulumi.set(__self__, "run_time", run_time)
+        pulumi.set(__self__, "scene_emr_version", scene_emr_version)
+        pulumi.set(__self__, "scene_name", scene_name)
+        pulumi.set(__self__, "scene_service_class", scene_service_class)
+        pulumi.set(__self__, "service_class", service_class)
         pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "subnet_name", subnet_name)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "topology_info_lists", topology_info_lists)
+        pulumi.set(__self__, "trade_version", trade_version)
+        pulumi.set(__self__, "uin", uin)
+        pulumi.set(__self__, "uniq_subnet_id", uniq_subnet_id)
+        pulumi.set(__self__, "uniq_vpc_id", uniq_vpc_id)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+        pulumi.set(__self__, "vpc_name", vpc_name)
         pulumi.set(__self__, "zone", zone)
         pulumi.set(__self__, "zone_id", zone_id)
 
@@ -6519,18 +6647,58 @@ class GetInstanceClusterResult(dict):
         return pulumi.get(self, "add_time")
 
     @_builtins.property
+    @pulumi.getter(name="alarmInfo")
+    def alarm_info(self) -> _builtins.str:
+        """
+        Cluster error status alarm information.
+        """
+        return pulumi.get(self, "alarm_info")
+
+    @_builtins.property
+    @pulumi.getter(name="aliasInfo")
+    def alias_info(self) -> _builtins.str:
+        """
+        Serialized aliases of all cluster nodes.
+        """
+        return pulumi.get(self, "alias_info")
+
+    @_builtins.property
+    @pulumi.getter(name="appId")
+    def app_id(self) -> _builtins.int:
+        """
+        User APPID.
+        """
+        return pulumi.get(self, "app_id")
+
+    @_builtins.property
+    @pulumi.getter(name="bindFileSystemNum")
+    def bind_file_system_num(self) -> _builtins.int:
+        """
+        Number of file systems bound to the cluster.
+        """
+        return pulumi.get(self, "bind_file_system_num")
+
+    @_builtins.property
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.int:
         """
-        Charge type of instance.
+        Charge type.
         """
         return pulumi.get(self, "charge_type")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterExternalServiceInfos")
+    def cluster_external_service_infos(self) -> Sequence['outputs.GetInstanceClusterClusterExternalServiceInfoResult']:
+        """
+        Cluster dependency information.
+        """
+        return pulumi.get(self, "cluster_external_service_infos")
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        Cluster id of instance.
+        Cluster ID of instance.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -6543,6 +6711,54 @@ class GetInstanceClusterResult(dict):
         return pulumi.get(self, "cluster_name")
 
     @_builtins.property
+    @pulumi.getter(name="clusterRelationInfoLists")
+    def cluster_relation_info_lists(self) -> Sequence['outputs.GetInstanceClusterClusterRelationInfoListResult']:
+        """
+        RSS cluster binding list.
+        """
+        return pulumi.get(self, "cluster_relation_info_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterTitle")
+    def cluster_title(self) -> _builtins.str:
+        """
+        Cluster title.
+        """
+        return pulumi.get(self, "cluster_title")
+
+    @_builtins.property
+    @pulumi.getter(name="configDetails")
+    def config_details(self) -> Sequence['outputs.GetInstanceClusterConfigDetailResult']:
+        """
+        Cluster product configuration detail.
+        """
+        return pulumi.get(self, "config_details")
+
+    @_builtins.property
+    @pulumi.getter
+    def configs(self) -> Sequence['outputs.GetInstanceClusterConfigResult']:
+        """
+        Cluster product configuration information. It is deprecated, use `config_detail` instead.
+        """
+        return pulumi.get(self, "configs")
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        Scene display name.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="emrVersion")
+    def emr_version(self) -> _builtins.str:
+        """
+        EMR version.
+        """
+        return pulumi.get(self, "emr_version")
+
+    @_builtins.property
     @pulumi.getter
     def ftitle(self) -> _builtins.str:
         """
@@ -6551,44 +6767,252 @@ class GetInstanceClusterResult(dict):
         return pulumi.get(self, "ftitle")
 
     @_builtins.property
+    @pulumi.getter(name="hiveMetaDb")
+    def hive_meta_db(self) -> _builtins.str:
+        """
+        Hive metadata information.
+        """
+        return pulumi.get(self, "hive_meta_db")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.int:
         """
-        Id of instance.
+        ID of instance.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="isCvmReplace")
+    def is_cvm_replace(self) -> _builtins.bool:
+        """
+        Whether automatic compensation for abnormal nodes is enabled.
+        """
+        return pulumi.get(self, "is_cvm_replace")
+
+    @_builtins.property
+    @pulumi.getter(name="isIoHungSelfRecovery")
+    def is_io_hung_self_recovery(self) -> _builtins.bool:
+        """
+        Whether IO hang self-recovery is enabled.
+        """
+        return pulumi.get(self, "is_io_hung_self_recovery")
+
+    @_builtins.property
+    @pulumi.getter(name="isMultiZoneCluster")
+    def is_multi_zone_cluster(self) -> _builtins.bool:
+        """
+        Whether it is a multi-AZ cluster.
+        """
+        return pulumi.get(self, "is_multi_zone_cluster")
+
+    @_builtins.property
+    @pulumi.getter(name="isTradeCluster")
+    def is_trade_cluster(self) -> _builtins.int:
+        """
+        Whether it is a billed cluster.
+        """
+        return pulumi.get(self, "is_trade_cluster")
+
+    @_builtins.property
+    @pulumi.getter(name="isWoodpeckerCluster")
+    def is_woodpecker_cluster(self) -> _builtins.int:
+        """
+        Whether the new architecture is used.
+        """
+        return pulumi.get(self, "is_woodpecker_cluster")
 
     @_builtins.property
     @pulumi.getter(name="masterIp")
     def master_ip(self) -> _builtins.str:
         """
-        Master ip of instance.
+        Master node public IP of instance.
         """
         return pulumi.get(self, "master_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="metaDb")
+    def meta_db(self) -> _builtins.str:
+        """
+        Metadata database information.
+        """
+        return pulumi.get(self, "meta_db")
+
+    @_builtins.property
+    @pulumi.getter(name="metaDbGroupInfos")
+    def meta_db_group_infos(self) -> Sequence['outputs.GetInstanceClusterMetaDbGroupInfoResult']:
+        """
+        Metadata database group information.
+        """
+        return pulumi.get(self, "meta_db_group_infos")
+
+    @_builtins.property
+    @pulumi.getter(name="productId")
+    def product_id(self) -> _builtins.int:
+        """
+        Cluster version ID.
+        """
+        return pulumi.get(self, "product_id")
 
     @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> _builtins.int:
         """
-        Fetch all instances which owner same project. Default 0 meaning use default project id.
+        Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
         """
         return pulumi.get(self, "project_id")
+
+    @_builtins.property
+    @pulumi.getter(name="redisId")
+    def redis_id(self) -> _builtins.str:
+        """
+        Redis information.
+        """
+        return pulumi.get(self, "redis_id")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.int:
         """
-        Region id of instance.
+        Region ID of instance.
         """
         return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceOrderId")
+    def resource_order_id(self) -> _builtins.int:
+        """
+        Resource order ID.
+        """
+        return pulumi.get(self, "resource_order_id")
+
+    @_builtins.property
+    @pulumi.getter(name="runTime")
+    def run_time(self) -> _builtins.str:
+        """
+        Running time of instance.
+        """
+        return pulumi.get(self, "run_time")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneEmrVersion")
+    def scene_emr_version(self) -> _builtins.str:
+        """
+        Scene EMR version.
+        """
+        return pulumi.get(self, "scene_emr_version")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneName")
+    def scene_name(self) -> _builtins.str:
+        """
+        Scene name.
+        """
+        return pulumi.get(self, "scene_name")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneServiceClass")
+    def scene_service_class(self) -> _builtins.str:
+        """
+        Scene cluster type.
+        """
+        return pulumi.get(self, "scene_service_class")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceClass")
+    def service_class(self) -> _builtins.str:
+        """
+        Cluster type: EMR, CLICKHOUSE, DRUID.
+        """
+        return pulumi.get(self, "service_class")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.int:
         """
-        Status of instance.
+        Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.
         """
         return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.int:
+        """
+        Subnet ID.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetName")
+    def subnet_name(self) -> _builtins.str:
+        """
+        Subnet name.
+        """
+        return pulumi.get(self, "subnet_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence['outputs.GetInstanceClusterTagResult']:
+        """
+        Tag information.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="topologyInfoLists")
+    def topology_info_lists(self) -> Sequence['outputs.GetInstanceClusterTopologyInfoListResult']:
+        """
+        Node topology information.
+        """
+        return pulumi.get(self, "topology_info_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="tradeVersion")
+    def trade_version(self) -> _builtins.int:
+        """
+        Trade version.
+        """
+        return pulumi.get(self, "trade_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def uin(self) -> _builtins.str:
+        """
+        User UIN.
+        """
+        return pulumi.get(self, "uin")
+
+    @_builtins.property
+    @pulumi.getter(name="uniqSubnetId")
+    def uniq_subnet_id(self) -> _builtins.str:
+        """
+        Subnet ID in string format.
+        """
+        return pulumi.get(self, "uniq_subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="uniqVpcId")
+    def uniq_vpc_id(self) -> _builtins.str:
+        """
+        Cluster VPC ID in string format.
+        """
+        return pulumi.get(self, "uniq_vpc_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> _builtins.int:
+        """
+        Cluster VPC ID.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcName")
+    def vpc_name(self) -> _builtins.str:
+        """
+        VPC name.
+        """
+        return pulumi.get(self, "vpc_name")
 
     @_builtins.property
     @pulumi.getter
@@ -6602,9 +7026,1602 @@ class GetInstanceClusterResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.int:
         """
-        Zone id of instance.
+        Zone ID of instance.
         """
         return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetInstanceClusterClusterExternalServiceInfoResult(dict):
+    def __init__(__self__, *,
+                 cluster_id: _builtins.str,
+                 cluster_status: _builtins.int,
+                 depend_type: _builtins.int,
+                 service: _builtins.str):
+        """
+        :param _builtins.str cluster_id: Cluster ID of instance.
+        :param _builtins.int cluster_status: Shared cluster status.
+        :param _builtins.int depend_type: Dependency type. 0: depended on by other clusters; 1: depends on other clusters.
+        :param _builtins.str service: Shared service.
+        """
+        pulumi.set(__self__, "cluster_id", cluster_id)
+        pulumi.set(__self__, "cluster_status", cluster_status)
+        pulumi.set(__self__, "depend_type", depend_type)
+        pulumi.set(__self__, "service", service)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterId")
+    def cluster_id(self) -> _builtins.str:
+        """
+        Cluster ID of instance.
+        """
+        return pulumi.get(self, "cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterStatus")
+    def cluster_status(self) -> _builtins.int:
+        """
+        Shared cluster status.
+        """
+        return pulumi.get(self, "cluster_status")
+
+    @_builtins.property
+    @pulumi.getter(name="dependType")
+    def depend_type(self) -> _builtins.int:
+        """
+        Dependency type. 0: depended on by other clusters; 1: depends on other clusters.
+        """
+        return pulumi.get(self, "depend_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def service(self) -> _builtins.str:
+        """
+        Shared service.
+        """
+        return pulumi.get(self, "service")
+
+
+@pulumi.output_type
+class GetInstanceClusterClusterRelationInfoListResult(dict):
+    def __init__(__self__, *,
+                 cluster_id_lists: Sequence[_builtins.str],
+                 cluster_type: _builtins.str):
+        """
+        :param Sequence[_builtins.str] cluster_id_lists: Cluster ID list.
+        :param _builtins.str cluster_type: Cluster type.
+        """
+        pulumi.set(__self__, "cluster_id_lists", cluster_id_lists)
+        pulumi.set(__self__, "cluster_type", cluster_type)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterIdLists")
+    def cluster_id_lists(self) -> Sequence[_builtins.str]:
+        """
+        Cluster ID list.
+        """
+        return pulumi.get(self, "cluster_id_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterType")
+    def cluster_type(self) -> _builtins.str:
+        """
+        Cluster type.
+        """
+        return pulumi.get(self, "cluster_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigResult(dict):
+    def __init__(__self__, *,
+                 application_role: _builtins.str,
+                 cbs_encrypt: _builtins.int,
+                 charge_type: _builtins.int,
+                 com_node_size: _builtins.int,
+                 com_resources: Sequence['outputs.GetInstanceClusterConfigComResourceResult'],
+                 core_node_size: _builtins.int,
+                 core_resources: Sequence['outputs.GetInstanceClusterConfigCoreResourceResult'],
+                 master_node_size: _builtins.int,
+                 master_resources: Sequence['outputs.GetInstanceClusterConfigMasterResourceResult'],
+                 on_cos: _builtins.bool,
+                 public_key_id: _builtins.str,
+                 router_node_size: _builtins.int,
+                 security_group: _builtins.str,
+                 security_groups: Sequence[_builtins.str],
+                 security_on: _builtins.bool,
+                 soft_infos: Sequence[_builtins.str],
+                 support_ha: _builtins.bool,
+                 task_node_size: _builtins.int,
+                 task_resources: Sequence['outputs.GetInstanceClusterConfigTaskResourceResult']):
+        """
+        :param _builtins.str application_role: Custom application role.
+        :param _builtins.int cbs_encrypt: Whether CBS encryption is enabled.
+        :param _builtins.int charge_type: Charge type.
+        :param _builtins.int com_node_size: Number of common nodes.
+        :param Sequence['GetInstanceClusterConfigComResourceArgs'] com_resources: Common node resource.
+        :param _builtins.int core_node_size: Number of core nodes.
+        :param Sequence['GetInstanceClusterConfigCoreResourceArgs'] core_resources: Core node resource.
+        :param _builtins.int master_node_size: Number of master nodes.
+        :param Sequence['GetInstanceClusterConfigMasterResourceArgs'] master_resources: Master node resource.
+        :param _builtins.bool on_cos: Whether COS is used.
+        :param _builtins.str public_key_id: SSH key ID.
+        :param _builtins.int router_node_size: Number of router nodes.
+        :param _builtins.str security_group: Initial security group ID of the cluster.
+        :param Sequence[_builtins.str] security_groups: Security group IDs.
+        :param _builtins.bool security_on: Whether security mode is enabled.
+        :param Sequence[_builtins.str] soft_infos: Software information.
+        :param _builtins.bool support_ha: Whether HA is supported.
+        :param _builtins.int task_node_size: Number of task nodes.
+        :param Sequence['GetInstanceClusterConfigTaskResourceArgs'] task_resources: Task node resource.
+        """
+        pulumi.set(__self__, "application_role", application_role)
+        pulumi.set(__self__, "cbs_encrypt", cbs_encrypt)
+        pulumi.set(__self__, "charge_type", charge_type)
+        pulumi.set(__self__, "com_node_size", com_node_size)
+        pulumi.set(__self__, "com_resources", com_resources)
+        pulumi.set(__self__, "core_node_size", core_node_size)
+        pulumi.set(__self__, "core_resources", core_resources)
+        pulumi.set(__self__, "master_node_size", master_node_size)
+        pulumi.set(__self__, "master_resources", master_resources)
+        pulumi.set(__self__, "on_cos", on_cos)
+        pulumi.set(__self__, "public_key_id", public_key_id)
+        pulumi.set(__self__, "router_node_size", router_node_size)
+        pulumi.set(__self__, "security_group", security_group)
+        pulumi.set(__self__, "security_groups", security_groups)
+        pulumi.set(__self__, "security_on", security_on)
+        pulumi.set(__self__, "soft_infos", soft_infos)
+        pulumi.set(__self__, "support_ha", support_ha)
+        pulumi.set(__self__, "task_node_size", task_node_size)
+        pulumi.set(__self__, "task_resources", task_resources)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationRole")
+    def application_role(self) -> _builtins.str:
+        """
+        Custom application role.
+        """
+        return pulumi.get(self, "application_role")
+
+    @_builtins.property
+    @pulumi.getter(name="cbsEncrypt")
+    def cbs_encrypt(self) -> _builtins.int:
+        """
+        Whether CBS encryption is enabled.
+        """
+        return pulumi.get(self, "cbs_encrypt")
+
+    @_builtins.property
+    @pulumi.getter(name="chargeType")
+    def charge_type(self) -> _builtins.int:
+        """
+        Charge type.
+        """
+        return pulumi.get(self, "charge_type")
+
+    @_builtins.property
+    @pulumi.getter(name="comNodeSize")
+    def com_node_size(self) -> _builtins.int:
+        """
+        Number of common nodes.
+        """
+        return pulumi.get(self, "com_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="comResources")
+    def com_resources(self) -> Sequence['outputs.GetInstanceClusterConfigComResourceResult']:
+        """
+        Common node resource.
+        """
+        return pulumi.get(self, "com_resources")
+
+    @_builtins.property
+    @pulumi.getter(name="coreNodeSize")
+    def core_node_size(self) -> _builtins.int:
+        """
+        Number of core nodes.
+        """
+        return pulumi.get(self, "core_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="coreResources")
+    def core_resources(self) -> Sequence['outputs.GetInstanceClusterConfigCoreResourceResult']:
+        """
+        Core node resource.
+        """
+        return pulumi.get(self, "core_resources")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeSize")
+    def master_node_size(self) -> _builtins.int:
+        """
+        Number of master nodes.
+        """
+        return pulumi.get(self, "master_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="masterResources")
+    def master_resources(self) -> Sequence['outputs.GetInstanceClusterConfigMasterResourceResult']:
+        """
+        Master node resource.
+        """
+        return pulumi.get(self, "master_resources")
+
+    @_builtins.property
+    @pulumi.getter(name="onCos")
+    def on_cos(self) -> _builtins.bool:
+        """
+        Whether COS is used.
+        """
+        return pulumi.get(self, "on_cos")
+
+    @_builtins.property
+    @pulumi.getter(name="publicKeyId")
+    def public_key_id(self) -> _builtins.str:
+        """
+        SSH key ID.
+        """
+        return pulumi.get(self, "public_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="routerNodeSize")
+    def router_node_size(self) -> _builtins.int:
+        """
+        Number of router nodes.
+        """
+        return pulumi.get(self, "router_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroup")
+    def security_group(self) -> _builtins.str:
+        """
+        Initial security group ID of the cluster.
+        """
+        return pulumi.get(self, "security_group")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroups")
+    def security_groups(self) -> Sequence[_builtins.str]:
+        """
+        Security group IDs.
+        """
+        return pulumi.get(self, "security_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="securityOn")
+    def security_on(self) -> _builtins.bool:
+        """
+        Whether security mode is enabled.
+        """
+        return pulumi.get(self, "security_on")
+
+    @_builtins.property
+    @pulumi.getter(name="softInfos")
+    def soft_infos(self) -> Sequence[_builtins.str]:
+        """
+        Software information.
+        """
+        return pulumi.get(self, "soft_infos")
+
+    @_builtins.property
+    @pulumi.getter(name="supportHa")
+    def support_ha(self) -> _builtins.bool:
+        """
+        Whether HA is supported.
+        """
+        return pulumi.get(self, "support_ha")
+
+    @_builtins.property
+    @pulumi.getter(name="taskNodeSize")
+    def task_node_size(self) -> _builtins.int:
+        """
+        Number of task nodes.
+        """
+        return pulumi.get(self, "task_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="taskResources")
+    def task_resources(self) -> Sequence['outputs.GetInstanceClusterConfigTaskResourceResult']:
+        """
+        Task node resource.
+        """
+        return pulumi.get(self, "task_resources")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigComResourceResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 disk_size: _builtins.int,
+                 disk_type: _builtins.str,
+                 instance_type: _builtins.str,
+                 mem_size: _builtins.int,
+                 root_size: _builtins.int,
+                 spec: _builtins.str,
+                 spec_name: _builtins.str,
+                 storage_type: _builtins.int):
+        """
+        :param _builtins.int cpu: Number of CPU cores.
+        :param _builtins.int disk_size: Disk size.
+        :param _builtins.str disk_type: Disk type.
+        :param _builtins.str instance_type: Instance type.
+        :param _builtins.int mem_size: Memory size.
+        :param _builtins.int root_size: System disk size.
+        :param _builtins.str spec: Specification.
+        :param _builtins.str spec_name: Specification name.
+        :param _builtins.int storage_type: Disk type.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "disk_size", disk_size)
+        pulumi.set(__self__, "disk_type", disk_type)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "mem_size", mem_size)
+        pulumi.set(__self__, "root_size", root_size)
+        pulumi.set(__self__, "spec", spec)
+        pulumi.set(__self__, "spec_name", spec_name)
+        pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        Number of CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="diskSize")
+    def disk_size(self) -> _builtins.int:
+        """
+        Disk size.
+        """
+        return pulumi.get(self, "disk_size")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> _builtins.str:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        Instance type.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="memSize")
+    def mem_size(self) -> _builtins.int:
+        """
+        Memory size.
+        """
+        return pulumi.get(self, "mem_size")
+
+    @_builtins.property
+    @pulumi.getter(name="rootSize")
+    def root_size(self) -> _builtins.int:
+        """
+        System disk size.
+        """
+        return pulumi.get(self, "root_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Specification.
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter(name="specName")
+    def spec_name(self) -> _builtins.str:
+        """
+        Specification name.
+        """
+        return pulumi.get(self, "spec_name")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.int:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigCoreResourceResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 disk_size: _builtins.int,
+                 disk_type: _builtins.str,
+                 instance_type: _builtins.str,
+                 mem_size: _builtins.int,
+                 root_size: _builtins.int,
+                 spec: _builtins.str,
+                 spec_name: _builtins.str,
+                 storage_type: _builtins.int):
+        """
+        :param _builtins.int cpu: Number of CPU cores.
+        :param _builtins.int disk_size: Disk size.
+        :param _builtins.str disk_type: Disk type.
+        :param _builtins.str instance_type: Instance type.
+        :param _builtins.int mem_size: Memory size.
+        :param _builtins.int root_size: System disk size.
+        :param _builtins.str spec: Specification.
+        :param _builtins.str spec_name: Specification name.
+        :param _builtins.int storage_type: Disk type.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "disk_size", disk_size)
+        pulumi.set(__self__, "disk_type", disk_type)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "mem_size", mem_size)
+        pulumi.set(__self__, "root_size", root_size)
+        pulumi.set(__self__, "spec", spec)
+        pulumi.set(__self__, "spec_name", spec_name)
+        pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        Number of CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="diskSize")
+    def disk_size(self) -> _builtins.int:
+        """
+        Disk size.
+        """
+        return pulumi.get(self, "disk_size")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> _builtins.str:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        Instance type.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="memSize")
+    def mem_size(self) -> _builtins.int:
+        """
+        Memory size.
+        """
+        return pulumi.get(self, "mem_size")
+
+    @_builtins.property
+    @pulumi.getter(name="rootSize")
+    def root_size(self) -> _builtins.int:
+        """
+        System disk size.
+        """
+        return pulumi.get(self, "root_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Specification.
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter(name="specName")
+    def spec_name(self) -> _builtins.str:
+        """
+        Specification name.
+        """
+        return pulumi.get(self, "spec_name")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.int:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigDetailResult(dict):
+    def __init__(__self__, *,
+                 application_role: _builtins.str,
+                 cbs_encrypt: _builtins.int,
+                 charge_type: _builtins.int,
+                 com_node_size: _builtins.int,
+                 com_resources: Sequence['outputs.GetInstanceClusterConfigDetailComResourceResult'],
+                 core_node_size: _builtins.int,
+                 core_resources: Sequence['outputs.GetInstanceClusterConfigDetailCoreResourceResult'],
+                 master_node_size: _builtins.int,
+                 master_resources: Sequence['outputs.GetInstanceClusterConfigDetailMasterResourceResult'],
+                 on_cos: _builtins.bool,
+                 public_key_id: _builtins.str,
+                 router_node_size: _builtins.int,
+                 security_group: _builtins.str,
+                 security_groups: Sequence[_builtins.str],
+                 security_on: _builtins.bool,
+                 soft_infos: Sequence[_builtins.str],
+                 support_ha: _builtins.bool,
+                 task_node_size: _builtins.int,
+                 task_resources: Sequence['outputs.GetInstanceClusterConfigDetailTaskResourceResult']):
+        """
+        :param _builtins.str application_role: Custom application role.
+        :param _builtins.int cbs_encrypt: Whether CBS encryption is enabled.
+        :param _builtins.int charge_type: Charge type.
+        :param _builtins.int com_node_size: Number of common nodes.
+        :param Sequence['GetInstanceClusterConfigDetailComResourceArgs'] com_resources: Common node resource.
+        :param _builtins.int core_node_size: Number of core nodes.
+        :param Sequence['GetInstanceClusterConfigDetailCoreResourceArgs'] core_resources: Core node resource.
+        :param _builtins.int master_node_size: Number of master nodes.
+        :param Sequence['GetInstanceClusterConfigDetailMasterResourceArgs'] master_resources: Master node resource.
+        :param _builtins.bool on_cos: Whether COS is used.
+        :param _builtins.str public_key_id: SSH key ID.
+        :param _builtins.int router_node_size: Number of router nodes.
+        :param _builtins.str security_group: Initial security group ID of the cluster.
+        :param Sequence[_builtins.str] security_groups: Security group IDs.
+        :param _builtins.bool security_on: Whether security mode is enabled.
+        :param Sequence[_builtins.str] soft_infos: Software information.
+        :param _builtins.bool support_ha: Whether HA is supported.
+        :param _builtins.int task_node_size: Number of task nodes.
+        :param Sequence['GetInstanceClusterConfigDetailTaskResourceArgs'] task_resources: Task node resource.
+        """
+        pulumi.set(__self__, "application_role", application_role)
+        pulumi.set(__self__, "cbs_encrypt", cbs_encrypt)
+        pulumi.set(__self__, "charge_type", charge_type)
+        pulumi.set(__self__, "com_node_size", com_node_size)
+        pulumi.set(__self__, "com_resources", com_resources)
+        pulumi.set(__self__, "core_node_size", core_node_size)
+        pulumi.set(__self__, "core_resources", core_resources)
+        pulumi.set(__self__, "master_node_size", master_node_size)
+        pulumi.set(__self__, "master_resources", master_resources)
+        pulumi.set(__self__, "on_cos", on_cos)
+        pulumi.set(__self__, "public_key_id", public_key_id)
+        pulumi.set(__self__, "router_node_size", router_node_size)
+        pulumi.set(__self__, "security_group", security_group)
+        pulumi.set(__self__, "security_groups", security_groups)
+        pulumi.set(__self__, "security_on", security_on)
+        pulumi.set(__self__, "soft_infos", soft_infos)
+        pulumi.set(__self__, "support_ha", support_ha)
+        pulumi.set(__self__, "task_node_size", task_node_size)
+        pulumi.set(__self__, "task_resources", task_resources)
+
+    @_builtins.property
+    @pulumi.getter(name="applicationRole")
+    def application_role(self) -> _builtins.str:
+        """
+        Custom application role.
+        """
+        return pulumi.get(self, "application_role")
+
+    @_builtins.property
+    @pulumi.getter(name="cbsEncrypt")
+    def cbs_encrypt(self) -> _builtins.int:
+        """
+        Whether CBS encryption is enabled.
+        """
+        return pulumi.get(self, "cbs_encrypt")
+
+    @_builtins.property
+    @pulumi.getter(name="chargeType")
+    def charge_type(self) -> _builtins.int:
+        """
+        Charge type.
+        """
+        return pulumi.get(self, "charge_type")
+
+    @_builtins.property
+    @pulumi.getter(name="comNodeSize")
+    def com_node_size(self) -> _builtins.int:
+        """
+        Number of common nodes.
+        """
+        return pulumi.get(self, "com_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="comResources")
+    def com_resources(self) -> Sequence['outputs.GetInstanceClusterConfigDetailComResourceResult']:
+        """
+        Common node resource.
+        """
+        return pulumi.get(self, "com_resources")
+
+    @_builtins.property
+    @pulumi.getter(name="coreNodeSize")
+    def core_node_size(self) -> _builtins.int:
+        """
+        Number of core nodes.
+        """
+        return pulumi.get(self, "core_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="coreResources")
+    def core_resources(self) -> Sequence['outputs.GetInstanceClusterConfigDetailCoreResourceResult']:
+        """
+        Core node resource.
+        """
+        return pulumi.get(self, "core_resources")
+
+    @_builtins.property
+    @pulumi.getter(name="masterNodeSize")
+    def master_node_size(self) -> _builtins.int:
+        """
+        Number of master nodes.
+        """
+        return pulumi.get(self, "master_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="masterResources")
+    def master_resources(self) -> Sequence['outputs.GetInstanceClusterConfigDetailMasterResourceResult']:
+        """
+        Master node resource.
+        """
+        return pulumi.get(self, "master_resources")
+
+    @_builtins.property
+    @pulumi.getter(name="onCos")
+    def on_cos(self) -> _builtins.bool:
+        """
+        Whether COS is used.
+        """
+        return pulumi.get(self, "on_cos")
+
+    @_builtins.property
+    @pulumi.getter(name="publicKeyId")
+    def public_key_id(self) -> _builtins.str:
+        """
+        SSH key ID.
+        """
+        return pulumi.get(self, "public_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="routerNodeSize")
+    def router_node_size(self) -> _builtins.int:
+        """
+        Number of router nodes.
+        """
+        return pulumi.get(self, "router_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroup")
+    def security_group(self) -> _builtins.str:
+        """
+        Initial security group ID of the cluster.
+        """
+        return pulumi.get(self, "security_group")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroups")
+    def security_groups(self) -> Sequence[_builtins.str]:
+        """
+        Security group IDs.
+        """
+        return pulumi.get(self, "security_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="securityOn")
+    def security_on(self) -> _builtins.bool:
+        """
+        Whether security mode is enabled.
+        """
+        return pulumi.get(self, "security_on")
+
+    @_builtins.property
+    @pulumi.getter(name="softInfos")
+    def soft_infos(self) -> Sequence[_builtins.str]:
+        """
+        Software information.
+        """
+        return pulumi.get(self, "soft_infos")
+
+    @_builtins.property
+    @pulumi.getter(name="supportHa")
+    def support_ha(self) -> _builtins.bool:
+        """
+        Whether HA is supported.
+        """
+        return pulumi.get(self, "support_ha")
+
+    @_builtins.property
+    @pulumi.getter(name="taskNodeSize")
+    def task_node_size(self) -> _builtins.int:
+        """
+        Number of task nodes.
+        """
+        return pulumi.get(self, "task_node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="taskResources")
+    def task_resources(self) -> Sequence['outputs.GetInstanceClusterConfigDetailTaskResourceResult']:
+        """
+        Task node resource.
+        """
+        return pulumi.get(self, "task_resources")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigDetailComResourceResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 disk_size: _builtins.int,
+                 disk_type: _builtins.str,
+                 instance_type: _builtins.str,
+                 mem_size: _builtins.int,
+                 root_size: _builtins.int,
+                 spec: _builtins.str,
+                 spec_name: _builtins.str,
+                 storage_type: _builtins.int):
+        """
+        :param _builtins.int cpu: Number of CPU cores.
+        :param _builtins.int disk_size: Disk size.
+        :param _builtins.str disk_type: Disk type.
+        :param _builtins.str instance_type: Instance type.
+        :param _builtins.int mem_size: Memory size.
+        :param _builtins.int root_size: System disk size.
+        :param _builtins.str spec: Specification.
+        :param _builtins.str spec_name: Specification name.
+        :param _builtins.int storage_type: Disk type.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "disk_size", disk_size)
+        pulumi.set(__self__, "disk_type", disk_type)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "mem_size", mem_size)
+        pulumi.set(__self__, "root_size", root_size)
+        pulumi.set(__self__, "spec", spec)
+        pulumi.set(__self__, "spec_name", spec_name)
+        pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        Number of CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="diskSize")
+    def disk_size(self) -> _builtins.int:
+        """
+        Disk size.
+        """
+        return pulumi.get(self, "disk_size")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> _builtins.str:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        Instance type.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="memSize")
+    def mem_size(self) -> _builtins.int:
+        """
+        Memory size.
+        """
+        return pulumi.get(self, "mem_size")
+
+    @_builtins.property
+    @pulumi.getter(name="rootSize")
+    def root_size(self) -> _builtins.int:
+        """
+        System disk size.
+        """
+        return pulumi.get(self, "root_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Specification.
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter(name="specName")
+    def spec_name(self) -> _builtins.str:
+        """
+        Specification name.
+        """
+        return pulumi.get(self, "spec_name")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.int:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigDetailCoreResourceResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 disk_size: _builtins.int,
+                 disk_type: _builtins.str,
+                 instance_type: _builtins.str,
+                 mem_size: _builtins.int,
+                 root_size: _builtins.int,
+                 spec: _builtins.str,
+                 spec_name: _builtins.str,
+                 storage_type: _builtins.int):
+        """
+        :param _builtins.int cpu: Number of CPU cores.
+        :param _builtins.int disk_size: Disk size.
+        :param _builtins.str disk_type: Disk type.
+        :param _builtins.str instance_type: Instance type.
+        :param _builtins.int mem_size: Memory size.
+        :param _builtins.int root_size: System disk size.
+        :param _builtins.str spec: Specification.
+        :param _builtins.str spec_name: Specification name.
+        :param _builtins.int storage_type: Disk type.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "disk_size", disk_size)
+        pulumi.set(__self__, "disk_type", disk_type)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "mem_size", mem_size)
+        pulumi.set(__self__, "root_size", root_size)
+        pulumi.set(__self__, "spec", spec)
+        pulumi.set(__self__, "spec_name", spec_name)
+        pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        Number of CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="diskSize")
+    def disk_size(self) -> _builtins.int:
+        """
+        Disk size.
+        """
+        return pulumi.get(self, "disk_size")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> _builtins.str:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        Instance type.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="memSize")
+    def mem_size(self) -> _builtins.int:
+        """
+        Memory size.
+        """
+        return pulumi.get(self, "mem_size")
+
+    @_builtins.property
+    @pulumi.getter(name="rootSize")
+    def root_size(self) -> _builtins.int:
+        """
+        System disk size.
+        """
+        return pulumi.get(self, "root_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Specification.
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter(name="specName")
+    def spec_name(self) -> _builtins.str:
+        """
+        Specification name.
+        """
+        return pulumi.get(self, "spec_name")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.int:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigDetailMasterResourceResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 disk_size: _builtins.int,
+                 disk_type: _builtins.str,
+                 instance_type: _builtins.str,
+                 mem_size: _builtins.int,
+                 root_size: _builtins.int,
+                 spec: _builtins.str,
+                 spec_name: _builtins.str,
+                 storage_type: _builtins.int):
+        """
+        :param _builtins.int cpu: Number of CPU cores.
+        :param _builtins.int disk_size: Disk size.
+        :param _builtins.str disk_type: Disk type.
+        :param _builtins.str instance_type: Instance type.
+        :param _builtins.int mem_size: Memory size.
+        :param _builtins.int root_size: System disk size.
+        :param _builtins.str spec: Specification.
+        :param _builtins.str spec_name: Specification name.
+        :param _builtins.int storage_type: Disk type.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "disk_size", disk_size)
+        pulumi.set(__self__, "disk_type", disk_type)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "mem_size", mem_size)
+        pulumi.set(__self__, "root_size", root_size)
+        pulumi.set(__self__, "spec", spec)
+        pulumi.set(__self__, "spec_name", spec_name)
+        pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        Number of CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="diskSize")
+    def disk_size(self) -> _builtins.int:
+        """
+        Disk size.
+        """
+        return pulumi.get(self, "disk_size")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> _builtins.str:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        Instance type.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="memSize")
+    def mem_size(self) -> _builtins.int:
+        """
+        Memory size.
+        """
+        return pulumi.get(self, "mem_size")
+
+    @_builtins.property
+    @pulumi.getter(name="rootSize")
+    def root_size(self) -> _builtins.int:
+        """
+        System disk size.
+        """
+        return pulumi.get(self, "root_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Specification.
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter(name="specName")
+    def spec_name(self) -> _builtins.str:
+        """
+        Specification name.
+        """
+        return pulumi.get(self, "spec_name")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.int:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigDetailTaskResourceResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 disk_size: _builtins.int,
+                 disk_type: _builtins.str,
+                 instance_type: _builtins.str,
+                 mem_size: _builtins.int,
+                 root_size: _builtins.int,
+                 spec: _builtins.str,
+                 spec_name: _builtins.str,
+                 storage_type: _builtins.int):
+        """
+        :param _builtins.int cpu: Number of CPU cores.
+        :param _builtins.int disk_size: Disk size.
+        :param _builtins.str disk_type: Disk type.
+        :param _builtins.str instance_type: Instance type.
+        :param _builtins.int mem_size: Memory size.
+        :param _builtins.int root_size: System disk size.
+        :param _builtins.str spec: Specification.
+        :param _builtins.str spec_name: Specification name.
+        :param _builtins.int storage_type: Disk type.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "disk_size", disk_size)
+        pulumi.set(__self__, "disk_type", disk_type)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "mem_size", mem_size)
+        pulumi.set(__self__, "root_size", root_size)
+        pulumi.set(__self__, "spec", spec)
+        pulumi.set(__self__, "spec_name", spec_name)
+        pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        Number of CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="diskSize")
+    def disk_size(self) -> _builtins.int:
+        """
+        Disk size.
+        """
+        return pulumi.get(self, "disk_size")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> _builtins.str:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        Instance type.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="memSize")
+    def mem_size(self) -> _builtins.int:
+        """
+        Memory size.
+        """
+        return pulumi.get(self, "mem_size")
+
+    @_builtins.property
+    @pulumi.getter(name="rootSize")
+    def root_size(self) -> _builtins.int:
+        """
+        System disk size.
+        """
+        return pulumi.get(self, "root_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Specification.
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter(name="specName")
+    def spec_name(self) -> _builtins.str:
+        """
+        Specification name.
+        """
+        return pulumi.get(self, "spec_name")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.int:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigMasterResourceResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 disk_size: _builtins.int,
+                 disk_type: _builtins.str,
+                 instance_type: _builtins.str,
+                 mem_size: _builtins.int,
+                 root_size: _builtins.int,
+                 spec: _builtins.str,
+                 spec_name: _builtins.str,
+                 storage_type: _builtins.int):
+        """
+        :param _builtins.int cpu: Number of CPU cores.
+        :param _builtins.int disk_size: Disk size.
+        :param _builtins.str disk_type: Disk type.
+        :param _builtins.str instance_type: Instance type.
+        :param _builtins.int mem_size: Memory size.
+        :param _builtins.int root_size: System disk size.
+        :param _builtins.str spec: Specification.
+        :param _builtins.str spec_name: Specification name.
+        :param _builtins.int storage_type: Disk type.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "disk_size", disk_size)
+        pulumi.set(__self__, "disk_type", disk_type)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "mem_size", mem_size)
+        pulumi.set(__self__, "root_size", root_size)
+        pulumi.set(__self__, "spec", spec)
+        pulumi.set(__self__, "spec_name", spec_name)
+        pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        Number of CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="diskSize")
+    def disk_size(self) -> _builtins.int:
+        """
+        Disk size.
+        """
+        return pulumi.get(self, "disk_size")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> _builtins.str:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        Instance type.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="memSize")
+    def mem_size(self) -> _builtins.int:
+        """
+        Memory size.
+        """
+        return pulumi.get(self, "mem_size")
+
+    @_builtins.property
+    @pulumi.getter(name="rootSize")
+    def root_size(self) -> _builtins.int:
+        """
+        System disk size.
+        """
+        return pulumi.get(self, "root_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Specification.
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter(name="specName")
+    def spec_name(self) -> _builtins.str:
+        """
+        Specification name.
+        """
+        return pulumi.get(self, "spec_name")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.int:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterConfigTaskResourceResult(dict):
+    def __init__(__self__, *,
+                 cpu: _builtins.int,
+                 disk_size: _builtins.int,
+                 disk_type: _builtins.str,
+                 instance_type: _builtins.str,
+                 mem_size: _builtins.int,
+                 root_size: _builtins.int,
+                 spec: _builtins.str,
+                 spec_name: _builtins.str,
+                 storage_type: _builtins.int):
+        """
+        :param _builtins.int cpu: Number of CPU cores.
+        :param _builtins.int disk_size: Disk size.
+        :param _builtins.str disk_type: Disk type.
+        :param _builtins.str instance_type: Instance type.
+        :param _builtins.int mem_size: Memory size.
+        :param _builtins.int root_size: System disk size.
+        :param _builtins.str spec: Specification.
+        :param _builtins.str spec_name: Specification name.
+        :param _builtins.int storage_type: Disk type.
+        """
+        pulumi.set(__self__, "cpu", cpu)
+        pulumi.set(__self__, "disk_size", disk_size)
+        pulumi.set(__self__, "disk_type", disk_type)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "mem_size", mem_size)
+        pulumi.set(__self__, "root_size", root_size)
+        pulumi.set(__self__, "spec", spec)
+        pulumi.set(__self__, "spec_name", spec_name)
+        pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> _builtins.int:
+        """
+        Number of CPU cores.
+        """
+        return pulumi.get(self, "cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="diskSize")
+    def disk_size(self) -> _builtins.int:
+        """
+        Disk size.
+        """
+        return pulumi.get(self, "disk_size")
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> _builtins.str:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        Instance type.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="memSize")
+    def mem_size(self) -> _builtins.int:
+        """
+        Memory size.
+        """
+        return pulumi.get(self, "mem_size")
+
+    @_builtins.property
+    @pulumi.getter(name="rootSize")
+    def root_size(self) -> _builtins.int:
+        """
+        System disk size.
+        """
+        return pulumi.get(self, "root_size")
+
+    @_builtins.property
+    @pulumi.getter
+    def spec(self) -> _builtins.str:
+        """
+        Specification.
+        """
+        return pulumi.get(self, "spec")
+
+    @_builtins.property
+    @pulumi.getter(name="specName")
+    def spec_name(self) -> _builtins.str:
+        """
+        Specification name.
+        """
+        return pulumi.get(self, "spec_name")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.int:
+        """
+        Disk type.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterMetaDbGroupInfoResult(dict):
+    def __init__(__self__, *,
+                 components: Sequence[_builtins.str],
+                 default_meta_version: _builtins.str,
+                 link_instance_id: _builtins.str,
+                 meta_data_jdbc_url: _builtins.str,
+                 meta_data_pass: _builtins.str,
+                 meta_data_user: _builtins.str,
+                 meta_type: _builtins.str,
+                 unify_meta_instance_id: _builtins.str):
+        """
+        :param Sequence[_builtins.str] components: Components using the MetaDB.
+        :param _builtins.str default_meta_version: MetaDB version.
+        :param _builtins.str link_instance_id: CDB instance ID.
+        :param _builtins.str meta_data_jdbc_url: JDBC connection of the custom MetaDB.
+        :param _builtins.str meta_data_pass: Password of the custom MetaDB.
+        :param _builtins.str meta_data_user: Username of the custom MetaDB.
+        :param _builtins.str meta_type: Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.
+        :param _builtins.str unify_meta_instance_id: EMR-MetaDB instance ID.
+        """
+        pulumi.set(__self__, "components", components)
+        pulumi.set(__self__, "default_meta_version", default_meta_version)
+        pulumi.set(__self__, "link_instance_id", link_instance_id)
+        pulumi.set(__self__, "meta_data_jdbc_url", meta_data_jdbc_url)
+        pulumi.set(__self__, "meta_data_pass", meta_data_pass)
+        pulumi.set(__self__, "meta_data_user", meta_data_user)
+        pulumi.set(__self__, "meta_type", meta_type)
+        pulumi.set(__self__, "unify_meta_instance_id", unify_meta_instance_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def components(self) -> Sequence[_builtins.str]:
+        """
+        Components using the MetaDB.
+        """
+        return pulumi.get(self, "components")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultMetaVersion")
+    def default_meta_version(self) -> _builtins.str:
+        """
+        MetaDB version.
+        """
+        return pulumi.get(self, "default_meta_version")
+
+    @_builtins.property
+    @pulumi.getter(name="linkInstanceId")
+    def link_instance_id(self) -> _builtins.str:
+        """
+        CDB instance ID.
+        """
+        return pulumi.get(self, "link_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="metaDataJdbcUrl")
+    def meta_data_jdbc_url(self) -> _builtins.str:
+        """
+        JDBC connection of the custom MetaDB.
+        """
+        return pulumi.get(self, "meta_data_jdbc_url")
+
+    @_builtins.property
+    @pulumi.getter(name="metaDataPass")
+    def meta_data_pass(self) -> _builtins.str:
+        """
+        Password of the custom MetaDB.
+        """
+        return pulumi.get(self, "meta_data_pass")
+
+    @_builtins.property
+    @pulumi.getter(name="metaDataUser")
+    def meta_data_user(self) -> _builtins.str:
+        """
+        Username of the custom MetaDB.
+        """
+        return pulumi.get(self, "meta_data_user")
+
+    @_builtins.property
+    @pulumi.getter(name="metaType")
+    def meta_type(self) -> _builtins.str:
+        """
+        Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.
+        """
+        return pulumi.get(self, "meta_type")
+
+    @_builtins.property
+    @pulumi.getter(name="unifyMetaInstanceId")
+    def unify_meta_instance_id(self) -> _builtins.str:
+        """
+        EMR-MetaDB instance ID.
+        """
+        return pulumi.get(self, "unify_meta_instance_id")
+
+
+@pulumi.output_type
+class GetInstanceClusterTagResult(dict):
+    def __init__(__self__, *,
+                 tag_key: _builtins.str,
+                 tag_value: _builtins.str):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class GetInstanceClusterTopologyInfoListResult(dict):
+    def __init__(__self__, *,
+                 node_info_lists: Sequence['outputs.GetInstanceClusterTopologyInfoListNodeInfoListResult'],
+                 subnet_info_lists: Sequence['outputs.GetInstanceClusterTopologyInfoListSubnetInfoListResult'],
+                 zone: _builtins.str,
+                 zone_id: _builtins.int):
+        """
+        :param Sequence['GetInstanceClusterTopologyInfoListNodeInfoListArgs'] node_info_lists: Node information.
+        :param Sequence['GetInstanceClusterTopologyInfoListSubnetInfoListArgs'] subnet_info_lists: Subnet information.
+        :param _builtins.str zone: Zone of instance.
+        :param _builtins.int zone_id: Zone ID of instance.
+        """
+        pulumi.set(__self__, "node_info_lists", node_info_lists)
+        pulumi.set(__self__, "subnet_info_lists", subnet_info_lists)
+        pulumi.set(__self__, "zone", zone)
+        pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeInfoLists")
+    def node_info_lists(self) -> Sequence['outputs.GetInstanceClusterTopologyInfoListNodeInfoListResult']:
+        """
+        Node information.
+        """
+        return pulumi.get(self, "node_info_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetInfoLists")
+    def subnet_info_lists(self) -> Sequence['outputs.GetInstanceClusterTopologyInfoListSubnetInfoListResult']:
+        """
+        Subnet information.
+        """
+        return pulumi.get(self, "subnet_info_lists")
+
+    @_builtins.property
+    @pulumi.getter
+    def zone(self) -> _builtins.str:
+        """
+        Zone of instance.
+        """
+        return pulumi.get(self, "zone")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> _builtins.int:
+        """
+        Zone ID of instance.
+        """
+        return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetInstanceClusterTopologyInfoListNodeInfoListResult(dict):
+    def __init__(__self__, *,
+                 node_size: _builtins.int,
+                 node_type: _builtins.str):
+        """
+        :param _builtins.int node_size: Number of nodes.
+        :param _builtins.str node_type: Node type: Master, Core, Task, Router, Common.
+        """
+        pulumi.set(__self__, "node_size", node_size)
+        pulumi.set(__self__, "node_type", node_type)
+
+    @_builtins.property
+    @pulumi.getter(name="nodeSize")
+    def node_size(self) -> _builtins.int:
+        """
+        Number of nodes.
+        """
+        return pulumi.get(self, "node_size")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeType")
+    def node_type(self) -> _builtins.str:
+        """
+        Node type: Master, Core, Task, Router, Common.
+        """
+        return pulumi.get(self, "node_type")
+
+
+@pulumi.output_type
+class GetInstanceClusterTopologyInfoListSubnetInfoListResult(dict):
+    def __init__(__self__, *,
+                 subnet_id: _builtins.str,
+                 subnet_name: _builtins.str):
+        """
+        :param _builtins.str subnet_id: Subnet ID.
+        :param _builtins.str subnet_name: Subnet name.
+        """
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "subnet_name", subnet_name)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        Subnet ID.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetName")
+    def subnet_name(self) -> _builtins.str:
+        """
+        Subnet name.
+        """
+        return pulumi.get(self, "subnet_name")
 
 
 @pulumi.output_type

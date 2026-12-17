@@ -9,6 +9,45 @@ import * as utilities from "../utilities";
 /**
  * Provides a resource to create a antiddos packet filter config
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const packetFilterConfig = new tencentcloud.antiddos.PacketFilterConfig("packet_filter_config", {
+ *     instanceId: "bgp-00000ry7",
+ *     packetFilterConfig: {
+ *         action: "drop",
+ *         depth: 1,
+ *         dportStart: 80,
+ *         dportEnd: 80,
+ *         isNot: 0,
+ *         matchBegin: "begin_l5",
+ *         matchType: "pcre",
+ *         offset: 1,
+ *         pktlenMin: 1400,
+ *         pktlenMax: 1400,
+ *         protocol: "all",
+ *         sportStart: 8080,
+ *         sportEnd: 8080,
+ *         str: "a",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [CreatePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61378)
+ *   - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+ * * Read: [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+ * * Delete:
+ *   - [DeletePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61370)
+ *   - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+ *
  * ## Import
  *
  * antiddos packetFilterConfig can be imported using the id, e.g.

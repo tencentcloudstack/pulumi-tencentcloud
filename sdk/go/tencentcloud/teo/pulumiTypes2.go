@@ -40036,7 +40036,7 @@ type SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitR
 	Action *string `pulumi:"action"`
 	// Rule conditions. Output-only.
 	Conditions []SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitRuleCondition `pulumi:"conditions"`
-	// Rule description. Output-only.
+	// Rule description.
 	Description *string `pulumi:"description"`
 	// Rule ID. Output-only.
 	RuleId *int `pulumi:"ruleId"`
@@ -40060,7 +40060,7 @@ type SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitR
 	Action pulumi.StringPtrInput `pulumi:"action"`
 	// Rule conditions. Output-only.
 	Conditions SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitRuleConditionArrayInput `pulumi:"conditions"`
-	// Rule description. Output-only.
+	// Rule description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
 	// Rule ID. Output-only.
 	RuleId pulumi.IntPtrInput `pulumi:"ruleId"`
@@ -40133,7 +40133,7 @@ func (o SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLim
 	}).(SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitRuleConditionArrayOutput)
 }
 
-// Rule description. Output-only.
+// Rule description.
 func (o SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitRuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitRule) *string {
 		return v.Description
@@ -44981,6 +44981,8 @@ type SecurityPolicyConfigSecurityPolicy struct {
 	ManagedRules *SecurityPolicyConfigSecurityPolicyManagedRules `pulumi:"managedRules"`
 	// Rate limiting rule configuration.
 	RateLimitingRules *SecurityPolicyConfigSecurityPolicyRateLimitingRules `pulumi:"rateLimitingRules"`
+	// Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+	SecurityHeadersToOrigin *SecurityPolicyConfigSecurityPolicySecurityHeadersToOrigin `pulumi:"securityHeadersToOrigin"`
 }
 
 // SecurityPolicyConfigSecurityPolicyInput is an input type that accepts SecurityPolicyConfigSecurityPolicyArgs and SecurityPolicyConfigSecurityPolicyOutput values.
@@ -45011,6 +45013,8 @@ type SecurityPolicyConfigSecurityPolicyArgs struct {
 	ManagedRules SecurityPolicyConfigSecurityPolicyManagedRulesPtrInput `pulumi:"managedRules"`
 	// Rate limiting rule configuration.
 	RateLimitingRules SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrInput `pulumi:"rateLimitingRules"`
+	// Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+	SecurityHeadersToOrigin SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginPtrInput `pulumi:"securityHeadersToOrigin"`
 }
 
 func (SecurityPolicyConfigSecurityPolicyArgs) ElementType() reflect.Type {
@@ -45146,6 +45150,13 @@ func (o SecurityPolicyConfigSecurityPolicyOutput) RateLimitingRules() SecurityPo
 	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput)
 }
 
+// Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+func (o SecurityPolicyConfigSecurityPolicyOutput) SecurityHeadersToOrigin() SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicy) *SecurityPolicyConfigSecurityPolicySecurityHeadersToOrigin {
+		return v.SecurityHeadersToOrigin
+	}).(SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginPtrOutput)
+}
+
 type SecurityPolicyConfigSecurityPolicyPtrOutput struct{ *pulumi.OutputState }
 
 func (SecurityPolicyConfigSecurityPolicyPtrOutput) ElementType() reflect.Type {
@@ -45248,6 +45259,16 @@ func (o SecurityPolicyConfigSecurityPolicyPtrOutput) RateLimitingRules() Securit
 		}
 		return v.RateLimitingRules
 	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput)
+}
+
+// Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+func (o SecurityPolicyConfigSecurityPolicyPtrOutput) SecurityHeadersToOrigin() SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicy) *SecurityPolicyConfigSecurityPolicySecurityHeadersToOrigin {
+		if v == nil {
+			return nil
+		}
+		return v.SecurityHeadersToOrigin
+	}).(SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginPtrOutput)
 }
 
 type SecurityPolicyConfigSecurityPolicyBotManagement struct {
@@ -67639,6 +67660,8 @@ func (o SecurityPolicyConfigSecurityPolicyBotManagementBrowserImpersonationDetec
 }
 
 type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRule struct {
+	// Account protection configuration.
+	AccountProtectionSettings *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings `pulumi:"accountProtectionSettings"`
 	// Client authentication method ID.
 	AttesterId *string `pulumi:"attesterId"`
 	// Rule condition in expression syntax.
@@ -67669,6 +67692,8 @@ type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleInput i
 }
 
 type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgs struct {
+	// Account protection configuration.
+	AccountProtectionSettings SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrInput `pulumi:"accountProtectionSettings"`
 	// Client authentication method ID.
 	AttesterId pulumi.StringPtrInput `pulumi:"attesterId"`
 	// Rule condition in expression syntax.
@@ -67738,6 +67763,13 @@ func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleOutp
 	return o
 }
 
+// Account protection configuration.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleOutput) AccountProtectionSettings() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRule) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings {
+		return v.AccountProtectionSettings
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput)
+}
+
 // Client authentication method ID.
 func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleOutput) AttesterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRule) *string {
@@ -67804,6 +67836,2304 @@ func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArra
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRule {
 		return vs[0].([]SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRule)[vs[1].(int)]
 	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings struct {
+	// Whether the account protection feature is enabled. Valid values: `on`, `off`. Defaults to `off`.
+	Enabled *string `pulumi:"enabled"`
+	// The request purpose, used to identify the business operation scenario of the request, e.g. `ACCOUNT.LOGIN`, `ACCOUNT.REGISTER`, `PAYMENT.MAKE_PAYMENT`.
+	RequestPurpose *string `pulumi:"requestPurpose"`
+	// The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. `http.request.cookies["key"]`, `http.request.headers["key"]`, `http.request.uri.args["key"]`.
+	UserIdSource *string `pulumi:"userIdSource"`
+	// User risk level configuration.
+	UserRiskProfile *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile `pulumi:"userRiskProfile"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs struct {
+	// Whether the account protection feature is enabled. Valid values: `on`, `off`. Defaults to `off`.
+	Enabled pulumi.StringPtrInput `pulumi:"enabled"`
+	// The request purpose, used to identify the business operation scenario of the request, e.g. `ACCOUNT.LOGIN`, `ACCOUNT.REGISTER`, `PAYMENT.MAKE_PAYMENT`.
+	RequestPurpose pulumi.StringPtrInput `pulumi:"requestPurpose"`
+	// The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. `http.request.cookies["key"]`, `http.request.headers["key"]`, `http.request.uri.args["key"]`.
+	UserIdSource pulumi.StringPtrInput `pulumi:"userIdSource"`
+	// User risk level configuration.
+	UserRiskProfile SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrInput `pulumi:"userRiskProfile"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput)
+}
+
+// Whether the account protection feature is enabled. Valid values: `on`, `off`. Defaults to `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput) Enabled() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) *string {
+		return v.Enabled
+	}).(pulumi.StringPtrOutput)
+}
+
+// The request purpose, used to identify the business operation scenario of the request, e.g. `ACCOUNT.LOGIN`, `ACCOUNT.REGISTER`, `PAYMENT.MAKE_PAYMENT`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput) RequestPurpose() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) *string {
+		return v.RequestPurpose
+	}).(pulumi.StringPtrOutput)
+}
+
+// The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. `http.request.cookies["key"]`, `http.request.headers["key"]`, `http.request.uri.args["key"]`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput) UserIdSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) *string {
+		return v.UserIdSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// User risk level configuration.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput) UserRiskProfile() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile {
+		return v.UserRiskProfile
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput)
+}
+
+// Whether the account protection feature is enabled. Valid values: `on`, `off`. Defaults to `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput) Enabled() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.StringPtrOutput)
+}
+
+// The request purpose, used to identify the business operation scenario of the request, e.g. `ACCOUNT.LOGIN`, `ACCOUNT.REGISTER`, `PAYMENT.MAKE_PAYMENT`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput) RequestPurpose() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RequestPurpose
+	}).(pulumi.StringPtrOutput)
+}
+
+// The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. `http.request.cookies["key"]`, `http.request.headers["key"]`, `http.request.uri.args["key"]`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput) UserIdSource() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.UserIdSource
+	}).(pulumi.StringPtrOutput)
+}
+
+// User risk level configuration.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput) UserRiskProfile() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile {
+		if v == nil {
+			return nil
+		}
+		return v.UserRiskProfile
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile struct {
+	// The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.
+	HighRiskMinScore *int `pulumi:"highRiskMinScore"`
+	// The handling action for high-risk requests. Defaults to `Monitor`.
+	HighRiskRequestAction *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction `pulumi:"highRiskRequestAction"`
+	// The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.
+	MediumRiskMinScore *int `pulumi:"mediumRiskMinScore"`
+	// The handling action for medium-risk requests. Defaults to `Monitor`.
+	MediumRiskRequestAction *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction `pulumi:"mediumRiskRequestAction"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs struct {
+	// The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.
+	HighRiskMinScore pulumi.IntPtrInput `pulumi:"highRiskMinScore"`
+	// The handling action for high-risk requests. Defaults to `Monitor`.
+	HighRiskRequestAction SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrInput `pulumi:"highRiskRequestAction"`
+	// The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.
+	MediumRiskMinScore pulumi.IntPtrInput `pulumi:"mediumRiskMinScore"`
+	// The handling action for medium-risk requests. Defaults to `Monitor`.
+	MediumRiskRequestAction SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrInput `pulumi:"mediumRiskRequestAction"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput)
+}
+
+// The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput) HighRiskMinScore() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) *int {
+		return v.HighRiskMinScore
+	}).(pulumi.IntPtrOutput)
+}
+
+// The handling action for high-risk requests. Defaults to `Monitor`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput) HighRiskRequestAction() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction {
+		return v.HighRiskRequestAction
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput)
+}
+
+// The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput) MediumRiskMinScore() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) *int {
+		return v.MediumRiskMinScore
+	}).(pulumi.IntPtrOutput)
+}
+
+// The handling action for medium-risk requests. Defaults to `Monitor`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput) MediumRiskRequestAction() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction {
+		return v.MediumRiskRequestAction
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput)
+}
+
+// The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput) HighRiskMinScore() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) *int {
+		if v == nil {
+			return nil
+		}
+		return v.HighRiskMinScore
+	}).(pulumi.IntPtrOutput)
+}
+
+// The handling action for high-risk requests. Defaults to `Monitor`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput) HighRiskRequestAction() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction {
+		if v == nil {
+			return nil
+		}
+		return v.HighRiskRequestAction
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput)
+}
+
+// The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput) MediumRiskMinScore() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MediumRiskMinScore
+	}).(pulumi.IntPtrOutput)
+}
+
+// The handling action for medium-risk requests. Defaults to `Monitor`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput) MediumRiskRequestAction() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction {
+		if v == nil {
+			return nil
+		}
+		return v.MediumRiskRequestAction
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction struct {
+	// Additional parameters when Name is Allow.
+	AllowActionParameters *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters `pulumi:"allowActionParameters"`
+	// Additional parameters when Name is Challenge.
+	ChallengeActionParameters *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters `pulumi:"challengeActionParameters"`
+	// Additional parameters when Name is Deny.
+	DenyActionParameters *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters `pulumi:"denyActionParameters"`
+	// Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+	Name *string `pulumi:"name"`
+	// Additional parameters when Name is Redirect.
+	RedirectActionParameters *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters `pulumi:"redirectActionParameters"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs struct {
+	// Additional parameters when Name is Allow.
+	AllowActionParameters SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrInput `pulumi:"allowActionParameters"`
+	// Additional parameters when Name is Challenge.
+	ChallengeActionParameters SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrInput `pulumi:"challengeActionParameters"`
+	// Additional parameters when Name is Deny.
+	DenyActionParameters SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrInput `pulumi:"denyActionParameters"`
+	// Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Additional parameters when Name is Redirect.
+	RedirectActionParameters SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrInput `pulumi:"redirectActionParameters"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput)
+}
+
+// Additional parameters when Name is Allow.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) AllowActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters {
+		return v.AllowActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput)
+}
+
+// Additional parameters when Name is Challenge.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) ChallengeActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters {
+		return v.ChallengeActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput)
+}
+
+// Additional parameters when Name is Deny.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) DenyActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters {
+		return v.DenyActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput)
+}
+
+// Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional parameters when Name is Redirect.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput) RedirectActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters {
+		return v.RedirectActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput)
+}
+
+// Additional parameters when Name is Allow.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput) AllowActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters {
+		if v == nil {
+			return nil
+		}
+		return v.AllowActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput)
+}
+
+// Additional parameters when Name is Challenge.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput) ChallengeActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters {
+		if v == nil {
+			return nil
+		}
+		return v.ChallengeActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput)
+}
+
+// Additional parameters when Name is Deny.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput) DenyActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters {
+		if v == nil {
+			return nil
+		}
+		return v.DenyActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput)
+}
+
+// Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional parameters when Name is Redirect.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput) RedirectActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters {
+		if v == nil {
+			return nil
+		}
+		return v.RedirectActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters struct {
+	// Maximum delay response time. Supported unit: seconds, range 5-10.
+	MaxDelayTime *string `pulumi:"maxDelayTime"`
+	// Minimum delay response time. Supported unit: seconds, range 0-5.
+	MinDelayTime *string `pulumi:"minDelayTime"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs struct {
+	// Maximum delay response time. Supported unit: seconds, range 5-10.
+	MaxDelayTime pulumi.StringPtrInput `pulumi:"maxDelayTime"`
+	// Minimum delay response time. Supported unit: seconds, range 0-5.
+	MinDelayTime pulumi.StringPtrInput `pulumi:"minDelayTime"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput)
+}
+
+// Maximum delay response time. Supported unit: seconds, range 5-10.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput) MaxDelayTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters) *string {
+		return v.MaxDelayTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Minimum delay response time. Supported unit: seconds, range 0-5.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput) MinDelayTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters) *string {
+		return v.MinDelayTime
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput)
+}
+
+// Maximum delay response time. Supported unit: seconds, range 5-10.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput) MaxDelayTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MaxDelayTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Minimum delay response time. Supported unit: seconds, range 0-5.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput) MinDelayTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MinDelayTime
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters struct {
+	// Client authentication method ID.
+	AttesterId *string `pulumi:"attesterId"`
+	// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+	ChallengeOption string `pulumi:"challengeOption"`
+	// The time interval for repeating the challenge.
+	Interval *string `pulumi:"interval"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs struct {
+	// Client authentication method ID.
+	AttesterId pulumi.StringPtrInput `pulumi:"attesterId"`
+	// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+	ChallengeOption pulumi.StringInput `pulumi:"challengeOption"`
+	// The time interval for repeating the challenge.
+	Interval pulumi.StringPtrInput `pulumi:"interval"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput)
+}
+
+// Client authentication method ID.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput) AttesterId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters) *string {
+		return v.AttesterId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput) ChallengeOption() pulumi.StringOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters) string {
+		return v.ChallengeOption
+	}).(pulumi.StringOutput)
+}
+
+// The time interval for repeating the challenge.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput) Interval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters) *string {
+		return v.Interval
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput)
+}
+
+// Client authentication method ID.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput) AttesterId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AttesterId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput) ChallengeOption() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ChallengeOption
+	}).(pulumi.StringPtrOutput)
+}
+
+// The time interval for repeating the challenge.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput) Interval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Interval
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters struct {
+	// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+	BlockIp *string `pulumi:"blockIp"`
+	// IP blocking duration when BlockIP is on.
+	BlockIpDuration *string `pulumi:"blockIpDuration"`
+	// The PageId of the custom page.
+	ErrorPageId *string `pulumi:"errorPageId"`
+	// Customize the status code of the page.
+	ResponseCode *string `pulumi:"responseCode"`
+	// Whether to use custom pages. Valid values: `on`, `off`.
+	ReturnCustomPage *string `pulumi:"returnCustomPage"`
+	// Whether to ignore the request source suspension. Valid values: `on`, `off`.
+	Stall *string `pulumi:"stall"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs struct {
+	// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+	BlockIp pulumi.StringPtrInput `pulumi:"blockIp"`
+	// IP blocking duration when BlockIP is on.
+	BlockIpDuration pulumi.StringPtrInput `pulumi:"blockIpDuration"`
+	// The PageId of the custom page.
+	ErrorPageId pulumi.StringPtrInput `pulumi:"errorPageId"`
+	// Customize the status code of the page.
+	ResponseCode pulumi.StringPtrInput `pulumi:"responseCode"`
+	// Whether to use custom pages. Valid values: `on`, `off`.
+	ReturnCustomPage pulumi.StringPtrInput `pulumi:"returnCustomPage"`
+	// Whether to ignore the request source suspension. Valid values: `on`, `off`.
+	Stall pulumi.StringPtrInput `pulumi:"stall"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput)
+}
+
+// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) BlockIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		return v.BlockIp
+	}).(pulumi.StringPtrOutput)
+}
+
+// IP blocking duration when BlockIP is on.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) BlockIpDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		return v.BlockIpDuration
+	}).(pulumi.StringPtrOutput)
+}
+
+// The PageId of the custom page.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) ErrorPageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		return v.ErrorPageId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Customize the status code of the page.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) ResponseCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		return v.ResponseCode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to use custom pages. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) ReturnCustomPage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		return v.ReturnCustomPage
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to ignore the request source suspension. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput) Stall() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		return v.Stall
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput)
+}
+
+// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) BlockIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BlockIp
+	}).(pulumi.StringPtrOutput)
+}
+
+// IP blocking duration when BlockIP is on.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) BlockIpDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BlockIpDuration
+	}).(pulumi.StringPtrOutput)
+}
+
+// The PageId of the custom page.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) ErrorPageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ErrorPageId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Customize the status code of the page.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) ResponseCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ResponseCode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to use custom pages. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) ReturnCustomPage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ReturnCustomPage
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to ignore the request source suspension. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput) Stall() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Stall
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters struct {
+	// The URL to redirect.
+	Url string `pulumi:"url"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs struct {
+	// The URL to redirect.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput)
+}
+
+// The URL to redirect.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters) string {
+		return v.Url
+	}).(pulumi.StringOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput)
+}
+
+// The URL to redirect.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Url
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction struct {
+	// Additional parameters when Name is Allow.
+	AllowActionParameters *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters `pulumi:"allowActionParameters"`
+	// Additional parameters when Name is Challenge.
+	ChallengeActionParameters *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters `pulumi:"challengeActionParameters"`
+	// Additional parameters when Name is Deny.
+	DenyActionParameters *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters `pulumi:"denyActionParameters"`
+	// Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+	Name *string `pulumi:"name"`
+	// Additional parameters when Name is Redirect.
+	RedirectActionParameters *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters `pulumi:"redirectActionParameters"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs struct {
+	// Additional parameters when Name is Allow.
+	AllowActionParameters SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrInput `pulumi:"allowActionParameters"`
+	// Additional parameters when Name is Challenge.
+	ChallengeActionParameters SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrInput `pulumi:"challengeActionParameters"`
+	// Additional parameters when Name is Deny.
+	DenyActionParameters SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrInput `pulumi:"denyActionParameters"`
+	// Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Additional parameters when Name is Redirect.
+	RedirectActionParameters SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrInput `pulumi:"redirectActionParameters"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput)
+}
+
+// Additional parameters when Name is Allow.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) AllowActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters {
+		return v.AllowActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput)
+}
+
+// Additional parameters when Name is Challenge.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) ChallengeActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters {
+		return v.ChallengeActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput)
+}
+
+// Additional parameters when Name is Deny.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) DenyActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters {
+		return v.DenyActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput)
+}
+
+// Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *string {
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional parameters when Name is Redirect.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput) RedirectActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters {
+		return v.RedirectActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput)
+}
+
+// Additional parameters when Name is Allow.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput) AllowActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters {
+		if v == nil {
+			return nil
+		}
+		return v.AllowActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput)
+}
+
+// Additional parameters when Name is Challenge.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput) ChallengeActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters {
+		if v == nil {
+			return nil
+		}
+		return v.ChallengeActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput)
+}
+
+// Additional parameters when Name is Deny.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput) DenyActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters {
+		if v == nil {
+			return nil
+		}
+		return v.DenyActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput)
+}
+
+// Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Additional parameters when Name is Redirect.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput) RedirectActionParameters() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters {
+		if v == nil {
+			return nil
+		}
+		return v.RedirectActionParameters
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters struct {
+	// Maximum delay response time. Supported unit: seconds, range 5-10.
+	MaxDelayTime *string `pulumi:"maxDelayTime"`
+	// Minimum delay response time. Supported unit: seconds, range 0-5.
+	MinDelayTime *string `pulumi:"minDelayTime"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs struct {
+	// Maximum delay response time. Supported unit: seconds, range 5-10.
+	MaxDelayTime pulumi.StringPtrInput `pulumi:"maxDelayTime"`
+	// Minimum delay response time. Supported unit: seconds, range 0-5.
+	MinDelayTime pulumi.StringPtrInput `pulumi:"minDelayTime"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput)
+}
+
+// Maximum delay response time. Supported unit: seconds, range 5-10.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput) MaxDelayTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters) *string {
+		return v.MaxDelayTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Minimum delay response time. Supported unit: seconds, range 0-5.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput) MinDelayTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters) *string {
+		return v.MinDelayTime
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput)
+}
+
+// Maximum delay response time. Supported unit: seconds, range 5-10.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput) MaxDelayTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MaxDelayTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Minimum delay response time. Supported unit: seconds, range 0-5.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput) MinDelayTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MinDelayTime
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters struct {
+	// Client authentication method ID.
+	AttesterId *string `pulumi:"attesterId"`
+	// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+	ChallengeOption string `pulumi:"challengeOption"`
+	// The time interval for repeating the challenge.
+	Interval *string `pulumi:"interval"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs struct {
+	// Client authentication method ID.
+	AttesterId pulumi.StringPtrInput `pulumi:"attesterId"`
+	// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+	ChallengeOption pulumi.StringInput `pulumi:"challengeOption"`
+	// The time interval for repeating the challenge.
+	Interval pulumi.StringPtrInput `pulumi:"interval"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput)
+}
+
+// Client authentication method ID.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput) AttesterId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters) *string {
+		return v.AttesterId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput) ChallengeOption() pulumi.StringOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters) string {
+		return v.ChallengeOption
+	}).(pulumi.StringOutput)
+}
+
+// The time interval for repeating the challenge.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput) Interval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters) *string {
+		return v.Interval
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput)
+}
+
+// Client authentication method ID.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput) AttesterId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AttesterId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput) ChallengeOption() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ChallengeOption
+	}).(pulumi.StringPtrOutput)
+}
+
+// The time interval for repeating the challenge.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput) Interval() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Interval
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters struct {
+	// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+	BlockIp *string `pulumi:"blockIp"`
+	// IP blocking duration when BlockIP is on.
+	BlockIpDuration *string `pulumi:"blockIpDuration"`
+	// The PageId of the custom page.
+	ErrorPageId *string `pulumi:"errorPageId"`
+	// Customize the status code of the page.
+	ResponseCode *string `pulumi:"responseCode"`
+	// Whether to use custom pages. Valid values: `on`, `off`.
+	ReturnCustomPage *string `pulumi:"returnCustomPage"`
+	// Whether to ignore the request source suspension. Valid values: `on`, `off`.
+	Stall *string `pulumi:"stall"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs struct {
+	// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+	BlockIp pulumi.StringPtrInput `pulumi:"blockIp"`
+	// IP blocking duration when BlockIP is on.
+	BlockIpDuration pulumi.StringPtrInput `pulumi:"blockIpDuration"`
+	// The PageId of the custom page.
+	ErrorPageId pulumi.StringPtrInput `pulumi:"errorPageId"`
+	// Customize the status code of the page.
+	ResponseCode pulumi.StringPtrInput `pulumi:"responseCode"`
+	// Whether to use custom pages. Valid values: `on`, `off`.
+	ReturnCustomPage pulumi.StringPtrInput `pulumi:"returnCustomPage"`
+	// Whether to ignore the request source suspension. Valid values: `on`, `off`.
+	Stall pulumi.StringPtrInput `pulumi:"stall"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput)
+}
+
+// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) BlockIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		return v.BlockIp
+	}).(pulumi.StringPtrOutput)
+}
+
+// IP blocking duration when BlockIP is on.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) BlockIpDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		return v.BlockIpDuration
+	}).(pulumi.StringPtrOutput)
+}
+
+// The PageId of the custom page.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) ErrorPageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		return v.ErrorPageId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Customize the status code of the page.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) ResponseCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		return v.ResponseCode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to use custom pages. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) ReturnCustomPage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		return v.ReturnCustomPage
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to ignore the request source suspension. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput) Stall() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		return v.Stall
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput)
+}
+
+// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) BlockIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BlockIp
+	}).(pulumi.StringPtrOutput)
+}
+
+// IP blocking duration when BlockIP is on.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) BlockIpDuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BlockIpDuration
+	}).(pulumi.StringPtrOutput)
+}
+
+// The PageId of the custom page.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) ErrorPageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ErrorPageId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Customize the status code of the page.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) ResponseCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ResponseCode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to use custom pages. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) ReturnCustomPage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ReturnCustomPage
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to ignore the request source suspension. Valid values: `on`, `off`.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput) Stall() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Stall
+	}).(pulumi.StringPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters struct {
+	// The URL to redirect.
+	Url string `pulumi:"url"`
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersInput` via:
+//
+//	SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs{...}
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs struct {
+	// The URL to redirect.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters)(nil)).Elem()
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput)
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx)
+}
+
+// SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs, SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtr and SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput values.
+// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrInput` via:
+//
+//	        SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs{...}
+//
+//	or:
+//
+//	        nil
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrInput interface {
+	pulumi.Input
+
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput
+	ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput
+}
+
+type securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrType SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs
+
+func SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrInput {
+	return (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrType)(v)
+}
+
+func (*securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters)(nil)).Elem()
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return i.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (i *securityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return o.ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutputWithContext(context.Background())
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters) *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters {
+		return &v
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput)
+}
+
+// The URL to redirect.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters) string {
+		return v.Url
+	}).(pulumi.StringOutput)
+}
+
+type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput struct{ *pulumi.OutputState }
+
+func (SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters)(nil)).Elem()
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput {
+	return o
+}
+
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters) SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters {
+		if v != nil {
+			return *v
+		}
+		var ret SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters
+		return ret
+	}).(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput)
+}
+
+// The URL to redirect.
+func (o SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Url
+	}).(pulumi.StringPtrOutput)
 }
 
 type SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfile struct {
@@ -76837,6 +79167,8 @@ type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyContro
 	Action *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControlAction `pulumi:"action"`
 	// Whether adaptive frequency control is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
 	Enabled string `pulumi:"enabled"`
+	// Rule ID of adaptive frequency control, output only.
+	Id *string `pulumi:"id"`
 	// The restriction level of adaptive frequency control. When Enabled is on, this field is required. The values are: <li>Loose: loose; </li><li>Moderate: moderate; </li><li>Strict: strict. </li>.
 	Sensitivity *string `pulumi:"sensitivity"`
 }
@@ -76857,6 +79189,8 @@ type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyContro
 	Action SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControlActionPtrInput `pulumi:"action"`
 	// Whether adaptive frequency control is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
 	Enabled pulumi.StringInput `pulumi:"enabled"`
+	// Rule ID of adaptive frequency control, output only.
+	Id pulumi.StringPtrInput `pulumi:"id"`
 	// The restriction level of adaptive frequency control. When Enabled is on, this field is required. The values are: <li>Loose: loose; </li><li>Moderate: moderate; </li><li>Strict: strict. </li>.
 	Sensitivity pulumi.StringPtrInput `pulumi:"sensitivity"`
 }
@@ -76952,6 +79286,13 @@ func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyCon
 	}).(pulumi.StringOutput)
 }
 
+// Rule ID of adaptive frequency control, output only.
+func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControlOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControl) *string {
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
 // The restriction level of adaptive frequency control. When Enabled is on, this field is required. The values are: <li>Loose: loose; </li><li>Moderate: moderate; </li><li>Strict: strict. </li>.
 func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControlOutput) Sensitivity() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControl) *string {
@@ -77000,6 +79341,16 @@ func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyCon
 			return nil
 		}
 		return &v.Enabled
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule ID of adaptive frequency control, output only.
+func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControlPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionAdaptiveFrequencyControl) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -78165,6 +80516,8 @@ type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefense s
 	Action *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseAction `pulumi:"action"`
 	// Whether the anti-theft feature (only applicable to mainland China) is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
 	Enabled string `pulumi:"enabled"`
+	// Rule ID of traffic anti-theft protection, output only.
+	Id *string `pulumi:"id"`
 }
 
 // SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseInput is an input type that accepts SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseArgs and SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseOutput values.
@@ -78183,6 +80536,8 @@ type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseAr
 	Action SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseActionPtrInput `pulumi:"action"`
 	// Whether the anti-theft feature (only applicable to mainland China) is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
 	Enabled pulumi.StringInput `pulumi:"enabled"`
+	// Rule ID of traffic anti-theft protection, output only.
+	Id pulumi.StringPtrInput `pulumi:"id"`
 }
 
 func (SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseArgs) ElementType() reflect.Type {
@@ -78276,6 +80631,11 @@ func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefens
 	}).(pulumi.StringOutput)
 }
 
+// Rule ID of traffic anti-theft protection, output only.
+func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefense) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
 type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefensePtrOutput struct{ *pulumi.OutputState }
 
 func (SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefensePtrOutput) ElementType() reflect.Type {
@@ -78317,6 +80677,16 @@ func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefens
 			return nil
 		}
 		return &v.Enabled
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule ID of traffic anti-theft protection, output only.
+func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefensePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefense) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -79472,6 +81842,8 @@ type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFiltering struct 
 	Action *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringAction `pulumi:"action"`
 	// Whether smart client filtering is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
 	Enabled string `pulumi:"enabled"`
+	// Rule ID of intelligent client filtering, output only.
+	Id *string `pulumi:"id"`
 }
 
 // SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringInput is an input type that accepts SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringArgs and SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringOutput values.
@@ -79490,6 +81862,8 @@ type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringArgs str
 	Action SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringActionPtrInput `pulumi:"action"`
 	// Whether smart client filtering is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
 	Enabled pulumi.StringInput `pulumi:"enabled"`
+	// Rule ID of intelligent client filtering, output only.
+	Id pulumi.StringPtrInput `pulumi:"id"`
 }
 
 func (SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringArgs) ElementType() reflect.Type {
@@ -79581,6 +81955,11 @@ func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringOutpu
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFiltering) string { return v.Enabled }).(pulumi.StringOutput)
 }
 
+// Rule ID of intelligent client filtering, output only.
+func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFiltering) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
 type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringPtrOutput struct{ *pulumi.OutputState }
 
 func (SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringPtrOutput) ElementType() reflect.Type {
@@ -79622,6 +82001,16 @@ func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringPtrOu
 			return nil
 		}
 		return &v.Enabled
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule ID of intelligent client filtering, output only.
+func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFiltering) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -80777,6 +83166,8 @@ type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefense struc
 	Action *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseAction `pulumi:"action"`
 	// Whether slow attack protection is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
 	Enabled string `pulumi:"enabled"`
+	// Rule ID of slow attack protection, output only.
+	Id *string `pulumi:"id"`
 	// Specific configuration of the minimum rate threshold for text transmission. This field is required when Enabled is on.
 	MinimalRequestBodyTransferRate *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseMinimalRequestBodyTransferRate `pulumi:"minimalRequestBodyTransferRate"`
 	// Specific configuration of the text transmission timeout. When Enabled is on, this field is required.
@@ -80799,6 +83190,8 @@ type SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseArgs s
 	Action SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseActionPtrInput `pulumi:"action"`
 	// Whether slow attack protection is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
 	Enabled pulumi.StringInput `pulumi:"enabled"`
+	// Rule ID of slow attack protection, output only.
+	Id pulumi.StringPtrInput `pulumi:"id"`
 	// Specific configuration of the minimum rate threshold for text transmission. This field is required when Enabled is on.
 	MinimalRequestBodyTransferRate SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseMinimalRequestBodyTransferRatePtrInput `pulumi:"minimalRequestBodyTransferRate"`
 	// Specific configuration of the text transmission timeout. When Enabled is on, this field is required.
@@ -80894,6 +83287,11 @@ func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseOut
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefense) string { return v.Enabled }).(pulumi.StringOutput)
 }
 
+// Rule ID of slow attack protection, output only.
+func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefense) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
 // Specific configuration of the minimum rate threshold for text transmission. This field is required when Enabled is on.
 func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseOutput) MinimalRequestBodyTransferRate() SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseMinimalRequestBodyTransferRatePtrOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefense) *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseMinimalRequestBodyTransferRate {
@@ -80949,6 +83347,16 @@ func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefensePtr
 			return nil
 		}
 		return &v.Enabled
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule ID of slow attack protection, output only.
+func (o SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefensePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefense) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -82465,7 +84873,7 @@ type SecurityPolicyConfigSecurityPolicyManagedRules struct {
 	AutoUpdate *SecurityPolicyConfigSecurityPolicyManagedRulesAutoUpdate `pulumi:"autoUpdate"`
 	// Indicates whether the evaluation mode is Enabled. it is valid only when the Enabled parameter is set to on. valid values: <li>on: Enabled. all managed rules take effect in observation mode.</li> <li>off: disabled. all managed rules take effect according to the actual configuration.</li>.
 	DetectionOnly string `pulumi:"detectionOnly"`
-	// Indicates whether the managed rule is enabled. valid values: <li>on: enabled. all managed rules take effect as configured;</li> <li>off: disabled. all managed rules do not take effect.</li>.
+	// Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
 	Enabled string `pulumi:"enabled"`
 	// High-frequency scan protection configuration option. When a visitor's frequent requests hit the managed rule configured as block within a period of time, all requests from that visitor are blocked.
 	FrequentScanningProtection *SecurityPolicyConfigSecurityPolicyManagedRulesFrequentScanningProtection `pulumi:"frequentScanningProtection"`
@@ -82473,6 +84881,8 @@ type SecurityPolicyConfigSecurityPolicyManagedRules struct {
 	ManagedRuleGroups []SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroup `pulumi:"managedRuleGroups"`
 	// Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <li>on: enable. perform semantic analysis on requests before processing them;</li> <li>off: disable. process requests directly without semantic analysis.</li> <br/>default off.
 	SemanticAnalysis *string `pulumi:"semanticAnalysis"`
+	// Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+	SemanticAnalysisRules *SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRules `pulumi:"semanticAnalysisRules"`
 }
 
 // SecurityPolicyConfigSecurityPolicyManagedRulesInput is an input type that accepts SecurityPolicyConfigSecurityPolicyManagedRulesArgs and SecurityPolicyConfigSecurityPolicyManagedRulesOutput values.
@@ -82491,7 +84901,7 @@ type SecurityPolicyConfigSecurityPolicyManagedRulesArgs struct {
 	AutoUpdate SecurityPolicyConfigSecurityPolicyManagedRulesAutoUpdatePtrInput `pulumi:"autoUpdate"`
 	// Indicates whether the evaluation mode is Enabled. it is valid only when the Enabled parameter is set to on. valid values: <li>on: Enabled. all managed rules take effect in observation mode.</li> <li>off: disabled. all managed rules take effect according to the actual configuration.</li>.
 	DetectionOnly pulumi.StringInput `pulumi:"detectionOnly"`
-	// Indicates whether the managed rule is enabled. valid values: <li>on: enabled. all managed rules take effect as configured;</li> <li>off: disabled. all managed rules do not take effect.</li>.
+	// Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
 	Enabled pulumi.StringInput `pulumi:"enabled"`
 	// High-frequency scan protection configuration option. When a visitor's frequent requests hit the managed rule configured as block within a period of time, all requests from that visitor are blocked.
 	FrequentScanningProtection SecurityPolicyConfigSecurityPolicyManagedRulesFrequentScanningProtectionPtrInput `pulumi:"frequentScanningProtection"`
@@ -82499,6 +84909,8 @@ type SecurityPolicyConfigSecurityPolicyManagedRulesArgs struct {
 	ManagedRuleGroups SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupArrayInput `pulumi:"managedRuleGroups"`
 	// Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <li>on: enable. perform semantic analysis on requests before processing them;</li> <li>off: disable. process requests directly without semantic analysis.</li> <br/>default off.
 	SemanticAnalysis pulumi.StringPtrInput `pulumi:"semanticAnalysis"`
+	// Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+	SemanticAnalysisRules SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesPtrInput `pulumi:"semanticAnalysisRules"`
 }
 
 func (SecurityPolicyConfigSecurityPolicyManagedRulesArgs) ElementType() reflect.Type {
@@ -82590,7 +85002,7 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesOutput) DetectionOnly() pu
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRules) string { return v.DetectionOnly }).(pulumi.StringOutput)
 }
 
-// Indicates whether the managed rule is enabled. valid values: <li>on: enabled. all managed rules take effect as configured;</li> <li>off: disabled. all managed rules do not take effect.</li>.
+// Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
 func (o SecurityPolicyConfigSecurityPolicyManagedRulesOutput) Enabled() pulumi.StringOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRules) string { return v.Enabled }).(pulumi.StringOutput)
 }
@@ -82612,6 +85024,13 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesOutput) ManagedRuleGroups(
 // Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <li>on: enable. perform semantic analysis on requests before processing them;</li> <li>off: disable. process requests directly without semantic analysis.</li> <br/>default off.
 func (o SecurityPolicyConfigSecurityPolicyManagedRulesOutput) SemanticAnalysis() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRules) *string { return v.SemanticAnalysis }).(pulumi.StringPtrOutput)
+}
+
+// Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+func (o SecurityPolicyConfigSecurityPolicyManagedRulesOutput) SemanticAnalysisRules() SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesPtrOutput {
+	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRules) *SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRules {
+		return v.SemanticAnalysisRules
+	}).(SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesPtrOutput)
 }
 
 type SecurityPolicyConfigSecurityPolicyManagedRulesPtrOutput struct{ *pulumi.OutputState }
@@ -82658,7 +85077,7 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesPtrOutput) DetectionOnly()
 	}).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether the managed rule is enabled. valid values: <li>on: enabled. all managed rules take effect as configured;</li> <li>off: disabled. all managed rules do not take effect.</li>.
+// Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
 func (o SecurityPolicyConfigSecurityPolicyManagedRulesPtrOutput) Enabled() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyManagedRules) *string {
 		if v == nil {
@@ -82696,6 +85115,16 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesPtrOutput) SemanticAnalysi
 		}
 		return v.SemanticAnalysis
 	}).(pulumi.StringPtrOutput)
+}
+
+// Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+func (o SecurityPolicyConfigSecurityPolicyManagedRulesPtrOutput) SemanticAnalysisRules() SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesPtrOutput {
+	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyManagedRules) *SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRules {
+		if v == nil {
+			return nil
+		}
+		return v.SemanticAnalysisRules
+	}).(SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesPtrOutput)
 }
 
 type SecurityPolicyConfigSecurityPolicyManagedRulesAutoUpdate struct {
@@ -84111,7 +86540,7 @@ type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroup struct {
 	Action SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupAction `pulumi:"action"`
 	// Group name of the managed rule. if the rule group for the configuration is not specified, it will be processed based on the default configuration. refer to product documentation for the specific value of GroupId.
 	GroupId string `pulumi:"groupId"`
-	// Managed rule group information, for output only.
+	// Semantic analysis configuration information, for output only.
 	MetaDatas []SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaData `pulumi:"metaDatas"`
 	// Specific configuration of rule items under the managed rule group. the configuration is effective only when SensitivityLevel is custom.
 	RuleActions []SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleAction `pulumi:"ruleActions"`
@@ -84135,7 +86564,7 @@ type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupArgs struct {
 	Action SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupActionInput `pulumi:"action"`
 	// Group name of the managed rule. if the rule group for the configuration is not specified, it will be processed based on the default configuration. refer to product documentation for the specific value of GroupId.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// Managed rule group information, for output only.
+	// Semantic analysis configuration information, for output only.
 	MetaDatas SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataArrayInput `pulumi:"metaDatas"`
 	// Specific configuration of rule items under the managed rule group. the configuration is effective only when SensitivityLevel is custom.
 	RuleActions SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionArrayInput `pulumi:"ruleActions"`
@@ -84206,7 +86635,7 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupOutput) Gr
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroup) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// Managed rule group information, for output only.
+// Semantic analysis configuration information, for output only.
 func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupOutput) MetaDatas() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataArrayOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroup) []SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaData {
 		return v.MetaDatas
@@ -84922,15 +87351,15 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataAr
 }
 
 type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetail struct {
-	// Rule description. Output-only.
+	// Rule description.
 	Description *string `pulumi:"description"`
-	// Protection level of managed rules. valid values: <li>low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.</li> <li>medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.</li> <li>high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.</li> <li>extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.</li>.
+	// Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
 	RiskLevel *string `pulumi:"riskLevel"`
 	// Rule ID. Output-only.
 	RuleId *string `pulumi:"ruleId"`
 	// Rule ownership version.
 	RuleVersion *string `pulumi:"ruleVersion"`
-	// Rule tag. some types of rules do not have tags.
+	// Rule tag. Some types of rules do not have tags.
 	Tags []string `pulumi:"tags"`
 }
 
@@ -84946,15 +87375,15 @@ type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleD
 }
 
 type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetailArgs struct {
-	// Rule description. Output-only.
+	// Rule description.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Protection level of managed rules. valid values: <li>low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.</li> <li>medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.</li> <li>high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.</li> <li>extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.</li>.
+	// Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
 	RiskLevel pulumi.StringPtrInput `pulumi:"riskLevel"`
 	// Rule ID. Output-only.
 	RuleId pulumi.StringPtrInput `pulumi:"ruleId"`
 	// Rule ownership version.
 	RuleVersion pulumi.StringPtrInput `pulumi:"ruleVersion"`
-	// Rule tag. some types of rules do not have tags.
+	// Rule tag. Some types of rules do not have tags.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 }
 
@@ -85009,14 +87438,14 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRu
 	return o
 }
 
-// Rule description. Output-only.
+// Rule description.
 func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetailOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetail) *string {
 		return v.Description
 	}).(pulumi.StringPtrOutput)
 }
 
-// Protection level of managed rules. valid values: <li>low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.</li> <li>medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.</li> <li>high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.</li> <li>extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.</li>.
+// Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
 func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetailOutput) RiskLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetail) *string {
 		return v.RiskLevel
@@ -85037,7 +87466,7 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Rule tag. some types of rules do not have tags.
+// Rule tag. Some types of rules do not have tags.
 func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetailOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetail) []string {
 		return v.Tags
@@ -85065,9 +87494,9 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRu
 }
 
 type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleAction struct {
-	// Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <li>Deny: block and respond with an interception page;</li> <li>Monitor: observe, do not process the request and record the security event in logs;</li> <li>Disabled: Disabled, do not scan the request and skip this rule.</li>.
+	// Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
 	Action SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionAction `pulumi:"action"`
-	// Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.
+	// Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
 	RuleId string `pulumi:"ruleId"`
 }
 
@@ -85083,9 +87512,9 @@ type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionInp
 }
 
 type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionArgs struct {
-	// Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <li>Deny: block and respond with an interception page;</li> <li>Monitor: observe, do not process the request and record the security event in logs;</li> <li>Disabled: Disabled, do not scan the request and skip this rule.</li>.
+	// Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
 	Action SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionInput `pulumi:"action"`
-	// Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.
+	// Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
 	RuleId pulumi.StringInput `pulumi:"ruleId"`
 }
 
@@ -85140,14 +87569,14 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleAction
 	return o
 }
 
-// Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <li>Deny: block and respond with an interception page;</li> <li>Monitor: observe, do not process the request and record the security event in logs;</li> <li>Disabled: Disabled, do not scan the request and skip this rule.</li>.
+// Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
 func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionOutput) Action() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleAction) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionAction {
 		return v.Action
 	}).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionOutput)
 }
 
-// Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.
+// Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
 func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleAction) string {
 		return v.RuleId
@@ -85428,2211 +87857,6 @@ func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleAction
 		}
 		return &v.Duration
 	}).(pulumi.StringPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters struct {
-	// The URL to redirect.
-	Url string `pulumi:"url"`
-}
-
-// SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs and SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs{...}
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput
-	ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs struct {
-	// The URL to redirect.
-	Url pulumi.StringInput `pulumi:"url"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput)
-}
-
-func (i SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutputWithContext(ctx)
-}
-
-// SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs, SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtr and SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrInput` via:
-//
-//	        SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs{...}
-//
-//	or:
-//
-//	        nil
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput
-	ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput
-}
-
-type securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrType SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs
-
-func SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrInput {
-	return (*securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrType)(v)
-}
-
-func (*securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters)(nil)).Elem()
-}
-
-func (i *securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i *securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput {
-	return o.ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters) *SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters {
-		return &v
-	}).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput)
-}
-
-// The URL to redirect.
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput) Url() pulumi.StringOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters) string {
-		return v.Url
-	}).(pulumi.StringOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters {
-		if v != nil {
-			return *v
-		}
-		var ret SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters
-		return ret
-	}).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput)
-}
-
-// The URL to redirect.
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput) Url() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Url
-	}).(pulumi.StringPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters struct {
-	// The custom page ID of the response.
-	ErrorPageId string `pulumi:"errorPageId"`
-	// Response status code.
-	ResponseCode string `pulumi:"responseCode"`
-}
-
-// SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs and SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs{...}
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput
-	ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs struct {
-	// The custom page ID of the response.
-	ErrorPageId pulumi.StringInput `pulumi:"errorPageId"`
-	// Response status code.
-	ResponseCode pulumi.StringInput `pulumi:"responseCode"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput)
-}
-
-func (i SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutputWithContext(ctx)
-}
-
-// SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs, SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtr and SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrInput` via:
-//
-//	        SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs{...}
-//
-//	or:
-//
-//	        nil
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput
-	ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput
-}
-
-type securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrType SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs
-
-func SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrInput {
-	return (*securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrType)(v)
-}
-
-func (*securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters)(nil)).Elem()
-}
-
-func (i *securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i *securityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput {
-	return o.ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters) *SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters {
-		return &v
-	}).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput)
-}
-
-// The custom page ID of the response.
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput) ErrorPageId() pulumi.StringOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters) string {
-		return v.ErrorPageId
-	}).(pulumi.StringOutput)
-}
-
-// Response status code.
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput) ResponseCode() pulumi.StringOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters) string {
-		return v.ResponseCode
-	}).(pulumi.StringOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters) SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters {
-		if v != nil {
-			return *v
-		}
-		var ret SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters
-		return ret
-	}).(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput)
-}
-
-// The custom page ID of the response.
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput) ErrorPageId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.ErrorPageId
-	}).(pulumi.StringPtrOutput)
-}
-
-// Response status code.
-func (o SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput) ResponseCode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.ResponseCode
-	}).(pulumi.StringPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRules struct {
-	// A list of precise rate limiting definitions. When using ModifySecurityPolicy to modify the Web protection configuration: <br> <li> If the Rules parameter is not specified, or the Rules parameter length is zero: clear all precise rate limiting configurations. </li>. <li> If the RateLimitingRules parameter value is not specified in the SecurityPolicy parameter: keep the existing custom rule configuration and do not modify it. </li>.
-	Rules []SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule `pulumi:"rules"`
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs and SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs{...}
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs struct {
-	// A list of precise rate limiting definitions. When using ModifySecurityPolicy to modify the Web protection configuration: <br> <li> If the Rules parameter is not specified, or the Rules parameter length is zero: clear all precise rate limiting configurations. </li>. <li> If the RateLimitingRules parameter value is not specified in the SecurityPolicy parameter: keep the existing custom rule configuration and do not modify it. </li>.
-	Rules SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayInput `pulumi:"rules"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRules)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput)
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput).ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutputWithContext(ctx)
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs, SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtr and SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrInput` via:
-//
-//	        SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs{...}
-//
-//	or:
-//
-//	        nil
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput
-}
-
-type securityPolicyConfigSecurityPolicyRateLimitingRulesPtrType SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs
-
-func SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtr(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs) SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrInput {
-	return (*securityPolicyConfigSecurityPolicyRateLimitingRulesPtrType)(v)
-}
-
-func (*securityPolicyConfigSecurityPolicyRateLimitingRulesPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRules)(nil)).Elem()
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutputWithContext(context.Background())
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRules)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput {
-	return o.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutputWithContext(context.Background())
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyRateLimitingRules) *SecurityPolicyConfigSecurityPolicyRateLimitingRules {
-		return &v
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput)
-}
-
-// A list of precise rate limiting definitions. When using ModifySecurityPolicy to modify the Web protection configuration: <br> <li> If the Rules parameter is not specified, or the Rules parameter length is zero: clear all precise rate limiting configurations. </li>. <li> If the RateLimitingRules parameter value is not specified in the SecurityPolicy parameter: keep the existing custom rule configuration and do not modify it. </li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput) Rules() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRules) []SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule {
-		return v.Rules
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRules)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRules) SecurityPolicyConfigSecurityPolicyRateLimitingRules {
-		if v != nil {
-			return *v
-		}
-		var ret SecurityPolicyConfigSecurityPolicyRateLimitingRules
-		return ret
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput)
-}
-
-// A list of precise rate limiting definitions. When using ModifySecurityPolicy to modify the Web protection configuration: <br> <li> If the Rules parameter is not specified, or the Rules parameter length is zero: clear all precise rate limiting configurations. </li>. <li> If the RateLimitingRules parameter value is not specified in the SecurityPolicy parameter: keep the existing custom rule configuration and do not modify it. </li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput) Rules() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRules) []SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule {
-		if v == nil {
-			return nil
-		}
-		return v.Rules
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule struct {
-	// The precise rate limit handling method. The values are: <li>Allow: allow, where AllowActionParameters supports MinDelayTime and MaxDelayTime configuration; </li><li>Deny: block, where DenyActionParameters supports ReturnCustomPage and Stall configuration; </li><li>Monitor: observe; </li><li>Challenge: challenge, where ChallengeActionParameters.ChallengeOption supports JSChallenge and ManagedChallenge; </li><li>Redirect: redirect to a URL.</li>.
-	Action *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction `pulumi:"action"`
-	// Action The duration of the action. The supported units are: <li>s: seconds, with a value of 1 to 120; </li><li>m: minutes, with a value of 1 to 120; </li><li>h: hours, with a value of 1 to 48; </li><li>d: days, with a value of 1 to 30. </li>.
-	ActionDuration *string `pulumi:"actionDuration"`
-	// The specific content of the precise rate limit must conform to the expression syntax. For detailed specifications, see the product documentation.
-	Condition *string `pulumi:"condition"`
-	// The matching method of the rate threshold request feature. When Enabled is on, this field is required. <br /><br />When there are multiple conditions, multiple conditions will be combined for statistical calculation. The number of conditions cannot exceed 5. The possible values are: <br/><li><b>http.request.ip</b>: client IP; </li><li><b>http.request.xff_header_ip</b>: client IP (matching XFF header first); </li><li><b>http.request.uri.path</b>: requested access path; </li><li><b>http.request.cookies['session']</b>: cookie named session, where session can be replaced by the parameter you specify; </li><li><b>http.request.headers['user-agent']</b>: HTTP header named user-agent, where user-agent can be replaced by the parameter you specify; </li><li><b>http.request.ja3</b>: requested JA3 fingerprint; </li><li><b>http.request.uri.query['test']</b>: URL query parameter named test, where test can be replaced by the parameter you specify. </li>.
-	CountBies []string `pulumi:"countBies"`
-	// The statistical time window, the possible values are: <li>1s: 1 second; </li><li>5s: 5 seconds; </li><li>10s: 10 seconds; </li><li>20s: 20 seconds; </li><li>30s: 30 seconds; </li><li>40s: 40 seconds; </li><li>50s: 50 seconds; </li><li>1m: 1 minute; </li><li>2m: 2 minutes; </li><li>5m: 5 minutes; </li><li>10m: 10 minutes; </li><li>1h: 1 hour. </li>.
-	CountingPeriod *string `pulumi:"countingPeriod"`
-	// Whether the precise rate limit rule is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
-	Enabled *string `pulumi:"enabled"`
-	// The ID of the precise rate limit. <br>The rule ID can support different rule configuration operations: <br> <li> <b>Add</b> a new rule: the ID is empty or the ID parameter is not specified; </li><li> <b>Modify</b> an existing rule: specify the rule ID to be updated/modified; </li><li> <b>Delete</b> an existing rule: in the RateLimitingRules parameter, the existing rules not included in the Rules list will be deleted. </li>.
-	Id *string `pulumi:"id"`
-	// The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.
-	MaxRequestThreshold *int `pulumi:"maxRequestThreshold"`
-	// The name of the precise rate limit.
-	Name *string `pulumi:"name"`
-	// The priority of precise rate limiting ranges from 0 to 100, and the default is 0.
-	Priority *int `pulumi:"priority"`
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs{...}
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs struct {
-	// The precise rate limit handling method. The values are: <li>Allow: allow, where AllowActionParameters supports MinDelayTime and MaxDelayTime configuration; </li><li>Deny: block, where DenyActionParameters supports ReturnCustomPage and Stall configuration; </li><li>Monitor: observe; </li><li>Challenge: challenge, where ChallengeActionParameters.ChallengeOption supports JSChallenge and ManagedChallenge; </li><li>Redirect: redirect to a URL.</li>.
-	Action SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrInput `pulumi:"action"`
-	// Action The duration of the action. The supported units are: <li>s: seconds, with a value of 1 to 120; </li><li>m: minutes, with a value of 1 to 120; </li><li>h: hours, with a value of 1 to 48; </li><li>d: days, with a value of 1 to 30. </li>.
-	ActionDuration pulumi.StringPtrInput `pulumi:"actionDuration"`
-	// The specific content of the precise rate limit must conform to the expression syntax. For detailed specifications, see the product documentation.
-	Condition pulumi.StringPtrInput `pulumi:"condition"`
-	// The matching method of the rate threshold request feature. When Enabled is on, this field is required. <br /><br />When there are multiple conditions, multiple conditions will be combined for statistical calculation. The number of conditions cannot exceed 5. The possible values are: <br/><li><b>http.request.ip</b>: client IP; </li><li><b>http.request.xff_header_ip</b>: client IP (matching XFF header first); </li><li><b>http.request.uri.path</b>: requested access path; </li><li><b>http.request.cookies['session']</b>: cookie named session, where session can be replaced by the parameter you specify; </li><li><b>http.request.headers['user-agent']</b>: HTTP header named user-agent, where user-agent can be replaced by the parameter you specify; </li><li><b>http.request.ja3</b>: requested JA3 fingerprint; </li><li><b>http.request.uri.query['test']</b>: URL query parameter named test, where test can be replaced by the parameter you specify. </li>.
-	CountBies pulumi.StringArrayInput `pulumi:"countBies"`
-	// The statistical time window, the possible values are: <li>1s: 1 second; </li><li>5s: 5 seconds; </li><li>10s: 10 seconds; </li><li>20s: 20 seconds; </li><li>30s: 30 seconds; </li><li>40s: 40 seconds; </li><li>50s: 50 seconds; </li><li>1m: 1 minute; </li><li>2m: 2 minutes; </li><li>5m: 5 minutes; </li><li>10m: 10 minutes; </li><li>1h: 1 hour. </li>.
-	CountingPeriod pulumi.StringPtrInput `pulumi:"countingPeriod"`
-	// Whether the precise rate limit rule is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
-	Enabled pulumi.StringPtrInput `pulumi:"enabled"`
-	// The ID of the precise rate limit. <br>The rule ID can support different rule configuration operations: <br> <li> <b>Add</b> a new rule: the ID is empty or the ID parameter is not specified; </li><li> <b>Modify</b> an existing rule: specify the rule ID to be updated/modified; </li><li> <b>Delete</b> an existing rule: in the RateLimitingRules parameter, the existing rules not included in the Rules list will be deleted. </li>.
-	Id pulumi.StringPtrInput `pulumi:"id"`
-	// The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.
-	MaxRequestThreshold pulumi.IntPtrInput `pulumi:"maxRequestThreshold"`
-	// The name of the precise rate limit.
-	Name pulumi.StringPtrInput `pulumi:"name"`
-	// The priority of precise rate limiting ranges from 0 to 100, and the default is 0.
-	Priority pulumi.IntPtrInput `pulumi:"priority"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput)
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArray and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArray{ SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs{...} }
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArray []SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleInput
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArray) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArray) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput {
-	return o
-}
-
-// The precise rate limit handling method. The values are: <li>Allow: allow, where AllowActionParameters supports MinDelayTime and MaxDelayTime configuration; </li><li>Deny: block, where DenyActionParameters supports ReturnCustomPage and Stall configuration; </li><li>Monitor: observe; </li><li>Challenge: challenge, where ChallengeActionParameters.ChallengeOption supports JSChallenge and ManagedChallenge; </li><li>Redirect: redirect to a URL.</li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) Action() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction {
-		return v.Action
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput)
-}
-
-// Action The duration of the action. The supported units are: <li>s: seconds, with a value of 1 to 120; </li><li>m: minutes, with a value of 1 to 120; </li><li>h: hours, with a value of 1 to 48; </li><li>d: days, with a value of 1 to 30. </li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) ActionDuration() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) *string { return v.ActionDuration }).(pulumi.StringPtrOutput)
-}
-
-// The specific content of the precise rate limit must conform to the expression syntax. For detailed specifications, see the product documentation.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) Condition() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) *string { return v.Condition }).(pulumi.StringPtrOutput)
-}
-
-// The matching method of the rate threshold request feature. When Enabled is on, this field is required. <br /><br />When there are multiple conditions, multiple conditions will be combined for statistical calculation. The number of conditions cannot exceed 5. The possible values are: <br/><li><b>http.request.ip</b>: client IP; </li><li><b>http.request.xff_header_ip</b>: client IP (matching XFF header first); </li><li><b>http.request.uri.path</b>: requested access path; </li><li><b>http.request.cookies['session']</b>: cookie named session, where session can be replaced by the parameter you specify; </li><li><b>http.request.headers['user-agent']</b>: HTTP header named user-agent, where user-agent can be replaced by the parameter you specify; </li><li><b>http.request.ja3</b>: requested JA3 fingerprint; </li><li><b>http.request.uri.query['test']</b>: URL query parameter named test, where test can be replaced by the parameter you specify. </li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) CountBies() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) []string { return v.CountBies }).(pulumi.StringArrayOutput)
-}
-
-// The statistical time window, the possible values are: <li>1s: 1 second; </li><li>5s: 5 seconds; </li><li>10s: 10 seconds; </li><li>20s: 20 seconds; </li><li>30s: 30 seconds; </li><li>40s: 40 seconds; </li><li>50s: 50 seconds; </li><li>1m: 1 minute; </li><li>2m: 2 minutes; </li><li>5m: 5 minutes; </li><li>10m: 10 minutes; </li><li>1h: 1 hour. </li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) CountingPeriod() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) *string { return v.CountingPeriod }).(pulumi.StringPtrOutput)
-}
-
-// Whether the precise rate limit rule is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) Enabled() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) *string { return v.Enabled }).(pulumi.StringPtrOutput)
-}
-
-// The ID of the precise rate limit. <br>The rule ID can support different rule configuration operations: <br> <li> <b>Add</b> a new rule: the ID is empty or the ID parameter is not specified; </li><li> <b>Modify</b> an existing rule: specify the rule ID to be updated/modified; </li><li> <b>Delete</b> an existing rule: in the RateLimitingRules parameter, the existing rules not included in the Rules list will be deleted. </li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) Id() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) *string { return v.Id }).(pulumi.StringPtrOutput)
-}
-
-// The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) MaxRequestThreshold() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) *int { return v.MaxRequestThreshold }).(pulumi.IntPtrOutput)
-}
-
-// The name of the precise rate limit.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) *string { return v.Name }).(pulumi.StringPtrOutput)
-}
-
-// The priority of precise rate limiting ranges from 0 to 100, and the default is 0.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput) Priority() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule) *int { return v.Priority }).(pulumi.IntPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput) Index(i pulumi.IntInput) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule {
-		return vs[0].([]SecurityPolicyConfigSecurityPolicyRateLimitingRulesRule)[vs[1].(int)]
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction struct {
-	// To be deprecated, additional parameter when Name is BlockIP.
-	BlockIpActionParameters *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters `pulumi:"blockIpActionParameters"`
-	// Additional parameters when Name is Challenge.
-	ChallengeActionParameters *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters `pulumi:"challengeActionParameters"`
-	// Additional parameters when Name is Deny.
-	DenyActionParameters *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters `pulumi:"denyActionParameters"`
-	// The specific action of security execution. The values are:
-	// <li>Deny: intercept, block the request to access site resources;</li>
-	// <li>Monitor: observe, only record logs;</li>
-	// <li>Redirect: redirect to URL;</li>
-	// <li>Disabled: disabled, do not enable the specified rule;</li>
-	// <li>Allow: allow access, but delay processing requests;</li>
-	// <li>Challenge: challenge, respond to challenge content;</li>
-	// <li>BlockIP: to be abandoned, IP ban;</li>
-	// <li>ReturnCustomPage: to be abandoned, use the specified page to intercept;</li>
-	// <li>JSChallenge: to be abandoned, JavaScript challenge;</li>
-	// <li>ManagedChallenge: to be abandoned, managed challenge.</li>.
-	Name string `pulumi:"name"`
-	// Additional parameters when Name is Redirect.
-	RedirectActionParameters *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters `pulumi:"redirectActionParameters"`
-	// To be deprecated, additional parameter when Name is ReturnCustomPage.
-	ReturnCustomPageActionParameters *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters `pulumi:"returnCustomPageActionParameters"`
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs{...}
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs struct {
-	// To be deprecated, additional parameter when Name is BlockIP.
-	BlockIpActionParameters SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrInput `pulumi:"blockIpActionParameters"`
-	// Additional parameters when Name is Challenge.
-	ChallengeActionParameters SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrInput `pulumi:"challengeActionParameters"`
-	// Additional parameters when Name is Deny.
-	DenyActionParameters SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrInput `pulumi:"denyActionParameters"`
-	// The specific action of security execution. The values are:
-	// <li>Deny: intercept, block the request to access site resources;</li>
-	// <li>Monitor: observe, only record logs;</li>
-	// <li>Redirect: redirect to URL;</li>
-	// <li>Disabled: disabled, do not enable the specified rule;</li>
-	// <li>Allow: allow access, but delay processing requests;</li>
-	// <li>Challenge: challenge, respond to challenge content;</li>
-	// <li>BlockIP: to be abandoned, IP ban;</li>
-	// <li>ReturnCustomPage: to be abandoned, use the specified page to intercept;</li>
-	// <li>JSChallenge: to be abandoned, JavaScript challenge;</li>
-	// <li>ManagedChallenge: to be abandoned, managed challenge.</li>.
-	Name pulumi.StringInput `pulumi:"name"`
-	// Additional parameters when Name is Redirect.
-	RedirectActionParameters SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrInput `pulumi:"redirectActionParameters"`
-	// To be deprecated, additional parameter when Name is ReturnCustomPage.
-	ReturnCustomPageActionParameters SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrInput `pulumi:"returnCustomPageActionParameters"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput)
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput).ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutputWithContext(ctx)
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs, SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtr and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrInput` via:
-//
-//	        SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs{...}
-//
-//	or:
-//
-//	        nil
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput
-}
-
-type securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrType SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs
-
-func SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtr(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrInput {
-	return (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrType)(v)
-}
-
-func (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction)(nil)).Elem()
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutputWithContext(context.Background())
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput {
-	return o.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutputWithContext(context.Background())
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction {
-		return &v
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput)
-}
-
-// To be deprecated, additional parameter when Name is BlockIP.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) BlockIpActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters {
-		return v.BlockIpActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput)
-}
-
-// Additional parameters when Name is Challenge.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) ChallengeActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters {
-		return v.ChallengeActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput)
-}
-
-// Additional parameters when Name is Deny.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) DenyActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters {
-		return v.DenyActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput)
-}
-
-// The specific action of security execution. The values are:
-// <li>Deny: intercept, block the request to access site resources;</li>
-// <li>Monitor: observe, only record logs;</li>
-// <li>Redirect: redirect to URL;</li>
-// <li>Disabled: disabled, do not enable the specified rule;</li>
-// <li>Allow: allow access, but delay processing requests;</li>
-// <li>Challenge: challenge, respond to challenge content;</li>
-// <li>BlockIP: to be abandoned, IP ban;</li>
-// <li>ReturnCustomPage: to be abandoned, use the specified page to intercept;</li>
-// <li>JSChallenge: to be abandoned, JavaScript challenge;</li>
-// <li>ManagedChallenge: to be abandoned, managed challenge.</li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) string { return v.Name }).(pulumi.StringOutput)
-}
-
-// Additional parameters when Name is Redirect.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) RedirectActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters {
-		return v.RedirectActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput)
-}
-
-// To be deprecated, additional parameter when Name is ReturnCustomPage.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput) ReturnCustomPageActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters {
-		return v.ReturnCustomPageActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction {
-		if v != nil {
-			return *v
-		}
-		var ret SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction
-		return ret
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput)
-}
-
-// To be deprecated, additional parameter when Name is BlockIP.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) BlockIpActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters {
-		if v == nil {
-			return nil
-		}
-		return v.BlockIpActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput)
-}
-
-// Additional parameters when Name is Challenge.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) ChallengeActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters {
-		if v == nil {
-			return nil
-		}
-		return v.ChallengeActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput)
-}
-
-// Additional parameters when Name is Deny.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) DenyActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters {
-		if v == nil {
-			return nil
-		}
-		return v.DenyActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput)
-}
-
-// The specific action of security execution. The values are:
-// <li>Deny: intercept, block the request to access site resources;</li>
-// <li>Monitor: observe, only record logs;</li>
-// <li>Redirect: redirect to URL;</li>
-// <li>Disabled: disabled, do not enable the specified rule;</li>
-// <li>Allow: allow access, but delay processing requests;</li>
-// <li>Challenge: challenge, respond to challenge content;</li>
-// <li>BlockIP: to be abandoned, IP ban;</li>
-// <li>ReturnCustomPage: to be abandoned, use the specified page to intercept;</li>
-// <li>JSChallenge: to be abandoned, JavaScript challenge;</li>
-// <li>ManagedChallenge: to be abandoned, managed challenge.</li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) Name() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Name
-	}).(pulumi.StringPtrOutput)
-}
-
-// Additional parameters when Name is Redirect.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) RedirectActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters {
-		if v == nil {
-			return nil
-		}
-		return v.RedirectActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput)
-}
-
-// To be deprecated, additional parameter when Name is ReturnCustomPage.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput) ReturnCustomPageActionParameters() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleAction) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters {
-		if v == nil {
-			return nil
-		}
-		return v.ReturnCustomPageActionParameters
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters struct {
-	// The penalty duration for banning an IP. Supported units are: <li>s: seconds, value range 1 to 120; </li><li>m: minutes, value range 1 to 120; </li><li>h: hours, value range 1 to 48. </li>.
-	Duration string `pulumi:"duration"`
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs{...}
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs struct {
-	// The penalty duration for banning an IP. Supported units are: <li>s: seconds, value range 1 to 120; </li><li>m: minutes, value range 1 to 120; </li><li>h: hours, value range 1 to 48. </li>.
-	Duration pulumi.StringInput `pulumi:"duration"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput)
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutputWithContext(ctx)
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs, SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtr and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrInput` via:
-//
-//	        SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs{...}
-//
-//	or:
-//
-//	        nil
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput
-}
-
-type securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrType SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs
-
-func SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrInput {
-	return (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrType)(v)
-}
-
-func (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters)(nil)).Elem()
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return o.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters {
-		return &v
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput)
-}
-
-// The penalty duration for banning an IP. Supported units are: <li>s: seconds, value range 1 to 120; </li><li>m: minutes, value range 1 to 120; </li><li>h: hours, value range 1 to 48. </li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput) Duration() pulumi.StringOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters) string {
-		return v.Duration
-	}).(pulumi.StringOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters {
-		if v != nil {
-			return *v
-		}
-		var ret SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters
-		return ret
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput)
-}
-
-// The penalty duration for banning an IP. Supported units are: <li>s: seconds, value range 1 to 120; </li><li>m: minutes, value range 1 to 120; </li><li>h: hours, value range 1 to 48. </li>.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput) Duration() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Duration
-	}).(pulumi.StringPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters struct {
-	// Client authentication method ID.
-	AttesterId *string `pulumi:"attesterId"`
-	// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
-	ChallengeOption string `pulumi:"challengeOption"`
-	// The time interval for repeating the challenge.
-	Interval *string `pulumi:"interval"`
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs{...}
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs struct {
-	// Client authentication method ID.
-	AttesterId pulumi.StringPtrInput `pulumi:"attesterId"`
-	// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
-	ChallengeOption pulumi.StringInput `pulumi:"challengeOption"`
-	// The time interval for repeating the challenge.
-	Interval pulumi.StringPtrInput `pulumi:"interval"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput)
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutputWithContext(ctx)
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs, SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtr and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrInput` via:
-//
-//	        SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs{...}
-//
-//	or:
-//
-//	        nil
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput
-}
-
-type securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrType SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs
-
-func SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrInput {
-	return (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrType)(v)
-}
-
-func (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters)(nil)).Elem()
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return o.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters {
-		return &v
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput)
-}
-
-// Client authentication method ID.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput) AttesterId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters) *string {
-		return v.AttesterId
-	}).(pulumi.StringPtrOutput)
-}
-
-// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput) ChallengeOption() pulumi.StringOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters) string {
-		return v.ChallengeOption
-	}).(pulumi.StringOutput)
-}
-
-// The time interval for repeating the challenge.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput) Interval() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters) *string {
-		return v.Interval
-	}).(pulumi.StringPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters {
-		if v != nil {
-			return *v
-		}
-		var ret SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters
-		return ret
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput)
-}
-
-// Client authentication method ID.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput) AttesterId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.AttesterId
-	}).(pulumi.StringPtrOutput)
-}
-
-// The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput) ChallengeOption() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.ChallengeOption
-	}).(pulumi.StringPtrOutput)
-}
-
-// The time interval for repeating the challenge.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput) Interval() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Interval
-	}).(pulumi.StringPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters struct {
-	// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
-	BlockIp *string `pulumi:"blockIp"`
-	// IP blocking duration when BlockIP is on.
-	BlockIpDuration *string `pulumi:"blockIpDuration"`
-	// The PageId of the custom page.
-	ErrorPageId *string `pulumi:"errorPageId"`
-	// Customize the status code of the page.
-	ResponseCode *string `pulumi:"responseCode"`
-	// Whether to use custom pages. Valid values: `on`, `off`.
-	ReturnCustomPage *string `pulumi:"returnCustomPage"`
-	// Whether to ignore the request source suspension. Valid values: `on`, `off`.
-	Stall *string `pulumi:"stall"`
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs{...}
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs struct {
-	// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
-	BlockIp pulumi.StringPtrInput `pulumi:"blockIp"`
-	// IP blocking duration when BlockIP is on.
-	BlockIpDuration pulumi.StringPtrInput `pulumi:"blockIpDuration"`
-	// The PageId of the custom page.
-	ErrorPageId pulumi.StringPtrInput `pulumi:"errorPageId"`
-	// Customize the status code of the page.
-	ResponseCode pulumi.StringPtrInput `pulumi:"responseCode"`
-	// Whether to use custom pages. Valid values: `on`, `off`.
-	ReturnCustomPage pulumi.StringPtrInput `pulumi:"returnCustomPage"`
-	// Whether to ignore the request source suspension. Valid values: `on`, `off`.
-	Stall pulumi.StringPtrInput `pulumi:"stall"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput)
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutputWithContext(ctx)
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs, SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtr and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrInput` via:
-//
-//	        SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs{...}
-//
-//	or:
-//
-//	        nil
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput
-}
-
-type securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrType SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs
-
-func SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrInput {
-	return (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrType)(v)
-}
-
-func (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters)(nil)).Elem()
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return o.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters {
-		return &v
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput)
-}
-
-// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) BlockIp() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		return v.BlockIp
-	}).(pulumi.StringPtrOutput)
-}
-
-// IP blocking duration when BlockIP is on.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) BlockIpDuration() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		return v.BlockIpDuration
-	}).(pulumi.StringPtrOutput)
-}
-
-// The PageId of the custom page.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) ErrorPageId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		return v.ErrorPageId
-	}).(pulumi.StringPtrOutput)
-}
-
-// Customize the status code of the page.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) ResponseCode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		return v.ResponseCode
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to use custom pages. Valid values: `on`, `off`.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) ReturnCustomPage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		return v.ReturnCustomPage
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to ignore the request source suspension. Valid values: `on`, `off`.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput) Stall() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		return v.Stall
-	}).(pulumi.StringPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters {
-		if v != nil {
-			return *v
-		}
-		var ret SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters
-		return ret
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput)
-}
-
-// Whether to extend the blocking of source IP. Valid values: `on`, `off`.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) BlockIp() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.BlockIp
-	}).(pulumi.StringPtrOutput)
-}
-
-// IP blocking duration when BlockIP is on.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) BlockIpDuration() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.BlockIpDuration
-	}).(pulumi.StringPtrOutput)
-}
-
-// The PageId of the custom page.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) ErrorPageId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ErrorPageId
-	}).(pulumi.StringPtrOutput)
-}
-
-// Customize the status code of the page.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) ResponseCode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ResponseCode
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to use custom pages. Valid values: `on`, `off`.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) ReturnCustomPage() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ReturnCustomPage
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to ignore the request source suspension. Valid values: `on`, `off`.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput) Stall() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Stall
-	}).(pulumi.StringPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters struct {
-	// The URL to redirect.
-	Url string `pulumi:"url"`
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs{...}
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs struct {
-	// The URL to redirect.
-	Url pulumi.StringInput `pulumi:"url"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput)
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutputWithContext(ctx)
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs, SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtr and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrInput` via:
-//
-//	        SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs{...}
-//
-//	or:
-//
-//	        nil
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput
-}
-
-type securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrType SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs
-
-func SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrInput {
-	return (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrType)(v)
-}
-
-func (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters)(nil)).Elem()
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return o.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters {
-		return &v
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput)
-}
-
-// The URL to redirect.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput) Url() pulumi.StringOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters) string {
-		return v.Url
-	}).(pulumi.StringOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters {
-		if v != nil {
-			return *v
-		}
-		var ret SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters
-		return ret
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput)
-}
-
-// The URL to redirect.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput) Url() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Url
-	}).(pulumi.StringPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters struct {
-	// The custom page ID of the response.
-	ErrorPageId string `pulumi:"errorPageId"`
-	// Response status code.
-	ResponseCode string `pulumi:"responseCode"`
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersInput` via:
-//
-//	SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs{...}
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs struct {
-	// The custom page ID of the response.
-	ErrorPageId pulumi.StringInput `pulumi:"errorPageId"`
-	// Response status code.
-	ResponseCode pulumi.StringInput `pulumi:"responseCode"`
-}
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters)(nil)).Elem()
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput)
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput).ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutputWithContext(ctx)
-}
-
-// SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrInput is an input type that accepts SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs, SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtr and SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput values.
-// You can construct a concrete instance of `SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrInput` via:
-//
-//	        SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs{...}
-//
-//	or:
-//
-//	        nil
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrInput interface {
-	pulumi.Input
-
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput
-	ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutputWithContext(context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput
-}
-
-type securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrType SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs
-
-func SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtr(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrInput {
-	return (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrType)(v)
-}
-
-func (*securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters)(nil)).Elem()
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return i.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (i *securityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrType) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return o.ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutputWithContext(context.Background())
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters) *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters {
-		return &v
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput)
-}
-
-// The custom page ID of the response.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput) ErrorPageId() pulumi.StringOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters) string {
-		return v.ErrorPageId
-	}).(pulumi.StringOutput)
-}
-
-// Response status code.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput) ResponseCode() pulumi.StringOutput {
-	return o.ApplyT(func(v SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters) string {
-		return v.ResponseCode
-	}).(pulumi.StringOutput)
-}
-
-type SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput struct{ *pulumi.OutputState }
-
-func (SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters)(nil)).Elem()
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput) ToSecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutputWithContext(ctx context.Context) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput {
-	return o
-}
-
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput) Elem() SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters) SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters {
-		if v != nil {
-			return *v
-		}
-		var ret SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters
-		return ret
-	}).(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput)
-}
-
-// The custom page ID of the response.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput) ErrorPageId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.ErrorPageId
-	}).(pulumi.StringPtrOutput)
-}
-
-// Response status code.
-func (o SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput) ResponseCode() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.ResponseCode
-	}).(pulumi.StringPtrOutput)
-}
-
-type SharedCnameIpsslSetting struct {
-	// The domain associated with IP SSL.
-	AssociatedDomain string `pulumi:"associatedDomain"`
-	// Association status. Valid values: `bound` (IP SSL configuration bound), `binding` (IP SSL configuration binding), `unbinding` (IP SSL configuration unbinding), `unbound` (IP SSL configuration unbound).
-	Status string `pulumi:"status"`
-}
-
-// SharedCnameIpsslSettingInput is an input type that accepts SharedCnameIpsslSettingArgs and SharedCnameIpsslSettingOutput values.
-// You can construct a concrete instance of `SharedCnameIpsslSettingInput` via:
-//
-//	SharedCnameIpsslSettingArgs{...}
-type SharedCnameIpsslSettingInput interface {
-	pulumi.Input
-
-	ToSharedCnameIpsslSettingOutput() SharedCnameIpsslSettingOutput
-	ToSharedCnameIpsslSettingOutputWithContext(context.Context) SharedCnameIpsslSettingOutput
-}
-
-type SharedCnameIpsslSettingArgs struct {
-	// The domain associated with IP SSL.
-	AssociatedDomain pulumi.StringInput `pulumi:"associatedDomain"`
-	// Association status. Valid values: `bound` (IP SSL configuration bound), `binding` (IP SSL configuration binding), `unbinding` (IP SSL configuration unbinding), `unbound` (IP SSL configuration unbound).
-	Status pulumi.StringInput `pulumi:"status"`
-}
-
-func (SharedCnameIpsslSettingArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*SharedCnameIpsslSetting)(nil)).Elem()
-}
-
-func (i SharedCnameIpsslSettingArgs) ToSharedCnameIpsslSettingOutput() SharedCnameIpsslSettingOutput {
-	return i.ToSharedCnameIpsslSettingOutputWithContext(context.Background())
-}
-
-func (i SharedCnameIpsslSettingArgs) ToSharedCnameIpsslSettingOutputWithContext(ctx context.Context) SharedCnameIpsslSettingOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SharedCnameIpsslSettingOutput)
-}
-
-func (i SharedCnameIpsslSettingArgs) ToSharedCnameIpsslSettingPtrOutput() SharedCnameIpsslSettingPtrOutput {
-	return i.ToSharedCnameIpsslSettingPtrOutputWithContext(context.Background())
-}
-
-func (i SharedCnameIpsslSettingArgs) ToSharedCnameIpsslSettingPtrOutputWithContext(ctx context.Context) SharedCnameIpsslSettingPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SharedCnameIpsslSettingOutput).ToSharedCnameIpsslSettingPtrOutputWithContext(ctx)
-}
-
-// SharedCnameIpsslSettingPtrInput is an input type that accepts SharedCnameIpsslSettingArgs, SharedCnameIpsslSettingPtr and SharedCnameIpsslSettingPtrOutput values.
-// You can construct a concrete instance of `SharedCnameIpsslSettingPtrInput` via:
-//
-//	        SharedCnameIpsslSettingArgs{...}
-//
-//	or:
-//
-//	        nil
-type SharedCnameIpsslSettingPtrInput interface {
-	pulumi.Input
-
-	ToSharedCnameIpsslSettingPtrOutput() SharedCnameIpsslSettingPtrOutput
-	ToSharedCnameIpsslSettingPtrOutputWithContext(context.Context) SharedCnameIpsslSettingPtrOutput
-}
-
-type sharedCnameIpsslSettingPtrType SharedCnameIpsslSettingArgs
-
-func SharedCnameIpsslSettingPtr(v *SharedCnameIpsslSettingArgs) SharedCnameIpsslSettingPtrInput {
-	return (*sharedCnameIpsslSettingPtrType)(v)
-}
-
-func (*sharedCnameIpsslSettingPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SharedCnameIpsslSetting)(nil)).Elem()
-}
-
-func (i *sharedCnameIpsslSettingPtrType) ToSharedCnameIpsslSettingPtrOutput() SharedCnameIpsslSettingPtrOutput {
-	return i.ToSharedCnameIpsslSettingPtrOutputWithContext(context.Background())
-}
-
-func (i *sharedCnameIpsslSettingPtrType) ToSharedCnameIpsslSettingPtrOutputWithContext(ctx context.Context) SharedCnameIpsslSettingPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SharedCnameIpsslSettingPtrOutput)
-}
-
-type SharedCnameIpsslSettingOutput struct{ *pulumi.OutputState }
-
-func (SharedCnameIpsslSettingOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*SharedCnameIpsslSetting)(nil)).Elem()
-}
-
-func (o SharedCnameIpsslSettingOutput) ToSharedCnameIpsslSettingOutput() SharedCnameIpsslSettingOutput {
-	return o
-}
-
-func (o SharedCnameIpsslSettingOutput) ToSharedCnameIpsslSettingOutputWithContext(ctx context.Context) SharedCnameIpsslSettingOutput {
-	return o
-}
-
-func (o SharedCnameIpsslSettingOutput) ToSharedCnameIpsslSettingPtrOutput() SharedCnameIpsslSettingPtrOutput {
-	return o.ToSharedCnameIpsslSettingPtrOutputWithContext(context.Background())
-}
-
-func (o SharedCnameIpsslSettingOutput) ToSharedCnameIpsslSettingPtrOutputWithContext(ctx context.Context) SharedCnameIpsslSettingPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SharedCnameIpsslSetting) *SharedCnameIpsslSetting {
-		return &v
-	}).(SharedCnameIpsslSettingPtrOutput)
-}
-
-// The domain associated with IP SSL.
-func (o SharedCnameIpsslSettingOutput) AssociatedDomain() pulumi.StringOutput {
-	return o.ApplyT(func(v SharedCnameIpsslSetting) string { return v.AssociatedDomain }).(pulumi.StringOutput)
-}
-
-// Association status. Valid values: `bound` (IP SSL configuration bound), `binding` (IP SSL configuration binding), `unbinding` (IP SSL configuration unbinding), `unbound` (IP SSL configuration unbound).
-func (o SharedCnameIpsslSettingOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v SharedCnameIpsslSetting) string { return v.Status }).(pulumi.StringOutput)
-}
-
-type SharedCnameIpsslSettingPtrOutput struct{ *pulumi.OutputState }
-
-func (SharedCnameIpsslSettingPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SharedCnameIpsslSetting)(nil)).Elem()
-}
-
-func (o SharedCnameIpsslSettingPtrOutput) ToSharedCnameIpsslSettingPtrOutput() SharedCnameIpsslSettingPtrOutput {
-	return o
-}
-
-func (o SharedCnameIpsslSettingPtrOutput) ToSharedCnameIpsslSettingPtrOutputWithContext(ctx context.Context) SharedCnameIpsslSettingPtrOutput {
-	return o
-}
-
-func (o SharedCnameIpsslSettingPtrOutput) Elem() SharedCnameIpsslSettingOutput {
-	return o.ApplyT(func(v *SharedCnameIpsslSetting) SharedCnameIpsslSetting {
-		if v != nil {
-			return *v
-		}
-		var ret SharedCnameIpsslSetting
-		return ret
-	}).(SharedCnameIpsslSettingOutput)
-}
-
-// The domain associated with IP SSL.
-func (o SharedCnameIpsslSettingPtrOutput) AssociatedDomain() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SharedCnameIpsslSetting) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.AssociatedDomain
-	}).(pulumi.StringPtrOutput)
-}
-
-// Association status. Valid values: `bound` (IP SSL configuration bound), `binding` (IP SSL configuration binding), `unbinding` (IP SSL configuration unbinding), `unbound` (IP SSL configuration unbound).
-func (o SharedCnameIpsslSettingPtrOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SharedCnameIpsslSetting) *string {
-		if v == nil {
-			return nil
-		}
-		return &v.Status
-	}).(pulumi.StringPtrOutput)
-}
-
-type WebSecurityTemplateSecurityPolicy struct {
-	// Bot management configuration.
-	BotManagement *WebSecurityTemplateSecurityPolicyBotManagement `pulumi:"botManagement"`
-	// Basic Bot management configuration.
-	BotManagementLite *WebSecurityTemplateSecurityPolicyBotManagementLite `pulumi:"botManagementLite"`
-	// Custom rules. If the parameter is null or not filled, the configuration last set will be used by default. Note: This field may return null, indicating that no valid value can be obtained.
-	CustomRules *WebSecurityTemplateSecurityPolicyCustomRules `pulumi:"customRules"`
-	// Default deny security action parameters configuration.
-	DefaultDenySecurityActionParameters *WebSecurityTemplateSecurityPolicyDefaultDenySecurityActionParameters `pulumi:"defaultDenySecurityActionParameters"`
-	// Exception rule configuration.
-	ExceptionRules *WebSecurityTemplateSecurityPolicyExceptionRules `pulumi:"exceptionRules"`
-	// HTTP DDOS protection configuration.
-	HttpDdosProtection *WebSecurityTemplateSecurityPolicyHttpDdosProtection `pulumi:"httpDdosProtection"`
-	// Managed. If the parameter is null or not filled, the configuration last set will be used by default. Note: This field may return null, indicating that no valid value can be obtained.
-	ManagedRules *WebSecurityTemplateSecurityPolicyManagedRules `pulumi:"managedRules"`
-	// Configures the rate limiting rule.
-	RateLimitingRules *WebSecurityTemplateSecurityPolicyRateLimitingRules `pulumi:"rateLimitingRules"`
-}
-
-// WebSecurityTemplateSecurityPolicyInput is an input type that accepts WebSecurityTemplateSecurityPolicyArgs and WebSecurityTemplateSecurityPolicyOutput values.
-// You can construct a concrete instance of `WebSecurityTemplateSecurityPolicyInput` via:
-//
-//	WebSecurityTemplateSecurityPolicyArgs{...}
-type WebSecurityTemplateSecurityPolicyInput interface {
-	pulumi.Input
-
-	ToWebSecurityTemplateSecurityPolicyOutput() WebSecurityTemplateSecurityPolicyOutput
-	ToWebSecurityTemplateSecurityPolicyOutputWithContext(context.Context) WebSecurityTemplateSecurityPolicyOutput
-}
-
-type WebSecurityTemplateSecurityPolicyArgs struct {
-	// Bot management configuration.
-	BotManagement WebSecurityTemplateSecurityPolicyBotManagementPtrInput `pulumi:"botManagement"`
-	// Basic Bot management configuration.
-	BotManagementLite WebSecurityTemplateSecurityPolicyBotManagementLitePtrInput `pulumi:"botManagementLite"`
-	// Custom rules. If the parameter is null or not filled, the configuration last set will be used by default. Note: This field may return null, indicating that no valid value can be obtained.
-	CustomRules WebSecurityTemplateSecurityPolicyCustomRulesPtrInput `pulumi:"customRules"`
-	// Default deny security action parameters configuration.
-	DefaultDenySecurityActionParameters WebSecurityTemplateSecurityPolicyDefaultDenySecurityActionParametersPtrInput `pulumi:"defaultDenySecurityActionParameters"`
-	// Exception rule configuration.
-	ExceptionRules WebSecurityTemplateSecurityPolicyExceptionRulesPtrInput `pulumi:"exceptionRules"`
-	// HTTP DDOS protection configuration.
-	HttpDdosProtection WebSecurityTemplateSecurityPolicyHttpDdosProtectionPtrInput `pulumi:"httpDdosProtection"`
-	// Managed. If the parameter is null or not filled, the configuration last set will be used by default. Note: This field may return null, indicating that no valid value can be obtained.
-	ManagedRules WebSecurityTemplateSecurityPolicyManagedRulesPtrInput `pulumi:"managedRules"`
-	// Configures the rate limiting rule.
-	RateLimitingRules WebSecurityTemplateSecurityPolicyRateLimitingRulesPtrInput `pulumi:"rateLimitingRules"`
-}
-
-func (WebSecurityTemplateSecurityPolicyArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*WebSecurityTemplateSecurityPolicy)(nil)).Elem()
-}
-
-func (i WebSecurityTemplateSecurityPolicyArgs) ToWebSecurityTemplateSecurityPolicyOutput() WebSecurityTemplateSecurityPolicyOutput {
-	return i.ToWebSecurityTemplateSecurityPolicyOutputWithContext(context.Background())
-}
-
-func (i WebSecurityTemplateSecurityPolicyArgs) ToWebSecurityTemplateSecurityPolicyOutputWithContext(ctx context.Context) WebSecurityTemplateSecurityPolicyOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WebSecurityTemplateSecurityPolicyOutput)
-}
-
-func (i WebSecurityTemplateSecurityPolicyArgs) ToWebSecurityTemplateSecurityPolicyPtrOutput() WebSecurityTemplateSecurityPolicyPtrOutput {
-	return i.ToWebSecurityTemplateSecurityPolicyPtrOutputWithContext(context.Background())
-}
-
-func (i WebSecurityTemplateSecurityPolicyArgs) ToWebSecurityTemplateSecurityPolicyPtrOutputWithContext(ctx context.Context) WebSecurityTemplateSecurityPolicyPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WebSecurityTemplateSecurityPolicyOutput).ToWebSecurityTemplateSecurityPolicyPtrOutputWithContext(ctx)
-}
-
-// WebSecurityTemplateSecurityPolicyPtrInput is an input type that accepts WebSecurityTemplateSecurityPolicyArgs, WebSecurityTemplateSecurityPolicyPtr and WebSecurityTemplateSecurityPolicyPtrOutput values.
-// You can construct a concrete instance of `WebSecurityTemplateSecurityPolicyPtrInput` via:
-//
-//	        WebSecurityTemplateSecurityPolicyArgs{...}
-//
-//	or:
-//
-//	        nil
-type WebSecurityTemplateSecurityPolicyPtrInput interface {
-	pulumi.Input
-
-	ToWebSecurityTemplateSecurityPolicyPtrOutput() WebSecurityTemplateSecurityPolicyPtrOutput
-	ToWebSecurityTemplateSecurityPolicyPtrOutputWithContext(context.Context) WebSecurityTemplateSecurityPolicyPtrOutput
-}
-
-type webSecurityTemplateSecurityPolicyPtrType WebSecurityTemplateSecurityPolicyArgs
-
-func WebSecurityTemplateSecurityPolicyPtr(v *WebSecurityTemplateSecurityPolicyArgs) WebSecurityTemplateSecurityPolicyPtrInput {
-	return (*webSecurityTemplateSecurityPolicyPtrType)(v)
-}
-
-func (*webSecurityTemplateSecurityPolicyPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**WebSecurityTemplateSecurityPolicy)(nil)).Elem()
-}
-
-func (i *webSecurityTemplateSecurityPolicyPtrType) ToWebSecurityTemplateSecurityPolicyPtrOutput() WebSecurityTemplateSecurityPolicyPtrOutput {
-	return i.ToWebSecurityTemplateSecurityPolicyPtrOutputWithContext(context.Background())
-}
-
-func (i *webSecurityTemplateSecurityPolicyPtrType) ToWebSecurityTemplateSecurityPolicyPtrOutputWithContext(ctx context.Context) WebSecurityTemplateSecurityPolicyPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(WebSecurityTemplateSecurityPolicyPtrOutput)
-}
-
-type WebSecurityTemplateSecurityPolicyOutput struct{ *pulumi.OutputState }
-
-func (WebSecurityTemplateSecurityPolicyOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*WebSecurityTemplateSecurityPolicy)(nil)).Elem()
-}
-
-func (o WebSecurityTemplateSecurityPolicyOutput) ToWebSecurityTemplateSecurityPolicyOutput() WebSecurityTemplateSecurityPolicyOutput {
-	return o
-}
-
-func (o WebSecurityTemplateSecurityPolicyOutput) ToWebSecurityTemplateSecurityPolicyOutputWithContext(ctx context.Context) WebSecurityTemplateSecurityPolicyOutput {
-	return o
-}
-
-func (o WebSecurityTemplateSecurityPolicyOutput) ToWebSecurityTemplateSecurityPolicyPtrOutput() WebSecurityTemplateSecurityPolicyPtrOutput {
-	return o.ToWebSecurityTemplateSecurityPolicyPtrOutputWithContext(context.Background())
-}
-
-func (o WebSecurityTemplateSecurityPolicyOutput) ToWebSecurityTemplateSecurityPolicyPtrOutputWithContext(ctx context.Context) WebSecurityTemplateSecurityPolicyPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicy {
-		return &v
-	}).(WebSecurityTemplateSecurityPolicyPtrOutput)
-}
-
-// Bot management configuration.
-func (o WebSecurityTemplateSecurityPolicyOutput) BotManagement() WebSecurityTemplateSecurityPolicyBotManagementPtrOutput {
-	return o.ApplyT(func(v WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyBotManagement {
-		return v.BotManagement
-	}).(WebSecurityTemplateSecurityPolicyBotManagementPtrOutput)
-}
-
-// Basic Bot management configuration.
-func (o WebSecurityTemplateSecurityPolicyOutput) BotManagementLite() WebSecurityTemplateSecurityPolicyBotManagementLitePtrOutput {
-	return o.ApplyT(func(v WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyBotManagementLite {
-		return v.BotManagementLite
-	}).(WebSecurityTemplateSecurityPolicyBotManagementLitePtrOutput)
-}
-
-// Custom rules. If the parameter is null or not filled, the configuration last set will be used by default. Note: This field may return null, indicating that no valid value can be obtained.
-func (o WebSecurityTemplateSecurityPolicyOutput) CustomRules() WebSecurityTemplateSecurityPolicyCustomRulesPtrOutput {
-	return o.ApplyT(func(v WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyCustomRules {
-		return v.CustomRules
-	}).(WebSecurityTemplateSecurityPolicyCustomRulesPtrOutput)
-}
-
-// Default deny security action parameters configuration.
-func (o WebSecurityTemplateSecurityPolicyOutput) DefaultDenySecurityActionParameters() WebSecurityTemplateSecurityPolicyDefaultDenySecurityActionParametersPtrOutput {
-	return o.ApplyT(func(v WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyDefaultDenySecurityActionParameters {
-		return v.DefaultDenySecurityActionParameters
-	}).(WebSecurityTemplateSecurityPolicyDefaultDenySecurityActionParametersPtrOutput)
-}
-
-// Exception rule configuration.
-func (o WebSecurityTemplateSecurityPolicyOutput) ExceptionRules() WebSecurityTemplateSecurityPolicyExceptionRulesPtrOutput {
-	return o.ApplyT(func(v WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyExceptionRules {
-		return v.ExceptionRules
-	}).(WebSecurityTemplateSecurityPolicyExceptionRulesPtrOutput)
-}
-
-// HTTP DDOS protection configuration.
-func (o WebSecurityTemplateSecurityPolicyOutput) HttpDdosProtection() WebSecurityTemplateSecurityPolicyHttpDdosProtectionPtrOutput {
-	return o.ApplyT(func(v WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyHttpDdosProtection {
-		return v.HttpDdosProtection
-	}).(WebSecurityTemplateSecurityPolicyHttpDdosProtectionPtrOutput)
-}
-
-// Managed. If the parameter is null or not filled, the configuration last set will be used by default. Note: This field may return null, indicating that no valid value can be obtained.
-func (o WebSecurityTemplateSecurityPolicyOutput) ManagedRules() WebSecurityTemplateSecurityPolicyManagedRulesPtrOutput {
-	return o.ApplyT(func(v WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyManagedRules {
-		return v.ManagedRules
-	}).(WebSecurityTemplateSecurityPolicyManagedRulesPtrOutput)
-}
-
-// Configures the rate limiting rule.
-func (o WebSecurityTemplateSecurityPolicyOutput) RateLimitingRules() WebSecurityTemplateSecurityPolicyRateLimitingRulesPtrOutput {
-	return o.ApplyT(func(v WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyRateLimitingRules {
-		return v.RateLimitingRules
-	}).(WebSecurityTemplateSecurityPolicyRateLimitingRulesPtrOutput)
-}
-
-type WebSecurityTemplateSecurityPolicyPtrOutput struct{ *pulumi.OutputState }
-
-func (WebSecurityTemplateSecurityPolicyPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**WebSecurityTemplateSecurityPolicy)(nil)).Elem()
-}
-
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) ToWebSecurityTemplateSecurityPolicyPtrOutput() WebSecurityTemplateSecurityPolicyPtrOutput {
-	return o
-}
-
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) ToWebSecurityTemplateSecurityPolicyPtrOutputWithContext(ctx context.Context) WebSecurityTemplateSecurityPolicyPtrOutput {
-	return o
-}
-
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) Elem() WebSecurityTemplateSecurityPolicyOutput {
-	return o.ApplyT(func(v *WebSecurityTemplateSecurityPolicy) WebSecurityTemplateSecurityPolicy {
-		if v != nil {
-			return *v
-		}
-		var ret WebSecurityTemplateSecurityPolicy
-		return ret
-	}).(WebSecurityTemplateSecurityPolicyOutput)
-}
-
-// Bot management configuration.
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) BotManagement() WebSecurityTemplateSecurityPolicyBotManagementPtrOutput {
-	return o.ApplyT(func(v *WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyBotManagement {
-		if v == nil {
-			return nil
-		}
-		return v.BotManagement
-	}).(WebSecurityTemplateSecurityPolicyBotManagementPtrOutput)
-}
-
-// Basic Bot management configuration.
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) BotManagementLite() WebSecurityTemplateSecurityPolicyBotManagementLitePtrOutput {
-	return o.ApplyT(func(v *WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyBotManagementLite {
-		if v == nil {
-			return nil
-		}
-		return v.BotManagementLite
-	}).(WebSecurityTemplateSecurityPolicyBotManagementLitePtrOutput)
-}
-
-// Custom rules. If the parameter is null or not filled, the configuration last set will be used by default. Note: This field may return null, indicating that no valid value can be obtained.
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) CustomRules() WebSecurityTemplateSecurityPolicyCustomRulesPtrOutput {
-	return o.ApplyT(func(v *WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyCustomRules {
-		if v == nil {
-			return nil
-		}
-		return v.CustomRules
-	}).(WebSecurityTemplateSecurityPolicyCustomRulesPtrOutput)
-}
-
-// Default deny security action parameters configuration.
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) DefaultDenySecurityActionParameters() WebSecurityTemplateSecurityPolicyDefaultDenySecurityActionParametersPtrOutput {
-	return o.ApplyT(func(v *WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyDefaultDenySecurityActionParameters {
-		if v == nil {
-			return nil
-		}
-		return v.DefaultDenySecurityActionParameters
-	}).(WebSecurityTemplateSecurityPolicyDefaultDenySecurityActionParametersPtrOutput)
-}
-
-// Exception rule configuration.
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) ExceptionRules() WebSecurityTemplateSecurityPolicyExceptionRulesPtrOutput {
-	return o.ApplyT(func(v *WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyExceptionRules {
-		if v == nil {
-			return nil
-		}
-		return v.ExceptionRules
-	}).(WebSecurityTemplateSecurityPolicyExceptionRulesPtrOutput)
-}
-
-// HTTP DDOS protection configuration.
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) HttpDdosProtection() WebSecurityTemplateSecurityPolicyHttpDdosProtectionPtrOutput {
-	return o.ApplyT(func(v *WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyHttpDdosProtection {
-		if v == nil {
-			return nil
-		}
-		return v.HttpDdosProtection
-	}).(WebSecurityTemplateSecurityPolicyHttpDdosProtectionPtrOutput)
-}
-
-// Managed. If the parameter is null or not filled, the configuration last set will be used by default. Note: This field may return null, indicating that no valid value can be obtained.
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) ManagedRules() WebSecurityTemplateSecurityPolicyManagedRulesPtrOutput {
-	return o.ApplyT(func(v *WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyManagedRules {
-		if v == nil {
-			return nil
-		}
-		return v.ManagedRules
-	}).(WebSecurityTemplateSecurityPolicyManagedRulesPtrOutput)
-}
-
-// Configures the rate limiting rule.
-func (o WebSecurityTemplateSecurityPolicyPtrOutput) RateLimitingRules() WebSecurityTemplateSecurityPolicyRateLimitingRulesPtrOutput {
-	return o.ApplyT(func(v *WebSecurityTemplateSecurityPolicy) *WebSecurityTemplateSecurityPolicyRateLimitingRules {
-		if v == nil {
-			return nil
-		}
-		return v.RateLimitingRules
-	}).(WebSecurityTemplateSecurityPolicyRateLimitingRulesPtrOutput)
 }
 
 func init() {
@@ -88410,6 +88634,30 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementBrowserImpersonationDetectionActionClientBehaviorDetectionChallengeTimeoutActionRedirectActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementBrowserImpersonationDetectionActionClientBehaviorDetectionChallengeTimeoutActionRedirectActionParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArrayInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileArrayInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileHighRiskRequestActionInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileHighRiskRequestActionArgs{})
@@ -88606,30 +88854,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionBlockIpActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionBlockIpActionParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionBlockIpActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionBlockIpActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrInput)(nil)).Elem(), SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SharedCnameIpsslSettingInput)(nil)).Elem(), SharedCnameIpsslSettingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SharedCnameIpsslSettingPtrInput)(nil)).Elem(), SharedCnameIpsslSettingArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WebSecurityTemplateSecurityPolicyInput)(nil)).Elem(), WebSecurityTemplateSecurityPolicyArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*WebSecurityTemplateSecurityPolicyPtrInput)(nil)).Elem(), WebSecurityTemplateSecurityPolicyArgs{})
 	pulumi.RegisterOutputType(L7AccRuleV2BranchSubRuleBranchSubRuleBranchSubRuleBranchSubRuleBranchSubRuleBranchActionWebSocketParametersOutput{})
 	pulumi.RegisterOutputType(L7AccRuleV2BranchSubRuleBranchSubRuleBranchSubRuleBranchSubRuleBranchSubRuleBranchActionWebSocketParametersPtrOutput{})
 	pulumi.RegisterOutputType(L7AccRuleV2BranchSubRuleBranchSubRuleBranchSubRuleBranchSubRuleBranchSubRuleBranchSubRuleOutput{})
@@ -89404,6 +89628,30 @@ func init() {
 	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementBrowserImpersonationDetectionActionClientBehaviorDetectionChallengeTimeoutActionRedirectActionParametersPtrOutput{})
 	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleOutput{})
 	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArrayOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfilePtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParametersPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParametersPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParametersPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParametersPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParametersPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParametersPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParametersPtrOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersOutput{})
+	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParametersPtrOutput{})
 	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileOutput{})
 	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileArrayOutput{})
 	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfileHighRiskRequestActionOutput{})
@@ -89600,28 +89848,4 @@ func init() {
 	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionOutput{})
 	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionBlockIpActionParametersOutput{})
 	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionBlockIpActionParametersPtrOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionRedirectActionParametersPtrOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionActionReturnCustomPageActionParametersPtrOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesPtrOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleArrayOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionPtrOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionBlockIpActionParametersPtrOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionChallengeActionParametersPtrOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionDenyActionParametersPtrOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionRedirectActionParametersPtrOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersOutput{})
-	pulumi.RegisterOutputType(SecurityPolicyConfigSecurityPolicyRateLimitingRulesRuleActionReturnCustomPageActionParametersPtrOutput{})
-	pulumi.RegisterOutputType(SharedCnameIpsslSettingOutput{})
-	pulumi.RegisterOutputType(SharedCnameIpsslSettingPtrOutput{})
-	pulumi.RegisterOutputType(WebSecurityTemplateSecurityPolicyOutput{})
-	pulumi.RegisterOutputType(WebSecurityTemplateSecurityPolicyPtrOutput{})
 }

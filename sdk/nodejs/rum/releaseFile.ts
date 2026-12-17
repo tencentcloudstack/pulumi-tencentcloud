@@ -4,6 +4,41 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a rum release file
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.rum.ReleaseFile("example", {
+ *     projectId: 123,
+ *     version: "1.0",
+ *     fileKey: "120000-last-1632921299138-index.js.map",
+ *     fileName: "index.js.map",
+ *     fileHash: "b148c43fd81d845ba7cc6907928ce430",
+ *     releaseFileId: 1,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateReleaseFile](https://www.tencentcloud.com/document/api/1131/45345)
+ * * Read: [DescribeReleaseFiles](https://www.tencentcloud.com/document/api/1131/45305)
+ * * Delete: [DeleteReleaseFile](https://www.tencentcloud.com/document/api/1131/45336)
+ *
+ * ## Import
+ *
+ * rum releaseFile can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Rum/releaseFile:ReleaseFile example projectId#releaseFileId
+ * ```
+ */
 export class ReleaseFile extends pulumi.CustomResource {
     /**
      * Get an existing ReleaseFile resource's state with the given name, ID, and optional extra

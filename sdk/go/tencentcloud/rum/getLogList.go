@@ -11,6 +11,43 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of rum logList
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/rum"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := rum.GetLogList(ctx, &rum.GetLogListArgs{
+//				OrderBy:   "desc",
+//				StartTime: "1625444040000",
+//				Query:     "id:123 AND type:\"log\"",
+//				EndTime:   "1625454840000",
+//				ProjectId: 1,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeRumLogList](https://www.tencentcloud.com/document/api/1131/53259)
 func GetLogList(ctx *pulumi.Context, args *GetLogListArgs, opts ...pulumi.InvokeOption) (*GetLogListResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetLogListResult
@@ -23,22 +60,29 @@ func GetLogList(ctx *pulumi.Context, args *GetLogListArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getLogList.
 type GetLogListArgs struct {
-	EndTime          string  `pulumi:"endTime"`
-	OrderBy          string  `pulumi:"orderBy"`
-	ProjectId        int     `pulumi:"projectId"`
-	Query            string  `pulumi:"query"`
+	// End time but is represented using a timestamp in milliseconds.
+	EndTime string `pulumi:"endTime"`
+	// Sorting method. `desc`:Descending order; `asc`: Ascending order.
+	OrderBy string `pulumi:"orderBy"`
+	// Project ID.
+	ProjectId int `pulumi:"projectId"`
+	// Log Query syntax statement.
+	Query string `pulumi:"query"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
-	StartTime        string  `pulumi:"startTime"`
+	// Start time but is represented using a timestamp in milliseconds.
+	StartTime string `pulumi:"startTime"`
 }
 
 // A collection of values returned by getLogList.
 type GetLogListResult struct {
 	EndTime string `pulumi:"endTime"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string  `pulumi:"id"`
-	OrderBy          string  `pulumi:"orderBy"`
-	ProjectId        int     `pulumi:"projectId"`
-	Query            string  `pulumi:"query"`
+	Id        string `pulumi:"id"`
+	OrderBy   string `pulumi:"orderBy"`
+	ProjectId int    `pulumi:"projectId"`
+	Query     string `pulumi:"query"`
+	// Return value.
 	Result           string  `pulumi:"result"`
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 	StartTime        string  `pulumi:"startTime"`
@@ -51,12 +95,18 @@ func GetLogListOutput(ctx *pulumi.Context, args GetLogListOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getLogList.
 type GetLogListOutputArgs struct {
-	EndTime          pulumi.StringInput    `pulumi:"endTime"`
-	OrderBy          pulumi.StringInput    `pulumi:"orderBy"`
-	ProjectId        pulumi.IntInput       `pulumi:"projectId"`
-	Query            pulumi.StringInput    `pulumi:"query"`
+	// End time but is represented using a timestamp in milliseconds.
+	EndTime pulumi.StringInput `pulumi:"endTime"`
+	// Sorting method. `desc`:Descending order; `asc`: Ascending order.
+	OrderBy pulumi.StringInput `pulumi:"orderBy"`
+	// Project ID.
+	ProjectId pulumi.IntInput `pulumi:"projectId"`
+	// Log Query syntax statement.
+	Query pulumi.StringInput `pulumi:"query"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
-	StartTime        pulumi.StringInput    `pulumi:"startTime"`
+	// Start time but is represented using a timestamp in milliseconds.
+	StartTime pulumi.StringInput `pulumi:"startTime"`
 }
 
 func (GetLogListOutputArgs) ElementType() reflect.Type {
@@ -99,6 +149,7 @@ func (o GetLogListResultOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogListResult) string { return v.Query }).(pulumi.StringOutput)
 }
 
+// Return value.
 func (o GetLogListResultOutput) Result() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogListResult) string { return v.Result }).(pulumi.StringOutput)
 }

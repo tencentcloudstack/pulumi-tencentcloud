@@ -14,6 +14,99 @@ import (
 
 // Provides a resource to create a TDMQ rabbitmq vip instance
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tdmq"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//				Name:    pulumi.StringRef("ap-guangzhou-6"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// create vpc
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create vpc subnet
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				Name:             pulumi.String("subnet"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				AvailabilityZone: pulumi.String("ap-guangzhou-6"),
+//				CidrBlock:        pulumi.String("10.0.20.0/28"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create rabbitmq instance
+//			_, err = tdmq.NewRabbitmqVipInstance(ctx, "example", &tdmq.RabbitmqVipInstanceArgs{
+//				ZoneIds: pulumi.IntArray{
+//					pulumi.String(zones.Zones[0].Id),
+//				},
+//				VpcId:                            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                         subnet2.ID().ToIDOutput().ToStringOutput(),
+//				ClusterName:                      pulumi.String("tf-example-rabbitmq-vip-instance"),
+//				NodeSpec:                         pulumi.String("rabbit-vip-basic-1"),
+//				NodeNum:                          pulumi.Int(1),
+//				StorageSize:                      pulumi.Int(200),
+//				EnableCreateDefaultHaMirrorQueue: pulumi.Bool(false),
+//				AutoRenewFlag:                    pulumi.Bool(true),
+//				TimeSpan:                         pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create postpaid rabbitmq instance
+//			_, err = tdmq.NewRabbitmqVipInstance(ctx, "example2", &tdmq.RabbitmqVipInstanceArgs{
+//				ZoneIds: pulumi.IntArray{
+//					pulumi.String(zones.Zones[0].Id),
+//				},
+//				VpcId:                            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                         subnet2.ID().ToIDOutput().ToStringOutput(),
+//				ClusterName:                      pulumi.String("tf-example-rabbitmq-vip-instance"),
+//				NodeSpec:                         pulumi.String("rabbit-vip-basic-1"),
+//				NodeNum:                          pulumi.Int(1),
+//				StorageSize:                      pulumi.Int(200),
+//				EnableCreateDefaultHaMirrorQueue: pulumi.Bool(false),
+//				AutoRenewFlag:                    pulumi.Bool(true),
+//				TimeSpan:                         pulumi.Int(1),
+//				PayMode:                          pulumi.Int(0),
+//				ClusterVersion:                   pulumi.String("3.11.8"),
+//				ResourceTags: tdmq.RabbitmqVipInstanceResourceTagArray{
+//					&tdmq.RabbitmqVipInstanceResourceTagArgs{
+//						TagKey:   pulumi.String("tagKey"),
+//						TagValue: pulumi.String("tagValue"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### Enable public network access
 //
 // ```go

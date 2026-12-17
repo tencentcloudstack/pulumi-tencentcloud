@@ -11,6 +11,146 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query the list of SQL Server backups.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "sqlserver",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[4].Name),
+//				Name:             pulumi.String("subnet-example"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			securityGroup, err := security.NewGroup(ctx, "security_group", &security.GroupArgs{
+//				Name:        pulumi.String("sg-example"),
+//				Description: pulumi.String("desc."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleBasicInstance, err := sqlserver.NewBasicInstance(ctx, "example", &sqlserver.BasicInstanceArgs{
+//				Name:             pulumi.String("tf-example"),
+//				AvailabilityZone: pulumi.String(zones.Zones[4].Name),
+//				ChargeType:       pulumi.String("POSTPAID_BY_HOUR"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
+//				ProjectId:        pulumi.Int(0),
+//				Memory:           pulumi.Int(4),
+//				Storage:          pulumi.Int(100),
+//				Cpu:              pulumi.Int(2),
+//				MachineType:      pulumi.String("CLOUD_PREMIUM"),
+//				MaintenanceWeekSets: pulumi.IntArray{
+//					pulumi.Int(1),
+//					pulumi.Int(2),
+//					pulumi.Int(3),
+//				},
+//				MaintenanceStartTime: pulumi.String("09:00"),
+//				MaintenanceTimeSpan:  pulumi.Int(3),
+//				SecurityGroups: pulumi.StringArray{
+//					securityGroup.ID().ToIDOutput().ToStringOutput(),
+//				},
+//				Tags: pulumi.StringMap{
+//					"test": pulumi.String("test"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleDb, err := sqlserver.NewDb(ctx, "example", &sqlserver.DbArgs{
+//				InstanceId: exampleBasicInstance.ID().ToIDOutput().ToStringOutput(),
+//				Name:       pulumi.String("tf_example_db"),
+//				Charset:    pulumi.String("Chinese_PRC_BIN"),
+//				Remark:     pulumi.String("test-remark"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleGeneralBackup, err := sqlserver.NewGeneralBackup(ctx, "example", &sqlserver.GeneralBackupArgs{
+//				InstanceId: exampleDb.InstanceId,
+//				BackupName: pulumi.String("tf_example_backup"),
+//				Strategy:   pulumi.Int(0),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_ = sqlserver.GetBackupsOutput(ctx, sqlserver.GetBackupsOutputArgs{
+//				InstanceId: exampleGeneralBackup.InstanceId,
+//				StartTime:  pulumi.String("2023-08-01 00:00:00"),
+//				EndTime:    pulumi.String("2023-08-07 00:00:00"),
+//			}, nil)
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Filter by backup name
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := sqlserver.GetBackups(ctx, &sqlserver.GetBackupsArgs{
+//				InstanceId: exampleTencentcloudSqlserverGeneralBackup.InstanceId,
+//				StartTime:  "2023-08-01 00:00:00",
+//				EndTime:    "2023-08-07 00:00:00",
+//				BackupName: pulumi.StringRef("tf-example-backup"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeBackups](https://www.tencentcloud.com/document/api/238/32127)
 func GetBackups(ctx *pulumi.Context, args *GetBackupsArgs, opts ...pulumi.InvokeOption) (*GetBackupsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetBackupsResult
@@ -23,23 +163,32 @@ func GetBackups(ctx *pulumi.Context, args *GetBackupsArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getBackups.
 type GetBackupsArgs struct {
-	BackupName       *string `pulumi:"backupName"`
-	EndTime          string  `pulumi:"endTime"`
-	InstanceId       string  `pulumi:"instanceId"`
+	// Filter by backup name, do not filter if left blank.
+	BackupName *string `pulumi:"backupName"`
+	// End time of the instance list, like yyyy-MM-dd HH:mm:ss.
+	EndTime string `pulumi:"endTime"`
+	// Instance ID.
+	InstanceId string `pulumi:"instanceId"`
+	// Used to store results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
-	StartTime        string  `pulumi:"startTime"`
+	// Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
+	StartTime string `pulumi:"startTime"`
 }
 
 // A collection of values returned by getBackups.
 type GetBackupsResult struct {
 	BackupName *string `pulumi:"backupName"`
-	EndTime    string  `pulumi:"endTime"`
+	// End time of the backup.
+	EndTime string `pulumi:"endTime"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string           `pulumi:"id"`
-	InstanceId       string           `pulumi:"instanceId"`
+	Id string `pulumi:"id"`
+	// Instance ID.
+	InstanceId string `pulumi:"instanceId"`
+	// A list of SQL Server backup. Each element contains the following attributes:
 	Lists            []GetBackupsList `pulumi:"lists"`
 	ResultOutputFile *string          `pulumi:"resultOutputFile"`
-	StartTime        string           `pulumi:"startTime"`
+	// Start time of the backup.
+	StartTime string `pulumi:"startTime"`
 }
 
 func GetBackupsOutput(ctx *pulumi.Context, args GetBackupsOutputArgs, opts ...pulumi.InvokeOption) GetBackupsResultOutput {
@@ -49,11 +198,16 @@ func GetBackupsOutput(ctx *pulumi.Context, args GetBackupsOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getBackups.
 type GetBackupsOutputArgs struct {
-	BackupName       pulumi.StringPtrInput `pulumi:"backupName"`
-	EndTime          pulumi.StringInput    `pulumi:"endTime"`
-	InstanceId       pulumi.StringInput    `pulumi:"instanceId"`
+	// Filter by backup name, do not filter if left blank.
+	BackupName pulumi.StringPtrInput `pulumi:"backupName"`
+	// End time of the instance list, like yyyy-MM-dd HH:mm:ss.
+	EndTime pulumi.StringInput `pulumi:"endTime"`
+	// Instance ID.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Used to store results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
-	StartTime        pulumi.StringInput    `pulumi:"startTime"`
+	// Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
+	StartTime pulumi.StringInput `pulumi:"startTime"`
 }
 
 func (GetBackupsOutputArgs) ElementType() reflect.Type {
@@ -79,6 +233,7 @@ func (o GetBackupsResultOutput) BackupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBackupsResult) *string { return v.BackupName }).(pulumi.StringPtrOutput)
 }
 
+// End time of the backup.
 func (o GetBackupsResultOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsResult) string { return v.EndTime }).(pulumi.StringOutput)
 }
@@ -88,10 +243,12 @@ func (o GetBackupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Instance ID.
 func (o GetBackupsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// A list of SQL Server backup. Each element contains the following attributes:
 func (o GetBackupsResultOutput) Lists() GetBackupsListArrayOutput {
 	return o.ApplyT(func(v GetBackupsResult) []GetBackupsList { return v.Lists }).(GetBackupsListArrayOutput)
 }
@@ -100,6 +257,7 @@ func (o GetBackupsResultOutput) ResultOutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBackupsResult) *string { return v.ResultOutputFile }).(pulumi.StringPtrOutput)
 }
 
+// Start time of the backup.
 func (o GetBackupsResultOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsResult) string { return v.StartTime }).(pulumi.StringOutput)
 }

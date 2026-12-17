@@ -33,21 +33,41 @@ import * as utilities from "../utilities";
  * const secondVpcId = vpcTwo.then(vpcTwo => vpcTwo.instanceLists?.[0]?.vpcId);
  * const secondSubnetId = vpcTwo.then(vpcTwo => vpcTwo.instanceLists?.[0]?.subnetId);
  * const sg = new tencentcloud.security.Group("sg", {name: "tf-example-sg"});
- * const sgId = sg.id;
+ * const sgRule = new tencentcloud.security.GroupRuleSet("sg_rule", {
+ *     securityGroupId: sg.id,
+ *     ingresses: [
+ *         {
+ *             action: "ACCEPT",
+ *             cidrBlock: "10.0.0.0/16",
+ *             protocol: "ALL",
+ *             port: "ALL",
+ *         },
+ *         {
+ *             action: "ACCEPT",
+ *             cidrBlock: "172.16.0.0/22",
+ *             protocol: "ALL",
+ *             port: "ALL",
+ *         },
+ *         {
+ *             action: "DROP",
+ *             cidrBlock: "0.0.0.0/0",
+ *             protocol: "ALL",
+ *             port: "ALL",
+ *         },
+ *     ],
+ *     egresses: [{
+ *         action: "ACCEPT",
+ *         cidrBlock: "172.16.0.0/22",
+ *         protocol: "ALL",
+ *         port: "ALL",
+ *     }],
+ * });
+ * const sgId = sgRule.id;
  * const _default = tencentcloud.images.getInstance({
  *     imageTypes: ["PUBLIC_IMAGE"],
  *     imageNameRegex: "Final",
  * });
  * const imageId = _default.then(_default => _default.imageId);
- * const sgRule = new tencentcloud.index.SecurityGroupLiteRule("sg_rule", {
- *     securityGroupId: sg.id,
- *     ingresses: [
- *         "ACCEPT#10.0.0.0/16#ALL#ALL",
- *         "ACCEPT#172.16.0.0/22#ALL#ALL",
- *         "DROP#0.0.0.0/0#ALL#ALL",
- *     ],
- *     egresses: ["ACCEPT#172.16.0.0/22#ALL#ALL"],
- * });
  * const example = new tencentcloud.kubernetes.Cluster("example", {
  *     vpcId: firstVpcId,
  *     clusterCidr: exampleClusterCidr,

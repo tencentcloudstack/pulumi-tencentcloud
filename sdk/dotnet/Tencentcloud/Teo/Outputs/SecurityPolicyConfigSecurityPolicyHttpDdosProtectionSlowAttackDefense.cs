@@ -23,6 +23,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// </summary>
         public readonly string Enabled;
         /// <summary>
+        /// Rule ID of slow attack protection, output only.
+        /// </summary>
+        public readonly string? Id;
+        /// <summary>
         /// Specific configuration of the minimum rate threshold for text transmission. This field is required when Enabled is on.
         /// </summary>
         public readonly Outputs.SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseMinimalRequestBodyTransferRate? MinimalRequestBodyTransferRate;
@@ -37,12 +41,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
 
             string enabled,
 
+            string? id,
+
             Outputs.SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseMinimalRequestBodyTransferRate? minimalRequestBodyTransferRate,
 
             Outputs.SecurityPolicyConfigSecurityPolicyHttpDdosProtectionSlowAttackDefenseRequestBodyTransferTimeout? requestBodyTransferTimeout)
         {
             Action = action;
             Enabled = enabled;
+            Id = id;
             MinimalRequestBodyTransferRate = minimalRequestBodyTransferRate;
             RequestBodyTransferTimeout = requestBodyTransferTimeout;
         }

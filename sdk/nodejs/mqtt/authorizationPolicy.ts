@@ -27,6 +27,10 @@ import * as utilities from "../utilities";
  *     clientId: "client",
  *     ip: "192.168.1.1",
  *     remark: "policy remark.",
+ *     resourceItems: [
+ *         "home/#",
+ *         "path/#",
+ *     ],
  * });
  * ```
  *
@@ -143,6 +147,10 @@ export class AuthorizationPolicy extends pulumi.CustomResource {
      */
     declare public readonly remark: pulumi.Output<string | undefined>;
     /**
+     * Authorization resources, supports function expressions.
+     */
+    declare public readonly resourceItems: pulumi.Output<string[]>;
+    /**
      * Resources, requiring matching subscriptions.
      */
     declare public readonly resources: pulumi.Output<string | undefined>;
@@ -179,6 +187,7 @@ export class AuthorizationPolicy extends pulumi.CustomResource {
             resourceInputs["priority"] = state?.priority;
             resourceInputs["qos"] = state?.qos;
             resourceInputs["remark"] = state?.remark;
+            resourceInputs["resourceItems"] = state?.resourceItems;
             resourceInputs["resources"] = state?.resources;
             resourceInputs["retain"] = state?.retain;
             resourceInputs["username"] = state?.username;
@@ -218,6 +227,7 @@ export class AuthorizationPolicy extends pulumi.CustomResource {
             resourceInputs["priority"] = args?.priority;
             resourceInputs["qos"] = args?.qos;
             resourceInputs["remark"] = args?.remark;
+            resourceInputs["resourceItems"] = args?.resourceItems;
             resourceInputs["resources"] = args?.resources;
             resourceInputs["retain"] = args?.retain;
             resourceInputs["username"] = args?.username;
@@ -277,6 +287,10 @@ export interface AuthorizationPolicyState {
      */
     remark?: pulumi.Input<string | undefined>;
     /**
+     * Authorization resources, supports function expressions.
+     */
+    resourceItems?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Resources, requiring matching subscriptions.
      */
     resources?: pulumi.Input<string | undefined>;
@@ -334,6 +348,10 @@ export interface AuthorizationPolicyArgs {
      * Remarks, up to 128 characters.
      */
     remark?: pulumi.Input<string | undefined>;
+    /**
+     * Authorization resources, supports function expressions.
+     */
+    resourceItems?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Resources, requiring matching subscriptions.
      */

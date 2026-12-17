@@ -29,6 +29,7 @@ from .function_replica import *
 from .function_rule import *
 from .function_rule_priority import *
 from .function_runtime_environment import *
+from .get_available_origin_acl_family import *
 from .get_billing_data import *
 from .get_config_group_version_detail import *
 from .get_config_group_versions import *

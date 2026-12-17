@@ -12,6 +12,109 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a css recordTemplate
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/css"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := css.NewRecordTemplate(ctx, "record_template", &css.RecordTemplateArgs{
+//				TemplateName: pulumi.String("demo"),
+//				Description:  pulumi.String("this is demo"),
+//				FlvParam: &css.RecordTemplateFlvParamArgs{
+//					RecordInterval: pulumi.Int(30),
+//					StorageTime:    pulumi.Int(2),
+//					Enable:         pulumi.Int(0),
+//					VodSubAppId:    pulumi.Int(123),
+//					VodFileName:    pulumi.String("demo"),
+//					Procedure:      pulumi.String(""),
+//					StorageMode:    pulumi.String("Normal"),
+//					ClassId:        pulumi.Int(123),
+//				},
+//				HlsParam: &css.RecordTemplateHlsParamArgs{
+//					RecordInterval: pulumi.Int(40),
+//					StorageTime:    pulumi.Int(2),
+//					Enable:         pulumi.Int(1),
+//					VodSubAppId:    pulumi.Int(123),
+//					VodFileName:    pulumi.String("test"),
+//					Procedure:      pulumi.String(""),
+//					StorageMode:    pulumi.String("Cold"),
+//					ClassId:        pulumi.Int(123),
+//				},
+//				Mp4Param: &css.RecordTemplateMp4ParamArgs{
+//					RecordInterval: pulumi.Int(45),
+//					StorageTime:    pulumi.Int(56),
+//					Enable:         pulumi.Int(0),
+//					VodSubAppId:    pulumi.Int(234),
+//					VodFileName:    pulumi.String("test"),
+//					Procedure:      pulumi.String(""),
+//					StorageMode:    pulumi.String("Cold"),
+//					ClassId:        pulumi.Int(123),
+//				},
+//				AacParam: &css.RecordTemplateAacParamArgs{
+//					RecordInterval: pulumi.Int(5678),
+//					StorageTime:    pulumi.Int(1234),
+//					Enable:         pulumi.Int(1),
+//					VodSubAppId:    pulumi.Int(123),
+//					VodFileName:    pulumi.String("test"),
+//					Procedure:      pulumi.String(""),
+//					StorageMode:    pulumi.String("Normal"),
+//					ClassId:        pulumi.Int(123),
+//				},
+//				IsDelayLive: pulumi.Int(1),
+//				HlsSpecialParam: &css.RecordTemplateHlsSpecialParamArgs{
+//					FlowContinueDuration: pulumi.Int(1200),
+//				},
+//				Mp3Param: &css.RecordTemplateMp3ParamArgs{
+//					RecordInterval: pulumi.Int(100),
+//					StorageTime:    pulumi.Int(100),
+//					Enable:         pulumi.Int(1),
+//					VodSubAppId:    pulumi.Int(123),
+//					VodFileName:    pulumi.String("test"),
+//					Procedure:      pulumi.String(""),
+//					StorageMode:    pulumi.String("Normal"),
+//					ClassId:        pulumi.Int(123),
+//				},
+//				RemoveWatermark: pulumi.Bool(true),
+//				FlvSpecialParam: &css.RecordTemplateFlvSpecialParamArgs{
+//					UploadInRecording: pulumi.Bool(true),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30845)
+// * Read: [DescribeLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30840)
+// * Update: [ModifyLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30838)
+// * Delete: [DeleteLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30842)
+//
+// ## Import
+//
+// css recordTemplate can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Css/recordTemplate:RecordTemplate record_template templateId
+// ```
 type RecordTemplate struct {
 	pulumi.CustomResourceState
 

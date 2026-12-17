@@ -90,6 +90,21 @@ def get_cluster_instance_groups(cluster_id: Optional[_builtins.str] = None,
     """
     Use this data source to query detailed information of cynosdb cluster_instance_groups
 
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    cluster_instance_groups = tencentcloud.cynosdb.get_cluster_instance_groups(cluster_id="cynosdbmysql-xxxxxx")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeClusterInstanceGrps](https://www.tencentcloud.com/document/api/1098/40751)
+
 
     :param _builtins.str cluster_id: The ID of cluster.
     :param _builtins.str result_output_file: Used to save results.
@@ -110,6 +125,21 @@ def get_cluster_instance_groups_output(cluster_id: pulumi.Input[Optional[_builti
                                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetClusterInstanceGroupsResult]:
     """
     Use this data source to query detailed information of cynosdb cluster_instance_groups
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    cluster_instance_groups = tencentcloud.cynosdb.get_cluster_instance_groups(cluster_id="cynosdbmysql-xxxxxx")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeClusterInstanceGrps](https://www.tencentcloud.com/document/api/1098/40751)
 
 
     :param _builtins.str cluster_id: The ID of cluster.

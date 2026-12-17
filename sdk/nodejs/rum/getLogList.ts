@@ -4,6 +4,30 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of rum logList
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const logList = tencentcloud.rum.getLogList({
+ *     orderBy: "desc",
+ *     startTime: "1625444040000",
+ *     query: "id:123 AND type:\"log\"",
+ *     endTime: "1625454840000",
+ *     projectId: 1,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRumLogList](https://www.tencentcloud.com/document/api/1131/53259)
+ */
 export function getLogList(args: GetLogListArgs, opts?: pulumi.InvokeOptions): Promise<GetLogListResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Rum/getLogList:getLogList", {
@@ -20,11 +44,29 @@ export function getLogList(args: GetLogListArgs, opts?: pulumi.InvokeOptions): P
  * A collection of arguments for invoking getLogList.
  */
 export interface GetLogListArgs {
+    /**
+     * End time but is represented using a timestamp in milliseconds.
+     */
     endTime: string;
+    /**
+     * Sorting method. `desc`:Descending order; `asc`: Ascending order.
+     */
     orderBy: string;
+    /**
+     * Project ID.
+     */
     projectId: number;
+    /**
+     * Log Query syntax statement.
+     */
     query: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
+    /**
+     * Start time but is represented using a timestamp in milliseconds.
+     */
     startTime: string;
 }
 
@@ -40,10 +82,37 @@ export interface GetLogListResult {
     readonly orderBy: string;
     readonly projectId: number;
     readonly query: string;
+    /**
+     * Return value.
+     */
     readonly result: string;
     readonly resultOutputFile?: string;
     readonly startTime: string;
 }
+/**
+ * Use this data source to query detailed information of rum logList
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const logList = tencentcloud.rum.getLogList({
+ *     orderBy: "desc",
+ *     startTime: "1625444040000",
+ *     query: "id:123 AND type:\"log\"",
+ *     endTime: "1625454840000",
+ *     projectId: 1,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRumLogList](https://www.tencentcloud.com/document/api/1131/53259)
+ */
 export function getLogListOutput(args: GetLogListOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetLogListResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Rum/getLogList:getLogList", {
@@ -60,10 +129,28 @@ export function getLogListOutput(args: GetLogListOutputArgs, opts?: pulumi.Invok
  * A collection of arguments for invoking getLogList.
  */
 export interface GetLogListOutputArgs {
+    /**
+     * End time but is represented using a timestamp in milliseconds.
+     */
     endTime: pulumi.Input<string>;
+    /**
+     * Sorting method. `desc`:Descending order; `asc`: Ascending order.
+     */
     orderBy: pulumi.Input<string>;
+    /**
+     * Project ID.
+     */
     projectId: pulumi.Input<number>;
+    /**
+     * Log Query syntax statement.
+     */
     query: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
+    /**
+     * Start time but is represented using a timestamp in milliseconds.
+     */
     startTime: pulumi.Input<string>;
 }

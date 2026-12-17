@@ -8,6 +8,84 @@ import * as utilities from "../utilities";
 
 /**
  * Use this data source to query the list of SQL Server account DB privileges.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "sqlserver",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "example-vpc",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "example-vpc",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const securityGroup = new tencentcloud.security.Group("security_group", {
+ *     name: "example-sg",
+ *     description: "desc.",
+ * });
+ * const example = new tencentcloud.sqlserver.Instance("example", {
+ *     name: "tf_example_sql",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     chargeType: "POSTPAID_BY_HOUR",
+ *     period: 1,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     securityGroups: [securityGroup.id],
+ *     projectId: 0,
+ *     memory: 2,
+ *     storage: 20,
+ *     maintenanceWeekSets: [
+ *         1,
+ *         2,
+ *         3,
+ *     ],
+ *     maintenanceStartTime: "01:00",
+ *     maintenanceTimeSpan: 3,
+ *     tags: {
+ *         createBy: "tfExample",
+ *     },
+ * });
+ * const exampleDb = new tencentcloud.sqlserver.Db("example", {
+ *     instanceId: example.id,
+ *     name: "tfExampleDb",
+ *     charset: "Chinese_PRC_BIN",
+ *     remark: "remark desc.",
+ * });
+ * const exampleAccount = new tencentcloud.sqlserver.Account("example", {
+ *     instanceId: example.id,
+ *     name: "tf_example_account",
+ *     password: "PassWord@123",
+ *     remark: "remark desc.",
+ * });
+ * const exampleAccountDbAttachment = new tencentcloud.sqlserver.AccountDbAttachment("example", {
+ *     instanceId: example.id,
+ *     accountName: exampleAccount.name,
+ *     dbName: exampleDb.name,
+ *     privilege: "ReadWrite",
+ * });
+ * const test = tencentcloud.sqlserver.getAccountDbAttachmentsOutput({
+ *     instanceId: example.id,
+ *     accountName: exampleAccountDbAttachment.accountName,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read:
+ *   - [DescribeAccounts](https://www.tencentcloud.com/document/api/238/32116)
+ *   - [DescribeDBs](https://www.tencentcloud.com/document/api/238/32114)
  */
 export function getAccountDbAttachments(args: GetAccountDbAttachmentsArgs, opts?: pulumi.InvokeOptions): Promise<GetAccountDbAttachmentsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -69,6 +147,84 @@ export interface GetAccountDbAttachmentsResult {
 }
 /**
  * Use this data source to query the list of SQL Server account DB privileges.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "sqlserver",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "example-vpc",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "example-vpc",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const securityGroup = new tencentcloud.security.Group("security_group", {
+ *     name: "example-sg",
+ *     description: "desc.",
+ * });
+ * const example = new tencentcloud.sqlserver.Instance("example", {
+ *     name: "tf_example_sql",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     chargeType: "POSTPAID_BY_HOUR",
+ *     period: 1,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     securityGroups: [securityGroup.id],
+ *     projectId: 0,
+ *     memory: 2,
+ *     storage: 20,
+ *     maintenanceWeekSets: [
+ *         1,
+ *         2,
+ *         3,
+ *     ],
+ *     maintenanceStartTime: "01:00",
+ *     maintenanceTimeSpan: 3,
+ *     tags: {
+ *         createBy: "tfExample",
+ *     },
+ * });
+ * const exampleDb = new tencentcloud.sqlserver.Db("example", {
+ *     instanceId: example.id,
+ *     name: "tfExampleDb",
+ *     charset: "Chinese_PRC_BIN",
+ *     remark: "remark desc.",
+ * });
+ * const exampleAccount = new tencentcloud.sqlserver.Account("example", {
+ *     instanceId: example.id,
+ *     name: "tf_example_account",
+ *     password: "PassWord@123",
+ *     remark: "remark desc.",
+ * });
+ * const exampleAccountDbAttachment = new tencentcloud.sqlserver.AccountDbAttachment("example", {
+ *     instanceId: example.id,
+ *     accountName: exampleAccount.name,
+ *     dbName: exampleDb.name,
+ *     privilege: "ReadWrite",
+ * });
+ * const test = tencentcloud.sqlserver.getAccountDbAttachmentsOutput({
+ *     instanceId: example.id,
+ *     accountName: exampleAccountDbAttachment.accountName,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read:
+ *   - [DescribeAccounts](https://www.tencentcloud.com/document/api/238/32116)
+ *   - [DescribeDBs](https://www.tencentcloud.com/document/api/238/32114)
  */
 export function getAccountDbAttachmentsOutput(args: GetAccountDbAttachmentsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetAccountDbAttachmentsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

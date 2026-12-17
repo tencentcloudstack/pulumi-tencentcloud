@@ -19,6 +19,103 @@ import (
 // > **NOTE:** This resource is designed to cater for the scenario of creating CVM in large batches.
 //
 // > **NOTE:** After run command `pulumi up`, must wait all cvms is ready, then run command `pulumi preview`, either it will cause state change.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			myFavoriteImage, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+//				ImageTypes: []string{
+//					"PUBLIC_IMAGE",
+//				},
+//				OsName: pulumi.StringRef("Tencent Linux release 3.2 (Final)"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			myFavoriteInstanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+//				Filters: []instance.GetTypesFilter{
+//					{
+//						Name: "instance-family",
+//						Values: []string{
+//							"S3",
+//						},
+//					},
+//				},
+//				CpuCoreCount: pulumi.IntRef(1),
+//				MemorySize:   pulumi.IntRef(1),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			myFavoriteZones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cvm",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Create VPC resource
+//			app, err := vpc.NewInstance(ctx, "app", &vpc.InstanceArgs{
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//				Name:      pulumi.String("awesome_app_vpc"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			appInstance, err := subnet.NewInstance(ctx, "app", &subnet.InstanceArgs{
+//				VpcId:            app.ID().ToIDOutput().ToStringOutput(),
+//				AvailabilityZone: pulumi.String(myFavoriteZones.Zones[0].Name),
+//				Name:             pulumi.String("awesome_app_subnet"),
+//				CidrBlock:        pulumi.String("10.0.1.0/24"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Create 10 CVM instances to host awesome_app
+//			_, err = instance.NewSet(ctx, "my_awesome_app", &instance.SetArgs{
+//				InstanceCount:    pulumi.Int(10),
+//				InstanceName:     pulumi.String("awesome_app"),
+//				AvailabilityZone: pulumi.String(myFavoriteZones.Zones[0].Name),
+//				ImageId:          pulumi.String(myFavoriteImage.Images[0].ImageId),
+//				InstanceType:     pulumi.String(myFavoriteInstanceTypes.InstanceTypes[0].InstanceType),
+//				SystemDiskType:   pulumi.String("CLOUD_PREMIUM"),
+//				SystemDiskSize:   pulumi.Int(50),
+//				Hostname:         pulumi.String("user"),
+//				ProjectId:        pulumi.Int(0),
+//				VpcId:            app.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:         appInstance.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+// * Update:
+//   - [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+//   - [TerminateInstances](https://www.tencentcloud.com/document/api/213/33234)
 type Set struct {
 	pulumi.CustomResourceState
 

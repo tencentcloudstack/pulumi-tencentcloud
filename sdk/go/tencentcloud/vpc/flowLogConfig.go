@@ -12,9 +12,166 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Provides a resource to create a vpc flowLogConfig
+// Provides a resource to create a vpc flow log config
 //
 // ## Example Usage
+//
+// ### If disable FlowLogs
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cls"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eni"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cvm",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			image, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+//				ImageTypes: []string{
+//					"PUBLIC_IMAGE",
+//				},
+//				ImageNameRegex: pulumi.StringRef("Final"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+//				Filters: []instance.GetTypesFilter{
+//					{
+//						Name: "zone",
+//						Values: pulumi.StringArray{
+//							zones.Zones[0].Name,
+//						},
+//					},
+//					{
+//						Name: "instance-family",
+//						Values: []string{
+//							"S5",
+//						},
+//					},
+//				},
+//				CpuCoreCount:   pulumi.IntRef(2),
+//				ExcludeSoldOut: pulumi.BoolRef(true),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			logset, err := cls.NewLogset(ctx, "logset", &cls.LogsetArgs{
+//				LogsetName: pulumi.String("delogsetmo"),
+//				Tags: pulumi.StringMap{
+//					"test": pulumi.String("test"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			topic, err := cls.NewTopic(ctx, "topic", &cls.TopicArgs{
+//				TopicName:          pulumi.String("topic"),
+//				LogsetId:           logset.ID().ToIDOutput().ToStringOutput(),
+//				AutoSplit:          pulumi.Bool(false),
+//				MaxSplitPartitions: pulumi.Int(20),
+//				PartitionCount:     pulumi.Int(1),
+//				Period:             pulumi.Int(10),
+//				StorageType:        pulumi.String("hot"),
+//				Tags: pulumi.StringMap{
+//					"test": pulumi.String("test"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-flow-log-vpc"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("vpc-flow-log-subnet"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := eni.NewInstance(ctx, "example", &eni.InstanceArgs{
+//				Name:        pulumi.String("vpc-flow-log-eni"),
+//				VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:    subnet2.ID().ToIDOutput().ToStringOutput(),
+//				Description: pulumi.String("eni desc"),
+//				Ipv4Count:   pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleInstance, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+//				InstanceName:           pulumi.String("ci-test-eni-attach"),
+//				AvailabilityZone:       pulumi.String(zones.Zones[0].Name),
+//				ImageId:                pulumi.String(image.Images[0].ImageId),
+//				InstanceType:           pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+//				SystemDiskType:         pulumi.String("CLOUD_PREMIUM"),
+//				DisableSecurityService: pulumi.Bool(true),
+//				DisableMonitorService:  pulumi.Bool(true),
+//				VpcId:                  vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               subnet2.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleAttachment, err := eni.NewAttachment(ctx, "example", &eni.AttachmentArgs{
+//				EniId:      example.ID().ToIDOutput().ToStringOutput(),
+//				InstanceId: exampleInstance.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleFlowLog, err := vpc.NewFlowLog(ctx, "example", &vpc.FlowLogArgs{
+//				FlowLogName:        pulumi.String("tf-example-vpc-flow-log"),
+//				ResourceType:       pulumi.String("NETWORKINTERFACE"),
+//				ResourceId:         exampleAttachment.EniId,
+//				TrafficType:        pulumi.String("ACCEPT"),
+//				VpcId:              vpc2.ID().ToIDOutput().ToStringOutput(),
+//				FlowLogDescription: pulumi.String("this is a testing flow log"),
+//				CloudLogId:         topic.ID().ToIDOutput().ToStringOutput(),
+//				StorageType:        pulumi.String("cls"),
+//				Tags: pulumi.StringMap{
+//					"testKey": pulumi.String("testValue"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewFlowLogConfig(ctx, "config", &vpc.FlowLogConfigArgs{
+//				FlowLogId: exampleFlowLog.ID().ToIDOutput().ToStringOutput(),
+//				Enable:    pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 //
 // ### If enable FlowLogs
 //

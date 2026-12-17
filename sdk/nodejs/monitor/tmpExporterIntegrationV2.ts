@@ -85,7 +85,7 @@ import * as utilities from "../utilities";
  *     },
  * });
  * // Integration Center: CVM Scrape Job
- * const exampleMonitorTmpExporterIntegration = new tencentcloud.index.MonitorTmpExporterIntegration("example", {
+ * const exampleTmpExporterIntegrationV2 = new tencentcloud.monitor.TmpExporterIntegrationV2("example", {
  *     instanceId: example.id,
  *     kind: "cvm-http-sd-exporter",
  *     content: JSON.stringify({

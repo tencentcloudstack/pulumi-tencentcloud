@@ -30,7 +30,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+//			_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 //				Name:             pulumi.String("test_file_system"),
 //				AvailabilityZone: pulumi.String("ap-guangzhou-3"),
 //				AccessGroupId:    pulumi.String("pgroup-7nx89k7l"),
@@ -61,7 +61,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+//			_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 //				Name:             pulumi.String("test_file_system"),
 //				AvailabilityZone: pulumi.String("ap-guangzhou-3"),
 //				AccessGroupId:    pulumi.String("pgroup-7nx89k7l"),
@@ -69,6 +69,47 @@ import (
 //				VpcId:            pulumi.String("vpc-ah9fbkap"),
 //				SubnetId:         pulumi.String("subnet-9mu2t9iw"),
 //				Encrypted:        pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Encrypted Nfs CFS with KMS Key
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cfs"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/kms"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := kms.NewKey(ctx, "example", &kms.KeyArgs{
+//				Alias:       pulumi.String("test-cfs-kms-key"),
+//				Description: pulumi.String("key for cfs encryption"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
+//				Name:             pulumi.String("test_file_system"),
+//				AvailabilityZone: pulumi.String("ap-guangzhou-3"),
+//				AccessGroupId:    pulumi.String("pgroup-7nx89k7l"),
+//				Protocol:         pulumi.String("NFS"),
+//				VpcId:            pulumi.String("vpc-ah9fbkap"),
+//				SubnetId:         pulumi.String("subnet-9mu2t9iw"),
+//				Encrypted:        pulumi.Bool(true),
+//				KmsKeyId:         example.ID().ToIDOutput().ToStringOutput(),
 //			})
 //			if err != nil {
 //				return err
@@ -93,7 +134,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+//			_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 //				Name:             pulumi.String("test_file_system"),
 //				AvailabilityZone: pulumi.String("ap-guangzhou-6"),
 //				AccessGroupId:    pulumi.String("pgroup-drwt29od"),
@@ -125,7 +166,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+//			_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 //				Name:             pulumi.String("test_file_system"),
 //				NetInterface:     pulumi.String("CCN"),
 //				AvailabilityZone: pulumi.String("ap-guangzhou-6"),
@@ -159,7 +200,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+//			_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 //				Name:             pulumi.String("test_file_system"),
 //				NetInterface:     pulumi.String("CCN"),
 //				AvailabilityZone: pulumi.String("ap-guangzhou-6"),
@@ -207,7 +248,7 @@ import (
 // Cloud file system can be imported using the id, e.g.
 //
 // ```sh
-// $ pulumi import tencentcloud:Cfs/fileSystem:FileSystem foo cfs-6hgquxmj
+// $ pulumi import tencentcloud:Cfs/fileSystem:FileSystem example cfs-6hgquxmj
 // ```
 type FileSystem struct {
 	pulumi.CustomResourceState
@@ -220,6 +261,8 @@ type FileSystem struct {
 	Capacity pulumi.IntOutput `pulumi:"capacity"`
 	// CCN instance ID (required if the network type is CCN).
 	CcnId pulumi.StringOutput `pulumi:"ccnId"`
+	// File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+	CfsVersion pulumi.StringOutput `pulumi:"cfsVersion"`
 	// CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
 	CidrBlock pulumi.StringOutput `pulumi:"cidrBlock"`
 	// Create time of the file system.
@@ -228,6 +271,10 @@ type FileSystem struct {
 	Encrypted pulumi.BoolOutput `pulumi:"encrypted"`
 	// Mount root-directory.
 	FsId pulumi.StringOutput `pulumi:"fsId"`
+	// ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+	KmsKeyId pulumi.StringOutput `pulumi:"kmsKeyId"`
+	// Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+	MetaType pulumi.StringOutput `pulumi:"metaType"`
 	// IP of mount point.
 	MountIp pulumi.StringOutput `pulumi:"mountIp"`
 	// Name of a file system.
@@ -236,6 +283,8 @@ type FileSystem struct {
 	NetInterface pulumi.StringPtrOutput `pulumi:"netInterface"`
 	// File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
 	Protocol pulumi.StringPtrOutput `pulumi:"protocol"`
+	// Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+	Scenario pulumi.StringOutput `pulumi:"scenario"`
 	// Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
 	StorageType pulumi.StringPtrOutput `pulumi:"storageType"`
 	// ID of a subnet.
@@ -290,6 +339,8 @@ type fileSystemState struct {
 	Capacity *int `pulumi:"capacity"`
 	// CCN instance ID (required if the network type is CCN).
 	CcnId *string `pulumi:"ccnId"`
+	// File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+	CfsVersion *string `pulumi:"cfsVersion"`
 	// CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
 	CidrBlock *string `pulumi:"cidrBlock"`
 	// Create time of the file system.
@@ -298,6 +349,10 @@ type fileSystemState struct {
 	Encrypted *bool `pulumi:"encrypted"`
 	// Mount root-directory.
 	FsId *string `pulumi:"fsId"`
+	// ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+	KmsKeyId *string `pulumi:"kmsKeyId"`
+	// Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+	MetaType *string `pulumi:"metaType"`
 	// IP of mount point.
 	MountIp *string `pulumi:"mountIp"`
 	// Name of a file system.
@@ -306,6 +361,8 @@ type fileSystemState struct {
 	NetInterface *string `pulumi:"netInterface"`
 	// File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
 	Protocol *string `pulumi:"protocol"`
+	// Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+	Scenario *string `pulumi:"scenario"`
 	// Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
 	StorageType *string `pulumi:"storageType"`
 	// ID of a subnet.
@@ -325,6 +382,8 @@ type FileSystemState struct {
 	Capacity pulumi.IntPtrInput
 	// CCN instance ID (required if the network type is CCN).
 	CcnId pulumi.StringPtrInput
+	// File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+	CfsVersion pulumi.StringPtrInput
 	// CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
 	CidrBlock pulumi.StringPtrInput
 	// Create time of the file system.
@@ -333,6 +392,10 @@ type FileSystemState struct {
 	Encrypted pulumi.BoolPtrInput
 	// Mount root-directory.
 	FsId pulumi.StringPtrInput
+	// ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+	KmsKeyId pulumi.StringPtrInput
+	// Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+	MetaType pulumi.StringPtrInput
 	// IP of mount point.
 	MountIp pulumi.StringPtrInput
 	// Name of a file system.
@@ -341,6 +404,8 @@ type FileSystemState struct {
 	NetInterface pulumi.StringPtrInput
 	// File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
 	Protocol pulumi.StringPtrInput
+	// Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+	Scenario pulumi.StringPtrInput
 	// Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
 	StorageType pulumi.StringPtrInput
 	// ID of a subnet.
@@ -364,10 +429,16 @@ type fileSystemArgs struct {
 	Capacity *int `pulumi:"capacity"`
 	// CCN instance ID (required if the network type is CCN).
 	CcnId *string `pulumi:"ccnId"`
+	// File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+	CfsVersion *string `pulumi:"cfsVersion"`
 	// CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
 	CidrBlock *string `pulumi:"cidrBlock"`
 	// Indicates whether the cfsFileSystem is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
 	Encrypted *bool `pulumi:"encrypted"`
+	// ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+	KmsKeyId *string `pulumi:"kmsKeyId"`
+	// Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+	MetaType *string `pulumi:"metaType"`
 	// IP of mount point.
 	MountIp *string `pulumi:"mountIp"`
 	// Name of a file system.
@@ -376,6 +447,8 @@ type fileSystemArgs struct {
 	NetInterface *string `pulumi:"netInterface"`
 	// File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
 	Protocol *string `pulumi:"protocol"`
+	// Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+	Scenario *string `pulumi:"scenario"`
 	// Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
 	StorageType *string `pulumi:"storageType"`
 	// ID of a subnet.
@@ -396,10 +469,16 @@ type FileSystemArgs struct {
 	Capacity pulumi.IntPtrInput
 	// CCN instance ID (required if the network type is CCN).
 	CcnId pulumi.StringPtrInput
+	// File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+	CfsVersion pulumi.StringPtrInput
 	// CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
 	CidrBlock pulumi.StringPtrInput
 	// Indicates whether the cfsFileSystem is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
 	Encrypted pulumi.BoolPtrInput
+	// ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+	KmsKeyId pulumi.StringPtrInput
+	// Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+	MetaType pulumi.StringPtrInput
 	// IP of mount point.
 	MountIp pulumi.StringPtrInput
 	// Name of a file system.
@@ -408,6 +487,8 @@ type FileSystemArgs struct {
 	NetInterface pulumi.StringPtrInput
 	// File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
 	Protocol pulumi.StringPtrInput
+	// Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+	Scenario pulumi.StringPtrInput
 	// Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
 	StorageType pulumi.StringPtrInput
 	// ID of a subnet.
@@ -525,6 +606,11 @@ func (o FileSystemOutput) CcnId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.CcnId }).(pulumi.StringOutput)
 }
 
+// File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+func (o FileSystemOutput) CfsVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.CfsVersion }).(pulumi.StringOutput)
+}
+
 // CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
 func (o FileSystemOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.CidrBlock }).(pulumi.StringOutput)
@@ -545,6 +631,16 @@ func (o FileSystemOutput) FsId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.FsId }).(pulumi.StringOutput)
 }
 
+// ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+func (o FileSystemOutput) KmsKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.KmsKeyId }).(pulumi.StringOutput)
+}
+
+// Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+func (o FileSystemOutput) MetaType() pulumi.StringOutput {
+	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.MetaType }).(pulumi.StringOutput)
+}
+
 // IP of mount point.
 func (o FileSystemOutput) MountIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.MountIp }).(pulumi.StringOutput)
@@ -563,6 +659,11 @@ func (o FileSystemOutput) NetInterface() pulumi.StringPtrOutput {
 // File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
 func (o FileSystemOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FileSystem) pulumi.StringPtrOutput { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+func (o FileSystemOutput) Scenario() pulumi.StringOutput {
+	return o.ApplyT(func(v *FileSystem) pulumi.StringOutput { return v.Scenario }).(pulumi.StringOutput)
 }
 
 // Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.

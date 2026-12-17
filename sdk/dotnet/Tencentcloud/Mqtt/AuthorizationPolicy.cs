@@ -38,6 +38,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mqtt
     ///         ClientId = "client",
     ///         Ip = "192.168.1.1",
     ///         Remark = "policy remark.",
+    ///         ResourceItems = new[]
+    ///         {
+    ///             "home/#",
+    ///             "path/#",
+    ///         },
     ///     });
     /// 
     /// });
@@ -158,6 +163,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mqtt
         /// </summary>
         [Output("remark")]
         public Output<string?> Remark { get; private set; } = null!;
+
+        /// <summary>
+        /// Authorization resources, supports function expressions.
+        /// </summary>
+        [Output("resourceItems")]
+        public Output<ImmutableArray<string>> ResourceItems { get; private set; } = null!;
 
         /// <summary>
         /// Resources, requiring matching subscriptions.
@@ -284,6 +295,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mqtt
         [Input("remark")]
         public Input<string>? Remark { get; set; }
 
+        [Input("resourceItems")]
+        private InputList<string>? _resourceItems;
+
+        /// <summary>
+        /// Authorization resources, supports function expressions.
+        /// </summary>
+        public InputList<string> ResourceItems
+        {
+            get => _resourceItems ?? (_resourceItems = new InputList<string>());
+            set => _resourceItems = value;
+        }
+
         /// <summary>
         /// Resources, requiring matching subscriptions.
         /// </summary>
@@ -375,6 +398,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mqtt
         /// </summary>
         [Input("remark")]
         public Input<string>? Remark { get; set; }
+
+        [Input("resourceItems")]
+        private InputList<string>? _resourceItems;
+
+        /// <summary>
+        /// Authorization resources, supports function expressions.
+        /// </summary>
+        public InputList<string> ResourceItems
+        {
+            get => _resourceItems ?? (_resourceItems = new InputList<string>());
+            set => _resourceItems = value;
+        }
 
         /// <summary>
         /// Resources, requiring matching subscriptions.

@@ -15,7 +15,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata.Outputs
     public sealed class GetOpsAsyncJobDataResult
     {
         /// <summary>
-        /// Operation ID.
+        /// Asynchronous operation ID.
         /// </summary>
         public readonly string? AsyncId;
         /// <summary>

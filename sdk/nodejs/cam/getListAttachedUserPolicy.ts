@@ -6,6 +6,27 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of cam listAttachedUserPolicy
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const listAttachedUserPolicy = tencentcloud.cam.getListAttachedUserPolicy({
+ *     targetUin: 100032767426,
+ *     attachType: 0,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [ListAttachedUserAllPolicies](https://www.tencentcloud.com/document/api/598/44834)
+ */
 export function getListAttachedUserPolicy(args: GetListAttachedUserPolicyArgs, opts?: pulumi.InvokeOptions): Promise<GetListAttachedUserPolicyResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Cam/getListAttachedUserPolicy:getListAttachedUserPolicy", {
@@ -21,10 +42,25 @@ export function getListAttachedUserPolicy(args: GetListAttachedUserPolicyArgs, o
  * A collection of arguments for invoking getListAttachedUserPolicy.
  */
 export interface GetListAttachedUserPolicyArgs {
+    /**
+     * 0: Return direct association and group association policies, 1: Only return direct association policies, 2: Only return group association policies.
+     */
     attachType: number;
+    /**
+     * Search Keywords.
+     */
     keyword?: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
+    /**
+     * Policy type.
+     */
     strategyType?: number;
+    /**
+     * Target User ID.
+     */
     targetUin: number;
 }
 
@@ -38,11 +74,38 @@ export interface GetListAttachedUserPolicyResult {
      */
     readonly id: string;
     readonly keyword?: string;
+    /**
+     * Policy List Data.
+     */
     readonly policyLists: outputs.Cam.GetListAttachedUserPolicyPolicyList[];
     readonly resultOutputFile?: string;
+    /**
+     * Policy type (1 represents custom policy, 2 represents preset policy).
+     */
     readonly strategyType?: number;
     readonly targetUin: number;
 }
+/**
+ * Use this data source to query detailed information of cam listAttachedUserPolicy
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const listAttachedUserPolicy = tencentcloud.cam.getListAttachedUserPolicy({
+ *     targetUin: 100032767426,
+ *     attachType: 0,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [ListAttachedUserAllPolicies](https://www.tencentcloud.com/document/api/598/44834)
+ */
 export function getListAttachedUserPolicyOutput(args: GetListAttachedUserPolicyOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetListAttachedUserPolicyResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Cam/getListAttachedUserPolicy:getListAttachedUserPolicy", {
@@ -58,9 +121,24 @@ export function getListAttachedUserPolicyOutput(args: GetListAttachedUserPolicyO
  * A collection of arguments for invoking getListAttachedUserPolicy.
  */
 export interface GetListAttachedUserPolicyOutputArgs {
+    /**
+     * 0: Return direct association and group association policies, 1: Only return direct association policies, 2: Only return group association policies.
+     */
     attachType: pulumi.Input<number>;
+    /**
+     * Search Keywords.
+     */
     keyword?: pulumi.Input<string | undefined>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
+    /**
+     * Policy type.
+     */
     strategyType?: pulumi.Input<number | undefined>;
+    /**
+     * Target User ID.
+     */
     targetUin: pulumi.Input<number>;
 }

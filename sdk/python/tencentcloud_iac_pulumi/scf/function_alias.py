@@ -240,14 +240,67 @@ class FunctionAlias(pulumi.CustomResource):
                  routing_config: pulumi.Input[Optional[Union['FunctionAliasRoutingConfigArgs', 'FunctionAliasRoutingConfigArgsDict']]] = None,
                  __props__=None):
         """
-        Provides a resource to create a scf function_alias
+        Provides a resource to create a scf function alias
+
+        ## Example Usage
+
+        ### Route by weight
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.scf.FunctionAlias("example",
+            description="weight test",
+            function_name="keep-1676351130",
+            function_version="$LATEST",
+            name="weight",
+            namespace="default",
+            routing_config={
+                "additional_version_weights": [{
+                    "version": "2",
+                    "weight": 0.4,
+                }],
+            })
+        ```
+
+        ### Route by matching rules
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.scf.FunctionAlias("example",
+            description="matchs for test",
+            function_name="keep-1676351130",
+            function_version="3",
+            name="matchs",
+            namespace="default",
+            routing_config={
+                "additional_version_matches": [{
+                    "expression": "testuser",
+                    "key": "invoke.headers.User",
+                    "method": "exact",
+                    "version": "2",
+                }],
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateAlias](https://www.tencentcloud.com/document/api/583/36325)
+        * Read: [GetAlias](https://www.tencentcloud.com/document/api/583/36323)
+        * Update: [UpdateAlias](https://www.tencentcloud.com/document/api/583/36321)
+        * Delete: [DeleteAlias](https://www.tencentcloud.com/document/api/583/36324)
 
         ## Import
 
         scf function_alias can be imported using the id, e.g.
 
         ```sh
-        $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias function_alias namespace#functionName#name
+        $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias example namespace#functionName#name
         ```
 
 
@@ -267,14 +320,67 @@ class FunctionAlias(pulumi.CustomResource):
                  args: FunctionAliasArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a resource to create a scf function_alias
+        Provides a resource to create a scf function alias
+
+        ## Example Usage
+
+        ### Route by weight
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.scf.FunctionAlias("example",
+            description="weight test",
+            function_name="keep-1676351130",
+            function_version="$LATEST",
+            name="weight",
+            namespace="default",
+            routing_config={
+                "additional_version_weights": [{
+                    "version": "2",
+                    "weight": 0.4,
+                }],
+            })
+        ```
+
+        ### Route by matching rules
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.scf.FunctionAlias("example",
+            description="matchs for test",
+            function_name="keep-1676351130",
+            function_version="3",
+            name="matchs",
+            namespace="default",
+            routing_config={
+                "additional_version_matches": [{
+                    "expression": "testuser",
+                    "key": "invoke.headers.User",
+                    "method": "exact",
+                    "version": "2",
+                }],
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateAlias](https://www.tencentcloud.com/document/api/583/36325)
+        * Read: [GetAlias](https://www.tencentcloud.com/document/api/583/36323)
+        * Update: [UpdateAlias](https://www.tencentcloud.com/document/api/583/36321)
+        * Delete: [DeleteAlias](https://www.tencentcloud.com/document/api/583/36324)
 
         ## Import
 
         scf function_alias can be imported using the id, e.g.
 
         ```sh
-        $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias function_alias namespace#functionName#name
+        $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias example namespace#functionName#name
         ```
 
 

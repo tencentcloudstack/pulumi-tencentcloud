@@ -165,6 +165,26 @@ def get_instance(description: Optional[_builtins.str] = None,
     """
     Use this data source to query detailed information of DNATs.
 
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    # query by nat gateway id
+    foo = tencentcloud.dnats.get_instance(nat_id="nat-xfaq1")
+    # query by vpc id
+    foo2 = tencentcloud.dnats.get_instance(vpc_id="vpc-xfqag")
+    # query by elastic ip
+    foo3 = tencentcloud.dnats.get_instance(elastic_ip="123.207.115.136")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+
 
     :param _builtins.str description: Description of the NAT forward.
     :param _builtins.str elastic_ip: Network address of the EIP.
@@ -209,6 +229,26 @@ def get_instance_output(description: pulumi.Input[Optional[Optional[_builtins.st
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceResult]:
     """
     Use this data source to query detailed information of DNATs.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    # query by nat gateway id
+    foo = tencentcloud.dnats.get_instance(nat_id="nat-xfaq1")
+    # query by vpc id
+    foo2 = tencentcloud.dnats.get_instance(vpc_id="vpc-xfqag")
+    # query by elastic ip
+    foo3 = tencentcloud.dnats.get_instance(elastic_ip="123.207.115.136")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
 
 
     :param _builtins.str description: Description of the NAT forward.

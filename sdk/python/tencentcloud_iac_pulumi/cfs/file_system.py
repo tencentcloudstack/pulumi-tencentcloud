@@ -24,12 +24,16 @@ class FileSystemArgs:
                  availability_zone: pulumi.Input[_builtins.str],
                  capacity: pulumi.Input[Optional[_builtins.int]] = None,
                  ccn_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cfs_version: pulumi.Input[Optional[_builtins.str]] = None,
                  cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 meta_type: pulumi.Input[Optional[_builtins.str]] = None,
                  mount_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  net_interface: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 scenario: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_type: pulumi.Input[Optional[_builtins.str]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -41,12 +45,16 @@ class FileSystemArgs:
         :param pulumi.Input[_builtins.str] availability_zone: The available zone that the file system locates at.
         :param pulumi.Input[_builtins.int] capacity: File system capacity, in GiB (required for the Turbo series). For Standard Turbo, the minimum purchase required is 40,960 GiB (40 TiB) and the expansion increment is 20,480 GiB (20 TiB). For High-Performance Turbo, the minimum purchase required is 20,480 GiB (20 TiB) and the expansion increment is 10,240 GiB (10 TiB).
         :param pulumi.Input[_builtins.str] ccn_id: CCN instance ID (required if the network type is CCN).
+        :param pulumi.Input[_builtins.str] cfs_version: File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
         :param pulumi.Input[_builtins.str] cidr_block: CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
         :param pulumi.Input[_builtins.bool] encrypted: Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
+        :param pulumi.Input[_builtins.str] kms_key_id: ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        :param pulumi.Input[_builtins.str] meta_type: Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
         :param pulumi.Input[_builtins.str] mount_ip: IP of mount point.
         :param pulumi.Input[_builtins.str] name: Name of a file system.
         :param pulumi.Input[_builtins.str] net_interface: Network type, Default `VPC`. Valid values: `VPC` and `CCN`. Select `VPC` for a Standard or High-Performance file system, and `CCN` for a Standard Turbo or High-Performance Turbo one.
         :param pulumi.Input[_builtins.str] protocol: File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
+        :param pulumi.Input[_builtins.str] scenario: Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
         :param pulumi.Input[_builtins.str] storage_type: Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
         :param pulumi.Input[_builtins.str] subnet_id: ID of a subnet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tags.
@@ -58,10 +66,16 @@ class FileSystemArgs:
             pulumi.set(__self__, "capacity", capacity)
         if ccn_id is not None:
             pulumi.set(__self__, "ccn_id", ccn_id)
+        if cfs_version is not None:
+            pulumi.set(__self__, "cfs_version", cfs_version)
         if cidr_block is not None:
             pulumi.set(__self__, "cidr_block", cidr_block)
         if encrypted is not None:
             pulumi.set(__self__, "encrypted", encrypted)
+        if kms_key_id is not None:
+            pulumi.set(__self__, "kms_key_id", kms_key_id)
+        if meta_type is not None:
+            pulumi.set(__self__, "meta_type", meta_type)
         if mount_ip is not None:
             pulumi.set(__self__, "mount_ip", mount_ip)
         if name is not None:
@@ -70,6 +84,8 @@ class FileSystemArgs:
             pulumi.set(__self__, "net_interface", net_interface)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
+        if scenario is not None:
+            pulumi.set(__self__, "scenario", scenario)
         if storage_type is not None:
             pulumi.set(__self__, "storage_type", storage_type)
         if subnet_id is not None:
@@ -128,6 +144,18 @@ class FileSystemArgs:
         pulumi.set(self, "ccn_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="cfsVersion")
+    def cfs_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+        """
+        return pulumi.get(self, "cfs_version")
+
+    @cfs_version.setter
+    def cfs_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cfs_version", value)
+
+    @_builtins.property
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -150,6 +178,30 @@ class FileSystemArgs:
     @encrypted.setter
     def encrypted(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "encrypted", value)
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+    @kms_key_id.setter
+    def kms_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kms_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metaType")
+    def meta_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+        """
+        return pulumi.get(self, "meta_type")
+
+    @meta_type.setter
+    def meta_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "meta_type", value)
 
     @_builtins.property
     @pulumi.getter(name="mountIp")
@@ -198,6 +250,18 @@ class FileSystemArgs:
     @protocol.setter
     def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scenario(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+        """
+        return pulumi.get(self, "scenario")
+
+    @scenario.setter
+    def scenario(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scenario", value)
 
     @_builtins.property
     @pulumi.getter(name="storageType")
@@ -255,14 +319,18 @@ class _FileSystemState:
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  capacity: pulumi.Input[Optional[_builtins.int]] = None,
                  ccn_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cfs_version: pulumi.Input[Optional[_builtins.str]] = None,
                  cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
                  fs_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 meta_type: pulumi.Input[Optional[_builtins.str]] = None,
                  mount_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  net_interface: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 scenario: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_type: pulumi.Input[Optional[_builtins.str]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -274,14 +342,18 @@ class _FileSystemState:
         :param pulumi.Input[_builtins.str] availability_zone: The available zone that the file system locates at.
         :param pulumi.Input[_builtins.int] capacity: File system capacity, in GiB (required for the Turbo series). For Standard Turbo, the minimum purchase required is 40,960 GiB (40 TiB) and the expansion increment is 20,480 GiB (20 TiB). For High-Performance Turbo, the minimum purchase required is 20,480 GiB (20 TiB) and the expansion increment is 10,240 GiB (10 TiB).
         :param pulumi.Input[_builtins.str] ccn_id: CCN instance ID (required if the network type is CCN).
+        :param pulumi.Input[_builtins.str] cfs_version: File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
         :param pulumi.Input[_builtins.str] cidr_block: CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
         :param pulumi.Input[_builtins.str] create_time: Create time of the file system.
         :param pulumi.Input[_builtins.bool] encrypted: Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
         :param pulumi.Input[_builtins.str] fs_id: Mount root-directory.
+        :param pulumi.Input[_builtins.str] kms_key_id: ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        :param pulumi.Input[_builtins.str] meta_type: Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
         :param pulumi.Input[_builtins.str] mount_ip: IP of mount point.
         :param pulumi.Input[_builtins.str] name: Name of a file system.
         :param pulumi.Input[_builtins.str] net_interface: Network type, Default `VPC`. Valid values: `VPC` and `CCN`. Select `VPC` for a Standard or High-Performance file system, and `CCN` for a Standard Turbo or High-Performance Turbo one.
         :param pulumi.Input[_builtins.str] protocol: File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
+        :param pulumi.Input[_builtins.str] scenario: Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
         :param pulumi.Input[_builtins.str] storage_type: Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
         :param pulumi.Input[_builtins.str] subnet_id: ID of a subnet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tags.
@@ -295,6 +367,8 @@ class _FileSystemState:
             pulumi.set(__self__, "capacity", capacity)
         if ccn_id is not None:
             pulumi.set(__self__, "ccn_id", ccn_id)
+        if cfs_version is not None:
+            pulumi.set(__self__, "cfs_version", cfs_version)
         if cidr_block is not None:
             pulumi.set(__self__, "cidr_block", cidr_block)
         if create_time is not None:
@@ -303,6 +377,10 @@ class _FileSystemState:
             pulumi.set(__self__, "encrypted", encrypted)
         if fs_id is not None:
             pulumi.set(__self__, "fs_id", fs_id)
+        if kms_key_id is not None:
+            pulumi.set(__self__, "kms_key_id", kms_key_id)
+        if meta_type is not None:
+            pulumi.set(__self__, "meta_type", meta_type)
         if mount_ip is not None:
             pulumi.set(__self__, "mount_ip", mount_ip)
         if name is not None:
@@ -311,6 +389,8 @@ class _FileSystemState:
             pulumi.set(__self__, "net_interface", net_interface)
         if protocol is not None:
             pulumi.set(__self__, "protocol", protocol)
+        if scenario is not None:
+            pulumi.set(__self__, "scenario", scenario)
         if storage_type is not None:
             pulumi.set(__self__, "storage_type", storage_type)
         if subnet_id is not None:
@@ -369,6 +449,18 @@ class _FileSystemState:
         pulumi.set(self, "ccn_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="cfsVersion")
+    def cfs_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+        """
+        return pulumi.get(self, "cfs_version")
+
+    @cfs_version.setter
+    def cfs_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cfs_version", value)
+
+    @_builtins.property
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -417,6 +509,30 @@ class _FileSystemState:
         pulumi.set(self, "fs_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+    @kms_key_id.setter
+    def kms_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "kms_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metaType")
+    def meta_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+        """
+        return pulumi.get(self, "meta_type")
+
+    @meta_type.setter
+    def meta_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "meta_type", value)
+
+    @_builtins.property
     @pulumi.getter(name="mountIp")
     def mount_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -463,6 +579,18 @@ class _FileSystemState:
     @protocol.setter
     def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scenario(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+        """
+        return pulumi.get(self, "scenario")
+
+    @scenario.setter
+    def scenario(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scenario", value)
 
     @_builtins.property
     @pulumi.getter(name="storageType")
@@ -523,12 +651,16 @@ class FileSystem(pulumi.CustomResource):
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  capacity: pulumi.Input[Optional[_builtins.int]] = None,
                  ccn_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cfs_version: pulumi.Input[Optional[_builtins.str]] = None,
                  cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 meta_type: pulumi.Input[Optional[_builtins.str]] = None,
                  mount_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  net_interface: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 scenario: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_type: pulumi.Input[Optional[_builtins.str]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -545,7 +677,7 @@ class FileSystem(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             availability_zone="ap-guangzhou-3",
             access_group_id="pgroup-7nx89k7l",
@@ -560,7 +692,7 @@ class FileSystem(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             availability_zone="ap-guangzhou-3",
             access_group_id="pgroup-7nx89k7l",
@@ -570,13 +702,33 @@ class FileSystem(pulumi.CustomResource):
             encrypted=True)
         ```
 
+        ### Encrypted Nfs CFS with KMS Key
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.kms.Key("example",
+            alias="test-cfs-kms-key",
+            description="key for cfs encryption")
+        example_file_system = tencentcloud.cfs.FileSystem("example",
+            name="test_file_system",
+            availability_zone="ap-guangzhou-3",
+            access_group_id="pgroup-7nx89k7l",
+            protocol="NFS",
+            vpc_id="vpc-ah9fbkap",
+            subnet_id="subnet-9mu2t9iw",
+            encrypted=True,
+            kms_key_id=example.id)
+        ```
+
         ### High-Performance Nfs CFS
 
         ```python
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             availability_zone="ap-guangzhou-6",
             access_group_id="pgroup-drwt29od",
@@ -592,7 +744,7 @@ class FileSystem(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             net_interface="CCN",
             availability_zone="ap-guangzhou-6",
@@ -610,7 +762,7 @@ class FileSystem(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             net_interface="CCN",
             availability_zone="ap-guangzhou-6",
@@ -647,7 +799,7 @@ class FileSystem(pulumi.CustomResource):
         Cloud file system can be imported using the id, e.g.
 
         ```sh
-        $ pulumi import tencentcloud:Cfs/fileSystem:FileSystem foo cfs-6hgquxmj
+        $ pulumi import tencentcloud:Cfs/fileSystem:FileSystem example cfs-6hgquxmj
         ```
 
 
@@ -657,12 +809,16 @@ class FileSystem(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] availability_zone: The available zone that the file system locates at.
         :param pulumi.Input[_builtins.int] capacity: File system capacity, in GiB (required for the Turbo series). For Standard Turbo, the minimum purchase required is 40,960 GiB (40 TiB) and the expansion increment is 20,480 GiB (20 TiB). For High-Performance Turbo, the minimum purchase required is 20,480 GiB (20 TiB) and the expansion increment is 10,240 GiB (10 TiB).
         :param pulumi.Input[_builtins.str] ccn_id: CCN instance ID (required if the network type is CCN).
+        :param pulumi.Input[_builtins.str] cfs_version: File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
         :param pulumi.Input[_builtins.str] cidr_block: CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
         :param pulumi.Input[_builtins.bool] encrypted: Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
+        :param pulumi.Input[_builtins.str] kms_key_id: ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        :param pulumi.Input[_builtins.str] meta_type: Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
         :param pulumi.Input[_builtins.str] mount_ip: IP of mount point.
         :param pulumi.Input[_builtins.str] name: Name of a file system.
         :param pulumi.Input[_builtins.str] net_interface: Network type, Default `VPC`. Valid values: `VPC` and `CCN`. Select `VPC` for a Standard or High-Performance file system, and `CCN` for a Standard Turbo or High-Performance Turbo one.
         :param pulumi.Input[_builtins.str] protocol: File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
+        :param pulumi.Input[_builtins.str] scenario: Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
         :param pulumi.Input[_builtins.str] storage_type: Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
         :param pulumi.Input[_builtins.str] subnet_id: ID of a subnet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tags.
@@ -685,7 +841,7 @@ class FileSystem(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             availability_zone="ap-guangzhou-3",
             access_group_id="pgroup-7nx89k7l",
@@ -700,7 +856,7 @@ class FileSystem(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             availability_zone="ap-guangzhou-3",
             access_group_id="pgroup-7nx89k7l",
@@ -710,13 +866,33 @@ class FileSystem(pulumi.CustomResource):
             encrypted=True)
         ```
 
+        ### Encrypted Nfs CFS with KMS Key
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.kms.Key("example",
+            alias="test-cfs-kms-key",
+            description="key for cfs encryption")
+        example_file_system = tencentcloud.cfs.FileSystem("example",
+            name="test_file_system",
+            availability_zone="ap-guangzhou-3",
+            access_group_id="pgroup-7nx89k7l",
+            protocol="NFS",
+            vpc_id="vpc-ah9fbkap",
+            subnet_id="subnet-9mu2t9iw",
+            encrypted=True,
+            kms_key_id=example.id)
+        ```
+
         ### High-Performance Nfs CFS
 
         ```python
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             availability_zone="ap-guangzhou-6",
             access_group_id="pgroup-drwt29od",
@@ -732,7 +908,7 @@ class FileSystem(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             net_interface="CCN",
             availability_zone="ap-guangzhou-6",
@@ -750,7 +926,7 @@ class FileSystem(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        foo = tencentcloud.cfs.FileSystem("foo",
+        example = tencentcloud.cfs.FileSystem("example",
             name="test_file_system",
             net_interface="CCN",
             availability_zone="ap-guangzhou-6",
@@ -787,7 +963,7 @@ class FileSystem(pulumi.CustomResource):
         Cloud file system can be imported using the id, e.g.
 
         ```sh
-        $ pulumi import tencentcloud:Cfs/fileSystem:FileSystem foo cfs-6hgquxmj
+        $ pulumi import tencentcloud:Cfs/fileSystem:FileSystem example cfs-6hgquxmj
         ```
 
 
@@ -810,12 +986,16 @@ class FileSystem(pulumi.CustomResource):
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  capacity: pulumi.Input[Optional[_builtins.int]] = None,
                  ccn_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cfs_version: pulumi.Input[Optional[_builtins.str]] = None,
                  cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
+                 kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 meta_type: pulumi.Input[Optional[_builtins.str]] = None,
                  mount_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  net_interface: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 scenario: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_type: pulumi.Input[Optional[_builtins.str]] = None,
                  subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -837,12 +1017,16 @@ class FileSystem(pulumi.CustomResource):
             __props__.__dict__["availability_zone"] = availability_zone
             __props__.__dict__["capacity"] = capacity
             __props__.__dict__["ccn_id"] = ccn_id
+            __props__.__dict__["cfs_version"] = cfs_version
             __props__.__dict__["cidr_block"] = cidr_block
             __props__.__dict__["encrypted"] = encrypted
+            __props__.__dict__["kms_key_id"] = kms_key_id
+            __props__.__dict__["meta_type"] = meta_type
             __props__.__dict__["mount_ip"] = mount_ip
             __props__.__dict__["name"] = name
             __props__.__dict__["net_interface"] = net_interface
             __props__.__dict__["protocol"] = protocol
+            __props__.__dict__["scenario"] = scenario
             __props__.__dict__["storage_type"] = storage_type
             __props__.__dict__["subnet_id"] = subnet_id
             __props__.__dict__["tags"] = tags
@@ -863,14 +1047,18 @@ class FileSystem(pulumi.CustomResource):
             availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
             capacity: pulumi.Input[Optional[_builtins.int]] = None,
             ccn_id: pulumi.Input[Optional[_builtins.str]] = None,
+            cfs_version: pulumi.Input[Optional[_builtins.str]] = None,
             cidr_block: pulumi.Input[Optional[_builtins.str]] = None,
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
             fs_id: pulumi.Input[Optional[_builtins.str]] = None,
+            kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+            meta_type: pulumi.Input[Optional[_builtins.str]] = None,
             mount_ip: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             net_interface: pulumi.Input[Optional[_builtins.str]] = None,
             protocol: pulumi.Input[Optional[_builtins.str]] = None,
+            scenario: pulumi.Input[Optional[_builtins.str]] = None,
             storage_type: pulumi.Input[Optional[_builtins.str]] = None,
             subnet_id: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -886,14 +1074,18 @@ class FileSystem(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] availability_zone: The available zone that the file system locates at.
         :param pulumi.Input[_builtins.int] capacity: File system capacity, in GiB (required for the Turbo series). For Standard Turbo, the minimum purchase required is 40,960 GiB (40 TiB) and the expansion increment is 20,480 GiB (20 TiB). For High-Performance Turbo, the minimum purchase required is 20,480 GiB (20 TiB) and the expansion increment is 10,240 GiB (10 TiB).
         :param pulumi.Input[_builtins.str] ccn_id: CCN instance ID (required if the network type is CCN).
+        :param pulumi.Input[_builtins.str] cfs_version: File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
         :param pulumi.Input[_builtins.str] cidr_block: CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
         :param pulumi.Input[_builtins.str] create_time: Create time of the file system.
         :param pulumi.Input[_builtins.bool] encrypted: Indicates whether the cfs_file_system is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.
         :param pulumi.Input[_builtins.str] fs_id: Mount root-directory.
+        :param pulumi.Input[_builtins.str] kms_key_id: ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        :param pulumi.Input[_builtins.str] meta_type: Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
         :param pulumi.Input[_builtins.str] mount_ip: IP of mount point.
         :param pulumi.Input[_builtins.str] name: Name of a file system.
         :param pulumi.Input[_builtins.str] net_interface: Network type, Default `VPC`. Valid values: `VPC` and `CCN`. Select `VPC` for a Standard or High-Performance file system, and `CCN` for a Standard Turbo or High-Performance Turbo one.
         :param pulumi.Input[_builtins.str] protocol: File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
+        :param pulumi.Input[_builtins.str] scenario: Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
         :param pulumi.Input[_builtins.str] storage_type: Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
         :param pulumi.Input[_builtins.str] subnet_id: ID of a subnet.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Instance tags.
@@ -907,14 +1099,18 @@ class FileSystem(pulumi.CustomResource):
         __props__.__dict__["availability_zone"] = availability_zone
         __props__.__dict__["capacity"] = capacity
         __props__.__dict__["ccn_id"] = ccn_id
+        __props__.__dict__["cfs_version"] = cfs_version
         __props__.__dict__["cidr_block"] = cidr_block
         __props__.__dict__["create_time"] = create_time
         __props__.__dict__["encrypted"] = encrypted
         __props__.__dict__["fs_id"] = fs_id
+        __props__.__dict__["kms_key_id"] = kms_key_id
+        __props__.__dict__["meta_type"] = meta_type
         __props__.__dict__["mount_ip"] = mount_ip
         __props__.__dict__["name"] = name
         __props__.__dict__["net_interface"] = net_interface
         __props__.__dict__["protocol"] = protocol
+        __props__.__dict__["scenario"] = scenario
         __props__.__dict__["storage_type"] = storage_type
         __props__.__dict__["subnet_id"] = subnet_id
         __props__.__dict__["tags"] = tags
@@ -954,6 +1150,14 @@ class FileSystem(pulumi.CustomResource):
         return pulumi.get(self, "ccn_id")
 
     @_builtins.property
+    @pulumi.getter(name="cfsVersion")
+    def cfs_version(self) -> pulumi.Output[_builtins.str]:
+        """
+        File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+        """
+        return pulumi.get(self, "cfs_version")
+
+    @_builtins.property
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> pulumi.Output[_builtins.str]:
         """
@@ -986,6 +1190,22 @@ class FileSystem(pulumi.CustomResource):
         return pulumi.get(self, "fs_id")
 
     @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="metaType")
+    def meta_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+        """
+        return pulumi.get(self, "meta_type")
+
+    @_builtins.property
     @pulumi.getter(name="mountIp")
     def mount_ip(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1016,6 +1236,14 @@ class FileSystem(pulumi.CustomResource):
         File system protocol. Valid values: `NFS`, `CIFS`, `TURBO`. If this parameter is left empty, `NFS` is used by default. For the Turbo series, you must set this parameter to `TURBO`.
         """
         return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter
+    def scenario(self) -> pulumi.Output[_builtins.str]:
+        """
+        Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+        """
+        return pulumi.get(self, "scenario")
 
     @_builtins.property
     @pulumi.getter(name="storageType")

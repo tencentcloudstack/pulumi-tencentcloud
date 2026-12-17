@@ -24,4 +24,7 @@ from .get_pending_risk_info import *
 from .ip_alarm_threshold_config import *
 from .packet_filter_config import *
 from .port_acl_config import *
+from .protection import *
+from .protection_policy import *
+from .protection_resource import *
 from .scheduling_domain_user_name import *

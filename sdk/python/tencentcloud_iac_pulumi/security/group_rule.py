@@ -404,7 +404,39 @@ class GroupRule(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a GroupRule resource with the given unique name, props, and options.
+        Provides a resource to create security group rule.
+
+        > **NOTE:** It is recommended to use `Security.GroupRuleSet` to manage multiple security group rules, because the index number of a single rule changes dynamically as other rules change.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.security.Group("example",
+            name="tf-example",
+            description="security group example.")
+        example_group_rule = tencentcloud.security.GroupRule("example",
+            security_group_id=example.id,
+            type="ingress",
+            cidr_ip="10.0.0.0/16",
+            ip_protocol="TCP",
+            port_range="80,8080",
+            policy="ACCEPT",
+            description="allow access to the web service.")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15807)
+        * Read: [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+        * Delete:
+          - [DeleteSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15809)
+          - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -427,7 +459,39 @@ class GroupRule(pulumi.CustomResource):
                  args: GroupRuleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a GroupRule resource with the given unique name, props, and options.
+        Provides a resource to create security group rule.
+
+        > **NOTE:** It is recommended to use `Security.GroupRuleSet` to manage multiple security group rules, because the index number of a single rule changes dynamically as other rules change.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.security.Group("example",
+            name="tf-example",
+            description="security group example.")
+        example_group_rule = tencentcloud.security.GroupRule("example",
+            security_group_id=example.id,
+            type="ingress",
+            cidr_ip="10.0.0.0/16",
+            ip_protocol="TCP",
+            port_range="80,8080",
+            policy="ACCEPT",
+            description="allow access to the web service.")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15807)
+        * Read: [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+        * Delete:
+          - [DeleteSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15809)
+          - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+
 
         :param str resource_name: The name of the resource.
         :param GroupRuleArgs args: The arguments to use to populate this resource's properties.

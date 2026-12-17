@@ -15960,7 +15960,7 @@ class GetOpsAsyncJobDataResult(dict):
                  total_sub_process_count: Optional[_builtins.int] = None,
                  update_time: Optional[_builtins.str] = None):
         """
-        :param _builtins.str async_id: Operation ID.
+        :param _builtins.str async_id: Asynchronous operation ID.
         :param _builtins.str async_type: Asynchronous operation type.
         :param _builtins.str create_time: Operation creation time.
         :param _builtins.str create_user_uin: Operator ID.
@@ -15999,7 +15999,7 @@ class GetOpsAsyncJobDataResult(dict):
     @pulumi.getter(name="asyncId")
     def async_id(self) -> Optional[_builtins.str]:
         """
-        Operation ID.
+        Asynchronous operation ID.
         """
         return pulumi.get(self, "async_id")
 

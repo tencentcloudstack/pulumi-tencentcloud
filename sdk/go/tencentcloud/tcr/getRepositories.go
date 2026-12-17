@@ -15,6 +15,32 @@ import (
 //
 // ## Example Usage
 //
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcr"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tcr.GetRepositories(ctx, &tcr.GetRepositoriesArgs{
+//				InstanceId:     "tcr-12345678",
+//				NamespaceName:  "tf_test_ns",
+//				RepositoryName: pulumi.StringRef("test"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## API Reference
 //
 // This data source queries the following TencentCloud APIs:

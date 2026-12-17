@@ -126,7 +126,31 @@ def get_base_backups(filters: Optional[Sequence[Union['GetBaseBackupsFilterArgs'
                      result_output_file: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetBaseBackupsResult:
     """
-    Use this data source to query detailed information of postgresql base_backups
+    Use this data source to query detailed information of postgresql base backups
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    base_backups = tencentcloud.postgresql.get_base_backups(min_finish_time="%s",
+        max_finish_time="%s",
+        order_by="StartTime",
+        order_by_type="asc")
+    base_backups2 = tencentcloud.postgresql.get_base_backups(filters=[{
+            "name": "db-instance-id",
+            "values": ["postgres-gzg9jb2n"],
+        }],
+        order_by="Size",
+        order_by_type="asc")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeBaseBackups](https://www.tencentcloud.com/document/api/409/54343)
 
 
     :param Sequence[Union['GetBaseBackupsFilterArgs', 'GetBaseBackupsFilterArgsDict']] filters: Filter instances using one or more criteria. Valid filter names: `db-instance-id`: Filter by instance ID (in string format). `db-instance-name`: Filter by instance name (in string format). `db-instance-ip`: Filter by instance VPC IP (in string format). `base-backup-id`: Filter by base backup ID (in string format).
@@ -163,7 +187,31 @@ def get_base_backups_output(filters: pulumi.Input[Optional[Optional[Sequence[Uni
                             result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBaseBackupsResult]:
     """
-    Use this data source to query detailed information of postgresql base_backups
+    Use this data source to query detailed information of postgresql base backups
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    base_backups = tencentcloud.postgresql.get_base_backups(min_finish_time="%s",
+        max_finish_time="%s",
+        order_by="StartTime",
+        order_by_type="asc")
+    base_backups2 = tencentcloud.postgresql.get_base_backups(filters=[{
+            "name": "db-instance-id",
+            "values": ["postgres-gzg9jb2n"],
+        }],
+        order_by="Size",
+        order_by_type="asc")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeBaseBackups](https://www.tencentcloud.com/document/api/409/54343)
 
 
     :param Sequence[Union['GetBaseBackupsFilterArgs', 'GetBaseBackupsFilterArgsDict']] filters: Filter instances using one or more criteria. Valid filter names: `db-instance-id`: Filter by instance ID (in string format). `db-instance-name`: Filter by instance name (in string format). `db-instance-ip`: Filter by instance VPC IP (in string format). `base-backup-id`: Filter by base backup ID (in string format).

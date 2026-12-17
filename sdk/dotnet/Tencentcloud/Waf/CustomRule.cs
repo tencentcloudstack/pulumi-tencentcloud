@@ -193,7 +193,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Waf
     /// 
     /// ## Import
     /// 
-    /// waf custom rule can be imported using the id, e.g.
+    /// waf custom rule can be imported using the domain#ruleId, e.g.
     /// 
     /// ```sh
     /// $ pulumi import tencentcloud:Waf/customRule:CustomRule example test.com#1100310609
@@ -202,6 +202,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Waf
     [TencentcloudResourceType("tencentcloud:Waf/customRule:CustomRule")]
     public partial class CustomRule : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+        /// </summary>
+        [Output("actionRatio")]
+        public Output<int> ActionRatio { get; private set; } = null!;
+
         /// <summary>
         /// Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
         /// </summary>
@@ -233,10 +239,28 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Waf
         public Output<string> JobType { get; private set; } = null!;
 
         /// <summary>
+        /// Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+        /// </summary>
+        [Output("logicalOp")]
+        public Output<string> LogicalOp { get; private set; } = null!;
+
+        /// <summary>
         /// Rule Name.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
+
+        /// <summary>
+        /// ID of the blocked page.
+        /// </summary>
+        [Output("pageId")]
+        public Output<string> PageId { get; private set; } = null!;
+
+        /// <summary>
+        /// Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+        /// </summary>
+        [Output("preview")]
+        public Output<int> Preview { get; private set; } = null!;
 
         /// <summary>
         /// If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
@@ -316,6 +340,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Waf
     public sealed class CustomRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+        /// </summary>
+        [Input("actionRatio")]
+        public Input<int>? ActionRatio { get; set; }
+
+        /// <summary>
         /// Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
         /// </summary>
         [Input("actionType", required: true)]
@@ -346,10 +376,28 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Waf
         public Input<string>? JobType { get; set; }
 
         /// <summary>
+        /// Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+        /// </summary>
+        [Input("logicalOp")]
+        public Input<string>? LogicalOp { get; set; }
+
+        /// <summary>
         /// Rule Name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// ID of the blocked page.
+        /// </summary>
+        [Input("pageId")]
+        public Input<string>? PageId { get; set; }
+
+        /// <summary>
+        /// Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+        /// </summary>
+        [Input("preview")]
+        public Input<int>? Preview { get; set; }
 
         /// <summary>
         /// If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
@@ -390,6 +438,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Waf
     public sealed class CustomRuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+        /// </summary>
+        [Input("actionRatio")]
+        public Input<int>? ActionRatio { get; set; }
+
+        /// <summary>
         /// Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
         /// </summary>
         [Input("actionType")]
@@ -420,10 +474,28 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Waf
         public Input<string>? JobType { get; set; }
 
         /// <summary>
+        /// Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+        /// </summary>
+        [Input("logicalOp")]
+        public Input<string>? LogicalOp { get; set; }
+
+        /// <summary>
         /// Rule Name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// ID of the blocked page.
+        /// </summary>
+        [Input("pageId")]
+        public Input<string>? PageId { get; set; }
+
+        /// <summary>
+        /// Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+        /// </summary>
+        [Input("preview")]
+        public Input<int>? Preview { get; set; }
 
         /// <summary>
         /// If the action is a Redirect, it represents the redirect address; Other situations can be left blank.

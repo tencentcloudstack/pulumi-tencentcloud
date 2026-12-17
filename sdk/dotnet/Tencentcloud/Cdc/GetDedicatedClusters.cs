@@ -31,6 +31,66 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdc
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query dedicated clusters by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///     });
+        /// 
+        ///     var example2 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         DedicatedClusterIds = new[]
+        ///         {
+        ///             "cluster-aiaui7ei",
+        ///             "cluster-262n63e8",
+        ///         },
+        ///     });
+        /// 
+        ///     var example3 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         Zones = new[]
+        ///         {
+        ///             "ap-guangzhou-2",
+        ///             "ap-guangzhou-6",
+        ///         },
+        ///     });
+        /// 
+        ///     var example4 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         SiteIds = new[]
+        ///         {
+        ///             "site-2qu42ele",
+        ///             "site-fp8gp962",
+        ///         },
+        ///     });
+        /// 
+        ///     var example5 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         LifecycleStatuses = new[]
+        ///         {
+        ///             "PENDING",
+        ///             "RUNNING",
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDedicatedClusters](https://www.tencentcloud.com/document/api/1226/66388)
         /// </summary>
         public static Task<GetDedicatedClustersResult> InvokeAsync(GetDedicatedClustersArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDedicatedClustersResult>("tencentcloud:Cdc/getDedicatedClusters:getDedicatedClusters", args ?? new GetDedicatedClustersArgs(), options.WithDefaults());
@@ -54,6 +114,66 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdc
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query dedicated clusters by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///     });
+        /// 
+        ///     var example2 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         DedicatedClusterIds = new[]
+        ///         {
+        ///             "cluster-aiaui7ei",
+        ///             "cluster-262n63e8",
+        ///         },
+        ///     });
+        /// 
+        ///     var example3 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         Zones = new[]
+        ///         {
+        ///             "ap-guangzhou-2",
+        ///             "ap-guangzhou-6",
+        ///         },
+        ///     });
+        /// 
+        ///     var example4 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         SiteIds = new[]
+        ///         {
+        ///             "site-2qu42ele",
+        ///             "site-fp8gp962",
+        ///         },
+        ///     });
+        /// 
+        ///     var example5 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         LifecycleStatuses = new[]
+        ///         {
+        ///             "PENDING",
+        ///             "RUNNING",
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDedicatedClusters](https://www.tencentcloud.com/document/api/1226/66388)
         /// </summary>
         public static Output<GetDedicatedClustersResult> Invoke(GetDedicatedClustersInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetDedicatedClustersResult>("tencentcloud:Cdc/getDedicatedClusters:getDedicatedClusters", args ?? new GetDedicatedClustersInvokeArgs(), options.WithDefaults());
@@ -77,6 +197,66 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdc
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query dedicated clusters by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///     });
+        /// 
+        ///     var example2 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         DedicatedClusterIds = new[]
+        ///         {
+        ///             "cluster-aiaui7ei",
+        ///             "cluster-262n63e8",
+        ///         },
+        ///     });
+        /// 
+        ///     var example3 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         Zones = new[]
+        ///         {
+        ///             "ap-guangzhou-2",
+        ///             "ap-guangzhou-6",
+        ///         },
+        ///     });
+        /// 
+        ///     var example4 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         SiteIds = new[]
+        ///         {
+        ///             "site-2qu42ele",
+        ///             "site-fp8gp962",
+        ///         },
+        ///     });
+        /// 
+        ///     var example5 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+        ///     {
+        ///         LifecycleStatuses = new[]
+        ///         {
+        ///             "PENDING",
+        ///             "RUNNING",
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDedicatedClusters](https://www.tencentcloud.com/document/api/1226/66388)
         /// </summary>
         public static Output<GetDedicatedClustersResult> Invoke(GetDedicatedClustersInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetDedicatedClustersResult>("tencentcloud:Cdc/getDedicatedClusters:getDedicatedClusters", args ?? new GetDedicatedClustersInvokeArgs(), options.WithDefaults());

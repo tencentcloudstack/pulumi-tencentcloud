@@ -12575,27 +12575,101 @@ func (o GetCvmQuotaSpotPaidQuotaSetArrayOutput) Index(i pulumi.IntInput) GetCvmQ
 type GetInstanceCluster struct {
 	// Add time of instance.
 	AddTime string `pulumi:"addTime"`
-	// Charge type of instance.
+	// Cluster error status alarm information.
+	AlarmInfo string `pulumi:"alarmInfo"`
+	// Serialized aliases of all cluster nodes.
+	AliasInfo string `pulumi:"aliasInfo"`
+	// User APPID.
+	AppId int `pulumi:"appId"`
+	// Number of file systems bound to the cluster.
+	BindFileSystemNum int `pulumi:"bindFileSystemNum"`
+	// Charge type.
 	ChargeType int `pulumi:"chargeType"`
-	// Cluster id of instance.
+	// Cluster dependency information.
+	ClusterExternalServiceInfos []GetInstanceClusterClusterExternalServiceInfo `pulumi:"clusterExternalServiceInfos"`
+	// Cluster ID of instance.
 	ClusterId string `pulumi:"clusterId"`
 	// Cluster name of instance.
 	ClusterName string `pulumi:"clusterName"`
+	// RSS cluster binding list.
+	ClusterRelationInfoLists []GetInstanceClusterClusterRelationInfoList `pulumi:"clusterRelationInfoLists"`
+	// Cluster title.
+	ClusterTitle string `pulumi:"clusterTitle"`
+	// Cluster product configuration detail.
+	ConfigDetails []GetInstanceClusterConfigDetail `pulumi:"configDetails"`
+	// Cluster product configuration information. It is deprecated, use `configDetail` instead.
+	Configs []GetInstanceClusterConfig `pulumi:"configs"`
+	// Scene display name.
+	DisplayName string `pulumi:"displayName"`
+	// EMR version.
+	EmrVersion string `pulumi:"emrVersion"`
 	// Title of instance.
 	Ftitle string `pulumi:"ftitle"`
-	// Id of instance.
+	// Hive metadata information.
+	HiveMetaDb string `pulumi:"hiveMetaDb"`
+	// ID of instance.
 	Id int `pulumi:"id"`
-	// Master ip of instance.
+	// Whether automatic compensation for abnormal nodes is enabled.
+	IsCvmReplace bool `pulumi:"isCvmReplace"`
+	// Whether IO hang self-recovery is enabled.
+	IsIoHungSelfRecovery bool `pulumi:"isIoHungSelfRecovery"`
+	// Whether it is a multi-AZ cluster.
+	IsMultiZoneCluster bool `pulumi:"isMultiZoneCluster"`
+	// Whether it is a billed cluster.
+	IsTradeCluster int `pulumi:"isTradeCluster"`
+	// Whether the new architecture is used.
+	IsWoodpeckerCluster int `pulumi:"isWoodpeckerCluster"`
+	// Master node public IP of instance.
 	MasterIp string `pulumi:"masterIp"`
-	// Fetch all instances which owner same project. Default 0 meaning use default project id.
+	// Metadata database information.
+	MetaDb string `pulumi:"metaDb"`
+	// Metadata database group information.
+	MetaDbGroupInfos []GetInstanceClusterMetaDbGroupInfo `pulumi:"metaDbGroupInfos"`
+	// Cluster version ID.
+	ProductId int `pulumi:"productId"`
+	// Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
 	ProjectId int `pulumi:"projectId"`
-	// Region id of instance.
+	// Redis information.
+	RedisId string `pulumi:"redisId"`
+	// Region ID of instance.
 	RegionId int `pulumi:"regionId"`
-	// Status of instance.
+	// Resource order ID.
+	ResourceOrderId int `pulumi:"resourceOrderId"`
+	// Running time of instance.
+	RunTime string `pulumi:"runTime"`
+	// Scene EMR version.
+	SceneEmrVersion string `pulumi:"sceneEmrVersion"`
+	// Scene name.
+	SceneName string `pulumi:"sceneName"`
+	// Scene cluster type.
+	SceneServiceClass string `pulumi:"sceneServiceClass"`
+	// Cluster type: EMR, CLICKHOUSE, DRUID.
+	ServiceClass string `pulumi:"serviceClass"`
+	// Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.
 	Status int `pulumi:"status"`
+	// Subnet ID.
+	SubnetId int `pulumi:"subnetId"`
+	// Subnet name.
+	SubnetName string `pulumi:"subnetName"`
+	// Tag information.
+	Tags []GetInstanceClusterTag `pulumi:"tags"`
+	// Node topology information.
+	TopologyInfoLists []GetInstanceClusterTopologyInfoList `pulumi:"topologyInfoLists"`
+	// Trade version.
+	TradeVersion int `pulumi:"tradeVersion"`
+	// User UIN.
+	Uin string `pulumi:"uin"`
+	// Subnet ID in string format.
+	UniqSubnetId string `pulumi:"uniqSubnetId"`
+	// Cluster VPC ID in string format.
+	UniqVpcId string `pulumi:"uniqVpcId"`
+	// Cluster VPC ID.
+	VpcId int `pulumi:"vpcId"`
+	// VPC name.
+	VpcName string `pulumi:"vpcName"`
 	// Zone of instance.
 	Zone string `pulumi:"zone"`
-	// Zone id of instance.
+	// Zone ID of instance.
 	ZoneId int `pulumi:"zoneId"`
 }
 
@@ -12613,27 +12687,101 @@ type GetInstanceClusterInput interface {
 type GetInstanceClusterArgs struct {
 	// Add time of instance.
 	AddTime pulumi.StringInput `pulumi:"addTime"`
-	// Charge type of instance.
+	// Cluster error status alarm information.
+	AlarmInfo pulumi.StringInput `pulumi:"alarmInfo"`
+	// Serialized aliases of all cluster nodes.
+	AliasInfo pulumi.StringInput `pulumi:"aliasInfo"`
+	// User APPID.
+	AppId pulumi.IntInput `pulumi:"appId"`
+	// Number of file systems bound to the cluster.
+	BindFileSystemNum pulumi.IntInput `pulumi:"bindFileSystemNum"`
+	// Charge type.
 	ChargeType pulumi.IntInput `pulumi:"chargeType"`
-	// Cluster id of instance.
+	// Cluster dependency information.
+	ClusterExternalServiceInfos GetInstanceClusterClusterExternalServiceInfoArrayInput `pulumi:"clusterExternalServiceInfos"`
+	// Cluster ID of instance.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
 	// Cluster name of instance.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
+	// RSS cluster binding list.
+	ClusterRelationInfoLists GetInstanceClusterClusterRelationInfoListArrayInput `pulumi:"clusterRelationInfoLists"`
+	// Cluster title.
+	ClusterTitle pulumi.StringInput `pulumi:"clusterTitle"`
+	// Cluster product configuration detail.
+	ConfigDetails GetInstanceClusterConfigDetailArrayInput `pulumi:"configDetails"`
+	// Cluster product configuration information. It is deprecated, use `configDetail` instead.
+	Configs GetInstanceClusterConfigArrayInput `pulumi:"configs"`
+	// Scene display name.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// EMR version.
+	EmrVersion pulumi.StringInput `pulumi:"emrVersion"`
 	// Title of instance.
 	Ftitle pulumi.StringInput `pulumi:"ftitle"`
-	// Id of instance.
+	// Hive metadata information.
+	HiveMetaDb pulumi.StringInput `pulumi:"hiveMetaDb"`
+	// ID of instance.
 	Id pulumi.IntInput `pulumi:"id"`
-	// Master ip of instance.
+	// Whether automatic compensation for abnormal nodes is enabled.
+	IsCvmReplace pulumi.BoolInput `pulumi:"isCvmReplace"`
+	// Whether IO hang self-recovery is enabled.
+	IsIoHungSelfRecovery pulumi.BoolInput `pulumi:"isIoHungSelfRecovery"`
+	// Whether it is a multi-AZ cluster.
+	IsMultiZoneCluster pulumi.BoolInput `pulumi:"isMultiZoneCluster"`
+	// Whether it is a billed cluster.
+	IsTradeCluster pulumi.IntInput `pulumi:"isTradeCluster"`
+	// Whether the new architecture is used.
+	IsWoodpeckerCluster pulumi.IntInput `pulumi:"isWoodpeckerCluster"`
+	// Master node public IP of instance.
 	MasterIp pulumi.StringInput `pulumi:"masterIp"`
-	// Fetch all instances which owner same project. Default 0 meaning use default project id.
+	// Metadata database information.
+	MetaDb pulumi.StringInput `pulumi:"metaDb"`
+	// Metadata database group information.
+	MetaDbGroupInfos GetInstanceClusterMetaDbGroupInfoArrayInput `pulumi:"metaDbGroupInfos"`
+	// Cluster version ID.
+	ProductId pulumi.IntInput `pulumi:"productId"`
+	// Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
 	ProjectId pulumi.IntInput `pulumi:"projectId"`
-	// Region id of instance.
+	// Redis information.
+	RedisId pulumi.StringInput `pulumi:"redisId"`
+	// Region ID of instance.
 	RegionId pulumi.IntInput `pulumi:"regionId"`
-	// Status of instance.
+	// Resource order ID.
+	ResourceOrderId pulumi.IntInput `pulumi:"resourceOrderId"`
+	// Running time of instance.
+	RunTime pulumi.StringInput `pulumi:"runTime"`
+	// Scene EMR version.
+	SceneEmrVersion pulumi.StringInput `pulumi:"sceneEmrVersion"`
+	// Scene name.
+	SceneName pulumi.StringInput `pulumi:"sceneName"`
+	// Scene cluster type.
+	SceneServiceClass pulumi.StringInput `pulumi:"sceneServiceClass"`
+	// Cluster type: EMR, CLICKHOUSE, DRUID.
+	ServiceClass pulumi.StringInput `pulumi:"serviceClass"`
+	// Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.
 	Status pulumi.IntInput `pulumi:"status"`
+	// Subnet ID.
+	SubnetId pulumi.IntInput `pulumi:"subnetId"`
+	// Subnet name.
+	SubnetName pulumi.StringInput `pulumi:"subnetName"`
+	// Tag information.
+	Tags GetInstanceClusterTagArrayInput `pulumi:"tags"`
+	// Node topology information.
+	TopologyInfoLists GetInstanceClusterTopologyInfoListArrayInput `pulumi:"topologyInfoLists"`
+	// Trade version.
+	TradeVersion pulumi.IntInput `pulumi:"tradeVersion"`
+	// User UIN.
+	Uin pulumi.StringInput `pulumi:"uin"`
+	// Subnet ID in string format.
+	UniqSubnetId pulumi.StringInput `pulumi:"uniqSubnetId"`
+	// Cluster VPC ID in string format.
+	UniqVpcId pulumi.StringInput `pulumi:"uniqVpcId"`
+	// Cluster VPC ID.
+	VpcId pulumi.IntInput `pulumi:"vpcId"`
+	// VPC name.
+	VpcName pulumi.StringInput `pulumi:"vpcName"`
 	// Zone of instance.
 	Zone pulumi.StringInput `pulumi:"zone"`
-	// Zone id of instance.
+	// Zone ID of instance.
 	ZoneId pulumi.IntInput `pulumi:"zoneId"`
 }
 
@@ -12693,12 +12841,39 @@ func (o GetInstanceClusterOutput) AddTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceCluster) string { return v.AddTime }).(pulumi.StringOutput)
 }
 
-// Charge type of instance.
+// Cluster error status alarm information.
+func (o GetInstanceClusterOutput) AlarmInfo() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.AlarmInfo }).(pulumi.StringOutput)
+}
+
+// Serialized aliases of all cluster nodes.
+func (o GetInstanceClusterOutput) AliasInfo() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.AliasInfo }).(pulumi.StringOutput)
+}
+
+// User APPID.
+func (o GetInstanceClusterOutput) AppId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceCluster) int { return v.AppId }).(pulumi.IntOutput)
+}
+
+// Number of file systems bound to the cluster.
+func (o GetInstanceClusterOutput) BindFileSystemNum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceCluster) int { return v.BindFileSystemNum }).(pulumi.IntOutput)
+}
+
+// Charge type.
 func (o GetInstanceClusterOutput) ChargeType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceCluster) int { return v.ChargeType }).(pulumi.IntOutput)
 }
 
-// Cluster id of instance.
+// Cluster dependency information.
+func (o GetInstanceClusterOutput) ClusterExternalServiceInfos() GetInstanceClusterClusterExternalServiceInfoArrayOutput {
+	return o.ApplyT(func(v GetInstanceCluster) []GetInstanceClusterClusterExternalServiceInfo {
+		return v.ClusterExternalServiceInfos
+	}).(GetInstanceClusterClusterExternalServiceInfoArrayOutput)
+}
+
+// Cluster ID of instance.
 func (o GetInstanceClusterOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceCluster) string { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -12708,34 +12883,196 @@ func (o GetInstanceClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceCluster) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
+// RSS cluster binding list.
+func (o GetInstanceClusterOutput) ClusterRelationInfoLists() GetInstanceClusterClusterRelationInfoListArrayOutput {
+	return o.ApplyT(func(v GetInstanceCluster) []GetInstanceClusterClusterRelationInfoList {
+		return v.ClusterRelationInfoLists
+	}).(GetInstanceClusterClusterRelationInfoListArrayOutput)
+}
+
+// Cluster title.
+func (o GetInstanceClusterOutput) ClusterTitle() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.ClusterTitle }).(pulumi.StringOutput)
+}
+
+// Cluster product configuration detail.
+func (o GetInstanceClusterOutput) ConfigDetails() GetInstanceClusterConfigDetailArrayOutput {
+	return o.ApplyT(func(v GetInstanceCluster) []GetInstanceClusterConfigDetail { return v.ConfigDetails }).(GetInstanceClusterConfigDetailArrayOutput)
+}
+
+// Cluster product configuration information. It is deprecated, use `configDetail` instead.
+func (o GetInstanceClusterOutput) Configs() GetInstanceClusterConfigArrayOutput {
+	return o.ApplyT(func(v GetInstanceCluster) []GetInstanceClusterConfig { return v.Configs }).(GetInstanceClusterConfigArrayOutput)
+}
+
+// Scene display name.
+func (o GetInstanceClusterOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// EMR version.
+func (o GetInstanceClusterOutput) EmrVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.EmrVersion }).(pulumi.StringOutput)
+}
+
 // Title of instance.
 func (o GetInstanceClusterOutput) Ftitle() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceCluster) string { return v.Ftitle }).(pulumi.StringOutput)
 }
 
-// Id of instance.
+// Hive metadata information.
+func (o GetInstanceClusterOutput) HiveMetaDb() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.HiveMetaDb }).(pulumi.StringOutput)
+}
+
+// ID of instance.
 func (o GetInstanceClusterOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceCluster) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// Master ip of instance.
+// Whether automatic compensation for abnormal nodes is enabled.
+func (o GetInstanceClusterOutput) IsCvmReplace() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceCluster) bool { return v.IsCvmReplace }).(pulumi.BoolOutput)
+}
+
+// Whether IO hang self-recovery is enabled.
+func (o GetInstanceClusterOutput) IsIoHungSelfRecovery() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceCluster) bool { return v.IsIoHungSelfRecovery }).(pulumi.BoolOutput)
+}
+
+// Whether it is a multi-AZ cluster.
+func (o GetInstanceClusterOutput) IsMultiZoneCluster() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceCluster) bool { return v.IsMultiZoneCluster }).(pulumi.BoolOutput)
+}
+
+// Whether it is a billed cluster.
+func (o GetInstanceClusterOutput) IsTradeCluster() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceCluster) int { return v.IsTradeCluster }).(pulumi.IntOutput)
+}
+
+// Whether the new architecture is used.
+func (o GetInstanceClusterOutput) IsWoodpeckerCluster() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceCluster) int { return v.IsWoodpeckerCluster }).(pulumi.IntOutput)
+}
+
+// Master node public IP of instance.
 func (o GetInstanceClusterOutput) MasterIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceCluster) string { return v.MasterIp }).(pulumi.StringOutput)
 }
 
-// Fetch all instances which owner same project. Default 0 meaning use default project id.
+// Metadata database information.
+func (o GetInstanceClusterOutput) MetaDb() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.MetaDb }).(pulumi.StringOutput)
+}
+
+// Metadata database group information.
+func (o GetInstanceClusterOutput) MetaDbGroupInfos() GetInstanceClusterMetaDbGroupInfoArrayOutput {
+	return o.ApplyT(func(v GetInstanceCluster) []GetInstanceClusterMetaDbGroupInfo { return v.MetaDbGroupInfos }).(GetInstanceClusterMetaDbGroupInfoArrayOutput)
+}
+
+// Cluster version ID.
+func (o GetInstanceClusterOutput) ProductId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceCluster) int { return v.ProductId }).(pulumi.IntOutput)
+}
+
+// Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
 func (o GetInstanceClusterOutput) ProjectId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceCluster) int { return v.ProjectId }).(pulumi.IntOutput)
 }
 
-// Region id of instance.
+// Redis information.
+func (o GetInstanceClusterOutput) RedisId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.RedisId }).(pulumi.StringOutput)
+}
+
+// Region ID of instance.
 func (o GetInstanceClusterOutput) RegionId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceCluster) int { return v.RegionId }).(pulumi.IntOutput)
 }
 
-// Status of instance.
+// Resource order ID.
+func (o GetInstanceClusterOutput) ResourceOrderId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceCluster) int { return v.ResourceOrderId }).(pulumi.IntOutput)
+}
+
+// Running time of instance.
+func (o GetInstanceClusterOutput) RunTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.RunTime }).(pulumi.StringOutput)
+}
+
+// Scene EMR version.
+func (o GetInstanceClusterOutput) SceneEmrVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.SceneEmrVersion }).(pulumi.StringOutput)
+}
+
+// Scene name.
+func (o GetInstanceClusterOutput) SceneName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.SceneName }).(pulumi.StringOutput)
+}
+
+// Scene cluster type.
+func (o GetInstanceClusterOutput) SceneServiceClass() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.SceneServiceClass }).(pulumi.StringOutput)
+}
+
+// Cluster type: EMR, CLICKHOUSE, DRUID.
+func (o GetInstanceClusterOutput) ServiceClass() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.ServiceClass }).(pulumi.StringOutput)
+}
+
+// Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.
 func (o GetInstanceClusterOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceCluster) int { return v.Status }).(pulumi.IntOutput)
+}
+
+// Subnet ID.
+func (o GetInstanceClusterOutput) SubnetId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceCluster) int { return v.SubnetId }).(pulumi.IntOutput)
+}
+
+// Subnet name.
+func (o GetInstanceClusterOutput) SubnetName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.SubnetName }).(pulumi.StringOutput)
+}
+
+// Tag information.
+func (o GetInstanceClusterOutput) Tags() GetInstanceClusterTagArrayOutput {
+	return o.ApplyT(func(v GetInstanceCluster) []GetInstanceClusterTag { return v.Tags }).(GetInstanceClusterTagArrayOutput)
+}
+
+// Node topology information.
+func (o GetInstanceClusterOutput) TopologyInfoLists() GetInstanceClusterTopologyInfoListArrayOutput {
+	return o.ApplyT(func(v GetInstanceCluster) []GetInstanceClusterTopologyInfoList { return v.TopologyInfoLists }).(GetInstanceClusterTopologyInfoListArrayOutput)
+}
+
+// Trade version.
+func (o GetInstanceClusterOutput) TradeVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceCluster) int { return v.TradeVersion }).(pulumi.IntOutput)
+}
+
+// User UIN.
+func (o GetInstanceClusterOutput) Uin() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.Uin }).(pulumi.StringOutput)
+}
+
+// Subnet ID in string format.
+func (o GetInstanceClusterOutput) UniqSubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.UniqSubnetId }).(pulumi.StringOutput)
+}
+
+// Cluster VPC ID in string format.
+func (o GetInstanceClusterOutput) UniqVpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.UniqVpcId }).(pulumi.StringOutput)
+}
+
+// Cluster VPC ID.
+func (o GetInstanceClusterOutput) VpcId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceCluster) int { return v.VpcId }).(pulumi.IntOutput)
+}
+
+// VPC name.
+func (o GetInstanceClusterOutput) VpcName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceCluster) string { return v.VpcName }).(pulumi.StringOutput)
 }
 
 // Zone of instance.
@@ -12743,7 +13080,7 @@ func (o GetInstanceClusterOutput) Zone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceCluster) string { return v.Zone }).(pulumi.StringOutput)
 }
 
-// Zone id of instance.
+// Zone ID of instance.
 func (o GetInstanceClusterOutput) ZoneId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstanceCluster) int { return v.ZoneId }).(pulumi.IntOutput)
 }
@@ -12766,6 +13103,2720 @@ func (o GetInstanceClusterArrayOutput) Index(i pulumi.IntInput) GetInstanceClust
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceCluster {
 		return vs[0].([]GetInstanceCluster)[vs[1].(int)]
 	}).(GetInstanceClusterOutput)
+}
+
+type GetInstanceClusterClusterExternalServiceInfo struct {
+	// Cluster ID of instance.
+	ClusterId string `pulumi:"clusterId"`
+	// Shared cluster status.
+	ClusterStatus int `pulumi:"clusterStatus"`
+	// Dependency type. 0: depended on by other clusters; 1: depends on other clusters.
+	DependType int `pulumi:"dependType"`
+	// Shared service.
+	Service string `pulumi:"service"`
+}
+
+// GetInstanceClusterClusterExternalServiceInfoInput is an input type that accepts GetInstanceClusterClusterExternalServiceInfoArgs and GetInstanceClusterClusterExternalServiceInfoOutput values.
+// You can construct a concrete instance of `GetInstanceClusterClusterExternalServiceInfoInput` via:
+//
+//	GetInstanceClusterClusterExternalServiceInfoArgs{...}
+type GetInstanceClusterClusterExternalServiceInfoInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterClusterExternalServiceInfoOutput() GetInstanceClusterClusterExternalServiceInfoOutput
+	ToGetInstanceClusterClusterExternalServiceInfoOutputWithContext(context.Context) GetInstanceClusterClusterExternalServiceInfoOutput
+}
+
+type GetInstanceClusterClusterExternalServiceInfoArgs struct {
+	// Cluster ID of instance.
+	ClusterId pulumi.StringInput `pulumi:"clusterId"`
+	// Shared cluster status.
+	ClusterStatus pulumi.IntInput `pulumi:"clusterStatus"`
+	// Dependency type. 0: depended on by other clusters; 1: depends on other clusters.
+	DependType pulumi.IntInput `pulumi:"dependType"`
+	// Shared service.
+	Service pulumi.StringInput `pulumi:"service"`
+}
+
+func (GetInstanceClusterClusterExternalServiceInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterClusterExternalServiceInfo)(nil)).Elem()
+}
+
+func (i GetInstanceClusterClusterExternalServiceInfoArgs) ToGetInstanceClusterClusterExternalServiceInfoOutput() GetInstanceClusterClusterExternalServiceInfoOutput {
+	return i.ToGetInstanceClusterClusterExternalServiceInfoOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterClusterExternalServiceInfoArgs) ToGetInstanceClusterClusterExternalServiceInfoOutputWithContext(ctx context.Context) GetInstanceClusterClusterExternalServiceInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterClusterExternalServiceInfoOutput)
+}
+
+// GetInstanceClusterClusterExternalServiceInfoArrayInput is an input type that accepts GetInstanceClusterClusterExternalServiceInfoArray and GetInstanceClusterClusterExternalServiceInfoArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterClusterExternalServiceInfoArrayInput` via:
+//
+//	GetInstanceClusterClusterExternalServiceInfoArray{ GetInstanceClusterClusterExternalServiceInfoArgs{...} }
+type GetInstanceClusterClusterExternalServiceInfoArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterClusterExternalServiceInfoArrayOutput() GetInstanceClusterClusterExternalServiceInfoArrayOutput
+	ToGetInstanceClusterClusterExternalServiceInfoArrayOutputWithContext(context.Context) GetInstanceClusterClusterExternalServiceInfoArrayOutput
+}
+
+type GetInstanceClusterClusterExternalServiceInfoArray []GetInstanceClusterClusterExternalServiceInfoInput
+
+func (GetInstanceClusterClusterExternalServiceInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterClusterExternalServiceInfo)(nil)).Elem()
+}
+
+func (i GetInstanceClusterClusterExternalServiceInfoArray) ToGetInstanceClusterClusterExternalServiceInfoArrayOutput() GetInstanceClusterClusterExternalServiceInfoArrayOutput {
+	return i.ToGetInstanceClusterClusterExternalServiceInfoArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterClusterExternalServiceInfoArray) ToGetInstanceClusterClusterExternalServiceInfoArrayOutputWithContext(ctx context.Context) GetInstanceClusterClusterExternalServiceInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterClusterExternalServiceInfoArrayOutput)
+}
+
+type GetInstanceClusterClusterExternalServiceInfoOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterClusterExternalServiceInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterClusterExternalServiceInfo)(nil)).Elem()
+}
+
+func (o GetInstanceClusterClusterExternalServiceInfoOutput) ToGetInstanceClusterClusterExternalServiceInfoOutput() GetInstanceClusterClusterExternalServiceInfoOutput {
+	return o
+}
+
+func (o GetInstanceClusterClusterExternalServiceInfoOutput) ToGetInstanceClusterClusterExternalServiceInfoOutputWithContext(ctx context.Context) GetInstanceClusterClusterExternalServiceInfoOutput {
+	return o
+}
+
+// Cluster ID of instance.
+func (o GetInstanceClusterClusterExternalServiceInfoOutput) ClusterId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterClusterExternalServiceInfo) string { return v.ClusterId }).(pulumi.StringOutput)
+}
+
+// Shared cluster status.
+func (o GetInstanceClusterClusterExternalServiceInfoOutput) ClusterStatus() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterClusterExternalServiceInfo) int { return v.ClusterStatus }).(pulumi.IntOutput)
+}
+
+// Dependency type. 0: depended on by other clusters; 1: depends on other clusters.
+func (o GetInstanceClusterClusterExternalServiceInfoOutput) DependType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterClusterExternalServiceInfo) int { return v.DependType }).(pulumi.IntOutput)
+}
+
+// Shared service.
+func (o GetInstanceClusterClusterExternalServiceInfoOutput) Service() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterClusterExternalServiceInfo) string { return v.Service }).(pulumi.StringOutput)
+}
+
+type GetInstanceClusterClusterExternalServiceInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterClusterExternalServiceInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterClusterExternalServiceInfo)(nil)).Elem()
+}
+
+func (o GetInstanceClusterClusterExternalServiceInfoArrayOutput) ToGetInstanceClusterClusterExternalServiceInfoArrayOutput() GetInstanceClusterClusterExternalServiceInfoArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterClusterExternalServiceInfoArrayOutput) ToGetInstanceClusterClusterExternalServiceInfoArrayOutputWithContext(ctx context.Context) GetInstanceClusterClusterExternalServiceInfoArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterClusterExternalServiceInfoArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterClusterExternalServiceInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterClusterExternalServiceInfo {
+		return vs[0].([]GetInstanceClusterClusterExternalServiceInfo)[vs[1].(int)]
+	}).(GetInstanceClusterClusterExternalServiceInfoOutput)
+}
+
+type GetInstanceClusterClusterRelationInfoList struct {
+	// Cluster ID list.
+	ClusterIdLists []string `pulumi:"clusterIdLists"`
+	// Cluster type.
+	ClusterType string `pulumi:"clusterType"`
+}
+
+// GetInstanceClusterClusterRelationInfoListInput is an input type that accepts GetInstanceClusterClusterRelationInfoListArgs and GetInstanceClusterClusterRelationInfoListOutput values.
+// You can construct a concrete instance of `GetInstanceClusterClusterRelationInfoListInput` via:
+//
+//	GetInstanceClusterClusterRelationInfoListArgs{...}
+type GetInstanceClusterClusterRelationInfoListInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterClusterRelationInfoListOutput() GetInstanceClusterClusterRelationInfoListOutput
+	ToGetInstanceClusterClusterRelationInfoListOutputWithContext(context.Context) GetInstanceClusterClusterRelationInfoListOutput
+}
+
+type GetInstanceClusterClusterRelationInfoListArgs struct {
+	// Cluster ID list.
+	ClusterIdLists pulumi.StringArrayInput `pulumi:"clusterIdLists"`
+	// Cluster type.
+	ClusterType pulumi.StringInput `pulumi:"clusterType"`
+}
+
+func (GetInstanceClusterClusterRelationInfoListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterClusterRelationInfoList)(nil)).Elem()
+}
+
+func (i GetInstanceClusterClusterRelationInfoListArgs) ToGetInstanceClusterClusterRelationInfoListOutput() GetInstanceClusterClusterRelationInfoListOutput {
+	return i.ToGetInstanceClusterClusterRelationInfoListOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterClusterRelationInfoListArgs) ToGetInstanceClusterClusterRelationInfoListOutputWithContext(ctx context.Context) GetInstanceClusterClusterRelationInfoListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterClusterRelationInfoListOutput)
+}
+
+// GetInstanceClusterClusterRelationInfoListArrayInput is an input type that accepts GetInstanceClusterClusterRelationInfoListArray and GetInstanceClusterClusterRelationInfoListArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterClusterRelationInfoListArrayInput` via:
+//
+//	GetInstanceClusterClusterRelationInfoListArray{ GetInstanceClusterClusterRelationInfoListArgs{...} }
+type GetInstanceClusterClusterRelationInfoListArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterClusterRelationInfoListArrayOutput() GetInstanceClusterClusterRelationInfoListArrayOutput
+	ToGetInstanceClusterClusterRelationInfoListArrayOutputWithContext(context.Context) GetInstanceClusterClusterRelationInfoListArrayOutput
+}
+
+type GetInstanceClusterClusterRelationInfoListArray []GetInstanceClusterClusterRelationInfoListInput
+
+func (GetInstanceClusterClusterRelationInfoListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterClusterRelationInfoList)(nil)).Elem()
+}
+
+func (i GetInstanceClusterClusterRelationInfoListArray) ToGetInstanceClusterClusterRelationInfoListArrayOutput() GetInstanceClusterClusterRelationInfoListArrayOutput {
+	return i.ToGetInstanceClusterClusterRelationInfoListArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterClusterRelationInfoListArray) ToGetInstanceClusterClusterRelationInfoListArrayOutputWithContext(ctx context.Context) GetInstanceClusterClusterRelationInfoListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterClusterRelationInfoListArrayOutput)
+}
+
+type GetInstanceClusterClusterRelationInfoListOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterClusterRelationInfoListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterClusterRelationInfoList)(nil)).Elem()
+}
+
+func (o GetInstanceClusterClusterRelationInfoListOutput) ToGetInstanceClusterClusterRelationInfoListOutput() GetInstanceClusterClusterRelationInfoListOutput {
+	return o
+}
+
+func (o GetInstanceClusterClusterRelationInfoListOutput) ToGetInstanceClusterClusterRelationInfoListOutputWithContext(ctx context.Context) GetInstanceClusterClusterRelationInfoListOutput {
+	return o
+}
+
+// Cluster ID list.
+func (o GetInstanceClusterClusterRelationInfoListOutput) ClusterIdLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterClusterRelationInfoList) []string { return v.ClusterIdLists }).(pulumi.StringArrayOutput)
+}
+
+// Cluster type.
+func (o GetInstanceClusterClusterRelationInfoListOutput) ClusterType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterClusterRelationInfoList) string { return v.ClusterType }).(pulumi.StringOutput)
+}
+
+type GetInstanceClusterClusterRelationInfoListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterClusterRelationInfoListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterClusterRelationInfoList)(nil)).Elem()
+}
+
+func (o GetInstanceClusterClusterRelationInfoListArrayOutput) ToGetInstanceClusterClusterRelationInfoListArrayOutput() GetInstanceClusterClusterRelationInfoListArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterClusterRelationInfoListArrayOutput) ToGetInstanceClusterClusterRelationInfoListArrayOutputWithContext(ctx context.Context) GetInstanceClusterClusterRelationInfoListArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterClusterRelationInfoListArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterClusterRelationInfoListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterClusterRelationInfoList {
+		return vs[0].([]GetInstanceClusterClusterRelationInfoList)[vs[1].(int)]
+	}).(GetInstanceClusterClusterRelationInfoListOutput)
+}
+
+type GetInstanceClusterConfig struct {
+	// Custom application role.
+	ApplicationRole string `pulumi:"applicationRole"`
+	// Whether CBS encryption is enabled.
+	CbsEncrypt int `pulumi:"cbsEncrypt"`
+	// Charge type.
+	ChargeType int `pulumi:"chargeType"`
+	// Number of common nodes.
+	ComNodeSize int `pulumi:"comNodeSize"`
+	// Common node resource.
+	ComResources []GetInstanceClusterConfigComResource `pulumi:"comResources"`
+	// Number of core nodes.
+	CoreNodeSize int `pulumi:"coreNodeSize"`
+	// Core node resource.
+	CoreResources []GetInstanceClusterConfigCoreResource `pulumi:"coreResources"`
+	// Number of master nodes.
+	MasterNodeSize int `pulumi:"masterNodeSize"`
+	// Master node resource.
+	MasterResources []GetInstanceClusterConfigMasterResource `pulumi:"masterResources"`
+	// Whether COS is used.
+	OnCos bool `pulumi:"onCos"`
+	// SSH key ID.
+	PublicKeyId string `pulumi:"publicKeyId"`
+	// Number of router nodes.
+	RouterNodeSize int `pulumi:"routerNodeSize"`
+	// Initial security group ID of the cluster.
+	SecurityGroup string `pulumi:"securityGroup"`
+	// Security group IDs.
+	SecurityGroups []string `pulumi:"securityGroups"`
+	// Whether security mode is enabled.
+	SecurityOn bool `pulumi:"securityOn"`
+	// Software information.
+	SoftInfos []string `pulumi:"softInfos"`
+	// Whether HA is supported.
+	SupportHa bool `pulumi:"supportHa"`
+	// Number of task nodes.
+	TaskNodeSize int `pulumi:"taskNodeSize"`
+	// Task node resource.
+	TaskResources []GetInstanceClusterConfigTaskResource `pulumi:"taskResources"`
+}
+
+// GetInstanceClusterConfigInput is an input type that accepts GetInstanceClusterConfigArgs and GetInstanceClusterConfigOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigInput` via:
+//
+//	GetInstanceClusterConfigArgs{...}
+type GetInstanceClusterConfigInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigOutput() GetInstanceClusterConfigOutput
+	ToGetInstanceClusterConfigOutputWithContext(context.Context) GetInstanceClusterConfigOutput
+}
+
+type GetInstanceClusterConfigArgs struct {
+	// Custom application role.
+	ApplicationRole pulumi.StringInput `pulumi:"applicationRole"`
+	// Whether CBS encryption is enabled.
+	CbsEncrypt pulumi.IntInput `pulumi:"cbsEncrypt"`
+	// Charge type.
+	ChargeType pulumi.IntInput `pulumi:"chargeType"`
+	// Number of common nodes.
+	ComNodeSize pulumi.IntInput `pulumi:"comNodeSize"`
+	// Common node resource.
+	ComResources GetInstanceClusterConfigComResourceArrayInput `pulumi:"comResources"`
+	// Number of core nodes.
+	CoreNodeSize pulumi.IntInput `pulumi:"coreNodeSize"`
+	// Core node resource.
+	CoreResources GetInstanceClusterConfigCoreResourceArrayInput `pulumi:"coreResources"`
+	// Number of master nodes.
+	MasterNodeSize pulumi.IntInput `pulumi:"masterNodeSize"`
+	// Master node resource.
+	MasterResources GetInstanceClusterConfigMasterResourceArrayInput `pulumi:"masterResources"`
+	// Whether COS is used.
+	OnCos pulumi.BoolInput `pulumi:"onCos"`
+	// SSH key ID.
+	PublicKeyId pulumi.StringInput `pulumi:"publicKeyId"`
+	// Number of router nodes.
+	RouterNodeSize pulumi.IntInput `pulumi:"routerNodeSize"`
+	// Initial security group ID of the cluster.
+	SecurityGroup pulumi.StringInput `pulumi:"securityGroup"`
+	// Security group IDs.
+	SecurityGroups pulumi.StringArrayInput `pulumi:"securityGroups"`
+	// Whether security mode is enabled.
+	SecurityOn pulumi.BoolInput `pulumi:"securityOn"`
+	// Software information.
+	SoftInfos pulumi.StringArrayInput `pulumi:"softInfos"`
+	// Whether HA is supported.
+	SupportHa pulumi.BoolInput `pulumi:"supportHa"`
+	// Number of task nodes.
+	TaskNodeSize pulumi.IntInput `pulumi:"taskNodeSize"`
+	// Task node resource.
+	TaskResources GetInstanceClusterConfigTaskResourceArrayInput `pulumi:"taskResources"`
+}
+
+func (GetInstanceClusterConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfig)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigArgs) ToGetInstanceClusterConfigOutput() GetInstanceClusterConfigOutput {
+	return i.ToGetInstanceClusterConfigOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigArgs) ToGetInstanceClusterConfigOutputWithContext(ctx context.Context) GetInstanceClusterConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigOutput)
+}
+
+// GetInstanceClusterConfigArrayInput is an input type that accepts GetInstanceClusterConfigArray and GetInstanceClusterConfigArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigArrayInput` via:
+//
+//	GetInstanceClusterConfigArray{ GetInstanceClusterConfigArgs{...} }
+type GetInstanceClusterConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigArrayOutput() GetInstanceClusterConfigArrayOutput
+	ToGetInstanceClusterConfigArrayOutputWithContext(context.Context) GetInstanceClusterConfigArrayOutput
+}
+
+type GetInstanceClusterConfigArray []GetInstanceClusterConfigInput
+
+func (GetInstanceClusterConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfig)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigArray) ToGetInstanceClusterConfigArrayOutput() GetInstanceClusterConfigArrayOutput {
+	return i.ToGetInstanceClusterConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigArray) ToGetInstanceClusterConfigArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigArrayOutput)
+}
+
+type GetInstanceClusterConfigOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfig)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigOutput) ToGetInstanceClusterConfigOutput() GetInstanceClusterConfigOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigOutput) ToGetInstanceClusterConfigOutputWithContext(ctx context.Context) GetInstanceClusterConfigOutput {
+	return o
+}
+
+// Custom application role.
+func (o GetInstanceClusterConfigOutput) ApplicationRole() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) string { return v.ApplicationRole }).(pulumi.StringOutput)
+}
+
+// Whether CBS encryption is enabled.
+func (o GetInstanceClusterConfigOutput) CbsEncrypt() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) int { return v.CbsEncrypt }).(pulumi.IntOutput)
+}
+
+// Charge type.
+func (o GetInstanceClusterConfigOutput) ChargeType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) int { return v.ChargeType }).(pulumi.IntOutput)
+}
+
+// Number of common nodes.
+func (o GetInstanceClusterConfigOutput) ComNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) int { return v.ComNodeSize }).(pulumi.IntOutput)
+}
+
+// Common node resource.
+func (o GetInstanceClusterConfigOutput) ComResources() GetInstanceClusterConfigComResourceArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) []GetInstanceClusterConfigComResource { return v.ComResources }).(GetInstanceClusterConfigComResourceArrayOutput)
+}
+
+// Number of core nodes.
+func (o GetInstanceClusterConfigOutput) CoreNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) int { return v.CoreNodeSize }).(pulumi.IntOutput)
+}
+
+// Core node resource.
+func (o GetInstanceClusterConfigOutput) CoreResources() GetInstanceClusterConfigCoreResourceArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) []GetInstanceClusterConfigCoreResource { return v.CoreResources }).(GetInstanceClusterConfigCoreResourceArrayOutput)
+}
+
+// Number of master nodes.
+func (o GetInstanceClusterConfigOutput) MasterNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) int { return v.MasterNodeSize }).(pulumi.IntOutput)
+}
+
+// Master node resource.
+func (o GetInstanceClusterConfigOutput) MasterResources() GetInstanceClusterConfigMasterResourceArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) []GetInstanceClusterConfigMasterResource { return v.MasterResources }).(GetInstanceClusterConfigMasterResourceArrayOutput)
+}
+
+// Whether COS is used.
+func (o GetInstanceClusterConfigOutput) OnCos() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) bool { return v.OnCos }).(pulumi.BoolOutput)
+}
+
+// SSH key ID.
+func (o GetInstanceClusterConfigOutput) PublicKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) string { return v.PublicKeyId }).(pulumi.StringOutput)
+}
+
+// Number of router nodes.
+func (o GetInstanceClusterConfigOutput) RouterNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) int { return v.RouterNodeSize }).(pulumi.IntOutput)
+}
+
+// Initial security group ID of the cluster.
+func (o GetInstanceClusterConfigOutput) SecurityGroup() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) string { return v.SecurityGroup }).(pulumi.StringOutput)
+}
+
+// Security group IDs.
+func (o GetInstanceClusterConfigOutput) SecurityGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) []string { return v.SecurityGroups }).(pulumi.StringArrayOutput)
+}
+
+// Whether security mode is enabled.
+func (o GetInstanceClusterConfigOutput) SecurityOn() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) bool { return v.SecurityOn }).(pulumi.BoolOutput)
+}
+
+// Software information.
+func (o GetInstanceClusterConfigOutput) SoftInfos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) []string { return v.SoftInfos }).(pulumi.StringArrayOutput)
+}
+
+// Whether HA is supported.
+func (o GetInstanceClusterConfigOutput) SupportHa() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) bool { return v.SupportHa }).(pulumi.BoolOutput)
+}
+
+// Number of task nodes.
+func (o GetInstanceClusterConfigOutput) TaskNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) int { return v.TaskNodeSize }).(pulumi.IntOutput)
+}
+
+// Task node resource.
+func (o GetInstanceClusterConfigOutput) TaskResources() GetInstanceClusterConfigTaskResourceArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfig) []GetInstanceClusterConfigTaskResource { return v.TaskResources }).(GetInstanceClusterConfigTaskResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfig)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigArrayOutput) ToGetInstanceClusterConfigArrayOutput() GetInstanceClusterConfigArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigArrayOutput) ToGetInstanceClusterConfigArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfig {
+		return vs[0].([]GetInstanceClusterConfig)[vs[1].(int)]
+	}).(GetInstanceClusterConfigOutput)
+}
+
+type GetInstanceClusterConfigComResource struct {
+	// Number of CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// Disk size.
+	DiskSize int `pulumi:"diskSize"`
+	// Disk type.
+	DiskType string `pulumi:"diskType"`
+	// Instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// Memory size.
+	MemSize int `pulumi:"memSize"`
+	// System disk size.
+	RootSize int `pulumi:"rootSize"`
+	// Specification.
+	Spec string `pulumi:"spec"`
+	// Specification name.
+	SpecName string `pulumi:"specName"`
+	// Disk type.
+	StorageType int `pulumi:"storageType"`
+}
+
+// GetInstanceClusterConfigComResourceInput is an input type that accepts GetInstanceClusterConfigComResourceArgs and GetInstanceClusterConfigComResourceOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigComResourceInput` via:
+//
+//	GetInstanceClusterConfigComResourceArgs{...}
+type GetInstanceClusterConfigComResourceInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigComResourceOutput() GetInstanceClusterConfigComResourceOutput
+	ToGetInstanceClusterConfigComResourceOutputWithContext(context.Context) GetInstanceClusterConfigComResourceOutput
+}
+
+type GetInstanceClusterConfigComResourceArgs struct {
+	// Number of CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Disk size.
+	DiskSize pulumi.IntInput `pulumi:"diskSize"`
+	// Disk type.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// Instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// Memory size.
+	MemSize pulumi.IntInput `pulumi:"memSize"`
+	// System disk size.
+	RootSize pulumi.IntInput `pulumi:"rootSize"`
+	// Specification.
+	Spec pulumi.StringInput `pulumi:"spec"`
+	// Specification name.
+	SpecName pulumi.StringInput `pulumi:"specName"`
+	// Disk type.
+	StorageType pulumi.IntInput `pulumi:"storageType"`
+}
+
+func (GetInstanceClusterConfigComResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigComResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigComResourceArgs) ToGetInstanceClusterConfigComResourceOutput() GetInstanceClusterConfigComResourceOutput {
+	return i.ToGetInstanceClusterConfigComResourceOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigComResourceArgs) ToGetInstanceClusterConfigComResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigComResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigComResourceOutput)
+}
+
+// GetInstanceClusterConfigComResourceArrayInput is an input type that accepts GetInstanceClusterConfigComResourceArray and GetInstanceClusterConfigComResourceArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigComResourceArrayInput` via:
+//
+//	GetInstanceClusterConfigComResourceArray{ GetInstanceClusterConfigComResourceArgs{...} }
+type GetInstanceClusterConfigComResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigComResourceArrayOutput() GetInstanceClusterConfigComResourceArrayOutput
+	ToGetInstanceClusterConfigComResourceArrayOutputWithContext(context.Context) GetInstanceClusterConfigComResourceArrayOutput
+}
+
+type GetInstanceClusterConfigComResourceArray []GetInstanceClusterConfigComResourceInput
+
+func (GetInstanceClusterConfigComResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigComResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigComResourceArray) ToGetInstanceClusterConfigComResourceArrayOutput() GetInstanceClusterConfigComResourceArrayOutput {
+	return i.ToGetInstanceClusterConfigComResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigComResourceArray) ToGetInstanceClusterConfigComResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigComResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigComResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigComResourceOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigComResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigComResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigComResourceOutput) ToGetInstanceClusterConfigComResourceOutput() GetInstanceClusterConfigComResourceOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigComResourceOutput) ToGetInstanceClusterConfigComResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigComResourceOutput {
+	return o
+}
+
+// Number of CPU cores.
+func (o GetInstanceClusterConfigComResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigComResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Disk size.
+func (o GetInstanceClusterConfigComResourceOutput) DiskSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigComResource) int { return v.DiskSize }).(pulumi.IntOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigComResourceOutput) DiskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigComResource) string { return v.DiskType }).(pulumi.StringOutput)
+}
+
+// Instance type.
+func (o GetInstanceClusterConfigComResourceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigComResource) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// Memory size.
+func (o GetInstanceClusterConfigComResourceOutput) MemSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigComResource) int { return v.MemSize }).(pulumi.IntOutput)
+}
+
+// System disk size.
+func (o GetInstanceClusterConfigComResourceOutput) RootSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigComResource) int { return v.RootSize }).(pulumi.IntOutput)
+}
+
+// Specification.
+func (o GetInstanceClusterConfigComResourceOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigComResource) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+// Specification name.
+func (o GetInstanceClusterConfigComResourceOutput) SpecName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigComResource) string { return v.SpecName }).(pulumi.StringOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigComResourceOutput) StorageType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigComResource) int { return v.StorageType }).(pulumi.IntOutput)
+}
+
+type GetInstanceClusterConfigComResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigComResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigComResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigComResourceArrayOutput) ToGetInstanceClusterConfigComResourceArrayOutput() GetInstanceClusterConfigComResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigComResourceArrayOutput) ToGetInstanceClusterConfigComResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigComResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigComResourceArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigComResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfigComResource {
+		return vs[0].([]GetInstanceClusterConfigComResource)[vs[1].(int)]
+	}).(GetInstanceClusterConfigComResourceOutput)
+}
+
+type GetInstanceClusterConfigCoreResource struct {
+	// Number of CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// Disk size.
+	DiskSize int `pulumi:"diskSize"`
+	// Disk type.
+	DiskType string `pulumi:"diskType"`
+	// Instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// Memory size.
+	MemSize int `pulumi:"memSize"`
+	// System disk size.
+	RootSize int `pulumi:"rootSize"`
+	// Specification.
+	Spec string `pulumi:"spec"`
+	// Specification name.
+	SpecName string `pulumi:"specName"`
+	// Disk type.
+	StorageType int `pulumi:"storageType"`
+}
+
+// GetInstanceClusterConfigCoreResourceInput is an input type that accepts GetInstanceClusterConfigCoreResourceArgs and GetInstanceClusterConfigCoreResourceOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigCoreResourceInput` via:
+//
+//	GetInstanceClusterConfigCoreResourceArgs{...}
+type GetInstanceClusterConfigCoreResourceInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigCoreResourceOutput() GetInstanceClusterConfigCoreResourceOutput
+	ToGetInstanceClusterConfigCoreResourceOutputWithContext(context.Context) GetInstanceClusterConfigCoreResourceOutput
+}
+
+type GetInstanceClusterConfigCoreResourceArgs struct {
+	// Number of CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Disk size.
+	DiskSize pulumi.IntInput `pulumi:"diskSize"`
+	// Disk type.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// Instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// Memory size.
+	MemSize pulumi.IntInput `pulumi:"memSize"`
+	// System disk size.
+	RootSize pulumi.IntInput `pulumi:"rootSize"`
+	// Specification.
+	Spec pulumi.StringInput `pulumi:"spec"`
+	// Specification name.
+	SpecName pulumi.StringInput `pulumi:"specName"`
+	// Disk type.
+	StorageType pulumi.IntInput `pulumi:"storageType"`
+}
+
+func (GetInstanceClusterConfigCoreResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigCoreResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigCoreResourceArgs) ToGetInstanceClusterConfigCoreResourceOutput() GetInstanceClusterConfigCoreResourceOutput {
+	return i.ToGetInstanceClusterConfigCoreResourceOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigCoreResourceArgs) ToGetInstanceClusterConfigCoreResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigCoreResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigCoreResourceOutput)
+}
+
+// GetInstanceClusterConfigCoreResourceArrayInput is an input type that accepts GetInstanceClusterConfigCoreResourceArray and GetInstanceClusterConfigCoreResourceArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigCoreResourceArrayInput` via:
+//
+//	GetInstanceClusterConfigCoreResourceArray{ GetInstanceClusterConfigCoreResourceArgs{...} }
+type GetInstanceClusterConfigCoreResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigCoreResourceArrayOutput() GetInstanceClusterConfigCoreResourceArrayOutput
+	ToGetInstanceClusterConfigCoreResourceArrayOutputWithContext(context.Context) GetInstanceClusterConfigCoreResourceArrayOutput
+}
+
+type GetInstanceClusterConfigCoreResourceArray []GetInstanceClusterConfigCoreResourceInput
+
+func (GetInstanceClusterConfigCoreResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigCoreResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigCoreResourceArray) ToGetInstanceClusterConfigCoreResourceArrayOutput() GetInstanceClusterConfigCoreResourceArrayOutput {
+	return i.ToGetInstanceClusterConfigCoreResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigCoreResourceArray) ToGetInstanceClusterConfigCoreResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigCoreResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigCoreResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigCoreResourceOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigCoreResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigCoreResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigCoreResourceOutput) ToGetInstanceClusterConfigCoreResourceOutput() GetInstanceClusterConfigCoreResourceOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigCoreResourceOutput) ToGetInstanceClusterConfigCoreResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigCoreResourceOutput {
+	return o
+}
+
+// Number of CPU cores.
+func (o GetInstanceClusterConfigCoreResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigCoreResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Disk size.
+func (o GetInstanceClusterConfigCoreResourceOutput) DiskSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigCoreResource) int { return v.DiskSize }).(pulumi.IntOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigCoreResourceOutput) DiskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigCoreResource) string { return v.DiskType }).(pulumi.StringOutput)
+}
+
+// Instance type.
+func (o GetInstanceClusterConfigCoreResourceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigCoreResource) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// Memory size.
+func (o GetInstanceClusterConfigCoreResourceOutput) MemSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigCoreResource) int { return v.MemSize }).(pulumi.IntOutput)
+}
+
+// System disk size.
+func (o GetInstanceClusterConfigCoreResourceOutput) RootSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigCoreResource) int { return v.RootSize }).(pulumi.IntOutput)
+}
+
+// Specification.
+func (o GetInstanceClusterConfigCoreResourceOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigCoreResource) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+// Specification name.
+func (o GetInstanceClusterConfigCoreResourceOutput) SpecName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigCoreResource) string { return v.SpecName }).(pulumi.StringOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigCoreResourceOutput) StorageType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigCoreResource) int { return v.StorageType }).(pulumi.IntOutput)
+}
+
+type GetInstanceClusterConfigCoreResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigCoreResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigCoreResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigCoreResourceArrayOutput) ToGetInstanceClusterConfigCoreResourceArrayOutput() GetInstanceClusterConfigCoreResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigCoreResourceArrayOutput) ToGetInstanceClusterConfigCoreResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigCoreResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigCoreResourceArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigCoreResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfigCoreResource {
+		return vs[0].([]GetInstanceClusterConfigCoreResource)[vs[1].(int)]
+	}).(GetInstanceClusterConfigCoreResourceOutput)
+}
+
+type GetInstanceClusterConfigDetail struct {
+	// Custom application role.
+	ApplicationRole string `pulumi:"applicationRole"`
+	// Whether CBS encryption is enabled.
+	CbsEncrypt int `pulumi:"cbsEncrypt"`
+	// Charge type.
+	ChargeType int `pulumi:"chargeType"`
+	// Number of common nodes.
+	ComNodeSize int `pulumi:"comNodeSize"`
+	// Common node resource.
+	ComResources []GetInstanceClusterConfigDetailComResource `pulumi:"comResources"`
+	// Number of core nodes.
+	CoreNodeSize int `pulumi:"coreNodeSize"`
+	// Core node resource.
+	CoreResources []GetInstanceClusterConfigDetailCoreResource `pulumi:"coreResources"`
+	// Number of master nodes.
+	MasterNodeSize int `pulumi:"masterNodeSize"`
+	// Master node resource.
+	MasterResources []GetInstanceClusterConfigDetailMasterResource `pulumi:"masterResources"`
+	// Whether COS is used.
+	OnCos bool `pulumi:"onCos"`
+	// SSH key ID.
+	PublicKeyId string `pulumi:"publicKeyId"`
+	// Number of router nodes.
+	RouterNodeSize int `pulumi:"routerNodeSize"`
+	// Initial security group ID of the cluster.
+	SecurityGroup string `pulumi:"securityGroup"`
+	// Security group IDs.
+	SecurityGroups []string `pulumi:"securityGroups"`
+	// Whether security mode is enabled.
+	SecurityOn bool `pulumi:"securityOn"`
+	// Software information.
+	SoftInfos []string `pulumi:"softInfos"`
+	// Whether HA is supported.
+	SupportHa bool `pulumi:"supportHa"`
+	// Number of task nodes.
+	TaskNodeSize int `pulumi:"taskNodeSize"`
+	// Task node resource.
+	TaskResources []GetInstanceClusterConfigDetailTaskResource `pulumi:"taskResources"`
+}
+
+// GetInstanceClusterConfigDetailInput is an input type that accepts GetInstanceClusterConfigDetailArgs and GetInstanceClusterConfigDetailOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailInput` via:
+//
+//	GetInstanceClusterConfigDetailArgs{...}
+type GetInstanceClusterConfigDetailInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailOutput() GetInstanceClusterConfigDetailOutput
+	ToGetInstanceClusterConfigDetailOutputWithContext(context.Context) GetInstanceClusterConfigDetailOutput
+}
+
+type GetInstanceClusterConfigDetailArgs struct {
+	// Custom application role.
+	ApplicationRole pulumi.StringInput `pulumi:"applicationRole"`
+	// Whether CBS encryption is enabled.
+	CbsEncrypt pulumi.IntInput `pulumi:"cbsEncrypt"`
+	// Charge type.
+	ChargeType pulumi.IntInput `pulumi:"chargeType"`
+	// Number of common nodes.
+	ComNodeSize pulumi.IntInput `pulumi:"comNodeSize"`
+	// Common node resource.
+	ComResources GetInstanceClusterConfigDetailComResourceArrayInput `pulumi:"comResources"`
+	// Number of core nodes.
+	CoreNodeSize pulumi.IntInput `pulumi:"coreNodeSize"`
+	// Core node resource.
+	CoreResources GetInstanceClusterConfigDetailCoreResourceArrayInput `pulumi:"coreResources"`
+	// Number of master nodes.
+	MasterNodeSize pulumi.IntInput `pulumi:"masterNodeSize"`
+	// Master node resource.
+	MasterResources GetInstanceClusterConfigDetailMasterResourceArrayInput `pulumi:"masterResources"`
+	// Whether COS is used.
+	OnCos pulumi.BoolInput `pulumi:"onCos"`
+	// SSH key ID.
+	PublicKeyId pulumi.StringInput `pulumi:"publicKeyId"`
+	// Number of router nodes.
+	RouterNodeSize pulumi.IntInput `pulumi:"routerNodeSize"`
+	// Initial security group ID of the cluster.
+	SecurityGroup pulumi.StringInput `pulumi:"securityGroup"`
+	// Security group IDs.
+	SecurityGroups pulumi.StringArrayInput `pulumi:"securityGroups"`
+	// Whether security mode is enabled.
+	SecurityOn pulumi.BoolInput `pulumi:"securityOn"`
+	// Software information.
+	SoftInfos pulumi.StringArrayInput `pulumi:"softInfos"`
+	// Whether HA is supported.
+	SupportHa pulumi.BoolInput `pulumi:"supportHa"`
+	// Number of task nodes.
+	TaskNodeSize pulumi.IntInput `pulumi:"taskNodeSize"`
+	// Task node resource.
+	TaskResources GetInstanceClusterConfigDetailTaskResourceArrayInput `pulumi:"taskResources"`
+}
+
+func (GetInstanceClusterConfigDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetail)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailArgs) ToGetInstanceClusterConfigDetailOutput() GetInstanceClusterConfigDetailOutput {
+	return i.ToGetInstanceClusterConfigDetailOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailArgs) ToGetInstanceClusterConfigDetailOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailOutput)
+}
+
+// GetInstanceClusterConfigDetailArrayInput is an input type that accepts GetInstanceClusterConfigDetailArray and GetInstanceClusterConfigDetailArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailArrayInput` via:
+//
+//	GetInstanceClusterConfigDetailArray{ GetInstanceClusterConfigDetailArgs{...} }
+type GetInstanceClusterConfigDetailArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailArrayOutput() GetInstanceClusterConfigDetailArrayOutput
+	ToGetInstanceClusterConfigDetailArrayOutputWithContext(context.Context) GetInstanceClusterConfigDetailArrayOutput
+}
+
+type GetInstanceClusterConfigDetailArray []GetInstanceClusterConfigDetailInput
+
+func (GetInstanceClusterConfigDetailArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetail)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailArray) ToGetInstanceClusterConfigDetailArrayOutput() GetInstanceClusterConfigDetailArrayOutput {
+	return i.ToGetInstanceClusterConfigDetailArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailArray) ToGetInstanceClusterConfigDetailArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailArrayOutput)
+}
+
+type GetInstanceClusterConfigDetailOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetail)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailOutput) ToGetInstanceClusterConfigDetailOutput() GetInstanceClusterConfigDetailOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailOutput) ToGetInstanceClusterConfigDetailOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailOutput {
+	return o
+}
+
+// Custom application role.
+func (o GetInstanceClusterConfigDetailOutput) ApplicationRole() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) string { return v.ApplicationRole }).(pulumi.StringOutput)
+}
+
+// Whether CBS encryption is enabled.
+func (o GetInstanceClusterConfigDetailOutput) CbsEncrypt() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) int { return v.CbsEncrypt }).(pulumi.IntOutput)
+}
+
+// Charge type.
+func (o GetInstanceClusterConfigDetailOutput) ChargeType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) int { return v.ChargeType }).(pulumi.IntOutput)
+}
+
+// Number of common nodes.
+func (o GetInstanceClusterConfigDetailOutput) ComNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) int { return v.ComNodeSize }).(pulumi.IntOutput)
+}
+
+// Common node resource.
+func (o GetInstanceClusterConfigDetailOutput) ComResources() GetInstanceClusterConfigDetailComResourceArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) []GetInstanceClusterConfigDetailComResource {
+		return v.ComResources
+	}).(GetInstanceClusterConfigDetailComResourceArrayOutput)
+}
+
+// Number of core nodes.
+func (o GetInstanceClusterConfigDetailOutput) CoreNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) int { return v.CoreNodeSize }).(pulumi.IntOutput)
+}
+
+// Core node resource.
+func (o GetInstanceClusterConfigDetailOutput) CoreResources() GetInstanceClusterConfigDetailCoreResourceArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) []GetInstanceClusterConfigDetailCoreResource {
+		return v.CoreResources
+	}).(GetInstanceClusterConfigDetailCoreResourceArrayOutput)
+}
+
+// Number of master nodes.
+func (o GetInstanceClusterConfigDetailOutput) MasterNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) int { return v.MasterNodeSize }).(pulumi.IntOutput)
+}
+
+// Master node resource.
+func (o GetInstanceClusterConfigDetailOutput) MasterResources() GetInstanceClusterConfigDetailMasterResourceArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) []GetInstanceClusterConfigDetailMasterResource {
+		return v.MasterResources
+	}).(GetInstanceClusterConfigDetailMasterResourceArrayOutput)
+}
+
+// Whether COS is used.
+func (o GetInstanceClusterConfigDetailOutput) OnCos() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) bool { return v.OnCos }).(pulumi.BoolOutput)
+}
+
+// SSH key ID.
+func (o GetInstanceClusterConfigDetailOutput) PublicKeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) string { return v.PublicKeyId }).(pulumi.StringOutput)
+}
+
+// Number of router nodes.
+func (o GetInstanceClusterConfigDetailOutput) RouterNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) int { return v.RouterNodeSize }).(pulumi.IntOutput)
+}
+
+// Initial security group ID of the cluster.
+func (o GetInstanceClusterConfigDetailOutput) SecurityGroup() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) string { return v.SecurityGroup }).(pulumi.StringOutput)
+}
+
+// Security group IDs.
+func (o GetInstanceClusterConfigDetailOutput) SecurityGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) []string { return v.SecurityGroups }).(pulumi.StringArrayOutput)
+}
+
+// Whether security mode is enabled.
+func (o GetInstanceClusterConfigDetailOutput) SecurityOn() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) bool { return v.SecurityOn }).(pulumi.BoolOutput)
+}
+
+// Software information.
+func (o GetInstanceClusterConfigDetailOutput) SoftInfos() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) []string { return v.SoftInfos }).(pulumi.StringArrayOutput)
+}
+
+// Whether HA is supported.
+func (o GetInstanceClusterConfigDetailOutput) SupportHa() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) bool { return v.SupportHa }).(pulumi.BoolOutput)
+}
+
+// Number of task nodes.
+func (o GetInstanceClusterConfigDetailOutput) TaskNodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) int { return v.TaskNodeSize }).(pulumi.IntOutput)
+}
+
+// Task node resource.
+func (o GetInstanceClusterConfigDetailOutput) TaskResources() GetInstanceClusterConfigDetailTaskResourceArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetail) []GetInstanceClusterConfigDetailTaskResource {
+		return v.TaskResources
+	}).(GetInstanceClusterConfigDetailTaskResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigDetailArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetail)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailArrayOutput) ToGetInstanceClusterConfigDetailArrayOutput() GetInstanceClusterConfigDetailArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailArrayOutput) ToGetInstanceClusterConfigDetailArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigDetailOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfigDetail {
+		return vs[0].([]GetInstanceClusterConfigDetail)[vs[1].(int)]
+	}).(GetInstanceClusterConfigDetailOutput)
+}
+
+type GetInstanceClusterConfigDetailComResource struct {
+	// Number of CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// Disk size.
+	DiskSize int `pulumi:"diskSize"`
+	// Disk type.
+	DiskType string `pulumi:"diskType"`
+	// Instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// Memory size.
+	MemSize int `pulumi:"memSize"`
+	// System disk size.
+	RootSize int `pulumi:"rootSize"`
+	// Specification.
+	Spec string `pulumi:"spec"`
+	// Specification name.
+	SpecName string `pulumi:"specName"`
+	// Disk type.
+	StorageType int `pulumi:"storageType"`
+}
+
+// GetInstanceClusterConfigDetailComResourceInput is an input type that accepts GetInstanceClusterConfigDetailComResourceArgs and GetInstanceClusterConfigDetailComResourceOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailComResourceInput` via:
+//
+//	GetInstanceClusterConfigDetailComResourceArgs{...}
+type GetInstanceClusterConfigDetailComResourceInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailComResourceOutput() GetInstanceClusterConfigDetailComResourceOutput
+	ToGetInstanceClusterConfigDetailComResourceOutputWithContext(context.Context) GetInstanceClusterConfigDetailComResourceOutput
+}
+
+type GetInstanceClusterConfigDetailComResourceArgs struct {
+	// Number of CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Disk size.
+	DiskSize pulumi.IntInput `pulumi:"diskSize"`
+	// Disk type.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// Instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// Memory size.
+	MemSize pulumi.IntInput `pulumi:"memSize"`
+	// System disk size.
+	RootSize pulumi.IntInput `pulumi:"rootSize"`
+	// Specification.
+	Spec pulumi.StringInput `pulumi:"spec"`
+	// Specification name.
+	SpecName pulumi.StringInput `pulumi:"specName"`
+	// Disk type.
+	StorageType pulumi.IntInput `pulumi:"storageType"`
+}
+
+func (GetInstanceClusterConfigDetailComResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetailComResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailComResourceArgs) ToGetInstanceClusterConfigDetailComResourceOutput() GetInstanceClusterConfigDetailComResourceOutput {
+	return i.ToGetInstanceClusterConfigDetailComResourceOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailComResourceArgs) ToGetInstanceClusterConfigDetailComResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailComResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailComResourceOutput)
+}
+
+// GetInstanceClusterConfigDetailComResourceArrayInput is an input type that accepts GetInstanceClusterConfigDetailComResourceArray and GetInstanceClusterConfigDetailComResourceArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailComResourceArrayInput` via:
+//
+//	GetInstanceClusterConfigDetailComResourceArray{ GetInstanceClusterConfigDetailComResourceArgs{...} }
+type GetInstanceClusterConfigDetailComResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailComResourceArrayOutput() GetInstanceClusterConfigDetailComResourceArrayOutput
+	ToGetInstanceClusterConfigDetailComResourceArrayOutputWithContext(context.Context) GetInstanceClusterConfigDetailComResourceArrayOutput
+}
+
+type GetInstanceClusterConfigDetailComResourceArray []GetInstanceClusterConfigDetailComResourceInput
+
+func (GetInstanceClusterConfigDetailComResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetailComResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailComResourceArray) ToGetInstanceClusterConfigDetailComResourceArrayOutput() GetInstanceClusterConfigDetailComResourceArrayOutput {
+	return i.ToGetInstanceClusterConfigDetailComResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailComResourceArray) ToGetInstanceClusterConfigDetailComResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailComResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailComResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigDetailComResourceOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailComResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetailComResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailComResourceOutput) ToGetInstanceClusterConfigDetailComResourceOutput() GetInstanceClusterConfigDetailComResourceOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailComResourceOutput) ToGetInstanceClusterConfigDetailComResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailComResourceOutput {
+	return o
+}
+
+// Number of CPU cores.
+func (o GetInstanceClusterConfigDetailComResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailComResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Disk size.
+func (o GetInstanceClusterConfigDetailComResourceOutput) DiskSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailComResource) int { return v.DiskSize }).(pulumi.IntOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigDetailComResourceOutput) DiskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailComResource) string { return v.DiskType }).(pulumi.StringOutput)
+}
+
+// Instance type.
+func (o GetInstanceClusterConfigDetailComResourceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailComResource) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// Memory size.
+func (o GetInstanceClusterConfigDetailComResourceOutput) MemSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailComResource) int { return v.MemSize }).(pulumi.IntOutput)
+}
+
+// System disk size.
+func (o GetInstanceClusterConfigDetailComResourceOutput) RootSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailComResource) int { return v.RootSize }).(pulumi.IntOutput)
+}
+
+// Specification.
+func (o GetInstanceClusterConfigDetailComResourceOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailComResource) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+// Specification name.
+func (o GetInstanceClusterConfigDetailComResourceOutput) SpecName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailComResource) string { return v.SpecName }).(pulumi.StringOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigDetailComResourceOutput) StorageType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailComResource) int { return v.StorageType }).(pulumi.IntOutput)
+}
+
+type GetInstanceClusterConfigDetailComResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailComResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetailComResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailComResourceArrayOutput) ToGetInstanceClusterConfigDetailComResourceArrayOutput() GetInstanceClusterConfigDetailComResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailComResourceArrayOutput) ToGetInstanceClusterConfigDetailComResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailComResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailComResourceArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigDetailComResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfigDetailComResource {
+		return vs[0].([]GetInstanceClusterConfigDetailComResource)[vs[1].(int)]
+	}).(GetInstanceClusterConfigDetailComResourceOutput)
+}
+
+type GetInstanceClusterConfigDetailCoreResource struct {
+	// Number of CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// Disk size.
+	DiskSize int `pulumi:"diskSize"`
+	// Disk type.
+	DiskType string `pulumi:"diskType"`
+	// Instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// Memory size.
+	MemSize int `pulumi:"memSize"`
+	// System disk size.
+	RootSize int `pulumi:"rootSize"`
+	// Specification.
+	Spec string `pulumi:"spec"`
+	// Specification name.
+	SpecName string `pulumi:"specName"`
+	// Disk type.
+	StorageType int `pulumi:"storageType"`
+}
+
+// GetInstanceClusterConfigDetailCoreResourceInput is an input type that accepts GetInstanceClusterConfigDetailCoreResourceArgs and GetInstanceClusterConfigDetailCoreResourceOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailCoreResourceInput` via:
+//
+//	GetInstanceClusterConfigDetailCoreResourceArgs{...}
+type GetInstanceClusterConfigDetailCoreResourceInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailCoreResourceOutput() GetInstanceClusterConfigDetailCoreResourceOutput
+	ToGetInstanceClusterConfigDetailCoreResourceOutputWithContext(context.Context) GetInstanceClusterConfigDetailCoreResourceOutput
+}
+
+type GetInstanceClusterConfigDetailCoreResourceArgs struct {
+	// Number of CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Disk size.
+	DiskSize pulumi.IntInput `pulumi:"diskSize"`
+	// Disk type.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// Instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// Memory size.
+	MemSize pulumi.IntInput `pulumi:"memSize"`
+	// System disk size.
+	RootSize pulumi.IntInput `pulumi:"rootSize"`
+	// Specification.
+	Spec pulumi.StringInput `pulumi:"spec"`
+	// Specification name.
+	SpecName pulumi.StringInput `pulumi:"specName"`
+	// Disk type.
+	StorageType pulumi.IntInput `pulumi:"storageType"`
+}
+
+func (GetInstanceClusterConfigDetailCoreResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetailCoreResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailCoreResourceArgs) ToGetInstanceClusterConfigDetailCoreResourceOutput() GetInstanceClusterConfigDetailCoreResourceOutput {
+	return i.ToGetInstanceClusterConfigDetailCoreResourceOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailCoreResourceArgs) ToGetInstanceClusterConfigDetailCoreResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailCoreResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailCoreResourceOutput)
+}
+
+// GetInstanceClusterConfigDetailCoreResourceArrayInput is an input type that accepts GetInstanceClusterConfigDetailCoreResourceArray and GetInstanceClusterConfigDetailCoreResourceArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailCoreResourceArrayInput` via:
+//
+//	GetInstanceClusterConfigDetailCoreResourceArray{ GetInstanceClusterConfigDetailCoreResourceArgs{...} }
+type GetInstanceClusterConfigDetailCoreResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailCoreResourceArrayOutput() GetInstanceClusterConfigDetailCoreResourceArrayOutput
+	ToGetInstanceClusterConfigDetailCoreResourceArrayOutputWithContext(context.Context) GetInstanceClusterConfigDetailCoreResourceArrayOutput
+}
+
+type GetInstanceClusterConfigDetailCoreResourceArray []GetInstanceClusterConfigDetailCoreResourceInput
+
+func (GetInstanceClusterConfigDetailCoreResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetailCoreResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailCoreResourceArray) ToGetInstanceClusterConfigDetailCoreResourceArrayOutput() GetInstanceClusterConfigDetailCoreResourceArrayOutput {
+	return i.ToGetInstanceClusterConfigDetailCoreResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailCoreResourceArray) ToGetInstanceClusterConfigDetailCoreResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailCoreResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailCoreResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigDetailCoreResourceOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailCoreResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetailCoreResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) ToGetInstanceClusterConfigDetailCoreResourceOutput() GetInstanceClusterConfigDetailCoreResourceOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) ToGetInstanceClusterConfigDetailCoreResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailCoreResourceOutput {
+	return o
+}
+
+// Number of CPU cores.
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailCoreResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Disk size.
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) DiskSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailCoreResource) int { return v.DiskSize }).(pulumi.IntOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) DiskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailCoreResource) string { return v.DiskType }).(pulumi.StringOutput)
+}
+
+// Instance type.
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailCoreResource) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// Memory size.
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) MemSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailCoreResource) int { return v.MemSize }).(pulumi.IntOutput)
+}
+
+// System disk size.
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) RootSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailCoreResource) int { return v.RootSize }).(pulumi.IntOutput)
+}
+
+// Specification.
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailCoreResource) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+// Specification name.
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) SpecName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailCoreResource) string { return v.SpecName }).(pulumi.StringOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigDetailCoreResourceOutput) StorageType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailCoreResource) int { return v.StorageType }).(pulumi.IntOutput)
+}
+
+type GetInstanceClusterConfigDetailCoreResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailCoreResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetailCoreResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailCoreResourceArrayOutput) ToGetInstanceClusterConfigDetailCoreResourceArrayOutput() GetInstanceClusterConfigDetailCoreResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailCoreResourceArrayOutput) ToGetInstanceClusterConfigDetailCoreResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailCoreResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailCoreResourceArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigDetailCoreResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfigDetailCoreResource {
+		return vs[0].([]GetInstanceClusterConfigDetailCoreResource)[vs[1].(int)]
+	}).(GetInstanceClusterConfigDetailCoreResourceOutput)
+}
+
+type GetInstanceClusterConfigDetailMasterResource struct {
+	// Number of CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// Disk size.
+	DiskSize int `pulumi:"diskSize"`
+	// Disk type.
+	DiskType string `pulumi:"diskType"`
+	// Instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// Memory size.
+	MemSize int `pulumi:"memSize"`
+	// System disk size.
+	RootSize int `pulumi:"rootSize"`
+	// Specification.
+	Spec string `pulumi:"spec"`
+	// Specification name.
+	SpecName string `pulumi:"specName"`
+	// Disk type.
+	StorageType int `pulumi:"storageType"`
+}
+
+// GetInstanceClusterConfigDetailMasterResourceInput is an input type that accepts GetInstanceClusterConfigDetailMasterResourceArgs and GetInstanceClusterConfigDetailMasterResourceOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailMasterResourceInput` via:
+//
+//	GetInstanceClusterConfigDetailMasterResourceArgs{...}
+type GetInstanceClusterConfigDetailMasterResourceInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailMasterResourceOutput() GetInstanceClusterConfigDetailMasterResourceOutput
+	ToGetInstanceClusterConfigDetailMasterResourceOutputWithContext(context.Context) GetInstanceClusterConfigDetailMasterResourceOutput
+}
+
+type GetInstanceClusterConfigDetailMasterResourceArgs struct {
+	// Number of CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Disk size.
+	DiskSize pulumi.IntInput `pulumi:"diskSize"`
+	// Disk type.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// Instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// Memory size.
+	MemSize pulumi.IntInput `pulumi:"memSize"`
+	// System disk size.
+	RootSize pulumi.IntInput `pulumi:"rootSize"`
+	// Specification.
+	Spec pulumi.StringInput `pulumi:"spec"`
+	// Specification name.
+	SpecName pulumi.StringInput `pulumi:"specName"`
+	// Disk type.
+	StorageType pulumi.IntInput `pulumi:"storageType"`
+}
+
+func (GetInstanceClusterConfigDetailMasterResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetailMasterResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailMasterResourceArgs) ToGetInstanceClusterConfigDetailMasterResourceOutput() GetInstanceClusterConfigDetailMasterResourceOutput {
+	return i.ToGetInstanceClusterConfigDetailMasterResourceOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailMasterResourceArgs) ToGetInstanceClusterConfigDetailMasterResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailMasterResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailMasterResourceOutput)
+}
+
+// GetInstanceClusterConfigDetailMasterResourceArrayInput is an input type that accepts GetInstanceClusterConfigDetailMasterResourceArray and GetInstanceClusterConfigDetailMasterResourceArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailMasterResourceArrayInput` via:
+//
+//	GetInstanceClusterConfigDetailMasterResourceArray{ GetInstanceClusterConfigDetailMasterResourceArgs{...} }
+type GetInstanceClusterConfigDetailMasterResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailMasterResourceArrayOutput() GetInstanceClusterConfigDetailMasterResourceArrayOutput
+	ToGetInstanceClusterConfigDetailMasterResourceArrayOutputWithContext(context.Context) GetInstanceClusterConfigDetailMasterResourceArrayOutput
+}
+
+type GetInstanceClusterConfigDetailMasterResourceArray []GetInstanceClusterConfigDetailMasterResourceInput
+
+func (GetInstanceClusterConfigDetailMasterResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetailMasterResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailMasterResourceArray) ToGetInstanceClusterConfigDetailMasterResourceArrayOutput() GetInstanceClusterConfigDetailMasterResourceArrayOutput {
+	return i.ToGetInstanceClusterConfigDetailMasterResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailMasterResourceArray) ToGetInstanceClusterConfigDetailMasterResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailMasterResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailMasterResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigDetailMasterResourceOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailMasterResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetailMasterResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) ToGetInstanceClusterConfigDetailMasterResourceOutput() GetInstanceClusterConfigDetailMasterResourceOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) ToGetInstanceClusterConfigDetailMasterResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailMasterResourceOutput {
+	return o
+}
+
+// Number of CPU cores.
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailMasterResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Disk size.
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) DiskSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailMasterResource) int { return v.DiskSize }).(pulumi.IntOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) DiskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailMasterResource) string { return v.DiskType }).(pulumi.StringOutput)
+}
+
+// Instance type.
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailMasterResource) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// Memory size.
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) MemSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailMasterResource) int { return v.MemSize }).(pulumi.IntOutput)
+}
+
+// System disk size.
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) RootSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailMasterResource) int { return v.RootSize }).(pulumi.IntOutput)
+}
+
+// Specification.
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailMasterResource) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+// Specification name.
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) SpecName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailMasterResource) string { return v.SpecName }).(pulumi.StringOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigDetailMasterResourceOutput) StorageType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailMasterResource) int { return v.StorageType }).(pulumi.IntOutput)
+}
+
+type GetInstanceClusterConfigDetailMasterResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailMasterResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetailMasterResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailMasterResourceArrayOutput) ToGetInstanceClusterConfigDetailMasterResourceArrayOutput() GetInstanceClusterConfigDetailMasterResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailMasterResourceArrayOutput) ToGetInstanceClusterConfigDetailMasterResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailMasterResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailMasterResourceArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigDetailMasterResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfigDetailMasterResource {
+		return vs[0].([]GetInstanceClusterConfigDetailMasterResource)[vs[1].(int)]
+	}).(GetInstanceClusterConfigDetailMasterResourceOutput)
+}
+
+type GetInstanceClusterConfigDetailTaskResource struct {
+	// Number of CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// Disk size.
+	DiskSize int `pulumi:"diskSize"`
+	// Disk type.
+	DiskType string `pulumi:"diskType"`
+	// Instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// Memory size.
+	MemSize int `pulumi:"memSize"`
+	// System disk size.
+	RootSize int `pulumi:"rootSize"`
+	// Specification.
+	Spec string `pulumi:"spec"`
+	// Specification name.
+	SpecName string `pulumi:"specName"`
+	// Disk type.
+	StorageType int `pulumi:"storageType"`
+}
+
+// GetInstanceClusterConfigDetailTaskResourceInput is an input type that accepts GetInstanceClusterConfigDetailTaskResourceArgs and GetInstanceClusterConfigDetailTaskResourceOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailTaskResourceInput` via:
+//
+//	GetInstanceClusterConfigDetailTaskResourceArgs{...}
+type GetInstanceClusterConfigDetailTaskResourceInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailTaskResourceOutput() GetInstanceClusterConfigDetailTaskResourceOutput
+	ToGetInstanceClusterConfigDetailTaskResourceOutputWithContext(context.Context) GetInstanceClusterConfigDetailTaskResourceOutput
+}
+
+type GetInstanceClusterConfigDetailTaskResourceArgs struct {
+	// Number of CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Disk size.
+	DiskSize pulumi.IntInput `pulumi:"diskSize"`
+	// Disk type.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// Instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// Memory size.
+	MemSize pulumi.IntInput `pulumi:"memSize"`
+	// System disk size.
+	RootSize pulumi.IntInput `pulumi:"rootSize"`
+	// Specification.
+	Spec pulumi.StringInput `pulumi:"spec"`
+	// Specification name.
+	SpecName pulumi.StringInput `pulumi:"specName"`
+	// Disk type.
+	StorageType pulumi.IntInput `pulumi:"storageType"`
+}
+
+func (GetInstanceClusterConfigDetailTaskResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetailTaskResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailTaskResourceArgs) ToGetInstanceClusterConfigDetailTaskResourceOutput() GetInstanceClusterConfigDetailTaskResourceOutput {
+	return i.ToGetInstanceClusterConfigDetailTaskResourceOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailTaskResourceArgs) ToGetInstanceClusterConfigDetailTaskResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailTaskResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailTaskResourceOutput)
+}
+
+// GetInstanceClusterConfigDetailTaskResourceArrayInput is an input type that accepts GetInstanceClusterConfigDetailTaskResourceArray and GetInstanceClusterConfigDetailTaskResourceArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigDetailTaskResourceArrayInput` via:
+//
+//	GetInstanceClusterConfigDetailTaskResourceArray{ GetInstanceClusterConfigDetailTaskResourceArgs{...} }
+type GetInstanceClusterConfigDetailTaskResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigDetailTaskResourceArrayOutput() GetInstanceClusterConfigDetailTaskResourceArrayOutput
+	ToGetInstanceClusterConfigDetailTaskResourceArrayOutputWithContext(context.Context) GetInstanceClusterConfigDetailTaskResourceArrayOutput
+}
+
+type GetInstanceClusterConfigDetailTaskResourceArray []GetInstanceClusterConfigDetailTaskResourceInput
+
+func (GetInstanceClusterConfigDetailTaskResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetailTaskResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigDetailTaskResourceArray) ToGetInstanceClusterConfigDetailTaskResourceArrayOutput() GetInstanceClusterConfigDetailTaskResourceArrayOutput {
+	return i.ToGetInstanceClusterConfigDetailTaskResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigDetailTaskResourceArray) ToGetInstanceClusterConfigDetailTaskResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailTaskResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigDetailTaskResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigDetailTaskResourceOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailTaskResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigDetailTaskResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) ToGetInstanceClusterConfigDetailTaskResourceOutput() GetInstanceClusterConfigDetailTaskResourceOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) ToGetInstanceClusterConfigDetailTaskResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailTaskResourceOutput {
+	return o
+}
+
+// Number of CPU cores.
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailTaskResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Disk size.
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) DiskSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailTaskResource) int { return v.DiskSize }).(pulumi.IntOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) DiskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailTaskResource) string { return v.DiskType }).(pulumi.StringOutput)
+}
+
+// Instance type.
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailTaskResource) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// Memory size.
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) MemSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailTaskResource) int { return v.MemSize }).(pulumi.IntOutput)
+}
+
+// System disk size.
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) RootSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailTaskResource) int { return v.RootSize }).(pulumi.IntOutput)
+}
+
+// Specification.
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailTaskResource) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+// Specification name.
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) SpecName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailTaskResource) string { return v.SpecName }).(pulumi.StringOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigDetailTaskResourceOutput) StorageType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigDetailTaskResource) int { return v.StorageType }).(pulumi.IntOutput)
+}
+
+type GetInstanceClusterConfigDetailTaskResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigDetailTaskResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigDetailTaskResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigDetailTaskResourceArrayOutput) ToGetInstanceClusterConfigDetailTaskResourceArrayOutput() GetInstanceClusterConfigDetailTaskResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailTaskResourceArrayOutput) ToGetInstanceClusterConfigDetailTaskResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigDetailTaskResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigDetailTaskResourceArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigDetailTaskResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfigDetailTaskResource {
+		return vs[0].([]GetInstanceClusterConfigDetailTaskResource)[vs[1].(int)]
+	}).(GetInstanceClusterConfigDetailTaskResourceOutput)
+}
+
+type GetInstanceClusterConfigMasterResource struct {
+	// Number of CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// Disk size.
+	DiskSize int `pulumi:"diskSize"`
+	// Disk type.
+	DiskType string `pulumi:"diskType"`
+	// Instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// Memory size.
+	MemSize int `pulumi:"memSize"`
+	// System disk size.
+	RootSize int `pulumi:"rootSize"`
+	// Specification.
+	Spec string `pulumi:"spec"`
+	// Specification name.
+	SpecName string `pulumi:"specName"`
+	// Disk type.
+	StorageType int `pulumi:"storageType"`
+}
+
+// GetInstanceClusterConfigMasterResourceInput is an input type that accepts GetInstanceClusterConfigMasterResourceArgs and GetInstanceClusterConfigMasterResourceOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigMasterResourceInput` via:
+//
+//	GetInstanceClusterConfigMasterResourceArgs{...}
+type GetInstanceClusterConfigMasterResourceInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigMasterResourceOutput() GetInstanceClusterConfigMasterResourceOutput
+	ToGetInstanceClusterConfigMasterResourceOutputWithContext(context.Context) GetInstanceClusterConfigMasterResourceOutput
+}
+
+type GetInstanceClusterConfigMasterResourceArgs struct {
+	// Number of CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Disk size.
+	DiskSize pulumi.IntInput `pulumi:"diskSize"`
+	// Disk type.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// Instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// Memory size.
+	MemSize pulumi.IntInput `pulumi:"memSize"`
+	// System disk size.
+	RootSize pulumi.IntInput `pulumi:"rootSize"`
+	// Specification.
+	Spec pulumi.StringInput `pulumi:"spec"`
+	// Specification name.
+	SpecName pulumi.StringInput `pulumi:"specName"`
+	// Disk type.
+	StorageType pulumi.IntInput `pulumi:"storageType"`
+}
+
+func (GetInstanceClusterConfigMasterResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigMasterResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigMasterResourceArgs) ToGetInstanceClusterConfigMasterResourceOutput() GetInstanceClusterConfigMasterResourceOutput {
+	return i.ToGetInstanceClusterConfigMasterResourceOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigMasterResourceArgs) ToGetInstanceClusterConfigMasterResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigMasterResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigMasterResourceOutput)
+}
+
+// GetInstanceClusterConfigMasterResourceArrayInput is an input type that accepts GetInstanceClusterConfigMasterResourceArray and GetInstanceClusterConfigMasterResourceArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigMasterResourceArrayInput` via:
+//
+//	GetInstanceClusterConfigMasterResourceArray{ GetInstanceClusterConfigMasterResourceArgs{...} }
+type GetInstanceClusterConfigMasterResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigMasterResourceArrayOutput() GetInstanceClusterConfigMasterResourceArrayOutput
+	ToGetInstanceClusterConfigMasterResourceArrayOutputWithContext(context.Context) GetInstanceClusterConfigMasterResourceArrayOutput
+}
+
+type GetInstanceClusterConfigMasterResourceArray []GetInstanceClusterConfigMasterResourceInput
+
+func (GetInstanceClusterConfigMasterResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigMasterResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigMasterResourceArray) ToGetInstanceClusterConfigMasterResourceArrayOutput() GetInstanceClusterConfigMasterResourceArrayOutput {
+	return i.ToGetInstanceClusterConfigMasterResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigMasterResourceArray) ToGetInstanceClusterConfigMasterResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigMasterResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigMasterResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigMasterResourceOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigMasterResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigMasterResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigMasterResourceOutput) ToGetInstanceClusterConfigMasterResourceOutput() GetInstanceClusterConfigMasterResourceOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigMasterResourceOutput) ToGetInstanceClusterConfigMasterResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigMasterResourceOutput {
+	return o
+}
+
+// Number of CPU cores.
+func (o GetInstanceClusterConfigMasterResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigMasterResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Disk size.
+func (o GetInstanceClusterConfigMasterResourceOutput) DiskSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigMasterResource) int { return v.DiskSize }).(pulumi.IntOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigMasterResourceOutput) DiskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigMasterResource) string { return v.DiskType }).(pulumi.StringOutput)
+}
+
+// Instance type.
+func (o GetInstanceClusterConfigMasterResourceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigMasterResource) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// Memory size.
+func (o GetInstanceClusterConfigMasterResourceOutput) MemSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigMasterResource) int { return v.MemSize }).(pulumi.IntOutput)
+}
+
+// System disk size.
+func (o GetInstanceClusterConfigMasterResourceOutput) RootSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigMasterResource) int { return v.RootSize }).(pulumi.IntOutput)
+}
+
+// Specification.
+func (o GetInstanceClusterConfigMasterResourceOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigMasterResource) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+// Specification name.
+func (o GetInstanceClusterConfigMasterResourceOutput) SpecName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigMasterResource) string { return v.SpecName }).(pulumi.StringOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigMasterResourceOutput) StorageType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigMasterResource) int { return v.StorageType }).(pulumi.IntOutput)
+}
+
+type GetInstanceClusterConfigMasterResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigMasterResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigMasterResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigMasterResourceArrayOutput) ToGetInstanceClusterConfigMasterResourceArrayOutput() GetInstanceClusterConfigMasterResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigMasterResourceArrayOutput) ToGetInstanceClusterConfigMasterResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigMasterResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigMasterResourceArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigMasterResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfigMasterResource {
+		return vs[0].([]GetInstanceClusterConfigMasterResource)[vs[1].(int)]
+	}).(GetInstanceClusterConfigMasterResourceOutput)
+}
+
+type GetInstanceClusterConfigTaskResource struct {
+	// Number of CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// Disk size.
+	DiskSize int `pulumi:"diskSize"`
+	// Disk type.
+	DiskType string `pulumi:"diskType"`
+	// Instance type.
+	InstanceType string `pulumi:"instanceType"`
+	// Memory size.
+	MemSize int `pulumi:"memSize"`
+	// System disk size.
+	RootSize int `pulumi:"rootSize"`
+	// Specification.
+	Spec string `pulumi:"spec"`
+	// Specification name.
+	SpecName string `pulumi:"specName"`
+	// Disk type.
+	StorageType int `pulumi:"storageType"`
+}
+
+// GetInstanceClusterConfigTaskResourceInput is an input type that accepts GetInstanceClusterConfigTaskResourceArgs and GetInstanceClusterConfigTaskResourceOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigTaskResourceInput` via:
+//
+//	GetInstanceClusterConfigTaskResourceArgs{...}
+type GetInstanceClusterConfigTaskResourceInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigTaskResourceOutput() GetInstanceClusterConfigTaskResourceOutput
+	ToGetInstanceClusterConfigTaskResourceOutputWithContext(context.Context) GetInstanceClusterConfigTaskResourceOutput
+}
+
+type GetInstanceClusterConfigTaskResourceArgs struct {
+	// Number of CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Disk size.
+	DiskSize pulumi.IntInput `pulumi:"diskSize"`
+	// Disk type.
+	DiskType pulumi.StringInput `pulumi:"diskType"`
+	// Instance type.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// Memory size.
+	MemSize pulumi.IntInput `pulumi:"memSize"`
+	// System disk size.
+	RootSize pulumi.IntInput `pulumi:"rootSize"`
+	// Specification.
+	Spec pulumi.StringInput `pulumi:"spec"`
+	// Specification name.
+	SpecName pulumi.StringInput `pulumi:"specName"`
+	// Disk type.
+	StorageType pulumi.IntInput `pulumi:"storageType"`
+}
+
+func (GetInstanceClusterConfigTaskResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigTaskResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigTaskResourceArgs) ToGetInstanceClusterConfigTaskResourceOutput() GetInstanceClusterConfigTaskResourceOutput {
+	return i.ToGetInstanceClusterConfigTaskResourceOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigTaskResourceArgs) ToGetInstanceClusterConfigTaskResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigTaskResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigTaskResourceOutput)
+}
+
+// GetInstanceClusterConfigTaskResourceArrayInput is an input type that accepts GetInstanceClusterConfigTaskResourceArray and GetInstanceClusterConfigTaskResourceArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterConfigTaskResourceArrayInput` via:
+//
+//	GetInstanceClusterConfigTaskResourceArray{ GetInstanceClusterConfigTaskResourceArgs{...} }
+type GetInstanceClusterConfigTaskResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterConfigTaskResourceArrayOutput() GetInstanceClusterConfigTaskResourceArrayOutput
+	ToGetInstanceClusterConfigTaskResourceArrayOutputWithContext(context.Context) GetInstanceClusterConfigTaskResourceArrayOutput
+}
+
+type GetInstanceClusterConfigTaskResourceArray []GetInstanceClusterConfigTaskResourceInput
+
+func (GetInstanceClusterConfigTaskResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigTaskResource)(nil)).Elem()
+}
+
+func (i GetInstanceClusterConfigTaskResourceArray) ToGetInstanceClusterConfigTaskResourceArrayOutput() GetInstanceClusterConfigTaskResourceArrayOutput {
+	return i.ToGetInstanceClusterConfigTaskResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterConfigTaskResourceArray) ToGetInstanceClusterConfigTaskResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigTaskResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterConfigTaskResourceArrayOutput)
+}
+
+type GetInstanceClusterConfigTaskResourceOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigTaskResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterConfigTaskResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigTaskResourceOutput) ToGetInstanceClusterConfigTaskResourceOutput() GetInstanceClusterConfigTaskResourceOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigTaskResourceOutput) ToGetInstanceClusterConfigTaskResourceOutputWithContext(ctx context.Context) GetInstanceClusterConfigTaskResourceOutput {
+	return o
+}
+
+// Number of CPU cores.
+func (o GetInstanceClusterConfigTaskResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigTaskResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Disk size.
+func (o GetInstanceClusterConfigTaskResourceOutput) DiskSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigTaskResource) int { return v.DiskSize }).(pulumi.IntOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigTaskResourceOutput) DiskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigTaskResource) string { return v.DiskType }).(pulumi.StringOutput)
+}
+
+// Instance type.
+func (o GetInstanceClusterConfigTaskResourceOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigTaskResource) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// Memory size.
+func (o GetInstanceClusterConfigTaskResourceOutput) MemSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigTaskResource) int { return v.MemSize }).(pulumi.IntOutput)
+}
+
+// System disk size.
+func (o GetInstanceClusterConfigTaskResourceOutput) RootSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigTaskResource) int { return v.RootSize }).(pulumi.IntOutput)
+}
+
+// Specification.
+func (o GetInstanceClusterConfigTaskResourceOutput) Spec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigTaskResource) string { return v.Spec }).(pulumi.StringOutput)
+}
+
+// Specification name.
+func (o GetInstanceClusterConfigTaskResourceOutput) SpecName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigTaskResource) string { return v.SpecName }).(pulumi.StringOutput)
+}
+
+// Disk type.
+func (o GetInstanceClusterConfigTaskResourceOutput) StorageType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterConfigTaskResource) int { return v.StorageType }).(pulumi.IntOutput)
+}
+
+type GetInstanceClusterConfigTaskResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterConfigTaskResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterConfigTaskResource)(nil)).Elem()
+}
+
+func (o GetInstanceClusterConfigTaskResourceArrayOutput) ToGetInstanceClusterConfigTaskResourceArrayOutput() GetInstanceClusterConfigTaskResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigTaskResourceArrayOutput) ToGetInstanceClusterConfigTaskResourceArrayOutputWithContext(ctx context.Context) GetInstanceClusterConfigTaskResourceArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterConfigTaskResourceArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterConfigTaskResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterConfigTaskResource {
+		return vs[0].([]GetInstanceClusterConfigTaskResource)[vs[1].(int)]
+	}).(GetInstanceClusterConfigTaskResourceOutput)
+}
+
+type GetInstanceClusterMetaDbGroupInfo struct {
+	// Components using the MetaDB.
+	Components []string `pulumi:"components"`
+	// MetaDB version.
+	DefaultMetaVersion string `pulumi:"defaultMetaVersion"`
+	// CDB instance ID.
+	LinkInstanceId string `pulumi:"linkInstanceId"`
+	// JDBC connection of the custom MetaDB.
+	MetaDataJdbcUrl string `pulumi:"metaDataJdbcUrl"`
+	// Password of the custom MetaDB.
+	MetaDataPass string `pulumi:"metaDataPass"`
+	// Username of the custom MetaDB.
+	MetaDataUser string `pulumi:"metaDataUser"`
+	// Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.
+	MetaType string `pulumi:"metaType"`
+	// EMR-MetaDB instance ID.
+	UnifyMetaInstanceId string `pulumi:"unifyMetaInstanceId"`
+}
+
+// GetInstanceClusterMetaDbGroupInfoInput is an input type that accepts GetInstanceClusterMetaDbGroupInfoArgs and GetInstanceClusterMetaDbGroupInfoOutput values.
+// You can construct a concrete instance of `GetInstanceClusterMetaDbGroupInfoInput` via:
+//
+//	GetInstanceClusterMetaDbGroupInfoArgs{...}
+type GetInstanceClusterMetaDbGroupInfoInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterMetaDbGroupInfoOutput() GetInstanceClusterMetaDbGroupInfoOutput
+	ToGetInstanceClusterMetaDbGroupInfoOutputWithContext(context.Context) GetInstanceClusterMetaDbGroupInfoOutput
+}
+
+type GetInstanceClusterMetaDbGroupInfoArgs struct {
+	// Components using the MetaDB.
+	Components pulumi.StringArrayInput `pulumi:"components"`
+	// MetaDB version.
+	DefaultMetaVersion pulumi.StringInput `pulumi:"defaultMetaVersion"`
+	// CDB instance ID.
+	LinkInstanceId pulumi.StringInput `pulumi:"linkInstanceId"`
+	// JDBC connection of the custom MetaDB.
+	MetaDataJdbcUrl pulumi.StringInput `pulumi:"metaDataJdbcUrl"`
+	// Password of the custom MetaDB.
+	MetaDataPass pulumi.StringInput `pulumi:"metaDataPass"`
+	// Username of the custom MetaDB.
+	MetaDataUser pulumi.StringInput `pulumi:"metaDataUser"`
+	// Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.
+	MetaType pulumi.StringInput `pulumi:"metaType"`
+	// EMR-MetaDB instance ID.
+	UnifyMetaInstanceId pulumi.StringInput `pulumi:"unifyMetaInstanceId"`
+}
+
+func (GetInstanceClusterMetaDbGroupInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterMetaDbGroupInfo)(nil)).Elem()
+}
+
+func (i GetInstanceClusterMetaDbGroupInfoArgs) ToGetInstanceClusterMetaDbGroupInfoOutput() GetInstanceClusterMetaDbGroupInfoOutput {
+	return i.ToGetInstanceClusterMetaDbGroupInfoOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterMetaDbGroupInfoArgs) ToGetInstanceClusterMetaDbGroupInfoOutputWithContext(ctx context.Context) GetInstanceClusterMetaDbGroupInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterMetaDbGroupInfoOutput)
+}
+
+// GetInstanceClusterMetaDbGroupInfoArrayInput is an input type that accepts GetInstanceClusterMetaDbGroupInfoArray and GetInstanceClusterMetaDbGroupInfoArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterMetaDbGroupInfoArrayInput` via:
+//
+//	GetInstanceClusterMetaDbGroupInfoArray{ GetInstanceClusterMetaDbGroupInfoArgs{...} }
+type GetInstanceClusterMetaDbGroupInfoArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterMetaDbGroupInfoArrayOutput() GetInstanceClusterMetaDbGroupInfoArrayOutput
+	ToGetInstanceClusterMetaDbGroupInfoArrayOutputWithContext(context.Context) GetInstanceClusterMetaDbGroupInfoArrayOutput
+}
+
+type GetInstanceClusterMetaDbGroupInfoArray []GetInstanceClusterMetaDbGroupInfoInput
+
+func (GetInstanceClusterMetaDbGroupInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterMetaDbGroupInfo)(nil)).Elem()
+}
+
+func (i GetInstanceClusterMetaDbGroupInfoArray) ToGetInstanceClusterMetaDbGroupInfoArrayOutput() GetInstanceClusterMetaDbGroupInfoArrayOutput {
+	return i.ToGetInstanceClusterMetaDbGroupInfoArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterMetaDbGroupInfoArray) ToGetInstanceClusterMetaDbGroupInfoArrayOutputWithContext(ctx context.Context) GetInstanceClusterMetaDbGroupInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterMetaDbGroupInfoArrayOutput)
+}
+
+type GetInstanceClusterMetaDbGroupInfoOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterMetaDbGroupInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterMetaDbGroupInfo)(nil)).Elem()
+}
+
+func (o GetInstanceClusterMetaDbGroupInfoOutput) ToGetInstanceClusterMetaDbGroupInfoOutput() GetInstanceClusterMetaDbGroupInfoOutput {
+	return o
+}
+
+func (o GetInstanceClusterMetaDbGroupInfoOutput) ToGetInstanceClusterMetaDbGroupInfoOutputWithContext(ctx context.Context) GetInstanceClusterMetaDbGroupInfoOutput {
+	return o
+}
+
+// Components using the MetaDB.
+func (o GetInstanceClusterMetaDbGroupInfoOutput) Components() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterMetaDbGroupInfo) []string { return v.Components }).(pulumi.StringArrayOutput)
+}
+
+// MetaDB version.
+func (o GetInstanceClusterMetaDbGroupInfoOutput) DefaultMetaVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterMetaDbGroupInfo) string { return v.DefaultMetaVersion }).(pulumi.StringOutput)
+}
+
+// CDB instance ID.
+func (o GetInstanceClusterMetaDbGroupInfoOutput) LinkInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterMetaDbGroupInfo) string { return v.LinkInstanceId }).(pulumi.StringOutput)
+}
+
+// JDBC connection of the custom MetaDB.
+func (o GetInstanceClusterMetaDbGroupInfoOutput) MetaDataJdbcUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterMetaDbGroupInfo) string { return v.MetaDataJdbcUrl }).(pulumi.StringOutput)
+}
+
+// Password of the custom MetaDB.
+func (o GetInstanceClusterMetaDbGroupInfoOutput) MetaDataPass() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterMetaDbGroupInfo) string { return v.MetaDataPass }).(pulumi.StringOutput)
+}
+
+// Username of the custom MetaDB.
+func (o GetInstanceClusterMetaDbGroupInfoOutput) MetaDataUser() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterMetaDbGroupInfo) string { return v.MetaDataUser }).(pulumi.StringOutput)
+}
+
+// Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.
+func (o GetInstanceClusterMetaDbGroupInfoOutput) MetaType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterMetaDbGroupInfo) string { return v.MetaType }).(pulumi.StringOutput)
+}
+
+// EMR-MetaDB instance ID.
+func (o GetInstanceClusterMetaDbGroupInfoOutput) UnifyMetaInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterMetaDbGroupInfo) string { return v.UnifyMetaInstanceId }).(pulumi.StringOutput)
+}
+
+type GetInstanceClusterMetaDbGroupInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterMetaDbGroupInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterMetaDbGroupInfo)(nil)).Elem()
+}
+
+func (o GetInstanceClusterMetaDbGroupInfoArrayOutput) ToGetInstanceClusterMetaDbGroupInfoArrayOutput() GetInstanceClusterMetaDbGroupInfoArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterMetaDbGroupInfoArrayOutput) ToGetInstanceClusterMetaDbGroupInfoArrayOutputWithContext(ctx context.Context) GetInstanceClusterMetaDbGroupInfoArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterMetaDbGroupInfoArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterMetaDbGroupInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterMetaDbGroupInfo {
+		return vs[0].([]GetInstanceClusterMetaDbGroupInfo)[vs[1].(int)]
+	}).(GetInstanceClusterMetaDbGroupInfoOutput)
+}
+
+type GetInstanceClusterTag struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// GetInstanceClusterTagInput is an input type that accepts GetInstanceClusterTagArgs and GetInstanceClusterTagOutput values.
+// You can construct a concrete instance of `GetInstanceClusterTagInput` via:
+//
+//	GetInstanceClusterTagArgs{...}
+type GetInstanceClusterTagInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterTagOutput() GetInstanceClusterTagOutput
+	ToGetInstanceClusterTagOutputWithContext(context.Context) GetInstanceClusterTagOutput
+}
+
+type GetInstanceClusterTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (GetInstanceClusterTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterTag)(nil)).Elem()
+}
+
+func (i GetInstanceClusterTagArgs) ToGetInstanceClusterTagOutput() GetInstanceClusterTagOutput {
+	return i.ToGetInstanceClusterTagOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterTagArgs) ToGetInstanceClusterTagOutputWithContext(ctx context.Context) GetInstanceClusterTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterTagOutput)
+}
+
+// GetInstanceClusterTagArrayInput is an input type that accepts GetInstanceClusterTagArray and GetInstanceClusterTagArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterTagArrayInput` via:
+//
+//	GetInstanceClusterTagArray{ GetInstanceClusterTagArgs{...} }
+type GetInstanceClusterTagArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterTagArrayOutput() GetInstanceClusterTagArrayOutput
+	ToGetInstanceClusterTagArrayOutputWithContext(context.Context) GetInstanceClusterTagArrayOutput
+}
+
+type GetInstanceClusterTagArray []GetInstanceClusterTagInput
+
+func (GetInstanceClusterTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterTag)(nil)).Elem()
+}
+
+func (i GetInstanceClusterTagArray) ToGetInstanceClusterTagArrayOutput() GetInstanceClusterTagArrayOutput {
+	return i.ToGetInstanceClusterTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterTagArray) ToGetInstanceClusterTagArrayOutputWithContext(ctx context.Context) GetInstanceClusterTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterTagArrayOutput)
+}
+
+type GetInstanceClusterTagOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterTag)(nil)).Elem()
+}
+
+func (o GetInstanceClusterTagOutput) ToGetInstanceClusterTagOutput() GetInstanceClusterTagOutput {
+	return o
+}
+
+func (o GetInstanceClusterTagOutput) ToGetInstanceClusterTagOutputWithContext(ctx context.Context) GetInstanceClusterTagOutput {
+	return o
+}
+
+// Tag key.
+func (o GetInstanceClusterTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o GetInstanceClusterTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type GetInstanceClusterTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterTag)(nil)).Elem()
+}
+
+func (o GetInstanceClusterTagArrayOutput) ToGetInstanceClusterTagArrayOutput() GetInstanceClusterTagArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterTagArrayOutput) ToGetInstanceClusterTagArrayOutputWithContext(ctx context.Context) GetInstanceClusterTagArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterTagArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterTag {
+		return vs[0].([]GetInstanceClusterTag)[vs[1].(int)]
+	}).(GetInstanceClusterTagOutput)
+}
+
+type GetInstanceClusterTopologyInfoList struct {
+	// Node information.
+	NodeInfoLists []GetInstanceClusterTopologyInfoListNodeInfoList `pulumi:"nodeInfoLists"`
+	// Subnet information.
+	SubnetInfoLists []GetInstanceClusterTopologyInfoListSubnetInfoList `pulumi:"subnetInfoLists"`
+	// Zone of instance.
+	Zone string `pulumi:"zone"`
+	// Zone ID of instance.
+	ZoneId int `pulumi:"zoneId"`
+}
+
+// GetInstanceClusterTopologyInfoListInput is an input type that accepts GetInstanceClusterTopologyInfoListArgs and GetInstanceClusterTopologyInfoListOutput values.
+// You can construct a concrete instance of `GetInstanceClusterTopologyInfoListInput` via:
+//
+//	GetInstanceClusterTopologyInfoListArgs{...}
+type GetInstanceClusterTopologyInfoListInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterTopologyInfoListOutput() GetInstanceClusterTopologyInfoListOutput
+	ToGetInstanceClusterTopologyInfoListOutputWithContext(context.Context) GetInstanceClusterTopologyInfoListOutput
+}
+
+type GetInstanceClusterTopologyInfoListArgs struct {
+	// Node information.
+	NodeInfoLists GetInstanceClusterTopologyInfoListNodeInfoListArrayInput `pulumi:"nodeInfoLists"`
+	// Subnet information.
+	SubnetInfoLists GetInstanceClusterTopologyInfoListSubnetInfoListArrayInput `pulumi:"subnetInfoLists"`
+	// Zone of instance.
+	Zone pulumi.StringInput `pulumi:"zone"`
+	// Zone ID of instance.
+	ZoneId pulumi.IntInput `pulumi:"zoneId"`
+}
+
+func (GetInstanceClusterTopologyInfoListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterTopologyInfoList)(nil)).Elem()
+}
+
+func (i GetInstanceClusterTopologyInfoListArgs) ToGetInstanceClusterTopologyInfoListOutput() GetInstanceClusterTopologyInfoListOutput {
+	return i.ToGetInstanceClusterTopologyInfoListOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterTopologyInfoListArgs) ToGetInstanceClusterTopologyInfoListOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterTopologyInfoListOutput)
+}
+
+// GetInstanceClusterTopologyInfoListArrayInput is an input type that accepts GetInstanceClusterTopologyInfoListArray and GetInstanceClusterTopologyInfoListArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterTopologyInfoListArrayInput` via:
+//
+//	GetInstanceClusterTopologyInfoListArray{ GetInstanceClusterTopologyInfoListArgs{...} }
+type GetInstanceClusterTopologyInfoListArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterTopologyInfoListArrayOutput() GetInstanceClusterTopologyInfoListArrayOutput
+	ToGetInstanceClusterTopologyInfoListArrayOutputWithContext(context.Context) GetInstanceClusterTopologyInfoListArrayOutput
+}
+
+type GetInstanceClusterTopologyInfoListArray []GetInstanceClusterTopologyInfoListInput
+
+func (GetInstanceClusterTopologyInfoListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterTopologyInfoList)(nil)).Elem()
+}
+
+func (i GetInstanceClusterTopologyInfoListArray) ToGetInstanceClusterTopologyInfoListArrayOutput() GetInstanceClusterTopologyInfoListArrayOutput {
+	return i.ToGetInstanceClusterTopologyInfoListArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterTopologyInfoListArray) ToGetInstanceClusterTopologyInfoListArrayOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterTopologyInfoListArrayOutput)
+}
+
+type GetInstanceClusterTopologyInfoListOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterTopologyInfoListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterTopologyInfoList)(nil)).Elem()
+}
+
+func (o GetInstanceClusterTopologyInfoListOutput) ToGetInstanceClusterTopologyInfoListOutput() GetInstanceClusterTopologyInfoListOutput {
+	return o
+}
+
+func (o GetInstanceClusterTopologyInfoListOutput) ToGetInstanceClusterTopologyInfoListOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListOutput {
+	return o
+}
+
+// Node information.
+func (o GetInstanceClusterTopologyInfoListOutput) NodeInfoLists() GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterTopologyInfoList) []GetInstanceClusterTopologyInfoListNodeInfoList {
+		return v.NodeInfoLists
+	}).(GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput)
+}
+
+// Subnet information.
+func (o GetInstanceClusterTopologyInfoListOutput) SubnetInfoLists() GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput {
+	return o.ApplyT(func(v GetInstanceClusterTopologyInfoList) []GetInstanceClusterTopologyInfoListSubnetInfoList {
+		return v.SubnetInfoLists
+	}).(GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput)
+}
+
+// Zone of instance.
+func (o GetInstanceClusterTopologyInfoListOutput) Zone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterTopologyInfoList) string { return v.Zone }).(pulumi.StringOutput)
+}
+
+// Zone ID of instance.
+func (o GetInstanceClusterTopologyInfoListOutput) ZoneId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterTopologyInfoList) int { return v.ZoneId }).(pulumi.IntOutput)
+}
+
+type GetInstanceClusterTopologyInfoListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterTopologyInfoListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterTopologyInfoList)(nil)).Elem()
+}
+
+func (o GetInstanceClusterTopologyInfoListArrayOutput) ToGetInstanceClusterTopologyInfoListArrayOutput() GetInstanceClusterTopologyInfoListArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterTopologyInfoListArrayOutput) ToGetInstanceClusterTopologyInfoListArrayOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterTopologyInfoListArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterTopologyInfoListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterTopologyInfoList {
+		return vs[0].([]GetInstanceClusterTopologyInfoList)[vs[1].(int)]
+	}).(GetInstanceClusterTopologyInfoListOutput)
+}
+
+type GetInstanceClusterTopologyInfoListNodeInfoList struct {
+	// Number of nodes.
+	NodeSize int `pulumi:"nodeSize"`
+	// Node type: Master, Core, Task, Router, Common.
+	NodeType string `pulumi:"nodeType"`
+}
+
+// GetInstanceClusterTopologyInfoListNodeInfoListInput is an input type that accepts GetInstanceClusterTopologyInfoListNodeInfoListArgs and GetInstanceClusterTopologyInfoListNodeInfoListOutput values.
+// You can construct a concrete instance of `GetInstanceClusterTopologyInfoListNodeInfoListInput` via:
+//
+//	GetInstanceClusterTopologyInfoListNodeInfoListArgs{...}
+type GetInstanceClusterTopologyInfoListNodeInfoListInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterTopologyInfoListNodeInfoListOutput() GetInstanceClusterTopologyInfoListNodeInfoListOutput
+	ToGetInstanceClusterTopologyInfoListNodeInfoListOutputWithContext(context.Context) GetInstanceClusterTopologyInfoListNodeInfoListOutput
+}
+
+type GetInstanceClusterTopologyInfoListNodeInfoListArgs struct {
+	// Number of nodes.
+	NodeSize pulumi.IntInput `pulumi:"nodeSize"`
+	// Node type: Master, Core, Task, Router, Common.
+	NodeType pulumi.StringInput `pulumi:"nodeType"`
+}
+
+func (GetInstanceClusterTopologyInfoListNodeInfoListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterTopologyInfoListNodeInfoList)(nil)).Elem()
+}
+
+func (i GetInstanceClusterTopologyInfoListNodeInfoListArgs) ToGetInstanceClusterTopologyInfoListNodeInfoListOutput() GetInstanceClusterTopologyInfoListNodeInfoListOutput {
+	return i.ToGetInstanceClusterTopologyInfoListNodeInfoListOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterTopologyInfoListNodeInfoListArgs) ToGetInstanceClusterTopologyInfoListNodeInfoListOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListNodeInfoListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterTopologyInfoListNodeInfoListOutput)
+}
+
+// GetInstanceClusterTopologyInfoListNodeInfoListArrayInput is an input type that accepts GetInstanceClusterTopologyInfoListNodeInfoListArray and GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterTopologyInfoListNodeInfoListArrayInput` via:
+//
+//	GetInstanceClusterTopologyInfoListNodeInfoListArray{ GetInstanceClusterTopologyInfoListNodeInfoListArgs{...} }
+type GetInstanceClusterTopologyInfoListNodeInfoListArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterTopologyInfoListNodeInfoListArrayOutput() GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput
+	ToGetInstanceClusterTopologyInfoListNodeInfoListArrayOutputWithContext(context.Context) GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput
+}
+
+type GetInstanceClusterTopologyInfoListNodeInfoListArray []GetInstanceClusterTopologyInfoListNodeInfoListInput
+
+func (GetInstanceClusterTopologyInfoListNodeInfoListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterTopologyInfoListNodeInfoList)(nil)).Elem()
+}
+
+func (i GetInstanceClusterTopologyInfoListNodeInfoListArray) ToGetInstanceClusterTopologyInfoListNodeInfoListArrayOutput() GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput {
+	return i.ToGetInstanceClusterTopologyInfoListNodeInfoListArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterTopologyInfoListNodeInfoListArray) ToGetInstanceClusterTopologyInfoListNodeInfoListArrayOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput)
+}
+
+type GetInstanceClusterTopologyInfoListNodeInfoListOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterTopologyInfoListNodeInfoListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterTopologyInfoListNodeInfoList)(nil)).Elem()
+}
+
+func (o GetInstanceClusterTopologyInfoListNodeInfoListOutput) ToGetInstanceClusterTopologyInfoListNodeInfoListOutput() GetInstanceClusterTopologyInfoListNodeInfoListOutput {
+	return o
+}
+
+func (o GetInstanceClusterTopologyInfoListNodeInfoListOutput) ToGetInstanceClusterTopologyInfoListNodeInfoListOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListNodeInfoListOutput {
+	return o
+}
+
+// Number of nodes.
+func (o GetInstanceClusterTopologyInfoListNodeInfoListOutput) NodeSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetInstanceClusterTopologyInfoListNodeInfoList) int { return v.NodeSize }).(pulumi.IntOutput)
+}
+
+// Node type: Master, Core, Task, Router, Common.
+func (o GetInstanceClusterTopologyInfoListNodeInfoListOutput) NodeType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterTopologyInfoListNodeInfoList) string { return v.NodeType }).(pulumi.StringOutput)
+}
+
+type GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterTopologyInfoListNodeInfoList)(nil)).Elem()
+}
+
+func (o GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput) ToGetInstanceClusterTopologyInfoListNodeInfoListArrayOutput() GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput) ToGetInstanceClusterTopologyInfoListNodeInfoListArrayOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterTopologyInfoListNodeInfoListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterTopologyInfoListNodeInfoList {
+		return vs[0].([]GetInstanceClusterTopologyInfoListNodeInfoList)[vs[1].(int)]
+	}).(GetInstanceClusterTopologyInfoListNodeInfoListOutput)
+}
+
+type GetInstanceClusterTopologyInfoListSubnetInfoList struct {
+	// Subnet ID.
+	SubnetId string `pulumi:"subnetId"`
+	// Subnet name.
+	SubnetName string `pulumi:"subnetName"`
+}
+
+// GetInstanceClusterTopologyInfoListSubnetInfoListInput is an input type that accepts GetInstanceClusterTopologyInfoListSubnetInfoListArgs and GetInstanceClusterTopologyInfoListSubnetInfoListOutput values.
+// You can construct a concrete instance of `GetInstanceClusterTopologyInfoListSubnetInfoListInput` via:
+//
+//	GetInstanceClusterTopologyInfoListSubnetInfoListArgs{...}
+type GetInstanceClusterTopologyInfoListSubnetInfoListInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterTopologyInfoListSubnetInfoListOutput() GetInstanceClusterTopologyInfoListSubnetInfoListOutput
+	ToGetInstanceClusterTopologyInfoListSubnetInfoListOutputWithContext(context.Context) GetInstanceClusterTopologyInfoListSubnetInfoListOutput
+}
+
+type GetInstanceClusterTopologyInfoListSubnetInfoListArgs struct {
+	// Subnet ID.
+	SubnetId pulumi.StringInput `pulumi:"subnetId"`
+	// Subnet name.
+	SubnetName pulumi.StringInput `pulumi:"subnetName"`
+}
+
+func (GetInstanceClusterTopologyInfoListSubnetInfoListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterTopologyInfoListSubnetInfoList)(nil)).Elem()
+}
+
+func (i GetInstanceClusterTopologyInfoListSubnetInfoListArgs) ToGetInstanceClusterTopologyInfoListSubnetInfoListOutput() GetInstanceClusterTopologyInfoListSubnetInfoListOutput {
+	return i.ToGetInstanceClusterTopologyInfoListSubnetInfoListOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterTopologyInfoListSubnetInfoListArgs) ToGetInstanceClusterTopologyInfoListSubnetInfoListOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListSubnetInfoListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterTopologyInfoListSubnetInfoListOutput)
+}
+
+// GetInstanceClusterTopologyInfoListSubnetInfoListArrayInput is an input type that accepts GetInstanceClusterTopologyInfoListSubnetInfoListArray and GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput values.
+// You can construct a concrete instance of `GetInstanceClusterTopologyInfoListSubnetInfoListArrayInput` via:
+//
+//	GetInstanceClusterTopologyInfoListSubnetInfoListArray{ GetInstanceClusterTopologyInfoListSubnetInfoListArgs{...} }
+type GetInstanceClusterTopologyInfoListSubnetInfoListArrayInput interface {
+	pulumi.Input
+
+	ToGetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput() GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput
+	ToGetInstanceClusterTopologyInfoListSubnetInfoListArrayOutputWithContext(context.Context) GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput
+}
+
+type GetInstanceClusterTopologyInfoListSubnetInfoListArray []GetInstanceClusterTopologyInfoListSubnetInfoListInput
+
+func (GetInstanceClusterTopologyInfoListSubnetInfoListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterTopologyInfoListSubnetInfoList)(nil)).Elem()
+}
+
+func (i GetInstanceClusterTopologyInfoListSubnetInfoListArray) ToGetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput() GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput {
+	return i.ToGetInstanceClusterTopologyInfoListSubnetInfoListArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstanceClusterTopologyInfoListSubnetInfoListArray) ToGetInstanceClusterTopologyInfoListSubnetInfoListArrayOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput)
+}
+
+type GetInstanceClusterTopologyInfoListSubnetInfoListOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterTopologyInfoListSubnetInfoListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstanceClusterTopologyInfoListSubnetInfoList)(nil)).Elem()
+}
+
+func (o GetInstanceClusterTopologyInfoListSubnetInfoListOutput) ToGetInstanceClusterTopologyInfoListSubnetInfoListOutput() GetInstanceClusterTopologyInfoListSubnetInfoListOutput {
+	return o
+}
+
+func (o GetInstanceClusterTopologyInfoListSubnetInfoListOutput) ToGetInstanceClusterTopologyInfoListSubnetInfoListOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListSubnetInfoListOutput {
+	return o
+}
+
+// Subnet ID.
+func (o GetInstanceClusterTopologyInfoListSubnetInfoListOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterTopologyInfoListSubnetInfoList) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+// Subnet name.
+func (o GetInstanceClusterTopologyInfoListSubnetInfoListOutput) SubnetName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstanceClusterTopologyInfoListSubnetInfoList) string { return v.SubnetName }).(pulumi.StringOutput)
+}
+
+type GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstanceClusterTopologyInfoListSubnetInfoList)(nil)).Elem()
+}
+
+func (o GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput) ToGetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput() GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput) ToGetInstanceClusterTopologyInfoListSubnetInfoListArrayOutputWithContext(ctx context.Context) GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput {
+	return o
+}
+
+func (o GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput) Index(i pulumi.IntInput) GetInstanceClusterTopologyInfoListSubnetInfoListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstanceClusterTopologyInfoListSubnetInfoList {
+		return vs[0].([]GetInstanceClusterTopologyInfoListSubnetInfoList)[vs[1].(int)]
+	}).(GetInstanceClusterTopologyInfoListSubnetInfoListOutput)
 }
 
 type GetJobStatusDetailFlowDesc struct {
@@ -15177,6 +18228,40 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCvmQuotaSpotPaidQuotaSetArrayInput)(nil)).Elem(), GetCvmQuotaSpotPaidQuotaSetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterInput)(nil)).Elem(), GetInstanceClusterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterArrayInput)(nil)).Elem(), GetInstanceClusterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterClusterExternalServiceInfoInput)(nil)).Elem(), GetInstanceClusterClusterExternalServiceInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterClusterExternalServiceInfoArrayInput)(nil)).Elem(), GetInstanceClusterClusterExternalServiceInfoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterClusterRelationInfoListInput)(nil)).Elem(), GetInstanceClusterClusterRelationInfoListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterClusterRelationInfoListArrayInput)(nil)).Elem(), GetInstanceClusterClusterRelationInfoListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigInput)(nil)).Elem(), GetInstanceClusterConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigArrayInput)(nil)).Elem(), GetInstanceClusterConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigComResourceInput)(nil)).Elem(), GetInstanceClusterConfigComResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigComResourceArrayInput)(nil)).Elem(), GetInstanceClusterConfigComResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigCoreResourceInput)(nil)).Elem(), GetInstanceClusterConfigCoreResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigCoreResourceArrayInput)(nil)).Elem(), GetInstanceClusterConfigCoreResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailInput)(nil)).Elem(), GetInstanceClusterConfigDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailArrayInput)(nil)).Elem(), GetInstanceClusterConfigDetailArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailComResourceInput)(nil)).Elem(), GetInstanceClusterConfigDetailComResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailComResourceArrayInput)(nil)).Elem(), GetInstanceClusterConfigDetailComResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailCoreResourceInput)(nil)).Elem(), GetInstanceClusterConfigDetailCoreResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailCoreResourceArrayInput)(nil)).Elem(), GetInstanceClusterConfigDetailCoreResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailMasterResourceInput)(nil)).Elem(), GetInstanceClusterConfigDetailMasterResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailMasterResourceArrayInput)(nil)).Elem(), GetInstanceClusterConfigDetailMasterResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailTaskResourceInput)(nil)).Elem(), GetInstanceClusterConfigDetailTaskResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigDetailTaskResourceArrayInput)(nil)).Elem(), GetInstanceClusterConfigDetailTaskResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigMasterResourceInput)(nil)).Elem(), GetInstanceClusterConfigMasterResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigMasterResourceArrayInput)(nil)).Elem(), GetInstanceClusterConfigMasterResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigTaskResourceInput)(nil)).Elem(), GetInstanceClusterConfigTaskResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterConfigTaskResourceArrayInput)(nil)).Elem(), GetInstanceClusterConfigTaskResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterMetaDbGroupInfoInput)(nil)).Elem(), GetInstanceClusterMetaDbGroupInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterMetaDbGroupInfoArrayInput)(nil)).Elem(), GetInstanceClusterMetaDbGroupInfoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterTagInput)(nil)).Elem(), GetInstanceClusterTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterTagArrayInput)(nil)).Elem(), GetInstanceClusterTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterTopologyInfoListInput)(nil)).Elem(), GetInstanceClusterTopologyInfoListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterTopologyInfoListArrayInput)(nil)).Elem(), GetInstanceClusterTopologyInfoListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterTopologyInfoListNodeInfoListInput)(nil)).Elem(), GetInstanceClusterTopologyInfoListNodeInfoListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterTopologyInfoListNodeInfoListArrayInput)(nil)).Elem(), GetInstanceClusterTopologyInfoListNodeInfoListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterTopologyInfoListSubnetInfoListInput)(nil)).Elem(), GetInstanceClusterTopologyInfoListSubnetInfoListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstanceClusterTopologyInfoListSubnetInfoListArrayInput)(nil)).Elem(), GetInstanceClusterTopologyInfoListSubnetInfoListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetJobStatusDetailFlowDescInput)(nil)).Elem(), GetJobStatusDetailFlowDescArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetJobStatusDetailFlowDescArrayInput)(nil)).Elem(), GetJobStatusDetailFlowDescArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetJobStatusDetailFlowExtraDetailInput)(nil)).Elem(), GetJobStatusDetailFlowExtraDetailArgs{})
@@ -15357,6 +18442,40 @@ func init() {
 	pulumi.RegisterOutputType(GetCvmQuotaSpotPaidQuotaSetArrayOutput{})
 	pulumi.RegisterOutputType(GetInstanceClusterOutput{})
 	pulumi.RegisterOutputType(GetInstanceClusterArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterClusterExternalServiceInfoOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterClusterExternalServiceInfoArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterClusterRelationInfoListOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterClusterRelationInfoListArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigComResourceOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigComResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigCoreResourceOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigCoreResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailComResourceOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailComResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailCoreResourceOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailCoreResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailMasterResourceOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailMasterResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailTaskResourceOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigDetailTaskResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigMasterResourceOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigMasterResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigTaskResourceOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterConfigTaskResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterMetaDbGroupInfoOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterMetaDbGroupInfoArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterTagOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterTagArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterTopologyInfoListOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterTopologyInfoListArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterTopologyInfoListNodeInfoListOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterTopologyInfoListNodeInfoListArrayOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterTopologyInfoListSubnetInfoListOutput{})
+	pulumi.RegisterOutputType(GetInstanceClusterTopologyInfoListSubnetInfoListArrayOutput{})
 	pulumi.RegisterOutputType(GetJobStatusDetailFlowDescOutput{})
 	pulumi.RegisterOutputType(GetJobStatusDetailFlowDescArrayOutput{})
 	pulumi.RegisterOutputType(GetJobStatusDetailFlowExtraDetailOutput{})

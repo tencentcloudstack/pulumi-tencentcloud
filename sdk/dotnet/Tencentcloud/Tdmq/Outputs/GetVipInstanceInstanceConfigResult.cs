@@ -39,7 +39,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq.Outputs
         /// </summary>
         public readonly int MaxTpsPerNamespace;
         /// <summary>
-        /// Number of cluster nodes.
+        /// Number of nodes.
         /// </summary>
         public readonly int NodeCount;
         /// <summary>

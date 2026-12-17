@@ -110,6 +110,40 @@ class Ipv6SubnetCidrBlock(pulumi.CustomResource):
         """
         Provides a resource to create a vpc ipv6_subnet_cidr_block
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.vpc.Ipv6CidrBlock("example", vpc_id=vpc.id)
+        example_ipv6_subnet_cidr_block = tencentcloud.vpc.Ipv6SubnetCidrBlock("example",
+            vpc_id=vpc.id,
+            ipv6_subnet_cidr_blocks={
+                "subnet_id": subnet.id,
+                "ipv6_cidr_block": "xxxxxxxxx",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AssignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34800)
+        * Read: [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+        * Delete: [UnassignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34798)
+
         ## Import
 
         vpc ipv6_subnet_cidr_block can be imported using the id, e.g.
@@ -132,6 +166,40 @@ class Ipv6SubnetCidrBlock(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a vpc ipv6_subnet_cidr_block
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.vpc.Ipv6CidrBlock("example", vpc_id=vpc.id)
+        example_ipv6_subnet_cidr_block = tencentcloud.vpc.Ipv6SubnetCidrBlock("example",
+            vpc_id=vpc.id,
+            ipv6_subnet_cidr_blocks={
+                "subnet_id": subnet.id,
+                "ipv6_cidr_block": "xxxxxxxxx",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AssignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34800)
+        * Read: [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+        * Delete: [UnassignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34798)
 
         ## Import
 

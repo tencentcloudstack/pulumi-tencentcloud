@@ -219,7 +219,7 @@ class CenterRoleConfigurationPermissionPolicyAttachment(pulumi.CustomResource):
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a resource to create a organization identity_center_role_configuration_permission_policy_attachment
+        Provides a resource to create a organization identity center role configuration permission policy attachment
 
         ## Example Usage
 
@@ -227,10 +227,10 @@ class CenterRoleConfigurationPermissionPolicyAttachment(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        identity_center_role_configuration_permission_policy_attachment = tencentcloud.identity.CenterRoleConfigurationPermissionPolicyAttachment("identity_center_role_configuration_permission_policy_attachment",
+        example = tencentcloud.identity.CenterRoleConfigurationPermissionPolicyAttachment("example",
             zone_id="z-xxxxxx",
             role_configuration_id="rc-xxxxxx",
-            role_policy_id=int(xxxxxx))
+            role_policy_id=12345)
         ```
 
         ## API Reference
@@ -243,10 +243,10 @@ class CenterRoleConfigurationPermissionPolicyAttachment(pulumi.CustomResource):
 
         ## Import
 
-        organization identity_center_role_configuration_permission_policy_attachment can be imported using the id, e.g.
+        organization identity center role configuration permission policy attachment can be imported using the id, e.g.
 
         ```sh
-        $ pulumi import tencentcloud:Identity/centerRoleConfigurationPermissionPolicyAttachment:CenterRoleConfigurationPermissionPolicyAttachment identity_center_role_configuration_permission_policy_attachment ${zoneId}#${roleConfigurationId}#${rolePolicyIdString}
+        $ pulumi import tencentcloud:Identity/centerRoleConfigurationPermissionPolicyAttachment:CenterRoleConfigurationPermissionPolicyAttachment example ${zoneId}#${roleConfigurationId}#${rolePolicyIdString}
         ```
 
 
@@ -264,7 +264,7 @@ class CenterRoleConfigurationPermissionPolicyAttachment(pulumi.CustomResource):
                  args: CenterRoleConfigurationPermissionPolicyAttachmentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a resource to create a organization identity_center_role_configuration_permission_policy_attachment
+        Provides a resource to create a organization identity center role configuration permission policy attachment
 
         ## Example Usage
 
@@ -272,10 +272,10 @@ class CenterRoleConfigurationPermissionPolicyAttachment(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        identity_center_role_configuration_permission_policy_attachment = tencentcloud.identity.CenterRoleConfigurationPermissionPolicyAttachment("identity_center_role_configuration_permission_policy_attachment",
+        example = tencentcloud.identity.CenterRoleConfigurationPermissionPolicyAttachment("example",
             zone_id="z-xxxxxx",
             role_configuration_id="rc-xxxxxx",
-            role_policy_id=int(xxxxxx))
+            role_policy_id=12345)
         ```
 
         ## API Reference
@@ -288,10 +288,10 @@ class CenterRoleConfigurationPermissionPolicyAttachment(pulumi.CustomResource):
 
         ## Import
 
-        organization identity_center_role_configuration_permission_policy_attachment can be imported using the id, e.g.
+        organization identity center role configuration permission policy attachment can be imported using the id, e.g.
 
         ```sh
-        $ pulumi import tencentcloud:Identity/centerRoleConfigurationPermissionPolicyAttachment:CenterRoleConfigurationPermissionPolicyAttachment identity_center_role_configuration_permission_policy_attachment ${zoneId}#${roleConfigurationId}#${rolePolicyIdString}
+        $ pulumi import tencentcloud:Identity/centerRoleConfigurationPermissionPolicyAttachment:CenterRoleConfigurationPermissionPolicyAttachment example ${zoneId}#${roleConfigurationId}#${rolePolicyIdString}
         ```
 
 

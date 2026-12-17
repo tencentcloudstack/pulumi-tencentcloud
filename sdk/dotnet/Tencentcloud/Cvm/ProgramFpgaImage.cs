@@ -10,6 +10,43 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cvm
 {
+    /// <summary>
+    /// Provides a resource to create a cvm ProgramFpgaImage
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var programFpgaImage = new Tencentcloud.Cvm.ProgramFpgaImage("program_fpga_image", new()
+    ///     {
+    ///         InstanceId = "ins-xxxxxx",
+    ///         FpgaUrl = "",
+    ///         DbdFs = "",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [ProgramFpgaImage](https://www.tencentcloud.com/search/?wd=ProgramFpgaImage&amp;type=document&amp;lang=en)
+    /// 
+    /// ## Import
+    /// 
+    /// cvm ProgramFpgaImage can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Cvm/programFpgaImage:ProgramFpgaImage program_fpga_image program_fpga_image_id
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Cvm/programFpgaImage:ProgramFpgaImage")]
     public partial class ProgramFpgaImage : global::Pulumi.CustomResource
     {

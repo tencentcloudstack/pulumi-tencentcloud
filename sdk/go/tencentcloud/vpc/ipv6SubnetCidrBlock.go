@@ -14,6 +14,75 @@ import (
 
 // Provides a resource to create a vpc ipv6SubnetCidrBlock
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("subnet-example"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewIpv6CidrBlock(ctx, "example", &vpc.Ipv6CidrBlockArgs{
+//				VpcId: vpc2.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewIpv6SubnetCidrBlock(ctx, "example", &vpc.Ipv6SubnetCidrBlockArgs{
+//				VpcId: vpc2.ID().ToIDOutput().ToStringOutput(),
+//				Ipv6SubnetCidrBlocks: &vpc.Ipv6SubnetCidrBlockIpv6SubnetCidrBlocksArgs{
+//					SubnetId:      subnet2.ID().ToIDOutput().ToStringOutput(),
+//					Ipv6CidrBlock: pulumi.String("xxxxxxxxx"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [AssignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34800)
+// * Read: [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+// * Delete: [UnassignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34798)
+//
 // ## Import
 //
 // vpc ipv6SubnetCidrBlock can be imported using the id, e.g.

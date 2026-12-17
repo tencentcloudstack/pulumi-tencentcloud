@@ -38,6 +38,40 @@ import (
 //	}
 //
 // ```
+//
+// ### Query kubernetes charts by filter
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/kubernetes"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := kubernetes.GetCharts(ctx, &kubernetes.GetChartsArgs{
+//				Kind:        pulumi.StringRef("network"),
+//				Arch:        pulumi.StringRef("amd64"),
+//				ClusterType: pulumi.StringRef("tke"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [GetTkeAppChartList](https://www.tencentcloud.com/document/api/457/69893)
 func GetCharts(ctx *pulumi.Context, args *GetChartsArgs, opts ...pulumi.InvokeOption) (*GetChartsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetChartsResult

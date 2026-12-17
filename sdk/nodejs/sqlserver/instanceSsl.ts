@@ -4,6 +4,33 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a sqlserver instanceSsl
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.sqlserver.InstanceSsl("example", {
+ *     instanceId: "mssql-qelbzgwf",
+ *     type: "enable",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+ *   - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
+ * * Read: [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+ * * Update:
+ *   - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+ *   - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
+ */
 export class InstanceSsl extends pulumi.CustomResource {
     /**
      * Get an existing InstanceSsl resource's state with the given name, ID, and optional extra

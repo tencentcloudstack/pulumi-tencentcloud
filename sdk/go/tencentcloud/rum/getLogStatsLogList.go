@@ -11,6 +11,42 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of rum logStatsLogList
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/rum"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := rum.GetLogStatsLogList(ctx, &rum.GetLogStatsLogListArgs{
+//				StartTime: "1625444040",
+//				Query:     "id:123 AND type:\"log\"",
+//				EndTime:   "1625454840",
+//				ProjectId: 1,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeRumStatsLogList](https://www.tencentcloud.com/document/api/1131/53258)
 func GetLogStatsLogList(ctx *pulumi.Context, args *GetLogStatsLogListArgs, opts ...pulumi.InvokeOption) (*GetLogStatsLogListResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetLogStatsLogListResult
@@ -23,20 +59,26 @@ func GetLogStatsLogList(ctx *pulumi.Context, args *GetLogStatsLogListArgs, opts 
 
 // A collection of arguments for invoking getLogStatsLogList.
 type GetLogStatsLogListArgs struct {
-	EndTime          string  `pulumi:"endTime"`
-	ProjectId        int     `pulumi:"projectId"`
-	Query            string  `pulumi:"query"`
+	// End time but is represented using a timestamp in seconds.
+	EndTime string `pulumi:"endTime"`
+	// Project ID.
+	ProjectId int `pulumi:"projectId"`
+	// Log Query syntax statement.
+	Query string `pulumi:"query"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
-	StartTime        string  `pulumi:"startTime"`
+	// Start time but is represented using a timestamp in seconds.
+	StartTime string `pulumi:"startTime"`
 }
 
 // A collection of values returned by getLogStatsLogList.
 type GetLogStatsLogListResult struct {
 	EndTime string `pulumi:"endTime"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string  `pulumi:"id"`
-	ProjectId        int     `pulumi:"projectId"`
-	Query            string  `pulumi:"query"`
+	Id        string `pulumi:"id"`
+	ProjectId int    `pulumi:"projectId"`
+	Query     string `pulumi:"query"`
+	// Return value.
 	Result           string  `pulumi:"result"`
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 	StartTime        string  `pulumi:"startTime"`
@@ -49,11 +91,16 @@ func GetLogStatsLogListOutput(ctx *pulumi.Context, args GetLogStatsLogListOutput
 
 // A collection of arguments for invoking getLogStatsLogList.
 type GetLogStatsLogListOutputArgs struct {
-	EndTime          pulumi.StringInput    `pulumi:"endTime"`
-	ProjectId        pulumi.IntInput       `pulumi:"projectId"`
-	Query            pulumi.StringInput    `pulumi:"query"`
+	// End time but is represented using a timestamp in seconds.
+	EndTime pulumi.StringInput `pulumi:"endTime"`
+	// Project ID.
+	ProjectId pulumi.IntInput `pulumi:"projectId"`
+	// Log Query syntax statement.
+	Query pulumi.StringInput `pulumi:"query"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
-	StartTime        pulumi.StringInput    `pulumi:"startTime"`
+	// Start time but is represented using a timestamp in seconds.
+	StartTime pulumi.StringInput `pulumi:"startTime"`
 }
 
 func (GetLogStatsLogListOutputArgs) ElementType() reflect.Type {
@@ -92,6 +139,7 @@ func (o GetLogStatsLogListResultOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogStatsLogListResult) string { return v.Query }).(pulumi.StringOutput)
 }
 
+// Return value.
 func (o GetLogStatsLogListResultOutput) Result() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogStatsLogListResult) string { return v.Result }).(pulumi.StringOutput)
 }

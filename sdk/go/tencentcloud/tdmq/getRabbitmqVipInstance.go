@@ -11,6 +11,44 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of tdmq rabbitmqVipInstance
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tdmq"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tdmq.GetRabbitmqVipInstance(ctx, &tdmq.GetRabbitmqVipInstanceArgs{
+//				Filters: []tdmq.GetRabbitmqVipInstanceFilter{
+//					{
+//						Name:   pulumi.StringRef(""),
+//						Values: []interface{}{},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeRabbitMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVipInstances&type=document&lang=en)
 func LookupRabbitmqVipInstance(ctx *pulumi.Context, args *LookupRabbitmqVipInstanceArgs, opts ...pulumi.InvokeOption) (*LookupRabbitmqVipInstanceResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupRabbitmqVipInstanceResult
@@ -23,15 +61,18 @@ func LookupRabbitmqVipInstance(ctx *pulumi.Context, args *LookupRabbitmqVipInsta
 
 // A collection of arguments for invoking getRabbitmqVipInstance.
 type LookupRabbitmqVipInstanceArgs struct {
-	Filters          []GetRabbitmqVipInstanceFilter `pulumi:"filters"`
-	ResultOutputFile *string                        `pulumi:"resultOutputFile"`
+	// query condition filter.
+	Filters []GetRabbitmqVipInstanceFilter `pulumi:"filters"`
+	// Used to save results.
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getRabbitmqVipInstance.
 type LookupRabbitmqVipInstanceResult struct {
 	Filters []GetRabbitmqVipInstanceFilter `pulumi:"filters"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string                           `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// Instance information list.
 	Instances        []GetRabbitmqVipInstanceInstance `pulumi:"instances"`
 	ResultOutputFile *string                          `pulumi:"resultOutputFile"`
 }
@@ -43,8 +84,10 @@ func LookupRabbitmqVipInstanceOutput(ctx *pulumi.Context, args LookupRabbitmqVip
 
 // A collection of arguments for invoking getRabbitmqVipInstance.
 type LookupRabbitmqVipInstanceOutputArgs struct {
-	Filters          GetRabbitmqVipInstanceFilterArrayInput `pulumi:"filters"`
-	ResultOutputFile pulumi.StringPtrInput                  `pulumi:"resultOutputFile"`
+	// query condition filter.
+	Filters GetRabbitmqVipInstanceFilterArrayInput `pulumi:"filters"`
+	// Used to save results.
+	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
 func (LookupRabbitmqVipInstanceOutputArgs) ElementType() reflect.Type {
@@ -75,6 +118,7 @@ func (o LookupRabbitmqVipInstanceResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupRabbitmqVipInstanceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Instance information list.
 func (o LookupRabbitmqVipInstanceResultOutput) Instances() GetRabbitmqVipInstanceInstanceArrayOutput {
 	return o.ApplyT(func(v LookupRabbitmqVipInstanceResult) []GetRabbitmqVipInstanceInstance { return v.Instances }).(GetRabbitmqVipInstanceInstanceArrayOutput)
 }

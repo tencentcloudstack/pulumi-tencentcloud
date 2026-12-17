@@ -6,6 +6,30 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a cvm renewHost
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const renewHost = new tencentcloud.cvm.RenewHost("renew_host", {
+ *     hostId: "xxxxxx",
+ *     hostChargePrepaid: {
+ *         period: 1,
+ *         renewFlag: "NOTIFY_AND_MANUAL_RENEW",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [RenewHosts](https://www.tencentcloud.com/search/?wd=RenewHosts&type=document&lang=en)
+ */
 export class RenewHost extends pulumi.CustomResource {
     /**
      * Get an existing RenewHost resource's state with the given name, ID, and optional extra

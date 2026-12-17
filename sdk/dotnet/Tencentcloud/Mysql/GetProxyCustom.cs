@@ -12,12 +12,93 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
 {
     public static class GetProxyCustom
     {
+        /// <summary>
+        /// Use this data source to query detailed information of mysql ProxyCustom
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var proxyCustom = Tencentcloud.Mysql.GetProxyCustom.Invoke(new()
+        ///     {
+        ///         InstanceId = "cdb-fitq5t9h",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeProxyCustomConf](https://www.tencentcloud.com/document/api/236/45195)
+        /// </summary>
         public static Task<GetProxyCustomResult> InvokeAsync(GetProxyCustomArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetProxyCustomResult>("tencentcloud:Mysql/getProxyCustom:getProxyCustom", args ?? new GetProxyCustomArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of mysql ProxyCustom
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var proxyCustom = Tencentcloud.Mysql.GetProxyCustom.Invoke(new()
+        ///     {
+        ///         InstanceId = "cdb-fitq5t9h",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeProxyCustomConf](https://www.tencentcloud.com/document/api/236/45195)
+        /// </summary>
         public static Output<GetProxyCustomResult> Invoke(GetProxyCustomInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetProxyCustomResult>("tencentcloud:Mysql/getProxyCustom:getProxyCustom", args ?? new GetProxyCustomInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of mysql ProxyCustom
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var proxyCustom = Tencentcloud.Mysql.GetProxyCustom.Invoke(new()
+        ///     {
+        ///         InstanceId = "cdb-fitq5t9h",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeProxyCustomConf](https://www.tencentcloud.com/document/api/236/45195)
+        /// </summary>
         public static Output<GetProxyCustomResult> Invoke(GetProxyCustomInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetProxyCustomResult>("tencentcloud:Mysql/getProxyCustom:getProxyCustom", args ?? new GetProxyCustomInvokeArgs(), options.WithDefaults());
     }
@@ -25,9 +106,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
 
     public sealed class GetProxyCustomArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// instanced id.
+        /// </summary>
         [Input("instanceId", required: true)]
         public string InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -39,9 +126,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
 
     public sealed class GetProxyCustomInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// instanced id.
+        /// </summary>
         [Input("instanceId", required: true)]
         public Input<string> InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -55,6 +148,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
     [OutputType]
     public sealed class GetProxyCustomResult
     {
+        /// <summary>
+        /// proxy configuration.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetProxyCustomCustomConfResult> CustomConfs;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -62,6 +158,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
         public readonly string Id;
         public readonly string InstanceId;
         public readonly string? ResultOutputFile;
+        /// <summary>
+        /// weight limit.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetProxyCustomWeightRuleResult> WeightRules;
 
         [OutputConstructor]

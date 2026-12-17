@@ -12,12 +12,114 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
 {
     public static class GetRabbitmqVipInstance
     {
+        /// <summary>
+        /// Use this data source to query detailed information of tdmq RabbitmqVipInstance
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var rabbitmqVipInstance = Tencentcloud.Tdmq.GetRabbitmqVipInstance.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Tdmq.Inputs.GetRabbitmqVipInstanceFilterInputArgs
+        ///             {
+        ///                 Name = "",
+        ///                 Values = new() { },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRabbitMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVipInstances&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Task<GetRabbitmqVipInstanceResult> InvokeAsync(GetRabbitmqVipInstanceArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetRabbitmqVipInstanceResult>("tencentcloud:Tdmq/getRabbitmqVipInstance:getRabbitmqVipInstance", args ?? new GetRabbitmqVipInstanceArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of tdmq RabbitmqVipInstance
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var rabbitmqVipInstance = Tencentcloud.Tdmq.GetRabbitmqVipInstance.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Tdmq.Inputs.GetRabbitmqVipInstanceFilterInputArgs
+        ///             {
+        ///                 Name = "",
+        ///                 Values = new() { },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRabbitMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVipInstances&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Output<GetRabbitmqVipInstanceResult> Invoke(GetRabbitmqVipInstanceInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetRabbitmqVipInstanceResult>("tencentcloud:Tdmq/getRabbitmqVipInstance:getRabbitmqVipInstance", args ?? new GetRabbitmqVipInstanceInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of tdmq RabbitmqVipInstance
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var rabbitmqVipInstance = Tencentcloud.Tdmq.GetRabbitmqVipInstance.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Tdmq.Inputs.GetRabbitmqVipInstanceFilterInputArgs
+        ///             {
+        ///                 Name = "",
+        ///                 Values = new() { },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRabbitMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVipInstances&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Output<GetRabbitmqVipInstanceResult> Invoke(GetRabbitmqVipInstanceInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetRabbitmqVipInstanceResult>("tencentcloud:Tdmq/getRabbitmqVipInstance:getRabbitmqVipInstance", args ?? new GetRabbitmqVipInstanceInvokeArgs(), options.WithDefaults());
     }
@@ -27,12 +129,19 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
     {
         [Input("filters")]
         private List<Inputs.GetRabbitmqVipInstanceFilterArgs>? _filters;
+
+        /// <summary>
+        /// query condition filter.
+        /// </summary>
         public List<Inputs.GetRabbitmqVipInstanceFilterArgs> Filters
         {
             get => _filters ?? (_filters = new List<Inputs.GetRabbitmqVipInstanceFilterArgs>());
             set => _filters = value;
         }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -46,12 +155,19 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
     {
         [Input("filters")]
         private InputList<Inputs.GetRabbitmqVipInstanceFilterInputArgs>? _filters;
+
+        /// <summary>
+        /// query condition filter.
+        /// </summary>
         public InputList<Inputs.GetRabbitmqVipInstanceFilterInputArgs> Filters
         {
             get => _filters ?? (_filters = new InputList<Inputs.GetRabbitmqVipInstanceFilterInputArgs>());
             set => _filters = value;
         }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -70,6 +186,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Instance information list.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetRabbitmqVipInstanceInstanceResult> Instances;
         public readonly string? ResultOutputFile;
 

@@ -261,6 +261,7 @@ import (
 //   - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
 //   - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
 //   - [DescribeDBInstances](https://www.tencentcloud.com/document/api/240/34702)
+//   - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
 //   - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
 //   - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
 //   - [ModifyInstanceAz](https://www.tencentcloud.com/document/api/240/79881)
@@ -316,6 +317,7 @@ type ShardingInstance struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone pulumi.StringOutput `pulumi:"hiddenZone"`
@@ -461,6 +463,7 @@ type shardingInstanceState struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone *string `pulumi:"hiddenZone"`
@@ -546,6 +549,7 @@ type ShardingInstanceState struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion pulumi.StringPtrInput
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone pulumi.StringPtrInput
@@ -633,6 +637,7 @@ type shardingInstanceArgs struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion string `pulumi:"engineVersion"`
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone *string `pulumi:"hiddenZone"`
@@ -711,6 +716,7 @@ type ShardingInstanceArgs struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion pulumi.StringInput
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone pulumi.StringPtrInput
@@ -903,6 +909,7 @@ func (o ShardingInstanceOutput) EncryptionKeySource() pulumi.StringPtrOutput {
 // - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 // - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 // - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 func (o ShardingInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }

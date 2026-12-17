@@ -15,6 +15,34 @@ else:
     from typing_extensions import NotRequired, TypedDict
 
 __all__ = [
+    'SandboxInstanceComputerConfigurationArgs',
+    'SandboxInstanceComputerConfigurationArgsDict',
+    'SandboxInstanceComputerConfigurationOsWorldConfigurationArgs',
+    'SandboxInstanceComputerConfigurationOsWorldConfigurationArgsDict',
+    'SandboxInstanceComputerConfigurationWaaConfigurationArgs',
+    'SandboxInstanceComputerConfigurationWaaConfigurationArgsDict',
+    'SandboxInstanceCustomConfigurationArgs',
+    'SandboxInstanceCustomConfigurationArgsDict',
+    'SandboxInstanceCustomConfigurationDnsConfigArgs',
+    'SandboxInstanceCustomConfigurationDnsConfigArgsDict',
+    'SandboxInstanceCustomConfigurationEnvArgs',
+    'SandboxInstanceCustomConfigurationEnvArgsDict',
+    'SandboxInstanceCustomConfigurationPortArgs',
+    'SandboxInstanceCustomConfigurationPortArgsDict',
+    'SandboxInstanceCustomConfigurationProbeArgs',
+    'SandboxInstanceCustomConfigurationProbeArgsDict',
+    'SandboxInstanceCustomConfigurationProbeHttpGetArgs',
+    'SandboxInstanceCustomConfigurationProbeHttpGetArgsDict',
+    'SandboxInstanceCustomConfigurationResourcesArgs',
+    'SandboxInstanceCustomConfigurationResourcesArgsDict',
+    'SandboxInstanceCustomConfigurationSecurityContextArgs',
+    'SandboxInstanceCustomConfigurationSecurityContextArgsDict',
+    'SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs',
+    'SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgsDict',
+    'SandboxInstanceMetadataArgs',
+    'SandboxInstanceMetadataArgsDict',
+    'SandboxInstanceMountOptionArgs',
+    'SandboxInstanceMountOptionArgsDict',
     'SandboxToolComputerConfigurationArgs',
     'SandboxToolComputerConfigurationArgsDict',
     'SandboxToolComputerConfigurationOsWorldConfigurationArgs',
@@ -68,6 +96,1011 @@ __all__ = [
     'SandboxToolTagArgs',
     'SandboxToolTagArgsDict',
 ]
+
+class SandboxInstanceComputerConfigurationArgsDict(TypedDict):
+    os_world_configuration: NotRequired[pulumi.Input[Optional['SandboxInstanceComputerConfigurationOsWorldConfigurationArgsDict']]]
+    """
+    Built-in OSWorld configuration.
+    """
+    waa_configuration: NotRequired[pulumi.Input[Optional['SandboxInstanceComputerConfigurationWaaConfigurationArgsDict']]]
+    """
+    WAA sandbox configuration.
+    """
+
+@pulumi.input_type
+class SandboxInstanceComputerConfigurationArgs:
+    def __init__(__self__, *,
+                 os_world_configuration: pulumi.Input[Optional['SandboxInstanceComputerConfigurationOsWorldConfigurationArgs']] = None,
+                 waa_configuration: pulumi.Input[Optional['SandboxInstanceComputerConfigurationWaaConfigurationArgs']] = None):
+        """
+        :param pulumi.Input['SandboxInstanceComputerConfigurationOsWorldConfigurationArgs'] os_world_configuration: Built-in OSWorld configuration.
+        :param pulumi.Input['SandboxInstanceComputerConfigurationWaaConfigurationArgs'] waa_configuration: WAA sandbox configuration.
+        """
+        if os_world_configuration is not None:
+            pulumi.set(__self__, "os_world_configuration", os_world_configuration)
+        if waa_configuration is not None:
+            pulumi.set(__self__, "waa_configuration", waa_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="osWorldConfiguration")
+    def os_world_configuration(self) -> pulumi.Input[Optional['SandboxInstanceComputerConfigurationOsWorldConfigurationArgs']]:
+        """
+        Built-in OSWorld configuration.
+        """
+        return pulumi.get(self, "os_world_configuration")
+
+    @os_world_configuration.setter
+    def os_world_configuration(self, value: pulumi.Input[Optional['SandboxInstanceComputerConfigurationOsWorldConfigurationArgs']]):
+        pulumi.set(self, "os_world_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="waaConfiguration")
+    def waa_configuration(self) -> pulumi.Input[Optional['SandboxInstanceComputerConfigurationWaaConfigurationArgs']]:
+        """
+        WAA sandbox configuration.
+        """
+        return pulumi.get(self, "waa_configuration")
+
+    @waa_configuration.setter
+    def waa_configuration(self, value: pulumi.Input[Optional['SandboxInstanceComputerConfigurationWaaConfigurationArgs']]):
+        pulumi.set(self, "waa_configuration", value)
+
+
+class SandboxInstanceComputerConfigurationOsWorldConfigurationArgsDict(TypedDict):
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+    """
+
+@pulumi.input_type
+class SandboxInstanceComputerConfigurationOsWorldConfigurationArgs:
+    def __init__(__self__, *,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] version: Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+        """
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
+
+
+class SandboxInstanceComputerConfigurationWaaConfigurationArgsDict(TypedDict):
+    image_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom WAA image id.
+    """
+
+@pulumi.input_type
+class SandboxInstanceComputerConfigurationWaaConfigurationArgs:
+    def __init__(__self__, *,
+                 image_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] image_id: Custom WAA image id.
+        """
+        if image_id is not None:
+            pulumi.set(__self__, "image_id", image_id)
+
+    @_builtins.property
+    @pulumi.getter(name="imageId")
+    def image_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom WAA image id.
+        """
+        return pulumi.get(self, "image_id")
+
+    @image_id.setter
+    def image_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "image_id", value)
+
+
+class SandboxInstanceCustomConfigurationArgsDict(TypedDict):
+    args: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Startup arguments. The order is preserved.
+    """
+    commands: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Startup command.
+    """
+    dns_config: NotRequired[pulumi.Input[Optional['SandboxInstanceCustomConfigurationDnsConfigArgsDict']]]
+    """
+    Sandbox DNS configuration.
+    """
+    envs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationEnvArgsDict']]]]]
+    """
+    Environment variables.
+    """
+    image: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Image address.
+    """
+    image_registry_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+    """
+    ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationPortArgsDict']]]]]
+    """
+    Port configuration.
+    """
+    probe: NotRequired[pulumi.Input[Optional['SandboxInstanceCustomConfigurationProbeArgsDict']]]
+    """
+    Probe configuration.
+    """
+    resources: NotRequired[pulumi.Input[Optional['SandboxInstanceCustomConfigurationResourcesArgsDict']]]
+    """
+    Resource configuration.
+    """
+    security_context: NotRequired[pulumi.Input[Optional['SandboxInstanceCustomConfigurationSecurityContextArgsDict']]]
+    """
+    Sandbox security context.
+    """
+
+@pulumi.input_type
+class SandboxInstanceCustomConfigurationArgs:
+    def __init__(__self__, *,
+                 args: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 commands: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 dns_config: pulumi.Input[Optional['SandboxInstanceCustomConfigurationDnsConfigArgs']] = None,
+                 envs: pulumi.Input[Optional[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationEnvArgs']]]] = None,
+                 image: pulumi.Input[Optional[_builtins.str]] = None,
+                 image_registry_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 ports: pulumi.Input[Optional[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationPortArgs']]]] = None,
+                 probe: pulumi.Input[Optional['SandboxInstanceCustomConfigurationProbeArgs']] = None,
+                 resources: pulumi.Input[Optional['SandboxInstanceCustomConfigurationResourcesArgs']] = None,
+                 security_context: pulumi.Input[Optional['SandboxInstanceCustomConfigurationSecurityContextArgs']] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] args: Startup arguments. The order is preserved.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] commands: Startup command.
+        :param pulumi.Input['SandboxInstanceCustomConfigurationDnsConfigArgs'] dns_config: Sandbox DNS configuration.
+        :param pulumi.Input[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationEnvArgs']]] envs: Environment variables.
+        :param pulumi.Input[_builtins.str] image: Image address.
+        :param pulumi.Input[_builtins.str] image_registry_type: Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+        :param pulumi.Input[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationPortArgs']]] ports: Port configuration.
+        :param pulumi.Input['SandboxInstanceCustomConfigurationProbeArgs'] probe: Probe configuration.
+        :param pulumi.Input['SandboxInstanceCustomConfigurationResourcesArgs'] resources: Resource configuration.
+        :param pulumi.Input['SandboxInstanceCustomConfigurationSecurityContextArgs'] security_context: Sandbox security context.
+        """
+        if args is not None:
+            pulumi.set(__self__, "args", args)
+        if commands is not None:
+            pulumi.set(__self__, "commands", commands)
+        if dns_config is not None:
+            pulumi.set(__self__, "dns_config", dns_config)
+        if envs is not None:
+            pulumi.set(__self__, "envs", envs)
+        if image is not None:
+            pulumi.set(__self__, "image", image)
+        if image_registry_type is not None:
+            pulumi.set(__self__, "image_registry_type", image_registry_type)
+        if ports is not None:
+            pulumi.set(__self__, "ports", ports)
+        if probe is not None:
+            pulumi.set(__self__, "probe", probe)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
+        if security_context is not None:
+            pulumi.set(__self__, "security_context", security_context)
+
+    @_builtins.property
+    @pulumi.getter
+    def args(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Startup arguments. The order is preserved.
+        """
+        return pulumi.get(self, "args")
+
+    @args.setter
+    def args(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "args", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def commands(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Startup command.
+        """
+        return pulumi.get(self, "commands")
+
+    @commands.setter
+    def commands(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "commands", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dnsConfig")
+    def dns_config(self) -> pulumi.Input[Optional['SandboxInstanceCustomConfigurationDnsConfigArgs']]:
+        """
+        Sandbox DNS configuration.
+        """
+        return pulumi.get(self, "dns_config")
+
+    @dns_config.setter
+    def dns_config(self, value: pulumi.Input[Optional['SandboxInstanceCustomConfigurationDnsConfigArgs']]):
+        pulumi.set(self, "dns_config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def envs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationEnvArgs']]]]:
+        """
+        Environment variables.
+        """
+        return pulumi.get(self, "envs")
+
+    @envs.setter
+    def envs(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationEnvArgs']]]]):
+        pulumi.set(self, "envs", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def image(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Image address.
+        """
+        return pulumi.get(self, "image")
+
+    @image.setter
+    def image(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "image", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageRegistryType")
+    def image_registry_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+        """
+        return pulumi.get(self, "image_registry_type")
+
+    @image_registry_type.setter
+    def image_registry_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "image_registry_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationPortArgs']]]]:
+        """
+        Port configuration.
+        """
+        return pulumi.get(self, "ports")
+
+    @ports.setter
+    def ports(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SandboxInstanceCustomConfigurationPortArgs']]]]):
+        pulumi.set(self, "ports", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def probe(self) -> pulumi.Input[Optional['SandboxInstanceCustomConfigurationProbeArgs']]:
+        """
+        Probe configuration.
+        """
+        return pulumi.get(self, "probe")
+
+    @probe.setter
+    def probe(self, value: pulumi.Input[Optional['SandboxInstanceCustomConfigurationProbeArgs']]):
+        pulumi.set(self, "probe", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> pulumi.Input[Optional['SandboxInstanceCustomConfigurationResourcesArgs']]:
+        """
+        Resource configuration.
+        """
+        return pulumi.get(self, "resources")
+
+    @resources.setter
+    def resources(self, value: pulumi.Input[Optional['SandboxInstanceCustomConfigurationResourcesArgs']]):
+        pulumi.set(self, "resources", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityContext")
+    def security_context(self) -> pulumi.Input[Optional['SandboxInstanceCustomConfigurationSecurityContextArgs']]:
+        """
+        Sandbox security context.
+        """
+        return pulumi.get(self, "security_context")
+
+    @security_context.setter
+    def security_context(self, value: pulumi.Input[Optional['SandboxInstanceCustomConfigurationSecurityContextArgs']]):
+        pulumi.set(self, "security_context", value)
+
+
+class SandboxInstanceCustomConfigurationDnsConfigArgsDict(TypedDict):
+    servers: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+    """
+    options: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Options, corresponding to the options of resolv.conf.
+    """
+    searches: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Search domains, corresponding to the `search` directive of resolv.conf.
+    """
+
+@pulumi.input_type
+class SandboxInstanceCustomConfigurationDnsConfigArgs:
+    def __init__(__self__, *,
+                 servers: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 options: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 searches: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] servers: DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] options: Options, corresponding to the options of resolv.conf.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] searches: Search domains, corresponding to the `search` directive of resolv.conf.
+        """
+        pulumi.set(__self__, "servers", servers)
+        if options is not None:
+            pulumi.set(__self__, "options", options)
+        if searches is not None:
+            pulumi.set(__self__, "searches", searches)
+
+    @_builtins.property
+    @pulumi.getter
+    def servers(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+        """
+        return pulumi.get(self, "servers")
+
+    @servers.setter
+    def servers(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "servers", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def options(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Options, corresponding to the options of resolv.conf.
+        """
+        return pulumi.get(self, "options")
+
+    @options.setter
+    def options(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "options", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def searches(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Search domains, corresponding to the `search` directive of resolv.conf.
+        """
+        return pulumi.get(self, "searches")
+
+    @searches.setter
+    def searches(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "searches", value)
+
+
+class SandboxInstanceCustomConfigurationEnvArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Environment variable name.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Environment variable value.
+    """
+
+@pulumi.input_type
+class SandboxInstanceCustomConfigurationEnvArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Environment variable name.
+        :param pulumi.Input[_builtins.str] value: Environment variable value.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Environment variable name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Environment variable value.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class SandboxInstanceCustomConfigurationPortArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Port name.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Port number.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Protocol.
+    """
+
+@pulumi.input_type
+class SandboxInstanceCustomConfigurationPortArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Port name.
+        :param pulumi.Input[_builtins.int] port: Port number.
+        :param pulumi.Input[_builtins.str] protocol: Protocol.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Port name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Port number.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protocol.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+
+class SandboxInstanceCustomConfigurationProbeArgsDict(TypedDict):
+    failure_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of consecutive failures required to mark the probe as unhealthy.
+    """
+    http_get: NotRequired[pulumi.Input[Optional['SandboxInstanceCustomConfigurationProbeHttpGetArgsDict']]]
+    """
+    HTTP GET probe configuration.
+    """
+    probe_period_ms: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Interval in milliseconds between two probes.
+    """
+    probe_timeout_ms: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Timeout in milliseconds of a single probe.
+    """
+    ready_timeout_ms: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Timeout in milliseconds for the probe to become ready.
+    """
+    success_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of consecutive successes required to mark the probe as healthy.
+    """
+
+@pulumi.input_type
+class SandboxInstanceCustomConfigurationProbeArgs:
+    def __init__(__self__, *,
+                 failure_threshold: pulumi.Input[Optional[_builtins.int]] = None,
+                 http_get: pulumi.Input[Optional['SandboxInstanceCustomConfigurationProbeHttpGetArgs']] = None,
+                 probe_period_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 probe_timeout_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 ready_timeout_ms: pulumi.Input[Optional[_builtins.int]] = None,
+                 success_threshold: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] failure_threshold: Number of consecutive failures required to mark the probe as unhealthy.
+        :param pulumi.Input['SandboxInstanceCustomConfigurationProbeHttpGetArgs'] http_get: HTTP GET probe configuration.
+        :param pulumi.Input[_builtins.int] probe_period_ms: Interval in milliseconds between two probes.
+        :param pulumi.Input[_builtins.int] probe_timeout_ms: Timeout in milliseconds of a single probe.
+        :param pulumi.Input[_builtins.int] ready_timeout_ms: Timeout in milliseconds for the probe to become ready.
+        :param pulumi.Input[_builtins.int] success_threshold: Number of consecutive successes required to mark the probe as healthy.
+        """
+        if failure_threshold is not None:
+            pulumi.set(__self__, "failure_threshold", failure_threshold)
+        if http_get is not None:
+            pulumi.set(__self__, "http_get", http_get)
+        if probe_period_ms is not None:
+            pulumi.set(__self__, "probe_period_ms", probe_period_ms)
+        if probe_timeout_ms is not None:
+            pulumi.set(__self__, "probe_timeout_ms", probe_timeout_ms)
+        if ready_timeout_ms is not None:
+            pulumi.set(__self__, "ready_timeout_ms", ready_timeout_ms)
+        if success_threshold is not None:
+            pulumi.set(__self__, "success_threshold", success_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="failureThreshold")
+    def failure_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of consecutive failures required to mark the probe as unhealthy.
+        """
+        return pulumi.get(self, "failure_threshold")
+
+    @failure_threshold.setter
+    def failure_threshold(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "failure_threshold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="httpGet")
+    def http_get(self) -> pulumi.Input[Optional['SandboxInstanceCustomConfigurationProbeHttpGetArgs']]:
+        """
+        HTTP GET probe configuration.
+        """
+        return pulumi.get(self, "http_get")
+
+    @http_get.setter
+    def http_get(self, value: pulumi.Input[Optional['SandboxInstanceCustomConfigurationProbeHttpGetArgs']]):
+        pulumi.set(self, "http_get", value)
+
+    @_builtins.property
+    @pulumi.getter(name="probePeriodMs")
+    def probe_period_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Interval in milliseconds between two probes.
+        """
+        return pulumi.get(self, "probe_period_ms")
+
+    @probe_period_ms.setter
+    def probe_period_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "probe_period_ms", value)
+
+    @_builtins.property
+    @pulumi.getter(name="probeTimeoutMs")
+    def probe_timeout_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Timeout in milliseconds of a single probe.
+        """
+        return pulumi.get(self, "probe_timeout_ms")
+
+    @probe_timeout_ms.setter
+    def probe_timeout_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "probe_timeout_ms", value)
+
+    @_builtins.property
+    @pulumi.getter(name="readyTimeoutMs")
+    def ready_timeout_ms(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Timeout in milliseconds for the probe to become ready.
+        """
+        return pulumi.get(self, "ready_timeout_ms")
+
+    @ready_timeout_ms.setter
+    def ready_timeout_ms(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "ready_timeout_ms", value)
+
+    @_builtins.property
+    @pulumi.getter(name="successThreshold")
+    def success_threshold(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of consecutive successes required to mark the probe as healthy.
+        """
+        return pulumi.get(self, "success_threshold")
+
+    @success_threshold.setter
+    def success_threshold(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "success_threshold", value)
+
+
+class SandboxInstanceCustomConfigurationProbeHttpGetArgsDict(TypedDict):
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Request path.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Request port.
+    """
+    scheme: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Request scheme.
+    """
+
+@pulumi.input_type
+class SandboxInstanceCustomConfigurationProbeHttpGetArgs:
+    def __init__(__self__, *,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 scheme: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] path: Request path.
+        :param pulumi.Input[_builtins.int] port: Request port.
+        :param pulumi.Input[_builtins.str] scheme: Request scheme.
+        """
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if scheme is not None:
+            pulumi.set(__self__, "scheme", scheme)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Request path.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Request port.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def scheme(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Request scheme.
+        """
+        return pulumi.get(self, "scheme")
+
+    @scheme.setter
+    def scheme(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "scheme", value)
+
+
+class SandboxInstanceCustomConfigurationResourcesArgsDict(TypedDict):
+    cpu: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Amount of cpu resources.
+    """
+    memory: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Amount of memory resources.
+    """
+    storage: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+    """
+
+@pulumi.input_type
+class SandboxInstanceCustomConfigurationResourcesArgs:
+    def __init__(__self__, *,
+                 cpu: pulumi.Input[Optional[_builtins.str]] = None,
+                 memory: pulumi.Input[Optional[_builtins.str]] = None,
+                 storage: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] cpu: Amount of cpu resources.
+        :param pulumi.Input[_builtins.str] memory: Amount of memory resources.
+        :param pulumi.Input[_builtins.str] storage: Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+        """
+        if cpu is not None:
+            pulumi.set(__self__, "cpu", cpu)
+        if memory is not None:
+            pulumi.set(__self__, "memory", memory)
+        if storage is not None:
+            pulumi.set(__self__, "storage", storage)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Amount of cpu resources.
+        """
+        return pulumi.get(self, "cpu")
+
+    @cpu.setter
+    def cpu(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cpu", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def memory(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Amount of memory resources.
+        """
+        return pulumi.get(self, "memory")
+
+    @memory.setter
+    def memory(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "memory", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def storage(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+        """
+        return pulumi.get(self, "storage")
+
+    @storage.setter
+    def storage(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "storage", value)
+
+
+class SandboxInstanceCustomConfigurationSecurityContextArgsDict(TypedDict):
+    capabilities: NotRequired[pulumi.Input[Optional['SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgsDict']]]
+    """
+    POSIX capabilities that can be added to or removed from the running container.
+    """
+    privileged: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the sandbox runs in privileged mode. Default value: `true`.
+    """
+
+@pulumi.input_type
+class SandboxInstanceCustomConfigurationSecurityContextArgs:
+    def __init__(__self__, *,
+                 capabilities: pulumi.Input[Optional['SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs']] = None,
+                 privileged: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs'] capabilities: POSIX capabilities that can be added to or removed from the running container.
+        :param pulumi.Input[_builtins.bool] privileged: Whether the sandbox runs in privileged mode. Default value: `true`.
+        """
+        if capabilities is not None:
+            pulumi.set(__self__, "capabilities", capabilities)
+        if privileged is not None:
+            pulumi.set(__self__, "privileged", privileged)
+
+    @_builtins.property
+    @pulumi.getter
+    def capabilities(self) -> pulumi.Input[Optional['SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs']]:
+        """
+        POSIX capabilities that can be added to or removed from the running container.
+        """
+        return pulumi.get(self, "capabilities")
+
+    @capabilities.setter
+    def capabilities(self, value: pulumi.Input[Optional['SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs']]):
+        pulumi.set(self, "capabilities", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def privileged(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the sandbox runs in privileged mode. Default value: `true`.
+        """
+        return pulumi.get(self, "privileged")
+
+    @privileged.setter
+    def privileged(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "privileged", value)
+
+
+class SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgsDict(TypedDict):
+    adds: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+    """
+    drops: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Capabilities to drop. Reference value: `["ALL"]`.
+    """
+
+@pulumi.input_type
+class SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs:
+    def __init__(__self__, *,
+                 adds: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 drops: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] adds: Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] drops: Capabilities to drop. Reference value: `["ALL"]`.
+        """
+        if adds is not None:
+            pulumi.set(__self__, "adds", adds)
+        if drops is not None:
+            pulumi.set(__self__, "drops", drops)
+
+    @_builtins.property
+    @pulumi.getter
+    def adds(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+        """
+        return pulumi.get(self, "adds")
+
+    @adds.setter
+    def adds(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "adds", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def drops(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Capabilities to drop. Reference value: `["ALL"]`.
+        """
+        return pulumi.get(self, "drops")
+
+    @drops.setter
+    def drops(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "drops", value)
+
+
+class SandboxInstanceMetadataArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Metadata value.
+    """
+
+@pulumi.input_type
+class SandboxInstanceMetadataArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+        :param pulumi.Input[_builtins.str] value: Metadata value.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Metadata value.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class SandboxInstanceMountOptionArgsDict(TypedDict):
+    mount_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the storage configuration in the sandbox tool.
+    """
+    read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+    """
+    sub_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Sub path of the storage mounted into the sandbox instance.
+    """
+
+@pulumi.input_type
+class SandboxInstanceMountOptionArgs:
+    def __init__(__self__, *,
+                 mount_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None,
+                 sub_path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] mount_path: Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+        :param pulumi.Input[_builtins.str] name: Name of the storage configuration in the sandbox tool.
+        :param pulumi.Input[_builtins.bool] read_only: Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+        :param pulumi.Input[_builtins.str] sub_path: Sub path of the storage mounted into the sandbox instance.
+        """
+        if mount_path is not None:
+            pulumi.set(__self__, "mount_path", mount_path)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if read_only is not None:
+            pulumi.set(__self__, "read_only", read_only)
+        if sub_path is not None:
+            pulumi.set(__self__, "sub_path", sub_path)
+
+    @_builtins.property
+    @pulumi.getter(name="mountPath")
+    def mount_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+        """
+        return pulumi.get(self, "mount_path")
+
+    @mount_path.setter
+    def mount_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the storage configuration in the sandbox tool.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="readOnly")
+    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+        """
+        return pulumi.get(self, "read_only")
+
+    @read_only.setter
+    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "read_only", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subPath")
+    def sub_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Sub path of the storage mounted into the sandbox instance.
+        """
+        return pulumi.get(self, "sub_path")
+
+    @sub_path.setter
+    def sub_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sub_path", value)
+
 
 class SandboxToolComputerConfigurationArgsDict(TypedDict):
     os_world_configuration: NotRequired[pulumi.Input[Optional['SandboxToolComputerConfigurationOsWorldConfigurationArgsDict']]]
@@ -179,7 +1212,7 @@ class SandboxToolComputerConfigurationWaaConfigurationArgs:
 class SandboxToolCustomConfigurationArgsDict(TypedDict):
     args: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Startup arguments.
+    Startup arguments. The order is preserved.
     """
     commands: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -232,7 +1265,7 @@ class SandboxToolCustomConfigurationArgs:
                  resources: pulumi.Input[Optional['SandboxToolCustomConfigurationResourcesArgs']] = None,
                  security_context: pulumi.Input[Optional['SandboxToolCustomConfigurationSecurityContextArgs']] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] args: Startup arguments.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] args: Startup arguments. The order is preserved.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] commands: Startup command.
         :param pulumi.Input['SandboxToolCustomConfigurationDnsConfigArgs'] dns_config: Sandbox DNS configuration.
         :param pulumi.Input[Sequence[pulumi.Input['SandboxToolCustomConfigurationEnvArgs']]] envs: Environment variables.
@@ -268,7 +1301,7 @@ class SandboxToolCustomConfigurationArgs:
     @pulumi.getter
     def args(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Startup arguments.
+        Startup arguments. The order is preserved.
         """
         return pulumi.get(self, "args")
 

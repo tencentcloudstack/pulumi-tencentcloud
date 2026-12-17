@@ -7,7 +7,28 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Use this data source to query detailed information of tsf publicConfigSummary
+ * Use this data source to query detailed information of tsf public config summary
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.tsf.getPublicConfigSummary({
+ *     searchWord: "test",
+ *     orderBy: "last_update_time",
+ *     orderType: 0,
+ *     disableProgramAuthCheck: true,
+ *     configIdLists: ["dcfg-p-ygbdw5mv"],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribePublicConfigSummary](https://www.tencentcloud.com/search/?wd=DescribePublicConfigSummary&type=document&lang=en)
  */
 export function getPublicConfigSummary(args?: GetPublicConfigSummaryArgs, opts?: pulumi.InvokeOptions): Promise<GetPublicConfigSummaryResult> {
     args = args || {};
@@ -78,7 +99,28 @@ export interface GetPublicConfigSummaryResult {
     readonly searchWord?: string;
 }
 /**
- * Use this data source to query detailed information of tsf publicConfigSummary
+ * Use this data source to query detailed information of tsf public config summary
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.tsf.getPublicConfigSummary({
+ *     searchWord: "test",
+ *     orderBy: "last_update_time",
+ *     orderType: 0,
+ *     disableProgramAuthCheck: true,
+ *     configIdLists: ["dcfg-p-ygbdw5mv"],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribePublicConfigSummary](https://www.tencentcloud.com/search/?wd=DescribePublicConfigSummary&type=document&lang=en)
  */
 export function getPublicConfigSummaryOutput(args?: GetPublicConfigSummaryOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetPublicConfigSummaryResult> {
     args = args || {};

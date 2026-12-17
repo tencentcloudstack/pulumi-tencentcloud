@@ -11,7 +11,9 @@ using Pulumi;
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 {
     /// <summary>
-    /// Provides a resource to create a sqlserver InstanceTde
+    /// Provides a resource to create a sqlserver instance tde
+    /// 
+    /// &gt; **NOTE:** All instances under the same account (uin) can only choose the same key source, and cannot be changed when other instances are opened, Once TDE is activated, it cannot be deactivated
     /// 
     /// ## Example Usage
     /// 
@@ -102,7 +104,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
     /// 
     /// ## Import
     /// 
-    /// sqlserver InstanceTde can be imported using the id, e.g.
+    /// sqlserver instance tde can be imported using the id, e.g.
     /// 
     /// ```sh
     /// $ pulumi import tencentcloud:Sqlserver/instanceTde:InstanceTde example mssql-farjz9tz
@@ -122,6 +124,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
         /// </summary>
         [Output("instanceId")]
         public Output<string> InstanceId { get; private set; } = null!;
+
+        /// <summary>
+        /// Required when CertificateAttribution is kms.
+        /// </summary>
+        [Output("keyId")]
+        public Output<string> KeyId { get; private set; } = null!;
+
+        /// <summary>
+        /// Required when CertificateAttribution is kms.
+        /// </summary>
+        [Output("keyRegion")]
+        public Output<string> KeyRegion { get; private set; } = null!;
 
         /// <summary>
         /// Other referenced main account IDs, required when CertificateAttribute is others.
@@ -189,6 +203,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
+        /// Required when CertificateAttribution is kms.
+        /// </summary>
+        [Input("keyId")]
+        public Input<string>? KeyId { get; set; }
+
+        /// <summary>
+        /// Required when CertificateAttribution is kms.
+        /// </summary>
+        [Input("keyRegion")]
+        public Input<string>? KeyRegion { get; set; }
+
+        /// <summary>
         /// Other referenced main account IDs, required when CertificateAttribute is others.
         /// </summary>
         [Input("quoteUin")]
@@ -213,6 +239,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }
+
+        /// <summary>
+        /// Required when CertificateAttribution is kms.
+        /// </summary>
+        [Input("keyId")]
+        public Input<string>? KeyId { get; set; }
+
+        /// <summary>
+        /// Required when CertificateAttribution is kms.
+        /// </summary>
+        [Input("keyRegion")]
+        public Input<string>? KeyRegion { get; set; }
 
         /// <summary>
         /// Other referenced main account IDs, required when CertificateAttribute is others.

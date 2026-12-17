@@ -12,6 +12,120 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a mysql dbImportJobOperation
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/mysql"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cdb",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-mysql"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("subnet-mysql"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			securityGroup, err := security.NewGroup(ctx, "security_group", &security.GroupArgs{
+//				Name:        pulumi.String("sg-mysql"),
+//				Description: pulumi.String("mysql test"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := mysql.NewInstance(ctx, "example", &mysql.InstanceArgs{
+//				InternetService:  pulumi.Int(1),
+//				EngineVersion:    pulumi.String("5.7"),
+//				ChargeType:       pulumi.String("POSTPAID"),
+//				RootPassword:     pulumi.String("PassWord123"),
+//				SlaveDeployMode:  pulumi.Int(0),
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				SlaveSyncMode:    pulumi.Int(1),
+//				InstanceName:     pulumi.String("tf-example-mysql"),
+//				MemSize:          pulumi.Int(4000),
+//				VolumeSize:       pulumi.Int(200),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
+//				IntranetPort:     pulumi.Int(3306),
+//				SecurityGroups: pulumi.StringArray{
+//					securityGroup.ID().ToIDOutput().ToStringOutput(),
+//				},
+//				Tags: pulumi.StringMap{
+//					"name": pulumi.String("test"),
+//				},
+//				Parameters: pulumi.StringMap{
+//					"character_set_server": pulumi.String("utf8"),
+//					"max_connections":      pulumi.String("1000"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleAccount, err := mysql.NewAccount(ctx, "example", &mysql.AccountArgs{
+//				MysqlId:            example.ID().ToIDOutput().ToStringOutput(),
+//				Name:               pulumi.String("tf_example"),
+//				Password:           pulumi.String("Qwer@234"),
+//				Description:        pulumi.String("desc."),
+//				MaxUserConnections: pulumi.Int(10),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = mysql.NewDbImportJobOperation(ctx, "example", &mysql.DbImportJobOperationArgs{
+//				InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+//				User:       exampleAccount.Name,
+//				Password:   exampleAccount.Password,
+//				DbName:     pulumi.String("tf_example_db"),
+//				FileName:   pulumi.String("tf_mysql.sql"),
+//				CosUrl:     pulumi.String("https://terraform-ci-1308919341.cos.ap-guangzhou.myqcloud.com/mysql/mysql.sql?q-sign-algorithm=sha1&q-ak=AKIDRnMWiUNr14F29GvCwOSHu9l_FdCdORqAxblrE10nDaO6mVI701oXTe-gL1QpClgW&q-sign-time=1684921483;1684925083&q-key-time=1684921483;1684925083&q-header-list=host&q-url-param-list=&q-signature=7410be4ef93075aebca459af4e617f8bcaa36f48&x-cos-security-token=EzDm9S6aRDwBLQcaxUNfb0TA30PqhOTa7d82a06a36e94b66bdbc6d09064a397bZypr0mD3oVkbJR9bRYix6BSDVYncX3Y2VCGYK6V2jFWZqIuEHoWJCe-2pDvJDNbMjF3ttWfLMqEouOkxNk28ay9NPHtMXrJgEEMb95BMAhGwi38oA2LjYfQRkk7AHesg2toSf11hiTAjVv-alf5uEidWGnFKe_6BgmnADYvtPptgXHNtsUZCxc33PF6tGBqX"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [CreateDBImportJob](https://www.tencentcloud.com/document/api/236/15858)
+//   - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/236/34462)
+//
+// * Read: [DescribeDBImportRecords](https://www.tencentcloud.com/document/api/236/15856)
 type DbImportJobOperation struct {
 	pulumi.CustomResourceState
 
@@ -21,7 +135,7 @@ type DbImportJobOperation struct {
 	CosUrl pulumi.StringPtrOutput `pulumi:"cosUrl"`
 	// The name of the imported target database, if it is not passed, it means that no database is specified.
 	DbName pulumi.StringPtrOutput `pulumi:"dbName"`
-	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
 	FileName pulumi.StringPtrOutput `pulumi:"fileName"`
 	// The instance ID, in the format: cdb-c1nl9rpv, is the same as the instance ID displayed on the cloud database console page.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
@@ -73,7 +187,7 @@ type dbImportJobOperationState struct {
 	CosUrl *string `pulumi:"cosUrl"`
 	// The name of the imported target database, if it is not passed, it means that no database is specified.
 	DbName *string `pulumi:"dbName"`
-	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
 	FileName *string `pulumi:"fileName"`
 	// The instance ID, in the format: cdb-c1nl9rpv, is the same as the instance ID displayed on the cloud database console page.
 	InstanceId *string `pulumi:"instanceId"`
@@ -90,7 +204,7 @@ type DbImportJobOperationState struct {
 	CosUrl pulumi.StringPtrInput
 	// The name of the imported target database, if it is not passed, it means that no database is specified.
 	DbName pulumi.StringPtrInput
-	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
 	FileName pulumi.StringPtrInput
 	// The instance ID, in the format: cdb-c1nl9rpv, is the same as the instance ID displayed on the cloud database console page.
 	InstanceId pulumi.StringPtrInput
@@ -109,7 +223,7 @@ type dbImportJobOperationArgs struct {
 	CosUrl *string `pulumi:"cosUrl"`
 	// The name of the imported target database, if it is not passed, it means that no database is specified.
 	DbName *string `pulumi:"dbName"`
-	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
 	FileName *string `pulumi:"fileName"`
 	// The instance ID, in the format: cdb-c1nl9rpv, is the same as the instance ID displayed on the cloud database console page.
 	InstanceId string `pulumi:"instanceId"`
@@ -125,7 +239,7 @@ type DbImportJobOperationArgs struct {
 	CosUrl pulumi.StringPtrInput
 	// The name of the imported target database, if it is not passed, it means that no database is specified.
 	DbName pulumi.StringPtrInput
-	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+	// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
 	FileName pulumi.StringPtrInput
 	// The instance ID, in the format: cdb-c1nl9rpv, is the same as the instance ID displayed on the cloud database console page.
 	InstanceId pulumi.StringInput
@@ -237,7 +351,7 @@ func (o DbImportJobOperationOutput) DbName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbImportJobOperation) pulumi.StringPtrOutput { return v.DbName }).(pulumi.StringPtrOutput)
 }
 
-// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
 func (o DbImportJobOperationOutput) FileName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbImportJobOperation) pulumi.StringPtrOutput { return v.FileName }).(pulumi.StringPtrOutput)
 }

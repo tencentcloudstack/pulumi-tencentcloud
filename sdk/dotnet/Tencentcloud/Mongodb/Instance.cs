@@ -41,6 +41,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
     ///         SubnetId = "subnet-hhi88a58",
     ///         ProjectId = 0,
     ///         Password = "Password@2026",
+    ///         SecurityGroups = new[]
+    ///         {
+    ///             "sg-8gbd3tj9",
+    ///             "sg-2g6p85pr",
+    ///         },
     ///     });
     /// 
     /// });
@@ -69,6 +74,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
     ///         ProjectId = 0,
     ///         Password = "Password@2026",
     ///         Cpu = 2,
+    ///         SecurityGroups = new[]
+    ///         {
+    ///             "sg-8gbd3tj9",
+    ///             "sg-2g6p85pr",
+    ///         },
     ///     });
     /// 
     /// });
@@ -103,6 +113,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
     ///         SubnetId = "subnet-hhi88a58",
     ///         ProjectId = 0,
     ///         Password = "Password@2026",
+    ///         SecurityGroups = new[]
+    ///         {
+    ///             "sg-8gbd3tj9",
+    ///             "sg-2g6p85pr",
+    ///         },
     ///     });
     /// 
     /// });
@@ -133,6 +148,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
     ///         Password = "Password@2026",
     ///         DataEncryption = "TDE",
     ///         EncryptionKeySource = "auto",
+    ///         SecurityGroups = new[]
+    ///         {
+    ///             "sg-8gbd3tj9",
+    ///             "sg-2g6p85pr",
+    ///         },
     ///     });
     /// 
     /// });
@@ -165,6 +185,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
     ///         EncryptionKeySource = "manual",
     ///         KeyId = "kms-alias",
     ///         KmsRegion = "ap-guangzhou",
+    ///         SecurityGroups = new[]
+    ///         {
+    ///             "sg-8gbd3tj9",
+    ///             "sg-2g6p85pr",
+    ///         },
     ///     });
     /// 
     /// });
@@ -284,6 +309,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
         /// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         /// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         /// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        /// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
@@ -554,6 +580,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
         /// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         /// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         /// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        /// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         /// </summary>
         [Input("engineVersion", required: true)]
         public Input<string> EngineVersion { get; set; } = null!;
@@ -791,6 +818,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
         /// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         /// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         /// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        /// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }

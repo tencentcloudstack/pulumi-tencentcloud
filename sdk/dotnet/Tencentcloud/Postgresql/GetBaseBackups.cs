@@ -13,19 +13,151 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Postgresql
     public static class GetBaseBackups
     {
         /// <summary>
-        /// Use this data source to query detailed information of postgresql BaseBackups
+        /// Use this data source to query detailed information of postgresql base backups
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var baseBackups = Tencentcloud.Postgresql.GetBaseBackups.Invoke(new()
+        ///     {
+        ///         MinFinishTime = "%s",
+        ///         MaxFinishTime = "%s",
+        ///         OrderBy = "StartTime",
+        ///         OrderByType = "asc",
+        ///     });
+        /// 
+        ///     var baseBackups2 = Tencentcloud.Postgresql.GetBaseBackups.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Postgresql.Inputs.GetBaseBackupsFilterInputArgs
+        ///             {
+        ///                 Name = "db-instance-id",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "postgres-gzg9jb2n",
+        ///                 },
+        ///             },
+        ///         },
+        ///         OrderBy = "Size",
+        ///         OrderByType = "asc",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeBaseBackups](https://www.tencentcloud.com/document/api/409/54343)
         /// </summary>
         public static Task<GetBaseBackupsResult> InvokeAsync(GetBaseBackupsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetBaseBackupsResult>("tencentcloud:Postgresql/getBaseBackups:getBaseBackups", args ?? new GetBaseBackupsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of postgresql BaseBackups
+        /// Use this data source to query detailed information of postgresql base backups
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var baseBackups = Tencentcloud.Postgresql.GetBaseBackups.Invoke(new()
+        ///     {
+        ///         MinFinishTime = "%s",
+        ///         MaxFinishTime = "%s",
+        ///         OrderBy = "StartTime",
+        ///         OrderByType = "asc",
+        ///     });
+        /// 
+        ///     var baseBackups2 = Tencentcloud.Postgresql.GetBaseBackups.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Postgresql.Inputs.GetBaseBackupsFilterInputArgs
+        ///             {
+        ///                 Name = "db-instance-id",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "postgres-gzg9jb2n",
+        ///                 },
+        ///             },
+        ///         },
+        ///         OrderBy = "Size",
+        ///         OrderByType = "asc",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeBaseBackups](https://www.tencentcloud.com/document/api/409/54343)
         /// </summary>
         public static Output<GetBaseBackupsResult> Invoke(GetBaseBackupsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetBaseBackupsResult>("tencentcloud:Postgresql/getBaseBackups:getBaseBackups", args ?? new GetBaseBackupsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of postgresql BaseBackups
+        /// Use this data source to query detailed information of postgresql base backups
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var baseBackups = Tencentcloud.Postgresql.GetBaseBackups.Invoke(new()
+        ///     {
+        ///         MinFinishTime = "%s",
+        ///         MaxFinishTime = "%s",
+        ///         OrderBy = "StartTime",
+        ///         OrderByType = "asc",
+        ///     });
+        /// 
+        ///     var baseBackups2 = Tencentcloud.Postgresql.GetBaseBackups.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Postgresql.Inputs.GetBaseBackupsFilterInputArgs
+        ///             {
+        ///                 Name = "db-instance-id",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "postgres-gzg9jb2n",
+        ///                 },
+        ///             },
+        ///         },
+        ///         OrderBy = "Size",
+        ///         OrderByType = "asc",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeBaseBackups](https://www.tencentcloud.com/document/api/409/54343)
         /// </summary>
         public static Output<GetBaseBackupsResult> Invoke(GetBaseBackupsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetBaseBackupsResult>("tencentcloud:Postgresql/getBaseBackups:getBaseBackups", args ?? new GetBaseBackupsInvokeArgs(), options.WithDefaults());

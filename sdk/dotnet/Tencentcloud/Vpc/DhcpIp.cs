@@ -13,6 +13,55 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
     /// <summary>
     /// Provides a resource to create a vpc DhcpIp
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "subnet-example",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Vpc.DhcpIp("example", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         DhcpIpName = "tf-example",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateDhcpIp](https://www.tencentcloud.com/search/?wd=CreateDhcpIp&amp;type=document&amp;lang=en)
+    /// * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&amp;type=document&amp;lang=en)
+    /// * Update: [ModifyDhcpIpAttribute](https://www.tencentcloud.com/search/?wd=ModifyDhcpIpAttribute&amp;type=document&amp;lang=en)
+    /// * Delete: [DeleteDhcpIp](https://www.tencentcloud.com/search/?wd=DeleteDhcpIp&amp;type=document&amp;lang=en)
+    /// 
     /// ## Import
     /// 
     /// vpc DhcpIp can be imported using the id, e.g.

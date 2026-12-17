@@ -10,6 +10,110 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dcdb
 {
+    /// <summary>
+    /// Provides a resource to create a dcdb DbInstance
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var dbInstance = new Tencentcloud.Dcdb.DbInstance("db_instance", new()
+    ///     {
+    ///         InstanceName = "test_dcdb_db_instance",
+    ///         Zones = new[]
+    ///         {
+    ///             "ap-guangzhou-5",
+    ///         },
+    ///         Period = 1,
+    ///         ShardMemory = 2,
+    ///         ShardStorage = 10,
+    ///         ShardNodeCount = 2,
+    ///         ShardCount = 2,
+    ///         VpcId = vpcId,
+    ///         SubnetId = subnetId,
+    ///         DbVersionId = "8.0",
+    ///         ResourceTags = new[]
+    ///         {
+    ///             new Tencentcloud.Dcdb.Inputs.DbInstanceResourceTagArgs
+    ///             {
+    ///                 TagKey = "aaa",
+    ///                 TagValue = "bbb",
+    ///             },
+    ///         },
+    ///         InitParams = new[]
+    ///         {
+    ///             new Tencentcloud.Dcdb.Inputs.DbInstanceInitParamArgs
+    ///             {
+    ///                 Param = "character_set_server",
+    ///                 Value = "utf8mb4",
+    ///             },
+    ///             new Tencentcloud.Dcdb.Inputs.DbInstanceInitParamArgs
+    ///             {
+    ///                 Param = "lower_case_table_names",
+    ///                 Value = "1",
+    ///             },
+    ///             new Tencentcloud.Dcdb.Inputs.DbInstanceInitParamArgs
+    ///             {
+    ///                 Param = "sync_mode",
+    ///                 Value = "2",
+    ///             },
+    ///             new Tencentcloud.Dcdb.Inputs.DbInstanceInitParamArgs
+    ///             {
+    ///                 Param = "innodb_page_size",
+    ///                 Value = "16384",
+    ///             },
+    ///         },
+    ///         SecurityGroupIds = new[]
+    ///         {
+    ///             sgId,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [CloseDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34451)
+    ///   - [CreateDCDBInstance](https://www.tencentcloud.com/document/api/1042/52231)
+    ///   - [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
+    ///   - [DescribeDcnDetail](https://www.tencentcloud.com/document/api/1042/40671)
+    ///   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+    ///   - [InitDCDBInstances](https://www.tencentcloud.com/document/api/1042/34436)
+    ///   - [ModifyInstanceNetwork](https://www.tencentcloud.com/document/api/1042/51398)
+    ///   - [OpenDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34431)
+    /// * Read:
+    ///   - [DescribeDBSecurityGroups](https://www.tencentcloud.com/document/api/1042/39459)
+    ///   - [DescribeDCDBInstanceDetail](https://www.tencentcloud.com/document/api/1042/54586)
+    ///   - [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
+    ///   - [DescribeDcnDetail](https://www.tencentcloud.com/document/api/1042/40671)
+    /// * Update:
+    ///   - [CloseDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34451)
+    ///   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+    ///   - [ModifyDBInstanceName](https://www.tencentcloud.com/document/api/1042/46993)
+    ///   - [ModifyDBInstancesProject](https://www.tencentcloud.com/document/api/1042/34434)
+    ///   - [ModifyInstanceNetwork](https://www.tencentcloud.com/document/api/1042/51398)
+    ///   - [OpenDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34431)
+    ///   - [RenewDCDBInstance](https://www.tencentcloud.com/search/?wd=RenewDCDBInstance&amp;type=document&amp;lang=en)
+    /// * Delete: [DestroyDCDBInstance](https://www.tencentcloud.com/document/api/1042/40886)
+    /// 
+    /// ## Import
+    /// 
+    /// dcdb DbInstance can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Dcdb/dbInstance:DbInstance db_instance db_instance_id
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Dcdb/dbInstance:DbInstance")]
     public partial class DbInstance : global::Pulumi.CustomResource
     {
@@ -50,7 +154,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dcdb
         public Output<bool?> ExtranetAccess { get; private set; } = null!;
 
         /// <summary>
-        /// parameter list. The optional values of this interface are:  CharacterSetServer (character set, must be passed),  LowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  InnodbPageSize (innodb data page, default 16K),  SyncMode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        /// Parameter list. The optional values of this interface are:  CharacterSetServer (character set, must be passed),  LowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  InnodbPageSize (innodb data page, default 16K),  SyncMode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         /// </summary>
         [Output("initParams")]
         public Output<ImmutableArray<Outputs.DbInstanceInitParam>> InitParams { get; private set; } = null!;
@@ -244,7 +348,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dcdb
         private InputList<Inputs.DbInstanceInitParamArgs>? _initParams;
 
         /// <summary>
-        /// parameter list. The optional values of this interface are:  CharacterSetServer (character set, must be passed),  LowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  InnodbPageSize (innodb data page, default 16K),  SyncMode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        /// Parameter list. The optional values of this interface are:  CharacterSetServer (character set, must be passed),  LowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  InnodbPageSize (innodb data page, default 16K),  SyncMode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         /// </summary>
         public InputList<Inputs.DbInstanceInitParamArgs> InitParams
         {
@@ -420,7 +524,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dcdb
         private InputList<Inputs.DbInstanceInitParamGetArgs>? _initParams;
 
         /// <summary>
-        /// parameter list. The optional values of this interface are:  CharacterSetServer (character set, must be passed),  LowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  InnodbPageSize (innodb data page, default 16K),  SyncMode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        /// Parameter list. The optional values of this interface are:  CharacterSetServer (character set, must be passed),  LowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  InnodbPageSize (innodb data page, default 16K),  SyncMode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         /// </summary>
         public InputList<Inputs.DbInstanceInitParamGetArgs> InitParams
         {

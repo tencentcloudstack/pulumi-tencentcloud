@@ -61,6 +61,9 @@ class GetTawAreaResult:
     @_builtins.property
     @pulumi.getter(name="areaSets")
     def area_sets(self) -> Sequence['outputs.GetTawAreaAreaSetResult']:
+        """
+        Area list.
+        """
         return pulumi.get(self, "area_sets")
 
     @_builtins.property
@@ -102,7 +105,30 @@ def get_taw_area(area_ids: Optional[Sequence[_builtins.int]] = None,
                  result_output_file: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTawAreaResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of rum taw area
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.rum.get_taw_area(area_ids=[1],
+        area_keys=["ap-guangzhou"],
+        area_statuses=[1])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeTawAreas](https://www.tencentcloud.com/document/api/1131/45303)
+
+
+    :param Sequence[_builtins.int] area_ids: Area id.
+    :param Sequence[_builtins.str] area_keys: Area key.
+    :param Sequence[_builtins.int] area_statuses: Area status `1`:valid; `2`:invalid.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['areaIds'] = area_ids
@@ -125,7 +151,30 @@ def get_taw_area_output(area_ids: pulumi.Input[Optional[Optional[Sequence[_built
                         result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTawAreaResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of rum taw area
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.rum.get_taw_area(area_ids=[1],
+        area_keys=["ap-guangzhou"],
+        area_statuses=[1])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeTawAreas](https://www.tencentcloud.com/document/api/1131/45303)
+
+
+    :param Sequence[_builtins.int] area_ids: Area id.
+    :param Sequence[_builtins.str] area_keys: Area key.
+    :param Sequence[_builtins.int] area_statuses: Area status `1`:valid; `2`:invalid.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['areaIds'] = area_ids

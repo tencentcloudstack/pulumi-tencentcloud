@@ -12,12 +12,96 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
 {
     public static class GetBackupDownloadUrl
     {
+        /// <summary>
+        /// Use this data source to query detailed information of cynosdb BackupDownloadUrl
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var backupDownloadUrl = Tencentcloud.Cynosdb.GetBackupDownloadUrl.Invoke(new()
+        ///     {
+        ///         ClusterId = "cynosdbmysql-bws8h88b",
+        ///         BackupId = 480782,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeBackupDownloadUrl](https://www.tencentcloud.com/document/api/1098/48597)
+        /// </summary>
         public static Task<GetBackupDownloadUrlResult> InvokeAsync(GetBackupDownloadUrlArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetBackupDownloadUrlResult>("tencentcloud:Cynosdb/getBackupDownloadUrl:getBackupDownloadUrl", args ?? new GetBackupDownloadUrlArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of cynosdb BackupDownloadUrl
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var backupDownloadUrl = Tencentcloud.Cynosdb.GetBackupDownloadUrl.Invoke(new()
+        ///     {
+        ///         ClusterId = "cynosdbmysql-bws8h88b",
+        ///         BackupId = 480782,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeBackupDownloadUrl](https://www.tencentcloud.com/document/api/1098/48597)
+        /// </summary>
         public static Output<GetBackupDownloadUrlResult> Invoke(GetBackupDownloadUrlInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetBackupDownloadUrlResult>("tencentcloud:Cynosdb/getBackupDownloadUrl:getBackupDownloadUrl", args ?? new GetBackupDownloadUrlInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of cynosdb BackupDownloadUrl
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var backupDownloadUrl = Tencentcloud.Cynosdb.GetBackupDownloadUrl.Invoke(new()
+        ///     {
+        ///         ClusterId = "cynosdbmysql-bws8h88b",
+        ///         BackupId = 480782,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeBackupDownloadUrl](https://www.tencentcloud.com/document/api/1098/48597)
+        /// </summary>
         public static Output<GetBackupDownloadUrlResult> Invoke(GetBackupDownloadUrlInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetBackupDownloadUrlResult>("tencentcloud:Cynosdb/getBackupDownloadUrl:getBackupDownloadUrl", args ?? new GetBackupDownloadUrlInvokeArgs(), options.WithDefaults());
     }
@@ -25,12 +109,21 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
 
     public sealed class GetBackupDownloadUrlArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Backup ID.
+        /// </summary>
         [Input("backupId", required: true)]
         public int BackupId { get; set; }
 
+        /// <summary>
+        /// Cluster ID.
+        /// </summary>
         [Input("clusterId", required: true)]
         public string ClusterId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -42,12 +135,21 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
 
     public sealed class GetBackupDownloadUrlInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Backup ID.
+        /// </summary>
         [Input("backupId", required: true)]
         public Input<int> BackupId { get; set; } = null!;
 
+        /// <summary>
+        /// Cluster ID.
+        /// </summary>
         [Input("clusterId", required: true)]
         public Input<string> ClusterId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -63,6 +165,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
     {
         public readonly int BackupId;
         public readonly string ClusterId;
+        /// <summary>
+        /// Backup download address.
+        /// </summary>
         public readonly string DownloadUrl;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.

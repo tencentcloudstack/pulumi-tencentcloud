@@ -6,6 +6,28 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of rum taw area
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.rum.getTawArea({
+ *     areaIds: [1],
+ *     areaKeys: ["ap-guangzhou"],
+ *     areaStatuses: [1],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeTawAreas](https://www.tencentcloud.com/document/api/1131/45303)
+ */
 export function getTawArea(args?: GetTawAreaArgs, opts?: pulumi.InvokeOptions): Promise<GetTawAreaResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -21,9 +43,21 @@ export function getTawArea(args?: GetTawAreaArgs, opts?: pulumi.InvokeOptions): 
  * A collection of arguments for invoking getTawArea.
  */
 export interface GetTawAreaArgs {
+    /**
+     * Area id.
+     */
     areaIds?: number[];
+    /**
+     * Area key.
+     */
     areaKeys?: string[];
+    /**
+     * Area status `1`:valid; `2`:invalid.
+     */
     areaStatuses?: number[];
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -33,6 +67,9 @@ export interface GetTawAreaArgs {
 export interface GetTawAreaResult {
     readonly areaIds?: number[];
     readonly areaKeys?: string[];
+    /**
+     * Area list.
+     */
     readonly areaSets: outputs.Rum.GetTawAreaAreaSet[];
     readonly areaStatuses?: number[];
     /**
@@ -41,6 +78,28 @@ export interface GetTawAreaResult {
     readonly id: string;
     readonly resultOutputFile?: string;
 }
+/**
+ * Use this data source to query detailed information of rum taw area
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.rum.getTawArea({
+ *     areaIds: [1],
+ *     areaKeys: ["ap-guangzhou"],
+ *     areaStatuses: [1],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeTawAreas](https://www.tencentcloud.com/document/api/1131/45303)
+ */
 export function getTawAreaOutput(args?: GetTawAreaOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTawAreaResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -56,8 +115,20 @@ export function getTawAreaOutput(args?: GetTawAreaOutputArgs, opts?: pulumi.Invo
  * A collection of arguments for invoking getTawArea.
  */
 export interface GetTawAreaOutputArgs {
+    /**
+     * Area id.
+     */
     areaIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
+     * Area key.
+     */
     areaKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Area status `1`:valid; `2`:invalid.
+     */
     areaStatuses?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

@@ -4,6 +4,80 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a vpc classic link attachment
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cvm",
+ * });
+ * const image = tencentcloud.images.getInstance({
+ *     imageTypes: ["PUBLIC_IMAGE"],
+ *     imageNameRegex: "Final",
+ * });
+ * const instanceTypes = zones.then(zones => tencentcloud.instance.getTypes({
+ *     filters: [
+ *         {
+ *             name: "zone",
+ *             values: [zones.zones?.[0]?.name],
+ *         },
+ *         {
+ *             name: "instance-family",
+ *             values: ["S5"],
+ *         },
+ *     ],
+ *     cpuCoreCount: 2,
+ *     excludeSoldOut: true,
+ * }));
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "subnet-example",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const example = new tencentcloud.instance.Instance("example", {
+ *     instanceName: "tf-example",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     imageId: image.then(image => image.images?.[0]?.imageId),
+ *     instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+ *     systemDiskType: "CLOUD_PREMIUM",
+ *     disableSecurityService: true,
+ *     disableMonitorService: true,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ * });
+ * const exampleClassicLinkAttachment = new tencentcloud.vpc.ClassicLinkAttachment("example", {
+ *     vpcId: vpc.id,
+ *     instanceIds: example.id,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [AttachClassicLinkVpc](https://www.tencentcloud.com/document/api/215/15779)
+ * * Read: [DescribeClassicLinkInstances](https://www.tencentcloud.com/document/api/215/15776)
+ * * Delete: [DetachClassicLinkVpc](https://www.tencentcloud.com/document/api/215/15777)
+ *
+ * ## Import
+ *
+ * vpc classic link attachment can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Vpc/classicLinkAttachment:ClassicLinkAttachment example classic_link_attachment_id
+ * ```
+ */
 export class ClassicLinkAttachment extends pulumi.CustomResource {
     /**
      * Get an existing ClassicLinkAttachment resource's state with the given name, ID, and optional extra

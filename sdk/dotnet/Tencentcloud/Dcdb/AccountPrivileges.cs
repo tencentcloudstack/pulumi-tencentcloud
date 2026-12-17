@@ -11,14 +11,83 @@ using Pulumi;
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dcdb
 {
     /// <summary>
-    /// Provides a resource to create a dcdb AccountPrivileges
+    /// Provides a resource to create a dcdb account privileges
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Dcdb.AccountPrivileges("example", new()
+    ///     {
+    ///         InstanceId = "tdsqlshard-xxxxxxxx",
+    ///         Account = new Tencentcloud.Dcdb.Inputs.AccountPrivilegesAccountArgs
+    ///         {
+    ///             User = "tf_test",
+    ///             Host = "127.0.0.1",
+    ///         },
+    ///         GlobalPrivileges = new[]
+    ///         {
+    ///             "SHOW DATABASES",
+    ///             "SHOW VIEW",
+    ///         },
+    ///         DatabasePrivileges = new Tencentcloud.Dcdb.Inputs.AccountPrivilegesDatabasePrivilegesArgs
+    ///         {
+    ///             Privileges = new[]
+    ///             {
+    ///                 "SELECT",
+    ///                 "INSERT",
+    ///                 "UPDATE",
+    ///                 "DELETE",
+    ///                 "CREATE",
+    ///             },
+    ///             Database = "tf_test_db",
+    ///         },
+    ///         TablePrivileges = new Tencentcloud.Dcdb.Inputs.AccountPrivilegesTablePrivilegesArgs
+    ///         {
+    ///             Database = "tf_test_db",
+    ///             Table = "tf_test_table",
+    ///             Privileges = new[]
+    ///             {
+    ///                 "SELECT",
+    ///                 "INSERT",
+    ///                 "UPDATE",
+    ///                 "DELETE",
+    ///                 "CREATE",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+    ///   - [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/1042/52376)
+    /// * Read:
+    ///   - [DescribeAccountPrivileges](https://www.tencentcloud.com/document/api/1042/34447)
+    ///   - [DescribeDatabaseObjects](https://www.tencentcloud.com/document/api/1042/34440)
+    ///   - [DescribeDatabaseTable](https://www.tencentcloud.com/document/api/1042/34439)
+    ///   - [DescribeDatabases](https://www.tencentcloud.com/document/api/1042/34438)
+    /// * Update:
+    ///   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+    ///   - [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/1042/52376)
     /// 
     /// ## Import
     /// 
     /// dcdb AccountPrivileges can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import tencentcloud:Dcdb/accountPrivileges:AccountPrivileges account_privileges instanceId#userName#host#dbName#tabName#viewName#colName
+    /// $ pulumi import tencentcloud:Dcdb/accountPrivileges:AccountPrivileges example instanceId#userName#host#dbName#tabName#viewName#colName
     /// ```
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Dcdb/accountPrivileges:AccountPrivileges")]

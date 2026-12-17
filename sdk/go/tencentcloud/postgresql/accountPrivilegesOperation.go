@@ -12,6 +12,57 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to modify the privileges of a PostgreSQL account (one-time operation)
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/postgresql"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := postgresql.NewAccountPrivilegesOperation(ctx, "example", &postgresql.AccountPrivilegesOperationArgs{
+//				DbInstanceId: pulumi.String("postgres-4wdeb0zv"),
+//				UserName:     pulumi.String("tf_example"),
+//				ModifyPrivilegeSets: postgresql.AccountPrivilegesOperationModifyPrivilegeSetArray{
+//					&postgresql.AccountPrivilegesOperationModifyPrivilegeSetArgs{
+//						ModifyType: pulumi.String("grantObject"),
+//						DatabasePrivilege: &postgresql.AccountPrivilegesOperationModifyPrivilegeSetDatabasePrivilegeArgs{
+//							Object: &postgresql.AccountPrivilegesOperationModifyPrivilegeSetDatabasePrivilegeObjectArgs{
+//								ObjectType:   pulumi.String("table"),
+//								ObjectName:   pulumi.String("tf_table"),
+//								DatabaseName: pulumi.String("tf_db"),
+//								SchemaName:   pulumi.String("public"),
+//							},
+//							PrivilegeSets: pulumi.StringArray{
+//								pulumi.String("SELECT"),
+//								pulumi.String("INSERT"),
+//							},
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/409/78816)
 type AccountPrivilegesOperation struct {
 	pulumi.CustomResourceState
 

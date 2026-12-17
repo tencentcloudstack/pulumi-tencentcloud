@@ -15,7 +15,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver.Outputs
     public sealed class GetDescHaLogSwitchLogResult
     {
         /// <summary>
-        /// Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+        /// End time (yyyy-MM-dd HH:mm:ss).
         /// </summary>
         public readonly string EndTime;
         /// <summary>
@@ -27,11 +27,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver.Outputs
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+        /// Start time (yyyy-MM-dd HH:mm:ss).
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+        /// Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
         /// </summary>
         public readonly int SwitchType;
 

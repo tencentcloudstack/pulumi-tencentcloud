@@ -139,6 +139,25 @@ def get_application_config(application_id: Optional[_builtins.str] = None,
     """
     Use this data source to query detailed information of tsf application_config
 
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    application_config = tencentcloud.tsf.get_application_config(application_id="app-123456",
+        config_id="config-123456",
+        config_id_lists=["config-123456"],
+        config_name="test-config",
+        config_version="1.0")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeConfigs](https://www.tencentcloud.com/search/?wd=DescribeConfigs&type=document&lang=en)
+
 
     :param _builtins.str application_id: Application ID, query all when not provided.
     :param _builtins.str config_id: Configuration ID, query all with higher priority when not provided.
@@ -175,6 +194,25 @@ def get_application_config_output(application_id: pulumi.Input[Optional[Optional
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApplicationConfigResult]:
     """
     Use this data source to query detailed information of tsf application_config
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    application_config = tencentcloud.tsf.get_application_config(application_id="app-123456",
+        config_id="config-123456",
+        config_id_lists=["config-123456"],
+        config_name="test-config",
+        config_version="1.0")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeConfigs](https://www.tencentcloud.com/search/?wd=DescribeConfigs&type=document&lang=en)
 
 
     :param _builtins.str application_id: Application ID, query all when not provided.

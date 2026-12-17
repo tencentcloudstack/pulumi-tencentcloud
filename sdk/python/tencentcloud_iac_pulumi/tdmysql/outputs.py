@@ -3,6 +3,7 @@
 
 import builtins as _builtins
 import sys
+from collections.abc import Sequence
 from typing import Any, Optional
 
 import pulumi
@@ -14,10 +15,119 @@ else:
     pass
 
 __all__ = [
+    'CloneInstanceResourceTag',
+    'CloneInstanceTimeouts',
     'DbInstanceAutoScaleConfig',
     'DbInstanceInitParam',
     'DbInstanceResourceTag',
+    'DbsBackupPolicyConfigBackupPolicy',
+    'DbsBackupTimeouts',
+    'GetDbEnginesItemResult',
+    'GetSaleInfoRegionListResult',
+    'GetSaleInfoRegionListZoneGroupResult',
+    'GetSaleInfoRegionListZoneListResult',
+    'GetSpecsHybridNodeSpecResult',
+    'GetSpecsServerlessCcuSpecResult',
+    'GetSpecsServerlessNodeNumSpecResult',
+    'StandbyDbInstanceResourceTag',
+    'StandbyDbInstanceTimeouts',
+    'UserPrivilegeConfigDatabasePrivilege',
+    'UserPrivilegeConfigTablePrivilege',
+    'UserTimeouts',
 ]
+
+@pulumi.output_type
+class CloneInstanceResourceTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CloneInstanceResourceTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CloneInstanceResourceTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CloneInstanceResourceTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: Optional[_builtins.str] = None,
+                 tag_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> Optional[_builtins.str]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> Optional[_builtins.str]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class CloneInstanceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+        :param _builtins.str update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+        """
+        return pulumi.get(self, "update")
+
 
 @pulumi.output_type
 class DbInstanceAutoScaleConfig(dict):
@@ -143,5 +253,921 @@ class DbInstanceResourceTag(dict):
         Tag value.
         """
         return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class DbsBackupPolicyConfigBackupPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backupEndTime":
+            suggest = "backup_end_time"
+        elif key == "backupMethod":
+            suggest = "backup_method"
+        elif key == "backupStartTime":
+            suggest = "backup_start_time"
+        elif key == "enableFull":
+            suggest = "enable_full"
+        elif key == "enableLog":
+            suggest = "enable_log"
+        elif key == "fullRetentionPeriod":
+            suggest = "full_retention_period"
+        elif key == "logRetentionPeriod":
+            suggest = "log_retention_period"
+        elif key == "periodTime":
+            suggest = "period_time"
+        elif key == "storageType":
+            suggest = "storage_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DbsBackupPolicyConfigBackupPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DbsBackupPolicyConfigBackupPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DbsBackupPolicyConfigBackupPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 backup_end_time: Optional[_builtins.str] = None,
+                 backup_method: Optional[_builtins.str] = None,
+                 backup_start_time: Optional[_builtins.str] = None,
+                 enable_full: Optional[_builtins.int] = None,
+                 enable_log: Optional[_builtins.int] = None,
+                 full_retention_period: Optional[_builtins.int] = None,
+                 log_retention_period: Optional[_builtins.int] = None,
+                 period_time: Optional[_builtins.str] = None,
+                 storage_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str backup_end_time: Backup end time.
+        :param _builtins.str backup_method: Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+        :param _builtins.str backup_start_time: Backup start time.
+        :param _builtins.int enable_full: Whether to enable full backup.
+        :param _builtins.int enable_log: Whether to enable log backup.
+        :param _builtins.int full_retention_period: Full backup retention period. Currently can only be set to 7 days.
+        :param _builtins.int log_retention_period: Log retention days. Currently can only be set to 7 days.
+        :param _builtins.str period_time: Days of the week to perform backup.
+        :param _builtins.str storage_type: Storage type. Valid values: `COS`, `SNAPSHOT`.
+        """
+        if backup_end_time is not None:
+            pulumi.set(__self__, "backup_end_time", backup_end_time)
+        if backup_method is not None:
+            pulumi.set(__self__, "backup_method", backup_method)
+        if backup_start_time is not None:
+            pulumi.set(__self__, "backup_start_time", backup_start_time)
+        if enable_full is not None:
+            pulumi.set(__self__, "enable_full", enable_full)
+        if enable_log is not None:
+            pulumi.set(__self__, "enable_log", enable_log)
+        if full_retention_period is not None:
+            pulumi.set(__self__, "full_retention_period", full_retention_period)
+        if log_retention_period is not None:
+            pulumi.set(__self__, "log_retention_period", log_retention_period)
+        if period_time is not None:
+            pulumi.set(__self__, "period_time", period_time)
+        if storage_type is not None:
+            pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter(name="backupEndTime")
+    def backup_end_time(self) -> Optional[_builtins.str]:
+        """
+        Backup end time.
+        """
+        return pulumi.get(self, "backup_end_time")
+
+    @_builtins.property
+    @pulumi.getter(name="backupMethod")
+    def backup_method(self) -> Optional[_builtins.str]:
+        """
+        Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+        """
+        return pulumi.get(self, "backup_method")
+
+    @_builtins.property
+    @pulumi.getter(name="backupStartTime")
+    def backup_start_time(self) -> Optional[_builtins.str]:
+        """
+        Backup start time.
+        """
+        return pulumi.get(self, "backup_start_time")
+
+    @_builtins.property
+    @pulumi.getter(name="enableFull")
+    def enable_full(self) -> Optional[_builtins.int]:
+        """
+        Whether to enable full backup.
+        """
+        return pulumi.get(self, "enable_full")
+
+    @_builtins.property
+    @pulumi.getter(name="enableLog")
+    def enable_log(self) -> Optional[_builtins.int]:
+        """
+        Whether to enable log backup.
+        """
+        return pulumi.get(self, "enable_log")
+
+    @_builtins.property
+    @pulumi.getter(name="fullRetentionPeriod")
+    def full_retention_period(self) -> Optional[_builtins.int]:
+        """
+        Full backup retention period. Currently can only be set to 7 days.
+        """
+        return pulumi.get(self, "full_retention_period")
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionPeriod")
+    def log_retention_period(self) -> Optional[_builtins.int]:
+        """
+        Log retention days. Currently can only be set to 7 days.
+        """
+        return pulumi.get(self, "log_retention_period")
+
+    @_builtins.property
+    @pulumi.getter(name="periodTime")
+    def period_time(self) -> Optional[_builtins.str]:
+        """
+        Days of the week to perform backup.
+        """
+        return pulumi.get(self, "period_time")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> Optional[_builtins.str]:
+        """
+        Storage type. Valid values: `COS`, `SNAPSHOT`.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class DbsBackupTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+        """
+        return pulumi.get(self, "create")
+
+
+@pulumi.output_type
+class StandbyDbInstanceResourceTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StandbyDbInstanceResourceTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StandbyDbInstanceResourceTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StandbyDbInstanceResourceTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: Optional[_builtins.str] = None,
+                 tag_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> Optional[_builtins.str]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> Optional[_builtins.str]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class StandbyDbInstanceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        :param _builtins.str update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class UserPrivilegeConfigDatabasePrivilege(dict):
+    def __init__(__self__, *,
+                 database: _builtins.str,
+                 privileges: Sequence[_builtins.str]):
+        """
+        :param _builtins.str database: Database name.
+        :param Sequence[_builtins.str] privileges: Privilege list.
+        """
+        pulumi.set(__self__, "database", database)
+        pulumi.set(__self__, "privileges", privileges)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> _builtins.str:
+        """
+        Database name.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def privileges(self) -> Sequence[_builtins.str]:
+        """
+        Privilege list.
+        """
+        return pulumi.get(self, "privileges")
+
+
+@pulumi.output_type
+class UserPrivilegeConfigTablePrivilege(dict):
+    def __init__(__self__, *,
+                 database: _builtins.str,
+                 privileges: Sequence[_builtins.str],
+                 table: _builtins.str):
+        """
+        :param _builtins.str database: Database name.
+        :param Sequence[_builtins.str] privileges: Privilege list.
+        :param _builtins.str table: Table name.
+        """
+        pulumi.set(__self__, "database", database)
+        pulumi.set(__self__, "privileges", privileges)
+        pulumi.set(__self__, "table", table)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> _builtins.str:
+        """
+        Database name.
+        """
+        return pulumi.get(self, "database")
+
+    @_builtins.property
+    @pulumi.getter
+    def privileges(self) -> Sequence[_builtins.str]:
+        """
+        Privilege list.
+        """
+        return pulumi.get(self, "privileges")
+
+    @_builtins.property
+    @pulumi.getter
+    def table(self) -> _builtins.str:
+        """
+        Table name.
+        """
+        return pulumi.get(self, "table")
+
+
+@pulumi.output_type
+class UserTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+        :param _builtins.str update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class GetDbEnginesItemResult(dict):
+    def __init__(__self__, *,
+                 description: _builtins.str,
+                 is_support_param_template: _builtins.bool,
+                 is_support_password_complexity: _builtins.bool,
+                 is_support_serverless: _builtins.bool,
+                 is_support_tde: _builtins.bool,
+                 name: _builtins.str,
+                 new: _builtins.bool,
+                 sql_modes: Sequence[_builtins.str],
+                 type: _builtins.str,
+                 version: _builtins.str):
+        """
+        :param _builtins.str description: Engine description.
+        :param _builtins.bool is_support_param_template: Whether the parameter template is supported.
+        :param _builtins.bool is_support_password_complexity: Whether password complexity is supported.
+        :param _builtins.bool is_support_serverless: Whether the Serverless mode is supported.
+        :param _builtins.bool is_support_tde: Whether transparent encryption (TDE) is supported.
+        :param _builtins.str name: Engine name. Note: this field may return null, indicating that no valid values can be obtained.
+        :param _builtins.bool new: Whether it is the latest version. Note: this field may return null, indicating that no valid values can be obtained.
+        :param Sequence[_builtins.str] sql_modes: Supported compatibility modes, separated by ,.
+        :param _builtins.str type: Engine type. Note: this field may return null, indicating that no valid values can be obtained.
+        :param _builtins.str version: Engine version. Note: this field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "is_support_param_template", is_support_param_template)
+        pulumi.set(__self__, "is_support_password_complexity", is_support_password_complexity)
+        pulumi.set(__self__, "is_support_serverless", is_support_serverless)
+        pulumi.set(__self__, "is_support_tde", is_support_tde)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "new", new)
+        pulumi.set(__self__, "sql_modes", sql_modes)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Engine description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="isSupportParamTemplate")
+    def is_support_param_template(self) -> _builtins.bool:
+        """
+        Whether the parameter template is supported.
+        """
+        return pulumi.get(self, "is_support_param_template")
+
+    @_builtins.property
+    @pulumi.getter(name="isSupportPasswordComplexity")
+    def is_support_password_complexity(self) -> _builtins.bool:
+        """
+        Whether password complexity is supported.
+        """
+        return pulumi.get(self, "is_support_password_complexity")
+
+    @_builtins.property
+    @pulumi.getter(name="isSupportServerless")
+    def is_support_serverless(self) -> _builtins.bool:
+        """
+        Whether the Serverless mode is supported.
+        """
+        return pulumi.get(self, "is_support_serverless")
+
+    @_builtins.property
+    @pulumi.getter(name="isSupportTde")
+    def is_support_tde(self) -> _builtins.bool:
+        """
+        Whether transparent encryption (TDE) is supported.
+        """
+        return pulumi.get(self, "is_support_tde")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Engine name. Note: this field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def new(self) -> _builtins.bool:
+        """
+        Whether it is the latest version. Note: this field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "new")
+
+    @_builtins.property
+    @pulumi.getter(name="sqlModes")
+    def sql_modes(self) -> Sequence[_builtins.str]:
+        """
+        Supported compatibility modes, separated by ,.
+        """
+        return pulumi.get(self, "sql_modes")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Engine type. Note: this field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        Engine version. Note: this field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetSaleInfoRegionListResult(dict):
+    def __init__(__self__, *,
+                 available_zone_num: _builtins.int,
+                 enable: _builtins.int,
+                 is_support_serverless: _builtins.bool,
+                 is_supported_log_replica: _builtins.bool,
+                 region: _builtins.str,
+                 region_name: _builtins.str,
+                 zone_groups: Sequence['outputs.GetSaleInfoRegionListZoneGroupResult'],
+                 zone_lists: Sequence['outputs.GetSaleInfoRegionListZoneListResult']):
+        """
+        :param _builtins.int available_zone_num: Number of optional multi-availability zones. Note: this field may return null, indicating that no valid value is obtained.
+        :param _builtins.int enable: Whether for sale. 1: for sale; 0: not for sale.
+        :param _builtins.bool is_support_serverless: Whether serverless is supported.
+        :param _builtins.bool is_supported_log_replica: Whether log replica is allowed. Note: this field may return null, indicating that no valid value is obtained.
+        :param _builtins.str region: Region string in English.
+        :param _builtins.str region_name: Region string in Chinese.
+        :param Sequence['GetSaleInfoRegionListZoneGroupArgs'] zone_groups: Zone group combinations.
+        :param Sequence['GetSaleInfoRegionListZoneListArgs'] zone_lists: Sale zone list.
+        """
+        pulumi.set(__self__, "available_zone_num", available_zone_num)
+        pulumi.set(__self__, "enable", enable)
+        pulumi.set(__self__, "is_support_serverless", is_support_serverless)
+        pulumi.set(__self__, "is_supported_log_replica", is_supported_log_replica)
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "region_name", region_name)
+        pulumi.set(__self__, "zone_groups", zone_groups)
+        pulumi.set(__self__, "zone_lists", zone_lists)
+
+    @_builtins.property
+    @pulumi.getter(name="availableZoneNum")
+    def available_zone_num(self) -> _builtins.int:
+        """
+        Number of optional multi-availability zones. Note: this field may return null, indicating that no valid value is obtained.
+        """
+        return pulumi.get(self, "available_zone_num")
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> _builtins.int:
+        """
+        Whether for sale. 1: for sale; 0: not for sale.
+        """
+        return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="isSupportServerless")
+    def is_support_serverless(self) -> _builtins.bool:
+        """
+        Whether serverless is supported.
+        """
+        return pulumi.get(self, "is_support_serverless")
+
+    @_builtins.property
+    @pulumi.getter(name="isSupportedLogReplica")
+    def is_supported_log_replica(self) -> _builtins.bool:
+        """
+        Whether log replica is allowed. Note: this field may return null, indicating that no valid value is obtained.
+        """
+        return pulumi.get(self, "is_supported_log_replica")
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        Region string in English.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="regionName")
+    def region_name(self) -> _builtins.str:
+        """
+        Region string in Chinese.
+        """
+        return pulumi.get(self, "region_name")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneGroups")
+    def zone_groups(self) -> Sequence['outputs.GetSaleInfoRegionListZoneGroupResult']:
+        """
+        Zone group combinations.
+        """
+        return pulumi.get(self, "zone_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneLists")
+    def zone_lists(self) -> Sequence['outputs.GetSaleInfoRegionListZoneListResult']:
+        """
+        Sale zone list.
+        """
+        return pulumi.get(self, "zone_lists")
+
+
+@pulumi.output_type
+class GetSaleInfoRegionListZoneGroupResult(dict):
+    def __init__(__self__, *,
+                 available_disk_types: Sequence[_builtins.str],
+                 is_support_serverless: _builtins.bool,
+                 support_types: Sequence[_builtins.str],
+                 zone_num: _builtins.int,
+                 zones: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] available_disk_types: Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+        :param _builtins.bool is_support_serverless: Whether serverless is supported.
+        :param Sequence[_builtins.str] support_types: Whether it is an exclusive zone.
+        :param _builtins.int zone_num: Number of zones.
+        :param Sequence[_builtins.str] zones: Zone combination.
+        """
+        pulumi.set(__self__, "available_disk_types", available_disk_types)
+        pulumi.set(__self__, "is_support_serverless", is_support_serverless)
+        pulumi.set(__self__, "support_types", support_types)
+        pulumi.set(__self__, "zone_num", zone_num)
+        pulumi.set(__self__, "zones", zones)
+
+    @_builtins.property
+    @pulumi.getter(name="availableDiskTypes")
+    def available_disk_types(self) -> Sequence[_builtins.str]:
+        """
+        Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+        """
+        return pulumi.get(self, "available_disk_types")
+
+    @_builtins.property
+    @pulumi.getter(name="isSupportServerless")
+    def is_support_serverless(self) -> _builtins.bool:
+        """
+        Whether serverless is supported.
+        """
+        return pulumi.get(self, "is_support_serverless")
+
+    @_builtins.property
+    @pulumi.getter(name="supportTypes")
+    def support_types(self) -> Sequence[_builtins.str]:
+        """
+        Whether it is an exclusive zone.
+        """
+        return pulumi.get(self, "support_types")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneNum")
+    def zone_num(self) -> _builtins.int:
+        """
+        Number of zones.
+        """
+        return pulumi.get(self, "zone_num")
+
+    @_builtins.property
+    @pulumi.getter
+    def zones(self) -> Sequence[_builtins.str]:
+        """
+        Zone combination.
+        """
+        return pulumi.get(self, "zones")
+
+
+@pulumi.output_type
+class GetSaleInfoRegionListZoneListResult(dict):
+    def __init__(__self__, *,
+                 available_disk_types: Sequence[_builtins.str],
+                 enable: _builtins.int,
+                 is_default_master: _builtins.int,
+                 is_support_serverless: _builtins.bool,
+                 support_types: Sequence[_builtins.str],
+                 zone: _builtins.str,
+                 zone_name: _builtins.str):
+        """
+        :param Sequence[_builtins.str] available_disk_types: Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+        :param _builtins.int enable: Whether for sale. 1: for sale; 0: not for sale.
+        :param _builtins.int is_default_master: Whether it is the default primary zone. 0: no; 1: yes. Note: this field may return null, indicating that no valid value is obtained.
+        :param _builtins.bool is_support_serverless: Whether serverless is supported.
+        :param Sequence[_builtins.str] support_types: Whether it is an exclusive zone.
+        :param _builtins.str zone: Zone string in English.
+        :param _builtins.str zone_name: Zone string in Chinese.
+        """
+        pulumi.set(__self__, "available_disk_types", available_disk_types)
+        pulumi.set(__self__, "enable", enable)
+        pulumi.set(__self__, "is_default_master", is_default_master)
+        pulumi.set(__self__, "is_support_serverless", is_support_serverless)
+        pulumi.set(__self__, "support_types", support_types)
+        pulumi.set(__self__, "zone", zone)
+        pulumi.set(__self__, "zone_name", zone_name)
+
+    @_builtins.property
+    @pulumi.getter(name="availableDiskTypes")
+    def available_disk_types(self) -> Sequence[_builtins.str]:
+        """
+        Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+        """
+        return pulumi.get(self, "available_disk_types")
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> _builtins.int:
+        """
+        Whether for sale. 1: for sale; 0: not for sale.
+        """
+        return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="isDefaultMaster")
+    def is_default_master(self) -> _builtins.int:
+        """
+        Whether it is the default primary zone. 0: no; 1: yes. Note: this field may return null, indicating that no valid value is obtained.
+        """
+        return pulumi.get(self, "is_default_master")
+
+    @_builtins.property
+    @pulumi.getter(name="isSupportServerless")
+    def is_support_serverless(self) -> _builtins.bool:
+        """
+        Whether serverless is supported.
+        """
+        return pulumi.get(self, "is_support_serverless")
+
+    @_builtins.property
+    @pulumi.getter(name="supportTypes")
+    def support_types(self) -> Sequence[_builtins.str]:
+        """
+        Whether it is an exclusive zone.
+        """
+        return pulumi.get(self, "support_types")
+
+    @_builtins.property
+    @pulumi.getter
+    def zone(self) -> _builtins.str:
+        """
+        Zone string in English.
+        """
+        return pulumi.get(self, "zone")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneName")
+    def zone_name(self) -> _builtins.str:
+        """
+        Zone string in Chinese.
+        """
+        return pulumi.get(self, "zone_name")
+
+
+@pulumi.output_type
+class GetSpecsHybridNodeSpecResult(dict):
+    def __init__(__self__, *,
+                 disk_type_category: _builtins.str,
+                 instance_modes: Sequence[_builtins.str],
+                 spec_code: _builtins.str,
+                 storage_node_cpu: _builtins.int,
+                 storage_node_default_disk: _builtins.int,
+                 storage_node_max_disk: _builtins.int,
+                 storage_node_max_num: _builtins.int,
+                 storage_node_mem: _builtins.int,
+                 storage_node_min_disk: _builtins.int,
+                 storage_node_min_num: _builtins.int,
+                 storage_type: _builtins.str):
+        """
+        :param _builtins.str disk_type_category: Disk type category: CLOUD_DISK for cloud disk, LOCAL_DISK for local disk.
+        :param Sequence[_builtins.str] instance_modes: List of billing modes supported by the spec.
+        :param _builtins.str spec_code: Spec code.
+        :param _builtins.int storage_node_cpu: Number of CPU cores of the storage node.
+        :param _builtins.int storage_node_default_disk: Default disk size of the storage node, used for frontend display.
+        :param _builtins.int storage_node_max_disk: Upper limit of the storage node disk size.
+        :param _builtins.int storage_node_max_num: Maximum number of storage nodes.
+        :param _builtins.int storage_node_mem: Memory size of the storage node.
+        :param _builtins.int storage_node_min_disk: Lower limit of the storage node disk size.
+        :param _builtins.int storage_node_min_num: Minimum number of storage nodes.
+        :param _builtins.str storage_type: Disk type, CLOUD_HSSD enhanced SSD, CLOUD_TCS local SSD disk.
+        """
+        pulumi.set(__self__, "disk_type_category", disk_type_category)
+        pulumi.set(__self__, "instance_modes", instance_modes)
+        pulumi.set(__self__, "spec_code", spec_code)
+        pulumi.set(__self__, "storage_node_cpu", storage_node_cpu)
+        pulumi.set(__self__, "storage_node_default_disk", storage_node_default_disk)
+        pulumi.set(__self__, "storage_node_max_disk", storage_node_max_disk)
+        pulumi.set(__self__, "storage_node_max_num", storage_node_max_num)
+        pulumi.set(__self__, "storage_node_mem", storage_node_mem)
+        pulumi.set(__self__, "storage_node_min_disk", storage_node_min_disk)
+        pulumi.set(__self__, "storage_node_min_num", storage_node_min_num)
+        pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter(name="diskTypeCategory")
+    def disk_type_category(self) -> _builtins.str:
+        """
+        Disk type category: CLOUD_DISK for cloud disk, LOCAL_DISK for local disk.
+        """
+        return pulumi.get(self, "disk_type_category")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceModes")
+    def instance_modes(self) -> Sequence[_builtins.str]:
+        """
+        List of billing modes supported by the spec.
+        """
+        return pulumi.get(self, "instance_modes")
+
+    @_builtins.property
+    @pulumi.getter(name="specCode")
+    def spec_code(self) -> _builtins.str:
+        """
+        Spec code.
+        """
+        return pulumi.get(self, "spec_code")
+
+    @_builtins.property
+    @pulumi.getter(name="storageNodeCpu")
+    def storage_node_cpu(self) -> _builtins.int:
+        """
+        Number of CPU cores of the storage node.
+        """
+        return pulumi.get(self, "storage_node_cpu")
+
+    @_builtins.property
+    @pulumi.getter(name="storageNodeDefaultDisk")
+    def storage_node_default_disk(self) -> _builtins.int:
+        """
+        Default disk size of the storage node, used for frontend display.
+        """
+        return pulumi.get(self, "storage_node_default_disk")
+
+    @_builtins.property
+    @pulumi.getter(name="storageNodeMaxDisk")
+    def storage_node_max_disk(self) -> _builtins.int:
+        """
+        Upper limit of the storage node disk size.
+        """
+        return pulumi.get(self, "storage_node_max_disk")
+
+    @_builtins.property
+    @pulumi.getter(name="storageNodeMaxNum")
+    def storage_node_max_num(self) -> _builtins.int:
+        """
+        Maximum number of storage nodes.
+        """
+        return pulumi.get(self, "storage_node_max_num")
+
+    @_builtins.property
+    @pulumi.getter(name="storageNodeMem")
+    def storage_node_mem(self) -> _builtins.int:
+        """
+        Memory size of the storage node.
+        """
+        return pulumi.get(self, "storage_node_mem")
+
+    @_builtins.property
+    @pulumi.getter(name="storageNodeMinDisk")
+    def storage_node_min_disk(self) -> _builtins.int:
+        """
+        Lower limit of the storage node disk size.
+        """
+        return pulumi.get(self, "storage_node_min_disk")
+
+    @_builtins.property
+    @pulumi.getter(name="storageNodeMinNum")
+    def storage_node_min_num(self) -> _builtins.int:
+        """
+        Minimum number of storage nodes.
+        """
+        return pulumi.get(self, "storage_node_min_num")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.str:
+        """
+        Disk type, CLOUD_HSSD enhanced SSD, CLOUD_TCS local SSD disk.
+        """
+        return pulumi.get(self, "storage_type")
+
+
+@pulumi.output_type
+class GetSpecsServerlessCcuSpecResult(dict):
+    def __init__(__self__, *,
+                 max_ccus: Sequence[_builtins.float],
+                 min_ccu: _builtins.float):
+        """
+        :param Sequence[_builtins.float] max_ccus: Range of maximum CCU values.
+        :param _builtins.float min_ccu: Minimum CCU value.
+        """
+        pulumi.set(__self__, "max_ccus", max_ccus)
+        pulumi.set(__self__, "min_ccu", min_ccu)
+
+    @_builtins.property
+    @pulumi.getter(name="maxCcus")
+    def max_ccus(self) -> Sequence[_builtins.float]:
+        """
+        Range of maximum CCU values.
+        """
+        return pulumi.get(self, "max_ccus")
+
+    @_builtins.property
+    @pulumi.getter(name="minCcu")
+    def min_ccu(self) -> _builtins.float:
+        """
+        Minimum CCU value.
+        """
+        return pulumi.get(self, "min_ccu")
+
+
+@pulumi.output_type
+class GetSpecsServerlessNodeNumSpecResult(dict):
+    def __init__(__self__, *,
+                 max_node_num: _builtins.int,
+                 min_node_num: _builtins.int):
+        """
+        :param _builtins.int max_node_num: Maximum number of nodes.
+        :param _builtins.int min_node_num: Minimum number of nodes.
+        """
+        pulumi.set(__self__, "max_node_num", max_node_num)
+        pulumi.set(__self__, "min_node_num", min_node_num)
+
+    @_builtins.property
+    @pulumi.getter(name="maxNodeNum")
+    def max_node_num(self) -> _builtins.int:
+        """
+        Maximum number of nodes.
+        """
+        return pulumi.get(self, "max_node_num")
+
+    @_builtins.property
+    @pulumi.getter(name="minNodeNum")
+    def min_node_num(self) -> _builtins.int:
+        """
+        Minimum number of nodes.
+        """
+        return pulumi.get(self, "min_node_num")
 
 

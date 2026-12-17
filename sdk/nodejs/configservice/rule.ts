@@ -6,6 +6,83 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a Config rule.
+ *
+ * ## Example Usage
+ *
+ * ### System preset rule with scheduled trigger
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.configservice.Rule("example", {
+ *     identifier: "cam-user-group-bound",
+ *     identifierType: "SYSTEM",
+ *     ruleName: "CAM访问管理子用户必须关联用户组",
+ *     resourceTypes: ["QCS::CAM::User"],
+ *     riskLevel: 3,
+ *     description: "帐号访问管理中用户至少关联一个用户组，则符合规则。",
+ *     triggerTypes: [{
+ *         messageType: "ScheduledNotification",
+ *         maximumExecutionFrequency: "TwentyFour_Hours",
+ *     }],
+ *     status: "ACTIVE",
+ * });
+ * ```
+ *
+ * ### Rule with input parameters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const exampleWithParams = new tencentcloud.configservice.Rule("example_with_params", {
+ *     identifier: "cam-user-mfa-check",
+ *     identifierType: "SYSTEM",
+ *     ruleName: "CAM子用户开启MFA",
+ *     resourceTypes: ["QCS::CAM::User"],
+ *     riskLevel: 2,
+ *     triggerTypes: [{
+ *         messageType: "ScheduledNotification",
+ *         maximumExecutionFrequency: "TwentyFour_Hours",
+ *     }],
+ *     inputParameters: [{
+ *         parameterKey: "maxMemorySize",
+ *         type: "Require",
+ *         value: "512",
+ *     }],
+ *     status: "ACTIVE",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [AddConfigRule](https://www.tencentcloud.com/document/api/1164/84976)
+ *   - [CloseConfigRule](https://www.tencentcloud.com/document/api/1164/84974)
+ *   - [OpenConfigRule](https://www.tencentcloud.com/document/api/1164/84960)
+ * * Read: [DescribeConfigRule](https://www.tencentcloud.com/document/api/1164/84968)
+ * * Update:
+ *   - [CloseConfigRule](https://www.tencentcloud.com/document/api/1164/84974)
+ *   - [OpenConfigRule](https://www.tencentcloud.com/document/api/1164/84960)
+ *   - [UpdateConfigRule](https://www.tencentcloud.com/document/api/1164/84955)
+ * * Delete:
+ *   - [CloseConfigRule](https://www.tencentcloud.com/document/api/1164/84974)
+ *   - [DeleteConfigRule](https://www.tencentcloud.com/document/api/1164/84971)
+ *   - [OpenConfigRule](https://www.tencentcloud.com/document/api/1164/84960)
+ *
+ * ## Import
+ *
+ * Config rule can be imported using the ruleId, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Config/rule:Rule example cr-3xhsd76j603v0a8ma0i73
+ * ```
+ */
 export class Rule extends pulumi.CustomResource {
     /**
      * Get an existing Rule resource's state with the given name, ID, and optional extra

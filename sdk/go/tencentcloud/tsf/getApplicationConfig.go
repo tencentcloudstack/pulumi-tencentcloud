@@ -12,6 +12,44 @@ import (
 )
 
 // Use this data source to query detailed information of tsf applicationConfig
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tsf"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tsf.GetApplicationConfig(ctx, &tsf.GetApplicationConfigArgs{
+//				ApplicationId: pulumi.StringRef("app-123456"),
+//				ConfigId:      pulumi.StringRef("config-123456"),
+//				ConfigIdLists: []string{
+//					"config-123456",
+//				},
+//				ConfigName:    pulumi.StringRef("test-config"),
+//				ConfigVersion: pulumi.StringRef("1.0"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeConfigs](https://www.tencentcloud.com/search/?wd=DescribeConfigs&type=document&lang=en)
 func LookupApplicationConfig(ctx *pulumi.Context, args *LookupApplicationConfigArgs, opts ...pulumi.InvokeOption) (*LookupApplicationConfigResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupApplicationConfigResult

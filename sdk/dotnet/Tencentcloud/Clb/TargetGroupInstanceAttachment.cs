@@ -13,6 +13,120 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Clb
     /// <summary>
     /// Provides a resource to create a CLB target group instance attachment.
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var @default = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "cvm",
+    ///     });
+    /// 
+    ///     var images = Tencentcloud.Images.GetInstance.Invoke(new()
+    ///     {
+    ///         ImageTypes = new[]
+    ///         {
+    ///             "PUBLIC_IMAGE",
+    ///         },
+    ///         OsName = "centos",
+    ///     });
+    /// 
+    ///     var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    ///     {
+    ///         CpuCoreCount = 2,
+    ///         MemorySize = 4,
+    ///         Filters = new[]
+    ///         {
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "instance-family",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "S5",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         Name = "vpc",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         AvailabilityZone = @default.Apply(@default =&gt; @default.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name)),
+    ///         Name = "subnet",
+    ///         CidrBlock = "10.0.1.0/24",
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Instance.Instance("example", new()
+    ///     {
+    ///         InstanceName = "tf-example",
+    ///         AvailabilityZone = @default.Apply(@default =&gt; @default.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name)),
+    ///         ImageId = images.Apply(getInstanceResult =&gt; getInstanceResult.Images[0]?.ImageId),
+    ///         InstanceType = instanceTypes.Apply(getTypesResult =&gt; getTypesResult.InstanceTypes[0]?.InstanceType),
+    ///         SystemDiskType = "CLOUD_PREMIUM",
+    ///         SystemDiskSize = 50,
+    ///         Hostname = "user",
+    ///         ProjectId = 0,
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         InternetMaxBandwidthOut = 100,
+    ///         DataDisks = new[]
+    ///         {
+    ///             new Tencentcloud.Instance.Inputs.InstanceDataDiskArgs
+    ///             {
+    ///                 DataDiskType = "CLOUD_PREMIUM",
+    ///                 DataDiskSize = 50,
+    ///                 Encrypt = false,
+    ///             },
+    ///         },
+    ///         Tags = 
+    ///         {
+    ///             { "tagKey", "tagValue" },
+    ///         },
+    ///     });
+    /// 
+    ///     var instances = Tencentcloud.Instances.GetInstance.Invoke(new()
+    ///     {
+    ///         InstanceId = example.Id,
+    ///     });
+    /// 
+    ///     var exampleTargetGroup = new Tencentcloud.Clb.TargetGroup("example", new()
+    ///     {
+    ///         TargetGroupName = "tf-example",
+    ///         VpcId = vpc.Id,
+    ///     });
+    /// 
+    ///     var exampleTargetGroupInstanceAttachment = new Tencentcloud.Clb.TargetGroupInstanceAttachment("example", new()
+    ///     {
+    ///         TargetGroupId = exampleTargetGroup.Id,
+    ///         BindIp = instances.Apply(getInstanceResult =&gt; getInstanceResult.InstanceLists[0]?.PrivateIp),
+    ///         Port = 8080,
+    ///         Weight = 10,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [RegisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33810)
+    /// * Read: [DescribeTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33828)
+    /// * Update: [ModifyTargetGroupInstancesWeight](https://www.tencentcloud.com/document/api/214/33813)
+    /// * Delete: [DeregisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33833)
+    /// 
     /// ## Import
     /// 
     /// CLB target group instance attachment can be imported using the id, e.g.

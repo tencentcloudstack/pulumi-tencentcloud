@@ -12,6 +12,90 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a vpc dhcp associate address
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eip"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("subnet-example"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := vpc.NewDhcpIp(ctx, "example", &vpc.DhcpIpArgs{
+//				VpcId:      vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:   subnet2.ID().ToIDOutput().ToStringOutput(),
+//				DhcpIpName: pulumi.String("tf-example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			eip2, err := eip.NewInstance(ctx, "eip", &eip.InstanceArgs{
+//				Name: pulumi.String("example-eip"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewDhcpAssociateAddress(ctx, "example", &vpc.DhcpAssociateAddressArgs{
+//				DhcpIpId:  example.ID().ToIDOutput().ToStringOutput(),
+//				AddressIp: eip2.PublicIp,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [AssociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=AssociateDhcpIpWithAddressIp&type=document&lang=en)
+// * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&type=document&lang=en)
+// * Delete: [DisassociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=DisassociateDhcpIpWithAddressIp&type=document&lang=en)
+//
+// ## Import
+//
+// vpc dhcpAssociateAddress can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Vpc/dhcpAssociateAddress:DhcpAssociateAddress dhcp_associate_address dhcp_associate_address_id
+// ```
 type DhcpAssociateAddress struct {
 	pulumi.CustomResourceState
 

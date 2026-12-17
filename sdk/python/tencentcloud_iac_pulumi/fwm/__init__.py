@@ -7,9 +7,14 @@ from .account_group import *
 from .cfw_managed_config import *
 from .cfw_share_role_config import *
 from .edge_acl_rule import *
+from .edge_acl_rule_order_config import *
 from .member_group_config import *
 from .nat_acl_rule import *
+from .nat_acl_rule_order_config import *
 from .rule_group import *
 from .security_group_rule import *
+from .security_group_rule_order_config import *
 from .strategy import *
+from .strategy_order_config import *
 from .vpc_acl_rule import *
+from .vpc_acl_rule_order_config import *

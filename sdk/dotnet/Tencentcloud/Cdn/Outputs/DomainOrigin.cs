@@ -47,6 +47,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdn.Outputs
         /// </summary>
         public readonly string OriginType;
         /// <summary>
+        /// Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.DomainOriginPathBasedOrigin> PathBasedOrigins;
+        /// <summary>
         /// Origin path rewrite rules. Each element configures a path-based origin routing rule.
         /// </summary>
         public readonly ImmutableArray<Outputs.DomainOriginPathRule> PathRules;
@@ -73,6 +77,8 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdn.Outputs
 
             string originType,
 
+            ImmutableArray<Outputs.DomainOriginPathBasedOrigin> pathBasedOrigins,
+
             ImmutableArray<Outputs.DomainOriginPathRule> pathRules,
 
             string? serverName)
@@ -85,6 +91,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdn.Outputs
             OriginLists = originLists;
             OriginPullProtocol = originPullProtocol;
             OriginType = originType;
+            PathBasedOrigins = pathBasedOrigins;
             PathRules = pathRules;
             ServerName = serverName;
         }

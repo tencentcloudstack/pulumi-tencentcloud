@@ -15,11 +15,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
     public sealed class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleAction
     {
         /// <summary>
-        /// Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: &lt;li&gt;Deny: block and respond with an interception page;&lt;/li&gt; &lt;li&gt;Monitor: observe, do not process the request and record the security event in logs;&lt;/li&gt; &lt;li&gt;Disabled: Disabled, do not scan the request and skip this rule.&lt;/li&gt;.
+        /// Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: &lt;li&gt;Deny: block and respond with an interception page; &lt;/li&gt;&lt;li&gt;Monitor: observe, do not process requests and record security events in logs; &lt;/li&gt;&lt;li&gt;Disabled: not enabled, do not scan requests and skip this rule. &lt;/li&gt;.
         /// </summary>
         public readonly Outputs.SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionAction Action;
         /// <summary>
-        /// Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.
+        /// Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
         /// </summary>
         public readonly string RuleId;
 

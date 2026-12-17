@@ -6,6 +6,53 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a cvm importImage
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const importImage = new tencentcloud.cvm.ImportImage("import_image", {
+ *     architecture: "x86_64",
+ *     osType: "CentOS",
+ *     osVersion: "7",
+ *     imageUrl: "",
+ *     imageName: "sample",
+ *     imageDescription: "sampleimage",
+ *     dryRun: false,
+ *     force: false,
+ *     tagSpecifications: [{
+ *         resourceType: "image",
+ *         tags: [{
+ *             key: "tagKey",
+ *             value: "tagValue",
+ *         }],
+ *     }],
+ *     licenseType: "TencentCloud",
+ *     bootMode: "Legacy BIOS",
+ *     tags: {
+ *         createdBy: "terraform",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [ImportImage](https://www.tencentcloud.com/document/api/213/33270)
+ *
+ * ## Import
+ *
+ * cvm importImage can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Cvm/importImage:ImportImage import_image import_image_id
+ * ```
+ */
 export class ImportImage extends pulumi.CustomResource {
     /**
      * Get an existing ImportImage resource's state with the given name, ID, and optional extra

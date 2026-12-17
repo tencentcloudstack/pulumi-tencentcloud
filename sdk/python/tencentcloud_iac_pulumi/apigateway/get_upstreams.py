@@ -107,6 +107,25 @@ def get_upstreams(filters: Optional[Sequence[Union['GetUpstreamsFilterArgs', 'Ge
     example = tencentcloud.apigateway.get_upstreams(upstream_id="upstream-4n5bfklc")
     ```
 
+    ### Filtered Queries
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.apigateway.get_upstreams(upstream_id="upstream-4n5bfklc",
+        filters=[{
+            "name": "ServiceId",
+            "values": ["service-hvg0uueg"],
+        }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeUpstreamBindApis](https://www.tencentcloud.com/search/?wd=DescribeUpstreamBindApis&type=document&lang=en)
+
 
     :param Sequence[Union['GetUpstreamsFilterArgs', 'GetUpstreamsFilterArgsDict']] filters: ServiceId and ApiId filtering queries.
     :param _builtins.str result_output_file: Used to save results.
@@ -140,6 +159,25 @@ def get_upstreams_output(filters: pulumi.Input[Optional[Optional[Sequence[Union[
 
     example = tencentcloud.apigateway.get_upstreams(upstream_id="upstream-4n5bfklc")
     ```
+
+    ### Filtered Queries
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.apigateway.get_upstreams(upstream_id="upstream-4n5bfklc",
+        filters=[{
+            "name": "ServiceId",
+            "values": ["service-hvg0uueg"],
+        }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeUpstreamBindApis](https://www.tencentcloud.com/search/?wd=DescribeUpstreamBindApis&type=document&lang=en)
 
 
     :param Sequence[Union['GetUpstreamsFilterArgs', 'GetUpstreamsFilterArgsDict']] filters: ServiceId and ApiId filtering queries.

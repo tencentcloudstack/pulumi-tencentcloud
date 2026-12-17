@@ -12,6 +12,42 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a mariadb encryptAttributes
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/mariadb"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := mariadb.NewEncryptAttributes(ctx, "encrypt_attributes", &mariadb.EncryptAttributesArgs{
+//				InstanceId:     pulumi.String("tdsql-ow728lmc"),
+//				EncryptEnabled: pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
+// * Read: [DescribeDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53462)
+// * Update: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
 type EncryptAttributes struct {
 	pulumi.CustomResourceState
 

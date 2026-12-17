@@ -38,6 +38,40 @@ import (
 //	}
 //
 // ```
+//
+// ### Query SSL certificates by filter
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ssl"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := ssl.GetCertificates(ctx, &ssl.GetCertificatesArgs{
+//				Name: pulumi.StringRef("tf-example"),
+//				Type: pulumi.StringRef("CA"),
+//				Id:   pulumi.StringRef("LCYouprI"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeCertificateDetail](https://www.tencentcloud.com/document/api/1007/36587)
 func GetCertificates(ctx *pulumi.Context, args *GetCertificatesArgs, opts ...pulumi.InvokeOption) (*GetCertificatesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetCertificatesResult

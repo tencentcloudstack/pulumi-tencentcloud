@@ -23,7 +23,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eb.Outputs
         /// </summary>
         public readonly string? Key;
         /// <summary>
-        /// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+        /// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
         /// </summary>
         public readonly string? Operator;
         /// <summary>
@@ -31,7 +31,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eb.Outputs
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// Filter value, range operation needs to enter two values at the same time, separated by commas.
+        /// Filter values, range operations need to enter two values at the same time, separated by commas.
         /// </summary>
         public readonly string? Value;
 

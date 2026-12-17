@@ -7,6 +7,7 @@ from .alarm_notice import *
 from .alarm_policy import *
 from .alarm_policy_set_default import *
 from .binding_receiver import *
+from .dispense_external_rule import *
 from .external_cluster import *
 from .get_alarm_all_namespaces import *
 from .get_alarm_basic_alarms import *
@@ -20,6 +21,9 @@ from .get_alarm_notices import *
 from .get_alarm_policy import *
 from .get_binding_objects import *
 from .get_data import *
+from .get_dispense_region import *
+from .get_ext_metric import *
+from .get_ext_namespace import *
 from .get_external_cluster_register_command import *
 from .get_grafana_plugin_overviews import *
 from .get_grafana_versions import *

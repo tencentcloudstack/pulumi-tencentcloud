@@ -1089,14 +1089,14 @@ class GetBackupsListResult(dict):
                  trigger_model: _builtins.int):
         """
         :param Sequence[_builtins.str] db_lists: Database name list of the backup.
-        :param _builtins.str end_time: End time of the backup.
+        :param _builtins.str end_time: End time of the instance list, like yyyy-MM-dd HH:mm:ss.
         :param _builtins.str file_name: File name of the backup.
         :param _builtins.str id: ID of the backup.
         :param _builtins.str instance_id: Instance ID.
         :param _builtins.str internet_url: URL for downloads externally.
         :param _builtins.str intranet_url: URL for downloads internally.
         :param _builtins.int size: The size of backup file. Unit is KB.
-        :param _builtins.str start_time: Start time of the backup.
+        :param _builtins.str start_time: Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
         :param _builtins.int status: Status of the backup. `1` for creating, `2` for successfully created, 3 for failed.
         :param _builtins.int strategy: Strategy of the backup. `0` for instance backup, `1` for multi-databases backup.
         :param _builtins.int trigger_model: The way to trigger backup. `0` for timed trigger, `1` for manual trigger.
@@ -1126,7 +1126,7 @@ class GetBackupsListResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        End time of the backup.
+        End time of the instance list, like yyyy-MM-dd HH:mm:ss.
         """
         return pulumi.get(self, "end_time")
 
@@ -1182,7 +1182,7 @@ class GetBackupsListResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        Start time of the backup.
+        Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
         """
         return pulumi.get(self, "start_time")
 
@@ -1487,11 +1487,11 @@ class GetDescHaLogSwitchLogResult(dict):
                  start_time: _builtins.str,
                  switch_type: _builtins.int):
         """
-        :param _builtins.str end_time: Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+        :param _builtins.str end_time: End time (yyyy-MM-dd HH:mm:ss).
         :param _builtins.str event_id: Switch event ID Note: This field may return null, indicating that no valid value can be obtained.
         :param _builtins.str reason: Machine failure causes automatic switching Note: This field may return null, indicating that no valid value can be obtained.
-        :param _builtins.str start_time: Switch start time Note: This field may return null, indicating that no valid value can be obtained.
-        :param _builtins.int switch_type: Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+        :param _builtins.str start_time: Start time (yyyy-MM-dd HH:mm:ss).
+        :param _builtins.int switch_type: Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
         """
         pulumi.set(__self__, "end_time", end_time)
         pulumi.set(__self__, "event_id", event_id)
@@ -1503,7 +1503,7 @@ class GetDescHaLogSwitchLogResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+        End time (yyyy-MM-dd HH:mm:ss).
         """
         return pulumi.get(self, "end_time")
 
@@ -1527,7 +1527,7 @@ class GetDescHaLogSwitchLogResult(dict):
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+        Start time (yyyy-MM-dd HH:mm:ss).
         """
         return pulumi.get(self, "start_time")
 
@@ -1535,7 +1535,7 @@ class GetDescHaLogSwitchLogResult(dict):
     @pulumi.getter(name="switchType")
     def switch_type(self) -> _builtins.int:
         """
-        Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+        Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
         """
         return pulumi.get(self, "switch_type")
 

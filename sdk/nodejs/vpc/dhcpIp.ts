@@ -7,6 +7,42 @@ import * as utilities from "../utilities";
 /**
  * Provides a resource to create a vpc dhcpIp
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "subnet-example",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const example = new tencentcloud.vpc.DhcpIp("example", {
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     dhcpIpName: "tf-example",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateDhcpIp](https://www.tencentcloud.com/search/?wd=CreateDhcpIp&type=document&lang=en)
+ * * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&type=document&lang=en)
+ * * Update: [ModifyDhcpIpAttribute](https://www.tencentcloud.com/search/?wd=ModifyDhcpIpAttribute&type=document&lang=en)
+ * * Delete: [DeleteDhcpIp](https://www.tencentcloud.com/search/?wd=DeleteDhcpIp&type=document&lang=en)
+ *
  * ## Import
  *
  * vpc dhcpIp can be imported using the id, e.g.

@@ -145,6 +145,18 @@ export class Resource extends pulumi.CustomResource {
      */
     declare public readonly intranetAccess: pulumi.Output<number>;
     /**
+     * Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+     */
+    declare public readonly ioaResource: pulumi.Output<number>;
+    /**
+     * Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+     */
+    declare public readonly packageIoaBandwidth: pulumi.Output<number>;
+    /**
+     * Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+     */
+    declare public readonly packageIoaUserCount: pulumi.Output<number>;
+    /**
      * Billing mode, 1 for prepaid.
      */
     declare public readonly payMode: pulumi.Output<number>;
@@ -221,6 +233,9 @@ export class Resource extends pulumi.CustomResource {
             resourceInputs["deployZone"] = state?.deployZone;
             resourceInputs["externalAccess"] = state?.externalAccess;
             resourceInputs["intranetAccess"] = state?.intranetAccess;
+            resourceInputs["ioaResource"] = state?.ioaResource;
+            resourceInputs["packageIoaBandwidth"] = state?.packageIoaBandwidth;
+            resourceInputs["packageIoaUserCount"] = state?.packageIoaUserCount;
             resourceInputs["payMode"] = state?.payMode;
             resourceInputs["privateIpSets"] = state?.privateIpSets;
             resourceInputs["publicIpSets"] = state?.publicIpSets;
@@ -280,6 +295,9 @@ export class Resource extends pulumi.CustomResource {
             resourceInputs["deployZone"] = args?.deployZone;
             resourceInputs["externalAccess"] = args?.externalAccess;
             resourceInputs["intranetAccess"] = args?.intranetAccess;
+            resourceInputs["ioaResource"] = args?.ioaResource;
+            resourceInputs["packageIoaBandwidth"] = args?.packageIoaBandwidth;
+            resourceInputs["packageIoaUserCount"] = args?.packageIoaUserCount;
             resourceInputs["payMode"] = args?.payMode;
             resourceInputs["resourceEdition"] = args?.resourceEdition;
             resourceInputs["resourceNode"] = args?.resourceNode;
@@ -332,6 +350,18 @@ export interface ResourceState {
      * 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
      */
     intranetAccess?: pulumi.Input<number | undefined>;
+    /**
+     * Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+     */
+    ioaResource?: pulumi.Input<number | undefined>;
+    /**
+     * Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+     */
+    packageIoaBandwidth?: pulumi.Input<number | undefined>;
+    /**
+     * Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+     */
+    packageIoaUserCount?: pulumi.Input<number | undefined>;
     /**
      * Billing mode, 1 for prepaid.
      */
@@ -422,6 +452,18 @@ export interface ResourceArgs {
      * 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
      */
     intranetAccess?: pulumi.Input<number | undefined>;
+    /**
+     * Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+     */
+    ioaResource?: pulumi.Input<number | undefined>;
+    /**
+     * Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+     */
+    packageIoaBandwidth?: pulumi.Input<number | undefined>;
+    /**
+     * Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+     */
+    packageIoaUserCount?: pulumi.Input<number | undefined>;
     /**
      * Billing mode, 1 for prepaid.
      */

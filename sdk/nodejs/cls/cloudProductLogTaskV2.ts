@@ -2,6 +2,8 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
@@ -198,6 +200,10 @@ export class CloudProductLogTaskV2 extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
+     * Log topic information. When creating a cloud product log task with `topicName` specified, a log topic with these attributes will be created.
+     */
+    declare public readonly topicConfig: pulumi.Output<outputs.Cls.CloudProductLogTaskV2TopicConfig | undefined>;
+    /**
      * Log topic ID. Obtain it via the DescribeTopics API.
      */
     declare public readonly topicId: pulumi.Output<string>;
@@ -231,6 +237,7 @@ export class CloudProductLogTaskV2 extends pulumi.CustomResource {
             resourceInputs["logsetId"] = state?.logsetId;
             resourceInputs["logsetName"] = state?.logsetName;
             resourceInputs["tags"] = state?.tags;
+            resourceInputs["topicConfig"] = state?.topicConfig;
             resourceInputs["topicId"] = state?.topicId;
             resourceInputs["topicName"] = state?.topicName;
         } else {
@@ -262,6 +269,7 @@ export class CloudProductLogTaskV2 extends pulumi.CustomResource {
             resourceInputs["logsetId"] = args?.logsetId;
             resourceInputs["logsetName"] = args?.logsetName;
             resourceInputs["tags"] = args?.tags;
+            resourceInputs["topicConfig"] = args?.topicConfig;
             resourceInputs["topicId"] = args?.topicId;
             resourceInputs["topicName"] = args?.topicName;
         }
@@ -349,6 +357,10 @@ export interface CloudProductLogTaskV2State {
      * Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Log topic information. When creating a cloud product log task with `topicName` specified, a log topic with these attributes will be created.
+     */
+    topicConfig?: pulumi.Input<inputs.Cls.CloudProductLogTaskV2TopicConfig | undefined>;
     /**
      * Log topic ID. Obtain it via the DescribeTopics API.
      */
@@ -438,6 +450,10 @@ export interface CloudProductLogTaskV2Args {
      * Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * Log topic information. When creating a cloud product log task with `topicName` specified, a log topic with these attributes will be created.
+     */
+    topicConfig?: pulumi.Input<inputs.Cls.CloudProductLogTaskV2TopicConfig | undefined>;
     /**
      * Log topic ID. Obtain it via the DescribeTopics API.
      */

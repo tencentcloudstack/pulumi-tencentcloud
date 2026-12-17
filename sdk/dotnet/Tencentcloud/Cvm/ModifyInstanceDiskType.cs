@@ -10,6 +10,55 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cvm
 {
+    /// <summary>
+    /// Provides a resource to create a cvm ModifyInstanceDiskType
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var modifyInstanceDiskType = new Tencentcloud.Cvm.ModifyInstanceDiskType("modify_instance_disk_type", new()
+    ///     {
+    ///         InstanceId = "ins-r8hr2upy",
+    ///         DataDisks = new[]
+    ///         {
+    ///             new Tencentcloud.Cvm.Inputs.ModifyInstanceDiskTypeDataDiskArgs
+    ///             {
+    ///                 DiskSize = 50,
+    ///                 DiskType = "CLOUD_BASIC",
+    ///                 DiskId = "disk-hrsd0u81",
+    ///                 DeleteWithInstance = true,
+    ///                 SnapshotId = "snap-r9unnd89",
+    ///                 Encrypt = false,
+    ///                 KmsKeyId = "kms-abcd1234",
+    ///                 ThroughputPerformance = 2,
+    ///                 CdcId = "cdc-b9pbd3px",
+    ///             },
+    ///         },
+    ///         SystemDisk = new Tencentcloud.Cvm.Inputs.ModifyInstanceDiskTypeSystemDiskArgs
+    ///         {
+    ///             DiskType = "CLOUD_PREMIUM",
+    ///             DiskId = "disk-1drr53sd",
+    ///             DiskSize = 50,
+    ///             CdcId = "cdc-b9pbd3px",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [ModifyInstanceDiskType](https://www.tencentcloud.com/search/?wd=ModifyInstanceDiskType&amp;type=document&amp;lang=en)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Cvm/modifyInstanceDiskType:ModifyInstanceDiskType")]
     public partial class ModifyInstanceDiskType : global::Pulumi.CustomResource
     {

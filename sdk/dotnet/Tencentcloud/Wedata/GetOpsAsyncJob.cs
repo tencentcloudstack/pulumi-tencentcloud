@@ -12,12 +12,96 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata
 {
     public static class GetOpsAsyncJob
     {
+        /// <summary>
+        /// Use this data source to query detailed information of wedata ops workflow
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var wedataOpsAsyncJob = Tencentcloud.Wedata.GetOpsAsyncJob.Invoke(new()
+        ///     {
+        ///         ProjectId = "1859317240494305280",
+        ///         AsyncId = "9ba294ff-46d9-4a77-ae4a-acd0b4bdca3c",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [GetOpsAsyncJob](https://www.tencentcloud.com/document/api/1174/73832)
+        /// </summary>
         public static Task<GetOpsAsyncJobResult> InvokeAsync(GetOpsAsyncJobArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetOpsAsyncJobResult>("tencentcloud:Wedata/getOpsAsyncJob:getOpsAsyncJob", args ?? new GetOpsAsyncJobArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of wedata ops workflow
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var wedataOpsAsyncJob = Tencentcloud.Wedata.GetOpsAsyncJob.Invoke(new()
+        ///     {
+        ///         ProjectId = "1859317240494305280",
+        ///         AsyncId = "9ba294ff-46d9-4a77-ae4a-acd0b4bdca3c",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [GetOpsAsyncJob](https://www.tencentcloud.com/document/api/1174/73832)
+        /// </summary>
         public static Output<GetOpsAsyncJobResult> Invoke(GetOpsAsyncJobInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetOpsAsyncJobResult>("tencentcloud:Wedata/getOpsAsyncJob:getOpsAsyncJob", args ?? new GetOpsAsyncJobInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of wedata ops workflow
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var wedataOpsAsyncJob = Tencentcloud.Wedata.GetOpsAsyncJob.Invoke(new()
+        ///     {
+        ///         ProjectId = "1859317240494305280",
+        ///         AsyncId = "9ba294ff-46d9-4a77-ae4a-acd0b4bdca3c",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [GetOpsAsyncJob](https://www.tencentcloud.com/document/api/1174/73832)
+        /// </summary>
         public static Output<GetOpsAsyncJobResult> Invoke(GetOpsAsyncJobInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetOpsAsyncJobResult>("tencentcloud:Wedata/getOpsAsyncJob:getOpsAsyncJob", args ?? new GetOpsAsyncJobInvokeArgs(), options.WithDefaults());
     }
@@ -25,12 +109,21 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata
 
     public sealed class GetOpsAsyncJobArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Asynchronous operation ID.
+        /// </summary>
         [Input("asyncId", required: true)]
         public string AsyncId { get; set; } = null!;
 
+        /// <summary>
+        /// Project ID.
+        /// </summary>
         [Input("projectId", required: true)]
         public string ProjectId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -42,12 +135,21 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata
 
     public sealed class GetOpsAsyncJobInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Asynchronous operation ID.
+        /// </summary>
         [Input("asyncId", required: true)]
         public Input<string> AsyncId { get; set; } = null!;
 
+        /// <summary>
+        /// Project ID.
+        /// </summary>
         [Input("projectId", required: true)]
         public Input<string> ProjectId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -62,6 +164,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata
     public sealed class GetOpsAsyncJobResult
     {
         public readonly string AsyncId;
+        /// <summary>
+        /// Asynchronous operation detail result.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetOpsAsyncJobDataResult> Datas;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.

@@ -10,6 +10,65 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Wedata
 {
+    /// <summary>
+    /// Provides a resource to create a WeData code permissions
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Wedata.CodePermissions("example", new()
+    ///     {
+    ///         ProjectId = "3108707295180644352",
+    ///         AuthorizePermissionObjects = new[]
+    ///         {
+    ///             new Tencentcloud.Wedata.Inputs.CodePermissionsAuthorizePermissionObjectArgs
+    ///             {
+    ///                 Resource = new Tencentcloud.Wedata.Inputs.CodePermissionsAuthorizePermissionObjectResourceArgs
+    ///                 {
+    ///                     ResourceType = "",
+    ///                     ResourceId = "",
+    ///                     ResourceIdForPath = "",
+    ///                     ResourceCfsPath = "",
+    ///                 },
+    ///                 AuthorizeSubjects = new[]
+    ///                 {
+    ///                     new Tencentcloud.Wedata.Inputs.CodePermissionsAuthorizePermissionObjectAuthorizeSubjectArgs
+    ///                     {
+    ///                         SubjectType = "",
+    ///                         SubjectValues = new() { },
+    ///                         Privileges = new() { },
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateCodePermissions](https://www.tencentcloud.com/document/api/1174/77907)
+    /// * Read: [ListCodePermissions](https://www.tencentcloud.com/document/api/1174/77902)
+    /// * Delete: [DeleteCodePermissions](https://www.tencentcloud.com/document/api/1174/77906)
+    /// 
+    /// ## Import
+    /// 
+    /// WeData code permissions can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Wedata/codePermissions:CodePermissions example wedata_code_permissions_id
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Wedata/codePermissions:CodePermissions")]
     public partial class CodePermissions : global::Pulumi.CustomResource
     {

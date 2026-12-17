@@ -8,6 +8,42 @@ import * as utilities from "../utilities";
 
 /**
  * Use this data source to query TcaplusDB tables.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const byCluster = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ * });
+ * const tablegroup = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:3",
+ * });
+ * const name = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:3",
+ *     tableName: "guagua",
+ * });
+ * const id = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ *     tableId: "tcaplus-faa65eb7",
+ * });
+ * const all = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:3",
+ *     tableId: "tcaplus-faa65eb7",
+ *     tableName: "guagua",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeTables](https://www.tencentcloud.com/document/api/1016/35036)
  */
 export function getTables(args: GetTablesArgs, opts?: pulumi.InvokeOptions): Promise<GetTablesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -75,6 +111,42 @@ export interface GetTablesResult {
 }
 /**
  * Use this data source to query TcaplusDB tables.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const byCluster = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ * });
+ * const tablegroup = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:3",
+ * });
+ * const name = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:3",
+ *     tableName: "guagua",
+ * });
+ * const id = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ *     tableId: "tcaplus-faa65eb7",
+ * });
+ * const all = tencentcloud.tcaplus.getTables({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:3",
+ *     tableId: "tcaplus-faa65eb7",
+ *     tableName: "guagua",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeTables](https://www.tencentcloud.com/document/api/1016/35036)
  */
 export function getTablesOutput(args: GetTablesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTablesResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

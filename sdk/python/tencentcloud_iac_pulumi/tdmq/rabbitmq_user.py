@@ -273,6 +273,62 @@ class RabbitmqUser(pulumi.CustomResource):
         """
         Provides a resource to create a tdmq rabbitmq_user
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc",
+            name="ap-guangzhou-6")
+        # create vpc
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc",
+            cidr_block="10.0.0.0/16")
+        # create vpc subnet
+        subnet = tencentcloud.subnet.Instance("subnet",
+            name="subnet",
+            vpc_id=vpc.id,
+            availability_zone="ap-guangzhou-6",
+            cidr_block="10.0.20.0/28",
+            is_multicast=False)
+        # create rabbitmq instance
+        example = tencentcloud.tdmq.RabbitmqVipInstance("example",
+            zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            cluster_name="tf-example-rabbitmq-vip-instance",
+            node_spec="rabbit-vip-basic-1",
+            node_num=1,
+            storage_size=200,
+            enable_create_default_ha_mirror_queue=False,
+            auto_renew_flag=True,
+            time_span=1)
+        # create rabbitmq user
+        example_rabbitmq_user = tencentcloud.tdmq.RabbitmqUser("example",
+            instance_id=example.id,
+            user="tf-example-user",
+            password="$Password",
+            description="desc.",
+            tags=[
+                "management",
+                "monitoring",
+                "example",
+            ],
+            max_connections=3,
+            max_channels=3)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateRabbitMQUser](https://www.tencentcloud.com/search/?wd=CreateRabbitMQUser&type=document&lang=en)
+        * Read: [DescribeRabbitMQUser](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQUser&type=document&lang=en)
+        * Update: [ModifyRabbitMQUser](https://www.tencentcloud.com/search/?wd=ModifyRabbitMQUser&type=document&lang=en)
+        * Delete: [DeleteRabbitMQUser](https://www.tencentcloud.com/search/?wd=DeleteRabbitMQUser&type=document&lang=en)
+
         ## Import
 
         tdmq rabbitmq_user can be imported using the id, e.g.
@@ -300,6 +356,62 @@ class RabbitmqUser(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a tdmq rabbitmq_user
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc",
+            name="ap-guangzhou-6")
+        # create vpc
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc",
+            cidr_block="10.0.0.0/16")
+        # create vpc subnet
+        subnet = tencentcloud.subnet.Instance("subnet",
+            name="subnet",
+            vpc_id=vpc.id,
+            availability_zone="ap-guangzhou-6",
+            cidr_block="10.0.20.0/28",
+            is_multicast=False)
+        # create rabbitmq instance
+        example = tencentcloud.tdmq.RabbitmqVipInstance("example",
+            zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            cluster_name="tf-example-rabbitmq-vip-instance",
+            node_spec="rabbit-vip-basic-1",
+            node_num=1,
+            storage_size=200,
+            enable_create_default_ha_mirror_queue=False,
+            auto_renew_flag=True,
+            time_span=1)
+        # create rabbitmq user
+        example_rabbitmq_user = tencentcloud.tdmq.RabbitmqUser("example",
+            instance_id=example.id,
+            user="tf-example-user",
+            password="$Password",
+            description="desc.",
+            tags=[
+                "management",
+                "monitoring",
+                "example",
+            ],
+            max_connections=3,
+            max_channels=3)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateRabbitMQUser](https://www.tencentcloud.com/search/?wd=CreateRabbitMQUser&type=document&lang=en)
+        * Read: [DescribeRabbitMQUser](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQUser&type=document&lang=en)
+        * Update: [ModifyRabbitMQUser](https://www.tencentcloud.com/search/?wd=ModifyRabbitMQUser&type=document&lang=en)
+        * Delete: [DeleteRabbitMQUser](https://www.tencentcloud.com/search/?wd=DeleteRabbitMQUser&type=document&lang=en)
 
         ## Import
 

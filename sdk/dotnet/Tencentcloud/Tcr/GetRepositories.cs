@@ -17,7 +17,23 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tcr
         /// 
         /// ## Example Usage
         /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
         /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Tcr.GetRepositories.Invoke(new()
+        ///     {
+        ///         InstanceId = "tcr-12345678",
+        ///         NamespaceName = "tf_test_ns",
+        ///         RepositoryName = "test",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// 
         /// ## API Reference
         /// 
@@ -35,7 +51,23 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tcr
         /// 
         /// ## Example Usage
         /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
         /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Tcr.GetRepositories.Invoke(new()
+        ///     {
+        ///         InstanceId = "tcr-12345678",
+        ///         NamespaceName = "tf_test_ns",
+        ///         RepositoryName = "test",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// 
         /// ## API Reference
         /// 
@@ -53,7 +85,23 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tcr
         /// 
         /// ## Example Usage
         /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
         /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Tcr.GetRepositories.Invoke(new()
+        ///     {
+        ///         InstanceId = "tcr-12345678",
+        ///         NamespaceName = "tf_test_ns",
+        ///         RepositoryName = "test",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// 
         /// ## API Reference
         /// 

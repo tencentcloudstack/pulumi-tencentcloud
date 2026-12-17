@@ -17,7 +17,27 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Gaap
         /// 
         /// ## Example Usage
         /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
         /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Gaap.GetCheckProxyCreate.Invoke(new()
+        ///     {
+        ///         AccessRegion = "Guangzhou",
+        ///         RealServerRegion = "Beijing",
+        ///         Bandwidth = 10,
+        ///         Concurrent = 2,
+        ///         IpAddressVersion = "IPv4",
+        ///         NetworkType = "normal",
+        ///         PackageType = "Thunder",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// 
         /// ## API Reference
         /// 
@@ -33,7 +53,27 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Gaap
         /// 
         /// ## Example Usage
         /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
         /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Gaap.GetCheckProxyCreate.Invoke(new()
+        ///     {
+        ///         AccessRegion = "Guangzhou",
+        ///         RealServerRegion = "Beijing",
+        ///         Bandwidth = 10,
+        ///         Concurrent = 2,
+        ///         IpAddressVersion = "IPv4",
+        ///         NetworkType = "normal",
+        ///         PackageType = "Thunder",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// 
         /// ## API Reference
         /// 
@@ -49,7 +89,27 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Gaap
         /// 
         /// ## Example Usage
         /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
         /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Gaap.GetCheckProxyCreate.Invoke(new()
+        ///     {
+        ///         AccessRegion = "Guangzhou",
+        ///         RealServerRegion = "Beijing",
+        ///         Bandwidth = 10,
+        ///         Concurrent = 2,
+        ///         IpAddressVersion = "IPv4",
+        ///         NetworkType = "normal",
+        ///         PackageType = "Thunder",
+        ///     });
+        /// 
+        /// });
+        /// ```
         /// 
         /// ## API Reference
         /// 

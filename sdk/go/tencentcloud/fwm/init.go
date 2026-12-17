@@ -29,18 +29,28 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &CfwShareRoleConfig{}
 	case "tencentcloud:Fwm/edgeAclRule:EdgeAclRule":
 		r = &EdgeAclRule{}
+	case "tencentcloud:Fwm/edgeAclRuleOrderConfig:EdgeAclRuleOrderConfig":
+		r = &EdgeAclRuleOrderConfig{}
 	case "tencentcloud:Fwm/memberGroupConfig:MemberGroupConfig":
 		r = &MemberGroupConfig{}
 	case "tencentcloud:Fwm/natAclRule:NatAclRule":
 		r = &NatAclRule{}
+	case "tencentcloud:Fwm/natAclRuleOrderConfig:NatAclRuleOrderConfig":
+		r = &NatAclRuleOrderConfig{}
 	case "tencentcloud:Fwm/ruleGroup:RuleGroup":
 		r = &RuleGroup{}
 	case "tencentcloud:Fwm/securityGroupRule:SecurityGroupRule":
 		r = &SecurityGroupRule{}
+	case "tencentcloud:Fwm/securityGroupRuleOrderConfig:SecurityGroupRuleOrderConfig":
+		r = &SecurityGroupRuleOrderConfig{}
 	case "tencentcloud:Fwm/strategy:Strategy":
 		r = &Strategy{}
+	case "tencentcloud:Fwm/strategyOrderConfig:StrategyOrderConfig":
+		r = &StrategyOrderConfig{}
 	case "tencentcloud:Fwm/vpcAclRule:VpcAclRule":
 		r = &VpcAclRule{}
+	case "tencentcloud:Fwm/vpcAclRuleOrderConfig:VpcAclRuleOrderConfig":
+		r = &VpcAclRuleOrderConfig{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -76,12 +86,22 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
+		"Fwm/edgeAclRuleOrderConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
 		"Fwm/memberGroupConfig",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Fwm/natAclRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Fwm/natAclRuleOrderConfig",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -96,12 +116,27 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
+		"Fwm/securityGroupRuleOrderConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
 		"Fwm/strategy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
+		"Fwm/strategyOrderConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
 		"Fwm/vpcAclRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Fwm/vpcAclRuleOrderConfig",
 		&module{version},
 	)
 }

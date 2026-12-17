@@ -141,6 +141,24 @@ def get_vips(address_ip: Optional[_builtins.str] = None,
     ha_vips = tencentcloud.ha.get_vips()
     ```
 
+    ### Query HA vips by filters
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    ha_vips = tencentcloud.ha.get_vips(name="tf-example")
+    ha_vips2 = tencentcloud.ha.get_vips(id="havip-rg9y1k2c")
+    ha_vips3 = tencentcloud.ha.get_vips(vpc_id="vpc-q23dnivj")
+    ha_vips4 = tencentcloud.ha.get_vips(subnet_id="subnet-g6c7yi7o")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeHaVips](https://www.tencentcloud.com/document/api/215/34762)
+
 
     :param _builtins.str address_ip: EIP of the HA VIP to be queried.
     :param _builtins.str id: ID of the HA VIP to be queried.
@@ -187,6 +205,24 @@ def get_vips_output(address_ip: pulumi.Input[Optional[Optional[_builtins.str]]] 
 
     ha_vips = tencentcloud.ha.get_vips()
     ```
+
+    ### Query HA vips by filters
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    ha_vips = tencentcloud.ha.get_vips(name="tf-example")
+    ha_vips2 = tencentcloud.ha.get_vips(id="havip-rg9y1k2c")
+    ha_vips3 = tencentcloud.ha.get_vips(vpc_id="vpc-q23dnivj")
+    ha_vips4 = tencentcloud.ha.get_vips(subnet_id="subnet-g6c7yi7o")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeHaVips](https://www.tencentcloud.com/document/api/215/34762)
 
 
     :param _builtins.str address_ip: EIP of the HA VIP to be queried.

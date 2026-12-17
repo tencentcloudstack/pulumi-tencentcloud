@@ -31,6 +31,56 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cbs
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query snapshots by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var snapshots = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         SnapshotId = "snap-hibh08s3",
+        ///         ResultOutputFile = "my_snapshots",
+        ///     });
+        /// 
+        ///     var snapshots2 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         SnapshotName = "tf-example",
+        ///     });
+        /// 
+        ///     var snapshots3 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         StorageId = "disk-12j0fk1w",
+        ///     });
+        /// 
+        ///     var snapshots4 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         StorageUsage = "SYSTEM_DISK",
+        ///     });
+        /// 
+        ///     var snapshots5 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         ProjectId = "0",
+        ///     });
+        /// 
+        ///     var snapshots6 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         AvailabilityZone = "ap-guangzhou-4",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeSnapshots](https://www.tencentcloud.com/document/api/362/15647)
         /// </summary>
         public static Task<GetSnapshotsResult> InvokeAsync(GetSnapshotsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSnapshotsResult>("tencentcloud:Cbs/getSnapshots:getSnapshots", args ?? new GetSnapshotsArgs(), options.WithDefaults());
@@ -54,6 +104,56 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cbs
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query snapshots by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var snapshots = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         SnapshotId = "snap-hibh08s3",
+        ///         ResultOutputFile = "my_snapshots",
+        ///     });
+        /// 
+        ///     var snapshots2 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         SnapshotName = "tf-example",
+        ///     });
+        /// 
+        ///     var snapshots3 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         StorageId = "disk-12j0fk1w",
+        ///     });
+        /// 
+        ///     var snapshots4 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         StorageUsage = "SYSTEM_DISK",
+        ///     });
+        /// 
+        ///     var snapshots5 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         ProjectId = "0",
+        ///     });
+        /// 
+        ///     var snapshots6 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         AvailabilityZone = "ap-guangzhou-4",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeSnapshots](https://www.tencentcloud.com/document/api/362/15647)
         /// </summary>
         public static Output<GetSnapshotsResult> Invoke(GetSnapshotsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetSnapshotsResult>("tencentcloud:Cbs/getSnapshots:getSnapshots", args ?? new GetSnapshotsInvokeArgs(), options.WithDefaults());
@@ -77,6 +177,56 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cbs
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query snapshots by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var snapshots = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         SnapshotId = "snap-hibh08s3",
+        ///         ResultOutputFile = "my_snapshots",
+        ///     });
+        /// 
+        ///     var snapshots2 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         SnapshotName = "tf-example",
+        ///     });
+        /// 
+        ///     var snapshots3 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         StorageId = "disk-12j0fk1w",
+        ///     });
+        /// 
+        ///     var snapshots4 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         StorageUsage = "SYSTEM_DISK",
+        ///     });
+        /// 
+        ///     var snapshots5 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         ProjectId = "0",
+        ///     });
+        /// 
+        ///     var snapshots6 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+        ///     {
+        ///         AvailabilityZone = "ap-guangzhou-4",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeSnapshots](https://www.tencentcloud.com/document/api/362/15647)
         /// </summary>
         public static Output<GetSnapshotsResult> Invoke(GetSnapshotsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetSnapshotsResult>("tencentcloud:Cbs/getSnapshots:getSnapshots", args ?? new GetSnapshotsInvokeArgs(), options.WithDefaults());

@@ -6,6 +6,75 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of eb ebSearch
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const foo = new tencentcloud.eb.EventBus("foo", {
+ *     eventBusName: "tf-event_bus",
+ *     description: "event bus desc",
+ *     enableStore: false,
+ *     saveDays: 1,
+ *     tags: {
+ *         createdBy: "terraform",
+ *     },
+ * });
+ * const putEvents = new tencentcloud.eb.PutEvents("put_events", {
+ *     eventLists: [{
+ *         source: "ckafka.cloud.tencent",
+ *         data: JSON.stringify({
+ *             topic: "test-topic",
+ *             Partition: 1,
+ *             offset: 37,
+ *             msgKey: "test",
+ *             msgBody: "Hello from Ckafka again!",
+ *         }),
+ *         type: "connector:ckafka",
+ *         subject: "qcs::ckafka:ap-guangzhou:uin/1250000000:ckafkaId/uin/1250000000/ckafka-123456",
+ *         time: 1691572461939,
+ *     }],
+ *     eventBusId: foo.id,
+ * });
+ * const ebSearch = tencentcloud.eb.getSearch({
+ *     startTime: 1691637288422,
+ *     endTime: 1691648088422,
+ *     eventBusId: "eb-jzytzr4e",
+ *     groupField: "RuleIds",
+ *     filters: [
+ *         {
+ *             type: "OR",
+ *             filters: [{
+ *                 key: "status",
+ *                 operator: "eq",
+ *                 value: "1",
+ *             }],
+ *         },
+ *         {
+ *             type: "OR",
+ *             filters: [{
+ *                 key: "type",
+ *                 operator: "eq",
+ *                 value: "connector:ckafka",
+ *             }],
+ *         },
+ *     ],
+ *     orderBy: "desc",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read:
+ *   - [DescribeLogTagValue](https://www.tencentcloud.com/document/api/1108/57987)
+ *   - [SearchLog](https://www.tencentcloud.com/document/api/1108/57986)
+ */
 export function getSearch(args: GetSearchArgs, opts?: pulumi.InvokeOptions): Promise<GetSearchResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Eb/getSearch:getSearch", {
@@ -24,13 +93,37 @@ export function getSearch(args: GetSearchArgs, opts?: pulumi.InvokeOptions): Pro
  * A collection of arguments for invoking getSearch.
  */
 export interface GetSearchArgs {
+    /**
+     * end time.
+     */
     endTime: number;
+    /**
+     * event bus Id.
+     */
     eventBusId: string;
+    /**
+     * filter criteria.
+     */
     filters?: inputs.Eb.GetSearchFilter[];
+    /**
+     * aggregate field, When querying the log index dimension value, you must enter.
+     */
     groupField?: string;
+    /**
+     * Sort by, asc from old to new, desc from new to old, take effect when the log is retrieved.
+     */
     orderBy?: string;
+    /**
+     * sort array, take effect when the log is retrieved.
+     */
     orderFields?: string[];
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
+    /**
+     * start time.
+     */
     startTime: number;
 }
 
@@ -38,6 +131,9 @@ export interface GetSearchArgs {
  * A collection of values returned by getSearch.
  */
 export interface GetSearchResult {
+    /**
+     * Index retrieves dimension values.
+     */
     readonly dimensionValues: string[];
     readonly endTime: number;
     readonly eventBusId: string;
@@ -50,9 +146,81 @@ export interface GetSearchResult {
     readonly orderBy?: string;
     readonly orderFields?: string[];
     readonly resultOutputFile?: string;
+    /**
+     * Log search results, note: this field may return null, indicating that no valid value can be obtained.
+     */
     readonly results: outputs.Eb.GetSearchResult[];
     readonly startTime: number;
 }
+/**
+ * Use this data source to query detailed information of eb ebSearch
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const foo = new tencentcloud.eb.EventBus("foo", {
+ *     eventBusName: "tf-event_bus",
+ *     description: "event bus desc",
+ *     enableStore: false,
+ *     saveDays: 1,
+ *     tags: {
+ *         createdBy: "terraform",
+ *     },
+ * });
+ * const putEvents = new tencentcloud.eb.PutEvents("put_events", {
+ *     eventLists: [{
+ *         source: "ckafka.cloud.tencent",
+ *         data: JSON.stringify({
+ *             topic: "test-topic",
+ *             Partition: 1,
+ *             offset: 37,
+ *             msgKey: "test",
+ *             msgBody: "Hello from Ckafka again!",
+ *         }),
+ *         type: "connector:ckafka",
+ *         subject: "qcs::ckafka:ap-guangzhou:uin/1250000000:ckafkaId/uin/1250000000/ckafka-123456",
+ *         time: 1691572461939,
+ *     }],
+ *     eventBusId: foo.id,
+ * });
+ * const ebSearch = tencentcloud.eb.getSearch({
+ *     startTime: 1691637288422,
+ *     endTime: 1691648088422,
+ *     eventBusId: "eb-jzytzr4e",
+ *     groupField: "RuleIds",
+ *     filters: [
+ *         {
+ *             type: "OR",
+ *             filters: [{
+ *                 key: "status",
+ *                 operator: "eq",
+ *                 value: "1",
+ *             }],
+ *         },
+ *         {
+ *             type: "OR",
+ *             filters: [{
+ *                 key: "type",
+ *                 operator: "eq",
+ *                 value: "connector:ckafka",
+ *             }],
+ *         },
+ *     ],
+ *     orderBy: "desc",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read:
+ *   - [DescribeLogTagValue](https://www.tencentcloud.com/document/api/1108/57987)
+ *   - [SearchLog](https://www.tencentcloud.com/document/api/1108/57986)
+ */
 export function getSearchOutput(args: GetSearchOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSearchResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Eb/getSearch:getSearch", {
@@ -71,12 +239,36 @@ export function getSearchOutput(args: GetSearchOutputArgs, opts?: pulumi.InvokeO
  * A collection of arguments for invoking getSearch.
  */
 export interface GetSearchOutputArgs {
+    /**
+     * end time.
+     */
     endTime: pulumi.Input<number>;
+    /**
+     * event bus Id.
+     */
     eventBusId: pulumi.Input<string>;
+    /**
+     * filter criteria.
+     */
     filters?: pulumi.Input<pulumi.Input<inputs.Eb.GetSearchFilterArgs>[] | undefined>;
+    /**
+     * aggregate field, When querying the log index dimension value, you must enter.
+     */
     groupField?: pulumi.Input<string | undefined>;
+    /**
+     * Sort by, asc from old to new, desc from new to old, take effect when the log is retrieved.
+     */
     orderBy?: pulumi.Input<string | undefined>;
+    /**
+     * sort array, take effect when the log is retrieved.
+     */
     orderFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
+    /**
+     * start time.
+     */
     startTime: pulumi.Input<number>;
 }

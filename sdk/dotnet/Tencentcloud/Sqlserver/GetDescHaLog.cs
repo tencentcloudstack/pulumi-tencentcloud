@@ -12,12 +12,102 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 {
     public static class GetDescHaLog
     {
+        /// <summary>
+        /// Use this data source to query detailed information of sqlserver DescHaLog
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var descHaLog = Tencentcloud.Sqlserver.GetDescHaLog.Invoke(new()
+        ///     {
+        ///         InstanceId = "mssql-jdk2pwld",
+        ///         StartTime = "2023-12-01 00:00:00",
+        ///         EndTime = "2023-12-15 00:00:00",
+        ///         SwitchType = 1,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeHASwitchLog](https://www.tencentcloud.com/document/api/238/72752)
+        /// </summary>
         public static Task<GetDescHaLogResult> InvokeAsync(GetDescHaLogArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDescHaLogResult>("tencentcloud:Sqlserver/getDescHaLog:getDescHaLog", args ?? new GetDescHaLogArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of sqlserver DescHaLog
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var descHaLog = Tencentcloud.Sqlserver.GetDescHaLog.Invoke(new()
+        ///     {
+        ///         InstanceId = "mssql-jdk2pwld",
+        ///         StartTime = "2023-12-01 00:00:00",
+        ///         EndTime = "2023-12-15 00:00:00",
+        ///         SwitchType = 1,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeHASwitchLog](https://www.tencentcloud.com/document/api/238/72752)
+        /// </summary>
         public static Output<GetDescHaLogResult> Invoke(GetDescHaLogInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetDescHaLogResult>("tencentcloud:Sqlserver/getDescHaLog:getDescHaLog", args ?? new GetDescHaLogInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of sqlserver DescHaLog
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var descHaLog = Tencentcloud.Sqlserver.GetDescHaLog.Invoke(new()
+        ///     {
+        ///         InstanceId = "mssql-jdk2pwld",
+        ///         StartTime = "2023-12-01 00:00:00",
+        ///         EndTime = "2023-12-15 00:00:00",
+        ///         SwitchType = 1,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeHASwitchLog](https://www.tencentcloud.com/document/api/238/72752)
+        /// </summary>
         public static Output<GetDescHaLogResult> Invoke(GetDescHaLogInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetDescHaLogResult>("tencentcloud:Sqlserver/getDescHaLog:getDescHaLog", args ?? new GetDescHaLogInvokeArgs(), options.WithDefaults());
     }
@@ -25,18 +115,33 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 
     public sealed class GetDescHaLogArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// End time (yyyy-MM-dd HH:mm:ss).
+        /// </summary>
         [Input("endTime", required: true)]
         public string EndTime { get; set; } = null!;
 
+        /// <summary>
+        /// Instance ID.
+        /// </summary>
         [Input("instanceId", required: true)]
         public string InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Start time (yyyy-MM-dd HH:mm:ss).
+        /// </summary>
         [Input("startTime", required: true)]
         public string StartTime { get; set; } = null!;
 
+        /// <summary>
+        /// Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
+        /// </summary>
         [Input("switchType")]
         public int? SwitchType { get; set; }
 
@@ -48,18 +153,33 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 
     public sealed class GetDescHaLogInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// End time (yyyy-MM-dd HH:mm:ss).
+        /// </summary>
         [Input("endTime", required: true)]
         public Input<string> EndTime { get; set; } = null!;
 
+        /// <summary>
+        /// Instance ID.
+        /// </summary>
         [Input("instanceId", required: true)]
         public Input<string> InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Start time (yyyy-MM-dd HH:mm:ss).
+        /// </summary>
         [Input("startTime", required: true)]
         public Input<string> StartTime { get; set; } = null!;
 
+        /// <summary>
+        /// Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
+        /// </summary>
         [Input("switchType")]
         public Input<int>? SwitchType { get; set; }
 
@@ -73,6 +193,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
     [OutputType]
     public sealed class GetDescHaLogResult
     {
+        /// <summary>
+        /// Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+        /// </summary>
         public readonly string EndTime;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -80,8 +203,17 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
         public readonly string Id;
         public readonly string InstanceId;
         public readonly string? ResultOutputFile;
+        /// <summary>
+        /// Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+        /// </summary>
         public readonly string StartTime;
+        /// <summary>
+        /// Master/Slave switching log.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDescHaLogSwitchLogResult> SwitchLogs;
+        /// <summary>
+        /// Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+        /// </summary>
         public readonly int? SwitchType;
 
         [OutputConstructor]

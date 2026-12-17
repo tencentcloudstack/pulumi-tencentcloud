@@ -11,9 +11,150 @@ using Pulumi;
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
 {
     /// <summary>
-    /// Provides a resource to create a vpc FlowLogConfig
+    /// Provides a resource to create a vpc flow log config
     /// 
     /// ## Example Usage
+    /// 
+    /// ### If disable FlowLogs
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "cvm",
+    ///     });
+    /// 
+    ///     var image = Tencentcloud.Images.GetInstance.Invoke(new()
+    ///     {
+    ///         ImageTypes = new[]
+    ///         {
+    ///             "PUBLIC_IMAGE",
+    ///         },
+    ///         ImageNameRegex = "Final",
+    ///     });
+    /// 
+    ///     var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    ///     {
+    ///         Filters = new[]
+    ///         {
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "zone",
+    ///                 Values = new[]
+    ///                 {
+    ///                     zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///                 },
+    ///             },
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "instance-family",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "S5",
+    ///                 },
+    ///             },
+    ///         },
+    ///         CpuCoreCount = 2,
+    ///         ExcludeSoldOut = true,
+    ///     });
+    /// 
+    ///     var logset = new Tencentcloud.Cls.Logset("logset", new()
+    ///     {
+    ///         LogsetName = "delogsetmo",
+    ///         Tags = 
+    ///         {
+    ///             { "test", "test" },
+    ///         },
+    ///     });
+    /// 
+    ///     var topic = new Tencentcloud.Cls.Topic("topic", new()
+    ///     {
+    ///         TopicName = "topic",
+    ///         LogsetId = logset.Id,
+    ///         AutoSplit = false,
+    ///         MaxSplitPartitions = 20,
+    ///         PartitionCount = 1,
+    ///         Period = 10,
+    ///         StorageType = "hot",
+    ///         Tags = 
+    ///         {
+    ///             { "test", "test" },
+    ///         },
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-flow-log-vpc",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "vpc-flow-log-subnet",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Eni.Instance("example", new()
+    ///     {
+    ///         Name = "vpc-flow-log-eni",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         Description = "eni desc",
+    ///         Ipv4Count = 1,
+    ///     });
+    /// 
+    ///     var exampleInstance = new Tencentcloud.Instance.Instance("example", new()
+    ///     {
+    ///         InstanceName = "ci-test-eni-attach",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         ImageId = image.Apply(getInstanceResult =&gt; getInstanceResult.Images[0]?.ImageId),
+    ///         InstanceType = instanceTypes.Apply(getTypesResult =&gt; getTypesResult.InstanceTypes[0]?.InstanceType),
+    ///         SystemDiskType = "CLOUD_PREMIUM",
+    ///         DisableSecurityService = true,
+    ///         DisableMonitorService = true,
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///     });
+    /// 
+    ///     var exampleAttachment = new Tencentcloud.Eni.Attachment("example", new()
+    ///     {
+    ///         EniId = example.Id,
+    ///         InstanceId = exampleInstance.Id,
+    ///     });
+    /// 
+    ///     var exampleFlowLog = new Tencentcloud.Vpc.FlowLog("example", new()
+    ///     {
+    ///         FlowLogName = "tf-example-vpc-flow-log",
+    ///         ResourceType = "NETWORKINTERFACE",
+    ///         ResourceId = exampleAttachment.EniId,
+    ///         TrafficType = "ACCEPT",
+    ///         VpcId = vpc.Id,
+    ///         FlowLogDescription = "this is a testing flow log",
+    ///         CloudLogId = topic.Id,
+    ///         StorageType = "cls",
+    ///         Tags = 
+    ///         {
+    ///             { "testKey", "testValue" },
+    ///         },
+    ///     });
+    /// 
+    ///     var config = new Tencentcloud.Vpc.FlowLogConfig("config", new()
+    ///     {
+    ///         FlowLogId = exampleFlowLog.Id,
+    ///         Enable = false,
+    ///     });
+    /// 
+    /// });
+    /// ```
     /// 
     /// ### If enable FlowLogs
     /// 

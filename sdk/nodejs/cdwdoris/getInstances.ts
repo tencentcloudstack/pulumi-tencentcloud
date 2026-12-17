@@ -19,6 +19,36 @@ import * as utilities from "../utilities";
  *
  * const example = tencentcloud.cdwdoris.getInstances({});
  * ```
+ *
+ * ### Query cdwdoris instances by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * // by instance Id
+ * const example = tencentcloud.cdwdoris.getInstances({
+ *     searchInstanceId: "cdwdoris-rhbflamd",
+ * });
+ * // by instance name
+ * const example2 = tencentcloud.cdwdoris.getInstances({
+ *     searchInstanceName: "tf-example",
+ * });
+ * // by instance tags
+ * const example3 = tencentcloud.cdwdoris.getInstances({
+ *     searchTags: [{
+ *         tagKey: "createBy",
+ *         tagValue: "Terraform",
+ *         allValue: 0,
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
  */
 export function getInstances(args?: GetInstancesArgs, opts?: pulumi.InvokeOptions): Promise<GetInstancesResult> {
     args = args || {};
@@ -83,6 +113,36 @@ export interface GetInstancesResult {
  *
  * const example = tencentcloud.cdwdoris.getInstances({});
  * ```
+ *
+ * ### Query cdwdoris instances by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * // by instance Id
+ * const example = tencentcloud.cdwdoris.getInstances({
+ *     searchInstanceId: "cdwdoris-rhbflamd",
+ * });
+ * // by instance name
+ * const example2 = tencentcloud.cdwdoris.getInstances({
+ *     searchInstanceName: "tf-example",
+ * });
+ * // by instance tags
+ * const example3 = tencentcloud.cdwdoris.getInstances({
+ *     searchTags: [{
+ *         tagKey: "createBy",
+ *         tagValue: "Terraform",
+ *         allValue: 0,
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
  */
 export function getInstancesOutput(args?: GetInstancesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetInstancesResult> {
     args = args || {};

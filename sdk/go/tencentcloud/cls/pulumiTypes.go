@@ -2577,19 +2577,175 @@ func (o AlarmNoticeWebCallbackArrayOutput) Index(i pulumi.IntInput) AlarmNoticeW
 	}).(AlarmNoticeWebCallbackOutput)
 }
 
+type CkafkaConsumerAdvancedConfig struct {
+	// list of fields used to calculate hash. Supports up to 5 fields.
+	PartitionFields []string `pulumi:"partitionFields"`
+	// whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: `false`.
+	PartitionHashStatus *bool `pulumi:"partitionHashStatus"`
+}
+
+// CkafkaConsumerAdvancedConfigInput is an input type that accepts CkafkaConsumerAdvancedConfigArgs and CkafkaConsumerAdvancedConfigOutput values.
+// You can construct a concrete instance of `CkafkaConsumerAdvancedConfigInput` via:
+//
+//	CkafkaConsumerAdvancedConfigArgs{...}
+type CkafkaConsumerAdvancedConfigInput interface {
+	pulumi.Input
+
+	ToCkafkaConsumerAdvancedConfigOutput() CkafkaConsumerAdvancedConfigOutput
+	ToCkafkaConsumerAdvancedConfigOutputWithContext(context.Context) CkafkaConsumerAdvancedConfigOutput
+}
+
+type CkafkaConsumerAdvancedConfigArgs struct {
+	// list of fields used to calculate hash. Supports up to 5 fields.
+	PartitionFields pulumi.StringArrayInput `pulumi:"partitionFields"`
+	// whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: `false`.
+	PartitionHashStatus pulumi.BoolPtrInput `pulumi:"partitionHashStatus"`
+}
+
+func (CkafkaConsumerAdvancedConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CkafkaConsumerAdvancedConfig)(nil)).Elem()
+}
+
+func (i CkafkaConsumerAdvancedConfigArgs) ToCkafkaConsumerAdvancedConfigOutput() CkafkaConsumerAdvancedConfigOutput {
+	return i.ToCkafkaConsumerAdvancedConfigOutputWithContext(context.Background())
+}
+
+func (i CkafkaConsumerAdvancedConfigArgs) ToCkafkaConsumerAdvancedConfigOutputWithContext(ctx context.Context) CkafkaConsumerAdvancedConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CkafkaConsumerAdvancedConfigOutput)
+}
+
+func (i CkafkaConsumerAdvancedConfigArgs) ToCkafkaConsumerAdvancedConfigPtrOutput() CkafkaConsumerAdvancedConfigPtrOutput {
+	return i.ToCkafkaConsumerAdvancedConfigPtrOutputWithContext(context.Background())
+}
+
+func (i CkafkaConsumerAdvancedConfigArgs) ToCkafkaConsumerAdvancedConfigPtrOutputWithContext(ctx context.Context) CkafkaConsumerAdvancedConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CkafkaConsumerAdvancedConfigOutput).ToCkafkaConsumerAdvancedConfigPtrOutputWithContext(ctx)
+}
+
+// CkafkaConsumerAdvancedConfigPtrInput is an input type that accepts CkafkaConsumerAdvancedConfigArgs, CkafkaConsumerAdvancedConfigPtr and CkafkaConsumerAdvancedConfigPtrOutput values.
+// You can construct a concrete instance of `CkafkaConsumerAdvancedConfigPtrInput` via:
+//
+//	        CkafkaConsumerAdvancedConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type CkafkaConsumerAdvancedConfigPtrInput interface {
+	pulumi.Input
+
+	ToCkafkaConsumerAdvancedConfigPtrOutput() CkafkaConsumerAdvancedConfigPtrOutput
+	ToCkafkaConsumerAdvancedConfigPtrOutputWithContext(context.Context) CkafkaConsumerAdvancedConfigPtrOutput
+}
+
+type ckafkaConsumerAdvancedConfigPtrType CkafkaConsumerAdvancedConfigArgs
+
+func CkafkaConsumerAdvancedConfigPtr(v *CkafkaConsumerAdvancedConfigArgs) CkafkaConsumerAdvancedConfigPtrInput {
+	return (*ckafkaConsumerAdvancedConfigPtrType)(v)
+}
+
+func (*ckafkaConsumerAdvancedConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CkafkaConsumerAdvancedConfig)(nil)).Elem()
+}
+
+func (i *ckafkaConsumerAdvancedConfigPtrType) ToCkafkaConsumerAdvancedConfigPtrOutput() CkafkaConsumerAdvancedConfigPtrOutput {
+	return i.ToCkafkaConsumerAdvancedConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *ckafkaConsumerAdvancedConfigPtrType) ToCkafkaConsumerAdvancedConfigPtrOutputWithContext(ctx context.Context) CkafkaConsumerAdvancedConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CkafkaConsumerAdvancedConfigPtrOutput)
+}
+
+type CkafkaConsumerAdvancedConfigOutput struct{ *pulumi.OutputState }
+
+func (CkafkaConsumerAdvancedConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CkafkaConsumerAdvancedConfig)(nil)).Elem()
+}
+
+func (o CkafkaConsumerAdvancedConfigOutput) ToCkafkaConsumerAdvancedConfigOutput() CkafkaConsumerAdvancedConfigOutput {
+	return o
+}
+
+func (o CkafkaConsumerAdvancedConfigOutput) ToCkafkaConsumerAdvancedConfigOutputWithContext(ctx context.Context) CkafkaConsumerAdvancedConfigOutput {
+	return o
+}
+
+func (o CkafkaConsumerAdvancedConfigOutput) ToCkafkaConsumerAdvancedConfigPtrOutput() CkafkaConsumerAdvancedConfigPtrOutput {
+	return o.ToCkafkaConsumerAdvancedConfigPtrOutputWithContext(context.Background())
+}
+
+func (o CkafkaConsumerAdvancedConfigOutput) ToCkafkaConsumerAdvancedConfigPtrOutputWithContext(ctx context.Context) CkafkaConsumerAdvancedConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CkafkaConsumerAdvancedConfig) *CkafkaConsumerAdvancedConfig {
+		return &v
+	}).(CkafkaConsumerAdvancedConfigPtrOutput)
+}
+
+// list of fields used to calculate hash. Supports up to 5 fields.
+func (o CkafkaConsumerAdvancedConfigOutput) PartitionFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v CkafkaConsumerAdvancedConfig) []string { return v.PartitionFields }).(pulumi.StringArrayOutput)
+}
+
+// whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: `false`.
+func (o CkafkaConsumerAdvancedConfigOutput) PartitionHashStatus() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CkafkaConsumerAdvancedConfig) *bool { return v.PartitionHashStatus }).(pulumi.BoolPtrOutput)
+}
+
+type CkafkaConsumerAdvancedConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (CkafkaConsumerAdvancedConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CkafkaConsumerAdvancedConfig)(nil)).Elem()
+}
+
+func (o CkafkaConsumerAdvancedConfigPtrOutput) ToCkafkaConsumerAdvancedConfigPtrOutput() CkafkaConsumerAdvancedConfigPtrOutput {
+	return o
+}
+
+func (o CkafkaConsumerAdvancedConfigPtrOutput) ToCkafkaConsumerAdvancedConfigPtrOutputWithContext(ctx context.Context) CkafkaConsumerAdvancedConfigPtrOutput {
+	return o
+}
+
+func (o CkafkaConsumerAdvancedConfigPtrOutput) Elem() CkafkaConsumerAdvancedConfigOutput {
+	return o.ApplyT(func(v *CkafkaConsumerAdvancedConfig) CkafkaConsumerAdvancedConfig {
+		if v != nil {
+			return *v
+		}
+		var ret CkafkaConsumerAdvancedConfig
+		return ret
+	}).(CkafkaConsumerAdvancedConfigOutput)
+}
+
+// list of fields used to calculate hash. Supports up to 5 fields.
+func (o CkafkaConsumerAdvancedConfigPtrOutput) PartitionFields() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *CkafkaConsumerAdvancedConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.PartitionFields
+	}).(pulumi.StringArrayOutput)
+}
+
+// whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: `false`.
+func (o CkafkaConsumerAdvancedConfigPtrOutput) PartitionHashStatus() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CkafkaConsumerAdvancedConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PartitionHashStatus
+	}).(pulumi.BoolPtrOutput)
+}
+
 type CkafkaConsumerCkafka struct {
 	// instance id.
 	InstanceId string `pulumi:"instanceId"`
-	// instance name.
-	InstanceName string `pulumi:"instanceName"`
-	// topic id of ckafka.
-	TopicId string `pulumi:"topicId"`
+	// instance name.If the delivery task is created using a Role ARN, this field can be left empty.
+	InstanceName *string `pulumi:"instanceName"`
+	// topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
+	TopicId *string `pulumi:"topicId"`
 	// topic name of ckafka.
 	TopicName string `pulumi:"topicName"`
-	// vip.
-	Vip string `pulumi:"vip"`
-	// vport.
-	Vport string `pulumi:"vport"`
+	// vip.If the delivery task is created using a Role ARN, this field can be left empty.
+	Vip *string `pulumi:"vip"`
+	// vport.If the delivery task is created using a Role ARN, this field can be left empty.
+	Vport *string `pulumi:"vport"`
 }
 
 // CkafkaConsumerCkafkaInput is an input type that accepts CkafkaConsumerCkafkaArgs and CkafkaConsumerCkafkaOutput values.
@@ -2606,16 +2762,16 @@ type CkafkaConsumerCkafkaInput interface {
 type CkafkaConsumerCkafkaArgs struct {
 	// instance id.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// instance name.
-	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// topic id of ckafka.
-	TopicId pulumi.StringInput `pulumi:"topicId"`
+	// instance name.If the delivery task is created using a Role ARN, this field can be left empty.
+	InstanceName pulumi.StringPtrInput `pulumi:"instanceName"`
+	// topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
+	TopicId pulumi.StringPtrInput `pulumi:"topicId"`
 	// topic name of ckafka.
 	TopicName pulumi.StringInput `pulumi:"topicName"`
-	// vip.
-	Vip pulumi.StringInput `pulumi:"vip"`
-	// vport.
-	Vport pulumi.StringInput `pulumi:"vport"`
+	// vip.If the delivery task is created using a Role ARN, this field can be left empty.
+	Vip pulumi.StringPtrInput `pulumi:"vip"`
+	// vport.If the delivery task is created using a Role ARN, this field can be left empty.
+	Vport pulumi.StringPtrInput `pulumi:"vport"`
 }
 
 func (CkafkaConsumerCkafkaArgs) ElementType() reflect.Type {
@@ -2700,14 +2856,14 @@ func (o CkafkaConsumerCkafkaOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v CkafkaConsumerCkafka) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// instance name.
-func (o CkafkaConsumerCkafkaOutput) InstanceName() pulumi.StringOutput {
-	return o.ApplyT(func(v CkafkaConsumerCkafka) string { return v.InstanceName }).(pulumi.StringOutput)
+// instance name.If the delivery task is created using a Role ARN, this field can be left empty.
+func (o CkafkaConsumerCkafkaOutput) InstanceName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CkafkaConsumerCkafka) *string { return v.InstanceName }).(pulumi.StringPtrOutput)
 }
 
-// topic id of ckafka.
-func (o CkafkaConsumerCkafkaOutput) TopicId() pulumi.StringOutput {
-	return o.ApplyT(func(v CkafkaConsumerCkafka) string { return v.TopicId }).(pulumi.StringOutput)
+// topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
+func (o CkafkaConsumerCkafkaOutput) TopicId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CkafkaConsumerCkafka) *string { return v.TopicId }).(pulumi.StringPtrOutput)
 }
 
 // topic name of ckafka.
@@ -2715,14 +2871,14 @@ func (o CkafkaConsumerCkafkaOutput) TopicName() pulumi.StringOutput {
 	return o.ApplyT(func(v CkafkaConsumerCkafka) string { return v.TopicName }).(pulumi.StringOutput)
 }
 
-// vip.
-func (o CkafkaConsumerCkafkaOutput) Vip() pulumi.StringOutput {
-	return o.ApplyT(func(v CkafkaConsumerCkafka) string { return v.Vip }).(pulumi.StringOutput)
+// vip.If the delivery task is created using a Role ARN, this field can be left empty.
+func (o CkafkaConsumerCkafkaOutput) Vip() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CkafkaConsumerCkafka) *string { return v.Vip }).(pulumi.StringPtrOutput)
 }
 
-// vport.
-func (o CkafkaConsumerCkafkaOutput) Vport() pulumi.StringOutput {
-	return o.ApplyT(func(v CkafkaConsumerCkafka) string { return v.Vport }).(pulumi.StringOutput)
+// vport.If the delivery task is created using a Role ARN, this field can be left empty.
+func (o CkafkaConsumerCkafkaOutput) Vport() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CkafkaConsumerCkafka) *string { return v.Vport }).(pulumi.StringPtrOutput)
 }
 
 type CkafkaConsumerCkafkaPtrOutput struct{ *pulumi.OutputState }
@@ -2759,23 +2915,23 @@ func (o CkafkaConsumerCkafkaPtrOutput) InstanceId() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// instance name.
+// instance name.If the delivery task is created using a Role ARN, this field can be left empty.
 func (o CkafkaConsumerCkafkaPtrOutput) InstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CkafkaConsumerCkafka) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.InstanceName
+		return v.InstanceName
 	}).(pulumi.StringPtrOutput)
 }
 
-// topic id of ckafka.
+// topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
 func (o CkafkaConsumerCkafkaPtrOutput) TopicId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CkafkaConsumerCkafka) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.TopicId
+		return v.TopicId
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -2789,27 +2945,29 @@ func (o CkafkaConsumerCkafkaPtrOutput) TopicName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// vip.
+// vip.If the delivery task is created using a Role ARN, this field can be left empty.
 func (o CkafkaConsumerCkafkaPtrOutput) Vip() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CkafkaConsumerCkafka) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.Vip
+		return v.Vip
 	}).(pulumi.StringPtrOutput)
 }
 
-// vport.
+// vport.If the delivery task is created using a Role ARN, this field can be left empty.
 func (o CkafkaConsumerCkafkaPtrOutput) Vport() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CkafkaConsumerCkafka) *string {
 		if v == nil {
 			return nil
 		}
-		return &v.Vport
+		return v.Vport
 	}).(pulumi.StringPtrOutput)
 }
 
 type CkafkaConsumerContent struct {
+	// whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `false`.
+	AutoConvertNumber *bool `pulumi:"autoConvertNumber"`
 	// whether to deliver the TAG info.
 	EnableTag bool `pulumi:"enableTag"`
 	// JSON format for delivery. Valid values:
@@ -2834,6 +2992,8 @@ type CkafkaConsumerContentInput interface {
 }
 
 type CkafkaConsumerContentArgs struct {
+	// whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `false`.
+	AutoConvertNumber pulumi.BoolPtrInput `pulumi:"autoConvertNumber"`
 	// whether to deliver the TAG info.
 	EnableTag pulumi.BoolInput `pulumi:"enableTag"`
 	// JSON format for delivery. Valid values:
@@ -2923,6 +3083,11 @@ func (o CkafkaConsumerContentOutput) ToCkafkaConsumerContentPtrOutputWithContext
 	}).(CkafkaConsumerContentPtrOutput)
 }
 
+// whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `false`.
+func (o CkafkaConsumerContentOutput) AutoConvertNumber() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CkafkaConsumerContent) *bool { return v.AutoConvertNumber }).(pulumi.BoolPtrOutput)
+}
+
 // whether to deliver the TAG info.
 func (o CkafkaConsumerContentOutput) EnableTag() pulumi.BoolOutput {
 	return o.ApplyT(func(v CkafkaConsumerContent) bool { return v.EnableTag }).(pulumi.BoolOutput)
@@ -2970,6 +3135,16 @@ func (o CkafkaConsumerContentPtrOutput) Elem() CkafkaConsumerContentOutput {
 		var ret CkafkaConsumerContent
 		return ret
 	}).(CkafkaConsumerContentOutput)
+}
+
+// whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `false`.
+func (o CkafkaConsumerContentPtrOutput) AutoConvertNumber() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CkafkaConsumerContent) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AutoConvertNumber
+	}).(pulumi.BoolPtrOutput)
 }
 
 // whether to deliver the TAG info.
@@ -3020,6 +3195,962 @@ func (o CkafkaConsumerContentPtrOutput) TimestampAccuracy() pulumi.IntPtrOutput 
 		}
 		return v.TimestampAccuracy
 	}).(pulumi.IntPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfig struct {
+	// Whether to enable automatic split. Default value: `true`.
+	AutoSplit *bool `pulumi:"autoSplit"`
+	// Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+	BillingMode *int `pulumi:"billingMode"`
+	// User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+	CustomKmsInfo *CloudProductLogTaskV2TopicConfigCustomKmsInfo `pulumi:"customKmsInfo"`
+	// Log topic description.
+	Describes *string `pulumi:"describes"`
+	// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+	Encryption *int `pulumi:"encryption"`
+	// Topic extension information.
+	Extends *CloudProductLogTaskV2TopicConfigExtends `pulumi:"extends"`
+	// `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hotPeriod` must be greater than or equal to 7 and less than `period`. Only effective when `storageType` is `hot`. Not supported for metric topics.
+	HotPeriod *int `pulumi:"hotPeriod"`
+	// Whether to record the public network source IP and the server receiving time.
+	IsSourceFrom *bool `pulumi:"isSourceFrom"`
+	// Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+	IsWebTracking *bool `pulumi:"isWebTracking"`
+	// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+	MaxSplitPartitions *int `pulumi:"maxSplitPartitions"`
+	// Number of log topic partitions. Default: 1, maximum: 10.
+	PartitionCount *int `pulumi:"partitionCount"`
+	// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+	Period *int `pulumi:"period"`
+	// Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+	StorageType *string `pulumi:"storageType"`
+	// Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+	TopicId *string `pulumi:"topicId"`
+}
+
+// CloudProductLogTaskV2TopicConfigInput is an input type that accepts CloudProductLogTaskV2TopicConfigArgs and CloudProductLogTaskV2TopicConfigOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigInput` via:
+//
+//	CloudProductLogTaskV2TopicConfigArgs{...}
+type CloudProductLogTaskV2TopicConfigInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigOutput() CloudProductLogTaskV2TopicConfigOutput
+	ToCloudProductLogTaskV2TopicConfigOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigOutput
+}
+
+type CloudProductLogTaskV2TopicConfigArgs struct {
+	// Whether to enable automatic split. Default value: `true`.
+	AutoSplit pulumi.BoolPtrInput `pulumi:"autoSplit"`
+	// Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+	BillingMode pulumi.IntPtrInput `pulumi:"billingMode"`
+	// User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+	CustomKmsInfo CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrInput `pulumi:"customKmsInfo"`
+	// Log topic description.
+	Describes pulumi.StringPtrInput `pulumi:"describes"`
+	// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+	Encryption pulumi.IntPtrInput `pulumi:"encryption"`
+	// Topic extension information.
+	Extends CloudProductLogTaskV2TopicConfigExtendsPtrInput `pulumi:"extends"`
+	// `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hotPeriod` must be greater than or equal to 7 and less than `period`. Only effective when `storageType` is `hot`. Not supported for metric topics.
+	HotPeriod pulumi.IntPtrInput `pulumi:"hotPeriod"`
+	// Whether to record the public network source IP and the server receiving time.
+	IsSourceFrom pulumi.BoolPtrInput `pulumi:"isSourceFrom"`
+	// Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+	IsWebTracking pulumi.BoolPtrInput `pulumi:"isWebTracking"`
+	// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+	MaxSplitPartitions pulumi.IntPtrInput `pulumi:"maxSplitPartitions"`
+	// Number of log topic partitions. Default: 1, maximum: 10.
+	PartitionCount pulumi.IntPtrInput `pulumi:"partitionCount"`
+	// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+	Period pulumi.IntPtrInput `pulumi:"period"`
+	// Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+	StorageType pulumi.StringPtrInput `pulumi:"storageType"`
+	// Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+	TopicId pulumi.StringPtrInput `pulumi:"topicId"`
+}
+
+func (CloudProductLogTaskV2TopicConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfig)(nil)).Elem()
+}
+
+func (i CloudProductLogTaskV2TopicConfigArgs) ToCloudProductLogTaskV2TopicConfigOutput() CloudProductLogTaskV2TopicConfigOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigArgs) ToCloudProductLogTaskV2TopicConfigOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigOutput)
+}
+
+func (i CloudProductLogTaskV2TopicConfigArgs) ToCloudProductLogTaskV2TopicConfigPtrOutput() CloudProductLogTaskV2TopicConfigPtrOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigPtrOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigArgs) ToCloudProductLogTaskV2TopicConfigPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigOutput).ToCloudProductLogTaskV2TopicConfigPtrOutputWithContext(ctx)
+}
+
+// CloudProductLogTaskV2TopicConfigPtrInput is an input type that accepts CloudProductLogTaskV2TopicConfigArgs, CloudProductLogTaskV2TopicConfigPtr and CloudProductLogTaskV2TopicConfigPtrOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigPtrInput` via:
+//
+//	        CloudProductLogTaskV2TopicConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type CloudProductLogTaskV2TopicConfigPtrInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigPtrOutput() CloudProductLogTaskV2TopicConfigPtrOutput
+	ToCloudProductLogTaskV2TopicConfigPtrOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigPtrOutput
+}
+
+type cloudProductLogTaskV2TopicConfigPtrType CloudProductLogTaskV2TopicConfigArgs
+
+func CloudProductLogTaskV2TopicConfigPtr(v *CloudProductLogTaskV2TopicConfigArgs) CloudProductLogTaskV2TopicConfigPtrInput {
+	return (*cloudProductLogTaskV2TopicConfigPtrType)(v)
+}
+
+func (*cloudProductLogTaskV2TopicConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudProductLogTaskV2TopicConfig)(nil)).Elem()
+}
+
+func (i *cloudProductLogTaskV2TopicConfigPtrType) ToCloudProductLogTaskV2TopicConfigPtrOutput() CloudProductLogTaskV2TopicConfigPtrOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *cloudProductLogTaskV2TopicConfigPtrType) ToCloudProductLogTaskV2TopicConfigPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfig)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigOutput) ToCloudProductLogTaskV2TopicConfigOutput() CloudProductLogTaskV2TopicConfigOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigOutput) ToCloudProductLogTaskV2TopicConfigOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigOutput) ToCloudProductLogTaskV2TopicConfigPtrOutput() CloudProductLogTaskV2TopicConfigPtrOutput {
+	return o.ToCloudProductLogTaskV2TopicConfigPtrOutputWithContext(context.Background())
+}
+
+func (o CloudProductLogTaskV2TopicConfigOutput) ToCloudProductLogTaskV2TopicConfigPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CloudProductLogTaskV2TopicConfig) *CloudProductLogTaskV2TopicConfig {
+		return &v
+	}).(CloudProductLogTaskV2TopicConfigPtrOutput)
+}
+
+// Whether to enable automatic split. Default value: `true`.
+func (o CloudProductLogTaskV2TopicConfigOutput) AutoSplit() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *bool { return v.AutoSplit }).(pulumi.BoolPtrOutput)
+}
+
+// Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+func (o CloudProductLogTaskV2TopicConfigOutput) BillingMode() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *int { return v.BillingMode }).(pulumi.IntPtrOutput)
+}
+
+// User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+func (o CloudProductLogTaskV2TopicConfigOutput) CustomKmsInfo() CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *CloudProductLogTaskV2TopicConfigCustomKmsInfo {
+		return v.CustomKmsInfo
+	}).(CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput)
+}
+
+// Log topic description.
+func (o CloudProductLogTaskV2TopicConfigOutput) Describes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *string { return v.Describes }).(pulumi.StringPtrOutput)
+}
+
+// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+func (o CloudProductLogTaskV2TopicConfigOutput) Encryption() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *int { return v.Encryption }).(pulumi.IntPtrOutput)
+}
+
+// Topic extension information.
+func (o CloudProductLogTaskV2TopicConfigOutput) Extends() CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *CloudProductLogTaskV2TopicConfigExtends { return v.Extends }).(CloudProductLogTaskV2TopicConfigExtendsPtrOutput)
+}
+
+// `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hotPeriod` must be greater than or equal to 7 and less than `period`. Only effective when `storageType` is `hot`. Not supported for metric topics.
+func (o CloudProductLogTaskV2TopicConfigOutput) HotPeriod() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *int { return v.HotPeriod }).(pulumi.IntPtrOutput)
+}
+
+// Whether to record the public network source IP and the server receiving time.
+func (o CloudProductLogTaskV2TopicConfigOutput) IsSourceFrom() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *bool { return v.IsSourceFrom }).(pulumi.BoolPtrOutput)
+}
+
+// Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+func (o CloudProductLogTaskV2TopicConfigOutput) IsWebTracking() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *bool { return v.IsWebTracking }).(pulumi.BoolPtrOutput)
+}
+
+// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+func (o CloudProductLogTaskV2TopicConfigOutput) MaxSplitPartitions() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *int { return v.MaxSplitPartitions }).(pulumi.IntPtrOutput)
+}
+
+// Number of log topic partitions. Default: 1, maximum: 10.
+func (o CloudProductLogTaskV2TopicConfigOutput) PartitionCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *int { return v.PartitionCount }).(pulumi.IntPtrOutput)
+}
+
+// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+func (o CloudProductLogTaskV2TopicConfigOutput) Period() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *int { return v.Period }).(pulumi.IntPtrOutput)
+}
+
+// Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+func (o CloudProductLogTaskV2TopicConfigOutput) StorageType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *string { return v.StorageType }).(pulumi.StringPtrOutput)
+}
+
+// Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+func (o CloudProductLogTaskV2TopicConfigOutput) TopicId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfig) *string { return v.TopicId }).(pulumi.StringPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudProductLogTaskV2TopicConfig)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) ToCloudProductLogTaskV2TopicConfigPtrOutput() CloudProductLogTaskV2TopicConfigPtrOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) ToCloudProductLogTaskV2TopicConfigPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigPtrOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) Elem() CloudProductLogTaskV2TopicConfigOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) CloudProductLogTaskV2TopicConfig {
+		if v != nil {
+			return *v
+		}
+		var ret CloudProductLogTaskV2TopicConfig
+		return ret
+	}).(CloudProductLogTaskV2TopicConfigOutput)
+}
+
+// Whether to enable automatic split. Default value: `true`.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) AutoSplit() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AutoSplit
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) BillingMode() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.BillingMode
+	}).(pulumi.IntPtrOutput)
+}
+
+// User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) CustomKmsInfo() CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *CloudProductLogTaskV2TopicConfigCustomKmsInfo {
+		if v == nil {
+			return nil
+		}
+		return v.CustomKmsInfo
+	}).(CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput)
+}
+
+// Log topic description.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) Describes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Describes
+	}).(pulumi.StringPtrOutput)
+}
+
+// Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) Encryption() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Encryption
+	}).(pulumi.IntPtrOutput)
+}
+
+// Topic extension information.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) Extends() CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *CloudProductLogTaskV2TopicConfigExtends {
+		if v == nil {
+			return nil
+		}
+		return v.Extends
+	}).(CloudProductLogTaskV2TopicConfigExtendsPtrOutput)
+}
+
+// `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hotPeriod` must be greater than or equal to 7 and less than `period`. Only effective when `storageType` is `hot`. Not supported for metric topics.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) HotPeriod() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.HotPeriod
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to record the public network source IP and the server receiving time.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) IsSourceFrom() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsSourceFrom
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) IsWebTracking() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsWebTracking
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) MaxSplitPartitions() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxSplitPartitions
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of log topic partitions. Default: 1, maximum: 10.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) PartitionCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PartitionCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) Period() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Period
+	}).(pulumi.IntPtrOutput)
+}
+
+// Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) StorageType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StorageType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+func (o CloudProductLogTaskV2TopicConfigPtrOutput) TopicId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TopicId
+	}).(pulumi.StringPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigCustomKmsInfo struct {
+	// KMS key ID.
+	KmsKeyId *string `pulumi:"kmsKeyId"`
+	// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+	KmsRegion *string `pulumi:"kmsRegion"`
+}
+
+// CloudProductLogTaskV2TopicConfigCustomKmsInfoInput is an input type that accepts CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs and CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigCustomKmsInfoInput` via:
+//
+//	CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs{...}
+type CloudProductLogTaskV2TopicConfigCustomKmsInfoInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigCustomKmsInfoOutput() CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput
+	ToCloudProductLogTaskV2TopicConfigCustomKmsInfoOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput
+}
+
+type CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs struct {
+	// KMS key ID.
+	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
+	// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+	KmsRegion pulumi.StringPtrInput `pulumi:"kmsRegion"`
+}
+
+func (CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfigCustomKmsInfo)(nil)).Elem()
+}
+
+func (i CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoOutput() CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigCustomKmsInfoOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput)
+}
+
+func (i CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput() CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput).ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutputWithContext(ctx)
+}
+
+// CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrInput is an input type that accepts CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs, CloudProductLogTaskV2TopicConfigCustomKmsInfoPtr and CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrInput` via:
+//
+//	        CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput() CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput
+	ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput
+}
+
+type cloudProductLogTaskV2TopicConfigCustomKmsInfoPtrType CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs
+
+func CloudProductLogTaskV2TopicConfigCustomKmsInfoPtr(v *CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs) CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrInput {
+	return (*cloudProductLogTaskV2TopicConfigCustomKmsInfoPtrType)(v)
+}
+
+func (*cloudProductLogTaskV2TopicConfigCustomKmsInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudProductLogTaskV2TopicConfigCustomKmsInfo)(nil)).Elem()
+}
+
+func (i *cloudProductLogTaskV2TopicConfigCustomKmsInfoPtrType) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput() CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *cloudProductLogTaskV2TopicConfigCustomKmsInfoPtrType) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfigCustomKmsInfo)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoOutput() CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput() CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return o.ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutputWithContext(context.Background())
+}
+
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CloudProductLogTaskV2TopicConfigCustomKmsInfo) *CloudProductLogTaskV2TopicConfigCustomKmsInfo {
+		return &v
+	}).(CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput)
+}
+
+// KMS key ID.
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput) KmsKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfigCustomKmsInfo) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
+}
+
+// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput) KmsRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfigCustomKmsInfo) *string { return v.KmsRegion }).(pulumi.StringPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudProductLogTaskV2TopicConfigCustomKmsInfo)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput() CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput) ToCloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput) Elem() CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfigCustomKmsInfo) CloudProductLogTaskV2TopicConfigCustomKmsInfo {
+		if v != nil {
+			return *v
+		}
+		var ret CloudProductLogTaskV2TopicConfigCustomKmsInfo
+		return ret
+	}).(CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput)
+}
+
+// KMS key ID.
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput) KmsKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfigCustomKmsInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KmsKeyId
+	}).(pulumi.StringPtrOutput)
+}
+
+// KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+func (o CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput) KmsRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfigCustomKmsInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KmsRegion
+	}).(pulumi.StringPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigExtends struct {
+	// Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+	AnonymousAccess *CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess `pulumi:"anonymousAccess"`
+}
+
+// CloudProductLogTaskV2TopicConfigExtendsInput is an input type that accepts CloudProductLogTaskV2TopicConfigExtendsArgs and CloudProductLogTaskV2TopicConfigExtendsOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigExtendsInput` via:
+//
+//	CloudProductLogTaskV2TopicConfigExtendsArgs{...}
+type CloudProductLogTaskV2TopicConfigExtendsInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigExtendsOutput() CloudProductLogTaskV2TopicConfigExtendsOutput
+	ToCloudProductLogTaskV2TopicConfigExtendsOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigExtendsOutput
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsArgs struct {
+	// Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+	AnonymousAccess CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrInput `pulumi:"anonymousAccess"`
+}
+
+func (CloudProductLogTaskV2TopicConfigExtendsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtends)(nil)).Elem()
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsArgs) ToCloudProductLogTaskV2TopicConfigExtendsOutput() CloudProductLogTaskV2TopicConfigExtendsOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigExtendsOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsArgs) ToCloudProductLogTaskV2TopicConfigExtendsOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigExtendsOutput)
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsArgs) ToCloudProductLogTaskV2TopicConfigExtendsPtrOutput() CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigExtendsPtrOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsArgs) ToCloudProductLogTaskV2TopicConfigExtendsPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigExtendsOutput).ToCloudProductLogTaskV2TopicConfigExtendsPtrOutputWithContext(ctx)
+}
+
+// CloudProductLogTaskV2TopicConfigExtendsPtrInput is an input type that accepts CloudProductLogTaskV2TopicConfigExtendsArgs, CloudProductLogTaskV2TopicConfigExtendsPtr and CloudProductLogTaskV2TopicConfigExtendsPtrOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigExtendsPtrInput` via:
+//
+//	        CloudProductLogTaskV2TopicConfigExtendsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CloudProductLogTaskV2TopicConfigExtendsPtrInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigExtendsPtrOutput() CloudProductLogTaskV2TopicConfigExtendsPtrOutput
+	ToCloudProductLogTaskV2TopicConfigExtendsPtrOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigExtendsPtrOutput
+}
+
+type cloudProductLogTaskV2TopicConfigExtendsPtrType CloudProductLogTaskV2TopicConfigExtendsArgs
+
+func CloudProductLogTaskV2TopicConfigExtendsPtr(v *CloudProductLogTaskV2TopicConfigExtendsArgs) CloudProductLogTaskV2TopicConfigExtendsPtrInput {
+	return (*cloudProductLogTaskV2TopicConfigExtendsPtrType)(v)
+}
+
+func (*cloudProductLogTaskV2TopicConfigExtendsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudProductLogTaskV2TopicConfigExtends)(nil)).Elem()
+}
+
+func (i *cloudProductLogTaskV2TopicConfigExtendsPtrType) ToCloudProductLogTaskV2TopicConfigExtendsPtrOutput() CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigExtendsPtrOutputWithContext(context.Background())
+}
+
+func (i *cloudProductLogTaskV2TopicConfigExtendsPtrType) ToCloudProductLogTaskV2TopicConfigExtendsPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigExtendsPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigExtendsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtends)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsOutput) ToCloudProductLogTaskV2TopicConfigExtendsOutput() CloudProductLogTaskV2TopicConfigExtendsOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsOutput) ToCloudProductLogTaskV2TopicConfigExtendsOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsOutput) ToCloudProductLogTaskV2TopicConfigExtendsPtrOutput() CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return o.ToCloudProductLogTaskV2TopicConfigExtendsPtrOutputWithContext(context.Background())
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsOutput) ToCloudProductLogTaskV2TopicConfigExtendsPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CloudProductLogTaskV2TopicConfigExtends) *CloudProductLogTaskV2TopicConfigExtends {
+		return &v
+	}).(CloudProductLogTaskV2TopicConfigExtendsPtrOutput)
+}
+
+// Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+func (o CloudProductLogTaskV2TopicConfigExtendsOutput) AnonymousAccess() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfigExtends) *CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess {
+		return v.AnonymousAccess
+	}).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsPtrOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigExtendsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudProductLogTaskV2TopicConfigExtends)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsPtrOutput) ToCloudProductLogTaskV2TopicConfigExtendsPtrOutput() CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsPtrOutput) ToCloudProductLogTaskV2TopicConfigExtendsPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsPtrOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsPtrOutput) Elem() CloudProductLogTaskV2TopicConfigExtendsOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfigExtends) CloudProductLogTaskV2TopicConfigExtends {
+		if v != nil {
+			return *v
+		}
+		var ret CloudProductLogTaskV2TopicConfigExtends
+		return ret
+	}).(CloudProductLogTaskV2TopicConfigExtendsOutput)
+}
+
+// Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+func (o CloudProductLogTaskV2TopicConfigExtendsPtrOutput) AnonymousAccess() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfigExtends) *CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess {
+		if v == nil {
+			return nil
+		}
+		return v.AnonymousAccess
+	}).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess struct {
+	// Condition list.
+	Conditions []CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition `pulumi:"conditions"`
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	Operations []string `pulumi:"operations"`
+}
+
+// CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessInput is an input type that accepts CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs and CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessInput` via:
+//
+//	CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs{...}
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput
+	ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs struct {
+	// Condition list.
+	Conditions CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayInput `pulumi:"conditions"`
+	// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+	Operations pulumi.StringArrayInput `pulumi:"operations"`
+}
+
+func (CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess)(nil)).Elem()
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput)
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput).ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutputWithContext(ctx)
+}
+
+// CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrInput is an input type that accepts CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs, CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtr and CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrInput` via:
+//
+//	        CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs{...}
+//
+//	or:
+//
+//	        nil
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput
+	ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput
+}
+
+type cloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrType CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs
+
+func CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtr(v *CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrInput {
+	return (*cloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrType)(v)
+}
+
+func (*cloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess)(nil)).Elem()
+}
+
+func (i *cloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrType) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutputWithContext(context.Background())
+}
+
+func (i *cloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrType) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return o.ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutputWithContext(context.Background())
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess) *CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess {
+		return &v
+	}).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput)
+}
+
+// Condition list.
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput) Conditions() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess) []CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition {
+		return v.Conditions
+	}).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput)
+}
+
+// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput) Operations() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess) []string { return v.Operations }).(pulumi.StringArrayOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput) Elem() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess {
+		if v != nil {
+			return *v
+		}
+		var ret CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess
+		return ret
+	}).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput)
+}
+
+// Condition list.
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput) Conditions() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess) []CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition {
+		if v == nil {
+			return nil
+		}
+		return v.Conditions
+	}).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput)
+}
+
+// Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput) Operations() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Operations
+	}).(pulumi.StringArrayOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition struct {
+	// Condition attribute, currently only VpcID is supported.
+	Attributes *string `pulumi:"attributes"`
+	// The value of the corresponding conditional attribute.
+	ConditionValue *string `pulumi:"conditionValue"`
+	// Conditional rule, `1`: equal, `2`: not equal.
+	Rule *int `pulumi:"rule"`
+}
+
+// CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionInput is an input type that accepts CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArgs and CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionInput` via:
+//
+//	CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArgs{...}
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput
+	ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArgs struct {
+	// Condition attribute, currently only VpcID is supported.
+	Attributes pulumi.StringPtrInput `pulumi:"attributes"`
+	// The value of the corresponding conditional attribute.
+	ConditionValue pulumi.StringPtrInput `pulumi:"conditionValue"`
+	// Conditional rule, `1`: equal, `2`: not equal.
+	Rule pulumi.IntPtrInput `pulumi:"rule"`
+}
+
+func (CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition)(nil)).Elem()
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArgs) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArgs) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput)
+}
+
+// CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayInput is an input type that accepts CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArray and CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput values.
+// You can construct a concrete instance of `CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayInput` via:
+//
+//	CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArray{ CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArgs{...} }
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayInput interface {
+	pulumi.Input
+
+	ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput
+	ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutputWithContext(context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArray []CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionInput
+
+func (CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition)(nil)).Elem()
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArray) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput {
+	return i.ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutputWithContext(context.Background())
+}
+
+func (i CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArray) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput {
+	return o
+}
+
+// Condition attribute, currently only VpcID is supported.
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput) Attributes() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition) *string { return v.Attributes }).(pulumi.StringPtrOutput)
+}
+
+// The value of the corresponding conditional attribute.
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput) ConditionValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition) *string {
+		return v.ConditionValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// Conditional rule, `1`: equal, `2`: not equal.
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput) Rule() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition) *int { return v.Rule }).(pulumi.IntPtrOutput)
+}
+
+type CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition)(nil)).Elem()
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput() CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput) ToCloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutputWithContext(ctx context.Context) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput {
+	return o
+}
+
+func (o CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput) Index(i pulumi.IntInput) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition {
+		return vs[0].([]CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition)[vs[1].(int)]
+	}).(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput)
 }
 
 type ConfigExcludePath struct {
@@ -22936,10 +24067,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmNoticeNoticeRuleWebCallbackArrayInput)(nil)).Elem(), AlarmNoticeNoticeRuleWebCallbackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmNoticeWebCallbackInput)(nil)).Elem(), AlarmNoticeWebCallbackArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmNoticeWebCallbackArrayInput)(nil)).Elem(), AlarmNoticeWebCallbackArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CkafkaConsumerAdvancedConfigInput)(nil)).Elem(), CkafkaConsumerAdvancedConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CkafkaConsumerAdvancedConfigPtrInput)(nil)).Elem(), CkafkaConsumerAdvancedConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CkafkaConsumerCkafkaInput)(nil)).Elem(), CkafkaConsumerCkafkaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CkafkaConsumerCkafkaPtrInput)(nil)).Elem(), CkafkaConsumerCkafkaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CkafkaConsumerContentInput)(nil)).Elem(), CkafkaConsumerContentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CkafkaConsumerContentPtrInput)(nil)).Elem(), CkafkaConsumerContentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigPtrInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigCustomKmsInfoInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigExtendsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsPtrInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigExtendsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayInput)(nil)).Elem(), CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConfigExcludePathInput)(nil)).Elem(), ConfigExcludePathArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConfigExcludePathArrayInput)(nil)).Elem(), ConfigExcludePathArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConfigExtraContainerFileInput)(nil)).Elem(), ConfigExtraContainerFileArgs{})
@@ -23218,10 +24361,22 @@ func init() {
 	pulumi.RegisterOutputType(AlarmNoticeNoticeRuleWebCallbackArrayOutput{})
 	pulumi.RegisterOutputType(AlarmNoticeWebCallbackOutput{})
 	pulumi.RegisterOutputType(AlarmNoticeWebCallbackArrayOutput{})
+	pulumi.RegisterOutputType(CkafkaConsumerAdvancedConfigOutput{})
+	pulumi.RegisterOutputType(CkafkaConsumerAdvancedConfigPtrOutput{})
 	pulumi.RegisterOutputType(CkafkaConsumerCkafkaOutput{})
 	pulumi.RegisterOutputType(CkafkaConsumerCkafkaPtrOutput{})
 	pulumi.RegisterOutputType(CkafkaConsumerContentOutput{})
 	pulumi.RegisterOutputType(CkafkaConsumerContentPtrOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigPtrOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigCustomKmsInfoOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigCustomKmsInfoPtrOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigExtendsOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigExtendsPtrOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessPtrOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionOutput{})
+	pulumi.RegisterOutputType(CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArrayOutput{})
 	pulumi.RegisterOutputType(ConfigExcludePathOutput{})
 	pulumi.RegisterOutputType(ConfigExcludePathArrayOutput{})
 	pulumi.RegisterOutputType(ConfigExtraContainerFileOutput{})

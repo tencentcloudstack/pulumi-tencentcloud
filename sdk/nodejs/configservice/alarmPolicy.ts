@@ -4,6 +4,54 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a Config alarm policy.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.configservice.AlarmPolicy("example", {
+ *     name: "tf-example",
+ *     type: 1,
+ *     eventScopes: [1],
+ *     riskLevels: [
+ *         1,
+ *         2,
+ *     ],
+ *     noticeTime: "09:30:00~23:30:00",
+ *     notificationMechanism: "Send in real time",
+ *     status: 1,
+ *     noticePeriods: [
+ *         1,
+ *         2,
+ *         3,
+ *         4,
+ *         5,
+ *     ],
+ *     description: "tf example alarm policy",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [AddAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85014)
+ * * Read: [ListAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85013)
+ * * Update: [UpdateAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85012)
+ * * Delete: [DeleteAlarmPolicy](https://www.tencentcloud.com/document/api/1164/84988)
+ *
+ * ## Import
+ *
+ * Config alarm policy can be imported using the alarmPolicyId, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Config/alarmPolicy:AlarmPolicy example 65
+ * ```
+ */
 export class AlarmPolicy extends pulumi.CustomResource {
     /**
      * Get an existing AlarmPolicy resource's state with the given name, ID, and optional extra

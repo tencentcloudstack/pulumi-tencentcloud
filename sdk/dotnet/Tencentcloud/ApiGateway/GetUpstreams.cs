@@ -32,6 +32,41 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.ApiGateway
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Filtered Queries
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.ApiGateway.GetUpstreams.Invoke(new()
+        ///     {
+        ///         UpstreamId = "upstream-4n5bfklc",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.ApiGateway.Inputs.GetUpstreamsFilterInputArgs
+        ///             {
+        ///                 Name = "ServiceId",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "service-hvg0uueg",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeUpstreamBindApis](https://www.tencentcloud.com/search/?wd=DescribeUpstreamBindApis&amp;type=document&amp;lang=en)
         /// </summary>
         public static Task<GetUpstreamsResult> InvokeAsync(GetUpstreamsArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetUpstreamsResult>("tencentcloud:ApiGateway/getUpstreams:getUpstreams", args ?? new GetUpstreamsArgs(), options.WithDefaults());
@@ -56,6 +91,41 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.ApiGateway
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Filtered Queries
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.ApiGateway.GetUpstreams.Invoke(new()
+        ///     {
+        ///         UpstreamId = "upstream-4n5bfklc",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.ApiGateway.Inputs.GetUpstreamsFilterInputArgs
+        ///             {
+        ///                 Name = "ServiceId",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "service-hvg0uueg",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeUpstreamBindApis](https://www.tencentcloud.com/search/?wd=DescribeUpstreamBindApis&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetUpstreamsResult> Invoke(GetUpstreamsInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetUpstreamsResult>("tencentcloud:ApiGateway/getUpstreams:getUpstreams", args ?? new GetUpstreamsInvokeArgs(), options.WithDefaults());
@@ -80,6 +150,41 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.ApiGateway
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Filtered Queries
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.ApiGateway.GetUpstreams.Invoke(new()
+        ///     {
+        ///         UpstreamId = "upstream-4n5bfklc",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.ApiGateway.Inputs.GetUpstreamsFilterInputArgs
+        ///             {
+        ///                 Name = "ServiceId",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "service-hvg0uueg",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeUpstreamBindApis](https://www.tencentcloud.com/search/?wd=DescribeUpstreamBindApis&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetUpstreamsResult> Invoke(GetUpstreamsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetUpstreamsResult>("tencentcloud:ApiGateway/getUpstreams:getUpstreams", args ?? new GetUpstreamsInvokeArgs(), options.WithDefaults());

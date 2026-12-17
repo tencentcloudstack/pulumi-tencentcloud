@@ -6188,6 +6188,8 @@ type DomainOrigin struct {
 	OriginPullProtocol *string `pulumi:"originPullProtocol"`
 	// Master origin server type. The following types are supported: `domain`: Domain name, `domainv6`: IPv6 domain name, `cos`: COS bucket address, `thirdParty`: Third-party object storage origin, `igtm`: IGTM origin, `ip`: IP address, `ipv6`: One IPv6 address, `ipIpv6`: Multiple IPv4 addresses and one IPv6 address, `ipDomain`: IP addresses and domain names (only available to beta users), `ipDomainv6`: Multiple IPv4 addresses and one IPv6 domain name, `ipv6Domain`: Multiple IPv6 addresses and one domain name, `ipv6Domainv6`: Multiple IPv6 addresses and one IPv6 domain name, `domainDomainv6`: Multiple IPv4 domain names and one IPv6 domain name, `ipIpv6Domain`: Multiple IPv4 and IPv6 addresses and one domain name, `ipIpv6Domainv6`: Multiple IPv4 and IPv6 addresses and one IPv6 domain name, `ipDomainDomainv6`: Multiple IPv4 addresses and IPv4 domain names and one IPv6 domain name, `ipv6DomainDomainv6`: Multiple IPv4 domain names and IPv6 addresses and one IPv6 domain name, `ipIpv6DomainDomainv6`: Multiple IPv4 and IPv6 addresses and IPv4 domain names and one IPv6 domain name.
 	OriginType string `pulumi:"originType"`
+	// Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
+	PathBasedOrigins []DomainOriginPathBasedOrigin `pulumi:"pathBasedOrigins"`
 	// Origin path rewrite rules. Each element configures a path-based origin routing rule.
 	PathRules []DomainOriginPathRule `pulumi:"pathRules"`
 	// Host header used when accessing the origin server on path match. If left empty, the default ServerName is used.
@@ -6222,6 +6224,8 @@ type DomainOriginArgs struct {
 	OriginPullProtocol pulumi.StringPtrInput `pulumi:"originPullProtocol"`
 	// Master origin server type. The following types are supported: `domain`: Domain name, `domainv6`: IPv6 domain name, `cos`: COS bucket address, `thirdParty`: Third-party object storage origin, `igtm`: IGTM origin, `ip`: IP address, `ipv6`: One IPv6 address, `ipIpv6`: Multiple IPv4 addresses and one IPv6 address, `ipDomain`: IP addresses and domain names (only available to beta users), `ipDomainv6`: Multiple IPv4 addresses and one IPv6 domain name, `ipv6Domain`: Multiple IPv6 addresses and one domain name, `ipv6Domainv6`: Multiple IPv6 addresses and one IPv6 domain name, `domainDomainv6`: Multiple IPv4 domain names and one IPv6 domain name, `ipIpv6Domain`: Multiple IPv4 and IPv6 addresses and one domain name, `ipIpv6Domainv6`: Multiple IPv4 and IPv6 addresses and one IPv6 domain name, `ipDomainDomainv6`: Multiple IPv4 addresses and IPv4 domain names and one IPv6 domain name, `ipv6DomainDomainv6`: Multiple IPv4 domain names and IPv6 addresses and one IPv6 domain name, `ipIpv6DomainDomainv6`: Multiple IPv4 and IPv6 addresses and IPv4 domain names and one IPv6 domain name.
 	OriginType pulumi.StringInput `pulumi:"originType"`
+	// Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
+	PathBasedOrigins DomainOriginPathBasedOriginArrayInput `pulumi:"pathBasedOrigins"`
 	// Origin path rewrite rules. Each element configures a path-based origin routing rule.
 	PathRules DomainOriginPathRuleArrayInput `pulumi:"pathRules"`
 	// Host header used when accessing the origin server on path match. If left empty, the default ServerName is used.
@@ -6345,6 +6349,11 @@ func (o DomainOriginOutput) OriginType() pulumi.StringOutput {
 	return o.ApplyT(func(v DomainOrigin) string { return v.OriginType }).(pulumi.StringOutput)
 }
 
+// Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
+func (o DomainOriginOutput) PathBasedOrigins() DomainOriginPathBasedOriginArrayOutput {
+	return o.ApplyT(func(v DomainOrigin) []DomainOriginPathBasedOrigin { return v.PathBasedOrigins }).(DomainOriginPathBasedOriginArrayOutput)
+}
+
 // Origin path rewrite rules. Each element configures a path-based origin routing rule.
 func (o DomainOriginOutput) PathRules() DomainOriginPathRuleArrayOutput {
 	return o.ApplyT(func(v DomainOrigin) []DomainOriginPathRule { return v.PathRules }).(DomainOriginPathRuleArrayOutput)
@@ -6457,6 +6466,16 @@ func (o DomainOriginPtrOutput) OriginType() pulumi.StringPtrOutput {
 		}
 		return &v.OriginType
 	}).(pulumi.StringPtrOutput)
+}
+
+// Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
+func (o DomainOriginPtrOutput) PathBasedOrigins() DomainOriginPathBasedOriginArrayOutput {
+	return o.ApplyT(func(v *DomainOrigin) []DomainOriginPathBasedOrigin {
+		if v == nil {
+			return nil
+		}
+		return v.PathBasedOrigins
+	}).(DomainOriginPathBasedOriginArrayOutput)
 }
 
 // Origin path rewrite rules. Each element configures a path-based origin routing rule.
@@ -6614,6 +6633,121 @@ func (o DomainOriginCombinePtrOutput) Switch() pulumi.StringPtrOutput {
 		}
 		return &v.Switch
 	}).(pulumi.StringPtrOutput)
+}
+
+type DomainOriginPathBasedOrigin struct {
+	// Origin server list, supports domain names or IPv4 addresses.
+	Origins []string `pulumi:"origins"`
+	// Matching content under the corresponding type of `ruleType`: `file`: fill in the suffix name, such as jpg, txt, `directory`: fill in the path, such as /xxx/test/, `path`: fill in the absolute path, such as /xxx/test.html, `index`: fill /.
+	RulePaths []string `pulumi:"rulePaths"`
+	// Rule type. The following types are supported: `file`: the specified file suffix takes effect, `directory`: the specified path takes effect, `path`: specify the absolute path to take effect, `index`: home page.
+	RuleType *string `pulumi:"ruleType"`
+}
+
+// DomainOriginPathBasedOriginInput is an input type that accepts DomainOriginPathBasedOriginArgs and DomainOriginPathBasedOriginOutput values.
+// You can construct a concrete instance of `DomainOriginPathBasedOriginInput` via:
+//
+//	DomainOriginPathBasedOriginArgs{...}
+type DomainOriginPathBasedOriginInput interface {
+	pulumi.Input
+
+	ToDomainOriginPathBasedOriginOutput() DomainOriginPathBasedOriginOutput
+	ToDomainOriginPathBasedOriginOutputWithContext(context.Context) DomainOriginPathBasedOriginOutput
+}
+
+type DomainOriginPathBasedOriginArgs struct {
+	// Origin server list, supports domain names or IPv4 addresses.
+	Origins pulumi.StringArrayInput `pulumi:"origins"`
+	// Matching content under the corresponding type of `ruleType`: `file`: fill in the suffix name, such as jpg, txt, `directory`: fill in the path, such as /xxx/test/, `path`: fill in the absolute path, such as /xxx/test.html, `index`: fill /.
+	RulePaths pulumi.StringArrayInput `pulumi:"rulePaths"`
+	// Rule type. The following types are supported: `file`: the specified file suffix takes effect, `directory`: the specified path takes effect, `path`: specify the absolute path to take effect, `index`: home page.
+	RuleType pulumi.StringPtrInput `pulumi:"ruleType"`
+}
+
+func (DomainOriginPathBasedOriginArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DomainOriginPathBasedOrigin)(nil)).Elem()
+}
+
+func (i DomainOriginPathBasedOriginArgs) ToDomainOriginPathBasedOriginOutput() DomainOriginPathBasedOriginOutput {
+	return i.ToDomainOriginPathBasedOriginOutputWithContext(context.Background())
+}
+
+func (i DomainOriginPathBasedOriginArgs) ToDomainOriginPathBasedOriginOutputWithContext(ctx context.Context) DomainOriginPathBasedOriginOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DomainOriginPathBasedOriginOutput)
+}
+
+// DomainOriginPathBasedOriginArrayInput is an input type that accepts DomainOriginPathBasedOriginArray and DomainOriginPathBasedOriginArrayOutput values.
+// You can construct a concrete instance of `DomainOriginPathBasedOriginArrayInput` via:
+//
+//	DomainOriginPathBasedOriginArray{ DomainOriginPathBasedOriginArgs{...} }
+type DomainOriginPathBasedOriginArrayInput interface {
+	pulumi.Input
+
+	ToDomainOriginPathBasedOriginArrayOutput() DomainOriginPathBasedOriginArrayOutput
+	ToDomainOriginPathBasedOriginArrayOutputWithContext(context.Context) DomainOriginPathBasedOriginArrayOutput
+}
+
+type DomainOriginPathBasedOriginArray []DomainOriginPathBasedOriginInput
+
+func (DomainOriginPathBasedOriginArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DomainOriginPathBasedOrigin)(nil)).Elem()
+}
+
+func (i DomainOriginPathBasedOriginArray) ToDomainOriginPathBasedOriginArrayOutput() DomainOriginPathBasedOriginArrayOutput {
+	return i.ToDomainOriginPathBasedOriginArrayOutputWithContext(context.Background())
+}
+
+func (i DomainOriginPathBasedOriginArray) ToDomainOriginPathBasedOriginArrayOutputWithContext(ctx context.Context) DomainOriginPathBasedOriginArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DomainOriginPathBasedOriginArrayOutput)
+}
+
+type DomainOriginPathBasedOriginOutput struct{ *pulumi.OutputState }
+
+func (DomainOriginPathBasedOriginOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DomainOriginPathBasedOrigin)(nil)).Elem()
+}
+
+func (o DomainOriginPathBasedOriginOutput) ToDomainOriginPathBasedOriginOutput() DomainOriginPathBasedOriginOutput {
+	return o
+}
+
+func (o DomainOriginPathBasedOriginOutput) ToDomainOriginPathBasedOriginOutputWithContext(ctx context.Context) DomainOriginPathBasedOriginOutput {
+	return o
+}
+
+// Origin server list, supports domain names or IPv4 addresses.
+func (o DomainOriginPathBasedOriginOutput) Origins() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DomainOriginPathBasedOrigin) []string { return v.Origins }).(pulumi.StringArrayOutput)
+}
+
+// Matching content under the corresponding type of `ruleType`: `file`: fill in the suffix name, such as jpg, txt, `directory`: fill in the path, such as /xxx/test/, `path`: fill in the absolute path, such as /xxx/test.html, `index`: fill /.
+func (o DomainOriginPathBasedOriginOutput) RulePaths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DomainOriginPathBasedOrigin) []string { return v.RulePaths }).(pulumi.StringArrayOutput)
+}
+
+// Rule type. The following types are supported: `file`: the specified file suffix takes effect, `directory`: the specified path takes effect, `path`: specify the absolute path to take effect, `index`: home page.
+func (o DomainOriginPathBasedOriginOutput) RuleType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DomainOriginPathBasedOrigin) *string { return v.RuleType }).(pulumi.StringPtrOutput)
+}
+
+type DomainOriginPathBasedOriginArrayOutput struct{ *pulumi.OutputState }
+
+func (DomainOriginPathBasedOriginArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DomainOriginPathBasedOrigin)(nil)).Elem()
+}
+
+func (o DomainOriginPathBasedOriginArrayOutput) ToDomainOriginPathBasedOriginArrayOutput() DomainOriginPathBasedOriginArrayOutput {
+	return o
+}
+
+func (o DomainOriginPathBasedOriginArrayOutput) ToDomainOriginPathBasedOriginArrayOutputWithContext(ctx context.Context) DomainOriginPathBasedOriginArrayOutput {
+	return o
+}
+
+func (o DomainOriginPathBasedOriginArrayOutput) Index(i pulumi.IntInput) DomainOriginPathBasedOriginOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DomainOriginPathBasedOrigin {
+		return vs[0].([]DomainOriginPathBasedOrigin)[vs[1].(int)]
+	}).(DomainOriginPathBasedOriginOutput)
 }
 
 type DomainOriginPathRule struct {
@@ -11233,6 +11367,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainOriginPtrInput)(nil)).Elem(), DomainOriginArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainOriginCombineInput)(nil)).Elem(), DomainOriginCombineArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainOriginCombinePtrInput)(nil)).Elem(), DomainOriginCombineArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DomainOriginPathBasedOriginInput)(nil)).Elem(), DomainOriginPathBasedOriginArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DomainOriginPathBasedOriginArrayInput)(nil)).Elem(), DomainOriginPathBasedOriginArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainOriginPathRuleInput)(nil)).Elem(), DomainOriginPathRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainOriginPathRuleArrayInput)(nil)).Elem(), DomainOriginPathRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainOriginPullOptimizationInput)(nil)).Elem(), DomainOriginPullOptimizationArgs{})
@@ -11364,6 +11500,8 @@ func init() {
 	pulumi.RegisterOutputType(DomainOriginPtrOutput{})
 	pulumi.RegisterOutputType(DomainOriginCombineOutput{})
 	pulumi.RegisterOutputType(DomainOriginCombinePtrOutput{})
+	pulumi.RegisterOutputType(DomainOriginPathBasedOriginOutput{})
+	pulumi.RegisterOutputType(DomainOriginPathBasedOriginArrayOutput{})
 	pulumi.RegisterOutputType(DomainOriginPathRuleOutput{})
 	pulumi.RegisterOutputType(DomainOriginPathRuleArrayOutput{})
 	pulumi.RegisterOutputType(DomainOriginPullOptimizationOutput{})

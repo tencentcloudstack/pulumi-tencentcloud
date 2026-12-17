@@ -12,12 +12,93 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mariadb
 {
     public static class GetInstanceNodeInfo
     {
+        /// <summary>
+        /// Use this data source to query detailed information of mariadb InstanceNodeInfo
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instanceNodeInfo = Tencentcloud.Mariadb.GetInstanceNodeInfo.Invoke(new()
+        ///     {
+        ///         InstanceId = "tdsql-9vqvls95",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeInstanceNodeInfo](https://www.tencentcloud.com/document/api/237/40253)
+        /// </summary>
         public static Task<GetInstanceNodeInfoResult> InvokeAsync(GetInstanceNodeInfoArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetInstanceNodeInfoResult>("tencentcloud:Mariadb/getInstanceNodeInfo:getInstanceNodeInfo", args ?? new GetInstanceNodeInfoArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of mariadb InstanceNodeInfo
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instanceNodeInfo = Tencentcloud.Mariadb.GetInstanceNodeInfo.Invoke(new()
+        ///     {
+        ///         InstanceId = "tdsql-9vqvls95",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeInstanceNodeInfo](https://www.tencentcloud.com/document/api/237/40253)
+        /// </summary>
         public static Output<GetInstanceNodeInfoResult> Invoke(GetInstanceNodeInfoInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstanceNodeInfoResult>("tencentcloud:Mariadb/getInstanceNodeInfo:getInstanceNodeInfo", args ?? new GetInstanceNodeInfoInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of mariadb InstanceNodeInfo
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instanceNodeInfo = Tencentcloud.Mariadb.GetInstanceNodeInfo.Invoke(new()
+        ///     {
+        ///         InstanceId = "tdsql-9vqvls95",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeInstanceNodeInfo](https://www.tencentcloud.com/document/api/237/40253)
+        /// </summary>
         public static Output<GetInstanceNodeInfoResult> Invoke(GetInstanceNodeInfoInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstanceNodeInfoResult>("tencentcloud:Mariadb/getInstanceNodeInfo:getInstanceNodeInfo", args ?? new GetInstanceNodeInfoInvokeArgs(), options.WithDefaults());
     }
@@ -25,9 +106,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mariadb
 
     public sealed class GetInstanceNodeInfoArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Instance ID, such as tdsql-6ltok4u9.
+        /// </summary>
         [Input("instanceId", required: true)]
         public string InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -39,9 +126,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mariadb
 
     public sealed class GetInstanceNodeInfoInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Instance ID, such as tdsql-6ltok4u9.
+        /// </summary>
         [Input("instanceId", required: true)]
         public Input<string> InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -60,6 +153,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mariadb
         /// </summary>
         public readonly string Id;
         public readonly string InstanceId;
+        /// <summary>
+        /// Node information.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceNodeInfoNodesInfoResult> NodesInfos;
         public readonly string? ResultOutputFile;
 

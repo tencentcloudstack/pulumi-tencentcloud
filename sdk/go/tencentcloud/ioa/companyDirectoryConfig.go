@@ -68,6 +68,55 @@ import (
 //
 // ```
 //
+// ### Usage notes:
+//
+// * The script requires jq, xxd and an SM2-capable OpenSSL (1.1.1 or 3.x, non-FIPS build). Set OPENSSL_BIN when the binary is neither on PATH nor at /usr/local/openssl3/bin/openssl.
+// * sm2PublicKey accepts 130 hex characters starting with 04, or 128 hex characters (the 04 prefix is added automatically).
+// * secretText is the plaintext configuration JSON (see the config argument reference), for example {"azureTenantId":"...","clientId":"...","clientSecret":"...","cloudType":"Global","groupIds":"..."}. Keep it out of version control, e.g. pass it via TF_VAR_secret_text or a git-ignored *.tfvars.
+// * outputFormat selects the ciphertext layout: asn1 (default) is the DER-encoded SM2CipherText hex accepted by @tencent/tencentsm 3.x and the Go tjfoc/gmsm/emmansun/gmsm ASN.1 decoders; c1c3c2 is the flat C1||C3||C2 hex layout expected by legacy decoders.
+// * add04Prefix only affects the c1c3c2 output: set it to true when the decryptor (for example the tjfoc/gmsm raw Decrypt) expects the 04 prefix.
+// * data.external.sm2_encrypt.result["ciphertextHex"] (also exported as sm2_ciphertext_hex) is the value to pass to config:
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ioa"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			tmpJSON0, err := json.Marshal(map[string]int{
+//				"hour": 2,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = ioa.NewCompanyDirectoryConfig(ctx, "example", &ioa.CompanyDirectoryConfigArgs{
+//				Type:               pulumi.String("MicrosoftEntraID"),
+//				Name:               pulumi.String("tf-example-aad"),
+//				Config:             pulumi.Any(sm2Encrypt.Result.Ciphertext_hex),
+//				SyncEnable:         pulumi.Bool(true),
+//				SyncPolicy:         pulumi.String("daily"),
+//				SyncPolicyParams:   pulumi.String(json0),
+//				CreateAuthConfig:   pulumi.Bool(true),
+//				DisplayOnLoginPage: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## API Reference
 //
 // This resource interacts with the following TencentCloud APIs:
@@ -87,7 +136,7 @@ import (
 type CompanyDirectoryConfig struct {
 	pulumi.CustomResourceState
 
-	// Configuration data encrypted by SM2 then Hex encoded.
+	// Configuration data encrypted by SM2 then Hex encoded. Example value: {"azureTenantId":"Directory (tenant) ID, required","clientId":"Application (client) ID, required","clientSecret":"Client secret value, required","cloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","groupIds":"Add AAD Group IDs for synchronization"}.
 	Config pulumi.StringOutput `pulumi:"config"`
 	// Whether to synchronously create an auth source.
 	CreateAuthConfig pulumi.BoolOutput `pulumi:"createAuthConfig"`
@@ -169,7 +218,7 @@ func GetCompanyDirectoryConfig(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CompanyDirectoryConfig resources.
 type companyDirectoryConfigState struct {
-	// Configuration data encrypted by SM2 then Hex encoded.
+	// Configuration data encrypted by SM2 then Hex encoded. Example value: {"azureTenantId":"Directory (tenant) ID, required","clientId":"Application (client) ID, required","clientSecret":"Client secret value, required","cloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","groupIds":"Add AAD Group IDs for synchronization"}.
 	Config *string `pulumi:"config"`
 	// Whether to synchronously create an auth source.
 	CreateAuthConfig *bool `pulumi:"createAuthConfig"`
@@ -194,7 +243,7 @@ type companyDirectoryConfigState struct {
 }
 
 type CompanyDirectoryConfigState struct {
-	// Configuration data encrypted by SM2 then Hex encoded.
+	// Configuration data encrypted by SM2 then Hex encoded. Example value: {"azureTenantId":"Directory (tenant) ID, required","clientId":"Application (client) ID, required","clientSecret":"Client secret value, required","cloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","groupIds":"Add AAD Group IDs for synchronization"}.
 	Config pulumi.StringPtrInput
 	// Whether to synchronously create an auth source.
 	CreateAuthConfig pulumi.BoolPtrInput
@@ -223,7 +272,7 @@ func (CompanyDirectoryConfigState) ElementType() reflect.Type {
 }
 
 type companyDirectoryConfigArgs struct {
-	// Configuration data encrypted by SM2 then Hex encoded.
+	// Configuration data encrypted by SM2 then Hex encoded. Example value: {"azureTenantId":"Directory (tenant) ID, required","clientId":"Application (client) ID, required","clientSecret":"Client secret value, required","cloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","groupIds":"Add AAD Group IDs for synchronization"}.
 	Config string `pulumi:"config"`
 	// Whether to synchronously create an auth source.
 	CreateAuthConfig bool `pulumi:"createAuthConfig"`
@@ -249,7 +298,7 @@ type companyDirectoryConfigArgs struct {
 
 // The set of arguments for constructing a CompanyDirectoryConfig resource.
 type CompanyDirectoryConfigArgs struct {
-	// Configuration data encrypted by SM2 then Hex encoded.
+	// Configuration data encrypted by SM2 then Hex encoded. Example value: {"azureTenantId":"Directory (tenant) ID, required","clientId":"Application (client) ID, required","clientSecret":"Client secret value, required","cloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","groupIds":"Add AAD Group IDs for synchronization"}.
 	Config pulumi.StringInput
 	// Whether to synchronously create an auth source.
 	CreateAuthConfig pulumi.BoolInput
@@ -360,7 +409,7 @@ func (o CompanyDirectoryConfigOutput) ToCompanyDirectoryConfigOutputWithContext(
 	return o
 }
 
-// Configuration data encrypted by SM2 then Hex encoded.
+// Configuration data encrypted by SM2 then Hex encoded. Example value: {"azureTenantId":"Directory (tenant) ID, required","clientId":"Application (client) ID, required","clientSecret":"Client secret value, required","cloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","groupIds":"Add AAD Group IDs for synchronization"}.
 func (o CompanyDirectoryConfigOutput) Config() pulumi.StringOutput {
 	return o.ApplyT(func(v *CompanyDirectoryConfig) pulumi.StringOutput { return v.Config }).(pulumi.StringOutput)
 }

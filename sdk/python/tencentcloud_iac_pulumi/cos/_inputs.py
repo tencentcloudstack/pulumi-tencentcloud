@@ -111,6 +111,10 @@ __all__ = [
     'BucketWebsiteRoutingRulesArgsDict',
     'BucketWebsiteRoutingRulesRuleArgs',
     'BucketWebsiteRoutingRulesRuleArgsDict',
+    'VectorBucketEncryptionConfigurationArgs',
+    'VectorBucketEncryptionConfigurationArgsDict',
+    'VectorIndexMetadataConfigurationArgs',
+    'VectorIndexMetadataConfigurationArgsDict',
 ]
 
 class BatchManifestArgsDict(TypedDict):
@@ -3497,5 +3501,61 @@ class BucketWebsiteRoutingRulesRuleArgs:
     @redirect_replace_key_prefix.setter
     def redirect_replace_key_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "redirect_replace_key_prefix", value)
+
+
+class VectorBucketEncryptionConfigurationArgsDict(TypedDict):
+    sse_type: pulumi.Input[_builtins.str]
+    """
+    Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+    """
+
+@pulumi.input_type
+class VectorBucketEncryptionConfigurationArgs:
+    def __init__(__self__, *,
+                 sse_type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] sse_type: Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+        """
+        pulumi.set(__self__, "sse_type", sse_type)
+
+    @_builtins.property
+    @pulumi.getter(name="sseType")
+    def sse_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+        """
+        return pulumi.get(self, "sse_type")
+
+    @sse_type.setter
+    def sse_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "sse_type", value)
+
+
+class VectorIndexMetadataConfigurationArgsDict(TypedDict):
+    non_filterable_metadata_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+    """
+
+@pulumi.input_type
+class VectorIndexMetadataConfigurationArgs:
+    def __init__(__self__, *,
+                 non_filterable_metadata_keys: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] non_filterable_metadata_keys: Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+        """
+        pulumi.set(__self__, "non_filterable_metadata_keys", non_filterable_metadata_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="nonFilterableMetadataKeys")
+    def non_filterable_metadata_keys(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+        """
+        return pulumi.get(self, "non_filterable_metadata_keys")
+
+    @non_filterable_metadata_keys.setter
+    def non_filterable_metadata_keys(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "non_filterable_metadata_keys", value)
 
 

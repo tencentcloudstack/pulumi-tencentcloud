@@ -15,6 +15,36 @@ import (
 //
 // ## Example Usage
 //
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := dc.GetInstances(ctx, &dc.GetInstancesArgs{
+//				Name: pulumi.StringRef("t"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = dc.GetInstances(ctx, &dc.GetInstancesArgs{
+//				DcId: pulumi.StringRef("dc-kax48sg7"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## API Reference
 //
 // This data source queries the following TencentCloud APIs:

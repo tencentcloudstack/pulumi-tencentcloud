@@ -71,6 +71,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &UserPolicyAttachment{}
 	case "tencentcloud:Cam/userSamlConfig:UserSamlConfig":
 		r = &UserSamlConfig{}
+	case "tencentcloud:Cam/userWo:UserWo":
+		r = &UserWo{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -207,6 +209,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Cam/userSamlConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Cam/userWo",
 		&module{version},
 	)
 }

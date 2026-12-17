@@ -34,6 +34,35 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mps
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query the specified one.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var schedules = Tencentcloud.Mps.GetSchedules.Invoke(new()
+        ///     {
+        ///         ScheduleIds = new[]
+        ///         {
+        ///             12345,
+        ///         },
+        ///         TriggerType = "CosFileUpload",
+        ///         Status = "Enabled",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeSchedules](https://www.tencentcloud.com/document/api/1041/54033)
         /// </summary>
         public static Task<GetSchedulesResult> InvokeAsync(GetSchedulesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSchedulesResult>("tencentcloud:Mps/getSchedules:getSchedules", args ?? new GetSchedulesArgs(), options.WithDefaults());
@@ -60,6 +89,35 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mps
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query the specified one.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var schedules = Tencentcloud.Mps.GetSchedules.Invoke(new()
+        ///     {
+        ///         ScheduleIds = new[]
+        ///         {
+        ///             12345,
+        ///         },
+        ///         TriggerType = "CosFileUpload",
+        ///         Status = "Enabled",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeSchedules](https://www.tencentcloud.com/document/api/1041/54033)
         /// </summary>
         public static Output<GetSchedulesResult> Invoke(GetSchedulesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetSchedulesResult>("tencentcloud:Mps/getSchedules:getSchedules", args ?? new GetSchedulesInvokeArgs(), options.WithDefaults());
@@ -86,6 +144,35 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mps
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query the specified one.
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var schedules = Tencentcloud.Mps.GetSchedules.Invoke(new()
+        ///     {
+        ///         ScheduleIds = new[]
+        ///         {
+        ///             12345,
+        ///         },
+        ///         TriggerType = "CosFileUpload",
+        ///         Status = "Enabled",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeSchedules](https://www.tencentcloud.com/document/api/1041/54033)
         /// </summary>
         public static Output<GetSchedulesResult> Invoke(GetSchedulesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetSchedulesResult>("tencentcloud:Mps/getSchedules:getSchedules", args ?? new GetSchedulesInvokeArgs(), options.WithDefaults());

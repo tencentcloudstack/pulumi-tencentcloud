@@ -110,7 +110,33 @@ class AttachWorkGroupPolicyOperation(pulumi.CustomResource):
                  work_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Create a AttachWorkGroupPolicyOperation resource with the given unique name, props, and options.
+        Provides a resource to create a DLC attach work group policy operation
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.dlc.AttachWorkGroupPolicyOperation("example",
+            work_group_id=23184,
+            policy_sets=[{
+                "database": "tf_example_db",
+                "catalog": "DataLakeCatalog",
+                "table": "tf_example_table",
+                "operation": "ASSAYER",
+                "policy_type": "DATABASE",
+                "source": "USER",
+                "mode": "COMMON",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AttachWorkGroupPolicy](https://www.tencentcloud.com/document/api/1155/62677)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -124,7 +150,33 @@ class AttachWorkGroupPolicyOperation(pulumi.CustomResource):
                  args: AttachWorkGroupPolicyOperationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a AttachWorkGroupPolicyOperation resource with the given unique name, props, and options.
+        Provides a resource to create a DLC attach work group policy operation
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.dlc.AttachWorkGroupPolicyOperation("example",
+            work_group_id=23184,
+            policy_sets=[{
+                "database": "tf_example_db",
+                "catalog": "DataLakeCatalog",
+                "table": "tf_example_table",
+                "operation": "ASSAYER",
+                "policy_type": "DATABASE",
+                "source": "USER",
+                "mode": "COMMON",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AttachWorkGroupPolicy](https://www.tencentcloud.com/document/api/1155/62677)
+
 
         :param str resource_name: The name of the resource.
         :param AttachWorkGroupPolicyOperationArgs args: The arguments to use to populate this resource's properties.

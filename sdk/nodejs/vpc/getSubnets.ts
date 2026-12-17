@@ -19,6 +19,9 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const availabilityZone = config.get("availabilityZone") || "ap-guangzhou-3";
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
  * const vpc = new tencentcloud.vpc.Instance("vpc", {
  *     name: "vpc",
  *     cidrBlock: "10.0.0.0/16",
@@ -38,7 +41,7 @@ import * as utilities from "../utilities";
  *     name: "subnet2",
  *     cidrBlock: "10.0.0.0/16",
  *     cdcId: "cluster-lchwgxhs",
- *     availabilityZone: zones.zones[0].name,
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
  *     isMulticast: false,
  * });
  * ```
@@ -51,6 +54,37 @@ import * as utilities from "../utilities";
  *
  * const subnets = tencentcloud.vpc.getSubnets({});
  * ```
+ *
+ * ### Query subnets by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const byVpc = tencentcloud.vpc.getSubnets({
+ *     vpcId: vpc.id,
+ * });
+ * const bySubnetId = tencentcloud.vpc.getSubnets({
+ *     subnetId: subnet.id,
+ * });
+ * const byName = tencentcloud.vpc.getSubnets({
+ *     name: subnet.name,
+ * });
+ * const byTags = tencentcloud.vpc.getSubnets({
+ *     tags: subnet.tags,
+ * });
+ * const byCdcId = tencentcloud.vpc.getSubnets({
+ *     cdcId: subnetCDC.cdcId,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read:
+ *   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+ *   - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
  */
 export function getSubnets(args?: GetSubnetsArgs, opts?: pulumi.InvokeOptions): Promise<GetSubnetsResult> {
     args = args || {};
@@ -181,6 +215,9 @@ export interface GetSubnetsResult {
  *
  * const config = new pulumi.Config();
  * const availabilityZone = config.get("availabilityZone") || "ap-guangzhou-3";
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
  * const vpc = new tencentcloud.vpc.Instance("vpc", {
  *     name: "vpc",
  *     cidrBlock: "10.0.0.0/16",
@@ -200,7 +237,7 @@ export interface GetSubnetsResult {
  *     name: "subnet2",
  *     cidrBlock: "10.0.0.0/16",
  *     cdcId: "cluster-lchwgxhs",
- *     availabilityZone: zones.zones[0].name,
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
  *     isMulticast: false,
  * });
  * ```
@@ -213,6 +250,37 @@ export interface GetSubnetsResult {
  *
  * const subnets = tencentcloud.vpc.getSubnets({});
  * ```
+ *
+ * ### Query subnets by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const byVpc = tencentcloud.vpc.getSubnets({
+ *     vpcId: vpc.id,
+ * });
+ * const bySubnetId = tencentcloud.vpc.getSubnets({
+ *     subnetId: subnet.id,
+ * });
+ * const byName = tencentcloud.vpc.getSubnets({
+ *     name: subnet.name,
+ * });
+ * const byTags = tencentcloud.vpc.getSubnets({
+ *     tags: subnet.tags,
+ * });
+ * const byCdcId = tencentcloud.vpc.getSubnets({
+ *     cdcId: subnetCDC.cdcId,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read:
+ *   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+ *   - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
  */
 export function getSubnetsOutput(args?: GetSubnetsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSubnetsResult> {
     args = args || {};

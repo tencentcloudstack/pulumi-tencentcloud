@@ -57,6 +57,42 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ioa
     /// });
     /// ```
     /// 
+    /// ### Usage notes:
+    /// 
+    /// * The script requires jq, xxd and an SM2-capable OpenSSL (1.1.1 or 3.x, non-FIPS build). Set OPENSSL_BIN when the binary is neither on PATH nor at /usr/local/openssl3/bin/openssl.
+    /// * Sm2PublicKey accepts 130 hex characters starting with 04, or 128 hex characters (the 04 prefix is added automatically).
+    /// * SecretText is the plaintext configuration JSON (see the config argument reference), for example {"AzureTenantId":"...","ClientId":"...","ClientSecret":"...","CloudType":"Global","GroupIds":"..."}. Keep it out of version control, e.g. pass it via TF_VAR_secret_text or a git-ignored *.tfvars.
+    /// * OutputFormat selects the ciphertext layout: asn1 (default) is the DER-encoded SM2CipherText hex accepted by @tencent/tencentsm 3.x and the Go tjfoc/gmsm/emmansun/gmsm ASN.1 decoders; c1c3c2 is the flat C1||C3||C2 hex layout expected by legacy decoders.
+    /// * Add04Prefix only affects the c1c3c2 output: set it to true when the decryptor (for example the tjfoc/gmsm raw Decrypt) expects the 04 prefix.
+    /// * data.external.sm2_encrypt.result["CiphertextHex"] (also exported as sm2_ciphertext_hex) is the value to pass to config:
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Ioa.CompanyDirectoryConfig("example", new()
+    ///     {
+    ///         Type = "MicrosoftEntraID",
+    ///         Name = "tf-example-aad",
+    ///         Config = sm2Encrypt.Result.Ciphertext_hex,
+    ///         SyncEnable = true,
+    ///         SyncPolicy = "daily",
+    ///         SyncPolicyParams = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["hour"] = 2,
+    ///         }),
+    ///         CreateAuthConfig = true,
+    ///         DisplayOnLoginPage = true,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## API Reference
     /// 
     /// This resource interacts with the following TencentCloud APIs:
@@ -78,7 +114,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ioa
     public partial class CompanyDirectoryConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Configuration data encrypted by SM2 then Hex encoded.
+        /// Configuration data encrypted by SM2 then Hex encoded. Example value: {"AzureTenantId":"Directory (tenant) ID, required","ClientId":"Application (client) ID, required","ClientSecret":"Client secret value, required","CloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","GroupIds":"Add AAD Group IDs for synchronization"}.
         /// </summary>
         [Output("config")]
         public Output<string> Config { get; private set; } = null!;
@@ -198,7 +234,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ioa
         private Input<string>? _config;
 
         /// <summary>
-        /// Configuration data encrypted by SM2 then Hex encoded.
+        /// Configuration data encrypted by SM2 then Hex encoded. Example value: {"AzureTenantId":"Directory (tenant) ID, required","ClientId":"Application (client) ID, required","ClientSecret":"Client secret value, required","CloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","GroupIds":"Add AAD Group IDs for synchronization"}.
         /// </summary>
         public Input<string>? Config
         {
@@ -288,7 +324,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ioa
         private Input<string>? _config;
 
         /// <summary>
-        /// Configuration data encrypted by SM2 then Hex encoded.
+        /// Configuration data encrypted by SM2 then Hex encoded. Example value: {"AzureTenantId":"Directory (tenant) ID, required","ClientId":"Application (client) ID, required","ClientSecret":"Client secret value, required","CloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","GroupIds":"Add AAD Group IDs for synchronization"}.
         /// </summary>
         public Input<string>? Config
         {

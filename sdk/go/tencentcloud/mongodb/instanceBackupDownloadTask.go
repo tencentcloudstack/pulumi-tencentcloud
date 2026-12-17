@@ -12,6 +12,54 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a mongodb instanceBackupDownloadTask
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/mongodb"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := mongodb.NewInstanceBackupDownloadTask(ctx, "instance_backup_download_task", &mongodb.InstanceBackupDownloadTaskArgs{
+//				InstanceId: pulumi.String("cmgo-b43i3wkj"),
+//				BackupName: pulumi.String("cmgo-b43i3wkj_2023-05-09 14:54"),
+//				BackupSets: mongodb.InstanceBackupDownloadTaskBackupSetArray{
+//					&mongodb.InstanceBackupDownloadTaskBackupSetArgs{
+//						ReplicaSetId: pulumi.String("cmgo-b43i3wkj_0"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40343)
+// * Read: [DescribeBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40342)
+//
+// ## Import
+//
+// mongodb instanceBackupDownloadTask can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Mongodb/instanceBackupDownloadTask:InstanceBackupDownloadTask instance_backup_download_task instanceId#backupName
+// ```
 type InstanceBackupDownloadTask struct {
 	pulumi.CustomResourceState
 

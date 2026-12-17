@@ -287,7 +287,7 @@ class GetDomainInstancesInstanceListResult(dict):
                  updated_on: _builtins.str):
         """
         :param _builtins.str create_time: Create time of the domain.
-        :param _builtins.str domain: The Domain.
+        :param _builtins.str domain: Domain.
         :param _builtins.int domain_id: ID of the domain.
         :param _builtins.str grade: The DNS plan/package grade of the domain (e.g., DP_Free, DP_Plus).
         :param _builtins.int group_id: The Group Id of Domain.
@@ -324,7 +324,7 @@ class GetDomainInstancesInstanceListResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        The Domain.
+        Domain.
         """
         return pulumi.get(self, "domain")
 

@@ -4,6 +4,29 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of rum logStatsLogList
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const logStatsLogList = tencentcloud.rum.getLogStatsLogList({
+ *     startTime: "1625444040",
+ *     query: "id:123 AND type:\"log\"",
+ *     endTime: "1625454840",
+ *     projectId: 1,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRumStatsLogList](https://www.tencentcloud.com/document/api/1131/53258)
+ */
 export function getLogStatsLogList(args: GetLogStatsLogListArgs, opts?: pulumi.InvokeOptions): Promise<GetLogStatsLogListResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Rum/getLogStatsLogList:getLogStatsLogList", {
@@ -19,10 +42,25 @@ export function getLogStatsLogList(args: GetLogStatsLogListArgs, opts?: pulumi.I
  * A collection of arguments for invoking getLogStatsLogList.
  */
 export interface GetLogStatsLogListArgs {
+    /**
+     * End time but is represented using a timestamp in seconds.
+     */
     endTime: string;
+    /**
+     * Project ID.
+     */
     projectId: number;
+    /**
+     * Log Query syntax statement.
+     */
     query: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
+    /**
+     * Start time but is represented using a timestamp in seconds.
+     */
     startTime: string;
 }
 
@@ -37,10 +75,36 @@ export interface GetLogStatsLogListResult {
     readonly id: string;
     readonly projectId: number;
     readonly query: string;
+    /**
+     * Return value.
+     */
     readonly result: string;
     readonly resultOutputFile?: string;
     readonly startTime: string;
 }
+/**
+ * Use this data source to query detailed information of rum logStatsLogList
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const logStatsLogList = tencentcloud.rum.getLogStatsLogList({
+ *     startTime: "1625444040",
+ *     query: "id:123 AND type:\"log\"",
+ *     endTime: "1625454840",
+ *     projectId: 1,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRumStatsLogList](https://www.tencentcloud.com/document/api/1131/53258)
+ */
 export function getLogStatsLogListOutput(args: GetLogStatsLogListOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetLogStatsLogListResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Rum/getLogStatsLogList:getLogStatsLogList", {
@@ -56,9 +120,24 @@ export function getLogStatsLogListOutput(args: GetLogStatsLogListOutputArgs, opt
  * A collection of arguments for invoking getLogStatsLogList.
  */
 export interface GetLogStatsLogListOutputArgs {
+    /**
+     * End time but is represented using a timestamp in seconds.
+     */
     endTime: pulumi.Input<string>;
+    /**
+     * Project ID.
+     */
     projectId: pulumi.Input<number>;
+    /**
+     * Log Query syntax statement.
+     */
     query: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
+    /**
+     * Start time but is represented using a timestamp in seconds.
+     */
     startTime: pulumi.Input<string>;
 }

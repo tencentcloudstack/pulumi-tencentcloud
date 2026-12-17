@@ -7,7 +7,25 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Use this data source to query detailed information of dcdb databaseObjects
+ * Use this data source to query detailed information of dcdb database objects
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.dcdb.getDatabaseObjects({
+ *     instanceId: "dcdbt-ow7t8lmc",
+ *     dbName: "tf_test_db",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDatabaseObjects](https://www.tencentcloud.com/document/api/1042/34440)
  */
 export function getDatabaseObjects(args: GetDatabaseObjectsArgs, opts?: pulumi.InvokeOptions): Promise<GetDatabaseObjectsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -65,7 +83,25 @@ export interface GetDatabaseObjectsResult {
     readonly views: outputs.Dcdb.GetDatabaseObjectsView[];
 }
 /**
- * Use this data source to query detailed information of dcdb databaseObjects
+ * Use this data source to query detailed information of dcdb database objects
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.dcdb.getDatabaseObjects({
+ *     instanceId: "dcdbt-ow7t8lmc",
+ *     dbName: "tf_test_db",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDatabaseObjects](https://www.tencentcloud.com/document/api/1042/34440)
  */
 export function getDatabaseObjectsOutput(args: GetDatabaseObjectsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDatabaseObjectsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

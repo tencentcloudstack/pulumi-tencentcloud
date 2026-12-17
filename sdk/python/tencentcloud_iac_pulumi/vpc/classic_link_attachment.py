@@ -106,7 +106,70 @@ class ClassicLinkAttachment(pulumi.CustomResource):
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a ClassicLinkAttachment resource with the given unique name, props, and options.
+        Provides a resource to create a vpc classic link attachment
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            image_name_regex="Final")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.instance.Instance("example",
+            instance_name="tf-example",
+            availability_zone=zones.zones[0].name,
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_classic_link_attachment = tencentcloud.vpc.ClassicLinkAttachment("example",
+            vpc_id=vpc.id,
+            instance_ids=example.id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AttachClassicLinkVpc](https://www.tencentcloud.com/document/api/215/15779)
+        * Read: [DescribeClassicLinkInstances](https://www.tencentcloud.com/document/api/215/15776)
+        * Delete: [DetachClassicLinkVpc](https://www.tencentcloud.com/document/api/215/15777)
+
+        ## Import
+
+        vpc classic link attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Vpc/classicLinkAttachment:ClassicLinkAttachment example classic_link_attachment_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -120,7 +183,70 @@ class ClassicLinkAttachment(pulumi.CustomResource):
                  args: ClassicLinkAttachmentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ClassicLinkAttachment resource with the given unique name, props, and options.
+        Provides a resource to create a vpc classic link attachment
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            image_name_regex="Final")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.instance.Instance("example",
+            instance_name="tf-example",
+            availability_zone=zones.zones[0].name,
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_classic_link_attachment = tencentcloud.vpc.ClassicLinkAttachment("example",
+            vpc_id=vpc.id,
+            instance_ids=example.id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AttachClassicLinkVpc](https://www.tencentcloud.com/document/api/215/15779)
+        * Read: [DescribeClassicLinkInstances](https://www.tencentcloud.com/document/api/215/15776)
+        * Delete: [DetachClassicLinkVpc](https://www.tencentcloud.com/document/api/215/15777)
+
+        ## Import
+
+        vpc classic link attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Vpc/classicLinkAttachment:ClassicLinkAttachment example classic_link_attachment_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ClassicLinkAttachmentArgs args: The arguments to use to populate this resource's properties.

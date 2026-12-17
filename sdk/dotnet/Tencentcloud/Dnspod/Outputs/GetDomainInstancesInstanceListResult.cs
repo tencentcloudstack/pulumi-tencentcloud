@@ -19,7 +19,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dnspod.Outputs
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The Domain.
+        /// Domain.
         /// </summary>
         public readonly string Domain;
         /// <summary>

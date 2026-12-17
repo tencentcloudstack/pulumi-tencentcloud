@@ -3,4 +3,6 @@
 
 # Export this package's modules as members:
 from ._inputs import *
+from .get_sandbox_instances import *
+from .sandbox_instance import *
 from .sandbox_tool import *

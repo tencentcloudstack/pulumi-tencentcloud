@@ -48,11 +48,17 @@ class GetVipInstanceResult:
     @_builtins.property
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
+        """
+        Cluster ID.
+        """
         return pulumi.get(self, "cluster_id")
 
     @_builtins.property
     @pulumi.getter(name="clusterInfos")
     def cluster_infos(self) -> Sequence['outputs.GetVipInstanceClusterInfoResult']:
+        """
+        Cluster information.
+        """
         return pulumi.get(self, "cluster_infos")
 
     @_builtins.property
@@ -66,6 +72,9 @@ class GetVipInstanceResult:
     @_builtins.property
     @pulumi.getter(name="instanceConfigs")
     def instance_configs(self) -> Sequence['outputs.GetVipInstanceInstanceConfigResult']:
+        """
+        Cluster configuration.
+        """
         return pulumi.get(self, "instance_configs")
 
     @_builtins.property
@@ -91,7 +100,26 @@ def get_vip_instance(cluster_id: Optional[_builtins.str] = None,
                      result_output_file: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetVipInstanceResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of tdmq vip_instance
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    vip_instance = tencentcloud.tdmq.get_vip_instance(cluster_id="rocketmq-rd3545bkkj49")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+
+
+    :param _builtins.str cluster_id: Cluster ID.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['clusterId'] = cluster_id
@@ -109,7 +137,26 @@ def get_vip_instance_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = 
                             result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVipInstanceResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of tdmq vip_instance
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    vip_instance = tencentcloud.tdmq.get_vip_instance(cluster_id="rocketmq-rd3545bkkj49")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+
+
+    :param _builtins.str cluster_id: Cluster ID.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['clusterId'] = cluster_id

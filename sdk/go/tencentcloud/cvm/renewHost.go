@@ -12,6 +12,43 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a cvm renewHost
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cvm"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cvm.NewRenewHost(ctx, "renew_host", &cvm.RenewHostArgs{
+//				HostId: pulumi.String("xxxxxx"),
+//				HostChargePrepaid: &cvm.RenewHostHostChargePrepaidArgs{
+//					Period:    pulumi.Int(1),
+//					RenewFlag: pulumi.String("NOTIFY_AND_MANUAL_RENEW"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [RenewHosts](https://www.tencentcloud.com/search/?wd=RenewHosts&type=document&lang=en)
 type RenewHost struct {
 	pulumi.CustomResourceState
 

@@ -12,7 +12,9 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Provides a resource to create a organization provisionRoleConfigurationOperation
+// Provides a resource to create a Organization provision role configuration
+//
+// > **NOTE:** This is a one-time provisioning operation rather than a continuously reconciled cloud resource. It is recommended to use the `tencentcloudOrganizationProvisionRoleConfiguration` **action** resource instead, which is purpose-built for one-off operations like deploying a permission configuration to a target account. Actions avoid persisting unnecessary state (this resource performs no-op `Read` and `Delete`), natively support invocation timeout configuration via the `timeouts` block, and are available in Terraform 1.14+. See tencentcloudOrganizationProvisionRoleConfiguration for details.
 //
 // ## Example Usage
 //
@@ -28,11 +30,11 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := provision.NewRoleConfigurationOperation(ctx, "provision_role_configuration_operation", &provision.RoleConfigurationOperationArgs{
-//				ZoneId:              pulumi.String("xxxxxx"),
-//				RoleConfigurationId: pulumi.String("xxxxxx"),
+//			_, err := provision.NewRoleConfigurationOperation(ctx, "example", &provision.RoleConfigurationOperationArgs{
+//				ZoneId:              pulumi.String("z-1os7c9znogct"),
+//				RoleConfigurationId: pulumi.String("rc-ihogrs0e6ceg"),
 //				TargetType:          pulumi.String("MemberUin"),
-//				TargetUin:           pulumi.Int("xxxxxx"),
+//				TargetUin:           pulumi.Int(100043000045),
 //			})
 //			if err != nil {
 //				return err

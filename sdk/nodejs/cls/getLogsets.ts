@@ -19,6 +19,48 @@ import * as utilities from "../utilities";
  *
  * const logsets = tencentcloud.cls.getLogsets({});
  * ```
+ *
+ * ### Query by filters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * // Query by `logsetName`
+ * const logsets = tencentcloud.cls.getLogsets({
+ *     filters: [{
+ *         key: "logsetName",
+ *         values: ["cls_service_logging"],
+ *     }],
+ * });
+ * // Query by `logsetId`
+ * const logsets2 = tencentcloud.cls.getLogsets({
+ *     filters: [{
+ *         key: "logsetId",
+ *         values: ["50d499a8-c4c0-4442-aa04-e8aa8a02437d"],
+ *     }],
+ * });
+ * // Query by `tagKey`
+ * const logsets3 = tencentcloud.cls.getLogsets({
+ *     filters: [{
+ *         key: "tagKey",
+ *         values: ["createdBy"],
+ *     }],
+ * });
+ * // Query by `tag:tagKey`
+ * const logsets4 = tencentcloud.cls.getLogsets({
+ *     filters: [{
+ *         key: "tag:createdBy",
+ *         values: ["terraform"],
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeLogsets](https://www.tencentcloud.com/document/api/614/42778)
  */
 export function getLogsets(args?: GetLogsetsArgs, opts?: pulumi.InvokeOptions): Promise<GetLogsetsResult> {
     args = args || {};
@@ -71,6 +113,48 @@ export interface GetLogsetsResult {
  *
  * const logsets = tencentcloud.cls.getLogsets({});
  * ```
+ *
+ * ### Query by filters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * // Query by `logsetName`
+ * const logsets = tencentcloud.cls.getLogsets({
+ *     filters: [{
+ *         key: "logsetName",
+ *         values: ["cls_service_logging"],
+ *     }],
+ * });
+ * // Query by `logsetId`
+ * const logsets2 = tencentcloud.cls.getLogsets({
+ *     filters: [{
+ *         key: "logsetId",
+ *         values: ["50d499a8-c4c0-4442-aa04-e8aa8a02437d"],
+ *     }],
+ * });
+ * // Query by `tagKey`
+ * const logsets3 = tencentcloud.cls.getLogsets({
+ *     filters: [{
+ *         key: "tagKey",
+ *         values: ["createdBy"],
+ *     }],
+ * });
+ * // Query by `tag:tagKey`
+ * const logsets4 = tencentcloud.cls.getLogsets({
+ *     filters: [{
+ *         key: "tag:createdBy",
+ *         values: ["terraform"],
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeLogsets](https://www.tencentcloud.com/document/api/614/42778)
  */
 export function getLogsetsOutput(args?: GetLogsetsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetLogsetsResult> {
     args = args || {};

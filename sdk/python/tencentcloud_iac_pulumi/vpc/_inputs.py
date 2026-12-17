@@ -535,7 +535,7 @@ class NetworkAclQuintupleNetworkAclQuintupleSetIngressArgsDict(TypedDict):
     """
     source_cidr: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    源CIDR。.
+    Source CIDR.
     """
     source_port: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -566,7 +566,7 @@ class NetworkAclQuintupleNetworkAclQuintupleSetIngressArgs:
         :param pulumi.Input[_builtins.str] network_acl_quintuple_entry_id: Unique ID of a network ACL entry.
         :param pulumi.Input[_builtins.int] priority: Priority, starting from 1.
         :param pulumi.Input[_builtins.str] protocol: Protocol, value: TCP,UDP, ICMP, ALL.
-        :param pulumi.Input[_builtins.str] source_cidr: 源CIDR。.
+        :param pulumi.Input[_builtins.str] source_cidr: Source CIDR.
         :param pulumi.Input[_builtins.str] source_port: source port (all, single port, range). When the protocol is ALL or ICMP, the port cannot be specified.
         """
         if action is not None:
@@ -704,7 +704,7 @@ class NetworkAclQuintupleNetworkAclQuintupleSetIngressArgs:
     @pulumi.getter(name="sourceCidr")
     def source_cidr(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        源CIDR。.
+        Source CIDR.
         """
         return pulumi.get(self, "source_cidr")
 

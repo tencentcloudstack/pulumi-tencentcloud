@@ -108,6 +108,28 @@ def get_proxy_node(filters: Optional[Sequence[Union['GetProxyNodeFilterArgs', 'G
     """
     Use this data source to query detailed information of cynosdb proxy_node
 
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    proxy_node = tencentcloud.cynosdb.get_proxy_node(order_by="CREATETIME",
+        order_by_type="DESC",
+        filters=[{
+            "names": ["ClusterId"],
+            "values": ["cynosdbmysql-cgd2gpwr"],
+            "exact_match": False,
+            "name": "ClusterId",
+        }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeProxyNodes](https://www.tencentcloud.com/document/api/1098/56557)
+
 
     :param Sequence[Union['GetProxyNodeFilterArgs', 'GetProxyNodeFilterArgsDict']] filters: Search criteria, if there are multiple filters, the relationship between the filters is a logical AND relationship.
     :param _builtins.str order_by: Sort field, value range:CREATETIME: creation time; PRIODENDTIME: expiration time.
@@ -136,6 +158,28 @@ def get_proxy_node_output(filters: pulumi.Input[Optional[Optional[Sequence[Union
                           opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProxyNodeResult]:
     """
     Use this data source to query detailed information of cynosdb proxy_node
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    proxy_node = tencentcloud.cynosdb.get_proxy_node(order_by="CREATETIME",
+        order_by_type="DESC",
+        filters=[{
+            "names": ["ClusterId"],
+            "values": ["cynosdbmysql-cgd2gpwr"],
+            "exact_match": False,
+            "name": "ClusterId",
+        }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeProxyNodes](https://www.tencentcloud.com/document/api/1098/56557)
 
 
     :param Sequence[Union['GetProxyNodeFilterArgs', 'GetProxyNodeFilterArgsDict']] filters: Search criteria, if there are multiple filters, the relationship between the filters is a logical AND relationship.

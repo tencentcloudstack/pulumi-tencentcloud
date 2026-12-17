@@ -25,7 +25,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    ///     var example = new Tencentcloud.Cfs.FileSystem("example", new()
     ///     {
     ///         Name = "test_file_system",
     ///         AvailabilityZone = "ap-guangzhou-3",
@@ -48,7 +48,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    ///     var example = new Tencentcloud.Cfs.FileSystem("example", new()
     ///     {
     ///         Name = "test_file_system",
     ///         AvailabilityZone = "ap-guangzhou-3",
@@ -57,6 +57,37 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
     ///         VpcId = "vpc-ah9fbkap",
     ///         SubnetId = "subnet-9mu2t9iw",
     ///         Encrypted = true,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Encrypted Nfs CFS with KMS Key
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Kms.Key("example", new()
+    ///     {
+    ///         Alias = "test-cfs-kms-key",
+    ///         Description = "key for cfs encryption",
+    ///     });
+    /// 
+    ///     var exampleFileSystem = new Tencentcloud.Cfs.FileSystem("example", new()
+    ///     {
+    ///         Name = "test_file_system",
+    ///         AvailabilityZone = "ap-guangzhou-3",
+    ///         AccessGroupId = "pgroup-7nx89k7l",
+    ///         Protocol = "NFS",
+    ///         VpcId = "vpc-ah9fbkap",
+    ///         SubnetId = "subnet-9mu2t9iw",
+    ///         Encrypted = true,
+    ///         KmsKeyId = example.Id,
     ///     });
     /// 
     /// });
@@ -72,7 +103,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    ///     var example = new Tencentcloud.Cfs.FileSystem("example", new()
     ///     {
     ///         Name = "test_file_system",
     ///         AvailabilityZone = "ap-guangzhou-6",
@@ -96,7 +127,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    ///     var example = new Tencentcloud.Cfs.FileSystem("example", new()
     ///     {
     ///         Name = "test_file_system",
     ///         NetInterface = "CCN",
@@ -122,7 +153,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    ///     var example = new Tencentcloud.Cfs.FileSystem("example", new()
     ///     {
     ///         Name = "test_file_system",
     ///         NetInterface = "CCN",
@@ -163,7 +194,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
     /// Cloud file system can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import tencentcloud:Cfs/fileSystem:FileSystem foo cfs-6hgquxmj
+    /// $ pulumi import tencentcloud:Cfs/fileSystem:FileSystem example cfs-6hgquxmj
     /// ```
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Cfs/fileSystem:FileSystem")]
@@ -194,6 +225,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
         public Output<string> CcnId { get; private set; } = null!;
 
         /// <summary>
+        /// File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+        /// </summary>
+        [Output("cfsVersion")]
+        public Output<string> CfsVersion { get; private set; } = null!;
+
+        /// <summary>
         /// CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
         /// </summary>
         [Output("cidrBlock")]
@@ -218,6 +255,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
         public Output<string> FsId { get; private set; } = null!;
 
         /// <summary>
+        /// ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        /// </summary>
+        [Output("kmsKeyId")]
+        public Output<string> KmsKeyId { get; private set; } = null!;
+
+        /// <summary>
+        /// Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+        /// </summary>
+        [Output("metaType")]
+        public Output<string> MetaType { get; private set; } = null!;
+
+        /// <summary>
         /// IP of mount point.
         /// </summary>
         [Output("mountIp")]
@@ -240,6 +289,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
         /// </summary>
         [Output("protocol")]
         public Output<string?> Protocol { get; private set; } = null!;
+
+        /// <summary>
+        /// Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+        /// </summary>
+        [Output("scenario")]
+        public Output<string> Scenario { get; private set; } = null!;
 
         /// <summary>
         /// Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
@@ -337,6 +392,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
         public Input<string>? CcnId { get; set; }
 
         /// <summary>
+        /// File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+        /// </summary>
+        [Input("cfsVersion")]
+        public Input<string>? CfsVersion { get; set; }
+
+        /// <summary>
         /// CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
         /// </summary>
         [Input("cidrBlock")]
@@ -347,6 +408,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
         /// </summary>
         [Input("encrypted")]
         public Input<bool>? Encrypted { get; set; }
+
+        /// <summary>
+        /// ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        /// </summary>
+        [Input("kmsKeyId")]
+        public Input<string>? KmsKeyId { get; set; }
+
+        /// <summary>
+        /// Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+        /// </summary>
+        [Input("metaType")]
+        public Input<string>? MetaType { get; set; }
 
         /// <summary>
         /// IP of mount point.
@@ -371,6 +444,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
+
+        /// <summary>
+        /// Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+        /// </summary>
+        [Input("scenario")]
+        public Input<string>? Scenario { get; set; }
 
         /// <summary>
         /// Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.
@@ -435,6 +514,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
         public Input<string>? CcnId { get; set; }
 
         /// <summary>
+        /// File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.
+        /// </summary>
+        [Input("cfsVersion")]
+        public Input<string>? CfsVersion { get; set; }
+
+        /// <summary>
         /// CCN IP range used by the CFS (required if the network type is CCN), which cannot conflict with other IP ranges bound in CCN.
         /// </summary>
         [Input("cidrBlock")]
@@ -459,6 +544,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
         public Input<string>? FsId { get; set; }
 
         /// <summary>
+        /// ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.
+        /// </summary>
+        [Input("kmsKeyId")]
+        public Input<string>? KmsKeyId { get; set; }
+
+        /// <summary>
+        /// Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.
+        /// </summary>
+        [Input("metaType")]
+        public Input<string>? MetaType { get; set; }
+
+        /// <summary>
         /// IP of mount point.
         /// </summary>
         [Input("mountIp")]
@@ -481,6 +578,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
+
+        /// <summary>
+        /// Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.
+        /// </summary>
+        [Input("scenario")]
+        public Input<string>? Scenario { get; set; }
 
         /// <summary>
         /// Storage type of the file system. Valid values: `SD` (Standard), `HP` (High-Performance), `TB` (Standard Turbo), and `TP` (High-Performance Turbo). Default value: `SD`.

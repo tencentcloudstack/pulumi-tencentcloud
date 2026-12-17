@@ -12,12 +12,39 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Css
 {
     public static class GetDeliverLogDownList
     {
+        /// <summary>
+        /// Use this data source to query detailed information of css DeliverLogDownList
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDeliverLogDownList](https://www.tencentcloud.com/search/?wd=DescribeDeliverLogDownList&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Task<GetDeliverLogDownListResult> InvokeAsync(GetDeliverLogDownListArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDeliverLogDownListResult>("tencentcloud:Css/getDeliverLogDownList:getDeliverLogDownList", args ?? new GetDeliverLogDownListArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of css DeliverLogDownList
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDeliverLogDownList](https://www.tencentcloud.com/search/?wd=DescribeDeliverLogDownList&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Output<GetDeliverLogDownListResult> Invoke(GetDeliverLogDownListInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetDeliverLogDownListResult>("tencentcloud:Css/getDeliverLogDownList:getDeliverLogDownList", args ?? new GetDeliverLogDownListInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of css DeliverLogDownList
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDeliverLogDownList](https://www.tencentcloud.com/search/?wd=DescribeDeliverLogDownList&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Output<GetDeliverLogDownListResult> Invoke(GetDeliverLogDownListInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetDeliverLogDownListResult>("tencentcloud:Css/getDeliverLogDownList:getDeliverLogDownList", args ?? new GetDeliverLogDownListInvokeArgs(), options.WithDefaults());
     }
@@ -25,6 +52,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Css
 
     public sealed class GetDeliverLogDownListArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -36,6 +66,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Css
 
     public sealed class GetDeliverLogDownListInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -53,6 +86,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Css
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// List of log information.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDeliverLogDownListLogInfoListResult> LogInfoLists;
         public readonly string? ResultOutputFile;
 

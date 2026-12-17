@@ -116,6 +116,74 @@ def get_account_db_attachments(account_name: Optional[_builtins.str] = None,
     """
     Use this data source to query the list of SQL Server account DB privileges.
 
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+    import tencentcloud_iac_pulumi as tencentcloud
+
+    zones = tencentcloud.availability.get_zones_by_product(product="sqlserver")
+    vpc = tencentcloud.vpc.Instance("vpc",
+        name="example-vpc",
+        cidr_block="10.0.0.0/16")
+    subnet = tencentcloud.subnet.Instance("subnet",
+        availability_zone=zones.zones[0].name,
+        name="example-vpc",
+        vpc_id=vpc.id,
+        cidr_block="10.0.0.0/16",
+        is_multicast=False)
+    security_group = tencentcloud.security.Group("security_group",
+        name="example-sg",
+        description="desc.")
+    example = tencentcloud.sqlserver.Instance("example",
+        name="tf_example_sql",
+        availability_zone=zones.zones[0].name,
+        charge_type="POSTPAID_BY_HOUR",
+        period=1,
+        vpc_id=vpc.id,
+        subnet_id=subnet.id,
+        security_groups=[security_group.id],
+        project_id=0,
+        memory=2,
+        storage=20,
+        maintenance_week_sets=[
+            1,
+            2,
+            3,
+        ],
+        maintenance_start_time="01:00",
+        maintenance_time_span=3,
+        tags={
+            "createBy": "tfExample",
+        })
+    example_db = tencentcloud.sqlserver.Db("example",
+        instance_id=example.id,
+        name="tfExampleDb",
+        charset="Chinese_PRC_BIN",
+        remark="remark desc.")
+    example_account = tencentcloud.sqlserver.Account("example",
+        instance_id=example.id,
+        name="tf_example_account",
+        password="PassWord@123",
+        remark="remark desc.")
+    example_account_db_attachment = tencentcloud.sqlserver.AccountDbAttachment("example",
+        instance_id=example.id,
+        account_name=example_account.name,
+        db_name=example_db.name,
+        privilege="ReadWrite")
+    test = tencentcloud.sqlserver.get_account_db_attachments_output(instance_id=example.id,
+        account_name=example_account_db_attachment.account_name)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read:
+      - [DescribeAccounts](https://www.tencentcloud.com/document/api/238/32116)
+      - [DescribeDBs](https://www.tencentcloud.com/document/api/238/32114)
+
 
     :param _builtins.str account_name: Name of the SQL Server account to be queried.
     :param _builtins.str db_name: Name of the DB to be queried.
@@ -144,6 +212,74 @@ def get_account_db_attachments_output(account_name: pulumi.Input[Optional[Option
                                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAccountDbAttachmentsResult]:
     """
     Use this data source to query the list of SQL Server account DB privileges.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+    import tencentcloud_iac_pulumi as tencentcloud
+
+    zones = tencentcloud.availability.get_zones_by_product(product="sqlserver")
+    vpc = tencentcloud.vpc.Instance("vpc",
+        name="example-vpc",
+        cidr_block="10.0.0.0/16")
+    subnet = tencentcloud.subnet.Instance("subnet",
+        availability_zone=zones.zones[0].name,
+        name="example-vpc",
+        vpc_id=vpc.id,
+        cidr_block="10.0.0.0/16",
+        is_multicast=False)
+    security_group = tencentcloud.security.Group("security_group",
+        name="example-sg",
+        description="desc.")
+    example = tencentcloud.sqlserver.Instance("example",
+        name="tf_example_sql",
+        availability_zone=zones.zones[0].name,
+        charge_type="POSTPAID_BY_HOUR",
+        period=1,
+        vpc_id=vpc.id,
+        subnet_id=subnet.id,
+        security_groups=[security_group.id],
+        project_id=0,
+        memory=2,
+        storage=20,
+        maintenance_week_sets=[
+            1,
+            2,
+            3,
+        ],
+        maintenance_start_time="01:00",
+        maintenance_time_span=3,
+        tags={
+            "createBy": "tfExample",
+        })
+    example_db = tencentcloud.sqlserver.Db("example",
+        instance_id=example.id,
+        name="tfExampleDb",
+        charset="Chinese_PRC_BIN",
+        remark="remark desc.")
+    example_account = tencentcloud.sqlserver.Account("example",
+        instance_id=example.id,
+        name="tf_example_account",
+        password="PassWord@123",
+        remark="remark desc.")
+    example_account_db_attachment = tencentcloud.sqlserver.AccountDbAttachment("example",
+        instance_id=example.id,
+        account_name=example_account.name,
+        db_name=example_db.name,
+        privilege="ReadWrite")
+    test = tencentcloud.sqlserver.get_account_db_attachments_output(instance_id=example.id,
+        account_name=example_account_db_attachment.account_name)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read:
+      - [DescribeAccounts](https://www.tencentcloud.com/document/api/238/32116)
+      - [DescribeDBs](https://www.tencentcloud.com/document/api/238/32114)
 
 
     :param _builtins.str account_name: Name of the SQL Server account to be queried.

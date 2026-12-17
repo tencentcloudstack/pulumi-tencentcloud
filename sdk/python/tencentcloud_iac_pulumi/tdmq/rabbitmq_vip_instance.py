@@ -570,6 +570,58 @@ class RabbitmqVipInstance(pulumi.CustomResource):
         """
         Provides a resource to create a TDMQ rabbitmq vip instance
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc",
+            name="ap-guangzhou-6")
+        # create vpc
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc",
+            cidr_block="10.0.0.0/16")
+        # create vpc subnet
+        subnet = tencentcloud.subnet.Instance("subnet",
+            name="subnet",
+            vpc_id=vpc.id,
+            availability_zone="ap-guangzhou-6",
+            cidr_block="10.0.20.0/28",
+            is_multicast=False)
+        # create rabbitmq instance
+        example = tencentcloud.tdmq.RabbitmqVipInstance("example",
+            zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            cluster_name="tf-example-rabbitmq-vip-instance",
+            node_spec="rabbit-vip-basic-1",
+            node_num=1,
+            storage_size=200,
+            enable_create_default_ha_mirror_queue=False,
+            auto_renew_flag=True,
+            time_span=1)
+        # create postpaid rabbitmq instance
+        example2 = tencentcloud.tdmq.RabbitmqVipInstance("example2",
+            zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            cluster_name="tf-example-rabbitmq-vip-instance",
+            node_spec="rabbit-vip-basic-1",
+            node_num=1,
+            storage_size=200,
+            enable_create_default_ha_mirror_queue=False,
+            auto_renew_flag=True,
+            time_span=1,
+            pay_mode=0,
+            cluster_version="3.11.8",
+            resource_tags=[{
+                "tag_key": "tagKey",
+                "tag_value": "tagValue",
+            }])
+        ```
+
         ### Enable public network access
 
         ```python
@@ -644,6 +696,58 @@ class RabbitmqVipInstance(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a TDMQ rabbitmq vip instance
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc",
+            name="ap-guangzhou-6")
+        # create vpc
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc",
+            cidr_block="10.0.0.0/16")
+        # create vpc subnet
+        subnet = tencentcloud.subnet.Instance("subnet",
+            name="subnet",
+            vpc_id=vpc.id,
+            availability_zone="ap-guangzhou-6",
+            cidr_block="10.0.20.0/28",
+            is_multicast=False)
+        # create rabbitmq instance
+        example = tencentcloud.tdmq.RabbitmqVipInstance("example",
+            zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            cluster_name="tf-example-rabbitmq-vip-instance",
+            node_spec="rabbit-vip-basic-1",
+            node_num=1,
+            storage_size=200,
+            enable_create_default_ha_mirror_queue=False,
+            auto_renew_flag=True,
+            time_span=1)
+        # create postpaid rabbitmq instance
+        example2 = tencentcloud.tdmq.RabbitmqVipInstance("example2",
+            zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            cluster_name="tf-example-rabbitmq-vip-instance",
+            node_spec="rabbit-vip-basic-1",
+            node_num=1,
+            storage_size=200,
+            enable_create_default_ha_mirror_queue=False,
+            auto_renew_flag=True,
+            time_span=1,
+            pay_mode=0,
+            cluster_version="3.11.8",
+            resource_tags=[{
+                "tag_key": "tagKey",
+                "tag_value": "tagValue",
+            }])
+        ```
 
         ### Enable public network access
 

@@ -11,6 +11,70 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** The instance cannot be downgraded, Include parameters `nodeCount`, `spec`, `storageSize`.
  * **NOTE:** If `spec` is `rocket-vip-basic-2`, configuration changes are not supported.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * // query availability zones
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * // create vpc
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * // create subnet
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[1]?.name),
+ *     name: "subnet-example",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * // create rocketmq vip instance
+ * const example = new tencentcloud.tdmq.RocketmqVipInstance("example", {
+ *     name: "tx-example",
+ *     spec: "rocket-vip-basic-2",
+ *     nodeCount: 2,
+ *     storageSize: 200,
+ *     zoneIds: [
+ *         zones.then(zones => zones.zones?.[0]?.id),
+ *         zones.then(zones => zones.zones?.[1]?.id),
+ *     ],
+ *     vpcInfo: {
+ *         vpcId: vpc.id,
+ *         subnetId: subnet.id,
+ *     },
+ *     timeSpan: 1,
+ *     ipRules: [{
+ *         ipRule: "0.0.0.0/0",
+ *         allow: true,
+ *         remark: "remark.",
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [CreateRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=CreateRocketMQVipInstance&type=document&lang=en)
+ *   - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+ * * Read:
+ *   - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+ *   - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+ * * Update:
+ *   - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+ *   - [ModifyRocketMQCluster](https://www.tencentcloud.com/search/?wd=ModifyRocketMQCluster&type=document&lang=en)
+ *   - [ModifyRocketMQInstanceSpec](https://www.tencentcloud.com/search/?wd=ModifyRocketMQInstanceSpec&type=document&lang=en)
+ * * Delete:
+ *   - [DeleteRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=DeleteRocketMQVipInstance&type=document&lang=en)
+ *   - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
  */
 export class RocketmqVipInstance extends pulumi.CustomResource {
     /**

@@ -338,12 +338,34 @@ class Subscribe(pulumi.CustomResource):
         """
         Provides a resource to create a tcmq subscribe
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.tcmq.Subscribe("example",
+            topic_name="topic_name",
+            subscription_name="subscription_name",
+            protocol="http",
+            endpoint="http://xxxxxx")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateCmqSubscribe](https://www.tencentcloud.com/search/?wd=CreateCmqSubscribe&type=document&lang=en)
+        * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
+        * Update: [ModifyCmqSubscriptionAttribute](https://www.tencentcloud.com/search/?wd=ModifyCmqSubscriptionAttribute&type=document&lang=en)
+        * Delete: [DeleteCmqSubscribe](https://www.tencentcloud.com/search/?wd=DeleteCmqSubscribe&type=document&lang=en)
+
         ## Import
 
         tcmq subscribe can be imported using the id, e.g.
 
         ```sh
-        $ pulumi import tencentcloud:Tcmq/subscribe:Subscribe subscribe subscribe_id
+        $ pulumi import tencentcloud:Tcmq/subscribe:Subscribe example subscribe_id
         ```
 
 
@@ -368,12 +390,34 @@ class Subscribe(pulumi.CustomResource):
         """
         Provides a resource to create a tcmq subscribe
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.tcmq.Subscribe("example",
+            topic_name="topic_name",
+            subscription_name="subscription_name",
+            protocol="http",
+            endpoint="http://xxxxxx")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateCmqSubscribe](https://www.tencentcloud.com/search/?wd=CreateCmqSubscribe&type=document&lang=en)
+        * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
+        * Update: [ModifyCmqSubscriptionAttribute](https://www.tencentcloud.com/search/?wd=ModifyCmqSubscriptionAttribute&type=document&lang=en)
+        * Delete: [DeleteCmqSubscribe](https://www.tencentcloud.com/search/?wd=DeleteCmqSubscribe&type=document&lang=en)
+
         ## Import
 
         tcmq subscribe can be imported using the id, e.g.
 
         ```sh
-        $ pulumi import tencentcloud:Tcmq/subscribe:Subscribe subscribe subscribe_id
+        $ pulumi import tencentcloud:Tcmq/subscribe:Subscribe example subscribe_id
         ```
 
 

@@ -170,7 +170,9 @@ class RoleConfigurationOperation(pulumi.CustomResource):
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a resource to create a organization provision_role_configuration_operation
+        Provides a resource to create a Organization provision role configuration
+
+        > **NOTE:** This is a one-time provisioning operation rather than a continuously reconciled cloud resource. It is recommended to use the `tencentcloud_organization_provision_role_configuration` **action** resource instead, which is purpose-built for one-off operations like deploying a permission configuration to a target account. Actions avoid persisting unnecessary state (this resource performs no-op `Read` and `Delete`), natively support invocation timeout configuration via the `timeouts` block, and are available in Terraform 1.14+. See tencentcloud_organization_provision_role_configuration for details.
 
         ## Example Usage
 
@@ -178,11 +180,11 @@ class RoleConfigurationOperation(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        provision_role_configuration_operation = tencentcloud.provision.RoleConfigurationOperation("provision_role_configuration_operation",
-            zone_id="xxxxxx",
-            role_configuration_id="xxxxxx",
+        example = tencentcloud.provision.RoleConfigurationOperation("example",
+            zone_id="z-1os7c9znogct",
+            role_configuration_id="rc-ihogrs0e6ceg",
             target_type="MemberUin",
-            target_uin=int("xxxxxx"))
+            target_uin=int(100043000045))
         ```
 
         ## API Reference
@@ -208,7 +210,9 @@ class RoleConfigurationOperation(pulumi.CustomResource):
                  args: RoleConfigurationOperationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a resource to create a organization provision_role_configuration_operation
+        Provides a resource to create a Organization provision role configuration
+
+        > **NOTE:** This is a one-time provisioning operation rather than a continuously reconciled cloud resource. It is recommended to use the `tencentcloud_organization_provision_role_configuration` **action** resource instead, which is purpose-built for one-off operations like deploying a permission configuration to a target account. Actions avoid persisting unnecessary state (this resource performs no-op `Read` and `Delete`), natively support invocation timeout configuration via the `timeouts` block, and are available in Terraform 1.14+. See tencentcloud_organization_provision_role_configuration for details.
 
         ## Example Usage
 
@@ -216,11 +220,11 @@ class RoleConfigurationOperation(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        provision_role_configuration_operation = tencentcloud.provision.RoleConfigurationOperation("provision_role_configuration_operation",
-            zone_id="xxxxxx",
-            role_configuration_id="xxxxxx",
+        example = tencentcloud.provision.RoleConfigurationOperation("example",
+            zone_id="z-1os7c9znogct",
+            role_configuration_id="rc-ihogrs0e6ceg",
             target_type="MemberUin",
-            target_uin=int("xxxxxx"))
+            target_uin=int(100043000045))
         ```
 
         ## API Reference

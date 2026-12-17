@@ -10,11 +10,66 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
 {
+    /// <summary>
+    /// Provides a resource to create a teo application proxy
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Teo.ApplicationProxy("example", new()
+    ///     {
+    ///         AccelerateType = 0,
+    ///         PlatType = "domain",
+    ///         ProxyName = "test",
+    ///         ProxyType = "instance",
+    ///         SecurityType = 1,
+    ///         SessionPersistTime = 0,
+    ///         Status = "online",
+    ///         ZoneId = "zone-2o0l8g7zisgt",
+    ///         Ipv6 = new Tencentcloud.Teo.Inputs.ApplicationProxyIpv6Args
+    ///         {
+    ///             Switch = "off",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [CreateApplicationProxy](https://www.tencentcloud.com/document/api/1145/50985)
+    ///   - [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+    ///   - [DescribeZones](https://www.tencentcloud.com/document/api/1145/50481)
+    /// * Read: [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+    /// * Update:
+    ///   - [ModifyApplicationProxy](https://www.tencentcloud.com/document/api/1145/50980)
+    ///   - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+    /// * Delete:
+    ///   - [DeleteApplicationProxy](https://www.tencentcloud.com/document/api/1145/50983)
+    ///   - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+    /// 
+    /// ## Import
+    /// 
+    /// teo ApplicationProxy can be imported using the zoneId#proxyId, e.g.
+    /// ```sh
+    /// $ pulumi import tencentcloud:Teo/applicationProxy:ApplicationProxy example zone-2983wizgxqvm#proxy-6972528a-373a-11ed-afca-52540044a456
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Teo/applicationProxy:ApplicationProxy")]
     public partial class ApplicationProxy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// - `0`: Disable acceleration.- `1`: Enable acceleration.
+        /// `0`: Disable acceleration.- `1`: Enable acceleration.
         /// </summary>
         [Output("accelerateType")]
         public Output<int> AccelerateType { get; private set; } = null!;
@@ -74,7 +129,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
         public Output<ImmutableArray<string>> ScheduleValues { get; private set; } = null!;
 
         /// <summary>
-        /// - `0`: Disable security protection.- `1`: Enable security protection.
+        /// `0`: Disable security protection.- `1`: Enable security protection.
         /// </summary>
         [Output("securityType")]
         public Output<int> SecurityType { get; private set; } = null!;
@@ -151,7 +206,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
     public sealed class ApplicationProxyArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// - `0`: Disable acceleration.- `1`: Enable acceleration.
+        /// `0`: Disable acceleration.- `1`: Enable acceleration.
         /// </summary>
         [Input("accelerateType", required: true)]
         public Input<int> AccelerateType { get; set; } = null!;
@@ -181,7 +236,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
         public Input<string>? ProxyType { get; set; }
 
         /// <summary>
-        /// - `0`: Disable security protection.- `1`: Enable security protection.
+        /// `0`: Disable security protection.- `1`: Enable security protection.
         /// </summary>
         [Input("securityType", required: true)]
         public Input<int> SecurityType { get; set; } = null!;
@@ -213,7 +268,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
     public sealed class ApplicationProxyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// - `0`: Disable acceleration.- `1`: Enable acceleration.
+        /// `0`: Disable acceleration.- `1`: Enable acceleration.
         /// </summary>
         [Input("accelerateType")]
         public Input<int>? AccelerateType { get; set; }
@@ -279,7 +334,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
         }
 
         /// <summary>
-        /// - `0`: Disable security protection.- `1`: Enable security protection.
+        /// `0`: Disable security protection.- `1`: Enable security protection.
         /// </summary>
         [Input("securityType")]
         public Input<int>? SecurityType { get; set; }

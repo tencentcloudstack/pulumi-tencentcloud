@@ -30,6 +30,14 @@ import * as utilities from "../utilities";
  * * Create: [UpdateConfigDeliver](https://www.tencentcloud.com/document/api/1164/84990)
  * * Read: [DescribeConfigDeliver](https://www.tencentcloud.com/document/api/1164/84992)
  * * Update: [UpdateConfigDeliver](https://www.tencentcloud.com/document/api/1164/84990)
+ *
+ * ## Import
+ *
+ * Config delivery settings can be imported using the region, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Config/updateConfigDeliver:UpdateConfigDeliver example ap-guangzhou
+ * ```
  */
 export class UpdateConfigDeliver extends pulumi.CustomResource {
     /**

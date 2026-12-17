@@ -14,18 +14,129 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dnats
     {
         /// <summary>
         /// Use this data source to query detailed information of DNATs.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     // query by nat gateway id
+        ///     var foo = Tencentcloud.Dnats.GetInstance.Invoke(new()
+        ///     {
+        ///         NatId = "nat-xfaq1",
+        ///     });
+        /// 
+        ///     // query by vpc id
+        ///     var foo2 = Tencentcloud.Dnats.GetInstance.Invoke(new()
+        ///     {
+        ///         VpcId = "vpc-xfqag",
+        ///     });
+        /// 
+        ///     // query by elastic ip
+        ///     var foo3 = Tencentcloud.Dnats.GetInstance.Invoke(new()
+        ///     {
+        ///         ElasticIp = "123.207.115.136",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
         /// </summary>
         public static Task<GetInstanceResult> InvokeAsync(GetInstanceArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetInstanceResult>("tencentcloud:Dnats/getInstance:getInstance", args ?? new GetInstanceArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of DNATs.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     // query by nat gateway id
+        ///     var foo = Tencentcloud.Dnats.GetInstance.Invoke(new()
+        ///     {
+        ///         NatId = "nat-xfaq1",
+        ///     });
+        /// 
+        ///     // query by vpc id
+        ///     var foo2 = Tencentcloud.Dnats.GetInstance.Invoke(new()
+        ///     {
+        ///         VpcId = "vpc-xfqag",
+        ///     });
+        /// 
+        ///     // query by elastic ip
+        ///     var foo3 = Tencentcloud.Dnats.GetInstance.Invoke(new()
+        ///     {
+        ///         ElasticIp = "123.207.115.136",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
         /// </summary>
         public static Output<GetInstanceResult> Invoke(GetInstanceInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstanceResult>("tencentcloud:Dnats/getInstance:getInstance", args ?? new GetInstanceInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of DNATs.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     // query by nat gateway id
+        ///     var foo = Tencentcloud.Dnats.GetInstance.Invoke(new()
+        ///     {
+        ///         NatId = "nat-xfaq1",
+        ///     });
+        /// 
+        ///     // query by vpc id
+        ///     var foo2 = Tencentcloud.Dnats.GetInstance.Invoke(new()
+        ///     {
+        ///         VpcId = "vpc-xfqag",
+        ///     });
+        /// 
+        ///     // query by elastic ip
+        ///     var foo3 = Tencentcloud.Dnats.GetInstance.Invoke(new()
+        ///     {
+        ///         ElasticIp = "123.207.115.136",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
         /// </summary>
         public static Output<GetInstanceResult> Invoke(GetInstanceInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstanceResult>("tencentcloud:Dnats/getInstance:getInstance", args ?? new GetInstanceInvokeArgs(), options.WithDefaults());

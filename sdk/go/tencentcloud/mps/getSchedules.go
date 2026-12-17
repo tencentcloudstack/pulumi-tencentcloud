@@ -40,6 +40,42 @@ import (
 //	}
 //
 // ```
+//
+// ### Query the specified one.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/mps"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := mps.GetSchedules(ctx, &mps.GetSchedulesArgs{
+//				ScheduleIds: []int{
+//					12345,
+//				},
+//				TriggerType: pulumi.StringRef("CosFileUpload"),
+//				Status:      pulumi.StringRef("Enabled"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeSchedules](https://www.tencentcloud.com/document/api/1041/54033)
 func GetSchedules(ctx *pulumi.Context, args *GetSchedulesArgs, opts ...pulumi.InvokeOption) (*GetSchedulesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetSchedulesResult

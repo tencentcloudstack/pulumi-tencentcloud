@@ -47,7 +47,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cam.Outputs
         /// </summary>
         public readonly string PolicyName;
         /// <summary>
-        /// Policy type (1 represents custom policy, 2 represents preset policy).
+        /// Policy type.
         /// </summary>
         public readonly string StrategyType;
 

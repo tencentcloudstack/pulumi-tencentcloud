@@ -12,12 +12,93 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
 {
     public static class GetVipInstance
     {
+        /// <summary>
+        /// Use this data source to query detailed information of tdmq VipInstance
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var vipInstance = Tencentcloud.Tdmq.GetVipInstance.Invoke(new()
+        ///     {
+        ///         ClusterId = "rocketmq-rd3545bkkj49",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Task<GetVipInstanceResult> InvokeAsync(GetVipInstanceArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetVipInstanceResult>("tencentcloud:Tdmq/getVipInstance:getVipInstance", args ?? new GetVipInstanceArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of tdmq VipInstance
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var vipInstance = Tencentcloud.Tdmq.GetVipInstance.Invoke(new()
+        ///     {
+        ///         ClusterId = "rocketmq-rd3545bkkj49",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Output<GetVipInstanceResult> Invoke(GetVipInstanceInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetVipInstanceResult>("tencentcloud:Tdmq/getVipInstance:getVipInstance", args ?? new GetVipInstanceInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of tdmq VipInstance
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var vipInstance = Tencentcloud.Tdmq.GetVipInstance.Invoke(new()
+        ///     {
+        ///         ClusterId = "rocketmq-rd3545bkkj49",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Output<GetVipInstanceResult> Invoke(GetVipInstanceInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetVipInstanceResult>("tencentcloud:Tdmq/getVipInstance:getVipInstance", args ?? new GetVipInstanceInvokeArgs(), options.WithDefaults());
     }
@@ -25,9 +106,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
 
     public sealed class GetVipInstanceArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Cluster ID.
+        /// </summary>
         [Input("clusterId", required: true)]
         public string ClusterId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -39,9 +126,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
 
     public sealed class GetVipInstanceInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Cluster ID.
+        /// </summary>
         [Input("clusterId", required: true)]
         public Input<string> ClusterId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -55,12 +148,21 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
     [OutputType]
     public sealed class GetVipInstanceResult
     {
+        /// <summary>
+        /// Cluster ID.
+        /// </summary>
         public readonly string ClusterId;
+        /// <summary>
+        /// Cluster information.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetVipInstanceClusterInfoResult> ClusterInfos;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Cluster configuration.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetVipInstanceInstanceConfigResult> InstanceConfigs;
         public readonly string? ResultOutputFile;
 

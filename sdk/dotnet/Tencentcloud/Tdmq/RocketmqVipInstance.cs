@@ -15,6 +15,89 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
     /// 
     /// &gt; **NOTE:** The instance cannot be downgraded, Include parameters `NodeCount`, `Spec`, `StorageSize`.
     /// **NOTE:** If `Spec` is `rocket-vip-basic-2`, configuration changes are not supported.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     // query availability zones
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     // create vpc
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     // create subnet
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[1]?.Name),
+    ///         Name = "subnet-example",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     // create rocketmq vip instance
+    ///     var example = new Tencentcloud.Tdmq.RocketmqVipInstance("example", new()
+    ///     {
+    ///         Name = "tx-example",
+    ///         Spec = "rocket-vip-basic-2",
+    ///         NodeCount = 2,
+    ///         StorageSize = 200,
+    ///         ZoneIds = new[]
+    ///         {
+    ///             zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Id),
+    ///             zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[1]?.Id),
+    ///         },
+    ///         VpcInfo = new Tencentcloud.Tdmq.Inputs.RocketmqVipInstanceVpcInfoArgs
+    ///         {
+    ///             VpcId = vpc.Id,
+    ///             SubnetId = subnet.Id,
+    ///         },
+    ///         TimeSpan = 1,
+    ///         IpRules = new[]
+    ///         {
+    ///             new Tencentcloud.Tdmq.Inputs.RocketmqVipInstanceIpRuleArgs
+    ///             {
+    ///                 IpRule = "0.0.0.0/0",
+    ///                 Allow = true,
+    ///                 Remark = "remark.",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [CreateRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=CreateRocketMQVipInstance&amp;type=document&amp;lang=en)
+    ///   - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&amp;type=document&amp;lang=en)
+    /// * Read:
+    ///   - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&amp;type=document&amp;lang=en)
+    ///   - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&amp;type=document&amp;lang=en)
+    /// * Update:
+    ///   - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&amp;type=document&amp;lang=en)
+    ///   - [ModifyRocketMQCluster](https://www.tencentcloud.com/search/?wd=ModifyRocketMQCluster&amp;type=document&amp;lang=en)
+    ///   - [ModifyRocketMQInstanceSpec](https://www.tencentcloud.com/search/?wd=ModifyRocketMQInstanceSpec&amp;type=document&amp;lang=en)
+    /// * Delete:
+    ///   - [DeleteRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=DeleteRocketMQVipInstance&amp;type=document&amp;lang=en)
+    ///   - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&amp;type=document&amp;lang=en)
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Tdmq/rocketmqVipInstance:RocketmqVipInstance")]
     public partial class RocketmqVipInstance : global::Pulumi.CustomResource

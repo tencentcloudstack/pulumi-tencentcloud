@@ -106,7 +106,51 @@ class DhcpAssociateAddress(pulumi.CustomResource):
                  dhcp_ip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a DhcpAssociateAddress resource with the given unique name, props, and options.
+        Provides a resource to create a vpc dhcp associate address
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.vpc.DhcpIp("example",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            dhcp_ip_name="tf-example")
+        eip = tencentcloud.eip.Instance("eip", name="example-eip")
+        example_dhcp_associate_address = tencentcloud.vpc.DhcpAssociateAddress("example",
+            dhcp_ip_id=example.id,
+            address_ip=eip.public_ip)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AssociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=AssociateDhcpIpWithAddressIp&type=document&lang=en)
+        * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&type=document&lang=en)
+        * Delete: [DisassociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=DisassociateDhcpIpWithAddressIp&type=document&lang=en)
+
+        ## Import
+
+        vpc dhcp_associate_address can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Vpc/dhcpAssociateAddress:DhcpAssociateAddress dhcp_associate_address dhcp_associate_address_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -120,7 +164,51 @@ class DhcpAssociateAddress(pulumi.CustomResource):
                  args: DhcpAssociateAddressArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a DhcpAssociateAddress resource with the given unique name, props, and options.
+        Provides a resource to create a vpc dhcp associate address
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.vpc.DhcpIp("example",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            dhcp_ip_name="tf-example")
+        eip = tencentcloud.eip.Instance("eip", name="example-eip")
+        example_dhcp_associate_address = tencentcloud.vpc.DhcpAssociateAddress("example",
+            dhcp_ip_id=example.id,
+            address_ip=eip.public_ip)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AssociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=AssociateDhcpIpWithAddressIp&type=document&lang=en)
+        * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&type=document&lang=en)
+        * Delete: [DisassociateDhcpIpWithAddressIp](https://www.tencentcloud.com/search/?wd=DisassociateDhcpIpWithAddressIp&type=document&lang=en)
+
+        ## Import
+
+        vpc dhcp_associate_address can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Vpc/dhcpAssociateAddress:DhcpAssociateAddress dhcp_associate_address dhcp_associate_address_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param DhcpAssociateAddressArgs args: The arguments to use to populate this resource's properties.

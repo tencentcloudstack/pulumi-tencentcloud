@@ -10,6 +10,47 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cfs
 {
+    /// <summary>
+    /// Provides a resource to create a cfs UserQuota
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var userQuota = new Tencentcloud.Cfs.UserQuota("user_quota", new()
+    ///     {
+    ///         FileSystemId = "cfs-4636029bc",
+    ///         UserType = "Uid",
+    ///         UserId = "2159973417",
+    ///         CapacityHardLimit = 10,
+    ///         FileHardLimit = 10000,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [SetUserQuota](https://www.tencentcloud.com/search/?wd=SetUserQuota&amp;type=document&amp;lang=en)
+    /// * Read: [DescribeUserQuota](https://www.tencentcloud.com/search/?wd=DescribeUserQuota&amp;type=document&amp;lang=en)
+    /// * Delete: [DeleteUserQuota](https://www.tencentcloud.com/search/?wd=DeleteUserQuota&amp;type=document&amp;lang=en)
+    /// 
+    /// ## Import
+    /// 
+    /// cfs UserQuota can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Cfs/userQuota:UserQuota user_quota fileSystemId#userType#userId
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Cfs/userQuota:UserQuota")]
     public partial class UserQuota : global::Pulumi.CustomResource
     {

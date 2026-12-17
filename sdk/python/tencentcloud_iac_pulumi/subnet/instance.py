@@ -358,6 +358,67 @@ class Instance(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Create a normal VPC subnet
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name,
+            is_multicast=False)
+        ```
+
+        ### Create a CDC instance VPC subnet
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            cdc_id="cluster-lchwgxhs",
+            availability_zone=zones.zones[0].name,
+            is_multicast=False)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateSubnet](https://www.tencentcloud.com/document/api/215/15782)
+          - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+          - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+          - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+          - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+        * Read:
+          - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+          - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+        * Update:
+          - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+          - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+          - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+          - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+        * Delete: [DeleteSubnet](https://www.tencentcloud.com/document/api/215/15783)
+
         ## Import
 
         Vpc subnet instance can be imported, e.g.
@@ -390,6 +451,67 @@ class Instance(pulumi.CustomResource):
         > **NOTE:** In accordance with VPC business requirements, the default value for `is_multicast` has been updated to `false`(previously `true`) in version `v1.82.93` of the provider. If you wish to utilize this feature, you must first contact the VPC product team to have your account added to the whitelist, and then set the `is_multicast` field to `true`.
 
         ## Example Usage
+
+        ### Create a normal VPC subnet
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name,
+            is_multicast=False)
+        ```
+
+        ### Create a CDC instance VPC subnet
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            cdc_id="cluster-lchwgxhs",
+            availability_zone=zones.zones[0].name,
+            is_multicast=False)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateSubnet](https://www.tencentcloud.com/document/api/215/15782)
+          - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+          - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+          - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+          - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+        * Read:
+          - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+          - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+        * Update:
+          - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+          - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+          - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+          - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+        * Delete: [DeleteSubnet](https://www.tencentcloud.com/document/api/215/15783)
 
         ## Import
 

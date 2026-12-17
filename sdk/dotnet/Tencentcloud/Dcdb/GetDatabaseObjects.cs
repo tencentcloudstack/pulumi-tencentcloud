@@ -13,19 +13,94 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dcdb
     public static class GetDatabaseObjects
     {
         /// <summary>
-        /// Use this data source to query detailed information of dcdb DatabaseObjects
+        /// Use this data source to query detailed information of dcdb database objects
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Dcdb.GetDatabaseObjects.Invoke(new()
+        ///     {
+        ///         InstanceId = "dcdbt-ow7t8lmc",
+        ///         DbName = "tf_test_db",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDatabaseObjects](https://www.tencentcloud.com/document/api/1042/34440)
         /// </summary>
         public static Task<GetDatabaseObjectsResult> InvokeAsync(GetDatabaseObjectsArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDatabaseObjectsResult>("tencentcloud:Dcdb/getDatabaseObjects:getDatabaseObjects", args ?? new GetDatabaseObjectsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of dcdb DatabaseObjects
+        /// Use this data source to query detailed information of dcdb database objects
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Dcdb.GetDatabaseObjects.Invoke(new()
+        ///     {
+        ///         InstanceId = "dcdbt-ow7t8lmc",
+        ///         DbName = "tf_test_db",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDatabaseObjects](https://www.tencentcloud.com/document/api/1042/34440)
         /// </summary>
         public static Output<GetDatabaseObjectsResult> Invoke(GetDatabaseObjectsInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetDatabaseObjectsResult>("tencentcloud:Dcdb/getDatabaseObjects:getDatabaseObjects", args ?? new GetDatabaseObjectsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of dcdb DatabaseObjects
+        /// Use this data source to query detailed information of dcdb database objects
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Dcdb.GetDatabaseObjects.Invoke(new()
+        ///     {
+        ///         InstanceId = "dcdbt-ow7t8lmc",
+        ///         DbName = "tf_test_db",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDatabaseObjects](https://www.tencentcloud.com/document/api/1042/34440)
         /// </summary>
         public static Output<GetDatabaseObjectsResult> Invoke(GetDatabaseObjectsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetDatabaseObjectsResult>("tencentcloud:Dcdb/getDatabaseObjects:getDatabaseObjects", args ?? new GetDatabaseObjectsInvokeArgs(), options.WithDefaults());

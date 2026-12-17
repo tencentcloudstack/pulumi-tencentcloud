@@ -13,6 +13,374 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type ClusterSlaveVpcDescription struct {
+	// Subnet ID.
+	SubnetId string `pulumi:"subnetId"`
+	// VPC ID.
+	VpcId string `pulumi:"vpcId"`
+}
+
+// ClusterSlaveVpcDescriptionInput is an input type that accepts ClusterSlaveVpcDescriptionArgs and ClusterSlaveVpcDescriptionOutput values.
+// You can construct a concrete instance of `ClusterSlaveVpcDescriptionInput` via:
+//
+//	ClusterSlaveVpcDescriptionArgs{...}
+type ClusterSlaveVpcDescriptionInput interface {
+	pulumi.Input
+
+	ToClusterSlaveVpcDescriptionOutput() ClusterSlaveVpcDescriptionOutput
+	ToClusterSlaveVpcDescriptionOutputWithContext(context.Context) ClusterSlaveVpcDescriptionOutput
+}
+
+type ClusterSlaveVpcDescriptionArgs struct {
+	// Subnet ID.
+	SubnetId pulumi.StringInput `pulumi:"subnetId"`
+	// VPC ID.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+}
+
+func (ClusterSlaveVpcDescriptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterSlaveVpcDescription)(nil)).Elem()
+}
+
+func (i ClusterSlaveVpcDescriptionArgs) ToClusterSlaveVpcDescriptionOutput() ClusterSlaveVpcDescriptionOutput {
+	return i.ToClusterSlaveVpcDescriptionOutputWithContext(context.Background())
+}
+
+func (i ClusterSlaveVpcDescriptionArgs) ToClusterSlaveVpcDescriptionOutputWithContext(ctx context.Context) ClusterSlaveVpcDescriptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterSlaveVpcDescriptionOutput)
+}
+
+// ClusterSlaveVpcDescriptionArrayInput is an input type that accepts ClusterSlaveVpcDescriptionArray and ClusterSlaveVpcDescriptionArrayOutput values.
+// You can construct a concrete instance of `ClusterSlaveVpcDescriptionArrayInput` via:
+//
+//	ClusterSlaveVpcDescriptionArray{ ClusterSlaveVpcDescriptionArgs{...} }
+type ClusterSlaveVpcDescriptionArrayInput interface {
+	pulumi.Input
+
+	ToClusterSlaveVpcDescriptionArrayOutput() ClusterSlaveVpcDescriptionArrayOutput
+	ToClusterSlaveVpcDescriptionArrayOutputWithContext(context.Context) ClusterSlaveVpcDescriptionArrayOutput
+}
+
+type ClusterSlaveVpcDescriptionArray []ClusterSlaveVpcDescriptionInput
+
+func (ClusterSlaveVpcDescriptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterSlaveVpcDescription)(nil)).Elem()
+}
+
+func (i ClusterSlaveVpcDescriptionArray) ToClusterSlaveVpcDescriptionArrayOutput() ClusterSlaveVpcDescriptionArrayOutput {
+	return i.ToClusterSlaveVpcDescriptionArrayOutputWithContext(context.Background())
+}
+
+func (i ClusterSlaveVpcDescriptionArray) ToClusterSlaveVpcDescriptionArrayOutputWithContext(ctx context.Context) ClusterSlaveVpcDescriptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterSlaveVpcDescriptionArrayOutput)
+}
+
+type ClusterSlaveVpcDescriptionOutput struct{ *pulumi.OutputState }
+
+func (ClusterSlaveVpcDescriptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterSlaveVpcDescription)(nil)).Elem()
+}
+
+func (o ClusterSlaveVpcDescriptionOutput) ToClusterSlaveVpcDescriptionOutput() ClusterSlaveVpcDescriptionOutput {
+	return o
+}
+
+func (o ClusterSlaveVpcDescriptionOutput) ToClusterSlaveVpcDescriptionOutputWithContext(ctx context.Context) ClusterSlaveVpcDescriptionOutput {
+	return o
+}
+
+// Subnet ID.
+func (o ClusterSlaveVpcDescriptionOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v ClusterSlaveVpcDescription) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+// VPC ID.
+func (o ClusterSlaveVpcDescriptionOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v ClusterSlaveVpcDescription) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+type ClusterSlaveVpcDescriptionArrayOutput struct{ *pulumi.OutputState }
+
+func (ClusterSlaveVpcDescriptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterSlaveVpcDescription)(nil)).Elem()
+}
+
+func (o ClusterSlaveVpcDescriptionArrayOutput) ToClusterSlaveVpcDescriptionArrayOutput() ClusterSlaveVpcDescriptionArrayOutput {
+	return o
+}
+
+func (o ClusterSlaveVpcDescriptionArrayOutput) ToClusterSlaveVpcDescriptionArrayOutputWithContext(ctx context.Context) ClusterSlaveVpcDescriptionArrayOutput {
+	return o
+}
+
+func (o ClusterSlaveVpcDescriptionArrayOutput) Index(i pulumi.IntInput) ClusterSlaveVpcDescriptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterSlaveVpcDescription {
+		return vs[0].([]ClusterSlaveVpcDescription)[vs[1].(int)]
+	}).(ClusterSlaveVpcDescriptionOutput)
+}
+
+type ClusterTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to reach the running state after creation. Default is `30m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to converge after a CU resize or a renewal. Default is `30m`.
+	Update *string `pulumi:"update"`
+}
+
+// ClusterTimeoutsInput is an input type that accepts ClusterTimeoutsArgs and ClusterTimeoutsOutput values.
+// You can construct a concrete instance of `ClusterTimeoutsInput` via:
+//
+//	ClusterTimeoutsArgs{...}
+type ClusterTimeoutsInput interface {
+	pulumi.Input
+
+	ToClusterTimeoutsOutput() ClusterTimeoutsOutput
+	ToClusterTimeoutsOutputWithContext(context.Context) ClusterTimeoutsOutput
+}
+
+type ClusterTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to reach the running state after creation. Default is `30m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to converge after a CU resize or a renewal. Default is `30m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ClusterTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterTimeouts)(nil)).Elem()
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsOutput() ClusterTimeoutsOutput {
+	return i.ToClusterTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsOutputWithContext(ctx context.Context) ClusterTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimeoutsOutput)
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return i.ToClusterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterTimeoutsArgs) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimeoutsOutput).ToClusterTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ClusterTimeoutsPtrInput is an input type that accepts ClusterTimeoutsArgs, ClusterTimeoutsPtr and ClusterTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ClusterTimeoutsPtrInput` via:
+//
+//	        ClusterTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput
+	ToClusterTimeoutsPtrOutputWithContext(context.Context) ClusterTimeoutsPtrOutput
+}
+
+type clusterTimeoutsPtrType ClusterTimeoutsArgs
+
+func ClusterTimeoutsPtr(v *ClusterTimeoutsArgs) ClusterTimeoutsPtrInput {
+	return (*clusterTimeoutsPtrType)(v)
+}
+
+func (*clusterTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterTimeouts)(nil)).Elem()
+}
+
+func (i *clusterTimeoutsPtrType) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return i.ToClusterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterTimeoutsPtrType) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimeoutsPtrOutput)
+}
+
+type ClusterTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ClusterTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterTimeouts)(nil)).Elem()
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsOutput() ClusterTimeoutsOutput {
+	return o
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsOutputWithContext(ctx context.Context) ClusterTimeoutsOutput {
+	return o
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return o.ToClusterTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterTimeoutsOutput) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterTimeouts) *ClusterTimeouts {
+		return &v
+	}).(ClusterTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to reach the running state after creation. Default is `30m`.
+func (o ClusterTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to converge after a CU resize or a renewal. Default is `30m`.
+func (o ClusterTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ClusterTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterTimeouts)(nil)).Elem()
+}
+
+func (o ClusterTimeoutsPtrOutput) ToClusterTimeoutsPtrOutput() ClusterTimeoutsPtrOutput {
+	return o
+}
+
+func (o ClusterTimeoutsPtrOutput) ToClusterTimeoutsPtrOutputWithContext(ctx context.Context) ClusterTimeoutsPtrOutput {
+	return o
+}
+
+func (o ClusterTimeoutsPtrOutput) Elem() ClusterTimeoutsOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) ClusterTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterTimeouts
+		return ret
+	}).(ClusterTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to reach the running state after creation. Default is `30m`.
+func (o ClusterTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to converge after a CU resize or a renewal. Default is `30m`.
+func (o ClusterTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type ClusterVpcDescription struct {
+	// Subnet ID.
+	SubnetId string `pulumi:"subnetId"`
+	// VPC ID.
+	VpcId string `pulumi:"vpcId"`
+}
+
+// ClusterVpcDescriptionInput is an input type that accepts ClusterVpcDescriptionArgs and ClusterVpcDescriptionOutput values.
+// You can construct a concrete instance of `ClusterVpcDescriptionInput` via:
+//
+//	ClusterVpcDescriptionArgs{...}
+type ClusterVpcDescriptionInput interface {
+	pulumi.Input
+
+	ToClusterVpcDescriptionOutput() ClusterVpcDescriptionOutput
+	ToClusterVpcDescriptionOutputWithContext(context.Context) ClusterVpcDescriptionOutput
+}
+
+type ClusterVpcDescriptionArgs struct {
+	// Subnet ID.
+	SubnetId pulumi.StringInput `pulumi:"subnetId"`
+	// VPC ID.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+}
+
+func (ClusterVpcDescriptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterVpcDescription)(nil)).Elem()
+}
+
+func (i ClusterVpcDescriptionArgs) ToClusterVpcDescriptionOutput() ClusterVpcDescriptionOutput {
+	return i.ToClusterVpcDescriptionOutputWithContext(context.Background())
+}
+
+func (i ClusterVpcDescriptionArgs) ToClusterVpcDescriptionOutputWithContext(ctx context.Context) ClusterVpcDescriptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterVpcDescriptionOutput)
+}
+
+// ClusterVpcDescriptionArrayInput is an input type that accepts ClusterVpcDescriptionArray and ClusterVpcDescriptionArrayOutput values.
+// You can construct a concrete instance of `ClusterVpcDescriptionArrayInput` via:
+//
+//	ClusterVpcDescriptionArray{ ClusterVpcDescriptionArgs{...} }
+type ClusterVpcDescriptionArrayInput interface {
+	pulumi.Input
+
+	ToClusterVpcDescriptionArrayOutput() ClusterVpcDescriptionArrayOutput
+	ToClusterVpcDescriptionArrayOutputWithContext(context.Context) ClusterVpcDescriptionArrayOutput
+}
+
+type ClusterVpcDescriptionArray []ClusterVpcDescriptionInput
+
+func (ClusterVpcDescriptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterVpcDescription)(nil)).Elem()
+}
+
+func (i ClusterVpcDescriptionArray) ToClusterVpcDescriptionArrayOutput() ClusterVpcDescriptionArrayOutput {
+	return i.ToClusterVpcDescriptionArrayOutputWithContext(context.Background())
+}
+
+func (i ClusterVpcDescriptionArray) ToClusterVpcDescriptionArrayOutputWithContext(ctx context.Context) ClusterVpcDescriptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterVpcDescriptionArrayOutput)
+}
+
+type ClusterVpcDescriptionOutput struct{ *pulumi.OutputState }
+
+func (ClusterVpcDescriptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterVpcDescription)(nil)).Elem()
+}
+
+func (o ClusterVpcDescriptionOutput) ToClusterVpcDescriptionOutput() ClusterVpcDescriptionOutput {
+	return o
+}
+
+func (o ClusterVpcDescriptionOutput) ToClusterVpcDescriptionOutputWithContext(ctx context.Context) ClusterVpcDescriptionOutput {
+	return o
+}
+
+// Subnet ID.
+func (o ClusterVpcDescriptionOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v ClusterVpcDescription) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+// VPC ID.
+func (o ClusterVpcDescriptionOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v ClusterVpcDescription) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+type ClusterVpcDescriptionArrayOutput struct{ *pulumi.OutputState }
+
+func (ClusterVpcDescriptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterVpcDescription)(nil)).Elem()
+}
+
+func (o ClusterVpcDescriptionArrayOutput) ToClusterVpcDescriptionArrayOutput() ClusterVpcDescriptionArrayOutput {
+	return o
+}
+
+func (o ClusterVpcDescriptionArrayOutput) ToClusterVpcDescriptionArrayOutputWithContext(ctx context.Context) ClusterVpcDescriptionArrayOutput {
+	return o
+}
+
+func (o ClusterVpcDescriptionArrayOutput) Index(i pulumi.IntInput) ClusterVpcDescriptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterVpcDescription {
+		return vs[0].([]ClusterVpcDescription)[vs[1].(int)]
+	}).(ClusterVpcDescriptionOutput)
+}
+
 type JobConfigClazzLevel struct {
 	// Java class full pathNote: This field may return null, indicating that no valid value can be obtained.
 	Clazz string `pulumi:"clazz"`
@@ -6455,6 +6823,12 @@ func (o GetWorkSpacesWorkSpaceSetItemRoleAuthArrayOutput) Index(i pulumi.IntInpu
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterSlaveVpcDescriptionInput)(nil)).Elem(), ClusterSlaveVpcDescriptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterSlaveVpcDescriptionArrayInput)(nil)).Elem(), ClusterSlaveVpcDescriptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimeoutsInput)(nil)).Elem(), ClusterTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimeoutsPtrInput)(nil)).Elem(), ClusterTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterVpcDescriptionInput)(nil)).Elem(), ClusterVpcDescriptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterVpcDescriptionArrayInput)(nil)).Elem(), ClusterVpcDescriptionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobConfigClazzLevelInput)(nil)).Elem(), JobConfigClazzLevelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobConfigClazzLevelArrayInput)(nil)).Elem(), JobConfigClazzLevelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobConfigExpertModeConfigurationInput)(nil)).Elem(), JobConfigExpertModeConfigurationArgs{})
@@ -6544,6 +6918,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkSpacesWorkSpaceSetItemClusterGroupSetItemArrayInput)(nil)).Elem(), GetWorkSpacesWorkSpaceSetItemClusterGroupSetItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkSpacesWorkSpaceSetItemRoleAuthInput)(nil)).Elem(), GetWorkSpacesWorkSpaceSetItemRoleAuthArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWorkSpacesWorkSpaceSetItemRoleAuthArrayInput)(nil)).Elem(), GetWorkSpacesWorkSpaceSetItemRoleAuthArray{})
+	pulumi.RegisterOutputType(ClusterSlaveVpcDescriptionOutput{})
+	pulumi.RegisterOutputType(ClusterSlaveVpcDescriptionArrayOutput{})
+	pulumi.RegisterOutputType(ClusterTimeoutsOutput{})
+	pulumi.RegisterOutputType(ClusterTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(ClusterVpcDescriptionOutput{})
+	pulumi.RegisterOutputType(ClusterVpcDescriptionArrayOutput{})
 	pulumi.RegisterOutputType(JobConfigClazzLevelOutput{})
 	pulumi.RegisterOutputType(JobConfigClazzLevelArrayOutput{})
 	pulumi.RegisterOutputType(JobConfigExpertModeConfigurationOutput{})

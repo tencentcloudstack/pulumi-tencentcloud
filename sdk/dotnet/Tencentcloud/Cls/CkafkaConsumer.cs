@@ -15,6 +15,8 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
     /// 
     /// ## Example Usage
     /// 
+    /// ### Create a Ckafka delivery task
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -57,6 +59,57 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
     /// });
     /// ```
     /// 
+    /// ### Create a cross-account Ckafka delivery task
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Cls.CkafkaConsumer("example", new()
+    ///     {
+    ///         Compression = 2,
+    ///         DslFilter = "log_keep(op_str_eq(v(\"type\"), \"kibana_stats\"))",
+    ///         ExternalId = "hello123",
+    ///         NeedContent = true,
+    ///         RoleArn = "qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka",
+    ///         TopicId = "0c68cdff-cb95-4deb-876a-46d805a7a1fc",
+    ///         AdvancedConfig = new Tencentcloud.Cls.Inputs.CkafkaConsumerAdvancedConfigArgs
+    ///         {
+    ///             PartitionFields = new[]
+    ///             {
+    ///                 "test",
+    ///             },
+    ///             PartitionHashStatus = true,
+    ///         },
+    ///         Ckafka = new Tencentcloud.Cls.Inputs.CkafkaConsumerCkafkaArgs
+    ///         {
+    ///             InstanceId = "ckafka-5k7vmdzo",
+    ///             TopicName = "tf-test",
+    ///         },
+    ///         Content = new Tencentcloud.Cls.Inputs.CkafkaConsumerContentArgs
+    ///         {
+    ///             AutoConvertNumber = true,
+    ///             EnableTag = true,
+    ///             JsonType = 0,
+    ///             MetaFields = new[]
+    ///             {
+    ///                 "__FILENAME__",
+    ///                 "__HOSTNAME__",
+    ///                 "__SOURCE__",
+    ///                 "__TIMESTAMP__",
+    ///             },
+    ///             TagJsonNotTiled = true,
+    ///             TimestampAccuracy = 2,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## API Reference
     /// 
     /// This resource interacts with the following TencentCloud APIs:
@@ -78,6 +131,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
     public partial class CkafkaConsumer : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// advanced configuration.
+        /// </summary>
+        [Output("advancedConfig")]
+        public Output<Outputs.CkafkaConsumerAdvancedConfig?> AdvancedConfig { get; private set; } = null!;
+
+        /// <summary>
         /// ckafka info.
         /// </summary>
         [Output("ckafka")]
@@ -96,10 +155,28 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
         public Output<Outputs.CkafkaConsumerContent?> Content { get; private set; } = null!;
 
         /// <summary>
+        /// log pre-filtering - pre-filter the raw data written to ckafka.
+        /// </summary>
+        [Output("dslFilter")]
+        public Output<string?> DslFilter { get; private set; } = null!;
+
+        /// <summary>
+        /// external id for cross-account delivery.
+        /// </summary>
+        [Output("externalId")]
+        public Output<string?> ExternalId { get; private set; } = null!;
+
+        /// <summary>
         /// whether to deliver the metadata information of the log.
         /// </summary>
         [Output("needContent")]
         public Output<bool?> NeedContent { get; private set; } = null!;
+
+        /// <summary>
+        /// role access description name for cross-account delivery.
+        /// </summary>
+        [Output("roleArn")]
+        public Output<string?> RoleArn { get; private set; } = null!;
 
         /// <summary>
         /// topic id.
@@ -155,6 +232,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
     public sealed class CkafkaConsumerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// advanced configuration.
+        /// </summary>
+        [Input("advancedConfig")]
+        public Input<Inputs.CkafkaConsumerAdvancedConfigArgs>? AdvancedConfig { get; set; }
+
+        /// <summary>
         /// ckafka info.
         /// </summary>
         [Input("ckafka")]
@@ -173,10 +256,28 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
         public Input<Inputs.CkafkaConsumerContentArgs>? Content { get; set; }
 
         /// <summary>
+        /// log pre-filtering - pre-filter the raw data written to ckafka.
+        /// </summary>
+        [Input("dslFilter")]
+        public Input<string>? DslFilter { get; set; }
+
+        /// <summary>
+        /// external id for cross-account delivery.
+        /// </summary>
+        [Input("externalId")]
+        public Input<string>? ExternalId { get; set; }
+
+        /// <summary>
         /// whether to deliver the metadata information of the log.
         /// </summary>
         [Input("needContent")]
         public Input<bool>? NeedContent { get; set; }
+
+        /// <summary>
+        /// role access description name for cross-account delivery.
+        /// </summary>
+        [Input("roleArn")]
+        public Input<string>? RoleArn { get; set; }
 
         /// <summary>
         /// topic id.
@@ -192,6 +293,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
 
     public sealed class CkafkaConsumerState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// advanced configuration.
+        /// </summary>
+        [Input("advancedConfig")]
+        public Input<Inputs.CkafkaConsumerAdvancedConfigGetArgs>? AdvancedConfig { get; set; }
+
         /// <summary>
         /// ckafka info.
         /// </summary>
@@ -211,10 +318,28 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
         public Input<Inputs.CkafkaConsumerContentGetArgs>? Content { get; set; }
 
         /// <summary>
+        /// log pre-filtering - pre-filter the raw data written to ckafka.
+        /// </summary>
+        [Input("dslFilter")]
+        public Input<string>? DslFilter { get; set; }
+
+        /// <summary>
+        /// external id for cross-account delivery.
+        /// </summary>
+        [Input("externalId")]
+        public Input<string>? ExternalId { get; set; }
+
+        /// <summary>
         /// whether to deliver the metadata information of the log.
         /// </summary>
         [Input("needContent")]
         public Input<bool>? NeedContent { get; set; }
+
+        /// <summary>
+        /// role access description name for cross-account delivery.
+        /// </summary>
+        [Input("roleArn")]
+        public Input<string>? RoleArn { get; set; }
 
         /// <summary>
         /// topic id.

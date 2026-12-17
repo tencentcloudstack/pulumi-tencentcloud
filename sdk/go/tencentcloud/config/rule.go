@@ -12,6 +12,123 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a Config rule.
+//
+// ## Example Usage
+//
+// ### System preset rule with scheduled trigger
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/config"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := config.NewRule(ctx, "example", &config.RuleArgs{
+//				Identifier:     pulumi.String("cam-user-group-bound"),
+//				IdentifierType: pulumi.String("SYSTEM"),
+//				RuleName:       pulumi.String("CAM访问管理子用户必须关联用户组"),
+//				ResourceTypes: pulumi.StringArray{
+//					pulumi.String("QCS::CAM::User"),
+//				},
+//				RiskLevel:   pulumi.Int(3),
+//				Description: pulumi.String("帐号访问管理中用户至少关联一个用户组，则符合规则。"),
+//				TriggerTypes: config.RuleTriggerTypeArray{
+//					&config.RuleTriggerTypeArgs{
+//						MessageType:               pulumi.String("ScheduledNotification"),
+//						MaximumExecutionFrequency: pulumi.String("TwentyFour_Hours"),
+//					},
+//				},
+//				Status: pulumi.String("ACTIVE"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Rule with input parameters
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/config"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := config.NewRule(ctx, "example_with_params", &config.RuleArgs{
+//				Identifier:     pulumi.String("cam-user-mfa-check"),
+//				IdentifierType: pulumi.String("SYSTEM"),
+//				RuleName:       pulumi.String("CAM子用户开启MFA"),
+//				ResourceTypes: pulumi.StringArray{
+//					pulumi.String("QCS::CAM::User"),
+//				},
+//				RiskLevel: pulumi.Int(2),
+//				TriggerTypes: config.RuleTriggerTypeArray{
+//					&config.RuleTriggerTypeArgs{
+//						MessageType:               pulumi.String("ScheduledNotification"),
+//						MaximumExecutionFrequency: pulumi.String("TwentyFour_Hours"),
+//					},
+//				},
+//				InputParameters: config.RuleInputParameterArray{
+//					&config.RuleInputParameterArgs{
+//						ParameterKey: pulumi.String("maxMemorySize"),
+//						Type:         pulumi.String("Require"),
+//						Value:        pulumi.String("512"),
+//					},
+//				},
+//				Status: pulumi.String("ACTIVE"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [AddConfigRule](https://www.tencentcloud.com/document/api/1164/84976)
+//   - [CloseConfigRule](https://www.tencentcloud.com/document/api/1164/84974)
+//   - [OpenConfigRule](https://www.tencentcloud.com/document/api/1164/84960)
+//
+// * Read: [DescribeConfigRule](https://www.tencentcloud.com/document/api/1164/84968)
+// * Update:
+//   - [CloseConfigRule](https://www.tencentcloud.com/document/api/1164/84974)
+//   - [OpenConfigRule](https://www.tencentcloud.com/document/api/1164/84960)
+//   - [UpdateConfigRule](https://www.tencentcloud.com/document/api/1164/84955)
+//
+// * Delete:
+//   - [CloseConfigRule](https://www.tencentcloud.com/document/api/1164/84974)
+//   - [DeleteConfigRule](https://www.tencentcloud.com/document/api/1164/84971)
+//   - [OpenConfigRule](https://www.tencentcloud.com/document/api/1164/84960)
+//
+// ## Import
+//
+// Config rule can be imported using the ruleId, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Config/rule:Rule example cr-3xhsd76j603v0a8ma0i73
+// ```
 type Rule struct {
 	pulumi.CustomResourceState
 

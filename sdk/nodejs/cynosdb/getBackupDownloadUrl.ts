@@ -4,6 +4,27 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of cynosdb backupDownloadUrl
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const backupDownloadUrl = tencentcloud.cynosdb.getBackupDownloadUrl({
+ *     clusterId: "cynosdbmysql-bws8h88b",
+ *     backupId: 480782,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeBackupDownloadUrl](https://www.tencentcloud.com/document/api/1098/48597)
+ */
 export function getBackupDownloadUrl(args: GetBackupDownloadUrlArgs, opts?: pulumi.InvokeOptions): Promise<GetBackupDownloadUrlResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Cynosdb/getBackupDownloadUrl:getBackupDownloadUrl", {
@@ -17,8 +38,17 @@ export function getBackupDownloadUrl(args: GetBackupDownloadUrlArgs, opts?: pulu
  * A collection of arguments for invoking getBackupDownloadUrl.
  */
 export interface GetBackupDownloadUrlArgs {
+    /**
+     * Backup ID.
+     */
     backupId: number;
+    /**
+     * Cluster ID.
+     */
     clusterId: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -28,6 +58,9 @@ export interface GetBackupDownloadUrlArgs {
 export interface GetBackupDownloadUrlResult {
     readonly backupId: number;
     readonly clusterId: string;
+    /**
+     * Backup download address.
+     */
     readonly downloadUrl: string;
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -35,6 +68,27 @@ export interface GetBackupDownloadUrlResult {
     readonly id: string;
     readonly resultOutputFile?: string;
 }
+/**
+ * Use this data source to query detailed information of cynosdb backupDownloadUrl
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const backupDownloadUrl = tencentcloud.cynosdb.getBackupDownloadUrl({
+ *     clusterId: "cynosdbmysql-bws8h88b",
+ *     backupId: 480782,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeBackupDownloadUrl](https://www.tencentcloud.com/document/api/1098/48597)
+ */
 export function getBackupDownloadUrlOutput(args: GetBackupDownloadUrlOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetBackupDownloadUrlResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Cynosdb/getBackupDownloadUrl:getBackupDownloadUrl", {
@@ -48,7 +102,16 @@ export function getBackupDownloadUrlOutput(args: GetBackupDownloadUrlOutputArgs,
  * A collection of arguments for invoking getBackupDownloadUrl.
  */
 export interface GetBackupDownloadUrlOutputArgs {
+    /**
+     * Backup ID.
+     */
     backupId: pulumi.Input<number>;
+    /**
+     * Cluster ID.
+     */
     clusterId: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

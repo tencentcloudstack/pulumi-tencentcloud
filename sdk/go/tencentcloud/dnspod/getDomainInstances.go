@@ -11,6 +11,39 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of dnspod domain instances
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dnspod"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := dnspod.GetDomainInstances(ctx, &dnspod.GetDomainInstancesArgs{
+//				Domain: "example.com",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeDomain](https://www.tencentcloud.com/document/api/1157/49038)
 func GetDomainInstances(ctx *pulumi.Context, args *GetDomainInstancesArgs, opts ...pulumi.InvokeOption) (*GetDomainInstancesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetDomainInstancesResult
@@ -23,15 +56,19 @@ func GetDomainInstances(ctx *pulumi.Context, args *GetDomainInstancesArgs, opts 
 
 // A collection of arguments for invoking getDomainInstances.
 type GetDomainInstancesArgs struct {
-	Domain           string  `pulumi:"domain"`
+	// Domain.
+	Domain string `pulumi:"domain"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getDomainInstances.
 type GetDomainInstancesResult struct {
+	// The Domain.
 	Domain string `pulumi:"domain"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string                           `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// Domain list.
 	InstanceLists    []GetDomainInstancesInstanceList `pulumi:"instanceLists"`
 	ResultOutputFile *string                          `pulumi:"resultOutputFile"`
 }
@@ -43,7 +80,9 @@ func GetDomainInstancesOutput(ctx *pulumi.Context, args GetDomainInstancesOutput
 
 // A collection of arguments for invoking getDomainInstances.
 type GetDomainInstancesOutputArgs struct {
-	Domain           pulumi.StringInput    `pulumi:"domain"`
+	// Domain.
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
@@ -66,6 +105,7 @@ func (o GetDomainInstancesResultOutput) ToGetDomainInstancesResultOutputWithCont
 	return o
 }
 
+// The Domain.
 func (o GetDomainInstancesResultOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainInstancesResult) string { return v.Domain }).(pulumi.StringOutput)
 }
@@ -75,6 +115,7 @@ func (o GetDomainInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// Domain list.
 func (o GetDomainInstancesResultOutput) InstanceLists() GetDomainInstancesInstanceListArrayOutput {
 	return o.ApplyT(func(v GetDomainInstancesResult) []GetDomainInstancesInstanceList { return v.InstanceLists }).(GetDomainInstancesInstanceListArrayOutput)
 }

@@ -28,7 +28,10 @@ class GetInstanceResult:
     """
     A collection of values returned by getInstance.
     """
-    def __init__(__self__, clusters=None, display_strategy=None, id=None, instance_ids=None, project_id=None, result_output_file=None):
+    def __init__(__self__, asc=None, clusters=None, display_strategy=None, id=None, instance_ids=None, order_field=None, project_id=None, result_output_file=None):
+        if asc and not isinstance(asc, int):
+            raise TypeError("Expected argument 'asc' to be a int")
+        pulumi.set(__self__, "asc", asc)
         if clusters and not isinstance(clusters, list):
             raise TypeError("Expected argument 'clusters' to be a list")
         pulumi.set(__self__, "clusters", clusters)
@@ -41,12 +44,20 @@ class GetInstanceResult:
         if instance_ids and not isinstance(instance_ids, list):
             raise TypeError("Expected argument 'instance_ids' to be a list")
         pulumi.set(__self__, "instance_ids", instance_ids)
+        if order_field and not isinstance(order_field, str):
+            raise TypeError("Expected argument 'order_field' to be a str")
+        pulumi.set(__self__, "order_field", order_field)
         if project_id and not isinstance(project_id, int):
             raise TypeError("Expected argument 'project_id' to be a int")
         pulumi.set(__self__, "project_id", project_id)
         if result_output_file and not isinstance(result_output_file, str):
             raise TypeError("Expected argument 'result_output_file' to be a str")
         pulumi.set(__self__, "result_output_file", result_output_file)
+
+    @_builtins.property
+    @pulumi.getter
+    def asc(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "asc")
 
     @_builtins.property
     @pulumi.getter
@@ -75,10 +86,15 @@ class GetInstanceResult:
         return pulumi.get(self, "instance_ids")
 
     @_builtins.property
+    @pulumi.getter(name="orderField")
+    def order_field(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "order_field")
+
+    @_builtins.property
     @pulumi.getter(name="projectId")
     def project_id(self) -> Optional[_builtins.int]:
         """
-        Project id of instance.
+        Project ID of instance.
         """
         return pulumi.get(self, "project_id")
 
@@ -94,16 +110,20 @@ class AwaitableGetInstanceResult(GetInstanceResult):
         if False:
             yield self
         return GetInstanceResult(
+            asc=self.asc,
             clusters=self.clusters,
             display_strategy=self.display_strategy,
             id=self.id,
             instance_ids=self.instance_ids,
+            order_field=self.order_field,
             project_id=self.project_id,
             result_output_file=self.result_output_file)
 
 
-def get_instance(display_strategy: Optional[_builtins.str] = None,
+def get_instance(asc: Optional[_builtins.int] = None,
+                 display_strategy: Optional[_builtins.str] = None,
                  instance_ids: Optional[Sequence[_builtins.str]] = None,
+                 order_field: Optional[_builtins.str] = None,
                  project_id: Optional[_builtins.int] = None,
                  result_output_file: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetInstanceResult:
@@ -118,8 +138,14 @@ def get_instance(display_strategy: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_tencentcloud as tencentcloud
 
-    my_emr = tencentcloud.emr.get_instance(display_strategy="clusterList",
-        instance_ids=["emr-rnzqrleq"])
+    example = tencentcloud.emr.get_instance(display_strategy="clusterList",
+        instance_ids=[
+            "emr-rnzqrleq",
+            "emr-3dn6ylu0",
+        ],
+        project_id=-1,
+        order_field="addTime",
+        asc=0)
     ```
 
     ## API Reference
@@ -129,28 +155,36 @@ def get_instance(display_strategy: Optional[_builtins.str] = None,
     * Read: [DescribeInstances](https://www.tencentcloud.com/document/api/1026/31052)
 
 
-    :param _builtins.str display_strategy: Display strategy(e.g.:clusterList, monitorManage).
-    :param Sequence[_builtins.str] instance_ids: fetch all instances with same prefix(e.g.:emr-xxxxxx).
-    :param _builtins.int project_id: Fetch all instances which owner same project. Default 0 meaning use default project id.
+    :param _builtins.int asc: Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.
+    :param _builtins.str display_strategy: Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).
+    :param Sequence[_builtins.str] instance_ids: Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.
+    :param _builtins.str order_field: Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).
+    :param _builtins.int project_id: Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
     :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
+    __args__['asc'] = asc
     __args__['displayStrategy'] = display_strategy
     __args__['instanceIds'] = instance_ids
+    __args__['orderField'] = order_field
     __args__['projectId'] = project_id
     __args__['resultOutputFile'] = result_output_file
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('tencentcloud:Emr/getInstance:getInstance', __args__, opts=opts, typ=GetInstanceResult).value
 
     return AwaitableGetInstanceResult(
+        asc=pulumi.get(__ret__, 'asc'),
         clusters=pulumi.get(__ret__, 'clusters'),
         display_strategy=pulumi.get(__ret__, 'display_strategy'),
         id=pulumi.get(__ret__, 'id'),
         instance_ids=pulumi.get(__ret__, 'instance_ids'),
+        order_field=pulumi.get(__ret__, 'order_field'),
         project_id=pulumi.get(__ret__, 'project_id'),
         result_output_file=pulumi.get(__ret__, 'result_output_file'))
-def get_instance_output(display_strategy: pulumi.Input[Optional[_builtins.str]] = None,
+def get_instance_output(asc: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                        display_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                         instance_ids: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                        order_field: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         project_id: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                         result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceResult]:
@@ -165,8 +199,14 @@ def get_instance_output(display_strategy: pulumi.Input[Optional[_builtins.str]] 
     import pulumi
     import pulumi_tencentcloud as tencentcloud
 
-    my_emr = tencentcloud.emr.get_instance(display_strategy="clusterList",
-        instance_ids=["emr-rnzqrleq"])
+    example = tencentcloud.emr.get_instance(display_strategy="clusterList",
+        instance_ids=[
+            "emr-rnzqrleq",
+            "emr-3dn6ylu0",
+        ],
+        project_id=-1,
+        order_field="addTime",
+        asc=0)
     ```
 
     ## API Reference
@@ -176,22 +216,28 @@ def get_instance_output(display_strategy: pulumi.Input[Optional[_builtins.str]] 
     * Read: [DescribeInstances](https://www.tencentcloud.com/document/api/1026/31052)
 
 
-    :param _builtins.str display_strategy: Display strategy(e.g.:clusterList, monitorManage).
-    :param Sequence[_builtins.str] instance_ids: fetch all instances with same prefix(e.g.:emr-xxxxxx).
-    :param _builtins.int project_id: Fetch all instances which owner same project. Default 0 meaning use default project id.
+    :param _builtins.int asc: Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.
+    :param _builtins.str display_strategy: Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).
+    :param Sequence[_builtins.str] instance_ids: Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.
+    :param _builtins.str order_field: Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).
+    :param _builtins.int project_id: Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
     :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
+    __args__['asc'] = asc
     __args__['displayStrategy'] = display_strategy
     __args__['instanceIds'] = instance_ids
+    __args__['orderField'] = order_field
     __args__['projectId'] = project_id
     __args__['resultOutputFile'] = result_output_file
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('tencentcloud:Emr/getInstance:getInstance', __args__, opts=opts, typ=GetInstanceResult)
     return __ret__.apply(lambda __response__: GetInstanceResult(
+        asc=pulumi.get(__response__, 'asc'),
         clusters=pulumi.get(__response__, 'clusters'),
         display_strategy=pulumi.get(__response__, 'display_strategy'),
         id=pulumi.get(__response__, 'id'),
         instance_ids=pulumi.get(__response__, 'instance_ids'),
+        order_field=pulumi.get(__response__, 'order_field'),
         project_id=pulumi.get(__response__, 'project_id'),
         result_output_file=pulumi.get(__response__, 'result_output_file')))

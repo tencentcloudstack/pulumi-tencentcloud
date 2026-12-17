@@ -2711,7 +2711,7 @@ type GetRabbitmqNodeListNodeList struct {
 	DiskUsage string `pulumi:"diskUsage"`
 	// Memory usage, in MBNote: This field may return null, indicating that no valid value can be obtained.
 	Memory int `pulumi:"memory"`
-	// node nameNote: This field may return null, indicating that no valid value can be obtained.
+	// Fuzzy search node name.
 	NodeName string `pulumi:"nodeName"`
 	// node statusNote: This field may return null, indicating that no valid value can be obtained.
 	NodeStatus string `pulumi:"nodeStatus"`
@@ -2737,7 +2737,7 @@ type GetRabbitmqNodeListNodeListArgs struct {
 	DiskUsage pulumi.StringInput `pulumi:"diskUsage"`
 	// Memory usage, in MBNote: This field may return null, indicating that no valid value can be obtained.
 	Memory pulumi.IntInput `pulumi:"memory"`
-	// node nameNote: This field may return null, indicating that no valid value can be obtained.
+	// Fuzzy search node name.
 	NodeName pulumi.StringInput `pulumi:"nodeName"`
 	// node statusNote: This field may return null, indicating that no valid value can be obtained.
 	NodeStatus pulumi.StringInput `pulumi:"nodeStatus"`
@@ -2811,7 +2811,7 @@ func (o GetRabbitmqNodeListNodeListOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRabbitmqNodeListNodeList) int { return v.Memory }).(pulumi.IntOutput)
 }
 
-// node nameNote: This field may return null, indicating that no valid value can be obtained.
+// Fuzzy search node name.
 func (o GetRabbitmqNodeListNodeListOutput) NodeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRabbitmqNodeListNodeList) string { return v.NodeName }).(pulumi.StringOutput)
 }
@@ -4831,7 +4831,7 @@ type GetVipInstanceInstanceConfig struct {
 	MaxTopicNum int `pulumi:"maxTopicNum"`
 	// Single namespace TPS upper limit.
 	MaxTpsPerNamespace int `pulumi:"maxTpsPerNamespace"`
-	// Number of cluster nodes.
+	// Number of nodes.
 	NodeCount int `pulumi:"nodeCount"`
 	// Node distribution.
 	NodeDistributions []GetVipInstanceInstanceConfigNodeDistribution `pulumi:"nodeDistributions"`
@@ -4869,7 +4869,7 @@ type GetVipInstanceInstanceConfigArgs struct {
 	MaxTopicNum pulumi.IntInput `pulumi:"maxTopicNum"`
 	// Single namespace TPS upper limit.
 	MaxTpsPerNamespace pulumi.IntInput `pulumi:"maxTpsPerNamespace"`
-	// Number of cluster nodes.
+	// Number of nodes.
 	NodeCount pulumi.IntInput `pulumi:"nodeCount"`
 	// Node distribution.
 	NodeDistributions GetVipInstanceInstanceConfigNodeDistributionArrayInput `pulumi:"nodeDistributions"`
@@ -4964,7 +4964,7 @@ func (o GetVipInstanceInstanceConfigOutput) MaxTpsPerNamespace() pulumi.IntOutpu
 	return o.ApplyT(func(v GetVipInstanceInstanceConfig) int { return v.MaxTpsPerNamespace }).(pulumi.IntOutput)
 }
 
-// Number of cluster nodes.
+// Number of nodes.
 func (o GetVipInstanceInstanceConfigOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetVipInstanceInstanceConfig) int { return v.NodeCount }).(pulumi.IntOutput)
 }

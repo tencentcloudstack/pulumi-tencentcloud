@@ -41,6 +41,33 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ### Usage notes:
+ *
+ * * The script requires jq, xxd and an SM2-capable OpenSSL (1.1.1 or 3.x, non-FIPS build). Set OPENSSL_BIN when the binary is neither on PATH nor at /usr/local/openssl3/bin/openssl.
+ * * sm2PublicKey accepts 130 hex characters starting with 04, or 128 hex characters (the 04 prefix is added automatically).
+ * * secretText is the plaintext configuration JSON (see the config argument reference), for example {"azureTenantId":"...","clientId":"...","clientSecret":"...","cloudType":"Global","groupIds":"..."}. Keep it out of version control, e.g. pass it via TF_VAR_secret_text or a git-ignored *.tfvars.
+ * * outputFormat selects the ciphertext layout: asn1 (default) is the DER-encoded SM2CipherText hex accepted by @tencent/tencentsm 3.x and the Go tjfoc/gmsm/emmansun/gmsm ASN.1 decoders; c1c3c2 is the flat C1||C3||C2 hex layout expected by legacy decoders.
+ * * add04Prefix only affects the c1c3c2 output: set it to true when the decryptor (for example the tjfoc/gmsm raw Decrypt) expects the 04 prefix.
+ * * data.external.sm2_encrypt.result["ciphertextHex"] (also exported as sm2_ciphertext_hex) is the value to pass to config:
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.ioa.CompanyDirectoryConfig("example", {
+ *     type: "MicrosoftEntraID",
+ *     name: "tf-example-aad",
+ *     config: sm2Encrypt.result.ciphertext_hex,
+ *     syncEnable: true,
+ *     syncPolicy: "daily",
+ *     syncPolicyParams: JSON.stringify({
+ *         hour: 2,
+ *     }),
+ *     createAuthConfig: true,
+ *     displayOnLoginPage: true,
+ * });
+ * ```
+ *
  * ## API Reference
  *
  * This resource interacts with the following TencentCloud APIs:
@@ -87,7 +114,7 @@ export class CompanyDirectoryConfig extends pulumi.CustomResource {
     }
 
     /**
-     * Configuration data encrypted by SM2 then Hex encoded.
+     * Configuration data encrypted by SM2 then Hex encoded. Example value: {"azureTenantId":"Directory (tenant) ID, required","clientId":"Application (client) ID, required","clientSecret":"Client secret value, required","cloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","groupIds":"Add AAD Group IDs for synchronization"}.
      */
     declare public readonly config: pulumi.Output<string>;
     /**
@@ -202,7 +229,7 @@ export class CompanyDirectoryConfig extends pulumi.CustomResource {
  */
 export interface CompanyDirectoryConfigState {
     /**
-     * Configuration data encrypted by SM2 then Hex encoded.
+     * Configuration data encrypted by SM2 then Hex encoded. Example value: {"azureTenantId":"Directory (tenant) ID, required","clientId":"Application (client) ID, required","clientSecret":"Client secret value, required","cloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","groupIds":"Add AAD Group IDs for synchronization"}.
      */
     config?: pulumi.Input<string | undefined>;
     /**
@@ -252,7 +279,7 @@ export interface CompanyDirectoryConfigState {
  */
 export interface CompanyDirectoryConfigArgs {
     /**
-     * Configuration data encrypted by SM2 then Hex encoded.
+     * Configuration data encrypted by SM2 then Hex encoded. Example value: {"azureTenantId":"Directory (tenant) ID, required","clientId":"Application (client) ID, required","clientSecret":"Client secret value, required","cloudType":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","groupIds":"Add AAD Group IDs for synchronization"}.
      */
     config: pulumi.Input<string>;
     /**

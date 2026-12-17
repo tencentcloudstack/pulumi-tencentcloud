@@ -68,6 +68,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
         public Input<int>? MaxRequestThreshold { get; set; }
 
         /// <summary>
+        /// Rate limit mode. Valid values: &lt;li&gt;Block: block the access source; &lt;/li&gt;&lt;li&gt;Throttle: only dispose of excess requests. &lt;/li&gt;Defaults to `Block`.
+        /// </summary>
+        [Input("mode")]
+        public Input<string>? Mode { get; set; }
+
+        /// <summary>
         /// The name of the precise rate limit.
         /// </summary>
         [Input("name")]

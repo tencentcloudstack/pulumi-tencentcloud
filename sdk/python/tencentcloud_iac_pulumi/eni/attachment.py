@@ -108,6 +108,62 @@ class Attachment(pulumi.CustomResource):
         """
         Provides a resource to detailed information of attached backend server to an ENI.
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        images = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="centos")
+        instance_types = tencentcloud.instance.get_types(filters=[{
+                "name": "instance-family",
+                "values": ["S3"],
+            }],
+            cpu_core_count=1,
+            memory_size=1)
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="ci-test-eni-vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone="ap-guangzhou-3",
+            name="ci-test-eni-subnet",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        eni = tencentcloud.eni.Instance("eni",
+            name="ci-test-eni",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            description="eni desc",
+            ipv4_count=1)
+        example = tencentcloud.instance.Instance("example",
+            instance_name="ci-test-eni-attach",
+            availability_zone=zones.zones[0].name,
+            image_id=images.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_attachment = tencentcloud.eni.Attachment("example",
+            eni_id=eni.id,
+            instance_id=example.id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [AttachNetworkInterface](https://www.tencentcloud.com/document/api/215/15819)
+          - [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+        * Read: [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+        * Delete: [DetachNetworkInterface](https://www.tencentcloud.com/document/api/215/15816)
+
         ## Import
 
         ENI attachment can be imported using the id, e.g.
@@ -130,6 +186,62 @@ class Attachment(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to detailed information of attached backend server to an ENI.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        images = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="centos")
+        instance_types = tencentcloud.instance.get_types(filters=[{
+                "name": "instance-family",
+                "values": ["S3"],
+            }],
+            cpu_core_count=1,
+            memory_size=1)
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="ci-test-eni-vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone="ap-guangzhou-3",
+            name="ci-test-eni-subnet",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        eni = tencentcloud.eni.Instance("eni",
+            name="ci-test-eni",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            description="eni desc",
+            ipv4_count=1)
+        example = tencentcloud.instance.Instance("example",
+            instance_name="ci-test-eni-attach",
+            availability_zone=zones.zones[0].name,
+            image_id=images.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_attachment = tencentcloud.eni.Attachment("example",
+            eni_id=eni.id,
+            instance_id=example.id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [AttachNetworkInterface](https://www.tencentcloud.com/document/api/215/15819)
+          - [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+        * Read: [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+        * Delete: [DetachNetworkInterface](https://www.tencentcloud.com/document/api/215/15816)
 
         ## Import
 

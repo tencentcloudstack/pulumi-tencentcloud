@@ -112,6 +112,15 @@ def get_repositories(instance_id: Optional[_builtins.str] = None,
 
     ## Example Usage
 
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.tcr.get_repositories(instance_id="tcr-12345678",
+        namespace_name="tf_test_ns",
+        repository_name="test")
+    ```
+
     ## API Reference
 
     This data source queries the following TencentCloud APIs:
@@ -150,6 +159,15 @@ def get_repositories_output(instance_id: pulumi.Input[Optional[_builtins.str]] =
     Use this data source to query detailed information of TCR repositories.
 
     ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.tcr.get_repositories(instance_id="tcr-12345678",
+        namespace_name="tf_test_ns",
+        repository_name="test")
+    ```
 
     ## API Reference
 

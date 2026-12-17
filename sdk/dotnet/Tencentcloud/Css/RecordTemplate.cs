@@ -10,6 +10,110 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Css
 {
+    /// <summary>
+    /// Provides a resource to create a css RecordTemplate
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var recordTemplate = new Tencentcloud.Css.RecordTemplate("record_template", new()
+    ///     {
+    ///         TemplateName = "demo",
+    ///         Description = "this is demo",
+    ///         FlvParam = new Tencentcloud.Css.Inputs.RecordTemplateFlvParamArgs
+    ///         {
+    ///             RecordInterval = 30,
+    ///             StorageTime = 2,
+    ///             Enable = 0,
+    ///             VodSubAppId = 123,
+    ///             VodFileName = "demo",
+    ///             Procedure = "",
+    ///             StorageMode = "Normal",
+    ///             ClassId = 123,
+    ///         },
+    ///         HlsParam = new Tencentcloud.Css.Inputs.RecordTemplateHlsParamArgs
+    ///         {
+    ///             RecordInterval = 40,
+    ///             StorageTime = 2,
+    ///             Enable = 1,
+    ///             VodSubAppId = 123,
+    ///             VodFileName = "test",
+    ///             Procedure = "",
+    ///             StorageMode = "Cold",
+    ///             ClassId = 123,
+    ///         },
+    ///         Mp4Param = new Tencentcloud.Css.Inputs.RecordTemplateMp4ParamArgs
+    ///         {
+    ///             RecordInterval = 45,
+    ///             StorageTime = 56,
+    ///             Enable = 0,
+    ///             VodSubAppId = 234,
+    ///             VodFileName = "test",
+    ///             Procedure = "",
+    ///             StorageMode = "Cold",
+    ///             ClassId = 123,
+    ///         },
+    ///         AacParam = new Tencentcloud.Css.Inputs.RecordTemplateAacParamArgs
+    ///         {
+    ///             RecordInterval = 5678,
+    ///             StorageTime = 1234,
+    ///             Enable = 1,
+    ///             VodSubAppId = 123,
+    ///             VodFileName = "test",
+    ///             Procedure = "",
+    ///             StorageMode = "Normal",
+    ///             ClassId = 123,
+    ///         },
+    ///         IsDelayLive = 1,
+    ///         HlsSpecialParam = new Tencentcloud.Css.Inputs.RecordTemplateHlsSpecialParamArgs
+    ///         {
+    ///             FlowContinueDuration = 1200,
+    ///         },
+    ///         Mp3Param = new Tencentcloud.Css.Inputs.RecordTemplateMp3ParamArgs
+    ///         {
+    ///             RecordInterval = 100,
+    ///             StorageTime = 100,
+    ///             Enable = 1,
+    ///             VodSubAppId = 123,
+    ///             VodFileName = "test",
+    ///             Procedure = "",
+    ///             StorageMode = "Normal",
+    ///             ClassId = 123,
+    ///         },
+    ///         RemoveWatermark = true,
+    ///         FlvSpecialParam = new Tencentcloud.Css.Inputs.RecordTemplateFlvSpecialParamArgs
+    ///         {
+    ///             UploadInRecording = true,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30845)
+    /// * Read: [DescribeLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30840)
+    /// * Update: [ModifyLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30838)
+    /// * Delete: [DeleteLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30842)
+    /// 
+    /// ## Import
+    /// 
+    /// css RecordTemplate can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Css/recordTemplate:RecordTemplate record_template templateId
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Css/recordTemplate:RecordTemplate")]
     public partial class RecordTemplate : global::Pulumi.CustomResource
     {

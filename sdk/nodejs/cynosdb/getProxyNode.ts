@@ -8,6 +8,30 @@ import * as utilities from "../utilities";
 
 /**
  * Use this data source to query detailed information of cynosdb proxyNode
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const proxyNode = tencentcloud.cynosdb.getProxyNode({
+ *     orderBy: "CREATETIME",
+ *     orderByType: "DESC",
+ *     filters: [{
+ *         names: ["ClusterId"],
+ *         values: ["cynosdbmysql-cgd2gpwr"],
+ *         exactMatch: false,
+ *         name: "ClusterId",
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeProxyNodes](https://www.tencentcloud.com/document/api/1098/56557)
  */
 export function getProxyNode(args?: GetProxyNodeArgs, opts?: pulumi.InvokeOptions): Promise<GetProxyNodeResult> {
     args = args || {};
@@ -61,6 +85,30 @@ export interface GetProxyNodeResult {
 }
 /**
  * Use this data source to query detailed information of cynosdb proxyNode
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const proxyNode = tencentcloud.cynosdb.getProxyNode({
+ *     orderBy: "CREATETIME",
+ *     orderByType: "DESC",
+ *     filters: [{
+ *         names: ["ClusterId"],
+ *         values: ["cynosdbmysql-cgd2gpwr"],
+ *         exactMatch: false,
+ *         name: "ClusterId",
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeProxyNodes](https://www.tencentcloud.com/document/api/1098/56557)
  */
 export function getProxyNodeOutput(args?: GetProxyNodeOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProxyNodeResult> {
     args = args || {};

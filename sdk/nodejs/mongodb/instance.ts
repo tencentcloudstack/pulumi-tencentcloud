@@ -32,6 +32,10 @@ import * as utilities from "../utilities";
  *     subnetId: "subnet-hhi88a58",
  *     projectId: 0,
  *     password: "Password@2026",
+ *     securityGroups: [
+ *         "sg-8gbd3tj9",
+ *         "sg-2g6p85pr",
+ *     ],
  * });
  * ```
  *
@@ -53,6 +57,10 @@ import * as utilities from "../utilities";
  *     projectId: 0,
  *     password: "Password@2026",
  *     cpu: 2,
+ *     securityGroups: [
+ *         "sg-8gbd3tj9",
+ *         "sg-2g6p85pr",
+ *     ],
  * });
  * ```
  *
@@ -79,6 +87,10 @@ import * as utilities from "../utilities";
  *     subnetId: "subnet-hhi88a58",
  *     projectId: 0,
  *     password: "Password@2026",
+ *     securityGroups: [
+ *         "sg-8gbd3tj9",
+ *         "sg-2g6p85pr",
+ *     ],
  * });
  * ```
  *
@@ -102,6 +114,10 @@ import * as utilities from "../utilities";
  *     password: "Password@2026",
  *     dataEncryption: "TDE",
  *     encryptionKeySource: "auto",
+ *     securityGroups: [
+ *         "sg-8gbd3tj9",
+ *         "sg-2g6p85pr",
+ *     ],
  * });
  * ```
  *
@@ -127,6 +143,10 @@ import * as utilities from "../utilities";
  *     encryptionKeySource: "manual",
  *     keyId: "kms-alias",
  *     kmsRegion: "ap-guangzhou",
+ *     securityGroups: [
+ *         "sg-8gbd3tj9",
+ *         "sg-2g6p85pr",
+ *     ],
  * });
  * ```
  *
@@ -251,6 +271,7 @@ export class Instance extends pulumi.CustomResource {
      * - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
      * - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
      * - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+     * - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
@@ -510,6 +531,7 @@ export interface InstanceState {
      * - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
      * - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
      * - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+     * - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -659,6 +681,7 @@ export interface InstanceArgs {
      * - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
      * - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
      * - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+     * - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
      */
     engineVersion: pulumi.Input<string>;
     /**

@@ -15,6 +15,313 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
     /// 
     /// ## Example Usage
     /// 
+    /// ### Create a basic Net Detect
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         Name = "subnet-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Vpc.NetDetect("example", new()
+    ///     {
+    ///         NetDetectName = "tf-example",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         DetectDestinationIps = new[]
+    ///         {
+    ///             "10.0.0.1",
+    ///             "10.0.0.2",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var vpn = new Tencentcloud.Vpn.Gateway("vpn", new()
+    ///     {
+    ///         Name = "tf-example",
+    ///         Bandwidth = 100,
+    ///         Zone = zones.Zones[0].Name,
+    ///         Type = "SSL",
+    ///         VpcId = vpc.Id,
+    ///         Tags = 
+    ///         {
+    ///             { "test", "test" },
+    ///         },
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Vpc.NetDetect("example", new()
+    ///     {
+    ///         NetDetectName = "tf-example",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         NextHopType = "VPN",
+    ///         NextHopDestination = vpn.Id,
+    ///         DetectDestinationIps = new[]
+    ///         {
+    ///             "192.16.10.10",
+    ///             "172.16.10.22",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Dc.Gateway("example", new()
+    ///     {
+    ///         Name = "ci-cdg-vpc-test",
+    ///         NetworkInstanceId = vpc.Id,
+    ///         NetworkType = "VPC",
+    ///         GatewayType = "NAT",
+    ///     });
+    /// 
+    ///     var exampleNetDetect = new Tencentcloud.Vpc.NetDetect("example", new()
+    ///     {
+    ///         NetDetectName = "tf-example",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         NextHopType = "DIRECTCONNECT",
+    ///         NextHopDestination = example.Id,
+    ///         DetectDestinationIps = new[]
+    ///         {
+    ///             "192.16.10.10",
+    ///             "172.16.10.22",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var eipExample1 = new Tencentcloud.Eip.Instance("eip_example1", new()
+    ///     {
+    ///         Name = "tf_nat_gateway_eip1",
+    ///     });
+    /// 
+    ///     var eipExample2 = new Tencentcloud.Eip.Instance("eip_example2", new()
+    ///     {
+    ///         Name = "tf_nat_gateway_eip2",
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Nat.Gateway("example", new()
+    ///     {
+    ///         Name = "tf_example_nat_gateway",
+    ///         VpcId = vpc.Id,
+    ///         Bandwidth = 100,
+    ///         MaxConcurrent = 1000000,
+    ///         AssignedEipSets = new[]
+    ///         {
+    ///             eipExample1.PublicIp,
+    ///             eipExample2.PublicIp,
+    ///         },
+    ///         Tags = 
+    ///         {
+    ///             { "tf_tag_key", "tf_tag_value" },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleNetDetect = new Tencentcloud.Vpc.NetDetect("example", new()
+    ///     {
+    ///         NetDetectName = "tf-example",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         NextHopType = "NAT",
+    ///         NextHopDestination = example.Id,
+    ///         DetectDestinationIps = new[]
+    ///         {
+    ///             "192.16.10.10",
+    ///             "172.16.10.22",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var image = Tencentcloud.Images.GetInstance.Invoke(new()
+    ///     {
+    ///         ImageTypes = new[]
+    ///         {
+    ///             "PUBLIC_IMAGE",
+    ///         },
+    ///         OsName = "TencentOS Server 3.2 (Final)",
+    ///     });
+    /// 
+    ///     var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    ///     {
+    ///         Filters = new[]
+    ///         {
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "zone",
+    ///                 Values = new[]
+    ///                 {
+    ///                     zones.Zones[0].Name,
+    ///                 },
+    ///             },
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "instance-family",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "S5",
+    ///                 },
+    ///             },
+    ///         },
+    ///         CpuCoreCount = 2,
+    ///         ExcludeSoldOut = true,
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Instance.Instance("example", new()
+    ///     {
+    ///         InstanceName = "tf_example",
+    ///         AvailabilityZone = zones.Zones[0].Name,
+    ///         ImageId = image.Apply(getInstanceResult =&gt; getInstanceResult.Images[0]?.ImageId),
+    ///         InstanceType = instanceTypes.Apply(getTypesResult =&gt; getTypesResult.InstanceTypes[0]?.InstanceType),
+    ///         SystemDiskType = "CLOUD_PREMIUM",
+    ///         SystemDiskSize = 50,
+    ///         Hostname = "user",
+    ///         ProjectId = 0,
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///     });
+    /// 
+    ///     var exampleNetDetect = new Tencentcloud.Vpc.NetDetect("example", new()
+    ///     {
+    ///         NetDetectName = "tf-example",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         NextHopType = "NORMAL_CVM",
+    ///         NextHopDestination = example.PrivateIp,
+    ///         DetectDestinationIps = new[]
+    ///         {
+    ///             "192.16.10.10",
+    ///             "172.16.10.22",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Ccn.Instance("example", new()
+    ///     {
+    ///         Name = "tf-example",
+    ///         Description = "desc.",
+    ///         Qos = "AU",
+    ///         ChargeType = "POSTPAID",
+    ///         BandwidthLimitType = "OUTER_REGION_LIMIT",
+    ///     });
+    /// 
+    ///     var exampleNetDetect = new Tencentcloud.Vpc.NetDetect("example", new()
+    ///     {
+    ///         NetDetectName = "tf-example",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         NextHopType = "CCN",
+    ///         NextHopDestination = example.Id,
+    ///         DetectDestinationIps = new[]
+    ///         {
+    ///             "172.10.0.1",
+    ///             "172.10.0.2",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Vpc.NetDetect("example", new()
+    ///     {
+    ///         NetDetectName = "tf-example",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         NextHopType = "NONEXTHOP",
+    ///         DetectDestinationIps = new[]
+    ///         {
+    ///             "10.0.0.1",
+    ///             "10.0.0.2",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateNetDetect](https://www.tencentcloud.com/document/api/215/34745)
+    /// * Read: [DescribeNetDetects](https://www.tencentcloud.com/document/api/215/34742)
+    /// * Update: [ModifyNetDetect](https://www.tencentcloud.com/document/api/215/34741)
+    /// * Delete: [DeleteNetDetect](https://www.tencentcloud.com/document/api/215/34744)
+    /// 
     /// ## Import
     /// 
     /// vpc NetDetect can be imported using the id, e.g.

@@ -15,6 +15,36 @@ import (
 //
 // ## Example Usage
 //
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/gaap"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := gaap.GetCheckProxyCreate(ctx, &gaap.GetCheckProxyCreateArgs{
+//				AccessRegion:     "Guangzhou",
+//				RealServerRegion: "Beijing",
+//				Bandwidth:        10,
+//				Concurrent:       2,
+//				IpAddressVersion: pulumi.StringRef("IPv4"),
+//				NetworkType:      pulumi.StringRef("normal"),
+//				PackageType:      pulumi.StringRef("Thunder"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## API Reference
 //
 // This data source queries the following TencentCloud APIs:

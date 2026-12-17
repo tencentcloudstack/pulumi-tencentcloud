@@ -13,19 +13,112 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tsf
     public static class GetPublicConfigSummary
     {
         /// <summary>
-        /// Use this data source to query detailed information of tsf PublicConfigSummary
+        /// Use this data source to query detailed information of tsf public config summary
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Tsf.GetPublicConfigSummary.Invoke(new()
+        ///     {
+        ///         SearchWord = "test",
+        ///         OrderBy = "last_update_time",
+        ///         OrderType = 0,
+        ///         DisableProgramAuthCheck = true,
+        ///         ConfigIdLists = new[]
+        ///         {
+        ///             "dcfg-p-ygbdw5mv",
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribePublicConfigSummary](https://www.tencentcloud.com/search/?wd=DescribePublicConfigSummary&amp;type=document&amp;lang=en)
         /// </summary>
         public static Task<GetPublicConfigSummaryResult> InvokeAsync(GetPublicConfigSummaryArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetPublicConfigSummaryResult>("tencentcloud:Tsf/getPublicConfigSummary:getPublicConfigSummary", args ?? new GetPublicConfigSummaryArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of tsf PublicConfigSummary
+        /// Use this data source to query detailed information of tsf public config summary
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Tsf.GetPublicConfigSummary.Invoke(new()
+        ///     {
+        ///         SearchWord = "test",
+        ///         OrderBy = "last_update_time",
+        ///         OrderType = 0,
+        ///         DisableProgramAuthCheck = true,
+        ///         ConfigIdLists = new[]
+        ///         {
+        ///             "dcfg-p-ygbdw5mv",
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribePublicConfigSummary](https://www.tencentcloud.com/search/?wd=DescribePublicConfigSummary&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetPublicConfigSummaryResult> Invoke(GetPublicConfigSummaryInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetPublicConfigSummaryResult>("tencentcloud:Tsf/getPublicConfigSummary:getPublicConfigSummary", args ?? new GetPublicConfigSummaryInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of tsf PublicConfigSummary
+        /// Use this data source to query detailed information of tsf public config summary
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Tsf.GetPublicConfigSummary.Invoke(new()
+        ///     {
+        ///         SearchWord = "test",
+        ///         OrderBy = "last_update_time",
+        ///         OrderType = 0,
+        ///         DisableProgramAuthCheck = true,
+        ///         ConfigIdLists = new[]
+        ///         {
+        ///             "dcfg-p-ygbdw5mv",
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribePublicConfigSummary](https://www.tencentcloud.com/search/?wd=DescribePublicConfigSummary&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetPublicConfigSummaryResult> Invoke(GetPublicConfigSummaryInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetPublicConfigSummaryResult>("tencentcloud:Tsf/getPublicConfigSummary:getPublicConfigSummary", args ?? new GetPublicConfigSummaryInvokeArgs(), options.WithDefaults());

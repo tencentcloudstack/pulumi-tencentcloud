@@ -33,17 +33,47 @@ import * as utilities from "../utilities";
  *     cidrBlock: "10.0.1.0/24",
  * });
  * const securityGroup = new tencentcloud.security.Group("security_group", {name: "tf-redis-sg"});
- * const exampleSecurityGroupLiteRule = new tencentcloud.index.SecurityGroupLiteRule("example", {
+ * const exampleGroupRuleSet = new tencentcloud.security.GroupRuleSet("example", {
  *     securityGroupId: securityGroup.id,
  *     ingresses: [
- *         "ACCEPT#192.168.1.0/24#80#TCP",
- *         "DROP#8.8.8.8#80,90#UDP",
- *         "DROP#0.0.0.0/0#80-90#TCP",
+ *         {
+ *             action: "ACCEPT",
+ *             cidrBlock: "192.168.1.0/24",
+ *             protocol: "TCP",
+ *             port: "80",
+ *         },
+ *         {
+ *             action: "DROP",
+ *             cidrBlock: "8.8.8.8",
+ *             protocol: "UDP",
+ *             port: "80,90",
+ *         },
+ *         {
+ *             action: "DROP",
+ *             cidrBlock: "0.0.0.0/0",
+ *             protocol: "TCP",
+ *             port: "80-90",
+ *         },
  *     ],
  *     egresses: [
- *         "ACCEPT#192.168.0.0/16#ALL#TCP",
- *         "ACCEPT#10.0.0.0/8#ALL#ICMP",
- *         "DROP#0.0.0.0/0#ALL#ALL",
+ *         {
+ *             action: "ACCEPT",
+ *             cidrBlock: "192.168.0.0/16",
+ *             protocol: "TCP",
+ *             port: "ALL",
+ *         },
+ *         {
+ *             action: "ACCEPT",
+ *             cidrBlock: "10.0.0.0/8",
+ *             protocol: "ICMP",
+ *             port: "ALL",
+ *         },
+ *         {
+ *             action: "DROP",
+ *             cidrBlock: "0.0.0.0/0",
+ *             protocol: "ALL",
+ *             port: "ALL",
+ *         },
  *     ],
  * });
  * const exampleInstance = new tencentcloud.redis.Instance("example", {
@@ -58,7 +88,7 @@ import * as utilities from "../utilities";
  *     port: 6379,
  *     vpcId: vpc.id,
  *     subnetId: subnet.id,
- *     securityGroups: [securityGroup.id],
+ *     securityGroups: [exampleGroupRuleSet.id],
  * });
  * const example = tencentcloud.redis.getInstanceZoneInfoOutput({
  *     instanceId: exampleInstance.id,

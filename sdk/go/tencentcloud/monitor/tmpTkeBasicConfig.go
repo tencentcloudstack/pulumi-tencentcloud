@@ -23,7 +23,6 @@ import (
 //
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/kubernetes"
 //	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/monitor"
@@ -75,7 +74,41 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			sgId := sg.ID()
+//			sgRule, err := security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
+//				SecurityGroupId: sg.ID().ToIDOutput().ToStringOutput(),
+//				Ingresses: security.GroupRuleSetIngressArray{
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("10.0.0.0/16"),
+//						Protocol:  pulumi.String("ALL"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("172.16.0.0/22"),
+//						Protocol:  pulumi.String("ALL"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//					&security.GroupRuleSetIngressArgs{
+//						Action:    pulumi.String("DROP"),
+//						CidrBlock: pulumi.String("0.0.0.0/0"),
+//						Protocol:  pulumi.String("ALL"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//				},
+//				Egresses: security.GroupRuleSetEgressArray{
+//					&security.GroupRuleSetEgressArgs{
+//						Action:    pulumi.String("ACCEPT"),
+//						CidrBlock: pulumi.String("172.16.0.0/22"),
+//						Protocol:  pulumi.String("ALL"),
+//						Port:      pulumi.String("ALL"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			sgId := sgRule.ID()
 //			_default, err := images.GetInstance(ctx, &images.GetInstanceArgs{
 //				ImageTypes: []string{
 //					"PUBLIC_IMAGE",
@@ -86,20 +119,6 @@ import (
 //				return err
 //			}
 //			imageId := _default.ImageId
-//			_, err = tencentcloud.NewSecurityGroupLiteRule(ctx, "sg_rule", &tencentcloud.SecurityGroupLiteRuleArgs{
-//				SecurityGroupId: sg.ID(),
-//				Ingresses: []string{
-//					"ACCEPT#10.0.0.0/16#ALL#ALL",
-//					"ACCEPT#172.16.0.0/22#ALL#ALL",
-//					"DROP#0.0.0.0/0#ALL#ALL",
-//				},
-//				Egresses: []string{
-//					"ACCEPT#172.16.0.0/22#ALL#ALL",
-//				},
-//			})
-//			if err != nil {
-//				return err
-//			}
 //			example, err := kubernetes.NewCluster(ctx, "example", &kubernetes.ClusterArgs{
 //				VpcId:                        pulumi.String(firstVpcId),
 //				ClusterCidr:                  pulumi.String(exampleClusterCidr),
