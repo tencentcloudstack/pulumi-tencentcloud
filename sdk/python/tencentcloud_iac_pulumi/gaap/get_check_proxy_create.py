@@ -157,6 +157,19 @@ def get_check_proxy_create(access_region: Optional[_builtins.str] = None,
 
     ## Example Usage
 
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.gaap.get_check_proxy_create(access_region="Guangzhou",
+        real_server_region="Beijing",
+        bandwidth=10,
+        concurrent=2,
+        ip_address_version="IPv4",
+        network_type="normal",
+        package_type="Thunder")
+    ```
+
     ## API Reference
 
     This data source queries the following TencentCloud APIs:
@@ -213,6 +226,19 @@ def get_check_proxy_create_output(access_region: pulumi.Input[Optional[_builtins
     Use this data source to query detailed information of gaap check proxy create
 
     ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.gaap.get_check_proxy_create(access_region="Guangzhou",
+        real_server_region="Beijing",
+        bandwidth=10,
+        concurrent=2,
+        ip_address_version="IPv4",
+        network_type="normal",
+        package_type="Thunder")
+    ```
 
     ## API Reference
 

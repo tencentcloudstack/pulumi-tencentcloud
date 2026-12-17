@@ -166,6 +166,27 @@ def get_snapshots(availability_zone: Optional[_builtins.str] = None,
     snapshots = tencentcloud.cbs.get_snapshots()
     ```
 
+    ### Query snapshots by filters
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    snapshots = tencentcloud.cbs.get_snapshots(snapshot_id="snap-hibh08s3",
+        result_output_file="my_snapshots")
+    snapshots2 = tencentcloud.cbs.get_snapshots(snapshot_name="tf-example")
+    snapshots3 = tencentcloud.cbs.get_snapshots(storage_id="disk-12j0fk1w")
+    snapshots4 = tencentcloud.cbs.get_snapshots(storage_usage="SYSTEM_DISK")
+    snapshots5 = tencentcloud.cbs.get_snapshots(project_id="0")
+    snapshots6 = tencentcloud.cbs.get_snapshots(availability_zone="ap-guangzhou-4")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeSnapshots](https://www.tencentcloud.com/document/api/362/15647)
+
 
     :param _builtins.str availability_zone: The available zone that the CBS instance locates at.
     :param _builtins.str project_id: ID of the project within the snapshot.
@@ -217,6 +238,27 @@ def get_snapshots_output(availability_zone: pulumi.Input[Optional[Optional[_buil
 
     snapshots = tencentcloud.cbs.get_snapshots()
     ```
+
+    ### Query snapshots by filters
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    snapshots = tencentcloud.cbs.get_snapshots(snapshot_id="snap-hibh08s3",
+        result_output_file="my_snapshots")
+    snapshots2 = tencentcloud.cbs.get_snapshots(snapshot_name="tf-example")
+    snapshots3 = tencentcloud.cbs.get_snapshots(storage_id="disk-12j0fk1w")
+    snapshots4 = tencentcloud.cbs.get_snapshots(storage_usage="SYSTEM_DISK")
+    snapshots5 = tencentcloud.cbs.get_snapshots(project_id="0")
+    snapshots6 = tencentcloud.cbs.get_snapshots(availability_zone="ap-guangzhou-4")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeSnapshots](https://www.tencentcloud.com/document/api/362/15647)
 
 
     :param _builtins.str availability_zone: The available zone that the CBS instance locates at.

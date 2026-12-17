@@ -10,6 +10,130 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vod
 {
+    /// <summary>
+    /// Provide a resource to create a VOD super player config.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var foo = new Tencentcloud.Vod.AdaptiveDynamicStreamingTemplate("foo", new()
+    ///     {
+    ///         Format = "HLS",
+    ///         Name = "tf-adaptive",
+    ///         DrmType = "SimpleAES",
+    ///         DisableHigherVideoBitrate = false,
+    ///         DisableHigherVideoResolution = false,
+    ///         Comment = "test",
+    ///         StreamInfos = new[]
+    ///         {
+    ///             new Tencentcloud.Vod.Inputs.AdaptiveDynamicStreamingTemplateStreamInfoArgs
+    ///             {
+    ///                 Video = new Tencentcloud.Vod.Inputs.AdaptiveDynamicStreamingTemplateStreamInfoVideoArgs
+    ///                 {
+    ///                     Codec = "libx265",
+    ///                     Fps = 4,
+    ///                     Bitrate = 129,
+    ///                     ResolutionAdaptive = false,
+    ///                     Width = 128,
+    ///                     Height = 128,
+    ///                     FillType = "stretch",
+    ///                 },
+    ///                 Audio = new Tencentcloud.Vod.Inputs.AdaptiveDynamicStreamingTemplateStreamInfoAudioArgs
+    ///                 {
+    ///                     Codec = "libmp3lame",
+    ///                     Bitrate = 129,
+    ///                     SampleRate = 44100,
+    ///                     AudioChannel = "dual",
+    ///                 },
+    ///                 RemoveAudio = false,
+    ///             },
+    ///             new Tencentcloud.Vod.Inputs.AdaptiveDynamicStreamingTemplateStreamInfoArgs
+    ///             {
+    ///                 Video = new Tencentcloud.Vod.Inputs.AdaptiveDynamicStreamingTemplateStreamInfoVideoArgs
+    ///                 {
+    ///                     Codec = "libx264",
+    ///                     Fps = 4,
+    ///                     Bitrate = 256,
+    ///                 },
+    ///                 Audio = new Tencentcloud.Vod.Inputs.AdaptiveDynamicStreamingTemplateStreamInfoAudioArgs
+    ///                 {
+    ///                     Codec = "libfdk_aac",
+    ///                     Bitrate = 256,
+    ///                     SampleRate = 44100,
+    ///                 },
+    ///                 RemoveAudio = true,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var fooImageSpriteTemplate = new Tencentcloud.Vod.ImageSpriteTemplate("foo", new()
+    ///     {
+    ///         SampleType = "Percent",
+    ///         SampleInterval = 10,
+    ///         RowCount = 3,
+    ///         ColumnCount = 3,
+    ///         Name = "tf-sprite",
+    ///         Comment = "test",
+    ///         FillType = "stretch",
+    ///         Width = 128,
+    ///         Height = 128,
+    ///         ResolutionAdaptive = false,
+    ///     });
+    /// 
+    ///     var fooSuperPlayerConfig = new Tencentcloud.Vod.SuperPlayerConfig("foo", new()
+    ///     {
+    ///         Name = "tf-super-player",
+    ///         DrmSwitch = true,
+    ///         DrmStreamingInfo = new Tencentcloud.Vod.Inputs.SuperPlayerConfigDrmStreamingInfoArgs
+    ///         {
+    ///             SimpleAesDefinition = foo.Id,
+    ///         },
+    ///         ImageSpriteDefinition = fooImageSpriteTemplate.Id,
+    ///         ResolutionNames = new[]
+    ///         {
+    ///             new Tencentcloud.Vod.Inputs.SuperPlayerConfigResolutionNameArgs
+    ///             {
+    ///                 MinEdgeLength = 889,
+    ///                 Name = "test1",
+    ///             },
+    ///             new Tencentcloud.Vod.Inputs.SuperPlayerConfigResolutionNameArgs
+    ///             {
+    ///                 MinEdgeLength = 890,
+    ///                 Name = "test2",
+    ///             },
+    ///         },
+    ///         Domain = "Default",
+    ///         Scheme = "Default",
+    ///         Comment = "test",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateSuperPlayerConfig](https://www.tencentcloud.com/search/?wd=CreateSuperPlayerConfig&amp;type=document&amp;lang=en)
+    /// * Read: [DescribeSuperPlayerConfigs](https://www.tencentcloud.com/search/?wd=DescribeSuperPlayerConfigs&amp;type=document&amp;lang=en)
+    /// * Update: [ModifySuperPlayerConfig](https://www.tencentcloud.com/search/?wd=ModifySuperPlayerConfig&amp;type=document&amp;lang=en)
+    /// * Delete: [DeleteSuperPlayerConfig](https://www.tencentcloud.com/search/?wd=DeleteSuperPlayerConfig&amp;type=document&amp;lang=en)
+    /// 
+    /// ## Import
+    /// 
+    /// VOD super player config can be imported using the name, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Vod/superPlayerConfig:SuperPlayerConfig foo tf-super-player
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Vod/superPlayerConfig:SuperPlayerConfig")]
     public partial class SuperPlayerConfig : global::Pulumi.CustomResource
     {

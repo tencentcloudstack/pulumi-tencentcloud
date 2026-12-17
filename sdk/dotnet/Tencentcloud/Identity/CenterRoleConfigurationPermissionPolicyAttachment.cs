@@ -11,7 +11,7 @@ using Pulumi;
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Identity
 {
     /// <summary>
-    /// Provides a resource to create a organization IdentityCenterRoleConfigurationPermissionPolicyAttachment
+    /// Provides a resource to create a organization identity center role configuration permission policy attachment
     /// 
     /// ## Example Usage
     /// 
@@ -23,11 +23,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Identity
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var identityCenterRoleConfigurationPermissionPolicyAttachment = new Tencentcloud.Identity.CenterRoleConfigurationPermissionPolicyAttachment("identity_center_role_configuration_permission_policy_attachment", new()
+    ///     var example = new Tencentcloud.Identity.CenterRoleConfigurationPermissionPolicyAttachment("example", new()
     ///     {
     ///         ZoneId = "z-xxxxxx",
     ///         RoleConfigurationId = "rc-xxxxxx",
-    ///         RolePolicyId = xxxxxx,
+    ///         RolePolicyId = 12345,
     ///     });
     /// 
     /// });
@@ -43,10 +43,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Identity
     /// 
     /// ## Import
     /// 
-    /// organization IdentityCenterRoleConfigurationPermissionPolicyAttachment can be imported using the id, e.g.
+    /// organization identity center role configuration permission policy attachment can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import tencentcloud:Identity/centerRoleConfigurationPermissionPolicyAttachment:CenterRoleConfigurationPermissionPolicyAttachment identity_center_role_configuration_permission_policy_attachment ${zoneId}#${roleConfigurationId}#${rolePolicyIdString}
+    /// $ pulumi import tencentcloud:Identity/centerRoleConfigurationPermissionPolicyAttachment:CenterRoleConfigurationPermissionPolicyAttachment example ${zoneId}#${roleConfigurationId}#${rolePolicyIdString}
     /// ```
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Identity/centerRoleConfigurationPermissionPolicyAttachment:CenterRoleConfigurationPermissionPolicyAttachment")]

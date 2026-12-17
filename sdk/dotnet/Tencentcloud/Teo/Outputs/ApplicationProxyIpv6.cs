@@ -15,7 +15,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
     public sealed class ApplicationProxyIpv6
     {
         /// <summary>
-        /// - `On`: Enable.- `Off`: Disable.
+        /// `On`: Enable.- `Off`: Disable.
         /// </summary>
         public readonly string Switch;
 

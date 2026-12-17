@@ -1086,6 +1086,55 @@ class Set(pulumi.CustomResource):
 
         > **NOTE:** After run command `pulumi up`, must wait all cvms is ready, then run command `pulumi preview`, either it will cause state change.
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        my_favorite_image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="Tencent Linux release 3.2 (Final)")
+        my_favorite_instance_types = tencentcloud.instance.get_types(filters=[{
+                "name": "instance-family",
+                "values": ["S3"],
+            }],
+            cpu_core_count=1,
+            memory_size=1)
+        my_favorite_zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        # Create VPC resource
+        app = tencentcloud.vpc.Instance("app",
+            cidr_block="10.0.0.0/16",
+            name="awesome_app_vpc")
+        app_instance = tencentcloud.subnet.Instance("app",
+            vpc_id=app.id,
+            availability_zone=my_favorite_zones.zones[0].name,
+            name="awesome_app_subnet",
+            cidr_block="10.0.1.0/24")
+        # Create 10 CVM instances to host awesome_app
+        my_awesome_app = tencentcloud.instance.Set("my_awesome_app",
+            instance_count=10,
+            instance_name="awesome_app",
+            availability_zone=my_favorite_zones.zones[0].name,
+            image_id=my_favorite_image.images[0].image_id,
+            instance_type=my_favorite_instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            system_disk_size=50,
+            hostname="user",
+            project_id=0,
+            vpc_id=app.id,
+            subnet_id=app_instance.id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+        * Update:
+          - [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+          - [TerminateInstances](https://www.tencentcloud.com/document/api/213/33234)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -1133,6 +1182,55 @@ class Set(pulumi.CustomResource):
         > **NOTE:** This resource is designed to cater for the scenario of creating CVM in large batches.
 
         > **NOTE:** After run command `pulumi up`, must wait all cvms is ready, then run command `pulumi preview`, either it will cause state change.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        my_favorite_image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="Tencent Linux release 3.2 (Final)")
+        my_favorite_instance_types = tencentcloud.instance.get_types(filters=[{
+                "name": "instance-family",
+                "values": ["S3"],
+            }],
+            cpu_core_count=1,
+            memory_size=1)
+        my_favorite_zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        # Create VPC resource
+        app = tencentcloud.vpc.Instance("app",
+            cidr_block="10.0.0.0/16",
+            name="awesome_app_vpc")
+        app_instance = tencentcloud.subnet.Instance("app",
+            vpc_id=app.id,
+            availability_zone=my_favorite_zones.zones[0].name,
+            name="awesome_app_subnet",
+            cidr_block="10.0.1.0/24")
+        # Create 10 CVM instances to host awesome_app
+        my_awesome_app = tencentcloud.instance.Set("my_awesome_app",
+            instance_count=10,
+            instance_name="awesome_app",
+            availability_zone=my_favorite_zones.zones[0].name,
+            image_id=my_favorite_image.images[0].image_id,
+            instance_type=my_favorite_instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            system_disk_size=50,
+            hostname="user",
+            project_id=0,
+            vpc_id=app.id,
+            subnet_id=app_instance.id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+        * Update:
+          - [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+          - [TerminateInstances](https://www.tencentcloud.com/document/api/213/33234)
 
 
         :param str resource_name: The name of the resource.

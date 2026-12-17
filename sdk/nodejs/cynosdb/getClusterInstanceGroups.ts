@@ -8,6 +8,23 @@ import * as utilities from "../utilities";
 
 /**
  * Use this data source to query detailed information of cynosdb clusterInstanceGroups
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const clusterInstanceGroups = tencentcloud.cynosdb.getClusterInstanceGroups({
+ *     clusterId: "cynosdbmysql-xxxxxx",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeClusterInstanceGrps](https://www.tencentcloud.com/document/api/1098/40751)
  */
 export function getClusterInstanceGroups(args: GetClusterInstanceGroupsArgs, opts?: pulumi.InvokeOptions): Promise<GetClusterInstanceGroupsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -51,6 +68,23 @@ export interface GetClusterInstanceGroupsResult {
 }
 /**
  * Use this data source to query detailed information of cynosdb clusterInstanceGroups
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const clusterInstanceGroups = tencentcloud.cynosdb.getClusterInstanceGroups({
+ *     clusterId: "cynosdbmysql-xxxxxx",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeClusterInstanceGrps](https://www.tencentcloud.com/document/api/1098/40751)
  */
 export function getClusterInstanceGroupsOutput(args: GetClusterInstanceGroupsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetClusterInstanceGroupsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

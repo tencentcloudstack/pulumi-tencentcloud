@@ -114,9 +114,9 @@ class ReadonlyAttachment(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        attach = tencentcloud.postgresql.ReadonlyAttachment("attach",
-            db_instance_id=foo["id"],
-            read_only_group_id=group["id"])
+        example = tencentcloud.postgresql.ReadonlyAttachment("example",
+            db_instance_id="pgro-k95qzetn",
+            read_only_group_id="pgrogrp-test")
         ```
 
         ## API Reference
@@ -148,9 +148,9 @@ class ReadonlyAttachment(pulumi.CustomResource):
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        attach = tencentcloud.postgresql.ReadonlyAttachment("attach",
-            db_instance_id=foo["id"],
-            read_only_group_id=group["id"])
+        example = tencentcloud.postgresql.ReadonlyAttachment("example",
+            db_instance_id="pgro-k95qzetn",
+            read_only_group_id="pgrogrp-test")
         ```
 
         ## API Reference

@@ -230,6 +230,11 @@ export type UserSamlConfig = import("./userSamlConfig").UserSamlConfig;
 export const UserSamlConfig: typeof import("./userSamlConfig").UserSamlConfig = null as any;
 utilities.lazyLoad(exports, ["UserSamlConfig"], () => require("./userSamlConfig"));
 
+export { UserWoArgs, UserWoState } from "./userWo";
+export type UserWo = import("./userWo").UserWo;
+export const UserWo: typeof import("./userWo").UserWo = null as any;
+utilities.lazyLoad(exports, ["UserWo"], () => require("./userWo"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -285,6 +290,8 @@ const _module = {
                 return new UserPolicyAttachment(name, <any>undefined, { urn })
             case "tencentcloud:Cam/userSamlConfig:UserSamlConfig":
                 return new UserSamlConfig(name, <any>undefined, { urn })
+            case "tencentcloud:Cam/userWo:UserWo":
+                return new UserWo(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -315,3 +322,4 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Cam/user", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cam/userPermissionBoundaryAttachment", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cam/userPolicyAttachment", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cam/userSamlConfig", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Cam/userWo", _module)

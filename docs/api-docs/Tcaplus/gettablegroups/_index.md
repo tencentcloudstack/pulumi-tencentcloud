@@ -16,6 +16,260 @@ outputs:
 
 Use this data source to query table groups of the TcaplusDB cluster.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const byCluster = tencentcloud.tcaplus.getTablegroups({
+    clusterId: "19162256624",
+});
+const id = tencentcloud.tcaplus.getTablegroups({
+    clusterId: "19162256624",
+    tablegroupId: "19162256624:1",
+});
+const name = tencentcloud.tcaplus.getTablegroups({
+    clusterId: "19162256624",
+    tablegroupName: "test",
+});
+const all = tencentcloud.tcaplus.getTablegroups({
+    clusterId: "19162256624",
+    tablegroupId: "19162256624:1",
+    tablegroupName: "test",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+by_cluster = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624")
+id = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624",
+    tablegroup_id="19162256624:1")
+name = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624",
+    tablegroup_name="test")
+all = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624",
+    tablegroup_id="19162256624:1",
+    tablegroup_name="test")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcaplus"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := tcaplus.GetTablegroups(ctx, &tcaplus.GetTablegroupsArgs{
+			ClusterId: "19162256624",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = tcaplus.GetTablegroups(ctx, &tcaplus.GetTablegroupsArgs{
+			ClusterId:    "19162256624",
+			TablegroupId: pulumi.StringRef("19162256624:1"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = tcaplus.GetTablegroups(ctx, &tcaplus.GetTablegroupsArgs{
+			ClusterId:      "19162256624",
+			TablegroupName: pulumi.StringRef("test"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = tcaplus.GetTablegroups(ctx, &tcaplus.GetTablegroupsArgs{
+			ClusterId:      "19162256624",
+			TablegroupId:   pulumi.StringRef("19162256624:1"),
+			TablegroupName: pulumi.StringRef("test"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var byCluster = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+    {
+        ClusterId = "19162256624",
+    });
+
+    var id = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+    {
+        ClusterId = "19162256624",
+        TablegroupId = "19162256624:1",
+    });
+
+    var name = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+    {
+        ClusterId = "19162256624",
+        TablegroupName = "test",
+    });
+
+    var all = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+    {
+        ClusterId = "19162256624",
+        TablegroupId = "19162256624:1",
+        TablegroupName = "test",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Tcaplus.TcaplusFunctions;
+import com.pulumi.tencentcloud.Tcaplus.inputs.GetTablegroupsArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var byCluster = TcaplusFunctions.getTablegroups(GetTablegroupsArgs.builder()
+            .clusterId("19162256624")
+            .build());
+
+        final var id = TcaplusFunctions.getTablegroups(GetTablegroupsArgs.builder()
+            .clusterId("19162256624")
+            .tablegroupId("19162256624:1")
+            .build());
+
+        final var name = TcaplusFunctions.getTablegroups(GetTablegroupsArgs.builder()
+            .clusterId("19162256624")
+            .tablegroupName("test")
+            .build());
+
+        final var all = TcaplusFunctions.getTablegroups(GetTablegroupsArgs.builder()
+            .clusterId("19162256624")
+            .tablegroupId("19162256624:1")
+            .tablegroupName("test")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  byCluster:
+    fn::invoke:
+      function: tencentcloud:Tcaplus:getTablegroups
+      arguments:
+        clusterId: '19162256624'
+  id:
+    fn::invoke:
+      function: tencentcloud:Tcaplus:getTablegroups
+      arguments:
+        clusterId: '19162256624'
+        tablegroupId: 19162256624:1
+  name:
+    fn::invoke:
+      function: tencentcloud:Tcaplus:getTablegroups
+      arguments:
+        clusterId: '19162256624'
+        tablegroupName: test
+  all:
+    fn::invoke:
+      function: tencentcloud:Tcaplus:getTablegroups
+      arguments:
+        clusterId: '19162256624'
+        tablegroupId: 19162256624:1
+        tablegroupName: test
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_tcaplus_gettablegroups" "byCluster" {
+  cluster_id = "19162256624"
+}
+data "tencentcloud_tcaplus_gettablegroups" "id" {
+  cluster_id    = "19162256624"
+  tablegroup_id = "19162256624:1"
+}
+data "tencentcloud_tcaplus_gettablegroups" "name" {
+  cluster_id      = "19162256624"
+  tablegroup_name = "test"
+}
+data "tencentcloud_tcaplus_gettablegroups" "all" {
+  cluster_id      = "19162256624"
+  tablegroup_id   = "19162256624:1"
+  tablegroup_name = "test"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeTableGroups](https://www.tencentcloud.com/document/api/1016/35025)
 
 
 

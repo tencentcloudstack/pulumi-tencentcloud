@@ -29,6 +29,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AlarmPolicySetDefault{}
 	case "tencentcloud:Monitor/bindingReceiver:BindingReceiver":
 		r = &BindingReceiver{}
+	case "tencentcloud:Monitor/dispenseExternalRule:DispenseExternalRule":
+		r = &DispenseExternalRule{}
 	case "tencentcloud:Monitor/externalCluster:ExternalCluster":
 		r = &ExternalCluster{}
 	case "tencentcloud:Monitor/grafanaDnsConfig:GrafanaDnsConfig":
@@ -122,6 +124,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Monitor/bindingReceiver",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Monitor/dispenseExternalRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

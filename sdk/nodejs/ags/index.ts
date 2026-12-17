@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { GetSandboxInstancesArgs, GetSandboxInstancesResult, GetSandboxInstancesOutputArgs } from "./getSandboxInstances";
+export const getSandboxInstances: typeof import("./getSandboxInstances").getSandboxInstances = null as any;
+export const getSandboxInstancesOutput: typeof import("./getSandboxInstances").getSandboxInstancesOutput = null as any;
+utilities.lazyLoad(exports, ["getSandboxInstances","getSandboxInstancesOutput"], () => require("./getSandboxInstances"));
+
+export { SandboxInstanceArgs, SandboxInstanceState } from "./sandboxInstance";
+export type SandboxInstance = import("./sandboxInstance").SandboxInstance;
+export const SandboxInstance: typeof import("./sandboxInstance").SandboxInstance = null as any;
+utilities.lazyLoad(exports, ["SandboxInstance"], () => require("./sandboxInstance"));
+
 export { SandboxToolArgs, SandboxToolState } from "./sandboxTool";
 export type SandboxTool = import("./sandboxTool").SandboxTool;
 export const SandboxTool: typeof import("./sandboxTool").SandboxTool = null as any;
@@ -15,6 +25,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "tencentcloud:Ags/sandboxInstance:SandboxInstance":
+                return new SandboxInstance(name, <any>undefined, { urn })
             case "tencentcloud:Ags/sandboxTool:SandboxTool":
                 return new SandboxTool(name, <any>undefined, { urn })
             default:
@@ -22,4 +34,5 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("tencentcloud", "Ags/sandboxInstance", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Ags/sandboxTool", _module)

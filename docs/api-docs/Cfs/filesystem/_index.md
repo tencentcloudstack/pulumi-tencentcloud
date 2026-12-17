@@ -30,7 +30,7 @@ Provides a resource to create a cloud file system(CFS).
 import * as pulumi from "@pulumi/pulumi";
 import * as tencentcloud from "@tencentcloud_iac/pulumi";
 
-const foo = new tencentcloud.cfs.FileSystem("foo", {
+const example = new tencentcloud.cfs.FileSystem("example", {
     name: "test_file_system",
     availabilityZone: "ap-guangzhou-3",
     accessGroupId: "pgroup-7nx89k7l",
@@ -48,7 +48,7 @@ const foo = new tencentcloud.cfs.FileSystem("foo", {
 import pulumi
 import tencentcloud_iac_pulumi as tencentcloud
 
-foo = tencentcloud.cfs.FileSystem("foo",
+example = tencentcloud.cfs.FileSystem("example",
     name="test_file_system",
     availability_zone="ap-guangzhou-3",
     access_group_id="pgroup-7nx89k7l",
@@ -71,7 +71,7 @@ import (
 
 func main() {
 	pulumi.Run(func(ctx *pulumi.Context) error {
-		_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+		_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 			Name:             pulumi.String("test_file_system"),
 			AvailabilityZone: pulumi.String("ap-guangzhou-3"),
 			AccessGroupId:    pulumi.String("pgroup-7nx89k7l"),
@@ -99,7 +99,7 @@ using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
 
 return await Deployment.RunAsync(() => 
 {
-    var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    var example = new Tencentcloud.Cfs.FileSystem("example", new()
     {
         Name = "test_file_system",
         AvailabilityZone = "ap-guangzhou-3",
@@ -137,7 +137,7 @@ public class App {
     }
 
     public static void stack(Context ctx) {
-        var foo = new FileSystem("foo", FileSystemArgs.builder()
+        var example = new FileSystem("example", FileSystemArgs.builder()
             .name("test_file_system")
             .availabilityZone("ap-guangzhou-3")
             .accessGroupId("pgroup-7nx89k7l")
@@ -156,7 +156,7 @@ public class App {
 
 ```yaml
 resources:
-  foo:
+  example:
     type: tencentcloud:Cfs:FileSystem
     properties:
       name: test_file_system
@@ -180,7 +180,7 @@ pulumi {
   }
 }
 
-resource "tencentcloud_cfs_filesystem" "foo" {
+resource "tencentcloud_cfs_filesystem" "example" {
   name              = "test_file_system"
   availability_zone = "ap-guangzhou-3"
   access_group_id   = "pgroup-7nx89k7l"
@@ -205,7 +205,7 @@ resource "tencentcloud_cfs_filesystem" "foo" {
 import * as pulumi from "@pulumi/pulumi";
 import * as tencentcloud from "@tencentcloud_iac/pulumi";
 
-const foo = new tencentcloud.cfs.FileSystem("foo", {
+const example = new tencentcloud.cfs.FileSystem("example", {
     name: "test_file_system",
     availabilityZone: "ap-guangzhou-3",
     accessGroupId: "pgroup-7nx89k7l",
@@ -224,7 +224,7 @@ const foo = new tencentcloud.cfs.FileSystem("foo", {
 import pulumi
 import tencentcloud_iac_pulumi as tencentcloud
 
-foo = tencentcloud.cfs.FileSystem("foo",
+example = tencentcloud.cfs.FileSystem("example",
     name="test_file_system",
     availability_zone="ap-guangzhou-3",
     access_group_id="pgroup-7nx89k7l",
@@ -248,7 +248,7 @@ import (
 
 func main() {
 	pulumi.Run(func(ctx *pulumi.Context) error {
-		_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+		_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 			Name:             pulumi.String("test_file_system"),
 			AvailabilityZone: pulumi.String("ap-guangzhou-3"),
 			AccessGroupId:    pulumi.String("pgroup-7nx89k7l"),
@@ -277,7 +277,7 @@ using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
 
 return await Deployment.RunAsync(() => 
 {
-    var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    var example = new Tencentcloud.Cfs.FileSystem("example", new()
     {
         Name = "test_file_system",
         AvailabilityZone = "ap-guangzhou-3",
@@ -316,7 +316,7 @@ public class App {
     }
 
     public static void stack(Context ctx) {
-        var foo = new FileSystem("foo", FileSystemArgs.builder()
+        var example = new FileSystem("example", FileSystemArgs.builder()
             .name("test_file_system")
             .availabilityZone("ap-guangzhou-3")
             .accessGroupId("pgroup-7nx89k7l")
@@ -336,7 +336,7 @@ public class App {
 
 ```yaml
 resources:
-  foo:
+  example:
     type: tencentcloud:Cfs:FileSystem
     properties:
       name: test_file_system
@@ -361,7 +361,7 @@ pulumi {
   }
 }
 
-resource "tencentcloud_cfs_filesystem" "foo" {
+resource "tencentcloud_cfs_filesystem" "example" {
   name              = "test_file_system"
   availability_zone = "ap-guangzhou-3"
   access_group_id   = "pgroup-7nx89k7l"
@@ -369,6 +369,233 @@ resource "tencentcloud_cfs_filesystem" "foo" {
   vpc_id            = "vpc-ah9fbkap"
   subnet_id         = "subnet-9mu2t9iw"
   encrypted         = true
+}
+```
+</pulumi-choosable>
+</div>
+
+
+### Encrypted Nfs CFS with KMS Key
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.kms.Key("example", {
+    alias: "test-cfs-kms-key",
+    description: "key for cfs encryption",
+});
+const exampleFileSystem = new tencentcloud.cfs.FileSystem("example", {
+    name: "test_file_system",
+    availabilityZone: "ap-guangzhou-3",
+    accessGroupId: "pgroup-7nx89k7l",
+    protocol: "NFS",
+    vpcId: "vpc-ah9fbkap",
+    subnetId: "subnet-9mu2t9iw",
+    encrypted: true,
+    kmsKeyId: example.id,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.kms.Key("example",
+    alias="test-cfs-kms-key",
+    description="key for cfs encryption")
+example_file_system = tencentcloud.cfs.FileSystem("example",
+    name="test_file_system",
+    availability_zone="ap-guangzhou-3",
+    access_group_id="pgroup-7nx89k7l",
+    protocol="NFS",
+    vpc_id="vpc-ah9fbkap",
+    subnet_id="subnet-9mu2t9iw",
+    encrypted=True,
+    kms_key_id=example.id)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cfs"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/kms"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		example, err := kms.NewKey(ctx, "example", &kms.KeyArgs{
+			Alias:       pulumi.String("test-cfs-kms-key"),
+			Description: pulumi.String("key for cfs encryption"),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
+			Name:             pulumi.String("test_file_system"),
+			AvailabilityZone: pulumi.String("ap-guangzhou-3"),
+			AccessGroupId:    pulumi.String("pgroup-7nx89k7l"),
+			Protocol:         pulumi.String("NFS"),
+			VpcId:            pulumi.String("vpc-ah9fbkap"),
+			SubnetId:         pulumi.String("subnet-9mu2t9iw"),
+			Encrypted:        pulumi.Bool(true),
+			KmsKeyId:         example.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Kms.Key("example", new()
+    {
+        Alias = "test-cfs-kms-key",
+        Description = "key for cfs encryption",
+    });
+
+    var exampleFileSystem = new Tencentcloud.Cfs.FileSystem("example", new()
+    {
+        Name = "test_file_system",
+        AvailabilityZone = "ap-guangzhou-3",
+        AccessGroupId = "pgroup-7nx89k7l",
+        Protocol = "NFS",
+        VpcId = "vpc-ah9fbkap",
+        SubnetId = "subnet-9mu2t9iw",
+        Encrypted = true,
+        KmsKeyId = example.Id,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Kms.Key;
+import com.pulumi.tencentcloud.Kms.KeyArgs;
+import com.pulumi.tencentcloud.Cfs.FileSystem;
+import com.pulumi.tencentcloud.Cfs.FileSystemArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new Key("example", KeyArgs.builder()
+            .alias("test-cfs-kms-key")
+            .description("key for cfs encryption")
+            .build());
+
+        var exampleFileSystem = new FileSystem("exampleFileSystem", FileSystemArgs.builder()
+            .name("test_file_system")
+            .availabilityZone("ap-guangzhou-3")
+            .accessGroupId("pgroup-7nx89k7l")
+            .protocol("NFS")
+            .vpcId("vpc-ah9fbkap")
+            .subnetId("subnet-9mu2t9iw")
+            .encrypted(true)
+            .kmsKeyId(example.id())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Kms:Key
+    properties:
+      alias: test-cfs-kms-key
+      description: key for cfs encryption
+  exampleFileSystem:
+    type: tencentcloud:Cfs:FileSystem
+    name: example
+    properties:
+      name: test_file_system
+      availabilityZone: ap-guangzhou-3
+      accessGroupId: pgroup-7nx89k7l
+      protocol: NFS
+      vpcId: vpc-ah9fbkap
+      subnetId: subnet-9mu2t9iw
+      encrypted: true
+      kmsKeyId: ${example.id}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_kms_key" "example" {
+  alias       = "test-cfs-kms-key"
+  description = "key for cfs encryption"
+}
+resource "tencentcloud_cfs_filesystem" "example" {
+  name              = "test_file_system"
+  availability_zone = "ap-guangzhou-3"
+  access_group_id   = "pgroup-7nx89k7l"
+  protocol          = "NFS"
+  vpc_id            = "vpc-ah9fbkap"
+  subnet_id         = "subnet-9mu2t9iw"
+  encrypted         = true
+  kms_key_id        = tencentcloud_kms_key.example.id
 }
 ```
 </pulumi-choosable>
@@ -387,7 +614,7 @@ resource "tencentcloud_cfs_filesystem" "foo" {
 import * as pulumi from "@pulumi/pulumi";
 import * as tencentcloud from "@tencentcloud_iac/pulumi";
 
-const foo = new tencentcloud.cfs.FileSystem("foo", {
+const example = new tencentcloud.cfs.FileSystem("example", {
     name: "test_file_system",
     availabilityZone: "ap-guangzhou-6",
     accessGroupId: "pgroup-drwt29od",
@@ -406,7 +633,7 @@ const foo = new tencentcloud.cfs.FileSystem("foo", {
 import pulumi
 import tencentcloud_iac_pulumi as tencentcloud
 
-foo = tencentcloud.cfs.FileSystem("foo",
+example = tencentcloud.cfs.FileSystem("example",
     name="test_file_system",
     availability_zone="ap-guangzhou-6",
     access_group_id="pgroup-drwt29od",
@@ -430,7 +657,7 @@ import (
 
 func main() {
 	pulumi.Run(func(ctx *pulumi.Context) error {
-		_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+		_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 			Name:             pulumi.String("test_file_system"),
 			AvailabilityZone: pulumi.String("ap-guangzhou-6"),
 			AccessGroupId:    pulumi.String("pgroup-drwt29od"),
@@ -459,7 +686,7 @@ using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
 
 return await Deployment.RunAsync(() => 
 {
-    var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    var example = new Tencentcloud.Cfs.FileSystem("example", new()
     {
         Name = "test_file_system",
         AvailabilityZone = "ap-guangzhou-6",
@@ -498,7 +725,7 @@ public class App {
     }
 
     public static void stack(Context ctx) {
-        var foo = new FileSystem("foo", FileSystemArgs.builder()
+        var example = new FileSystem("example", FileSystemArgs.builder()
             .name("test_file_system")
             .availabilityZone("ap-guangzhou-6")
             .accessGroupId("pgroup-drwt29od")
@@ -518,7 +745,7 @@ public class App {
 
 ```yaml
 resources:
-  foo:
+  example:
     type: tencentcloud:Cfs:FileSystem
     properties:
       name: test_file_system
@@ -543,7 +770,7 @@ pulumi {
   }
 }
 
-resource "tencentcloud_cfs_filesystem" "foo" {
+resource "tencentcloud_cfs_filesystem" "example" {
   name              = "test_file_system"
   availability_zone = "ap-guangzhou-6"
   access_group_id   = "pgroup-drwt29od"
@@ -569,7 +796,7 @@ resource "tencentcloud_cfs_filesystem" "foo" {
 import * as pulumi from "@pulumi/pulumi";
 import * as tencentcloud from "@tencentcloud_iac/pulumi";
 
-const foo = new tencentcloud.cfs.FileSystem("foo", {
+const example = new tencentcloud.cfs.FileSystem("example", {
     name: "test_file_system",
     netInterface: "CCN",
     availabilityZone: "ap-guangzhou-6",
@@ -590,7 +817,7 @@ const foo = new tencentcloud.cfs.FileSystem("foo", {
 import pulumi
 import tencentcloud_iac_pulumi as tencentcloud
 
-foo = tencentcloud.cfs.FileSystem("foo",
+example = tencentcloud.cfs.FileSystem("example",
     name="test_file_system",
     net_interface="CCN",
     availability_zone="ap-guangzhou-6",
@@ -616,7 +843,7 @@ import (
 
 func main() {
 	pulumi.Run(func(ctx *pulumi.Context) error {
-		_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+		_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 			Name:             pulumi.String("test_file_system"),
 			NetInterface:     pulumi.String("CCN"),
 			AvailabilityZone: pulumi.String("ap-guangzhou-6"),
@@ -647,7 +874,7 @@ using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
 
 return await Deployment.RunAsync(() => 
 {
-    var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    var example = new Tencentcloud.Cfs.FileSystem("example", new()
     {
         Name = "test_file_system",
         NetInterface = "CCN",
@@ -688,7 +915,7 @@ public class App {
     }
 
     public static void stack(Context ctx) {
-        var foo = new FileSystem("foo", FileSystemArgs.builder()
+        var example = new FileSystem("example", FileSystemArgs.builder()
             .name("test_file_system")
             .netInterface("CCN")
             .availabilityZone("ap-guangzhou-6")
@@ -710,7 +937,7 @@ public class App {
 
 ```yaml
 resources:
-  foo:
+  example:
     type: tencentcloud:Cfs:FileSystem
     properties:
       name: test_file_system
@@ -737,7 +964,7 @@ pulumi {
   }
 }
 
-resource "tencentcloud_cfs_filesystem" "foo" {
+resource "tencentcloud_cfs_filesystem" "example" {
   name              = "test_file_system"
   net_interface     = "CCN"
   availability_zone = "ap-guangzhou-6"
@@ -765,7 +992,7 @@ resource "tencentcloud_cfs_filesystem" "foo" {
 import * as pulumi from "@pulumi/pulumi";
 import * as tencentcloud from "@tencentcloud_iac/pulumi";
 
-const foo = new tencentcloud.cfs.FileSystem("foo", {
+const example = new tencentcloud.cfs.FileSystem("example", {
     name: "test_file_system",
     netInterface: "CCN",
     availabilityZone: "ap-guangzhou-6",
@@ -786,7 +1013,7 @@ const foo = new tencentcloud.cfs.FileSystem("foo", {
 import pulumi
 import tencentcloud_iac_pulumi as tencentcloud
 
-foo = tencentcloud.cfs.FileSystem("foo",
+example = tencentcloud.cfs.FileSystem("example",
     name="test_file_system",
     net_interface="CCN",
     availability_zone="ap-guangzhou-6",
@@ -812,7 +1039,7 @@ import (
 
 func main() {
 	pulumi.Run(func(ctx *pulumi.Context) error {
-		_, err := cfs.NewFileSystem(ctx, "foo", &cfs.FileSystemArgs{
+		_, err := cfs.NewFileSystem(ctx, "example", &cfs.FileSystemArgs{
 			Name:             pulumi.String("test_file_system"),
 			NetInterface:     pulumi.String("CCN"),
 			AvailabilityZone: pulumi.String("ap-guangzhou-6"),
@@ -843,7 +1070,7 @@ using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
 
 return await Deployment.RunAsync(() => 
 {
-    var foo = new Tencentcloud.Cfs.FileSystem("foo", new()
+    var example = new Tencentcloud.Cfs.FileSystem("example", new()
     {
         Name = "test_file_system",
         NetInterface = "CCN",
@@ -884,7 +1111,7 @@ public class App {
     }
 
     public static void stack(Context ctx) {
-        var foo = new FileSystem("foo", FileSystemArgs.builder()
+        var example = new FileSystem("example", FileSystemArgs.builder()
             .name("test_file_system")
             .netInterface("CCN")
             .availabilityZone("ap-guangzhou-6")
@@ -906,7 +1133,7 @@ public class App {
 
 ```yaml
 resources:
-  foo:
+  example:
     type: tencentcloud:Cfs:FileSystem
     properties:
       name: test_file_system
@@ -933,7 +1160,7 @@ pulumi {
   }
 }
 
-resource "tencentcloud_cfs_filesystem" "foo" {
+resource "tencentcloud_cfs_filesystem" "example" {
   name              = "test_file_system"
   net_interface     = "CCN"
   availability_zone = "ap-guangzhou-6"
@@ -1000,12 +1227,16 @@ Resources are created with functions called constructors. To learn more about de
                <span class="nx">availability_zone</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">capacity</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
                <span class="nx">ccn_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+               <span class="nx">cfs_version</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">cidr_block</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">encrypted</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
+               <span class="nx">kms_key_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+               <span class="nx">meta_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">mount_ip</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">net_interface</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">protocol</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+               <span class="nx">scenario</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">storage_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">subnet_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">tags</span><span class="p">:</span> <span class="nx">Optional[Mapping[str, str]]</span> = None<span class="p">,</span>
@@ -1242,7 +1473,15 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="cfsversion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cfsversion_csharp" style="color: inherit; text-decoration: inherit;">Cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="cidrblock_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cidrblock_csharp" style="color: inherit; text-decoration: inherit;">Cidr<wbr>Block</a>
@@ -1259,6 +1498,22 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">bool</span>
     </dt>
     <dd>Indicates whether the cfsFileSystem is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="kmskeyid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_csharp" style="color: inherit; text-decoration: inherit;">Kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="metatype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_csharp" style="color: inherit; text-decoration: inherit;">Meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="mountip_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mountip_csharp" style="color: inherit; text-decoration: inherit;">Mount<wbr>Ip</a>
@@ -1291,6 +1546,14 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">string</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="scenario_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenario_csharp" style="color: inherit; text-decoration: inherit;">Scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="storagetype_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
@@ -1360,7 +1623,15 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="cfsversion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cfsversion_go" style="color: inherit; text-decoration: inherit;">Cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="cidrblock_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cidrblock_go" style="color: inherit; text-decoration: inherit;">Cidr<wbr>Block</a>
@@ -1377,6 +1648,22 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">bool</span>
     </dt>
     <dd>Indicates whether the cfsFileSystem is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="kmskeyid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_go" style="color: inherit; text-decoration: inherit;">Kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="metatype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_go" style="color: inherit; text-decoration: inherit;">Meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="mountip_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mountip_go" style="color: inherit; text-decoration: inherit;">Mount<wbr>Ip</a>
@@ -1409,6 +1696,14 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">string</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="scenario_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenario_go" style="color: inherit; text-decoration: inherit;">Scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="storagetype_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
@@ -1478,7 +1773,15 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="cfs_version_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cfs_version_hcl" style="color: inherit; text-decoration: inherit;">cfs_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="cidr_block_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cidr_block_hcl" style="color: inherit; text-decoration: inherit;">cidr_<wbr>block</a>
@@ -1495,6 +1798,22 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">bool</span>
     </dt>
     <dd>Indicates whether the cfsFileSystem is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="kms_key_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kms_key_id_hcl" style="color: inherit; text-decoration: inherit;">kms_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="meta_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_type_hcl" style="color: inherit; text-decoration: inherit;">meta_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="mount_ip_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mount_ip_hcl" style="color: inherit; text-decoration: inherit;">mount_<wbr>ip</a>
@@ -1527,6 +1846,14 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">string</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="scenario_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenario_hcl" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="storage_type_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
@@ -1596,7 +1923,15 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="cfsversion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cfsversion_java" style="color: inherit; text-decoration: inherit;">cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="cidrblock_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cidrblock_java" style="color: inherit; text-decoration: inherit;">cidr<wbr>Block</a>
@@ -1613,6 +1948,22 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">Boolean</span>
     </dt>
     <dd>Indicates whether the cfsFileSystem is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="kmskeyid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_java" style="color: inherit; text-decoration: inherit;">kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="metatype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_java" style="color: inherit; text-decoration: inherit;">meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="mountip_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mountip_java" style="color: inherit; text-decoration: inherit;">mount<wbr>Ip</a>
@@ -1645,6 +1996,14 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">String</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="scenario_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenario_java" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="storagetype_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
@@ -1714,7 +2073,15 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="cfsversion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cfsversion_nodejs" style="color: inherit; text-decoration: inherit;">cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="cidrblock_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cidrblock_nodejs" style="color: inherit; text-decoration: inherit;">cidr<wbr>Block</a>
@@ -1731,6 +2098,22 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">boolean</span>
     </dt>
     <dd>Indicates whether the cfsFileSystem is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="kmskeyid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_nodejs" style="color: inherit; text-decoration: inherit;">kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="metatype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_nodejs" style="color: inherit; text-decoration: inherit;">meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="mountip_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mountip_nodejs" style="color: inherit; text-decoration: inherit;">mount<wbr>Ip</a>
@@ -1763,6 +2146,14 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">string</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="scenario_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenario_nodejs" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="storagetype_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
@@ -1832,7 +2223,15 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="cfs_version_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cfs_version_python" style="color: inherit; text-decoration: inherit;">cfs_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="cidr_block_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cidr_block_python" style="color: inherit; text-decoration: inherit;">cidr_<wbr>block</a>
@@ -1849,6 +2248,22 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">bool</span>
     </dt>
     <dd>Indicates whether the cfsFileSystem is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="kms_key_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kms_key_id_python" style="color: inherit; text-decoration: inherit;">kms_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="meta_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_type_python" style="color: inherit; text-decoration: inherit;">meta_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="mount_ip_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mount_ip_python" style="color: inherit; text-decoration: inherit;">mount_<wbr>ip</a>
@@ -1881,6 +2296,14 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">str</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="scenario_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenario_python" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="storage_type_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
@@ -1950,7 +2373,15 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="cfsversion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cfsversion_yaml" style="color: inherit; text-decoration: inherit;">cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="cidrblock_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cidrblock_yaml" style="color: inherit; text-decoration: inherit;">cidr<wbr>Block</a>
@@ -1967,6 +2398,22 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">Boolean</span>
     </dt>
     <dd>Indicates whether the cfsFileSystem is encrypted. true means encrypted, false means not encrypted. Modifying this parameter will trigger a rebuild.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="kmskeyid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_yaml" style="color: inherit; text-decoration: inherit;">kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="metatype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_yaml" style="color: inherit; text-decoration: inherit;">meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="mountip_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mountip_yaml" style="color: inherit; text-decoration: inherit;">mount<wbr>Ip</a>
@@ -1999,6 +2446,14 @@ The FileSystem resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">String</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="scenario_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenario_yaml" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="storagetype_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
@@ -2276,14 +2731,18 @@ Get an existing FileSystem resource's state with the given name, ID, and optiona
         <span class="nx">availability_zone</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">capacity</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">ccn_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">cfs_version</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">cidr_block</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">create_time</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">encrypted</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
         <span class="nx">fs_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">kms_key_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">meta_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">mount_ip</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">net_interface</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">protocol</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">scenario</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">storage_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">subnet_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">tags</span><span class="p">:</span> <span class="nx">Optional[Mapping[str, str]]</span> = None<span class="p">,</span>
@@ -2532,7 +2991,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_cfsversion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cfsversion_csharp" style="color: inherit; text-decoration: inherit;">Cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_cidrblock_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cidrblock_csharp" style="color: inherit; text-decoration: inherit;">Cidr<wbr>Block</a>
@@ -2566,6 +3033,22 @@ The following state arguments are supported:
     </dt>
     <dd>Mount root-directory.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_kmskeyid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_kmskeyid_csharp" style="color: inherit; text-decoration: inherit;">Kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_metatype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_metatype_csharp" style="color: inherit; text-decoration: inherit;">Meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_mountip_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_mountip_csharp" style="color: inherit; text-decoration: inherit;">Mount<wbr>Ip</a>
 </span>
@@ -2597,6 +3080,14 @@ The following state arguments are supported:
         <span class="property-type">string</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_scenario_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_scenario_csharp" style="color: inherit; text-decoration: inherit;">Scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_storagetype_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
@@ -2666,7 +3157,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_cfsversion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cfsversion_go" style="color: inherit; text-decoration: inherit;">Cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_cidrblock_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cidrblock_go" style="color: inherit; text-decoration: inherit;">Cidr<wbr>Block</a>
@@ -2700,6 +3199,22 @@ The following state arguments are supported:
     </dt>
     <dd>Mount root-directory.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_kmskeyid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_kmskeyid_go" style="color: inherit; text-decoration: inherit;">Kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_metatype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_metatype_go" style="color: inherit; text-decoration: inherit;">Meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_mountip_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_mountip_go" style="color: inherit; text-decoration: inherit;">Mount<wbr>Ip</a>
 </span>
@@ -2731,6 +3246,14 @@ The following state arguments are supported:
         <span class="property-type">string</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_scenario_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_scenario_go" style="color: inherit; text-decoration: inherit;">Scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_storagetype_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
@@ -2800,7 +3323,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_cfs_version_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cfs_version_hcl" style="color: inherit; text-decoration: inherit;">cfs_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_cidr_block_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cidr_block_hcl" style="color: inherit; text-decoration: inherit;">cidr_<wbr>block</a>
@@ -2834,6 +3365,22 @@ The following state arguments are supported:
     </dt>
     <dd>Mount root-directory.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_kms_key_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_kms_key_id_hcl" style="color: inherit; text-decoration: inherit;">kms_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_meta_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_meta_type_hcl" style="color: inherit; text-decoration: inherit;">meta_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_mount_ip_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_mount_ip_hcl" style="color: inherit; text-decoration: inherit;">mount_<wbr>ip</a>
 </span>
@@ -2865,6 +3412,14 @@ The following state arguments are supported:
         <span class="property-type">string</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_scenario_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_scenario_hcl" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_storage_type_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
@@ -2934,7 +3489,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_cfsversion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cfsversion_java" style="color: inherit; text-decoration: inherit;">cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_cidrblock_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cidrblock_java" style="color: inherit; text-decoration: inherit;">cidr<wbr>Block</a>
@@ -2968,6 +3531,22 @@ The following state arguments are supported:
     </dt>
     <dd>Mount root-directory.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_kmskeyid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_kmskeyid_java" style="color: inherit; text-decoration: inherit;">kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_metatype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_metatype_java" style="color: inherit; text-decoration: inherit;">meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_mountip_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_mountip_java" style="color: inherit; text-decoration: inherit;">mount<wbr>Ip</a>
 </span>
@@ -2999,6 +3578,14 @@ The following state arguments are supported:
         <span class="property-type">String</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_scenario_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_scenario_java" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_storagetype_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
@@ -3068,7 +3655,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_cfsversion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cfsversion_nodejs" style="color: inherit; text-decoration: inherit;">cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_cidrblock_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cidrblock_nodejs" style="color: inherit; text-decoration: inherit;">cidr<wbr>Block</a>
@@ -3102,6 +3697,22 @@ The following state arguments are supported:
     </dt>
     <dd>Mount root-directory.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_kmskeyid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_kmskeyid_nodejs" style="color: inherit; text-decoration: inherit;">kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_metatype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_metatype_nodejs" style="color: inherit; text-decoration: inherit;">meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_mountip_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_mountip_nodejs" style="color: inherit; text-decoration: inherit;">mount<wbr>Ip</a>
 </span>
@@ -3133,6 +3744,14 @@ The following state arguments are supported:
         <span class="property-type">string</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_scenario_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_scenario_nodejs" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_storagetype_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
@@ -3202,7 +3821,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_cfs_version_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cfs_version_python" style="color: inherit; text-decoration: inherit;">cfs_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_cidr_block_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cidr_block_python" style="color: inherit; text-decoration: inherit;">cidr_<wbr>block</a>
@@ -3236,6 +3863,22 @@ The following state arguments are supported:
     </dt>
     <dd>Mount root-directory.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_kms_key_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_kms_key_id_python" style="color: inherit; text-decoration: inherit;">kms_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_meta_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_meta_type_python" style="color: inherit; text-decoration: inherit;">meta_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_mount_ip_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_mount_ip_python" style="color: inherit; text-decoration: inherit;">mount_<wbr>ip</a>
 </span>
@@ -3267,6 +3910,14 @@ The following state arguments are supported:
         <span class="property-type">str</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_scenario_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_scenario_python" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_storage_type_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
@@ -3336,7 +3987,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional"
+    <dd>CCN instance ID (required if the network type is CCN).</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_cfsversion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cfsversion_yaml" style="color: inherit; text-decoration: inherit;">cfs<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>File system version. Valid values: v1.5: Creates a General Purpose Standard or General Purpose Performance file system.; v3.1: Creates a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system. This parameter is required if you want to create an enhanced file system.; v4.0: Creates a Turbo Standard, Turbo Performance, or Throughput file system. This parameter is optional. To create a General Purpose Standard (Enhanced) or General Purpose Performance (Enhanced) file system, the root account must be added to the allowlist. Contact us if needed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_cidrblock_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cidrblock_yaml" style="color: inherit; text-decoration: inherit;">cidr<wbr>Block</a>
@@ -3370,6 +4029,22 @@ The following state arguments are supported:
     </dt>
     <dd>Mount root-directory.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_kmskeyid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_kmskeyid_yaml" style="color: inherit; text-decoration: inherit;">kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>ID of the KMS key used for encryption. Required only when a general-purpose file system is encrypted. The general-purpose file system encryption is a whitelist feature and is not supported in all regions. To use it, please submit a ticket for application.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_metatype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_metatype_yaml" style="color: inherit; text-decoration: inherit;">meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Metadata type of the Turbo file system. Valid values: basic: Creates standard metadata.; enhanced: Creates enhanced metadata. For details, see Turbo File System Metadata Types.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_mountip_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_mountip_yaml" style="color: inherit; text-decoration: inherit;">mount<wbr>Ip</a>
 </span>
@@ -3401,6 +4076,14 @@ The following state arguments are supported:
         <span class="property-type">String</span>
     </dt>
     <dd>File system protocol. Valid values: <code>NFS</code>, <code>CIFS</code>, <code>TURBO</code>. If this parameter is left empty, <code>NFS</code> is used by default. For the Turbo series, you must set this parameter to <code>TURBO</code>.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_scenario_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_scenario_yaml" style="color: inherit; text-decoration: inherit;">scenario</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Business scenario. Valid values: AgentSandbox: Required when creating AgentCFS.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_storagetype_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
@@ -3450,7 +4133,7 @@ The following state arguments are supported:
 Cloud file system can be imported using the id, e.g.
 
 ```sh
-$ pulumi import tencentcloud:Cfs/fileSystem:FileSystem foo cfs-6hgquxmj
+$ pulumi import tencentcloud:Cfs/fileSystem:FileSystem example cfs-6hgquxmj
 ```
 
 

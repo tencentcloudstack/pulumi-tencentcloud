@@ -17,6 +17,155 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eip
     /// 
     /// ## Example Usage
     /// 
+    /// ### Bind elastic public IP By Instance ID
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "cvm",
+    ///     });
+    /// 
+    ///     var image = Tencentcloud.Images.GetInstance.Invoke(new()
+    ///     {
+    ///         ImageTypes = new[]
+    ///         {
+    ///             "PUBLIC_IMAGE",
+    ///         },
+    ///         ImageNameRegex = "Final",
+    ///     });
+    /// 
+    ///     var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    ///     {
+    ///         Filters = new[]
+    ///         {
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "zone",
+    ///                 Values = new[]
+    ///                 {
+    ///                     zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///                 },
+    ///             },
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "instance-family",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "S5",
+    ///                 },
+    ///             },
+    ///         },
+    ///         CpuCoreCount = 2,
+    ///         ExcludeSoldOut = true,
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "example-vpc",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "example-vpc",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var eip = new Tencentcloud.Eip.Instance("eip", new()
+    ///     {
+    ///         Name = "example-eip",
+    ///         InternetChargeType = "TRAFFIC_POSTPAID_BY_HOUR",
+    ///         Type = "EIP",
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Instance.Instance("example", new()
+    ///     {
+    ///         InstanceName = "example-cvm",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         ImageId = image.Apply(getInstanceResult =&gt; getInstanceResult.Images[0]?.ImageId),
+    ///         InstanceType = instanceTypes.Apply(getTypesResult =&gt; getTypesResult.InstanceTypes[0]?.InstanceType),
+    ///         SystemDiskType = "CLOUD_PREMIUM",
+    ///         DisableSecurityService = true,
+    ///         DisableMonitorService = true,
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///     });
+    /// 
+    ///     var exampleAssociation = new Tencentcloud.Eip.Association("example", new()
+    ///     {
+    ///         EipId = eip.Id,
+    ///         InstanceId = example.Id,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Bind elastic public IP By elastic network card
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "cvm",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "example-vpc",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "example-vpc",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var eni = new Tencentcloud.Eni.Instance("eni", new()
+    ///     {
+    ///         Name = "example-eni",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         Description = "eni desc",
+    ///         Ipv4Count = 1,
+    ///     });
+    /// 
+    ///     var eip = new Tencentcloud.Eip.Instance("eip", new()
+    ///     {
+    ///         Name = "example-eip",
+    ///         InternetChargeType = "TRAFFIC_POSTPAID_BY_HOUR",
+    ///         Type = "EIP",
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Eip.Association("example", new()
+    ///     {
+    ///         EipId = eip.Id,
+    ///         NetworkInterfaceId = eni.Id,
+    ///         PrivateIp = eni.Ipv4Infos.Apply(ipv4Infos =&gt; ipv4Infos[0].Ip),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ### Bind elastic public IP By WAF(SaaS)
     /// 
     /// ```csharp

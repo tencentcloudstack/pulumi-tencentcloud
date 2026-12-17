@@ -13,19 +13,94 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tcr
     public static class GetReplicationInstanceCreateTasks
     {
         /// <summary>
-        /// Use this data source to query detailed information of tcr ReplicationInstanceCreateTasks
+        /// Use this data source to query detailed information of tcr replication instance create tasks
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Tcr.GetReplicationInstanceCreateTasks.Invoke(new()
+        ///     {
+        ///         ReplicationRegistryId = "tcr-dg284imq-5-os5gcu",
+        ///         ReplicationRegionId = 5,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeReplicationInstanceCreateTasks](https://www.tencentcloud.com/document/api/1051/42672)
         /// </summary>
         public static Task<GetReplicationInstanceCreateTasksResult> InvokeAsync(GetReplicationInstanceCreateTasksArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetReplicationInstanceCreateTasksResult>("tencentcloud:Tcr/getReplicationInstanceCreateTasks:getReplicationInstanceCreateTasks", args ?? new GetReplicationInstanceCreateTasksArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of tcr ReplicationInstanceCreateTasks
+        /// Use this data source to query detailed information of tcr replication instance create tasks
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Tcr.GetReplicationInstanceCreateTasks.Invoke(new()
+        ///     {
+        ///         ReplicationRegistryId = "tcr-dg284imq-5-os5gcu",
+        ///         ReplicationRegionId = 5,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeReplicationInstanceCreateTasks](https://www.tencentcloud.com/document/api/1051/42672)
         /// </summary>
         public static Output<GetReplicationInstanceCreateTasksResult> Invoke(GetReplicationInstanceCreateTasksInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetReplicationInstanceCreateTasksResult>("tencentcloud:Tcr/getReplicationInstanceCreateTasks:getReplicationInstanceCreateTasks", args ?? new GetReplicationInstanceCreateTasksInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of tcr ReplicationInstanceCreateTasks
+        /// Use this data source to query detailed information of tcr replication instance create tasks
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Tcr.GetReplicationInstanceCreateTasks.Invoke(new()
+        ///     {
+        ///         ReplicationRegistryId = "tcr-dg284imq-5-os5gcu",
+        ///         ReplicationRegionId = 5,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeReplicationInstanceCreateTasks](https://www.tencentcloud.com/document/api/1051/42672)
         /// </summary>
         public static Output<GetReplicationInstanceCreateTasksResult> Invoke(GetReplicationInstanceCreateTasksInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetReplicationInstanceCreateTasksResult>("tencentcloud:Tcr/getReplicationInstanceCreateTasks:getReplicationInstanceCreateTasks", args ?? new GetReplicationInstanceCreateTasksInvokeArgs(), options.WithDefaults());

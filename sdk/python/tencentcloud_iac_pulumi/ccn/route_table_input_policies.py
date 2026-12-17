@@ -150,7 +150,6 @@ class RouteTableInputPolicies(pulumi.CustomResource):
 
         ```python
         import pulumi
-        import pulumi_tencentcloud as tencentcloud
         import tencentcloud_iac_pulumi as tencentcloud
 
         config = pulumi.Config()
@@ -187,10 +186,10 @@ class RouteTableInputPolicies(pulumi.CustomResource):
             name="tf-example",
             description="desc.")
         # attachment instance
-        attachment = tencentcloud.CcnAttachment("attachment",
+        attachment = tencentcloud.ccn.AttachmentV2("attachment",
             ccn_id=example.id,
             instance_id=vpc.id,
-            instance_type=VPC,
+            instance_type="VPC",
             instance_region=region,
             route_table_id=example_route_table.id)
         # create route table input policy
@@ -247,7 +246,6 @@ class RouteTableInputPolicies(pulumi.CustomResource):
 
         ```python
         import pulumi
-        import pulumi_tencentcloud as tencentcloud
         import tencentcloud_iac_pulumi as tencentcloud
 
         config = pulumi.Config()
@@ -284,10 +282,10 @@ class RouteTableInputPolicies(pulumi.CustomResource):
             name="tf-example",
             description="desc.")
         # attachment instance
-        attachment = tencentcloud.CcnAttachment("attachment",
+        attachment = tencentcloud.ccn.AttachmentV2("attachment",
             ccn_id=example.id,
             instance_id=vpc.id,
-            instance_type=VPC,
+            instance_type="VPC",
             instance_region=region,
             route_table_id=example_route_table.id)
         # create route table input policy

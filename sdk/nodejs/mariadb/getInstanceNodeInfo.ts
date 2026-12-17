@@ -6,6 +6,26 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of mariadb instanceNodeInfo
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const instanceNodeInfo = tencentcloud.mariadb.getInstanceNodeInfo({
+ *     instanceId: "tdsql-9vqvls95",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeInstanceNodeInfo](https://www.tencentcloud.com/document/api/237/40253)
+ */
 export function getInstanceNodeInfo(args: GetInstanceNodeInfoArgs, opts?: pulumi.InvokeOptions): Promise<GetInstanceNodeInfoResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Mariadb/getInstanceNodeInfo:getInstanceNodeInfo", {
@@ -18,7 +38,13 @@ export function getInstanceNodeInfo(args: GetInstanceNodeInfoArgs, opts?: pulumi
  * A collection of arguments for invoking getInstanceNodeInfo.
  */
 export interface GetInstanceNodeInfoArgs {
+    /**
+     * Instance ID, such as tdsql-6ltok4u9.
+     */
     instanceId: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -31,9 +57,32 @@ export interface GetInstanceNodeInfoResult {
      */
     readonly id: string;
     readonly instanceId: string;
+    /**
+     * Node information.
+     */
     readonly nodesInfos: outputs.Mariadb.GetInstanceNodeInfoNodesInfo[];
     readonly resultOutputFile?: string;
 }
+/**
+ * Use this data source to query detailed information of mariadb instanceNodeInfo
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const instanceNodeInfo = tencentcloud.mariadb.getInstanceNodeInfo({
+ *     instanceId: "tdsql-9vqvls95",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeInstanceNodeInfo](https://www.tencentcloud.com/document/api/237/40253)
+ */
 export function getInstanceNodeInfoOutput(args: GetInstanceNodeInfoOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetInstanceNodeInfoResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Mariadb/getInstanceNodeInfo:getInstanceNodeInfo", {
@@ -46,6 +95,12 @@ export function getInstanceNodeInfoOutput(args: GetInstanceNodeInfoOutputArgs, o
  * A collection of arguments for invoking getInstanceNodeInfo.
  */
 export interface GetInstanceNodeInfoOutputArgs {
+    /**
+     * Instance ID, such as tdsql-6ltok4u9.
+     */
     instanceId: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

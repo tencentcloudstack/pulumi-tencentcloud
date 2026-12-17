@@ -40,113 +40,113 @@ class WeDataDataSourceArgs:
                CONNSTR_CVMDB(Self-built instance)
                INSTANCE(Cloud instance)
                
-               ```
+               \\`\\`\\`
                mysql: Self-built instance
                {
-                   "deployType": "CONNSTR_CVMDB",
-                   "url": "jdbc:mysql://1.1.1.1:1111/database",
-                   "username": "root",
-                   "password": "root",
-                   "region": "ap-shanghai",
-                   "vpcId": "vpc-kprq42yo",
-                   "type": "MYSQL"
+               "deployType": "CONNSTR_CVMDB",
+               "url": "jdbc:mysql://1.1.1.1:1111/database",
+               "username": "root",
+               "password": "root",
+               "region": "ap-shanghai",
+               "vpcId": "vpc-kprq42yo",
+               "type": "MYSQL"
                }
                mysql: Cloud instance
                {
-                   "instanceid": "cdb-12uxdo5e",
-                   "db": "db",
-                   "region": "ap-shanghai",
-                   "username": "msyql",
-                   "password": "mysql",
-                   "deployType": "INSTANCE",
-                   "type": "TENCENT_MYSQL"
+               "instanceid": "cdb-12uxdo5e",
+               "db": "db",
+               "region": "ap-shanghai",
+               "username": "msyql",
+               "password": "mysql",
+               "deployType": "INSTANCE",
+               "type": "TENCENT_MYSQL"
                }
-               sql_server: 
+               sql_server:
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-                   "username": "user_1",
-                   "password": "pass_2",
-                   "type": "SQLSERVER"
+               "deployType": "CONNSTR_PUBLICDB",
+               "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+               "username": "user_1",
+               "password": "pass_2",
+               "type": "SQLSERVER"
                }
                redis:
-                   redisType:
-                   -NO_ACCOUT(No account)
-                   -SELF_ACCOUNT(Custom account)
+               redisType:
+               -NO_ACCOUT(No account)
+               -SELF_ACCOUNT(Custom account)
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "username":""
-                   "password": "pass",
-                   "ip": "1.1.1.1",
-                   "port": "6379",
-                   "redisType": "NO_ACCOUT",
-                   "type": "REDIS"
+               "deployType": "CONNSTR_PUBLICDB",
+               "username":""
+               "password": "pass",
+               "ip": "1.1.1.1",
+               "port": "6379",
+               "redisType": "NO_ACCOUT",
+               "type": "REDIS"
                }
-               oracle: 
+               oracle:
                {
-                   "deployType": "CONNSTR_CVMDB",
-                   "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-                   "username": "oracle",
-                   "password": "pass",
-                   "region": "ap-shanghai",
-                   "vpcId": "vpc-kprq42yo",
-                   "type": "ORACLE"
+               "deployType": "CONNSTR_CVMDB",
+               "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+               "username": "oracle",
+               "password": "pass",
+               "region": "ap-shanghai",
+               "vpcId": "vpc-kprq42yo",
+               "type": "ORACLE"
                }
                mongodb:
-                   advanceParams(Custom parameters, will be appended to the URL)
+               advanceParams(Custom parameters, will be appended to the URL)
                {
-                   "advanceParams": [
-                       {
-                           "key": "authSource",
-                           "value": "auth"
-                       }
-                   ],
-                   "db": "admin",
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "username": "user",
-                   "password": "pass",
-                   "type": "MONGODB",
-                   "host": "1.1.1.1:9200"
+               "advanceParams": [
+               {
+               "key": "authSource",
+               "value": "auth"
+               }
+               ],
+               "db": "admin",
+               "deployType": "CONNSTR_PUBLICDB",
+               "username": "user",
+               "password": "pass",
+               "type": "MONGODB",
+               "host": "1.1.1.1:9200"
                }
                postgresql:
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "url": "jdbc:postgresql://1.1.1.1:1921/database",
-                   "username": "user",
-                   "password": "pass",
-                   "type": "POSTGRE"
+               "deployType": "CONNSTR_PUBLICDB",
+               "url": "jdbc:postgresql://1.1.1.1:1921/database",
+               "username": "user",
+               "password": "pass",
+               "type": "POSTGRE"
                }
                kafka:
-                   authType:
-                       - sasl
-                       - jaas
-                       - sasl_plaintext
-                       - sasl_ssl
-                       - GSSAPI
-                   ssl:
-                       -PLAIN
-                       -GSSAPI
-               {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "host": "1.1.1.1:9092",
-                   "ssl": "GSSAPI",
-                   "authType": "sasl",
-                   "type": "KAFKA",
-                   "principal": "aaaa",
-                   "serviceName": "kafka"
-               }
+               authType:
+               - sasl
+               - jaas
+               - sasl_plaintext
+               - sasl_ssl
+               - GSSAPI
+                 ssl:
+                 -PLAIN
+                 -GSSAPI
+                 {
+                 "deployType": "CONNSTR_PUBLICDB",
+                 "host": "1.1.1.1:9092",
+                 "ssl": "GSSAPI",
+                 "authType": "sasl",
+                 "type": "KAFKA",
+                 "principal": "aaaa",
+                 "serviceName": "kafka"
+                 }
                
                cos:
                {
-                   "region": "ap-shanghai",
-                   "deployType": "INSTANCE",
-                   "secretId": "aaaaa",
-                   "secretKey": "sssssss",
-                   "bucket": "aaa",
-                   "type": "COS"
+               "region": "ap-shanghai",
+               "deployType": "INSTANCE",
+               "secretId": "aaaaa",
+               "secretKey": "sssssss",
+               "bucket": "aaa",
+               "type": "COS"
                }
                
-               ```.``````
+               \\`\\`\\`.
         :param pulumi.Input[_builtins.str] project_id: Data source project ID.
         :param pulumi.Input[_builtins.str] type: Data source type: enumeration values.
                
@@ -240,113 +240,113 @@ class WeDataDataSourceArgs:
         CONNSTR_CVMDB(Self-built instance)
         INSTANCE(Cloud instance)
 
-        ```
+        \\`\\`\\`
         mysql: Self-built instance
         {
-            "deployType": "CONNSTR_CVMDB",
-            "url": "jdbc:mysql://1.1.1.1:1111/database",
-            "username": "root",
-            "password": "root",
-            "region": "ap-shanghai",
-            "vpcId": "vpc-kprq42yo",
-            "type": "MYSQL"
+        "deployType": "CONNSTR_CVMDB",
+        "url": "jdbc:mysql://1.1.1.1:1111/database",
+        "username": "root",
+        "password": "root",
+        "region": "ap-shanghai",
+        "vpcId": "vpc-kprq42yo",
+        "type": "MYSQL"
         }
         mysql: Cloud instance
         {
-            "instanceid": "cdb-12uxdo5e",
-            "db": "db",
-            "region": "ap-shanghai",
-            "username": "msyql",
-            "password": "mysql",
-            "deployType": "INSTANCE",
-            "type": "TENCENT_MYSQL"
+        "instanceid": "cdb-12uxdo5e",
+        "db": "db",
+        "region": "ap-shanghai",
+        "username": "msyql",
+        "password": "mysql",
+        "deployType": "INSTANCE",
+        "type": "TENCENT_MYSQL"
         }
-        sql_server: 
+        sql_server:
         {
-            "deployType": "CONNSTR_PUBLICDB",
-            "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-            "username": "user_1",
-            "password": "pass_2",
-            "type": "SQLSERVER"
+        "deployType": "CONNSTR_PUBLICDB",
+        "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+        "username": "user_1",
+        "password": "pass_2",
+        "type": "SQLSERVER"
         }
         redis:
-            redisType:
-            -NO_ACCOUT(No account)
-            -SELF_ACCOUNT(Custom account)
+        redisType:
+        -NO_ACCOUT(No account)
+        -SELF_ACCOUNT(Custom account)
         {
-            "deployType": "CONNSTR_PUBLICDB",
-            "username":""
-            "password": "pass",
-            "ip": "1.1.1.1",
-            "port": "6379",
-            "redisType": "NO_ACCOUT",
-            "type": "REDIS"
+        "deployType": "CONNSTR_PUBLICDB",
+        "username":""
+        "password": "pass",
+        "ip": "1.1.1.1",
+        "port": "6379",
+        "redisType": "NO_ACCOUT",
+        "type": "REDIS"
         }
-        oracle: 
+        oracle:
         {
-            "deployType": "CONNSTR_CVMDB",
-            "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-            "username": "oracle",
-            "password": "pass",
-            "region": "ap-shanghai",
-            "vpcId": "vpc-kprq42yo",
-            "type": "ORACLE"
+        "deployType": "CONNSTR_CVMDB",
+        "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+        "username": "oracle",
+        "password": "pass",
+        "region": "ap-shanghai",
+        "vpcId": "vpc-kprq42yo",
+        "type": "ORACLE"
         }
         mongodb:
-            advanceParams(Custom parameters, will be appended to the URL)
+        advanceParams(Custom parameters, will be appended to the URL)
         {
-            "advanceParams": [
-                {
-                    "key": "authSource",
-                    "value": "auth"
-                }
-            ],
-            "db": "admin",
-            "deployType": "CONNSTR_PUBLICDB",
-            "username": "user",
-            "password": "pass",
-            "type": "MONGODB",
-            "host": "1.1.1.1:9200"
+        "advanceParams": [
+        {
+        "key": "authSource",
+        "value": "auth"
+        }
+        ],
+        "db": "admin",
+        "deployType": "CONNSTR_PUBLICDB",
+        "username": "user",
+        "password": "pass",
+        "type": "MONGODB",
+        "host": "1.1.1.1:9200"
         }
         postgresql:
         {
-            "deployType": "CONNSTR_PUBLICDB",
-            "url": "jdbc:postgresql://1.1.1.1:1921/database",
-            "username": "user",
-            "password": "pass",
-            "type": "POSTGRE"
+        "deployType": "CONNSTR_PUBLICDB",
+        "url": "jdbc:postgresql://1.1.1.1:1921/database",
+        "username": "user",
+        "password": "pass",
+        "type": "POSTGRE"
         }
         kafka:
-            authType:
-                - sasl
-                - jaas
-                - sasl_plaintext
-                - sasl_ssl
-                - GSSAPI
-            ssl:
-                -PLAIN
-                -GSSAPI
-        {
-            "deployType": "CONNSTR_PUBLICDB",
-            "host": "1.1.1.1:9092",
-            "ssl": "GSSAPI",
-            "authType": "sasl",
-            "type": "KAFKA",
-            "principal": "aaaa",
-            "serviceName": "kafka"
-        }
+        authType:
+        - sasl
+        - jaas
+        - sasl_plaintext
+        - sasl_ssl
+        - GSSAPI
+          ssl:
+          -PLAIN
+          -GSSAPI
+          {
+          "deployType": "CONNSTR_PUBLICDB",
+          "host": "1.1.1.1:9092",
+          "ssl": "GSSAPI",
+          "authType": "sasl",
+          "type": "KAFKA",
+          "principal": "aaaa",
+          "serviceName": "kafka"
+          }
 
         cos:
         {
-            "region": "ap-shanghai",
-            "deployType": "INSTANCE",
-            "secretId": "aaaaa",
-            "secretKey": "sssssss",
-            "bucket": "aaa",
-            "type": "COS"
+        "region": "ap-shanghai",
+        "deployType": "INSTANCE",
+        "secretId": "aaaaa",
+        "secretKey": "sssssss",
+        "bucket": "aaa",
+        "type": "COS"
         }
 
-        ```.``````
+        \\`\\`\\`.
         """
         return pulumi.get(self, "prod_con_properties")
 
@@ -537,113 +537,113 @@ class _WeDataDataSourceState:
                CONNSTR_CVMDB(Self-built instance)
                INSTANCE(Cloud instance)
                
-               ```
+               \\`\\`\\`
                mysql: Self-built instance
                {
-                   "deployType": "CONNSTR_CVMDB",
-                   "url": "jdbc:mysql://1.1.1.1:1111/database",
-                   "username": "root",
-                   "password": "root",
-                   "region": "ap-shanghai",
-                   "vpcId": "vpc-kprq42yo",
-                   "type": "MYSQL"
+               "deployType": "CONNSTR_CVMDB",
+               "url": "jdbc:mysql://1.1.1.1:1111/database",
+               "username": "root",
+               "password": "root",
+               "region": "ap-shanghai",
+               "vpcId": "vpc-kprq42yo",
+               "type": "MYSQL"
                }
                mysql: Cloud instance
                {
-                   "instanceid": "cdb-12uxdo5e",
-                   "db": "db",
-                   "region": "ap-shanghai",
-                   "username": "msyql",
-                   "password": "mysql",
-                   "deployType": "INSTANCE",
-                   "type": "TENCENT_MYSQL"
+               "instanceid": "cdb-12uxdo5e",
+               "db": "db",
+               "region": "ap-shanghai",
+               "username": "msyql",
+               "password": "mysql",
+               "deployType": "INSTANCE",
+               "type": "TENCENT_MYSQL"
                }
-               sql_server: 
+               sql_server:
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-                   "username": "user_1",
-                   "password": "pass_2",
-                   "type": "SQLSERVER"
+               "deployType": "CONNSTR_PUBLICDB",
+               "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+               "username": "user_1",
+               "password": "pass_2",
+               "type": "SQLSERVER"
                }
                redis:
-                   redisType:
-                   -NO_ACCOUT(No account)
-                   -SELF_ACCOUNT(Custom account)
+               redisType:
+               -NO_ACCOUT(No account)
+               -SELF_ACCOUNT(Custom account)
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "username":""
-                   "password": "pass",
-                   "ip": "1.1.1.1",
-                   "port": "6379",
-                   "redisType": "NO_ACCOUT",
-                   "type": "REDIS"
+               "deployType": "CONNSTR_PUBLICDB",
+               "username":""
+               "password": "pass",
+               "ip": "1.1.1.1",
+               "port": "6379",
+               "redisType": "NO_ACCOUT",
+               "type": "REDIS"
                }
-               oracle: 
+               oracle:
                {
-                   "deployType": "CONNSTR_CVMDB",
-                   "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-                   "username": "oracle",
-                   "password": "pass",
-                   "region": "ap-shanghai",
-                   "vpcId": "vpc-kprq42yo",
-                   "type": "ORACLE"
+               "deployType": "CONNSTR_CVMDB",
+               "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+               "username": "oracle",
+               "password": "pass",
+               "region": "ap-shanghai",
+               "vpcId": "vpc-kprq42yo",
+               "type": "ORACLE"
                }
                mongodb:
-                   advanceParams(Custom parameters, will be appended to the URL)
+               advanceParams(Custom parameters, will be appended to the URL)
                {
-                   "advanceParams": [
-                       {
-                           "key": "authSource",
-                           "value": "auth"
-                       }
-                   ],
-                   "db": "admin",
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "username": "user",
-                   "password": "pass",
-                   "type": "MONGODB",
-                   "host": "1.1.1.1:9200"
+               "advanceParams": [
+               {
+               "key": "authSource",
+               "value": "auth"
+               }
+               ],
+               "db": "admin",
+               "deployType": "CONNSTR_PUBLICDB",
+               "username": "user",
+               "password": "pass",
+               "type": "MONGODB",
+               "host": "1.1.1.1:9200"
                }
                postgresql:
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "url": "jdbc:postgresql://1.1.1.1:1921/database",
-                   "username": "user",
-                   "password": "pass",
-                   "type": "POSTGRE"
+               "deployType": "CONNSTR_PUBLICDB",
+               "url": "jdbc:postgresql://1.1.1.1:1921/database",
+               "username": "user",
+               "password": "pass",
+               "type": "POSTGRE"
                }
                kafka:
-                   authType:
-                       - sasl
-                       - jaas
-                       - sasl_plaintext
-                       - sasl_ssl
-                       - GSSAPI
-                   ssl:
-                       -PLAIN
-                       -GSSAPI
-               {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "host": "1.1.1.1:9092",
-                   "ssl": "GSSAPI",
-                   "authType": "sasl",
-                   "type": "KAFKA",
-                   "principal": "aaaa",
-                   "serviceName": "kafka"
-               }
+               authType:
+               - sasl
+               - jaas
+               - sasl_plaintext
+               - sasl_ssl
+               - GSSAPI
+                 ssl:
+                 -PLAIN
+                 -GSSAPI
+                 {
+                 "deployType": "CONNSTR_PUBLICDB",
+                 "host": "1.1.1.1:9092",
+                 "ssl": "GSSAPI",
+                 "authType": "sasl",
+                 "type": "KAFKA",
+                 "principal": "aaaa",
+                 "serviceName": "kafka"
+                 }
                
                cos:
                {
-                   "region": "ap-shanghai",
-                   "deployType": "INSTANCE",
-                   "secretId": "aaaaa",
-                   "secretKey": "sssssss",
-                   "bucket": "aaa",
-                   "type": "COS"
+               "region": "ap-shanghai",
+               "deployType": "INSTANCE",
+               "secretId": "aaaaa",
+               "secretKey": "sssssss",
+               "bucket": "aaa",
+               "type": "COS"
                }
                
-               ```.``````
+               \\`\\`\\`.
         :param pulumi.Input['WeDataDataSourceProdFileUploadArgs'] prod_file_upload: Production environment data source file upload.
         :param pulumi.Input[_builtins.str] project_id: Data source project ID.
         :param pulumi.Input[_builtins.str] type: Data source type: enumeration values.
@@ -809,113 +809,113 @@ class _WeDataDataSourceState:
         CONNSTR_CVMDB(Self-built instance)
         INSTANCE(Cloud instance)
 
-        ```
+        \\`\\`\\`
         mysql: Self-built instance
         {
-            "deployType": "CONNSTR_CVMDB",
-            "url": "jdbc:mysql://1.1.1.1:1111/database",
-            "username": "root",
-            "password": "root",
-            "region": "ap-shanghai",
-            "vpcId": "vpc-kprq42yo",
-            "type": "MYSQL"
+        "deployType": "CONNSTR_CVMDB",
+        "url": "jdbc:mysql://1.1.1.1:1111/database",
+        "username": "root",
+        "password": "root",
+        "region": "ap-shanghai",
+        "vpcId": "vpc-kprq42yo",
+        "type": "MYSQL"
         }
         mysql: Cloud instance
         {
-            "instanceid": "cdb-12uxdo5e",
-            "db": "db",
-            "region": "ap-shanghai",
-            "username": "msyql",
-            "password": "mysql",
-            "deployType": "INSTANCE",
-            "type": "TENCENT_MYSQL"
+        "instanceid": "cdb-12uxdo5e",
+        "db": "db",
+        "region": "ap-shanghai",
+        "username": "msyql",
+        "password": "mysql",
+        "deployType": "INSTANCE",
+        "type": "TENCENT_MYSQL"
         }
-        sql_server: 
+        sql_server:
         {
-            "deployType": "CONNSTR_PUBLICDB",
-            "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-            "username": "user_1",
-            "password": "pass_2",
-            "type": "SQLSERVER"
+        "deployType": "CONNSTR_PUBLICDB",
+        "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+        "username": "user_1",
+        "password": "pass_2",
+        "type": "SQLSERVER"
         }
         redis:
-            redisType:
-            -NO_ACCOUT(No account)
-            -SELF_ACCOUNT(Custom account)
+        redisType:
+        -NO_ACCOUT(No account)
+        -SELF_ACCOUNT(Custom account)
         {
-            "deployType": "CONNSTR_PUBLICDB",
-            "username":""
-            "password": "pass",
-            "ip": "1.1.1.1",
-            "port": "6379",
-            "redisType": "NO_ACCOUT",
-            "type": "REDIS"
+        "deployType": "CONNSTR_PUBLICDB",
+        "username":""
+        "password": "pass",
+        "ip": "1.1.1.1",
+        "port": "6379",
+        "redisType": "NO_ACCOUT",
+        "type": "REDIS"
         }
-        oracle: 
+        oracle:
         {
-            "deployType": "CONNSTR_CVMDB",
-            "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-            "username": "oracle",
-            "password": "pass",
-            "region": "ap-shanghai",
-            "vpcId": "vpc-kprq42yo",
-            "type": "ORACLE"
+        "deployType": "CONNSTR_CVMDB",
+        "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+        "username": "oracle",
+        "password": "pass",
+        "region": "ap-shanghai",
+        "vpcId": "vpc-kprq42yo",
+        "type": "ORACLE"
         }
         mongodb:
-            advanceParams(Custom parameters, will be appended to the URL)
+        advanceParams(Custom parameters, will be appended to the URL)
         {
-            "advanceParams": [
-                {
-                    "key": "authSource",
-                    "value": "auth"
-                }
-            ],
-            "db": "admin",
-            "deployType": "CONNSTR_PUBLICDB",
-            "username": "user",
-            "password": "pass",
-            "type": "MONGODB",
-            "host": "1.1.1.1:9200"
+        "advanceParams": [
+        {
+        "key": "authSource",
+        "value": "auth"
+        }
+        ],
+        "db": "admin",
+        "deployType": "CONNSTR_PUBLICDB",
+        "username": "user",
+        "password": "pass",
+        "type": "MONGODB",
+        "host": "1.1.1.1:9200"
         }
         postgresql:
         {
-            "deployType": "CONNSTR_PUBLICDB",
-            "url": "jdbc:postgresql://1.1.1.1:1921/database",
-            "username": "user",
-            "password": "pass",
-            "type": "POSTGRE"
+        "deployType": "CONNSTR_PUBLICDB",
+        "url": "jdbc:postgresql://1.1.1.1:1921/database",
+        "username": "user",
+        "password": "pass",
+        "type": "POSTGRE"
         }
         kafka:
-            authType:
-                - sasl
-                - jaas
-                - sasl_plaintext
-                - sasl_ssl
-                - GSSAPI
-            ssl:
-                -PLAIN
-                -GSSAPI
-        {
-            "deployType": "CONNSTR_PUBLICDB",
-            "host": "1.1.1.1:9092",
-            "ssl": "GSSAPI",
-            "authType": "sasl",
-            "type": "KAFKA",
-            "principal": "aaaa",
-            "serviceName": "kafka"
-        }
+        authType:
+        - sasl
+        - jaas
+        - sasl_plaintext
+        - sasl_ssl
+        - GSSAPI
+          ssl:
+          -PLAIN
+          -GSSAPI
+          {
+          "deployType": "CONNSTR_PUBLICDB",
+          "host": "1.1.1.1:9092",
+          "ssl": "GSSAPI",
+          "authType": "sasl",
+          "type": "KAFKA",
+          "principal": "aaaa",
+          "serviceName": "kafka"
+          }
 
         cos:
         {
-            "region": "ap-shanghai",
-            "deployType": "INSTANCE",
-            "secretId": "aaaaa",
-            "secretKey": "sssssss",
-            "bucket": "aaa",
-            "type": "COS"
+        "region": "ap-shanghai",
+        "deployType": "INSTANCE",
+        "secretId": "aaaaa",
+        "secretKey": "sssssss",
+        "bucket": "aaa",
+        "type": "COS"
         }
 
-        ```.``````
+        \\`\\`\\`.
         """
         return pulumi.get(self, "prod_con_properties")
 
@@ -1034,7 +1034,38 @@ class WeDataDataSource(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a WeDataDataSource resource with the given unique name, props, and options.
+        Provides a resource to create a WeData data source
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.wedata.WeDataDataSource("example",
+            project_id="2983848457986924544",
+            name="tf_example",
+            type="MYSQL",
+            prod_con_properties=json.dumps({
+                "deployType": "CONNSTR_PUBLICDB",
+                "url": "jdbc:mysql://1.1.1.1:1111/database",
+                "username": "root",
+                "password": "root",
+            }),
+            display_name="display_name",
+            description="description")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateDataSource](https://www.tencentcloud.com/document/api/1174/61095)
+        * Read: [GetDataSource](https://www.tencentcloud.com/document/api/1174/77870)
+        * Update: [UpdateDataSource](https://www.tencentcloud.com/document/api/1174/77860)
+        * Delete: [DeleteDataSource](https://www.tencentcloud.com/document/api/1174/77874)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -1050,113 +1081,113 @@ class WeDataDataSource(pulumi.CustomResource):
                CONNSTR_CVMDB(Self-built instance)
                INSTANCE(Cloud instance)
                
-               ```
+               \\`\\`\\`
                mysql: Self-built instance
                {
-                   "deployType": "CONNSTR_CVMDB",
-                   "url": "jdbc:mysql://1.1.1.1:1111/database",
-                   "username": "root",
-                   "password": "root",
-                   "region": "ap-shanghai",
-                   "vpcId": "vpc-kprq42yo",
-                   "type": "MYSQL"
+               "deployType": "CONNSTR_CVMDB",
+               "url": "jdbc:mysql://1.1.1.1:1111/database",
+               "username": "root",
+               "password": "root",
+               "region": "ap-shanghai",
+               "vpcId": "vpc-kprq42yo",
+               "type": "MYSQL"
                }
                mysql: Cloud instance
                {
-                   "instanceid": "cdb-12uxdo5e",
-                   "db": "db",
-                   "region": "ap-shanghai",
-                   "username": "msyql",
-                   "password": "mysql",
-                   "deployType": "INSTANCE",
-                   "type": "TENCENT_MYSQL"
+               "instanceid": "cdb-12uxdo5e",
+               "db": "db",
+               "region": "ap-shanghai",
+               "username": "msyql",
+               "password": "mysql",
+               "deployType": "INSTANCE",
+               "type": "TENCENT_MYSQL"
                }
-               sql_server: 
+               sql_server:
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-                   "username": "user_1",
-                   "password": "pass_2",
-                   "type": "SQLSERVER"
+               "deployType": "CONNSTR_PUBLICDB",
+               "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+               "username": "user_1",
+               "password": "pass_2",
+               "type": "SQLSERVER"
                }
                redis:
-                   redisType:
-                   -NO_ACCOUT(No account)
-                   -SELF_ACCOUNT(Custom account)
+               redisType:
+               -NO_ACCOUT(No account)
+               -SELF_ACCOUNT(Custom account)
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "username":""
-                   "password": "pass",
-                   "ip": "1.1.1.1",
-                   "port": "6379",
-                   "redisType": "NO_ACCOUT",
-                   "type": "REDIS"
+               "deployType": "CONNSTR_PUBLICDB",
+               "username":""
+               "password": "pass",
+               "ip": "1.1.1.1",
+               "port": "6379",
+               "redisType": "NO_ACCOUT",
+               "type": "REDIS"
                }
-               oracle: 
+               oracle:
                {
-                   "deployType": "CONNSTR_CVMDB",
-                   "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-                   "username": "oracle",
-                   "password": "pass",
-                   "region": "ap-shanghai",
-                   "vpcId": "vpc-kprq42yo",
-                   "type": "ORACLE"
+               "deployType": "CONNSTR_CVMDB",
+               "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+               "username": "oracle",
+               "password": "pass",
+               "region": "ap-shanghai",
+               "vpcId": "vpc-kprq42yo",
+               "type": "ORACLE"
                }
                mongodb:
-                   advanceParams(Custom parameters, will be appended to the URL)
+               advanceParams(Custom parameters, will be appended to the URL)
                {
-                   "advanceParams": [
-                       {
-                           "key": "authSource",
-                           "value": "auth"
-                       }
-                   ],
-                   "db": "admin",
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "username": "user",
-                   "password": "pass",
-                   "type": "MONGODB",
-                   "host": "1.1.1.1:9200"
+               "advanceParams": [
+               {
+               "key": "authSource",
+               "value": "auth"
+               }
+               ],
+               "db": "admin",
+               "deployType": "CONNSTR_PUBLICDB",
+               "username": "user",
+               "password": "pass",
+               "type": "MONGODB",
+               "host": "1.1.1.1:9200"
                }
                postgresql:
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "url": "jdbc:postgresql://1.1.1.1:1921/database",
-                   "username": "user",
-                   "password": "pass",
-                   "type": "POSTGRE"
+               "deployType": "CONNSTR_PUBLICDB",
+               "url": "jdbc:postgresql://1.1.1.1:1921/database",
+               "username": "user",
+               "password": "pass",
+               "type": "POSTGRE"
                }
                kafka:
-                   authType:
-                       - sasl
-                       - jaas
-                       - sasl_plaintext
-                       - sasl_ssl
-                       - GSSAPI
-                   ssl:
-                       -PLAIN
-                       -GSSAPI
-               {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "host": "1.1.1.1:9092",
-                   "ssl": "GSSAPI",
-                   "authType": "sasl",
-                   "type": "KAFKA",
-                   "principal": "aaaa",
-                   "serviceName": "kafka"
-               }
+               authType:
+               - sasl
+               - jaas
+               - sasl_plaintext
+               - sasl_ssl
+               - GSSAPI
+                 ssl:
+                 -PLAIN
+                 -GSSAPI
+                 {
+                 "deployType": "CONNSTR_PUBLICDB",
+                 "host": "1.1.1.1:9092",
+                 "ssl": "GSSAPI",
+                 "authType": "sasl",
+                 "type": "KAFKA",
+                 "principal": "aaaa",
+                 "serviceName": "kafka"
+                 }
                
                cos:
                {
-                   "region": "ap-shanghai",
-                   "deployType": "INSTANCE",
-                   "secretId": "aaaaa",
-                   "secretKey": "sssssss",
-                   "bucket": "aaa",
-                   "type": "COS"
+               "region": "ap-shanghai",
+               "deployType": "INSTANCE",
+               "secretId": "aaaaa",
+               "secretKey": "sssssss",
+               "bucket": "aaa",
+               "type": "COS"
                }
                
-               ```.``````
+               \\`\\`\\`.
         :param pulumi.Input[Union['WeDataDataSourceProdFileUploadArgs', 'WeDataDataSourceProdFileUploadArgsDict']] prod_file_upload: Production environment data source file upload.
         :param pulumi.Input[_builtins.str] project_id: Data source project ID.
         :param pulumi.Input[_builtins.str] type: Data source type: enumeration values.
@@ -1225,7 +1256,38 @@ class WeDataDataSource(pulumi.CustomResource):
                  args: WeDataDataSourceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a WeDataDataSource resource with the given unique name, props, and options.
+        Provides a resource to create a WeData data source
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import json
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.wedata.WeDataDataSource("example",
+            project_id="2983848457986924544",
+            name="tf_example",
+            type="MYSQL",
+            prod_con_properties=json.dumps({
+                "deployType": "CONNSTR_PUBLICDB",
+                "url": "jdbc:mysql://1.1.1.1:1111/database",
+                "username": "root",
+                "password": "root",
+            }),
+            display_name="display_name",
+            description="description")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateDataSource](https://www.tencentcloud.com/document/api/1174/61095)
+        * Read: [GetDataSource](https://www.tencentcloud.com/document/api/1174/77870)
+        * Update: [UpdateDataSource](https://www.tencentcloud.com/document/api/1174/77860)
+        * Delete: [DeleteDataSource](https://www.tencentcloud.com/document/api/1174/77874)
+
 
         :param str resource_name: The name of the resource.
         :param WeDataDataSourceArgs args: The arguments to use to populate this resource's properties.
@@ -1316,113 +1378,113 @@ class WeDataDataSource(pulumi.CustomResource):
                CONNSTR_CVMDB(Self-built instance)
                INSTANCE(Cloud instance)
                
-               ```
+               \\`\\`\\`
                mysql: Self-built instance
                {
-                   "deployType": "CONNSTR_CVMDB",
-                   "url": "jdbc:mysql://1.1.1.1:1111/database",
-                   "username": "root",
-                   "password": "root",
-                   "region": "ap-shanghai",
-                   "vpcId": "vpc-kprq42yo",
-                   "type": "MYSQL"
+               "deployType": "CONNSTR_CVMDB",
+               "url": "jdbc:mysql://1.1.1.1:1111/database",
+               "username": "root",
+               "password": "root",
+               "region": "ap-shanghai",
+               "vpcId": "vpc-kprq42yo",
+               "type": "MYSQL"
                }
                mysql: Cloud instance
                {
-                   "instanceid": "cdb-12uxdo5e",
-                   "db": "db",
-                   "region": "ap-shanghai",
-                   "username": "msyql",
-                   "password": "mysql",
-                   "deployType": "INSTANCE",
-                   "type": "TENCENT_MYSQL"
+               "instanceid": "cdb-12uxdo5e",
+               "db": "db",
+               "region": "ap-shanghai",
+               "username": "msyql",
+               "password": "mysql",
+               "deployType": "INSTANCE",
+               "type": "TENCENT_MYSQL"
                }
-               sql_server: 
+               sql_server:
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-                   "username": "user_1",
-                   "password": "pass_2",
-                   "type": "SQLSERVER"
+               "deployType": "CONNSTR_PUBLICDB",
+               "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+               "username": "user_1",
+               "password": "pass_2",
+               "type": "SQLSERVER"
                }
                redis:
-                   redisType:
-                   -NO_ACCOUT(No account)
-                   -SELF_ACCOUNT(Custom account)
+               redisType:
+               -NO_ACCOUT(No account)
+               -SELF_ACCOUNT(Custom account)
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "username":""
-                   "password": "pass",
-                   "ip": "1.1.1.1",
-                   "port": "6379",
-                   "redisType": "NO_ACCOUT",
-                   "type": "REDIS"
+               "deployType": "CONNSTR_PUBLICDB",
+               "username":""
+               "password": "pass",
+               "ip": "1.1.1.1",
+               "port": "6379",
+               "redisType": "NO_ACCOUT",
+               "type": "REDIS"
                }
-               oracle: 
+               oracle:
                {
-                   "deployType": "CONNSTR_CVMDB",
-                   "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-                   "username": "oracle",
-                   "password": "pass",
-                   "region": "ap-shanghai",
-                   "vpcId": "vpc-kprq42yo",
-                   "type": "ORACLE"
+               "deployType": "CONNSTR_CVMDB",
+               "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+               "username": "oracle",
+               "password": "pass",
+               "region": "ap-shanghai",
+               "vpcId": "vpc-kprq42yo",
+               "type": "ORACLE"
                }
                mongodb:
-                   advanceParams(Custom parameters, will be appended to the URL)
+               advanceParams(Custom parameters, will be appended to the URL)
                {
-                   "advanceParams": [
-                       {
-                           "key": "authSource",
-                           "value": "auth"
-                       }
-                   ],
-                   "db": "admin",
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "username": "user",
-                   "password": "pass",
-                   "type": "MONGODB",
-                   "host": "1.1.1.1:9200"
+               "advanceParams": [
+               {
+               "key": "authSource",
+               "value": "auth"
+               }
+               ],
+               "db": "admin",
+               "deployType": "CONNSTR_PUBLICDB",
+               "username": "user",
+               "password": "pass",
+               "type": "MONGODB",
+               "host": "1.1.1.1:9200"
                }
                postgresql:
                {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "url": "jdbc:postgresql://1.1.1.1:1921/database",
-                   "username": "user",
-                   "password": "pass",
-                   "type": "POSTGRE"
+               "deployType": "CONNSTR_PUBLICDB",
+               "url": "jdbc:postgresql://1.1.1.1:1921/database",
+               "username": "user",
+               "password": "pass",
+               "type": "POSTGRE"
                }
                kafka:
-                   authType:
-                       - sasl
-                       - jaas
-                       - sasl_plaintext
-                       - sasl_ssl
-                       - GSSAPI
-                   ssl:
-                       -PLAIN
-                       -GSSAPI
-               {
-                   "deployType": "CONNSTR_PUBLICDB",
-                   "host": "1.1.1.1:9092",
-                   "ssl": "GSSAPI",
-                   "authType": "sasl",
-                   "type": "KAFKA",
-                   "principal": "aaaa",
-                   "serviceName": "kafka"
-               }
+               authType:
+               - sasl
+               - jaas
+               - sasl_plaintext
+               - sasl_ssl
+               - GSSAPI
+                 ssl:
+                 -PLAIN
+                 -GSSAPI
+                 {
+                 "deployType": "CONNSTR_PUBLICDB",
+                 "host": "1.1.1.1:9092",
+                 "ssl": "GSSAPI",
+                 "authType": "sasl",
+                 "type": "KAFKA",
+                 "principal": "aaaa",
+                 "serviceName": "kafka"
+                 }
                
                cos:
                {
-                   "region": "ap-shanghai",
-                   "deployType": "INSTANCE",
-                   "secretId": "aaaaa",
-                   "secretKey": "sssssss",
-                   "bucket": "aaa",
-                   "type": "COS"
+               "region": "ap-shanghai",
+               "deployType": "INSTANCE",
+               "secretId": "aaaaa",
+               "secretKey": "sssssss",
+               "bucket": "aaa",
+               "type": "COS"
                }
                
-               ```.``````
+               \\`\\`\\`.
         :param pulumi.Input[Union['WeDataDataSourceProdFileUploadArgs', 'WeDataDataSourceProdFileUploadArgsDict']] prod_file_upload: Production environment data source file upload.
         :param pulumi.Input[_builtins.str] project_id: Data source project ID.
         :param pulumi.Input[_builtins.str] type: Data source type: enumeration values.
@@ -1559,113 +1621,113 @@ class WeDataDataSource(pulumi.CustomResource):
         CONNSTR_CVMDB(Self-built instance)
         INSTANCE(Cloud instance)
 
-        ```
+        \\`\\`\\`
         mysql: Self-built instance
         {
-            "deployType": "CONNSTR_CVMDB",
-            "url": "jdbc:mysql://1.1.1.1:1111/database",
-            "username": "root",
-            "password": "root",
-            "region": "ap-shanghai",
-            "vpcId": "vpc-kprq42yo",
-            "type": "MYSQL"
+        "deployType": "CONNSTR_CVMDB",
+        "url": "jdbc:mysql://1.1.1.1:1111/database",
+        "username": "root",
+        "password": "root",
+        "region": "ap-shanghai",
+        "vpcId": "vpc-kprq42yo",
+        "type": "MYSQL"
         }
         mysql: Cloud instance
         {
-            "instanceid": "cdb-12uxdo5e",
-            "db": "db",
-            "region": "ap-shanghai",
-            "username": "msyql",
-            "password": "mysql",
-            "deployType": "INSTANCE",
-            "type": "TENCENT_MYSQL"
+        "instanceid": "cdb-12uxdo5e",
+        "db": "db",
+        "region": "ap-shanghai",
+        "username": "msyql",
+        "password": "mysql",
+        "deployType": "INSTANCE",
+        "type": "TENCENT_MYSQL"
         }
-        sql_server: 
+        sql_server:
         {
-            "deployType": "CONNSTR_PUBLICDB",
-            "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
-            "username": "user_1",
-            "password": "pass_2",
-            "type": "SQLSERVER"
+        "deployType": "CONNSTR_PUBLICDB",
+        "url": "jdbc:sqlserver://1.1.1.1:223;DatabaseName=database",
+        "username": "user_1",
+        "password": "pass_2",
+        "type": "SQLSERVER"
         }
         redis:
-            redisType:
-            -NO_ACCOUT(No account)
-            -SELF_ACCOUNT(Custom account)
+        redisType:
+        -NO_ACCOUT(No account)
+        -SELF_ACCOUNT(Custom account)
         {
-            "deployType": "CONNSTR_PUBLICDB",
-            "username":""
-            "password": "pass",
-            "ip": "1.1.1.1",
-            "port": "6379",
-            "redisType": "NO_ACCOUT",
-            "type": "REDIS"
+        "deployType": "CONNSTR_PUBLICDB",
+        "username":""
+        "password": "pass",
+        "ip": "1.1.1.1",
+        "port": "6379",
+        "redisType": "NO_ACCOUT",
+        "type": "REDIS"
         }
-        oracle: 
+        oracle:
         {
-            "deployType": "CONNSTR_CVMDB",
-            "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
-            "username": "oracle",
-            "password": "pass",
-            "region": "ap-shanghai",
-            "vpcId": "vpc-kprq42yo",
-            "type": "ORACLE"
+        "deployType": "CONNSTR_CVMDB",
+        "url": "jdbc:oracle:thin:@1.1.1.1:1521:prod",
+        "username": "oracle",
+        "password": "pass",
+        "region": "ap-shanghai",
+        "vpcId": "vpc-kprq42yo",
+        "type": "ORACLE"
         }
         mongodb:
-            advanceParams(Custom parameters, will be appended to the URL)
+        advanceParams(Custom parameters, will be appended to the URL)
         {
-            "advanceParams": [
-                {
-                    "key": "authSource",
-                    "value": "auth"
-                }
-            ],
-            "db": "admin",
-            "deployType": "CONNSTR_PUBLICDB",
-            "username": "user",
-            "password": "pass",
-            "type": "MONGODB",
-            "host": "1.1.1.1:9200"
+        "advanceParams": [
+        {
+        "key": "authSource",
+        "value": "auth"
+        }
+        ],
+        "db": "admin",
+        "deployType": "CONNSTR_PUBLICDB",
+        "username": "user",
+        "password": "pass",
+        "type": "MONGODB",
+        "host": "1.1.1.1:9200"
         }
         postgresql:
         {
-            "deployType": "CONNSTR_PUBLICDB",
-            "url": "jdbc:postgresql://1.1.1.1:1921/database",
-            "username": "user",
-            "password": "pass",
-            "type": "POSTGRE"
+        "deployType": "CONNSTR_PUBLICDB",
+        "url": "jdbc:postgresql://1.1.1.1:1921/database",
+        "username": "user",
+        "password": "pass",
+        "type": "POSTGRE"
         }
         kafka:
-            authType:
-                - sasl
-                - jaas
-                - sasl_plaintext
-                - sasl_ssl
-                - GSSAPI
-            ssl:
-                -PLAIN
-                -GSSAPI
-        {
-            "deployType": "CONNSTR_PUBLICDB",
-            "host": "1.1.1.1:9092",
-            "ssl": "GSSAPI",
-            "authType": "sasl",
-            "type": "KAFKA",
-            "principal": "aaaa",
-            "serviceName": "kafka"
-        }
+        authType:
+        - sasl
+        - jaas
+        - sasl_plaintext
+        - sasl_ssl
+        - GSSAPI
+          ssl:
+          -PLAIN
+          -GSSAPI
+          {
+          "deployType": "CONNSTR_PUBLICDB",
+          "host": "1.1.1.1:9092",
+          "ssl": "GSSAPI",
+          "authType": "sasl",
+          "type": "KAFKA",
+          "principal": "aaaa",
+          "serviceName": "kafka"
+          }
 
         cos:
         {
-            "region": "ap-shanghai",
-            "deployType": "INSTANCE",
-            "secretId": "aaaaa",
-            "secretKey": "sssssss",
-            "bucket": "aaa",
-            "type": "COS"
+        "region": "ap-shanghai",
+        "deployType": "INSTANCE",
+        "secretId": "aaaaa",
+        "secretKey": "sssssss",
+        "bucket": "aaa",
+        "type": "COS"
         }
 
-        ```.``````
+        \\`\\`\\`.
         """
         return pulumi.get(self, "prod_con_properties")
 

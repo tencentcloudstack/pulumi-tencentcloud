@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### Create a Ckafka delivery task
+ *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as tencentcloud from "@tencentcloud_iac/pulumi";
@@ -39,6 +41,43 @@ import * as utilities from "../utilities";
  *         tagJsonNotTiled: true,
  *         timestampAccuracy: 2,
  *         jsonType: 1,
+ *     },
+ * });
+ * ```
+ *
+ * ### Create a cross-account Ckafka delivery task
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.cls.CkafkaConsumer("example", {
+ *     compression: 2,
+ *     dslFilter: "log_keep(op_str_eq(v(\"type\"), \"kibana_stats\"))",
+ *     externalId: "hello123",
+ *     needContent: true,
+ *     roleArn: "qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka",
+ *     topicId: "0c68cdff-cb95-4deb-876a-46d805a7a1fc",
+ *     advancedConfig: {
+ *         partitionFields: ["test"],
+ *         partitionHashStatus: true,
+ *     },
+ *     ckafka: {
+ *         instanceId: "ckafka-5k7vmdzo",
+ *         topicName: "tf-test",
+ *     },
+ *     content: {
+ *         autoConvertNumber: true,
+ *         enableTag: true,
+ *         jsonType: 0,
+ *         metaFields: [
+ *             "__FILENAME__",
+ *             "__HOSTNAME__",
+ *             "__SOURCE__",
+ *             "__TIMESTAMP__",
+ *         ],
+ *         tagJsonNotTiled: true,
+ *         timestampAccuracy: 2,
  *     },
  * });
  * ```
@@ -89,6 +128,10 @@ export class CkafkaConsumer extends pulumi.CustomResource {
     }
 
     /**
+     * advanced configuration.
+     */
+    declare public readonly advancedConfig: pulumi.Output<outputs.Cls.CkafkaConsumerAdvancedConfig | undefined>;
+    /**
      * ckafka info.
      */
     declare public readonly ckafka: pulumi.Output<outputs.Cls.CkafkaConsumerCkafka | undefined>;
@@ -101,9 +144,21 @@ export class CkafkaConsumer extends pulumi.CustomResource {
      */
     declare public readonly content: pulumi.Output<outputs.Cls.CkafkaConsumerContent | undefined>;
     /**
+     * log pre-filtering - pre-filter the raw data written to ckafka.
+     */
+    declare public readonly dslFilter: pulumi.Output<string | undefined>;
+    /**
+     * external id for cross-account delivery.
+     */
+    declare public readonly externalId: pulumi.Output<string | undefined>;
+    /**
      * whether to deliver the metadata information of the log.
      */
     declare public readonly needContent: pulumi.Output<boolean | undefined>;
+    /**
+     * role access description name for cross-account delivery.
+     */
+    declare public readonly roleArn: pulumi.Output<string | undefined>;
     /**
      * topic id.
      */
@@ -122,20 +177,28 @@ export class CkafkaConsumer extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CkafkaConsumerState | undefined;
+            resourceInputs["advancedConfig"] = state?.advancedConfig;
             resourceInputs["ckafka"] = state?.ckafka;
             resourceInputs["compression"] = state?.compression;
             resourceInputs["content"] = state?.content;
+            resourceInputs["dslFilter"] = state?.dslFilter;
+            resourceInputs["externalId"] = state?.externalId;
             resourceInputs["needContent"] = state?.needContent;
+            resourceInputs["roleArn"] = state?.roleArn;
             resourceInputs["topicId"] = state?.topicId;
         } else {
             const args = argsOrState as CkafkaConsumerArgs | undefined;
             if (args?.topicId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'topicId'");
             }
+            resourceInputs["advancedConfig"] = args?.advancedConfig;
             resourceInputs["ckafka"] = args?.ckafka;
             resourceInputs["compression"] = args?.compression;
             resourceInputs["content"] = args?.content;
+            resourceInputs["dslFilter"] = args?.dslFilter;
+            resourceInputs["externalId"] = args?.externalId;
             resourceInputs["needContent"] = args?.needContent;
+            resourceInputs["roleArn"] = args?.roleArn;
             resourceInputs["topicId"] = args?.topicId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -148,6 +211,10 @@ export class CkafkaConsumer extends pulumi.CustomResource {
  */
 export interface CkafkaConsumerState {
     /**
+     * advanced configuration.
+     */
+    advancedConfig?: pulumi.Input<inputs.Cls.CkafkaConsumerAdvancedConfig | undefined>;
+    /**
      * ckafka info.
      */
     ckafka?: pulumi.Input<inputs.Cls.CkafkaConsumerCkafka | undefined>;
@@ -160,9 +227,21 @@ export interface CkafkaConsumerState {
      */
     content?: pulumi.Input<inputs.Cls.CkafkaConsumerContent | undefined>;
     /**
+     * log pre-filtering - pre-filter the raw data written to ckafka.
+     */
+    dslFilter?: pulumi.Input<string | undefined>;
+    /**
+     * external id for cross-account delivery.
+     */
+    externalId?: pulumi.Input<string | undefined>;
+    /**
      * whether to deliver the metadata information of the log.
      */
     needContent?: pulumi.Input<boolean | undefined>;
+    /**
+     * role access description name for cross-account delivery.
+     */
+    roleArn?: pulumi.Input<string | undefined>;
     /**
      * topic id.
      */
@@ -174,6 +253,10 @@ export interface CkafkaConsumerState {
  */
 export interface CkafkaConsumerArgs {
     /**
+     * advanced configuration.
+     */
+    advancedConfig?: pulumi.Input<inputs.Cls.CkafkaConsumerAdvancedConfig | undefined>;
+    /**
      * ckafka info.
      */
     ckafka?: pulumi.Input<inputs.Cls.CkafkaConsumerCkafka | undefined>;
@@ -186,9 +269,21 @@ export interface CkafkaConsumerArgs {
      */
     content?: pulumi.Input<inputs.Cls.CkafkaConsumerContent | undefined>;
     /**
+     * log pre-filtering - pre-filter the raw data written to ckafka.
+     */
+    dslFilter?: pulumi.Input<string | undefined>;
+    /**
+     * external id for cross-account delivery.
+     */
+    externalId?: pulumi.Input<string | undefined>;
+    /**
      * whether to deliver the metadata information of the log.
      */
     needContent?: pulumi.Input<boolean | undefined>;
+    /**
+     * role access description name for cross-account delivery.
+     */
+    roleArn?: pulumi.Input<string | undefined>;
     /**
      * topic id.
      */

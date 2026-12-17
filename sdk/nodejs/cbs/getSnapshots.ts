@@ -19,6 +19,39 @@ import * as utilities from "../utilities";
  *
  * const snapshots = tencentcloud.cbs.getSnapshots({});
  * ```
+ *
+ * ### Query snapshots by filters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const snapshots = tencentcloud.cbs.getSnapshots({
+ *     snapshotId: "snap-hibh08s3",
+ *     resultOutputFile: "my_snapshots",
+ * });
+ * const snapshots2 = tencentcloud.cbs.getSnapshots({
+ *     snapshotName: "tf-example",
+ * });
+ * const snapshots3 = tencentcloud.cbs.getSnapshots({
+ *     storageId: "disk-12j0fk1w",
+ * });
+ * const snapshots4 = tencentcloud.cbs.getSnapshots({
+ *     storageUsage: "SYSTEM_DISK",
+ * });
+ * const snapshots5 = tencentcloud.cbs.getSnapshots({
+ *     projectId: "0",
+ * });
+ * const snapshots6 = tencentcloud.cbs.getSnapshots({
+ *     availabilityZone: "ap-guangzhou-4",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeSnapshots](https://www.tencentcloud.com/document/api/362/15647)
  */
 export function getSnapshots(args?: GetSnapshotsArgs, opts?: pulumi.InvokeOptions): Promise<GetSnapshotsResult> {
     args = args || {};
@@ -119,6 +152,39 @@ export interface GetSnapshotsResult {
  *
  * const snapshots = tencentcloud.cbs.getSnapshots({});
  * ```
+ *
+ * ### Query snapshots by filters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const snapshots = tencentcloud.cbs.getSnapshots({
+ *     snapshotId: "snap-hibh08s3",
+ *     resultOutputFile: "my_snapshots",
+ * });
+ * const snapshots2 = tencentcloud.cbs.getSnapshots({
+ *     snapshotName: "tf-example",
+ * });
+ * const snapshots3 = tencentcloud.cbs.getSnapshots({
+ *     storageId: "disk-12j0fk1w",
+ * });
+ * const snapshots4 = tencentcloud.cbs.getSnapshots({
+ *     storageUsage: "SYSTEM_DISK",
+ * });
+ * const snapshots5 = tencentcloud.cbs.getSnapshots({
+ *     projectId: "0",
+ * });
+ * const snapshots6 = tencentcloud.cbs.getSnapshots({
+ *     availabilityZone: "ap-guangzhou-4",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeSnapshots](https://www.tencentcloud.com/document/api/362/15647)
  */
 export function getSnapshotsOutput(args?: GetSnapshotsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSnapshotsResult> {
     args = args || {};

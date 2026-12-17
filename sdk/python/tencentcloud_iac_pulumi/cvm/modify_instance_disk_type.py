@@ -143,7 +143,41 @@ class ModifyInstanceDiskType(pulumi.CustomResource):
                  system_disk: pulumi.Input[Optional[Union['ModifyInstanceDiskTypeSystemDiskArgs', 'ModifyInstanceDiskTypeSystemDiskArgsDict']]] = None,
                  __props__=None):
         """
-        Create a ModifyInstanceDiskType resource with the given unique name, props, and options.
+        Provides a resource to create a cvm modify_instance_disk_type
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        modify_instance_disk_type = tencentcloud.cvm.ModifyInstanceDiskType("modify_instance_disk_type",
+            instance_id="ins-r8hr2upy",
+            data_disks=[{
+                "disk_size": 50,
+                "disk_type": "CLOUD_BASIC",
+                "disk_id": "disk-hrsd0u81",
+                "delete_with_instance": True,
+                "snapshot_id": "snap-r9unnd89",
+                "encrypt": False,
+                "kms_key_id": "kms-abcd1234",
+                "throughput_performance": 2,
+                "cdc_id": "cdc-b9pbd3px",
+            }],
+            system_disk={
+                "disk_type": "CLOUD_PREMIUM",
+                "disk_id": "disk-1drr53sd",
+                "disk_size": 50,
+                "cdc_id": "cdc-b9pbd3px",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ModifyInstanceDiskType](https://www.tencentcloud.com/search/?wd=ModifyInstanceDiskType&type=document&lang=en)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -158,7 +192,41 @@ class ModifyInstanceDiskType(pulumi.CustomResource):
                  args: ModifyInstanceDiskTypeArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ModifyInstanceDiskType resource with the given unique name, props, and options.
+        Provides a resource to create a cvm modify_instance_disk_type
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        modify_instance_disk_type = tencentcloud.cvm.ModifyInstanceDiskType("modify_instance_disk_type",
+            instance_id="ins-r8hr2upy",
+            data_disks=[{
+                "disk_size": 50,
+                "disk_type": "CLOUD_BASIC",
+                "disk_id": "disk-hrsd0u81",
+                "delete_with_instance": True,
+                "snapshot_id": "snap-r9unnd89",
+                "encrypt": False,
+                "kms_key_id": "kms-abcd1234",
+                "throughput_performance": 2,
+                "cdc_id": "cdc-b9pbd3px",
+            }],
+            system_disk={
+                "disk_type": "CLOUD_PREMIUM",
+                "disk_id": "disk-1drr53sd",
+                "disk_size": 50,
+                "cdc_id": "cdc-b9pbd3px",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ModifyInstanceDiskType](https://www.tencentcloud.com/search/?wd=ModifyInstanceDiskType&type=document&lang=en)
+
 
         :param str resource_name: The name of the resource.
         :param ModifyInstanceDiskTypeArgs args: The arguments to use to populate this resource's properties.

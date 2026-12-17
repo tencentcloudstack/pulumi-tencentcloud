@@ -9,6 +9,214 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### Create a basic Net Detect
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     vpcId: vpc.id,
+ *     name: "subnet-example",
+ *     cidrBlock: "10.0.0.0/16",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ * });
+ * const example = new tencentcloud.vpc.NetDetect("example", {
+ *     netDetectName: "tf-example",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     detectDestinationIps: [
+ *         "10.0.0.1",
+ *         "10.0.0.2",
+ *     ],
+ * });
+ * ```
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const vpn = new tencentcloud.vpn.Gateway("vpn", {
+ *     name: "tf-example",
+ *     bandwidth: 100,
+ *     zone: zones.zones[0].name,
+ *     type: "SSL",
+ *     vpcId: vpc.id,
+ *     tags: {
+ *         test: "test",
+ *     },
+ * });
+ * const example = new tencentcloud.vpc.NetDetect("example", {
+ *     netDetectName: "tf-example",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     nextHopType: "VPN",
+ *     nextHopDestination: vpn.id,
+ *     detectDestinationIps: [
+ *         "192.16.10.10",
+ *         "172.16.10.22",
+ *     ],
+ * });
+ * ```
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.dc.Gateway("example", {
+ *     name: "ci-cdg-vpc-test",
+ *     networkInstanceId: vpc.id,
+ *     networkType: "VPC",
+ *     gatewayType: "NAT",
+ * });
+ * const exampleNetDetect = new tencentcloud.vpc.NetDetect("example", {
+ *     netDetectName: "tf-example",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     nextHopType: "DIRECTCONNECT",
+ *     nextHopDestination: example.id,
+ *     detectDestinationIps: [
+ *         "192.16.10.10",
+ *         "172.16.10.22",
+ *     ],
+ * });
+ * ```
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const eipExample1 = new tencentcloud.eip.Instance("eip_example1", {name: "tf_nat_gateway_eip1"});
+ * const eipExample2 = new tencentcloud.eip.Instance("eip_example2", {name: "tf_nat_gateway_eip2"});
+ * const example = new tencentcloud.nat.Gateway("example", {
+ *     name: "tf_example_nat_gateway",
+ *     vpcId: vpc.id,
+ *     bandwidth: 100,
+ *     maxConcurrent: 1000000,
+ *     assignedEipSets: [
+ *         eipExample1.publicIp,
+ *         eipExample2.publicIp,
+ *     ],
+ *     tags: {
+ *         tf_tag_key: "tf_tag_value",
+ *     },
+ * });
+ * const exampleNetDetect = new tencentcloud.vpc.NetDetect("example", {
+ *     netDetectName: "tf-example",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     nextHopType: "NAT",
+ *     nextHopDestination: example.id,
+ *     detectDestinationIps: [
+ *         "192.16.10.10",
+ *         "172.16.10.22",
+ *     ],
+ * });
+ * ```
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const image = tencentcloud.images.getInstance({
+ *     imageTypes: ["PUBLIC_IMAGE"],
+ *     osName: "TencentOS Server 3.2 (Final)",
+ * });
+ * const instanceTypes = tencentcloud.instance.getTypes({
+ *     filters: [
+ *         {
+ *             name: "zone",
+ *             values: [zones.zones[0].name],
+ *         },
+ *         {
+ *             name: "instance-family",
+ *             values: ["S5"],
+ *         },
+ *     ],
+ *     cpuCoreCount: 2,
+ *     excludeSoldOut: true,
+ * });
+ * const example = new tencentcloud.instance.Instance("example", {
+ *     instanceName: "tf_example",
+ *     availabilityZone: zones.zones[0].name,
+ *     imageId: image.then(image => image.images?.[0]?.imageId),
+ *     instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+ *     systemDiskType: "CLOUD_PREMIUM",
+ *     systemDiskSize: 50,
+ *     hostname: "user",
+ *     projectId: 0,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ * });
+ * const exampleNetDetect = new tencentcloud.vpc.NetDetect("example", {
+ *     netDetectName: "tf-example",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     nextHopType: "NORMAL_CVM",
+ *     nextHopDestination: example.privateIp,
+ *     detectDestinationIps: [
+ *         "192.16.10.10",
+ *         "172.16.10.22",
+ *     ],
+ * });
+ * ```
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.ccn.Instance("example", {
+ *     name: "tf-example",
+ *     description: "desc.",
+ *     qos: "AU",
+ *     chargeType: "POSTPAID",
+ *     bandwidthLimitType: "OUTER_REGION_LIMIT",
+ * });
+ * const exampleNetDetect = new tencentcloud.vpc.NetDetect("example", {
+ *     netDetectName: "tf-example",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     nextHopType: "CCN",
+ *     nextHopDestination: example.id,
+ *     detectDestinationIps: [
+ *         "172.10.0.1",
+ *         "172.10.0.2",
+ *     ],
+ * });
+ * ```
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.vpc.NetDetect("example", {
+ *     netDetectName: "tf-example",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     nextHopType: "NONEXTHOP",
+ *     detectDestinationIps: [
+ *         "10.0.0.1",
+ *         "10.0.0.2",
+ *     ],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateNetDetect](https://www.tencentcloud.com/document/api/215/34745)
+ * * Read: [DescribeNetDetects](https://www.tencentcloud.com/document/api/215/34742)
+ * * Update: [ModifyNetDetect](https://www.tencentcloud.com/document/api/215/34741)
+ * * Delete: [DeleteNetDetect](https://www.tencentcloud.com/document/api/215/34744)
+ *
  * ## Import
  *
  * vpc netDetect can be imported using the id, e.g.

@@ -43,6 +43,26 @@ __all__ = [
     'AlarmPolicyTriggerTaskArgsDict',
     'BindingReceiverReceiversArgs',
     'BindingReceiverReceiversArgsDict',
+    'DispenseExternalRuleDispenseConditionsArgs',
+    'DispenseExternalRuleDispenseConditionsArgsDict',
+    'DispenseExternalRuleDispenseConditionsDispenseFilterArgs',
+    'DispenseExternalRuleDispenseConditionsDispenseFilterArgsDict',
+    'DispenseExternalRuleProducerArgs',
+    'DispenseExternalRuleProducerArgsDict',
+    'DispenseExternalRuleProducerGlobalTagArgs',
+    'DispenseExternalRuleProducerGlobalTagArgsDict',
+    'DispenseExternalRuleRuleArgs',
+    'DispenseExternalRuleRuleArgsDict',
+    'DispenseExternalRuleRuleDispenseConditionsArgs',
+    'DispenseExternalRuleRuleDispenseConditionsArgsDict',
+    'DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs',
+    'DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgsDict',
+    'DispenseExternalRuleRuleExtMetricArgs',
+    'DispenseExternalRuleRuleExtMetricArgsDict',
+    'DispenseExternalRuleRuleProducerArgs',
+    'DispenseExternalRuleRuleProducerArgsDict',
+    'DispenseExternalRuleRuleProducerGlobalTagArgs',
+    'DispenseExternalRuleRuleProducerGlobalTagArgsDict',
     'ExternalClusterExternalLabelArgs',
     'ExternalClusterExternalLabelArgsDict',
     'GetAlarmHistoryNamespaceArgs',
@@ -1637,6 +1657,1088 @@ class BindingReceiverReceiversArgs:
     @start_time.setter
     def start_time(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "start_time", value)
+
+
+class DispenseExternalRuleDispenseConditionsArgsDict(TypedDict):
+    condition_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Filter condition id.
+    """
+    dispense_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleDispenseConditionsDispenseFilterArgsDict']]]]]
+    """
+    Filter condition list.
+    """
+    ext_metric: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    External metric name.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleDispenseConditionsArgs:
+    def __init__(__self__, *,
+                 condition_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 dispense_filters: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleDispenseConditionsDispenseFilterArgs']]]] = None,
+                 ext_metric: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] condition_id: Filter condition id.
+        :param pulumi.Input[Sequence[pulumi.Input['DispenseExternalRuleDispenseConditionsDispenseFilterArgs']]] dispense_filters: Filter condition list.
+        :param pulumi.Input[_builtins.str] ext_metric: External metric name.
+        """
+        if condition_id is not None:
+            pulumi.set(__self__, "condition_id", condition_id)
+        if dispense_filters is not None:
+            pulumi.set(__self__, "dispense_filters", dispense_filters)
+        if ext_metric is not None:
+            pulumi.set(__self__, "ext_metric", ext_metric)
+
+    @_builtins.property
+    @pulumi.getter(name="conditionId")
+    def condition_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Filter condition id.
+        """
+        return pulumi.get(self, "condition_id")
+
+    @condition_id.setter
+    def condition_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "condition_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dispenseFilters")
+    def dispense_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleDispenseConditionsDispenseFilterArgs']]]]:
+        """
+        Filter condition list.
+        """
+        return pulumi.get(self, "dispense_filters")
+
+    @dispense_filters.setter
+    def dispense_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleDispenseConditionsDispenseFilterArgs']]]]):
+        pulumi.set(self, "dispense_filters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="extMetric")
+    def ext_metric(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        External metric name.
+        """
+        return pulumi.get(self, "ext_metric")
+
+    @ext_metric.setter
+    def ext_metric(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ext_metric", value)
+
+
+class DispenseExternalRuleDispenseConditionsDispenseFilterArgsDict(TypedDict):
+    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Expression.
+    """
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Dimension name.
+    """
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Dimension value list.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleDispenseConditionsDispenseFilterArgs:
+    def __init__(__self__, *,
+                 expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] expression: Expression.
+        :param pulumi.Input[_builtins.str] key: Dimension name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Dimension value list.
+        """
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Expression.
+        """
+        return pulumi.get(self, "expression")
+
+    @expression.setter
+    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Dimension name.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Dimension value list.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "values", value)
+
+
+class DispenseExternalRuleProducerArgsDict(TypedDict):
+    brokers: pulumi.Input[_builtins.str]
+    """
+    Kafka broker address to dispense to.
+    """
+    protocol_type: pulumi.Input[_builtins.int]
+    """
+    Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+    """
+    topic: pulumi.Input[_builtins.str]
+    """
+    Kafka topic to dispense to.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Target type.
+    """
+    default_tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Default dimension groups. Only dimensions are provided.
+    """
+    global_tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleProducerGlobalTagArgsDict']]]]]
+    """
+    Global dimension groups.
+    """
+    merge: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Whether to merge metrics. Default value: `1` (merged).
+    """
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Kafka password.
+    """
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Kafka user name.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleProducerArgs:
+    def __init__(__self__, *,
+                 brokers: pulumi.Input[_builtins.str],
+                 protocol_type: pulumi.Input[_builtins.int],
+                 topic: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 default_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 global_tags: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleProducerGlobalTagArgs']]]] = None,
+                 merge: pulumi.Input[Optional[_builtins.int]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] brokers: Kafka broker address to dispense to.
+        :param pulumi.Input[_builtins.int] protocol_type: Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+        :param pulumi.Input[_builtins.str] topic: Kafka topic to dispense to.
+        :param pulumi.Input[_builtins.str] type: Target type.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] default_tags: Default dimension groups. Only dimensions are provided.
+        :param pulumi.Input[Sequence[pulumi.Input['DispenseExternalRuleProducerGlobalTagArgs']]] global_tags: Global dimension groups.
+        :param pulumi.Input[_builtins.int] merge: Whether to merge metrics. Default value: `1` (merged).
+        :param pulumi.Input[_builtins.str] password: Kafka password.
+        :param pulumi.Input[_builtins.str] username: Kafka user name.
+        """
+        pulumi.set(__self__, "brokers", brokers)
+        pulumi.set(__self__, "protocol_type", protocol_type)
+        pulumi.set(__self__, "topic", topic)
+        pulumi.set(__self__, "type", type)
+        if default_tags is not None:
+            pulumi.set(__self__, "default_tags", default_tags)
+        if global_tags is not None:
+            pulumi.set(__self__, "global_tags", global_tags)
+        if merge is not None:
+            pulumi.set(__self__, "merge", merge)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def brokers(self) -> pulumi.Input[_builtins.str]:
+        """
+        Kafka broker address to dispense to.
+        """
+        return pulumi.get(self, "brokers")
+
+    @brokers.setter
+    def brokers(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "brokers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolType")
+    def protocol_type(self) -> pulumi.Input[_builtins.int]:
+        """
+        Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+        """
+        return pulumi.get(self, "protocol_type")
+
+    @protocol_type.setter
+    def protocol_type(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "protocol_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> pulumi.Input[_builtins.str]:
+        """
+        Kafka topic to dispense to.
+        """
+        return pulumi.get(self, "topic")
+
+    @topic.setter
+    def topic(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "topic", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Target type.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultTags")
+    def default_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Default dimension groups. Only dimensions are provided.
+        """
+        return pulumi.get(self, "default_tags")
+
+    @default_tags.setter
+    def default_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "default_tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="globalTags")
+    def global_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleProducerGlobalTagArgs']]]]:
+        """
+        Global dimension groups.
+        """
+        return pulumi.get(self, "global_tags")
+
+    @global_tags.setter
+    def global_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleProducerGlobalTagArgs']]]]):
+        pulumi.set(self, "global_tags", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def merge(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Whether to merge metrics. Default value: `1` (merged).
+        """
+        return pulumi.get(self, "merge")
+
+    @merge.setter
+    def merge(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "merge", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Kafka password.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Kafka user name.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "username", value)
+
+
+class DispenseExternalRuleProducerGlobalTagArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Dimension key.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Dimension value.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleProducerGlobalTagArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Dimension key.
+        :param pulumi.Input[_builtins.str] value: Dimension value.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Dimension key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Dimension value.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class DispenseExternalRuleRuleArgsDict(TypedDict):
+    dispense_conditions: NotRequired[pulumi.Input[Optional['DispenseExternalRuleRuleDispenseConditionsArgsDict']]]
+    """
+    Dispense filter condition information.
+    """
+    dispense_regions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Dispense deployment region list.
+    """
+    ext_metrics: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleExtMetricArgsDict']]]]]
+    """
+    External metric list.
+    """
+    ext_namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Cloud monitor external namespace.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Rule name.
+    """
+    periods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]]
+    """
+    Metric statistical period list.
+    """
+    producer: NotRequired[pulumi.Input[Optional['DispenseExternalRuleRuleProducerArgsDict']]]
+    """
+    Dispense target producer information.
+    """
+    rule_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Dispense rule id assigned by the cloud side on creation.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Rule trigger status applied through `ModifyDispenseExternalRuleStatus` after the rule is created or updated. `0` means disabled, `1` means enabled. The effective status is always reported by `rule.status`.
+    """
+    update_time: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Update time.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleRuleArgs:
+    def __init__(__self__, *,
+                 dispense_conditions: pulumi.Input[Optional['DispenseExternalRuleRuleDispenseConditionsArgs']] = None,
+                 dispense_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 ext_metrics: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleExtMetricArgs']]]] = None,
+                 ext_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 periods: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]] = None,
+                 producer: pulumi.Input[Optional['DispenseExternalRuleRuleProducerArgs']] = None,
+                 rule_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 status: pulumi.Input[Optional[_builtins.int]] = None,
+                 update_time: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input['DispenseExternalRuleRuleDispenseConditionsArgs'] dispense_conditions: Dispense filter condition information.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dispense_regions: Dispense deployment region list.
+        :param pulumi.Input[Sequence[pulumi.Input['DispenseExternalRuleRuleExtMetricArgs']]] ext_metrics: External metric list.
+        :param pulumi.Input[_builtins.str] ext_namespace: Cloud monitor external namespace.
+        :param pulumi.Input[_builtins.str] name: Rule name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] periods: Metric statistical period list.
+        :param pulumi.Input['DispenseExternalRuleRuleProducerArgs'] producer: Dispense target producer information.
+        :param pulumi.Input[_builtins.int] rule_id: Dispense rule id assigned by the cloud side on creation.
+        :param pulumi.Input[_builtins.int] status: Rule trigger status applied through `ModifyDispenseExternalRuleStatus` after the rule is created or updated. `0` means disabled, `1` means enabled. The effective status is always reported by `rule.status`.
+        :param pulumi.Input[_builtins.int] update_time: Update time.
+        """
+        if dispense_conditions is not None:
+            pulumi.set(__self__, "dispense_conditions", dispense_conditions)
+        if dispense_regions is not None:
+            pulumi.set(__self__, "dispense_regions", dispense_regions)
+        if ext_metrics is not None:
+            pulumi.set(__self__, "ext_metrics", ext_metrics)
+        if ext_namespace is not None:
+            pulumi.set(__self__, "ext_namespace", ext_namespace)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if periods is not None:
+            pulumi.set(__self__, "periods", periods)
+        if producer is not None:
+            pulumi.set(__self__, "producer", producer)
+        if rule_id is not None:
+            pulumi.set(__self__, "rule_id", rule_id)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if update_time is not None:
+            pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="dispenseConditions")
+    def dispense_conditions(self) -> pulumi.Input[Optional['DispenseExternalRuleRuleDispenseConditionsArgs']]:
+        """
+        Dispense filter condition information.
+        """
+        return pulumi.get(self, "dispense_conditions")
+
+    @dispense_conditions.setter
+    def dispense_conditions(self, value: pulumi.Input[Optional['DispenseExternalRuleRuleDispenseConditionsArgs']]):
+        pulumi.set(self, "dispense_conditions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dispenseRegions")
+    def dispense_regions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Dispense deployment region list.
+        """
+        return pulumi.get(self, "dispense_regions")
+
+    @dispense_regions.setter
+    def dispense_regions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "dispense_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="extMetrics")
+    def ext_metrics(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleExtMetricArgs']]]]:
+        """
+        External metric list.
+        """
+        return pulumi.get(self, "ext_metrics")
+
+    @ext_metrics.setter
+    def ext_metrics(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleExtMetricArgs']]]]):
+        pulumi.set(self, "ext_metrics", value)
+
+    @_builtins.property
+    @pulumi.getter(name="extNamespace")
+    def ext_namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Cloud monitor external namespace.
+        """
+        return pulumi.get(self, "ext_namespace")
+
+    @ext_namespace.setter
+    def ext_namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ext_namespace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Rule name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def periods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]:
+        """
+        Metric statistical period list.
+        """
+        return pulumi.get(self, "periods")
+
+    @periods.setter
+    def periods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.int]]]]):
+        pulumi.set(self, "periods", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def producer(self) -> pulumi.Input[Optional['DispenseExternalRuleRuleProducerArgs']]:
+        """
+        Dispense target producer information.
+        """
+        return pulumi.get(self, "producer")
+
+    @producer.setter
+    def producer(self, value: pulumi.Input[Optional['DispenseExternalRuleRuleProducerArgs']]):
+        pulumi.set(self, "producer", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Dispense rule id assigned by the cloud side on creation.
+        """
+        return pulumi.get(self, "rule_id")
+
+    @rule_id.setter
+    def rule_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "rule_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Rule trigger status applied through `ModifyDispenseExternalRuleStatus` after the rule is created or updated. `0` means disabled, `1` means enabled. The effective status is always reported by `rule.status`.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Update time.
+        """
+        return pulumi.get(self, "update_time")
+
+    @update_time.setter
+    def update_time(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "update_time", value)
+
+
+class DispenseExternalRuleRuleDispenseConditionsArgsDict(TypedDict):
+    condition_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Filter condition id.
+    """
+    dispense_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgsDict']]]]]
+    """
+    Filter condition list.
+    """
+    ext_metric: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    External metric name.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleRuleDispenseConditionsArgs:
+    def __init__(__self__, *,
+                 condition_id: pulumi.Input[Optional[_builtins.int]] = None,
+                 dispense_filters: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs']]]] = None,
+                 ext_metric: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] condition_id: Filter condition id.
+        :param pulumi.Input[Sequence[pulumi.Input['DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs']]] dispense_filters: Filter condition list.
+        :param pulumi.Input[_builtins.str] ext_metric: External metric name.
+        """
+        if condition_id is not None:
+            pulumi.set(__self__, "condition_id", condition_id)
+        if dispense_filters is not None:
+            pulumi.set(__self__, "dispense_filters", dispense_filters)
+        if ext_metric is not None:
+            pulumi.set(__self__, "ext_metric", ext_metric)
+
+    @_builtins.property
+    @pulumi.getter(name="conditionId")
+    def condition_id(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Filter condition id.
+        """
+        return pulumi.get(self, "condition_id")
+
+    @condition_id.setter
+    def condition_id(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "condition_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dispenseFilters")
+    def dispense_filters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs']]]]:
+        """
+        Filter condition list.
+        """
+        return pulumi.get(self, "dispense_filters")
+
+    @dispense_filters.setter
+    def dispense_filters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs']]]]):
+        pulumi.set(self, "dispense_filters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="extMetric")
+    def ext_metric(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        External metric name.
+        """
+        return pulumi.get(self, "ext_metric")
+
+    @ext_metric.setter
+    def ext_metric(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ext_metric", value)
+
+
+class DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgsDict(TypedDict):
+    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Expression.
+    """
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Dimension name.
+    """
+    values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Dimension value list.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs:
+    def __init__(__self__, *,
+                 expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] expression: Expression.
+        :param pulumi.Input[_builtins.str] key: Dimension name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: Dimension value list.
+        """
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Expression.
+        """
+        return pulumi.get(self, "expression")
+
+    @expression.setter
+    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Dimension name.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Dimension value list.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "values", value)
+
+
+class DispenseExternalRuleRuleExtMetricArgsDict(TypedDict):
+    cn_meaning: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Chinese meaning of the metric.
+    """
+    dimension_flag: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether external dimensions are configured for the metric.
+    """
+    en_meaning: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    English meaning of the metric.
+    """
+    metric_c_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Chinese metric name.
+    """
+    metric_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Metric name.
+    """
+    unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Metric unit.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleRuleExtMetricArgs:
+    def __init__(__self__, *,
+                 cn_meaning: pulumi.Input[Optional[_builtins.str]] = None,
+                 dimension_flag: pulumi.Input[Optional[_builtins.bool]] = None,
+                 en_meaning: pulumi.Input[Optional[_builtins.str]] = None,
+                 metric_c_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 metric_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 unit: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] cn_meaning: Chinese meaning of the metric.
+        :param pulumi.Input[_builtins.bool] dimension_flag: Whether external dimensions are configured for the metric.
+        :param pulumi.Input[_builtins.str] en_meaning: English meaning of the metric.
+        :param pulumi.Input[_builtins.str] metric_c_name: Chinese metric name.
+        :param pulumi.Input[_builtins.str] metric_name: Metric name.
+        :param pulumi.Input[_builtins.str] unit: Metric unit.
+        """
+        if cn_meaning is not None:
+            pulumi.set(__self__, "cn_meaning", cn_meaning)
+        if dimension_flag is not None:
+            pulumi.set(__self__, "dimension_flag", dimension_flag)
+        if en_meaning is not None:
+            pulumi.set(__self__, "en_meaning", en_meaning)
+        if metric_c_name is not None:
+            pulumi.set(__self__, "metric_c_name", metric_c_name)
+        if metric_name is not None:
+            pulumi.set(__self__, "metric_name", metric_name)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter(name="cnMeaning")
+    def cn_meaning(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Chinese meaning of the metric.
+        """
+        return pulumi.get(self, "cn_meaning")
+
+    @cn_meaning.setter
+    def cn_meaning(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cn_meaning", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dimensionFlag")
+    def dimension_flag(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether external dimensions are configured for the metric.
+        """
+        return pulumi.get(self, "dimension_flag")
+
+    @dimension_flag.setter
+    def dimension_flag(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "dimension_flag", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enMeaning")
+    def en_meaning(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        English meaning of the metric.
+        """
+        return pulumi.get(self, "en_meaning")
+
+    @en_meaning.setter
+    def en_meaning(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "en_meaning", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metricCName")
+    def metric_c_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Chinese metric name.
+        """
+        return pulumi.get(self, "metric_c_name")
+
+    @metric_c_name.setter
+    def metric_c_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "metric_c_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metricName")
+    def metric_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Metric name.
+        """
+        return pulumi.get(self, "metric_name")
+
+    @metric_name.setter
+    def metric_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "metric_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Metric unit.
+        """
+        return pulumi.get(self, "unit")
+
+    @unit.setter
+    def unit(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "unit", value)
+
+
+class DispenseExternalRuleRuleProducerArgsDict(TypedDict):
+    brokers: pulumi.Input[_builtins.str]
+    """
+    Kafka broker address to dispense to.
+    """
+    protocol_type: pulumi.Input[_builtins.int]
+    """
+    Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+    """
+    topic: pulumi.Input[_builtins.str]
+    """
+    Kafka topic to dispense to.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    Target type.
+    """
+    default_tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Default dimension groups. Only dimensions are provided.
+    """
+    global_tags: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleProducerGlobalTagArgsDict']]]]]
+    """
+    Global dimension groups.
+    """
+    merge: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Whether to merge metrics. Default value: `1` (merged).
+    """
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Kafka password.
+    """
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Kafka user name.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleRuleProducerArgs:
+    def __init__(__self__, *,
+                 brokers: pulumi.Input[_builtins.str],
+                 protocol_type: pulumi.Input[_builtins.int],
+                 topic: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str],
+                 default_tags: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 global_tags: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleProducerGlobalTagArgs']]]] = None,
+                 merge: pulumi.Input[Optional[_builtins.int]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] brokers: Kafka broker address to dispense to.
+        :param pulumi.Input[_builtins.int] protocol_type: Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+        :param pulumi.Input[_builtins.str] topic: Kafka topic to dispense to.
+        :param pulumi.Input[_builtins.str] type: Target type.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] default_tags: Default dimension groups. Only dimensions are provided.
+        :param pulumi.Input[Sequence[pulumi.Input['DispenseExternalRuleRuleProducerGlobalTagArgs']]] global_tags: Global dimension groups.
+        :param pulumi.Input[_builtins.int] merge: Whether to merge metrics. Default value: `1` (merged).
+        :param pulumi.Input[_builtins.str] password: Kafka password.
+        :param pulumi.Input[_builtins.str] username: Kafka user name.
+        """
+        pulumi.set(__self__, "brokers", brokers)
+        pulumi.set(__self__, "protocol_type", protocol_type)
+        pulumi.set(__self__, "topic", topic)
+        pulumi.set(__self__, "type", type)
+        if default_tags is not None:
+            pulumi.set(__self__, "default_tags", default_tags)
+        if global_tags is not None:
+            pulumi.set(__self__, "global_tags", global_tags)
+        if merge is not None:
+            pulumi.set(__self__, "merge", merge)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def brokers(self) -> pulumi.Input[_builtins.str]:
+        """
+        Kafka broker address to dispense to.
+        """
+        return pulumi.get(self, "brokers")
+
+    @brokers.setter
+    def brokers(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "brokers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="protocolType")
+    def protocol_type(self) -> pulumi.Input[_builtins.int]:
+        """
+        Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+        """
+        return pulumi.get(self, "protocol_type")
+
+    @protocol_type.setter
+    def protocol_type(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "protocol_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def topic(self) -> pulumi.Input[_builtins.str]:
+        """
+        Kafka topic to dispense to.
+        """
+        return pulumi.get(self, "topic")
+
+    @topic.setter
+    def topic(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "topic", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Target type.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultTags")
+    def default_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Default dimension groups. Only dimensions are provided.
+        """
+        return pulumi.get(self, "default_tags")
+
+    @default_tags.setter
+    def default_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "default_tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="globalTags")
+    def global_tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleProducerGlobalTagArgs']]]]:
+        """
+        Global dimension groups.
+        """
+        return pulumi.get(self, "global_tags")
+
+    @global_tags.setter
+    def global_tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['DispenseExternalRuleRuleProducerGlobalTagArgs']]]]):
+        pulumi.set(self, "global_tags", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def merge(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Whether to merge metrics. Default value: `1` (merged).
+        """
+        return pulumi.get(self, "merge")
+
+    @merge.setter
+    def merge(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "merge", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Kafka password.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Kafka user name.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "username", value)
+
+
+class DispenseExternalRuleRuleProducerGlobalTagArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Dimension key.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Dimension value.
+    """
+
+@pulumi.input_type
+class DispenseExternalRuleRuleProducerGlobalTagArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Dimension key.
+        :param pulumi.Input[_builtins.str] value: Dimension value.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Dimension key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Dimension value.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
 
 
 class ExternalClusterExternalLabelArgsDict(TypedDict):

@@ -6729,7 +6729,7 @@ type ModifyInstanceDiskTypeDataDisk struct {
 	// - FALSE: not encrypted
 	//   Default value: FALSE.
 	Encrypt *bool `pulumi:"encrypt"`
-	// ID of the custom CMK in the format of UUID or “kms-abcd1234”. This parameter is used to encrypt cloud disks.
+	// ID of the custom CMK in the format of UUID or `kms-abcd1234`. This parameter is used to encrypt cloud disks.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// Data disk snapshot ID. The size of the selected data disk snapshot must be smaller than that of the data disk.
 	SnapshotId *string `pulumi:"snapshotId"`
@@ -6778,7 +6778,7 @@ type ModifyInstanceDiskTypeDataDiskArgs struct {
 	// - FALSE: not encrypted
 	//   Default value: FALSE.
 	Encrypt pulumi.BoolPtrInput `pulumi:"encrypt"`
-	// ID of the custom CMK in the format of UUID or “kms-abcd1234”. This parameter is used to encrypt cloud disks.
+	// ID of the custom CMK in the format of UUID or `kms-abcd1234`. This parameter is used to encrypt cloud disks.
 	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
 	// Data disk snapshot ID. The size of the selected data disk snapshot must be smaller than that of the data disk.
 	SnapshotId pulumi.StringPtrInput `pulumi:"snapshotId"`
@@ -6884,7 +6884,7 @@ func (o ModifyInstanceDiskTypeDataDiskOutput) Encrypt() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ModifyInstanceDiskTypeDataDisk) *bool { return v.Encrypt }).(pulumi.BoolPtrOutput)
 }
 
-// ID of the custom CMK in the format of UUID or “kms-abcd1234”. This parameter is used to encrypt cloud disks.
+// ID of the custom CMK in the format of UUID or `kms-abcd1234`. This parameter is used to encrypt cloud disks.
 func (o ModifyInstanceDiskTypeDataDiskOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ModifyInstanceDiskTypeDataDisk) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
@@ -7140,7 +7140,7 @@ func (o ModifyInstanceDiskTypeSystemDiskPtrOutput) DiskType() pulumi.StringPtrOu
 type RenewHostHostChargePrepaid struct {
 	// The duration of purchasing an instance, unit: month. Value range: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36.
 	Period int `pulumi:"period"`
-	// Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW。If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+	// Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
 	RenewFlag *string `pulumi:"renewFlag"`
 }
 
@@ -7158,7 +7158,7 @@ type RenewHostHostChargePrepaidInput interface {
 type RenewHostHostChargePrepaidArgs struct {
 	// The duration of purchasing an instance, unit: month. Value range: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 24, 36.
 	Period pulumi.IntInput `pulumi:"period"`
-	// Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW。If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+	// Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
 	RenewFlag pulumi.StringPtrInput `pulumi:"renewFlag"`
 }
 
@@ -7244,7 +7244,7 @@ func (o RenewHostHostChargePrepaidOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v RenewHostHostChargePrepaid) int { return v.Period }).(pulumi.IntOutput)
 }
 
-// Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW。If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+// Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
 func (o RenewHostHostChargePrepaidOutput) RenewFlag() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RenewHostHostChargePrepaid) *string { return v.RenewFlag }).(pulumi.StringPtrOutput)
 }
@@ -7283,7 +7283,7 @@ func (o RenewHostHostChargePrepaidPtrOutput) Period() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW。If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+// Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
 func (o RenewHostHostChargePrepaidPtrOutput) RenewFlag() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *RenewHostHostChargePrepaid) *string {
 		if v == nil {

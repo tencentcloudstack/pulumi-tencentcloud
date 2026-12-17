@@ -12,12 +12,138 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
 {
     public static class GetRabbitmqNodeList
     {
+        /// <summary>
+        /// Use this data source to query detailed information of tdmq RabbitmqNodeList
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var rabbitmqNodeList = Tencentcloud.Tdmq.GetRabbitmqNodeList.Invoke(new()
+        ///     {
+        ///         InstanceId = "amqp-testtesttest",
+        ///         NodeName = "keep-node",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Tdmq.Inputs.GetRabbitmqNodeListFilterInputArgs
+        ///             {
+        ///                 Name = "nodeStatus",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "running",
+        ///                     "down",
+        ///                 },
+        ///             },
+        ///         },
+        ///         SortElement = "cpuUsage",
+        ///         SortOrder = "descend",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRabbitMQNodeList](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQNodeList&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Task<GetRabbitmqNodeListResult> InvokeAsync(GetRabbitmqNodeListArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetRabbitmqNodeListResult>("tencentcloud:Tdmq/getRabbitmqNodeList:getRabbitmqNodeList", args ?? new GetRabbitmqNodeListArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of tdmq RabbitmqNodeList
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var rabbitmqNodeList = Tencentcloud.Tdmq.GetRabbitmqNodeList.Invoke(new()
+        ///     {
+        ///         InstanceId = "amqp-testtesttest",
+        ///         NodeName = "keep-node",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Tdmq.Inputs.GetRabbitmqNodeListFilterInputArgs
+        ///             {
+        ///                 Name = "nodeStatus",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "running",
+        ///                     "down",
+        ///                 },
+        ///             },
+        ///         },
+        ///         SortElement = "cpuUsage",
+        ///         SortOrder = "descend",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRabbitMQNodeList](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQNodeList&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Output<GetRabbitmqNodeListResult> Invoke(GetRabbitmqNodeListInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetRabbitmqNodeListResult>("tencentcloud:Tdmq/getRabbitmqNodeList:getRabbitmqNodeList", args ?? new GetRabbitmqNodeListInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of tdmq RabbitmqNodeList
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var rabbitmqNodeList = Tencentcloud.Tdmq.GetRabbitmqNodeList.Invoke(new()
+        ///     {
+        ///         InstanceId = "amqp-testtesttest",
+        ///         NodeName = "keep-node",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Tdmq.Inputs.GetRabbitmqNodeListFilterInputArgs
+        ///             {
+        ///                 Name = "nodeStatus",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "running",
+        ///                     "down",
+        ///                 },
+        ///             },
+        ///         },
+        ///         SortElement = "cpuUsage",
+        ///         SortOrder = "descend",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeRabbitMQNodeList](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQNodeList&amp;type=document&amp;lang=en)
+        /// </summary>
         public static Output<GetRabbitmqNodeListResult> Invoke(GetRabbitmqNodeListInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetRabbitmqNodeListResult>("tencentcloud:Tdmq/getRabbitmqNodeList:getRabbitmqNodeList", args ?? new GetRabbitmqNodeListInvokeArgs(), options.WithDefaults());
     }
@@ -27,24 +153,43 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
     {
         [Input("filters")]
         private List<Inputs.GetRabbitmqNodeListFilterArgs>? _filters;
+
+        /// <summary>
+        /// filter parameter name and valueNow there is only one nodeStatusrunning/downArray type, compatible with adding filter parameters later.
+        /// </summary>
         public List<Inputs.GetRabbitmqNodeListFilterArgs> Filters
         {
             get => _filters ?? (_filters = new List<Inputs.GetRabbitmqNodeListFilterArgs>());
             set => _filters = value;
         }
 
+        /// <summary>
+        /// rabbitmq cluster ID.
+        /// </summary>
         [Input("instanceId", required: true)]
         public string InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Fuzzy search node name.
+        /// </summary>
         [Input("nodeName")]
         public string? NodeName { get; set; }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Sort by the specified element, now there are only 2cpuUsage/diskUsage.
+        /// </summary>
         [Input("sortElement")]
         public string? SortElement { get; set; }
 
+        /// <summary>
+        /// ascend/descend.
+        /// </summary>
         [Input("sortOrder")]
         public string? SortOrder { get; set; }
 
@@ -58,24 +203,43 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
     {
         [Input("filters")]
         private InputList<Inputs.GetRabbitmqNodeListFilterInputArgs>? _filters;
+
+        /// <summary>
+        /// filter parameter name and valueNow there is only one nodeStatusrunning/downArray type, compatible with adding filter parameters later.
+        /// </summary>
         public InputList<Inputs.GetRabbitmqNodeListFilterInputArgs> Filters
         {
             get => _filters ?? (_filters = new InputList<Inputs.GetRabbitmqNodeListFilterInputArgs>());
             set => _filters = value;
         }
 
+        /// <summary>
+        /// rabbitmq cluster ID.
+        /// </summary>
         [Input("instanceId", required: true)]
         public Input<string> InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Fuzzy search node name.
+        /// </summary>
         [Input("nodeName")]
         public Input<string>? NodeName { get; set; }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Sort by the specified element, now there are only 2cpuUsage/diskUsage.
+        /// </summary>
         [Input("sortElement")]
         public Input<string>? SortElement { get; set; }
 
+        /// <summary>
+        /// ascend/descend.
+        /// </summary>
         [Input("sortOrder")]
         public Input<string>? SortOrder { get; set; }
 
@@ -95,7 +259,13 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
         /// </summary>
         public readonly string Id;
         public readonly string InstanceId;
+        /// <summary>
+        /// cluster listNote: This field may return null, indicating that no valid value can be obtained.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetRabbitmqNodeListNodeListResult> NodeLists;
+        /// <summary>
+        /// node nameNote: This field may return null, indicating that no valid value can be obtained.
+        /// </summary>
         public readonly string? NodeName;
         public readonly string? ResultOutputFile;
         public readonly string? SortElement;

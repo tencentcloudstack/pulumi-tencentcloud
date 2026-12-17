@@ -16,6 +16,158 @@ outputs:
 
 Use this data source to query detailed information of tcmq subscribe
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const subscribe = tencentcloud.tcmq.getSubscribe({
+    topicName: "topic_name",
+    subscriptionName: "subscription_name",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+subscribe = tencentcloud.tcmq.get_subscribe(topic_name="topic_name",
+    subscription_name="subscription_name")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcmq"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := tcmq.GetSubscribe(ctx, &tcmq.GetSubscribeArgs{
+			TopicName:        "topic_name",
+			SubscriptionName: pulumi.StringRef("subscription_name"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var subscribe = Tencentcloud.Tcmq.GetSubscribe.Invoke(new()
+    {
+        TopicName = "topic_name",
+        SubscriptionName = "subscription_name",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Tcmq.TcmqFunctions;
+import com.pulumi.tencentcloud.Tcmq.inputs.GetSubscribeArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var subscribe = TcmqFunctions.getSubscribe(GetSubscribeArgs.builder()
+            .topicName("topic_name")
+            .subscriptionName("subscription_name")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  subscribe:
+    fn::invoke:
+      function: tencentcloud:Tcmq:getSubscribe
+      arguments:
+        topicName: topic_name
+        subscriptionName: subscription_name
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_tcmq_getsubscribe" "subscribe" {
+  topic_name        = "topic_name"
+  subscription_name = "subscription_name"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
 
 
 

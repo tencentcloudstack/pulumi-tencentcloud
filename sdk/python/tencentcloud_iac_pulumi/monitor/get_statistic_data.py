@@ -72,11 +72,17 @@ class GetStatisticDataResult:
     @_builtins.property
     @pulumi.getter
     def datas(self) -> Sequence['outputs.GetStatisticDataDataResult']:
+        """
+        Monitoring data.
+        """
         return pulumi.get(self, "datas")
 
     @_builtins.property
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
+        """
+        End time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
+        """
         return pulumi.get(self, "end_time")
 
     @_builtins.property
@@ -110,6 +116,9 @@ class GetStatisticDataResult:
     @_builtins.property
     @pulumi.getter
     def period(self) -> _builtins.int:
+        """
+        Statistical period in seconds. Default value: 300. Optional values: 60, 300, 3,600, and 86,400.Due to the storage period limit, the statistical period is subject to the time range of statistics:60s: The time range is less than 12 hours, and the timespan between StartTime and the current time cannot exceed 15 days.300s: The time range is less than three days, and the timespan between StartTime and the current time cannot exceed 31 days.3,600s: The time range is less than 30 days, and the timespan between StartTime and the current time cannot exceed 93 days.86,400s: The time range is less than 186 days, and the timespan between StartTime and the current time cannot exceed 186 days.
+        """
         return pulumi.get(self, "period")
 
     @_builtins.property
@@ -120,6 +129,9 @@ class GetStatisticDataResult:
     @_builtins.property
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
+        """
+        Start time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
+        """
         return pulumi.get(self, "start_time")
 
 
@@ -150,7 +162,37 @@ def get_statistic_data(conditions: Optional[Sequence[Union['GetStatisticDataCond
                        result_output_file: Optional[_builtins.str] = None,
                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetStatisticDataResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of monitor statistic_data
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    statistic_data = tencentcloud.monitor.get_statistic_data(module="monitor",
+        namespace="QCE/TKE2",
+        metric_names=["cpu_usage"],
+        conditions=[{
+            "key": "tke_cluster_instance_id",
+            "operator": "=",
+            "values": ["cls-mw2w40s7"],
+        }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeStatisticData](https://www.tencentcloud.com/document/api/248/39481)
+
+
+    :param Sequence[Union['GetStatisticDataConditionArgs', 'GetStatisticDataConditionArgsDict']] conditions: Dimension condition. The = and in operators are supported.
+    :param Sequence[_builtins.str] group_bys: GroupBy by the specified dimension.
+    :param Sequence[_builtins.str] metric_names: Metric name list.
+    :param _builtins.str module: Module, whose value is fixed at monitor.
+    :param _builtins.str namespace: Namespace. Valid values: QCE, TKE2.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['conditions'] = conditions
@@ -182,7 +224,37 @@ def get_statistic_data_output(conditions: pulumi.Input[Optional[Optional[Sequenc
                               result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetStatisticDataResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of monitor statistic_data
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    statistic_data = tencentcloud.monitor.get_statistic_data(module="monitor",
+        namespace="QCE/TKE2",
+        metric_names=["cpu_usage"],
+        conditions=[{
+            "key": "tke_cluster_instance_id",
+            "operator": "=",
+            "values": ["cls-mw2w40s7"],
+        }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeStatisticData](https://www.tencentcloud.com/document/api/248/39481)
+
+
+    :param Sequence[Union['GetStatisticDataConditionArgs', 'GetStatisticDataConditionArgsDict']] conditions: Dimension condition. The = and in operators are supported.
+    :param Sequence[_builtins.str] group_bys: GroupBy by the specified dimension.
+    :param Sequence[_builtins.str] metric_names: Metric name list.
+    :param _builtins.str module: Module, whose value is fixed at monitor.
+    :param _builtins.str namespace: Namespace. Valid values: QCE, TKE2.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['conditions'] = conditions

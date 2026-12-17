@@ -7387,6 +7387,280 @@ func (o BucketWebsiteRoutingRulesRuleArrayOutput) Index(i pulumi.IntInput) Bucke
 	}).(BucketWebsiteRoutingRulesRuleOutput)
 }
 
+type VectorBucketEncryptionConfiguration struct {
+	// Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+	SseType string `pulumi:"sseType"`
+}
+
+// VectorBucketEncryptionConfigurationInput is an input type that accepts VectorBucketEncryptionConfigurationArgs and VectorBucketEncryptionConfigurationOutput values.
+// You can construct a concrete instance of `VectorBucketEncryptionConfigurationInput` via:
+//
+//	VectorBucketEncryptionConfigurationArgs{...}
+type VectorBucketEncryptionConfigurationInput interface {
+	pulumi.Input
+
+	ToVectorBucketEncryptionConfigurationOutput() VectorBucketEncryptionConfigurationOutput
+	ToVectorBucketEncryptionConfigurationOutputWithContext(context.Context) VectorBucketEncryptionConfigurationOutput
+}
+
+type VectorBucketEncryptionConfigurationArgs struct {
+	// Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+	SseType pulumi.StringInput `pulumi:"sseType"`
+}
+
+func (VectorBucketEncryptionConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketEncryptionConfiguration)(nil)).Elem()
+}
+
+func (i VectorBucketEncryptionConfigurationArgs) ToVectorBucketEncryptionConfigurationOutput() VectorBucketEncryptionConfigurationOutput {
+	return i.ToVectorBucketEncryptionConfigurationOutputWithContext(context.Background())
+}
+
+func (i VectorBucketEncryptionConfigurationArgs) ToVectorBucketEncryptionConfigurationOutputWithContext(ctx context.Context) VectorBucketEncryptionConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketEncryptionConfigurationOutput)
+}
+
+func (i VectorBucketEncryptionConfigurationArgs) ToVectorBucketEncryptionConfigurationPtrOutput() VectorBucketEncryptionConfigurationPtrOutput {
+	return i.ToVectorBucketEncryptionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i VectorBucketEncryptionConfigurationArgs) ToVectorBucketEncryptionConfigurationPtrOutputWithContext(ctx context.Context) VectorBucketEncryptionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketEncryptionConfigurationOutput).ToVectorBucketEncryptionConfigurationPtrOutputWithContext(ctx)
+}
+
+// VectorBucketEncryptionConfigurationPtrInput is an input type that accepts VectorBucketEncryptionConfigurationArgs, VectorBucketEncryptionConfigurationPtr and VectorBucketEncryptionConfigurationPtrOutput values.
+// You can construct a concrete instance of `VectorBucketEncryptionConfigurationPtrInput` via:
+//
+//	        VectorBucketEncryptionConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type VectorBucketEncryptionConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToVectorBucketEncryptionConfigurationPtrOutput() VectorBucketEncryptionConfigurationPtrOutput
+	ToVectorBucketEncryptionConfigurationPtrOutputWithContext(context.Context) VectorBucketEncryptionConfigurationPtrOutput
+}
+
+type vectorBucketEncryptionConfigurationPtrType VectorBucketEncryptionConfigurationArgs
+
+func VectorBucketEncryptionConfigurationPtr(v *VectorBucketEncryptionConfigurationArgs) VectorBucketEncryptionConfigurationPtrInput {
+	return (*vectorBucketEncryptionConfigurationPtrType)(v)
+}
+
+func (*vectorBucketEncryptionConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorBucketEncryptionConfiguration)(nil)).Elem()
+}
+
+func (i *vectorBucketEncryptionConfigurationPtrType) ToVectorBucketEncryptionConfigurationPtrOutput() VectorBucketEncryptionConfigurationPtrOutput {
+	return i.ToVectorBucketEncryptionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *vectorBucketEncryptionConfigurationPtrType) ToVectorBucketEncryptionConfigurationPtrOutputWithContext(ctx context.Context) VectorBucketEncryptionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketEncryptionConfigurationPtrOutput)
+}
+
+type VectorBucketEncryptionConfigurationOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketEncryptionConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketEncryptionConfiguration)(nil)).Elem()
+}
+
+func (o VectorBucketEncryptionConfigurationOutput) ToVectorBucketEncryptionConfigurationOutput() VectorBucketEncryptionConfigurationOutput {
+	return o
+}
+
+func (o VectorBucketEncryptionConfigurationOutput) ToVectorBucketEncryptionConfigurationOutputWithContext(ctx context.Context) VectorBucketEncryptionConfigurationOutput {
+	return o
+}
+
+func (o VectorBucketEncryptionConfigurationOutput) ToVectorBucketEncryptionConfigurationPtrOutput() VectorBucketEncryptionConfigurationPtrOutput {
+	return o.ToVectorBucketEncryptionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o VectorBucketEncryptionConfigurationOutput) ToVectorBucketEncryptionConfigurationPtrOutputWithContext(ctx context.Context) VectorBucketEncryptionConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VectorBucketEncryptionConfiguration) *VectorBucketEncryptionConfiguration {
+		return &v
+	}).(VectorBucketEncryptionConfigurationPtrOutput)
+}
+
+// Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+func (o VectorBucketEncryptionConfigurationOutput) SseType() pulumi.StringOutput {
+	return o.ApplyT(func(v VectorBucketEncryptionConfiguration) string { return v.SseType }).(pulumi.StringOutput)
+}
+
+type VectorBucketEncryptionConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketEncryptionConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorBucketEncryptionConfiguration)(nil)).Elem()
+}
+
+func (o VectorBucketEncryptionConfigurationPtrOutput) ToVectorBucketEncryptionConfigurationPtrOutput() VectorBucketEncryptionConfigurationPtrOutput {
+	return o
+}
+
+func (o VectorBucketEncryptionConfigurationPtrOutput) ToVectorBucketEncryptionConfigurationPtrOutputWithContext(ctx context.Context) VectorBucketEncryptionConfigurationPtrOutput {
+	return o
+}
+
+func (o VectorBucketEncryptionConfigurationPtrOutput) Elem() VectorBucketEncryptionConfigurationOutput {
+	return o.ApplyT(func(v *VectorBucketEncryptionConfiguration) VectorBucketEncryptionConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret VectorBucketEncryptionConfiguration
+		return ret
+	}).(VectorBucketEncryptionConfigurationOutput)
+}
+
+// Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+func (o VectorBucketEncryptionConfigurationPtrOutput) SseType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VectorBucketEncryptionConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SseType
+	}).(pulumi.StringPtrOutput)
+}
+
+type VectorIndexMetadataConfiguration struct {
+	// Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+	NonFilterableMetadataKeys []string `pulumi:"nonFilterableMetadataKeys"`
+}
+
+// VectorIndexMetadataConfigurationInput is an input type that accepts VectorIndexMetadataConfigurationArgs and VectorIndexMetadataConfigurationOutput values.
+// You can construct a concrete instance of `VectorIndexMetadataConfigurationInput` via:
+//
+//	VectorIndexMetadataConfigurationArgs{...}
+type VectorIndexMetadataConfigurationInput interface {
+	pulumi.Input
+
+	ToVectorIndexMetadataConfigurationOutput() VectorIndexMetadataConfigurationOutput
+	ToVectorIndexMetadataConfigurationOutputWithContext(context.Context) VectorIndexMetadataConfigurationOutput
+}
+
+type VectorIndexMetadataConfigurationArgs struct {
+	// Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+	NonFilterableMetadataKeys pulumi.StringArrayInput `pulumi:"nonFilterableMetadataKeys"`
+}
+
+func (VectorIndexMetadataConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorIndexMetadataConfiguration)(nil)).Elem()
+}
+
+func (i VectorIndexMetadataConfigurationArgs) ToVectorIndexMetadataConfigurationOutput() VectorIndexMetadataConfigurationOutput {
+	return i.ToVectorIndexMetadataConfigurationOutputWithContext(context.Background())
+}
+
+func (i VectorIndexMetadataConfigurationArgs) ToVectorIndexMetadataConfigurationOutputWithContext(ctx context.Context) VectorIndexMetadataConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorIndexMetadataConfigurationOutput)
+}
+
+func (i VectorIndexMetadataConfigurationArgs) ToVectorIndexMetadataConfigurationPtrOutput() VectorIndexMetadataConfigurationPtrOutput {
+	return i.ToVectorIndexMetadataConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i VectorIndexMetadataConfigurationArgs) ToVectorIndexMetadataConfigurationPtrOutputWithContext(ctx context.Context) VectorIndexMetadataConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorIndexMetadataConfigurationOutput).ToVectorIndexMetadataConfigurationPtrOutputWithContext(ctx)
+}
+
+// VectorIndexMetadataConfigurationPtrInput is an input type that accepts VectorIndexMetadataConfigurationArgs, VectorIndexMetadataConfigurationPtr and VectorIndexMetadataConfigurationPtrOutput values.
+// You can construct a concrete instance of `VectorIndexMetadataConfigurationPtrInput` via:
+//
+//	        VectorIndexMetadataConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type VectorIndexMetadataConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToVectorIndexMetadataConfigurationPtrOutput() VectorIndexMetadataConfigurationPtrOutput
+	ToVectorIndexMetadataConfigurationPtrOutputWithContext(context.Context) VectorIndexMetadataConfigurationPtrOutput
+}
+
+type vectorIndexMetadataConfigurationPtrType VectorIndexMetadataConfigurationArgs
+
+func VectorIndexMetadataConfigurationPtr(v *VectorIndexMetadataConfigurationArgs) VectorIndexMetadataConfigurationPtrInput {
+	return (*vectorIndexMetadataConfigurationPtrType)(v)
+}
+
+func (*vectorIndexMetadataConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorIndexMetadataConfiguration)(nil)).Elem()
+}
+
+func (i *vectorIndexMetadataConfigurationPtrType) ToVectorIndexMetadataConfigurationPtrOutput() VectorIndexMetadataConfigurationPtrOutput {
+	return i.ToVectorIndexMetadataConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *vectorIndexMetadataConfigurationPtrType) ToVectorIndexMetadataConfigurationPtrOutputWithContext(ctx context.Context) VectorIndexMetadataConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorIndexMetadataConfigurationPtrOutput)
+}
+
+type VectorIndexMetadataConfigurationOutput struct{ *pulumi.OutputState }
+
+func (VectorIndexMetadataConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorIndexMetadataConfiguration)(nil)).Elem()
+}
+
+func (o VectorIndexMetadataConfigurationOutput) ToVectorIndexMetadataConfigurationOutput() VectorIndexMetadataConfigurationOutput {
+	return o
+}
+
+func (o VectorIndexMetadataConfigurationOutput) ToVectorIndexMetadataConfigurationOutputWithContext(ctx context.Context) VectorIndexMetadataConfigurationOutput {
+	return o
+}
+
+func (o VectorIndexMetadataConfigurationOutput) ToVectorIndexMetadataConfigurationPtrOutput() VectorIndexMetadataConfigurationPtrOutput {
+	return o.ToVectorIndexMetadataConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o VectorIndexMetadataConfigurationOutput) ToVectorIndexMetadataConfigurationPtrOutputWithContext(ctx context.Context) VectorIndexMetadataConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VectorIndexMetadataConfiguration) *VectorIndexMetadataConfiguration {
+		return &v
+	}).(VectorIndexMetadataConfigurationPtrOutput)
+}
+
+// Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+func (o VectorIndexMetadataConfigurationOutput) NonFilterableMetadataKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v VectorIndexMetadataConfiguration) []string { return v.NonFilterableMetadataKeys }).(pulumi.StringArrayOutput)
+}
+
+type VectorIndexMetadataConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (VectorIndexMetadataConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorIndexMetadataConfiguration)(nil)).Elem()
+}
+
+func (o VectorIndexMetadataConfigurationPtrOutput) ToVectorIndexMetadataConfigurationPtrOutput() VectorIndexMetadataConfigurationPtrOutput {
+	return o
+}
+
+func (o VectorIndexMetadataConfigurationPtrOutput) ToVectorIndexMetadataConfigurationPtrOutputWithContext(ctx context.Context) VectorIndexMetadataConfigurationPtrOutput {
+	return o
+}
+
+func (o VectorIndexMetadataConfigurationPtrOutput) Elem() VectorIndexMetadataConfigurationOutput {
+	return o.ApplyT(func(v *VectorIndexMetadataConfiguration) VectorIndexMetadataConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret VectorIndexMetadataConfiguration
+		return ret
+	}).(VectorIndexMetadataConfigurationOutput)
+}
+
+// Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+func (o VectorIndexMetadataConfigurationPtrOutput) NonFilterableMetadataKeys() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *VectorIndexMetadataConfiguration) []string {
+		if v == nil {
+			return nil
+		}
+		return v.NonFilterableMetadataKeys
+	}).(pulumi.StringArrayOutput)
+}
+
 type GetBatchsJob struct {
 	// Job creation time.
 	CreationTime string `pulumi:"creationTime"`
@@ -10196,6 +10470,245 @@ func (o GetBucketsBucketListWebsiteArrayOutput) Index(i pulumi.IntInput) GetBuck
 	}).(GetBucketsBucketListWebsiteOutput)
 }
 
+type GetVectorBucketsVectorBucket struct {
+	// Creation date and time of the vector bucket, a Unix timestamp.
+	CreationTime int `pulumi:"creationTime"`
+	// Name of the vector bucket, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+	VectorBucketName string `pulumi:"vectorBucketName"`
+	// QCS (resource name) of the vector bucket, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000`.
+	VectorBucketQcs string `pulumi:"vectorBucketQcs"`
+}
+
+// GetVectorBucketsVectorBucketInput is an input type that accepts GetVectorBucketsVectorBucketArgs and GetVectorBucketsVectorBucketOutput values.
+// You can construct a concrete instance of `GetVectorBucketsVectorBucketInput` via:
+//
+//	GetVectorBucketsVectorBucketArgs{...}
+type GetVectorBucketsVectorBucketInput interface {
+	pulumi.Input
+
+	ToGetVectorBucketsVectorBucketOutput() GetVectorBucketsVectorBucketOutput
+	ToGetVectorBucketsVectorBucketOutputWithContext(context.Context) GetVectorBucketsVectorBucketOutput
+}
+
+type GetVectorBucketsVectorBucketArgs struct {
+	// Creation date and time of the vector bucket, a Unix timestamp.
+	CreationTime pulumi.IntInput `pulumi:"creationTime"`
+	// Name of the vector bucket, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+	VectorBucketName pulumi.StringInput `pulumi:"vectorBucketName"`
+	// QCS (resource name) of the vector bucket, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000`.
+	VectorBucketQcs pulumi.StringInput `pulumi:"vectorBucketQcs"`
+}
+
+func (GetVectorBucketsVectorBucketArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVectorBucketsVectorBucket)(nil)).Elem()
+}
+
+func (i GetVectorBucketsVectorBucketArgs) ToGetVectorBucketsVectorBucketOutput() GetVectorBucketsVectorBucketOutput {
+	return i.ToGetVectorBucketsVectorBucketOutputWithContext(context.Background())
+}
+
+func (i GetVectorBucketsVectorBucketArgs) ToGetVectorBucketsVectorBucketOutputWithContext(ctx context.Context) GetVectorBucketsVectorBucketOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVectorBucketsVectorBucketOutput)
+}
+
+// GetVectorBucketsVectorBucketArrayInput is an input type that accepts GetVectorBucketsVectorBucketArray and GetVectorBucketsVectorBucketArrayOutput values.
+// You can construct a concrete instance of `GetVectorBucketsVectorBucketArrayInput` via:
+//
+//	GetVectorBucketsVectorBucketArray{ GetVectorBucketsVectorBucketArgs{...} }
+type GetVectorBucketsVectorBucketArrayInput interface {
+	pulumi.Input
+
+	ToGetVectorBucketsVectorBucketArrayOutput() GetVectorBucketsVectorBucketArrayOutput
+	ToGetVectorBucketsVectorBucketArrayOutputWithContext(context.Context) GetVectorBucketsVectorBucketArrayOutput
+}
+
+type GetVectorBucketsVectorBucketArray []GetVectorBucketsVectorBucketInput
+
+func (GetVectorBucketsVectorBucketArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVectorBucketsVectorBucket)(nil)).Elem()
+}
+
+func (i GetVectorBucketsVectorBucketArray) ToGetVectorBucketsVectorBucketArrayOutput() GetVectorBucketsVectorBucketArrayOutput {
+	return i.ToGetVectorBucketsVectorBucketArrayOutputWithContext(context.Background())
+}
+
+func (i GetVectorBucketsVectorBucketArray) ToGetVectorBucketsVectorBucketArrayOutputWithContext(ctx context.Context) GetVectorBucketsVectorBucketArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVectorBucketsVectorBucketArrayOutput)
+}
+
+type GetVectorBucketsVectorBucketOutput struct{ *pulumi.OutputState }
+
+func (GetVectorBucketsVectorBucketOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVectorBucketsVectorBucket)(nil)).Elem()
+}
+
+func (o GetVectorBucketsVectorBucketOutput) ToGetVectorBucketsVectorBucketOutput() GetVectorBucketsVectorBucketOutput {
+	return o
+}
+
+func (o GetVectorBucketsVectorBucketOutput) ToGetVectorBucketsVectorBucketOutputWithContext(ctx context.Context) GetVectorBucketsVectorBucketOutput {
+	return o
+}
+
+// Creation date and time of the vector bucket, a Unix timestamp.
+func (o GetVectorBucketsVectorBucketOutput) CreationTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVectorBucketsVectorBucket) int { return v.CreationTime }).(pulumi.IntOutput)
+}
+
+// Name of the vector bucket, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+func (o GetVectorBucketsVectorBucketOutput) VectorBucketName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVectorBucketsVectorBucket) string { return v.VectorBucketName }).(pulumi.StringOutput)
+}
+
+// QCS (resource name) of the vector bucket, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000`.
+func (o GetVectorBucketsVectorBucketOutput) VectorBucketQcs() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVectorBucketsVectorBucket) string { return v.VectorBucketQcs }).(pulumi.StringOutput)
+}
+
+type GetVectorBucketsVectorBucketArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVectorBucketsVectorBucketArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVectorBucketsVectorBucket)(nil)).Elem()
+}
+
+func (o GetVectorBucketsVectorBucketArrayOutput) ToGetVectorBucketsVectorBucketArrayOutput() GetVectorBucketsVectorBucketArrayOutput {
+	return o
+}
+
+func (o GetVectorBucketsVectorBucketArrayOutput) ToGetVectorBucketsVectorBucketArrayOutputWithContext(ctx context.Context) GetVectorBucketsVectorBucketArrayOutput {
+	return o
+}
+
+func (o GetVectorBucketsVectorBucketArrayOutput) Index(i pulumi.IntInput) GetVectorBucketsVectorBucketOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVectorBucketsVectorBucket {
+		return vs[0].([]GetVectorBucketsVectorBucket)[vs[1].(int)]
+	}).(GetVectorBucketsVectorBucketOutput)
+}
+
+type GetVectorIndexesIndex struct {
+	// Creation date and time of the index, a Unix timestamp.
+	CreationTime int `pulumi:"creationTime"`
+	// Name of the index, 3-63 characters in length.
+	IndexName string `pulumi:"indexName"`
+	// QCS (resource name) of the index, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000/index/exampleindex`.
+	IndexQcs string `pulumi:"indexQcs"`
+	// Name of the vector bucket whose indexes are queried, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+	VectorBucketName string `pulumi:"vectorBucketName"`
+}
+
+// GetVectorIndexesIndexInput is an input type that accepts GetVectorIndexesIndexArgs and GetVectorIndexesIndexOutput values.
+// You can construct a concrete instance of `GetVectorIndexesIndexInput` via:
+//
+//	GetVectorIndexesIndexArgs{...}
+type GetVectorIndexesIndexInput interface {
+	pulumi.Input
+
+	ToGetVectorIndexesIndexOutput() GetVectorIndexesIndexOutput
+	ToGetVectorIndexesIndexOutputWithContext(context.Context) GetVectorIndexesIndexOutput
+}
+
+type GetVectorIndexesIndexArgs struct {
+	// Creation date and time of the index, a Unix timestamp.
+	CreationTime pulumi.IntInput `pulumi:"creationTime"`
+	// Name of the index, 3-63 characters in length.
+	IndexName pulumi.StringInput `pulumi:"indexName"`
+	// QCS (resource name) of the index, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000/index/exampleindex`.
+	IndexQcs pulumi.StringInput `pulumi:"indexQcs"`
+	// Name of the vector bucket whose indexes are queried, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+	VectorBucketName pulumi.StringInput `pulumi:"vectorBucketName"`
+}
+
+func (GetVectorIndexesIndexArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVectorIndexesIndex)(nil)).Elem()
+}
+
+func (i GetVectorIndexesIndexArgs) ToGetVectorIndexesIndexOutput() GetVectorIndexesIndexOutput {
+	return i.ToGetVectorIndexesIndexOutputWithContext(context.Background())
+}
+
+func (i GetVectorIndexesIndexArgs) ToGetVectorIndexesIndexOutputWithContext(ctx context.Context) GetVectorIndexesIndexOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVectorIndexesIndexOutput)
+}
+
+// GetVectorIndexesIndexArrayInput is an input type that accepts GetVectorIndexesIndexArray and GetVectorIndexesIndexArrayOutput values.
+// You can construct a concrete instance of `GetVectorIndexesIndexArrayInput` via:
+//
+//	GetVectorIndexesIndexArray{ GetVectorIndexesIndexArgs{...} }
+type GetVectorIndexesIndexArrayInput interface {
+	pulumi.Input
+
+	ToGetVectorIndexesIndexArrayOutput() GetVectorIndexesIndexArrayOutput
+	ToGetVectorIndexesIndexArrayOutputWithContext(context.Context) GetVectorIndexesIndexArrayOutput
+}
+
+type GetVectorIndexesIndexArray []GetVectorIndexesIndexInput
+
+func (GetVectorIndexesIndexArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVectorIndexesIndex)(nil)).Elem()
+}
+
+func (i GetVectorIndexesIndexArray) ToGetVectorIndexesIndexArrayOutput() GetVectorIndexesIndexArrayOutput {
+	return i.ToGetVectorIndexesIndexArrayOutputWithContext(context.Background())
+}
+
+func (i GetVectorIndexesIndexArray) ToGetVectorIndexesIndexArrayOutputWithContext(ctx context.Context) GetVectorIndexesIndexArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVectorIndexesIndexArrayOutput)
+}
+
+type GetVectorIndexesIndexOutput struct{ *pulumi.OutputState }
+
+func (GetVectorIndexesIndexOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVectorIndexesIndex)(nil)).Elem()
+}
+
+func (o GetVectorIndexesIndexOutput) ToGetVectorIndexesIndexOutput() GetVectorIndexesIndexOutput {
+	return o
+}
+
+func (o GetVectorIndexesIndexOutput) ToGetVectorIndexesIndexOutputWithContext(ctx context.Context) GetVectorIndexesIndexOutput {
+	return o
+}
+
+// Creation date and time of the index, a Unix timestamp.
+func (o GetVectorIndexesIndexOutput) CreationTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVectorIndexesIndex) int { return v.CreationTime }).(pulumi.IntOutput)
+}
+
+// Name of the index, 3-63 characters in length.
+func (o GetVectorIndexesIndexOutput) IndexName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVectorIndexesIndex) string { return v.IndexName }).(pulumi.StringOutput)
+}
+
+// QCS (resource name) of the index, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000/index/exampleindex`.
+func (o GetVectorIndexesIndexOutput) IndexQcs() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVectorIndexesIndex) string { return v.IndexQcs }).(pulumi.StringOutput)
+}
+
+// Name of the vector bucket whose indexes are queried, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+func (o GetVectorIndexesIndexOutput) VectorBucketName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVectorIndexesIndex) string { return v.VectorBucketName }).(pulumi.StringOutput)
+}
+
+type GetVectorIndexesIndexArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVectorIndexesIndexArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVectorIndexesIndex)(nil)).Elem()
+}
+
+func (o GetVectorIndexesIndexArrayOutput) ToGetVectorIndexesIndexArrayOutput() GetVectorIndexesIndexArrayOutput {
+	return o
+}
+
+func (o GetVectorIndexesIndexArrayOutput) ToGetVectorIndexesIndexArrayOutputWithContext(ctx context.Context) GetVectorIndexesIndexArrayOutput {
+	return o
+}
+
+func (o GetVectorIndexesIndexArrayOutput) Index(i pulumi.IntInput) GetVectorIndexesIndexOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVectorIndexesIndex {
+		return vs[0].([]GetVectorIndexesIndex)[vs[1].(int)]
+	}).(GetVectorIndexesIndexOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BatchManifestInput)(nil)).Elem(), BatchManifestArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BatchManifestPtrInput)(nil)).Elem(), BatchManifestArgs{})
@@ -10291,6 +10804,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketWebsiteRoutingRulesPtrInput)(nil)).Elem(), BucketWebsiteRoutingRulesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketWebsiteRoutingRulesRuleInput)(nil)).Elem(), BucketWebsiteRoutingRulesRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketWebsiteRoutingRulesRuleArrayInput)(nil)).Elem(), BucketWebsiteRoutingRulesRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketEncryptionConfigurationInput)(nil)).Elem(), VectorBucketEncryptionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketEncryptionConfigurationPtrInput)(nil)).Elem(), VectorBucketEncryptionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorIndexMetadataConfigurationInput)(nil)).Elem(), VectorIndexMetadataConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorIndexMetadataConfigurationPtrInput)(nil)).Elem(), VectorIndexMetadataConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBatchsJobInput)(nil)).Elem(), GetBatchsJobArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBatchsJobArrayInput)(nil)).Elem(), GetBatchsJobArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBatchsJobProgressSummaryInput)(nil)).Elem(), GetBatchsJobProgressSummaryArgs{})
@@ -10337,6 +10854,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketListOriginPullRuleArrayInput)(nil)).Elem(), GetBucketsBucketListOriginPullRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketListWebsiteInput)(nil)).Elem(), GetBucketsBucketListWebsiteArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBucketsBucketListWebsiteArrayInput)(nil)).Elem(), GetBucketsBucketListWebsiteArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorBucketsVectorBucketInput)(nil)).Elem(), GetVectorBucketsVectorBucketArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorBucketsVectorBucketArrayInput)(nil)).Elem(), GetVectorBucketsVectorBucketArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorIndexesIndexInput)(nil)).Elem(), GetVectorIndexesIndexArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVectorIndexesIndexArrayInput)(nil)).Elem(), GetVectorIndexesIndexArray{})
 	pulumi.RegisterOutputType(BatchManifestOutput{})
 	pulumi.RegisterOutputType(BatchManifestPtrOutput{})
 	pulumi.RegisterOutputType(BatchManifestLocationOutput{})
@@ -10431,6 +10952,10 @@ func init() {
 	pulumi.RegisterOutputType(BucketWebsiteRoutingRulesPtrOutput{})
 	pulumi.RegisterOutputType(BucketWebsiteRoutingRulesRuleOutput{})
 	pulumi.RegisterOutputType(BucketWebsiteRoutingRulesRuleArrayOutput{})
+	pulumi.RegisterOutputType(VectorBucketEncryptionConfigurationOutput{})
+	pulumi.RegisterOutputType(VectorBucketEncryptionConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(VectorIndexMetadataConfigurationOutput{})
+	pulumi.RegisterOutputType(VectorIndexMetadataConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(GetBatchsJobOutput{})
 	pulumi.RegisterOutputType(GetBatchsJobArrayOutput{})
 	pulumi.RegisterOutputType(GetBatchsJobProgressSummaryOutput{})
@@ -10477,4 +11002,8 @@ func init() {
 	pulumi.RegisterOutputType(GetBucketsBucketListOriginPullRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetBucketsBucketListWebsiteOutput{})
 	pulumi.RegisterOutputType(GetBucketsBucketListWebsiteArrayOutput{})
+	pulumi.RegisterOutputType(GetVectorBucketsVectorBucketOutput{})
+	pulumi.RegisterOutputType(GetVectorBucketsVectorBucketArrayOutput{})
+	pulumi.RegisterOutputType(GetVectorIndexesIndexOutput{})
+	pulumi.RegisterOutputType(GetVectorIndexesIndexArrayOutput{})
 }

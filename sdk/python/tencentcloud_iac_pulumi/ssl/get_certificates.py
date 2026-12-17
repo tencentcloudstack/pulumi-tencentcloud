@@ -115,6 +115,23 @@ def get_certificates(id: Optional[_builtins.str] = None,
     example = tencentcloud.ssl.get_certificates()
     ```
 
+    ### Query SSL certificates by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.ssl.get_certificates(name="tf-example",
+        type="CA",
+        id="LCYouprI")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeCertificateDetail](https://www.tencentcloud.com/document/api/1007/36587)
+
 
     :param _builtins.str id: ID of the SSL certificate to be queried.
     :param _builtins.str name: Name of the SSL certificate to be queried.
@@ -153,6 +170,23 @@ def get_certificates_output(id: pulumi.Input[Optional[Optional[_builtins.str]]] 
 
     example = tencentcloud.ssl.get_certificates()
     ```
+
+    ### Query SSL certificates by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.ssl.get_certificates(name="tf-example",
+        type="CA",
+        id="LCYouprI")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeCertificateDetail](https://www.tencentcloud.com/document/api/1007/36587)
 
 
     :param _builtins.str id: ID of the SSL certificate to be queried.

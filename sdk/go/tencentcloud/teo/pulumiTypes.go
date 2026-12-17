@@ -392,7 +392,7 @@ func (o AccelerationDomainOriginInfoPrivateParameterArrayOutput) Index(i pulumi.
 }
 
 type ApplicationProxyIpv6 struct {
-	// - `on`: Enable.- `off`: Disable.
+	// `on`: Enable.- `off`: Disable.
 	Switch string `pulumi:"switch"`
 }
 
@@ -408,7 +408,7 @@ type ApplicationProxyIpv6Input interface {
 }
 
 type ApplicationProxyIpv6Args struct {
-	// - `on`: Enable.- `off`: Disable.
+	// `on`: Enable.- `off`: Disable.
 	Switch pulumi.StringInput `pulumi:"switch"`
 }
 
@@ -489,7 +489,7 @@ func (o ApplicationProxyIpv6Output) ToApplicationProxyIpv6PtrOutputWithContext(c
 	}).(ApplicationProxyIpv6PtrOutput)
 }
 
-// - `on`: Enable.- `off`: Disable.
+// `on`: Enable.- `off`: Disable.
 func (o ApplicationProxyIpv6Output) Switch() pulumi.StringOutput {
 	return o.ApplyT(func(v ApplicationProxyIpv6) string { return v.Switch }).(pulumi.StringOutput)
 }
@@ -518,7 +518,7 @@ func (o ApplicationProxyIpv6PtrOutput) Elem() ApplicationProxyIpv6Output {
 	}).(ApplicationProxyIpv6Output)
 }
 
-// - `on`: Enable.- `off`: Disable.
+// `on`: Enable.- `off`: Disable.
 func (o ApplicationProxyIpv6PtrOutput) Switch() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationProxyIpv6) *string {
 		if v == nil {

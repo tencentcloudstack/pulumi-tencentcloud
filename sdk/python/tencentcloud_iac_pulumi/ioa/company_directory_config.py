@@ -36,7 +36,7 @@ class CompanyDirectoryConfigArgs:
         """
         The set of arguments for constructing a CompanyDirectoryConfig resource.
 
-        :param pulumi.Input[_builtins.str] config: Configuration data encrypted by SM2 then Hex encoded.
+        :param pulumi.Input[_builtins.str] config: Configuration data encrypted by SM2 then Hex encoded. Example value: {"azure_tenant_id":"Directory (tenant) ID, required","client_id":"Application (client) ID, required","client_secret":"Client secret value, required","cloud_type":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","group_ids":"Add AAD Group IDs for synchronization"}.
         :param pulumi.Input[_builtins.bool] create_auth_config: Whether to synchronously create an auth source.
         :param pulumi.Input[_builtins.bool] display_on_login_page: Whether to display on the login page.
         :param pulumi.Input[_builtins.bool] sync_enable: Whether scheduled sync is enabled.
@@ -68,7 +68,7 @@ class CompanyDirectoryConfigArgs:
     @pulumi.getter
     def config(self) -> pulumi.Input[_builtins.str]:
         """
-        Configuration data encrypted by SM2 then Hex encoded.
+        Configuration data encrypted by SM2 then Hex encoded. Example value: {"azure_tenant_id":"Directory (tenant) ID, required","client_id":"Application (client) ID, required","client_secret":"Client secret value, required","cloud_type":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","group_ids":"Add AAD Group IDs for synchronization"}.
         """
         return pulumi.get(self, "config")
 
@@ -214,7 +214,7 @@ class _CompanyDirectoryConfigState:
         """
         Input properties used for looking up and filtering CompanyDirectoryConfig resources.
 
-        :param pulumi.Input[_builtins.str] config: Configuration data encrypted by SM2 then Hex encoded.
+        :param pulumi.Input[_builtins.str] config: Configuration data encrypted by SM2 then Hex encoded. Example value: {"azure_tenant_id":"Directory (tenant) ID, required","client_id":"Application (client) ID, required","client_secret":"Client secret value, required","cloud_type":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","group_ids":"Add AAD Group IDs for synchronization"}.
         :param pulumi.Input[_builtins.bool] create_auth_config: Whether to synchronously create an auth source.
         :param pulumi.Input[_builtins.str] description: Directory description.
         :param pulumi.Input[_builtins.bool] display_on_login_page: Whether to display on the login page.
@@ -253,7 +253,7 @@ class _CompanyDirectoryConfigState:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Configuration data encrypted by SM2 then Hex encoded.
+        Configuration data encrypted by SM2 then Hex encoded. Example value: {"azure_tenant_id":"Directory (tenant) ID, required","client_id":"Application (client) ID, required","client_secret":"Client secret value, required","cloud_type":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","group_ids":"Add AAD Group IDs for synchronization"}.
         """
         return pulumi.get(self, "config")
 
@@ -435,6 +435,33 @@ class CompanyDirectoryConfig(pulumi.CustomResource):
             ])
         ```
 
+        ### Usage notes:
+
+        * The script requires jq, xxd and an SM2-capable OpenSSL (1.1.1 or 3.x, non-FIPS build). Set OPENSSL_BIN when the binary is neither on PATH nor at /usr/local/openssl3/bin/openssl.
+        * sm2_public_key accepts 130 hex characters starting with 04, or 128 hex characters (the 04 prefix is added automatically).
+        * secret_text is the plaintext configuration JSON (see the config argument reference), for example {"azure_tenant_id":"...","client_id":"...","client_secret":"...","cloud_type":"Global","group_ids":"..."}. Keep it out of version control, e.g. pass it via TF_VAR_secret_text or a git-ignored *.tfvars.
+        * output_format selects the ciphertext layout: asn1 (default) is the DER-encoded SM2CipherText hex accepted by @tencent/tencentsm 3.x and the Go tjfoc/gmsm/emmansun/gmsm ASN.1 decoders; c1c3c2 is the flat C1||C3||C2 hex layout expected by legacy decoders.
+        * add_04_prefix only affects the c1c3c2 output: set it to true when the decryptor (for example the tjfoc/gmsm raw Decrypt) expects the 04 prefix.
+        * data.external.sm2_encrypt.result["ciphertext_hex"] (also exported as sm2_ciphertext_hex) is the value to pass to config:
+
+        ```python
+        import pulumi
+        import json
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.ioa.CompanyDirectoryConfig("example",
+            type="MicrosoftEntraID",
+            name="tf-example-aad",
+            config=sm2_encrypt["result"]["ciphertext_hex"],
+            sync_enable=True,
+            sync_policy="daily",
+            sync_policy_params=json.dumps({
+                "hour": 2,
+            }),
+            create_auth_config=True,
+            display_on_login_page=True)
+        ```
+
         ## API Reference
 
         This resource interacts with the following TencentCloud APIs:
@@ -455,7 +482,7 @@ class CompanyDirectoryConfig(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] config: Configuration data encrypted by SM2 then Hex encoded.
+        :param pulumi.Input[_builtins.str] config: Configuration data encrypted by SM2 then Hex encoded. Example value: {"azure_tenant_id":"Directory (tenant) ID, required","client_id":"Application (client) ID, required","client_secret":"Client secret value, required","cloud_type":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","group_ids":"Add AAD Group IDs for synchronization"}.
         :param pulumi.Input[_builtins.bool] create_auth_config: Whether to synchronously create an auth source.
         :param pulumi.Input[_builtins.str] description: Directory description.
         :param pulumi.Input[_builtins.bool] display_on_login_page: Whether to display on the login page.
@@ -506,6 +533,33 @@ class CompanyDirectoryConfig(pulumi.CustomResource):
                     "value": "Example Directory",
                 },
             ])
+        ```
+
+        ### Usage notes:
+
+        * The script requires jq, xxd and an SM2-capable OpenSSL (1.1.1 or 3.x, non-FIPS build). Set OPENSSL_BIN when the binary is neither on PATH nor at /usr/local/openssl3/bin/openssl.
+        * sm2_public_key accepts 130 hex characters starting with 04, or 128 hex characters (the 04 prefix is added automatically).
+        * secret_text is the plaintext configuration JSON (see the config argument reference), for example {"azure_tenant_id":"...","client_id":"...","client_secret":"...","cloud_type":"Global","group_ids":"..."}. Keep it out of version control, e.g. pass it via TF_VAR_secret_text or a git-ignored *.tfvars.
+        * output_format selects the ciphertext layout: asn1 (default) is the DER-encoded SM2CipherText hex accepted by @tencent/tencentsm 3.x and the Go tjfoc/gmsm/emmansun/gmsm ASN.1 decoders; c1c3c2 is the flat C1||C3||C2 hex layout expected by legacy decoders.
+        * add_04_prefix only affects the c1c3c2 output: set it to true when the decryptor (for example the tjfoc/gmsm raw Decrypt) expects the 04 prefix.
+        * data.external.sm2_encrypt.result["ciphertext_hex"] (also exported as sm2_ciphertext_hex) is the value to pass to config:
+
+        ```python
+        import pulumi
+        import json
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.ioa.CompanyDirectoryConfig("example",
+            type="MicrosoftEntraID",
+            name="tf-example-aad",
+            config=sm2_encrypt["result"]["ciphertext_hex"],
+            sync_enable=True,
+            sync_policy="daily",
+            sync_policy_params=json.dumps({
+                "hour": 2,
+            }),
+            create_auth_config=True,
+            display_on_login_page=True)
         ```
 
         ## API Reference
@@ -616,7 +670,7 @@ class CompanyDirectoryConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] config: Configuration data encrypted by SM2 then Hex encoded.
+        :param pulumi.Input[_builtins.str] config: Configuration data encrypted by SM2 then Hex encoded. Example value: {"azure_tenant_id":"Directory (tenant) ID, required","client_id":"Application (client) ID, required","client_secret":"Client secret value, required","cloud_type":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","group_ids":"Add AAD Group IDs for synchronization"}.
         :param pulumi.Input[_builtins.bool] create_auth_config: Whether to synchronously create an auth source.
         :param pulumi.Input[_builtins.str] description: Directory description.
         :param pulumi.Input[_builtins.bool] display_on_login_page: Whether to display on the login page.
@@ -649,7 +703,7 @@ class CompanyDirectoryConfig(pulumi.CustomResource):
     @pulumi.getter
     def config(self) -> pulumi.Output[_builtins.str]:
         """
-        Configuration data encrypted by SM2 then Hex encoded.
+        Configuration data encrypted by SM2 then Hex encoded. Example value: {"azure_tenant_id":"Directory (tenant) ID, required","client_id":"Application (client) ID, required","client_secret":"Client secret value, required","cloud_type":"Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version","group_ids":"Add AAD Group IDs for synchronization"}.
         """
         return pulumi.get(self, "config")
 

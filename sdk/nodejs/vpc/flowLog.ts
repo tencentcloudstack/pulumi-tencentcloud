@@ -7,11 +7,119 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Provides a resource to create a vpc flowLog
+ * Provides a resource to create a vpc flow log
  *
  * > **NOTE:** The cloud server instance specifications that support stream log collection include: M6ce, M6p, SA3se, S4m, DA3, ITA3, I6t, I6, S5se, SA2, SK1, S4, S5, SN3ne, S3ne, S2ne, SA2a, S3ne, SW3a, SW3b, SW3ne, ITA3, IT5c, IT5, IT5c, IT3, I3, D3, DA2, D2, M6, MA2, M4, C6, IT3a, IT3b, IT3c, C4ne, CN3ne, C3ne, GI1, PNV4, GNV4v, GNV4, GT4, GI3X, GN7, GN7vw.
  *
  * > **NOTE:** The following models no longer support the collection of new stream logs, and the stock stream logs will no longer be reported for data from July 25, 2022: Standard models: S3, SA1, S2, S1;Memory type: M3, M2, M1;Calculation type: C4, CN3, C3, C2;Batch calculation type: BC1, BS1;HPCC: HCCIC5, HCCG5v.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cvm",
+ * });
+ * const image = tencentcloud.images.getInstance({
+ *     imageTypes: ["PUBLIC_IMAGE"],
+ *     imageNameRegex: "Final",
+ * });
+ * const instanceTypes = zones.then(zones => tencentcloud.instance.getTypes({
+ *     filters: [
+ *         {
+ *             name: "zone",
+ *             values: [zones.zones?.[0]?.name],
+ *         },
+ *         {
+ *             name: "instance-family",
+ *             values: ["S5"],
+ *         },
+ *     ],
+ *     cpuCoreCount: 2,
+ *     excludeSoldOut: true,
+ * }));
+ * const logset = new tencentcloud.cls.Logset("logset", {
+ *     logsetName: "logset",
+ *     tags: {
+ *         createBy: "Terraform",
+ *     },
+ * });
+ * const topic = new tencentcloud.cls.Topic("topic", {
+ *     topicName: "topic",
+ *     logsetId: logset.id,
+ *     autoSplit: false,
+ *     maxSplitPartitions: 20,
+ *     partitionCount: 1,
+ *     period: 10,
+ *     storageType: "hot",
+ *     tags: {
+ *         createBy: "Terraform",
+ *     },
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "subnet",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const example = new tencentcloud.eni.Instance("example", {
+ *     name: "tf-example",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     description: "eni desc",
+ *     ipv4Count: 1,
+ * });
+ * const exampleInstance = new tencentcloud.instance.Instance("example", {
+ *     instanceName: "tf-example",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     imageId: image.then(image => image.images?.[0]?.imageId),
+ *     instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+ *     systemDiskType: "CLOUD_PREMIUM",
+ *     disableSecurityService: true,
+ *     disableMonitorService: true,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ * });
+ * const exampleAttachment = new tencentcloud.eni.Attachment("example", {
+ *     eniId: example.id,
+ *     instanceId: exampleInstance.id,
+ * });
+ * const exampleFlowLog = new tencentcloud.vpc.FlowLog("example", {
+ *     flowLogName: "tf-example",
+ *     resourceType: "NETWORKINTERFACE",
+ *     resourceId: exampleAttachment.eniId,
+ *     trafficType: "ACCEPT",
+ *     vpcId: vpc.id,
+ *     flowLogDescription: "this is a testing flow log",
+ *     cloudLogId: topic.id,
+ *     storageType: "cls",
+ *     tags: {
+ *         createBy: "Terraform",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [CreateFlowLog](https://www.tencentcloud.com/document/api/215/36911)
+ *   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+ * * Read:
+ *   - [DescribeFlowLogs](https://www.tencentcloud.com/document/api/215/36908)
+ *   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+ * * Update:
+ *   - [ModifyFlowLogAttribute](https://www.tencentcloud.com/document/api/215/36907)
+ *   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+ * * Delete: [DeleteFlowLog](https://www.tencentcloud.com/document/api/215/36910)
  *
  * ## Import
  *

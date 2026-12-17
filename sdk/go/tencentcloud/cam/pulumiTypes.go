@@ -1531,7 +1531,7 @@ type GetListAttachedUserPolicyPolicyList struct {
 	PolicyId string `pulumi:"policyId"`
 	// Policy Name.
 	PolicyName string `pulumi:"policyName"`
-	// Policy type (1 represents custom policy, 2 represents preset policy).
+	// Policy type.
 	StrategyType string `pulumi:"strategyType"`
 }
 
@@ -1563,7 +1563,7 @@ type GetListAttachedUserPolicyPolicyListArgs struct {
 	PolicyId pulumi.StringInput `pulumi:"policyId"`
 	// Policy Name.
 	PolicyName pulumi.StringInput `pulumi:"policyName"`
-	// Policy type (1 represents custom policy, 2 represents preset policy).
+	// Policy type.
 	StrategyType pulumi.StringInput `pulumi:"strategyType"`
 }
 
@@ -1660,7 +1660,7 @@ func (o GetListAttachedUserPolicyPolicyListOutput) PolicyName() pulumi.StringOut
 	return o.ApplyT(func(v GetListAttachedUserPolicyPolicyList) string { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// Policy type (1 represents custom policy, 2 represents preset policy).
+// Policy type.
 func (o GetListAttachedUserPolicyPolicyListOutput) StrategyType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetListAttachedUserPolicyPolicyList) string { return v.StrategyType }).(pulumi.StringOutput)
 }

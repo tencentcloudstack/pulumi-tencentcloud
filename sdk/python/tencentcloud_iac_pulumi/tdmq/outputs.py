@@ -1285,7 +1285,7 @@ class GetRabbitmqNodeListNodeListResult(dict):
         :param _builtins.str cpu_usage: CPU usageNote: This field may return null, indicating that no valid value can be obtained.
         :param _builtins.str disk_usage: disk usageNote: This field may return null, indicating that no valid value can be obtained.
         :param _builtins.int memory: Memory usage, in MBNote: This field may return null, indicating that no valid value can be obtained.
-        :param _builtins.str node_name: node nameNote: This field may return null, indicating that no valid value can be obtained.
+        :param _builtins.str node_name: Fuzzy search node name.
         :param _builtins.str node_status: node statusNote: This field may return null, indicating that no valid value can be obtained.
         :param _builtins.int process_number: Number of Erlang processes for RabbitmqNote: This field may return null, indicating that no valid value can be obtained.
         """
@@ -1324,7 +1324,7 @@ class GetRabbitmqNodeListNodeListResult(dict):
     @pulumi.getter(name="nodeName")
     def node_name(self) -> _builtins.str:
         """
-        node nameNote: This field may return null, indicating that no valid value can be obtained.
+        Fuzzy search node name.
         """
         return pulumi.get(self, "node_name")
 
@@ -2472,7 +2472,7 @@ class GetVipInstanceInstanceConfigResult(dict):
         :param _builtins.int max_queues_per_topic: Maximum number of queues per topicNote: This field may return null, indicating that no valid value can be obtained.
         :param _builtins.int max_topic_num: Maximum number of topics.
         :param _builtins.int max_tps_per_namespace: Single namespace TPS upper limit.
-        :param _builtins.int node_count: Number of cluster nodes.
+        :param _builtins.int node_count: Number of nodes.
         :param Sequence['GetVipInstanceInstanceConfigNodeDistributionArgs'] node_distributions: Node distribution.
         :param Sequence['GetVipInstanceInstanceConfigTopicDistributionArgs'] topic_distributions: Topic distribution.
         :param _builtins.int used_group_num: Number of used groups.
@@ -2544,7 +2544,7 @@ class GetVipInstanceInstanceConfigResult(dict):
     @pulumi.getter(name="nodeCount")
     def node_count(self) -> _builtins.int:
         """
-        Number of cluster nodes.
+        Number of nodes.
         """
         return pulumi.get(self, "node_count")
 

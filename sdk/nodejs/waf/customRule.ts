@@ -148,7 +148,7 @@ import * as utilities from "../utilities";
  *
  * ## Import
  *
- * waf custom rule can be imported using the id, e.g.
+ * waf custom rule can be imported using the domain#ruleId, e.g.
  *
  * ```sh
  * $ pulumi import tencentcloud:Waf/customRule:CustomRule example test.com#1100310609
@@ -183,6 +183,10 @@ export class CustomRule extends pulumi.CustomResource {
     }
 
     /**
+     * Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+     */
+    declare public readonly actionRatio: pulumi.Output<number>;
+    /**
      * Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
      */
     declare public readonly actionType: pulumi.Output<string>;
@@ -203,9 +207,21 @@ export class CustomRule extends pulumi.CustomResource {
      */
     declare public readonly jobType: pulumi.Output<string>;
     /**
+     * Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+     */
+    declare public readonly logicalOp: pulumi.Output<string>;
+    /**
      * Rule Name.
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * ID of the blocked page.
+     */
+    declare public readonly pageId: pulumi.Output<string>;
+    /**
+     * Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+     */
+    declare public readonly preview: pulumi.Output<number>;
     /**
      * If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
      */
@@ -240,12 +256,16 @@ export class CustomRule extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as CustomRuleState | undefined;
+            resourceInputs["actionRatio"] = state?.actionRatio;
             resourceInputs["actionType"] = state?.actionType;
             resourceInputs["domain"] = state?.domain;
             resourceInputs["expireTime"] = state?.expireTime;
             resourceInputs["jobDateTime"] = state?.jobDateTime;
             resourceInputs["jobType"] = state?.jobType;
+            resourceInputs["logicalOp"] = state?.logicalOp;
             resourceInputs["name"] = state?.name;
+            resourceInputs["pageId"] = state?.pageId;
+            resourceInputs["preview"] = state?.preview;
             resourceInputs["redirect"] = state?.redirect;
             resourceInputs["ruleId"] = state?.ruleId;
             resourceInputs["sortId"] = state?.sortId;
@@ -268,12 +288,16 @@ export class CustomRule extends pulumi.CustomResource {
             if (args?.strategies === undefined && !opts.urn) {
                 throw new Error("Missing required property 'strategies'");
             }
+            resourceInputs["actionRatio"] = args?.actionRatio;
             resourceInputs["actionType"] = args?.actionType;
             resourceInputs["domain"] = args?.domain;
             resourceInputs["expireTime"] = args?.expireTime;
             resourceInputs["jobDateTime"] = args?.jobDateTime;
             resourceInputs["jobType"] = args?.jobType;
+            resourceInputs["logicalOp"] = args?.logicalOp;
             resourceInputs["name"] = args?.name;
+            resourceInputs["pageId"] = args?.pageId;
+            resourceInputs["preview"] = args?.preview;
             resourceInputs["redirect"] = args?.redirect;
             resourceInputs["sortId"] = args?.sortId;
             resourceInputs["status"] = args?.status;
@@ -289,6 +313,10 @@ export class CustomRule extends pulumi.CustomResource {
  * Input properties used for looking up and filtering CustomRule resources.
  */
 export interface CustomRuleState {
+    /**
+     * Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+     */
+    actionRatio?: pulumi.Input<number | undefined>;
     /**
      * Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
      */
@@ -310,9 +338,21 @@ export interface CustomRuleState {
      */
     jobType?: pulumi.Input<string | undefined>;
     /**
+     * Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+     */
+    logicalOp?: pulumi.Input<string | undefined>;
+    /**
      * Rule Name.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the blocked page.
+     */
+    pageId?: pulumi.Input<string | undefined>;
+    /**
+     * Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+     */
+    preview?: pulumi.Input<number | undefined>;
     /**
      * If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
      */
@@ -340,6 +380,10 @@ export interface CustomRuleState {
  */
 export interface CustomRuleArgs {
     /**
+     * Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+     */
+    actionRatio?: pulumi.Input<number | undefined>;
+    /**
      * Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
      */
     actionType: pulumi.Input<string>;
@@ -360,9 +404,21 @@ export interface CustomRuleArgs {
      */
     jobType?: pulumi.Input<string | undefined>;
     /**
+     * Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+     */
+    logicalOp?: pulumi.Input<string | undefined>;
+    /**
      * Rule Name.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * ID of the blocked page.
+     */
+    pageId?: pulumi.Input<string | undefined>;
+    /**
+     * Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+     */
+    preview?: pulumi.Input<number | undefined>;
     /**
      * If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
      */

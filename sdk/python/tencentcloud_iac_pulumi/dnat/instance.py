@@ -301,6 +301,84 @@ class Instance(pulumi.CustomResource):
         """
         Provides a resource to create a NAT forwarding.
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        example = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="TencentOS Server 3.2 (Final)")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="example-vpc",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        eip_example = tencentcloud.eip.Instance("eip_example", name="tf_nat_gateway_eip")
+        example_gateway = tencentcloud.nat.Gateway("example",
+            name="tf_example_nat_gateway",
+            vpc_id=vpc.id,
+            bandwidth=100,
+            max_concurrent=1000000,
+            assigned_eip_sets=[eip_example.public_ip],
+            tags={
+                "tf_tag_key": "tf_tag_value",
+            })
+        example_instance = tencentcloud.instance.Instance("example",
+            instance_name="tf_example_instance",
+            availability_zone=zones.zones[0].name,
+            image_id=example.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            system_disk_size=50,
+            allocate_public_ip=True,
+            internet_max_bandwidth_out=10,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_instance2 = tencentcloud.dnat.Instance("example",
+            vpc_id=vpc.id,
+            nat_id=example_gateway.id,
+            protocol="TCP",
+            elastic_ip=eip_example.public_ip,
+            elastic_port="80",
+            private_ip=example_instance.private_ip,
+            private_port="9090",
+            description="desc.")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34756)
+          - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+        * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+        * Update:
+          - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+          - [ModifyNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34749)
+        * Delete:
+          - [DeleteNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34754)
+          - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+
         ## Import
 
         NAT forwarding can be imported using the id, e.g.
@@ -329,6 +407,84 @@ class Instance(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a NAT forwarding.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        example = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="TencentOS Server 3.2 (Final)")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="example-vpc",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        eip_example = tencentcloud.eip.Instance("eip_example", name="tf_nat_gateway_eip")
+        example_gateway = tencentcloud.nat.Gateway("example",
+            name="tf_example_nat_gateway",
+            vpc_id=vpc.id,
+            bandwidth=100,
+            max_concurrent=1000000,
+            assigned_eip_sets=[eip_example.public_ip],
+            tags={
+                "tf_tag_key": "tf_tag_value",
+            })
+        example_instance = tencentcloud.instance.Instance("example",
+            instance_name="tf_example_instance",
+            availability_zone=zones.zones[0].name,
+            image_id=example.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            system_disk_size=50,
+            allocate_public_ip=True,
+            internet_max_bandwidth_out=10,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_instance2 = tencentcloud.dnat.Instance("example",
+            vpc_id=vpc.id,
+            nat_id=example_gateway.id,
+            protocol="TCP",
+            elastic_ip=eip_example.public_ip,
+            elastic_port="80",
+            private_ip=example_instance.private_ip,
+            private_port="9090",
+            description="desc.")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34756)
+          - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+        * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+        * Update:
+          - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+          - [ModifyNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34749)
+        * Delete:
+          - [DeleteNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34754)
+          - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
 
         ## Import
 

@@ -42,6 +42,10 @@ import (
 //				ClientId:      pulumi.String("client"),
 //				Ip:            pulumi.String("192.168.1.1"),
 //				Remark:        pulumi.String("policy remark."),
+//				ResourceItems: pulumi.StringArray{
+//					pulumi.String("home/#"),
+//					pulumi.String("path/#"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -131,6 +135,8 @@ type AuthorizationPolicy struct {
 	Qos pulumi.StringOutput `pulumi:"qos"`
 	// Remarks, up to 128 characters.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
+	// Authorization resources, supports function expressions.
+	ResourceItems pulumi.StringArrayOutput `pulumi:"resourceItems"`
 	// Resources, requiring matching subscriptions.
 	Resources pulumi.StringPtrOutput `pulumi:"resources"`
 	// Condition - Reserved message 1, match reserved message; 2, match unreserved message, 3. match reserved and unreserved message.
@@ -215,6 +221,8 @@ type authorizationPolicyState struct {
 	Qos *string `pulumi:"qos"`
 	// Remarks, up to 128 characters.
 	Remark *string `pulumi:"remark"`
+	// Authorization resources, supports function expressions.
+	ResourceItems []string `pulumi:"resourceItems"`
 	// Resources, requiring matching subscriptions.
 	Resources *string `pulumi:"resources"`
 	// Condition - Reserved message 1, match reserved message; 2, match unreserved message, 3. match reserved and unreserved message.
@@ -246,6 +254,8 @@ type AuthorizationPolicyState struct {
 	Qos pulumi.StringPtrInput
 	// Remarks, up to 128 characters.
 	Remark pulumi.StringPtrInput
+	// Authorization resources, supports function expressions.
+	ResourceItems pulumi.StringArrayInput
 	// Resources, requiring matching subscriptions.
 	Resources pulumi.StringPtrInput
 	// Condition - Reserved message 1, match reserved message; 2, match unreserved message, 3. match reserved and unreserved message.
@@ -279,6 +289,8 @@ type authorizationPolicyArgs struct {
 	Qos string `pulumi:"qos"`
 	// Remarks, up to 128 characters.
 	Remark *string `pulumi:"remark"`
+	// Authorization resources, supports function expressions.
+	ResourceItems []string `pulumi:"resourceItems"`
 	// Resources, requiring matching subscriptions.
 	Resources *string `pulumi:"resources"`
 	// Condition - Reserved message 1, match reserved message; 2, match unreserved message, 3. match reserved and unreserved message.
@@ -309,6 +321,8 @@ type AuthorizationPolicyArgs struct {
 	Qos pulumi.StringInput
 	// Remarks, up to 128 characters.
 	Remark pulumi.StringPtrInput
+	// Authorization resources, supports function expressions.
+	ResourceItems pulumi.StringArrayInput
 	// Resources, requiring matching subscriptions.
 	Resources pulumi.StringPtrInput
 	// Condition - Reserved message 1, match reserved message; 2, match unreserved message, 3. match reserved and unreserved message.
@@ -457,6 +471,11 @@ func (o AuthorizationPolicyOutput) Qos() pulumi.StringOutput {
 // Remarks, up to 128 characters.
 func (o AuthorizationPolicyOutput) Remark() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AuthorizationPolicy) pulumi.StringPtrOutput { return v.Remark }).(pulumi.StringPtrOutput)
+}
+
+// Authorization resources, supports function expressions.
+func (o AuthorizationPolicyOutput) ResourceItems() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AuthorizationPolicy) pulumi.StringArrayOutput { return v.ResourceItems }).(pulumi.StringArrayOutput)
 }
 
 // Resources, requiring matching subscriptions.

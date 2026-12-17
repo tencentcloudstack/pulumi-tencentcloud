@@ -6,6 +6,36 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of tdmq rabbitmqNodeList
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const rabbitmqNodeList = tencentcloud.tdmq.getRabbitmqNodeList({
+ *     instanceId: "amqp-testtesttest",
+ *     nodeName: "keep-node",
+ *     filters: [{
+ *         name: "nodeStatus",
+ *         values: [
+ *             "running",
+ *             "down",
+ *         ],
+ *     }],
+ *     sortElement: "cpuUsage",
+ *     sortOrder: "descend",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRabbitMQNodeList](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQNodeList&type=document&lang=en)
+ */
 export function getRabbitmqNodeList(args: GetRabbitmqNodeListArgs, opts?: pulumi.InvokeOptions): Promise<GetRabbitmqNodeListResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Tdmq/getRabbitmqNodeList:getRabbitmqNodeList", {
@@ -22,11 +52,29 @@ export function getRabbitmqNodeList(args: GetRabbitmqNodeListArgs, opts?: pulumi
  * A collection of arguments for invoking getRabbitmqNodeList.
  */
 export interface GetRabbitmqNodeListArgs {
+    /**
+     * filter parameter name and valueNow there is only one nodeStatusrunning/downArray type, compatible with adding filter parameters later.
+     */
     filters?: inputs.Tdmq.GetRabbitmqNodeListFilter[];
+    /**
+     * rabbitmq cluster ID.
+     */
     instanceId: string;
+    /**
+     * Fuzzy search node name.
+     */
     nodeName?: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
+    /**
+     * Sort by the specified element, now there are only 2cpuUsage/diskUsage.
+     */
     sortElement?: string;
+    /**
+     * ascend/descend.
+     */
     sortOrder?: string;
 }
 
@@ -40,12 +88,48 @@ export interface GetRabbitmqNodeListResult {
      */
     readonly id: string;
     readonly instanceId: string;
+    /**
+     * cluster listNote: This field may return null, indicating that no valid value can be obtained.
+     */
     readonly nodeLists: outputs.Tdmq.GetRabbitmqNodeListNodeList[];
+    /**
+     * node nameNote: This field may return null, indicating that no valid value can be obtained.
+     */
     readonly nodeName?: string;
     readonly resultOutputFile?: string;
     readonly sortElement?: string;
     readonly sortOrder?: string;
 }
+/**
+ * Use this data source to query detailed information of tdmq rabbitmqNodeList
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const rabbitmqNodeList = tencentcloud.tdmq.getRabbitmqNodeList({
+ *     instanceId: "amqp-testtesttest",
+ *     nodeName: "keep-node",
+ *     filters: [{
+ *         name: "nodeStatus",
+ *         values: [
+ *             "running",
+ *             "down",
+ *         ],
+ *     }],
+ *     sortElement: "cpuUsage",
+ *     sortOrder: "descend",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRabbitMQNodeList](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQNodeList&type=document&lang=en)
+ */
 export function getRabbitmqNodeListOutput(args: GetRabbitmqNodeListOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetRabbitmqNodeListResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Tdmq/getRabbitmqNodeList:getRabbitmqNodeList", {
@@ -62,10 +146,28 @@ export function getRabbitmqNodeListOutput(args: GetRabbitmqNodeListOutputArgs, o
  * A collection of arguments for invoking getRabbitmqNodeList.
  */
 export interface GetRabbitmqNodeListOutputArgs {
+    /**
+     * filter parameter name and valueNow there is only one nodeStatusrunning/downArray type, compatible with adding filter parameters later.
+     */
     filters?: pulumi.Input<pulumi.Input<inputs.Tdmq.GetRabbitmqNodeListFilterArgs>[] | undefined>;
+    /**
+     * rabbitmq cluster ID.
+     */
     instanceId: pulumi.Input<string>;
+    /**
+     * Fuzzy search node name.
+     */
     nodeName?: pulumi.Input<string | undefined>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
+    /**
+     * Sort by the specified element, now there are only 2cpuUsage/diskUsage.
+     */
     sortElement?: pulumi.Input<string | undefined>;
+    /**
+     * ascend/descend.
+     */
     sortOrder?: pulumi.Input<string | undefined>;
 }

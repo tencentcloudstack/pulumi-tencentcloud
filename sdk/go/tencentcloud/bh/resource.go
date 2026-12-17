@@ -142,6 +142,12 @@ type Resource struct {
 	ExternalAccess pulumi.IntOutput `pulumi:"externalAccess"`
 	// 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
 	IntranetAccess pulumi.IntOutput `pulumi:"intranetAccess"`
+	// Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+	IoaResource pulumi.IntOutput `pulumi:"ioaResource"`
+	// Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+	PackageIoaBandwidth pulumi.IntOutput `pulumi:"packageIoaBandwidth"`
+	// Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+	PackageIoaUserCount pulumi.IntOutput `pulumi:"packageIoaUserCount"`
 	// Billing mode, 1 for prepaid.
 	PayMode pulumi.IntOutput `pulumi:"payMode"`
 	// Private IP address list of the bastion host instance.
@@ -252,6 +258,12 @@ type resourceState struct {
 	ExternalAccess *int `pulumi:"externalAccess"`
 	// 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
 	IntranetAccess *int `pulumi:"intranetAccess"`
+	// Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+	IoaResource *int `pulumi:"ioaResource"`
+	// Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+	PackageIoaBandwidth *int `pulumi:"packageIoaBandwidth"`
+	// Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+	PackageIoaUserCount *int `pulumi:"packageIoaUserCount"`
 	// Billing mode, 1 for prepaid.
 	PayMode *int `pulumi:"payMode"`
 	// Private IP address list of the bastion host instance.
@@ -297,6 +309,12 @@ type ResourceState struct {
 	ExternalAccess pulumi.IntPtrInput
 	// 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
 	IntranetAccess pulumi.IntPtrInput
+	// Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+	IoaResource pulumi.IntPtrInput
+	// Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+	PackageIoaBandwidth pulumi.IntPtrInput
+	// Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+	PackageIoaUserCount pulumi.IntPtrInput
 	// Billing mode, 1 for prepaid.
 	PayMode pulumi.IntPtrInput
 	// Private IP address list of the bastion host instance.
@@ -346,6 +364,12 @@ type resourceArgs struct {
 	ExternalAccess *int `pulumi:"externalAccess"`
 	// 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
 	IntranetAccess *int `pulumi:"intranetAccess"`
+	// Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+	IoaResource *int `pulumi:"ioaResource"`
+	// Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+	PackageIoaBandwidth *int `pulumi:"packageIoaBandwidth"`
+	// Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+	PackageIoaUserCount *int `pulumi:"packageIoaUserCount"`
 	// Billing mode, 1 for prepaid.
 	PayMode int `pulumi:"payMode"`
 	// Resource type. Values: standard/pro.
@@ -386,6 +410,12 @@ type ResourceArgs struct {
 	ExternalAccess pulumi.IntPtrInput
 	// 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
 	IntranetAccess pulumi.IntPtrInput
+	// Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+	IoaResource pulumi.IntPtrInput
+	// Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+	PackageIoaBandwidth pulumi.IntPtrInput
+	// Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+	PackageIoaUserCount pulumi.IntPtrInput
 	// Billing mode, 1 for prepaid.
 	PayMode pulumi.IntInput
 	// Resource type. Values: standard/pro.
@@ -530,6 +560,21 @@ func (o ResourceOutput) ExternalAccess() pulumi.IntOutput {
 // 0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.
 func (o ResourceOutput) IntranetAccess() pulumi.IntOutput {
 	return o.ApplyT(func(v *Resource) pulumi.IntOutput { return v.IntranetAccess }).(pulumi.IntOutput)
+}
+
+// Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+func (o ResourceOutput) IoaResource() pulumi.IntOutput {
+	return o.ApplyT(func(v *Resource) pulumi.IntOutput { return v.IoaResource }).(pulumi.IntOutput)
+}
+
+// Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+func (o ResourceOutput) PackageIoaBandwidth() pulumi.IntOutput {
+	return o.ApplyT(func(v *Resource) pulumi.IntOutput { return v.PackageIoaBandwidth }).(pulumi.IntOutput)
+}
+
+// Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+func (o ResourceOutput) PackageIoaUserCount() pulumi.IntOutput {
+	return o.ApplyT(func(v *Resource) pulumi.IntOutput { return v.PackageIoaUserCount }).(pulumi.IntOutput)
 }
 
 // Billing mode, 1 for prepaid.

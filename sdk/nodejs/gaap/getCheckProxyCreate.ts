@@ -9,6 +9,21 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.gaap.getCheckProxyCreate({
+ *     accessRegion: "Guangzhou",
+ *     realServerRegion: "Beijing",
+ *     bandwidth: 10,
+ *     concurrent: 2,
+ *     ipAddressVersion: "IPv4",
+ *     networkType: "normal",
+ *     packageType: "Thunder",
+ * });
+ * ```
+ *
  * ## API Reference
  *
  * This data source queries the following TencentCloud APIs:
@@ -98,6 +113,21 @@ export interface GetCheckProxyCreateResult {
  * Use this data source to query detailed information of gaap check proxy create
  *
  * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.gaap.getCheckProxyCreate({
+ *     accessRegion: "Guangzhou",
+ *     realServerRegion: "Beijing",
+ *     bandwidth: 10,
+ *     concurrent: 2,
+ *     ipAddressVersion: "IPv4",
+ *     networkType: "normal",
+ *     packageType: "Thunder",
+ * });
+ * ```
  *
  * ## API Reference
  *

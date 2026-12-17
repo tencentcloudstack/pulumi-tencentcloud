@@ -205,7 +205,42 @@ class Plan(pulumi.CustomResource):
                  prepaid_plan_param: pulumi.Input[Optional[Union['PlanPrepaidPlanParamArgs', 'PlanPrepaidPlanParamArgsDict']]] = None,
                  __props__=None):
         """
-        Create a Plan resource with the given unique name, props, and options.
+        Provides a resource to create a TEO plan
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.teo.Plan("example",
+            plan_type="personal",
+            prepaid_plan_param={
+                "period": 1,
+                "renew_flag": "off",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreatePlan](https://www.tencentcloud.com/document/api/1145/60514)
+        * Read: [DescribePlans](https://www.tencentcloud.com/document/api/1145/72310)
+        * Update:
+          - [ModifyPlan](https://www.tencentcloud.com/document/api/1145/60511)
+          - [RenewPlan](https://www.tencentcloud.com/document/api/1145/60510)
+          - [UpgradePlan](https://www.tencentcloud.com/document/api/1145/60509)
+        * Delete: [DestroyPlan](https://www.tencentcloud.com/document/api/1145/60513)
+
+        ## Import
+
+        TEO plan can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Teo/plan:Plan example edgeone-2o1xvpmq7nn
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -219,7 +254,42 @@ class Plan(pulumi.CustomResource):
                  args: PlanArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Plan resource with the given unique name, props, and options.
+        Provides a resource to create a TEO plan
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.teo.Plan("example",
+            plan_type="personal",
+            prepaid_plan_param={
+                "period": 1,
+                "renew_flag": "off",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreatePlan](https://www.tencentcloud.com/document/api/1145/60514)
+        * Read: [DescribePlans](https://www.tencentcloud.com/document/api/1145/72310)
+        * Update:
+          - [ModifyPlan](https://www.tencentcloud.com/document/api/1145/60511)
+          - [RenewPlan](https://www.tencentcloud.com/document/api/1145/60510)
+          - [UpgradePlan](https://www.tencentcloud.com/document/api/1145/60509)
+        * Delete: [DestroyPlan](https://www.tencentcloud.com/document/api/1145/60513)
+
+        ## Import
+
+        TEO plan can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Teo/plan:Plan example edgeone-2o1xvpmq7nn
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param PlanArgs args: The arguments to use to populate this resource's properties.

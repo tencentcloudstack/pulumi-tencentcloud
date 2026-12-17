@@ -47,6 +47,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ObjectDownloadOperation{}
 	case "tencentcloud:Cos/objectRestoreOperation:ObjectRestoreOperation":
 		r = &ObjectRestoreOperation{}
+	case "tencentcloud:Cos/vectorBucket:VectorBucket":
+		r = &VectorBucket{}
+	case "tencentcloud:Cos/vectorBucketPolicy:VectorBucketPolicy":
+		r = &VectorBucketPolicy{}
+	case "tencentcloud:Cos/vectorIndex:VectorIndex":
+		r = &VectorIndex{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -123,6 +129,21 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Cos/objectRestoreOperation",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Cos/vectorBucket",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Cos/vectorBucketPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Cos/vectorIndex",
 		&module{version},
 	)
 }

@@ -201,6 +201,8 @@ type CloudProductLogTaskV2 struct {
 	LogsetName pulumi.StringOutput `pulumi:"logsetName"`
 	// Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
+	// Log topic information. When creating a cloud product log task with `topicName` specified, a log topic with these attributes will be created.
+	TopicConfig CloudProductLogTaskV2TopicConfigPtrOutput `pulumi:"topicConfig"`
 	// Log topic ID. Obtain it via the DescribeTopics API.
 	TopicId pulumi.StringOutput `pulumi:"topicId"`
 	// Log topic name, required when `topicId` is not specified. If the log topic does not exist, it will be created automatically.
@@ -303,6 +305,8 @@ type cloudProductLogTaskV2State struct {
 	LogsetName *string `pulumi:"logsetName"`
 	// Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
 	Tags map[string]string `pulumi:"tags"`
+	// Log topic information. When creating a cloud product log task with `topicName` specified, a log topic with these attributes will be created.
+	TopicConfig *CloudProductLogTaskV2TopicConfig `pulumi:"topicConfig"`
 	// Log topic ID. Obtain it via the DescribeTopics API.
 	TopicId *string `pulumi:"topicId"`
 	// Log topic name, required when `topicId` is not specified. If the log topic does not exist, it will be created automatically.
@@ -361,6 +365,8 @@ type CloudProductLogTaskV2State struct {
 	LogsetName pulumi.StringPtrInput
 	// Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
 	Tags pulumi.StringMapInput
+	// Log topic information. When creating a cloud product log task with `topicName` specified, a log topic with these attributes will be created.
+	TopicConfig CloudProductLogTaskV2TopicConfigPtrInput
 	// Log topic ID. Obtain it via the DescribeTopics API.
 	TopicId pulumi.StringPtrInput
 	// Log topic name, required when `topicId` is not specified. If the log topic does not exist, it will be created automatically.
@@ -423,6 +429,8 @@ type cloudProductLogTaskV2Args struct {
 	LogsetName *string `pulumi:"logsetName"`
 	// Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
 	Tags map[string]string `pulumi:"tags"`
+	// Log topic information. When creating a cloud product log task with `topicName` specified, a log topic with these attributes will be created.
+	TopicConfig *CloudProductLogTaskV2TopicConfig `pulumi:"topicConfig"`
 	// Log topic ID. Obtain it via the DescribeTopics API.
 	TopicId *string `pulumi:"topicId"`
 	// Log topic name, required when `topicId` is not specified. If the log topic does not exist, it will be created automatically.
@@ -482,6 +490,8 @@ type CloudProductLogTaskV2Args struct {
 	LogsetName pulumi.StringPtrInput
 	// Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
 	Tags pulumi.StringMapInput
+	// Log topic information. When creating a cloud product log task with `topicName` specified, a log topic with these attributes will be created.
+	TopicConfig CloudProductLogTaskV2TopicConfigPtrInput
 	// Log topic ID. Obtain it via the DescribeTopics API.
 	TopicId pulumi.StringPtrInput
 	// Log topic name, required when `topicId` is not specified. If the log topic does not exist, it will be created automatically.
@@ -660,6 +670,11 @@ func (o CloudProductLogTaskV2Output) LogsetName() pulumi.StringOutput {
 // Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.
 func (o CloudProductLogTaskV2Output) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *CloudProductLogTaskV2) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+// Log topic information. When creating a cloud product log task with `topicName` specified, a log topic with these attributes will be created.
+func (o CloudProductLogTaskV2Output) TopicConfig() CloudProductLogTaskV2TopicConfigPtrOutput {
+	return o.ApplyT(func(v *CloudProductLogTaskV2) CloudProductLogTaskV2TopicConfigPtrOutput { return v.TopicConfig }).(CloudProductLogTaskV2TopicConfigPtrOutput)
 }
 
 // Log topic ID. Obtain it via the DescribeTopics API.

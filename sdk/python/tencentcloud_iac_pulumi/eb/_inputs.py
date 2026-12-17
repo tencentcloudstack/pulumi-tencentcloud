@@ -1060,7 +1060,7 @@ class GetSearchFilterArgsDict(TypedDict):
     """
     operator: NotRequired[_builtins.str]
     """
-    operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+    operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
     """
     type: NotRequired[_builtins.str]
     """
@@ -1068,7 +1068,7 @@ class GetSearchFilterArgsDict(TypedDict):
     """
     value: NotRequired[_builtins.str]
     """
-    Filter value, range operation needs to enter two values at the same time, separated by commas.
+    Filter values, range operations need to enter two values at the same time, separated by commas.
     """
 
 @pulumi.input_type
@@ -1082,9 +1082,9 @@ class GetSearchFilterArgs:
         """
         :param Sequence['GetSearchFilterFilterArgs'] filters: LogFilters array.
         :param _builtins.str key: filter field name.
-        :param _builtins.str operator: operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+        :param _builtins.str operator: operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
         :param _builtins.str type: The logical relationship of the level filters, the value AND or OR.
-        :param _builtins.str value: Filter value, range operation needs to enter two values at the same time, separated by commas.
+        :param _builtins.str value: Filter values, range operations need to enter two values at the same time, separated by commas.
         """
         if filters is not None:
             pulumi.set(__self__, "filters", filters)
@@ -1125,7 +1125,7 @@ class GetSearchFilterArgs:
     @pulumi.getter
     def operator(self) -> Optional[_builtins.str]:
         """
-        operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+        operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
         """
         return pulumi.get(self, "operator")
 
@@ -1149,7 +1149,7 @@ class GetSearchFilterArgs:
     @pulumi.getter
     def value(self) -> Optional[_builtins.str]:
         """
-        Filter value, range operation needs to enter two values at the same time, separated by commas.
+        Filter values, range operations need to enter two values at the same time, separated by commas.
         """
         return pulumi.get(self, "value")
 

@@ -31,6 +31,52 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Security
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query security groups by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         SecurityGroupId = "sg-e699atb7",
+        ///     });
+        /// 
+        ///     var example2 = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///     });
+        /// 
+        ///     var example3 = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         ProjectId = 0,
+        ///     });
+        /// 
+        ///     var example4 = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         Tags = 
+        ///         {
+        ///             { "createBy", "Terraform" },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+        ///   - [DescribeSecurityGroupAssociationStatistics](https://www.tencentcloud.com/document/api/215/17799)
+        ///   - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+        ///   - [DescribeSecurityGroups](https://www.tencentcloud.com/document/api/215/15808)
         /// </summary>
         public static Task<GetGroupsResult> InvokeAsync(GetGroupsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetGroupsResult>("tencentcloud:Security/getGroups:getGroups", args ?? new GetGroupsArgs(), options.WithDefaults());
@@ -54,6 +100,52 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Security
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query security groups by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         SecurityGroupId = "sg-e699atb7",
+        ///     });
+        /// 
+        ///     var example2 = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///     });
+        /// 
+        ///     var example3 = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         ProjectId = 0,
+        ///     });
+        /// 
+        ///     var example4 = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         Tags = 
+        ///         {
+        ///             { "createBy", "Terraform" },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+        ///   - [DescribeSecurityGroupAssociationStatistics](https://www.tencentcloud.com/document/api/215/17799)
+        ///   - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+        ///   - [DescribeSecurityGroups](https://www.tencentcloud.com/document/api/215/15808)
         /// </summary>
         public static Output<GetGroupsResult> Invoke(GetGroupsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetGroupsResult>("tencentcloud:Security/getGroups:getGroups", args ?? new GetGroupsInvokeArgs(), options.WithDefaults());
@@ -77,6 +169,52 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Security
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query security groups by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         SecurityGroupId = "sg-e699atb7",
+        ///     });
+        /// 
+        ///     var example2 = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///     });
+        /// 
+        ///     var example3 = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         ProjectId = 0,
+        ///     });
+        /// 
+        ///     var example4 = Tencentcloud.Security.GetGroups.Invoke(new()
+        ///     {
+        ///         Tags = 
+        ///         {
+        ///             { "createBy", "Terraform" },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+        ///   - [DescribeSecurityGroupAssociationStatistics](https://www.tencentcloud.com/document/api/215/17799)
+        ///   - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+        ///   - [DescribeSecurityGroups](https://www.tencentcloud.com/document/api/215/15808)
         /// </summary>
         public static Output<GetGroupsResult> Invoke(GetGroupsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetGroupsResult>("tencentcloud:Security/getGroups:getGroups", args ?? new GetGroupsInvokeArgs(), options.WithDefaults());

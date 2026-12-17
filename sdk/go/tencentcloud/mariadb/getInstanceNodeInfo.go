@@ -11,6 +11,39 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of mariadb instanceNodeInfo
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/mariadb"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := mariadb.GetInstanceNodeInfo(ctx, &mariadb.GetInstanceNodeInfoArgs{
+//				InstanceId: "tdsql-9vqvls95",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeInstanceNodeInfo](https://www.tencentcloud.com/document/api/237/40253)
 func GetInstanceNodeInfo(ctx *pulumi.Context, args *GetInstanceNodeInfoArgs, opts ...pulumi.InvokeOption) (*GetInstanceNodeInfoResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetInstanceNodeInfoResult
@@ -23,15 +56,18 @@ func GetInstanceNodeInfo(ctx *pulumi.Context, args *GetInstanceNodeInfoArgs, opt
 
 // A collection of arguments for invoking getInstanceNodeInfo.
 type GetInstanceNodeInfoArgs struct {
-	InstanceId       string  `pulumi:"instanceId"`
+	// Instance ID, such as tdsql-6ltok4u9.
+	InstanceId string `pulumi:"instanceId"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getInstanceNodeInfo.
 type GetInstanceNodeInfoResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id               string                         `pulumi:"id"`
-	InstanceId       string                         `pulumi:"instanceId"`
+	Id         string `pulumi:"id"`
+	InstanceId string `pulumi:"instanceId"`
+	// Node information.
 	NodesInfos       []GetInstanceNodeInfoNodesInfo `pulumi:"nodesInfos"`
 	ResultOutputFile *string                        `pulumi:"resultOutputFile"`
 }
@@ -43,7 +79,9 @@ func GetInstanceNodeInfoOutput(ctx *pulumi.Context, args GetInstanceNodeInfoOutp
 
 // A collection of arguments for invoking getInstanceNodeInfo.
 type GetInstanceNodeInfoOutputArgs struct {
-	InstanceId       pulumi.StringInput    `pulumi:"instanceId"`
+	// Instance ID, such as tdsql-6ltok4u9.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
@@ -75,6 +113,7 @@ func (o GetInstanceNodeInfoResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceNodeInfoResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// Node information.
 func (o GetInstanceNodeInfoResultOutput) NodesInfos() GetInstanceNodeInfoNodesInfoArrayOutput {
 	return o.ApplyT(func(v GetInstanceNodeInfoResult) []GetInstanceNodeInfoNodesInfo { return v.NodesInfos }).(GetInstanceNodeInfoNodesInfoArrayOutput)
 }

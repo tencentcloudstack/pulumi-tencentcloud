@@ -6,6 +6,55 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this resource to create dayu layer 4 rule
+ *
+ * > **NOTE:** This resource only support resource Anti-DDoS of type `bgpip` and `net`
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const testRule = new tencentcloud.dayu.L4Rule("test_rule", {
+ *     resourceType: "bgpip",
+ *     resourceId: "bgpip-00000294",
+ *     name: "rule_test",
+ *     protocol: "TCP",
+ *     sPort: 80,
+ *     dPort: 60,
+ *     sourceType: 2,
+ *     healthCheckSwitch: true,
+ *     healthCheckTimeout: 30,
+ *     healthCheckInterval: 35,
+ *     healthCheckHealthNum: 5,
+ *     healthCheckUnhealthNum: 10,
+ *     sessionSwitch: false,
+ *     sessionTime: 300,
+ *     sourceLists: [
+ *         {
+ *             source: "1.1.1.1",
+ *             weight: 100,
+ *         },
+ *         {
+ *             source: "2.2.2.2",
+ *             weight: 50,
+ *         },
+ *     ],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateNewL4Rules](https://www.tencentcloud.com/search/?wd=CreateNewL4Rules&type=document&lang=en)
+ * * Read: [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&type=document&lang=en)
+ * * Delete:
+ *   - [DeleteNewL4Rules](https://www.tencentcloud.com/search/?wd=DeleteNewL4Rules&type=document&lang=en)
+ *   - [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&type=document&lang=en)
+ */
 export class L4RuleV2 extends pulumi.CustomResource {
     /**
      * Get an existing L4RuleV2 resource's state with the given name, ID, and optional extra

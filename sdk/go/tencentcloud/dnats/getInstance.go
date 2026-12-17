@@ -12,6 +12,53 @@ import (
 )
 
 // Use this data source to query detailed information of DNATs.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dnats"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// query by nat gateway id
+//			_, err := dnats.GetInstance(ctx, &dnats.GetInstanceArgs{
+//				NatId: pulumi.StringRef("nat-xfaq1"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// query by vpc id
+//			_, err = dnats.GetInstance(ctx, &dnats.GetInstanceArgs{
+//				VpcId: pulumi.StringRef("vpc-xfqag"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// query by elastic ip
+//			_, err = dnats.GetInstance(ctx, &dnats.GetInstanceArgs{
+//				ElasticIp: pulumi.StringRef("123.207.115.136"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
 func GetInstance(ctx *pulumi.Context, args *GetInstanceArgs, opts ...pulumi.InvokeOption) (*GetInstanceResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetInstanceResult

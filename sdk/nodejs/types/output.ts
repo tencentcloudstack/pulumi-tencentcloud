@@ -54,6 +54,513 @@ export namespace Address {
 }
 
 export namespace Ags {
+    export interface GetSandboxInstancesInstanceSet {
+        /**
+         * Sandbox access authentication mode. Valid values: `DEFAULT` (default, i.e. TOKEN authentication), `TOKEN` (Token authentication, all port access requires a TOKEN), `NONE` (no authentication, all port access does not require a TOKEN), `PUBLIC` (public mode, the ENVD management port (49983) access requires a TOKEN while other ports do not). Default value: `DEFAULT`.
+         */
+        authMode: string;
+        /**
+         * Sandbox configuration of desktop computer environments.
+         */
+        computerConfiguration: outputs.Ags.GetSandboxInstancesInstanceSetComputerConfiguration;
+        /**
+         * Creation time in ISO 8601 format.
+         */
+        createTime: string;
+        /**
+         * Custom configuration of the sandbox instance.
+         */
+        customConfiguration: outputs.Ags.GetSandboxInstancesInstanceSetCustomConfiguration;
+        /**
+         * Expiration time in ISO 8601 format. Null means no expiration time.
+         */
+        expiresAt: string;
+        /**
+         * Unique identifier of the sandbox instance.
+         */
+        instanceId: string;
+        /**
+         * Sandbox instance metadata.
+         */
+        metadatas: outputs.Ags.GetSandboxInstancesInstanceSetMetadata[];
+        /**
+         * Storage mount options.
+         */
+        mountOptions: outputs.Ags.GetSandboxInstancesInstanceSetMountOption[];
+        /**
+         * Network mode. Valid values: `PUBLIC` (public network access), `SANDBOX` (no network), `INTERNAL_SERVICE` (Tencent Cloud internal public services). It can override the network configuration at the tool level, but it is ineffective if the tool itself does not support VPC networks.
+         */
+        networkMode: string;
+        /**
+         * Whether the instance is persistent.
+         */
+        persistent: boolean;
+        /**
+         * Instance status. Valid values: `STARTING` (starting), `RUNNING` (running), `STOPPING` (stopping), `STOPPED` (stopped), `STOP_FAILED` (stop failed), `FAILED` (failed), `RESIZING` (updating instance specifications).
+         */
+        status: string;
+        /**
+         * Stop reason: `manual` (manual), `timeout` (timeout), `error` (error), `system` (system). It has a value only when the status is `STOPPED`, `STOP_FAILED` or `FAILED`. When the provider fails to stop the instance, the status is `STOP_FAILED` and the reason is `error`.
+         */
+        stopReason: string;
+        /**
+         * Timeout in seconds. Null means no timeout is set.
+         */
+        timeoutSeconds: number;
+        /**
+         * Id of the sandbox tool the instance belongs to.
+         */
+        toolId: string;
+        /**
+         * Name of the sandbox tool the instance belongs to.
+         */
+        toolName: string;
+        /**
+         * Last updated time in ISO 8601 format.
+         */
+        updateTime: string;
+    }
+
+    export interface GetSandboxInstancesInstanceSetComputerConfiguration {
+        /**
+         * Built-in OSWorld configuration.
+         */
+        osWorldConfiguration: outputs.Ags.GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfiguration;
+        /**
+         * WAA sandbox tool configuration.
+         */
+        waaConfiguration: outputs.Ags.GetSandboxInstancesInstanceSetComputerConfigurationWaaConfiguration;
+    }
+
+    export interface GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfiguration {
+        /**
+         * Built-in OSWorld version. Valid values: `osworld1` (osworld v1), `osworld2` (osworld v2). Default value: `osworld1`.
+         */
+        version: string;
+    }
+
+    export interface GetSandboxInstancesInstanceSetComputerConfigurationWaaConfiguration {
+        /**
+         * Id of the custom WAA image.
+         */
+        imageId: string;
+    }
+
+    export interface GetSandboxInstancesInstanceSetCustomConfiguration {
+        /**
+         * Startup arguments.
+         */
+        args: string[];
+        /**
+         * Startup command.
+         */
+        commands: string[];
+        /**
+         * Sandbox DNS configuration.
+         */
+        dnsConfig: outputs.Ags.GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig;
+        /**
+         * Environment variables.
+         */
+        envs: outputs.Ags.GetSandboxInstancesInstanceSetCustomConfigurationEnv[];
+        /**
+         * Image address.
+         */
+        image: string;
+        /**
+         * Image digest.
+         */
+        imageDigest: string;
+        /**
+         * Image registry type. Valid values: `enterprise`, `personal`, `custom`. `enterprise`: TCR enterprise container image service; `personal`: CCR personal container image service.
+         */
+        imageRegistryType: string;
+        /**
+         * Port configuration.
+         */
+        ports: outputs.Ags.GetSandboxInstancesInstanceSetCustomConfigurationPort[];
+        /**
+         * Probe configuration.
+         */
+        probe: outputs.Ags.GetSandboxInstancesInstanceSetCustomConfigurationProbe;
+        /**
+         * Resource configuration.
+         */
+        resources: outputs.Ags.GetSandboxInstancesInstanceSetCustomConfigurationResources;
+        /**
+         * Sandbox security context.
+         */
+        securityContext: outputs.Ags.GetSandboxInstancesInstanceSetCustomConfigurationSecurityContext;
+    }
+
+    export interface GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig {
+        /**
+         * Configuration options, corresponding to the options of resolv.conf.
+         */
+        options: string[];
+        /**
+         * Search domains, corresponding to the `search` directive of resolv.conf.
+         */
+        searches: string[];
+        /**
+         * DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+         */
+        servers: string[];
+    }
+
+    export interface GetSandboxInstancesInstanceSetCustomConfigurationEnv {
+        /**
+         * Name of the storage configuration in the sandbox tool.
+         */
+        name: string;
+        /**
+         * Metadata value.
+         */
+        value: string;
+    }
+
+    export interface GetSandboxInstancesInstanceSetCustomConfigurationPort {
+        /**
+         * Name of the storage configuration in the sandbox tool.
+         */
+        name: string;
+        /**
+         * Port number.
+         */
+        port: number;
+        /**
+         * Protocol.
+         */
+        protocol: string;
+    }
+
+    export interface GetSandboxInstancesInstanceSetCustomConfigurationProbe {
+        /**
+         * Failure threshold of the health check.
+         */
+        failureThreshold: number;
+        /**
+         * HTTP GET probe configuration.
+         */
+        httpGet: outputs.Ags.GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet;
+        /**
+         * Interval in milliseconds between two health check probes.
+         */
+        probePeriodMs: number;
+        /**
+         * Timeout in milliseconds of a single health check probe.
+         */
+        probeTimeoutMs: number;
+        /**
+         * Timeout in milliseconds for the health check to become ready.
+         */
+        readyTimeoutMs: number;
+        /**
+         * Success threshold of the health check.
+         */
+        successThreshold: number;
+    }
+
+    export interface GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet {
+        /**
+         * Request path.
+         */
+        path: string;
+        /**
+         * Port number.
+         */
+        port: number;
+        /**
+         * Request scheme.
+         */
+        scheme: string;
+    }
+
+    export interface GetSandboxInstancesInstanceSetCustomConfigurationResources {
+        /**
+         * Amount of cpu resources.
+         */
+        cpu: string;
+        /**
+         * Amount of memory resources.
+         */
+        memory: string;
+        /**
+         * Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`. Note: this field may return null, which indicates no valid value.
+         */
+        storage: string;
+    }
+
+    export interface GetSandboxInstancesInstanceSetCustomConfigurationSecurityContext {
+        /**
+         * POSIX capabilities that can be added to or removed from the running container.
+         */
+        capabilities: outputs.Ags.GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilities;
+        /**
+         * Whether privileged mode is enabled. Default value: `true`.
+         */
+        privileged: boolean;
+    }
+
+    export interface GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilities {
+        /**
+         * Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+         */
+        adds: string[];
+        /**
+         * Capabilities to drop. Reference value: `["ALL"]`.
+         */
+        drops: string[];
+    }
+
+    export interface GetSandboxInstancesInstanceSetMetadata {
+        /**
+         * Name of the storage configuration in the sandbox tool.
+         */
+        name: string;
+        /**
+         * Metadata value.
+         */
+        value: string;
+    }
+
+    export interface GetSandboxInstancesInstanceSetMountOption {
+        /**
+         * Local mount path of the sandbox instance (optional). By default it inherits the storage configuration of the tool.
+         */
+        mountPath: string;
+        /**
+         * Name of the storage configuration in the sandbox tool.
+         */
+        name: string;
+        /**
+         * Read and write permission of the sandbox instance storage mount (optional). By default it inherits the storage configuration of the tool.
+         */
+        readOnly: boolean;
+        /**
+         * Sub path of the sandbox instance storage mount (optional).
+         */
+        subPath: string;
+    }
+
+    export interface SandboxInstanceComputerConfiguration {
+        /**
+         * Built-in OSWorld configuration.
+         */
+        osWorldConfiguration?: outputs.Ags.SandboxInstanceComputerConfigurationOsWorldConfiguration;
+        /**
+         * WAA sandbox configuration.
+         */
+        waaConfiguration?: outputs.Ags.SandboxInstanceComputerConfigurationWaaConfiguration;
+    }
+
+    export interface SandboxInstanceComputerConfigurationOsWorldConfiguration {
+        /**
+         * Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+         */
+        version: string;
+    }
+
+    export interface SandboxInstanceComputerConfigurationWaaConfiguration {
+        /**
+         * Custom WAA image id.
+         */
+        imageId?: string;
+    }
+
+    export interface SandboxInstanceCustomConfiguration {
+        /**
+         * Startup arguments. The order is preserved.
+         */
+        args?: string[];
+        /**
+         * Startup command.
+         */
+        commands?: string[];
+        /**
+         * Sandbox DNS configuration.
+         */
+        dnsConfig?: outputs.Ags.SandboxInstanceCustomConfigurationDnsConfig;
+        /**
+         * Environment variables.
+         */
+        envs?: outputs.Ags.SandboxInstanceCustomConfigurationEnv[];
+        /**
+         * Image address.
+         */
+        image?: string;
+        /**
+         * Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+         */
+        imageRegistryType?: string;
+        /**
+         * Port configuration.
+         */
+        ports?: outputs.Ags.SandboxInstanceCustomConfigurationPort[];
+        /**
+         * Probe configuration.
+         */
+        probe?: outputs.Ags.SandboxInstanceCustomConfigurationProbe;
+        /**
+         * Resource configuration.
+         */
+        resources?: outputs.Ags.SandboxInstanceCustomConfigurationResources;
+        /**
+         * Sandbox security context.
+         */
+        securityContext?: outputs.Ags.SandboxInstanceCustomConfigurationSecurityContext;
+    }
+
+    export interface SandboxInstanceCustomConfigurationDnsConfig {
+        /**
+         * Options, corresponding to the options of resolv.conf.
+         */
+        options?: string[];
+        /**
+         * Search domains, corresponding to the `search` directive of resolv.conf.
+         */
+        searches?: string[];
+        /**
+         * DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+         */
+        servers: string[];
+    }
+
+    export interface SandboxInstanceCustomConfigurationEnv {
+        /**
+         * Environment variable name.
+         */
+        name?: string;
+        /**
+         * Environment variable value.
+         */
+        value?: string;
+    }
+
+    export interface SandboxInstanceCustomConfigurationPort {
+        /**
+         * Port name.
+         */
+        name?: string;
+        /**
+         * Port number.
+         */
+        port?: number;
+        /**
+         * Protocol.
+         */
+        protocol?: string;
+    }
+
+    export interface SandboxInstanceCustomConfigurationProbe {
+        /**
+         * Number of consecutive failures required to mark the probe as unhealthy.
+         */
+        failureThreshold?: number;
+        /**
+         * HTTP GET probe configuration.
+         */
+        httpGet?: outputs.Ags.SandboxInstanceCustomConfigurationProbeHttpGet;
+        /**
+         * Interval in milliseconds between two probes.
+         */
+        probePeriodMs?: number;
+        /**
+         * Timeout in milliseconds of a single probe.
+         */
+        probeTimeoutMs?: number;
+        /**
+         * Timeout in milliseconds for the probe to become ready.
+         */
+        readyTimeoutMs?: number;
+        /**
+         * Number of consecutive successes required to mark the probe as healthy.
+         */
+        successThreshold?: number;
+    }
+
+    export interface SandboxInstanceCustomConfigurationProbeHttpGet {
+        /**
+         * Request path.
+         */
+        path?: string;
+        /**
+         * Request port.
+         */
+        port?: number;
+        /**
+         * Request scheme.
+         */
+        scheme?: string;
+    }
+
+    export interface SandboxInstanceCustomConfigurationResources {
+        /**
+         * Amount of cpu resources.
+         */
+        cpu?: string;
+        /**
+         * Amount of memory resources.
+         */
+        memory?: string;
+        /**
+         * Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+         */
+        storage?: string;
+    }
+
+    export interface SandboxInstanceCustomConfigurationSecurityContext {
+        /**
+         * POSIX capabilities that can be added to or removed from the running container.
+         */
+        capabilities?: outputs.Ags.SandboxInstanceCustomConfigurationSecurityContextCapabilities;
+        /**
+         * Whether the sandbox runs in privileged mode. Default value: `true`.
+         */
+        privileged: boolean;
+    }
+
+    export interface SandboxInstanceCustomConfigurationSecurityContextCapabilities {
+        /**
+         * Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+         */
+        adds?: string[];
+        /**
+         * Capabilities to drop. Reference value: `["ALL"]`.
+         */
+        drops?: string[];
+    }
+
+    export interface SandboxInstanceMetadata {
+        /**
+         * Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+         */
+        name?: string;
+        /**
+         * Metadata value.
+         */
+        value?: string;
+    }
+
+    export interface SandboxInstanceMountOption {
+        /**
+         * Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+         */
+        mountPath?: string;
+        /**
+         * Name of the storage configuration in the sandbox tool.
+         */
+        name?: string;
+        /**
+         * Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+         */
+        readOnly?: boolean;
+        /**
+         * Sub path of the storage mounted into the sandbox instance.
+         */
+        subPath?: string;
+    }
+
     export interface SandboxToolComputerConfiguration {
         /**
          * Built-in OSWorld configuration.
@@ -81,7 +588,7 @@ export namespace Ags {
 
     export interface SandboxToolCustomConfiguration {
         /**
-         * Startup arguments.
+         * Startup arguments. The order is preserved.
          */
         args?: string[];
         /**
@@ -426,6 +933,83 @@ export namespace Ags {
          * Tag value.
          */
         value?: string;
+    }
+
+}
+
+export namespace Alb {
+    export interface LoadBalancerDeletionProtection {
+        /**
+         * Whether to enable deletion protection. Once enabled, the instance is protected from accidental deletion. `true`: enable deletion protection; `false`: disable deletion protection.
+         */
+        deletionProtectionEnabled: boolean;
+        /**
+         * Reason description for enabling deletion protection. Length: 1~255 characters. It must be composed of Chinese and harmless strings, and may contain Chinese characters, letters, digits, hyphens (-), slashes (/), periods (.) and underscores (_).
+         */
+        reason: string;
+    }
+
+    export interface LoadBalancerLoadBalancerBillingConfig {
+        /**
+         * ID of the bandwidth package.
+         */
+        bandwidthPackageId?: string;
+        /**
+         * Billing type of the instance. Valid value: `POSTPAID_BY_HOUR` (pay as you go). Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        chargeType: string;
+    }
+
+    export interface LoadBalancerModificationProtection {
+        /**
+         * Whether to enable modification protection. Once enabled, the instance is protected from accidental modification or deletion. `true`: enable modification protection; `false`: disable modification protection.
+         */
+        modificationProtectionEnabled: boolean;
+        /**
+         * UIN of the operator that enabled the modification protection.
+         */
+        operatorUin: string;
+        /**
+         * Reason description for enabling modification protection. Length: 1~255 characters. It must be composed of Chinese and harmless strings, and may contain Chinese characters, letters, digits, hyphens (-), slashes (/), periods (.) and underscores (_).
+         */
+        reason: string;
+    }
+
+    export interface LoadBalancerTag {
+        /**
+         * Key of the tag.
+         */
+        tagKey: string;
+        /**
+         * Value of the tag.
+         */
+        tagValue: string;
+    }
+
+    export interface LoadBalancerTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+         */
+        update?: string;
+    }
+
+    export interface LoadBalancerZoneMapping {
+        /**
+         * ID of the subnet. Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        subnetId: string;
+        /**
+         * ID of the availability zone. Up to 10 availability zones are supported. If the current region supports 2 or more availability zones, at least 2 availability zones must be added. The information of an availability zone ID can be obtained through the DescribeZones API. Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        zoneId: string;
     }
 
 }
@@ -1166,6 +1750,395 @@ export namespace Antiddos {
          * Starting from the source port, with a value range of 0~65535.
          */
         sPortStart: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicy {
+        /**
+         * Connection attack protection configuration.
+         */
+        connectionProtection: outputs.Antiddos.ProtectionPolicyProtectionPolicyConnectionProtection;
+        /**
+         * Default protection configuration.
+         */
+        defaultProtection: outputs.Antiddos.ProtectionPolicyProtectionPolicyDefaultProtection;
+        /**
+         * Region blocking configuration.
+         */
+        geoBlocking: outputs.Antiddos.ProtectionPolicyProtectionPolicyGeoBlocking;
+        /**
+         * IP allowlist/blocklist rule list.
+         */
+        ipAclRules: outputs.Antiddos.ProtectionPolicyProtectionPolicyIpAclRules;
+        /**
+         * Packet feature filtering rule list.
+         */
+        packetFilterRules: outputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRules;
+        /**
+         * Port filtering rule list.
+         */
+        portAclRules: outputs.Antiddos.ProtectionPolicyProtectionPolicyPortAclRules;
+        /**
+         * Protocol blocking configuration.
+         */
+        protocolBlocking: outputs.Antiddos.ProtectionPolicyProtectionPolicyProtocolBlocking;
+        /**
+         * Rate limiting rule list.
+         */
+        speedLimitRules: outputs.Antiddos.ProtectionPolicyProtectionPolicySpeedLimitRules;
+        /**
+         * Traffic signature configuration.
+         */
+        trafficSignature: outputs.Antiddos.ProtectionPolicyProtectionPolicyTrafficSignature;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyConnectionProtection {
+        /**
+         * Source IP abnormal connection limit.
+         */
+        abnormalConnectionLimit: outputs.Antiddos.ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit;
+        /**
+         * Destination IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+         */
+        destinationIpConcurrentConnectionLimit: number;
+        /**
+         * Destination IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+         */
+        destinationIpNewConnectionLimit: number;
+        /**
+         * Source IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+         */
+        sourceIpConcurrentConnectionLimit: number;
+        /**
+         * Source IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+         */
+        sourceIpNewConnectionLimit: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit {
+        /**
+         * Abnormal connection determination conditions. A connection is counted as one abnormal statistic when any condition is met.
+         */
+        abnormalConnectCondition: outputs.Antiddos.ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition;
+        /**
+         * Abnormal connection limit, which limits the number of abnormal connections of a single source IP at the same time. 0 means not enabled. Value range: [0, 4294967295].
+         */
+        abnormalConnectThreshold: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition {
+        /**
+         * Connection timeout (seconds). 0 means no check. A connection that receives no data within the configured time is handled as an abnormal connection. Value range: [0, 65535].
+         */
+        connectTimeout: number;
+        /**
+         * Whether to enable empty connection protection. A client that holds a relatively large number of empty connections is handled as an abnormal connection. Valid values: `on` (enable), `off` (disable).
+         */
+        emptyConnection: string;
+        /**
+         * SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 65535].
+         */
+        synCountThreshold: number;
+        /**
+         * SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 100].
+         */
+        synRatioThreshold: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyDefaultProtection {
+        /**
+         * DDoS protection level configuration, which determines the sensitivity of the scrubbing policy. Valid values: `high` (high sensitivity, the scrubbing policy is relatively strict and is recommended when attack traffic is passed through in normal mode), `medium` (medium sensitivity, the default value; the scrubbing policy fits most businesses and protects against common attacks), `low` (loose sensitivity, the scrubbing policy is relatively loose and only protects against attack packets with clear attack characteristics).
+         */
+        sensitivityLevel: string;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyGeoBlocking {
+        /**
+         * Blocked region list. Two-letter codes of the ISO 3166-1 alpha-2 standard are used.
+         */
+        geoCodes: string[];
+    }
+
+    export interface ProtectionPolicyProtectionPolicyIpAclRules {
+        /**
+         * IP allowlist/blocklist rule list.
+         */
+        rules: outputs.Antiddos.ProtectionPolicyProtectionPolicyIpAclRulesRule[];
+    }
+
+    export interface ProtectionPolicyProtectionPolicyIpAclRulesRule {
+        /**
+         * Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+         */
+        action: string;
+        /**
+         * IP list. Supported formats: IPv4, IPv6 and CIDR.
+         */
+        ips: string[];
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRules {
+        /**
+         * Feature filtering rule list.
+         */
+        rules: outputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRule[];
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRule {
+        /**
+         * Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+         */
+        action: string;
+        /**
+         * Destination port range.
+         */
+        destinationPortRange: outputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange;
+        /**
+         * Packet matching condition list.
+         */
+        packetFilterConditions: outputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition[];
+        /**
+         * Packet length range.
+         */
+        packetSizeRange: outputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange;
+        /**
+         * Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+         */
+        protocol: string;
+        /**
+         * Source port range.
+         */
+        sourcePortRange: outputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort: number;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition {
+        /**
+         * Packet matching content.
+         */
+        content: outputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent;
+        /**
+         * Start position of packet matching. Valid values: `ipHeader` (match from the IP header), `transportHeader` (match from the TCP/UDP header), `payload` (match from the application layer payload).
+         */
+        matchBegin: string;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent {
+        /**
+         * Check depth, namely the maximum number of bytes to check from `offset`. Value range: [0, 1500]. Unit: byte.
+         */
+        depth: number;
+        /**
+         * Start offset of matching, calculated from the matching start position (`matchBegin`). Value range: [0, 1500]. Unit: byte.
+         */
+        offset: number;
+        /**
+         * Format type of the matching value. Valid values: `string` (plain string), `hex` (hexadecimal string).
+         */
+        type: string;
+        /**
+         * Matching value. When `type` is `string` it is a plain string, for example `GET /index`; when `type` is `hex` it is a hexadecimal string, for example `0x7e2f68656c6c6f`.
+         */
+        value: string;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange {
+        /**
+         * Maximum value.
+         */
+        max: number;
+        /**
+         * Minimum value. It means a single value when it is the same as `max`.
+         */
+        min: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort: number;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPortAclRules {
+        /**
+         * Port filtering rule list.
+         */
+        rules: outputs.Antiddos.ProtectionPolicyProtectionPolicyPortAclRulesRule[];
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPortAclRulesRule {
+        /**
+         * Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+         */
+        action: string;
+        /**
+         * Destination port range.
+         */
+        destinationPortRange: outputs.Antiddos.ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange;
+        /**
+         * Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+         */
+        protocol: string;
+        /**
+         * Source port range.
+         */
+        sourcePortRange: outputs.Antiddos.ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort: number;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort: number;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyProtocolBlocking {
+        /**
+         * ICMP protocol blocking. Valid values: `on` (enable), `off` (disable).
+         */
+        icmpProtocol: string;
+        /**
+         * Blocking of the other protocols (the protocols other than TCP/UDP/ICMP). Valid values: `on` (enable), `off` (disable).
+         */
+        otherProtocol: string;
+        /**
+         * TCP protocol blocking. Valid values: `on` (enable), `off` (disable).
+         */
+        tcpProtocol: string;
+        /**
+         * UDP protocol blocking. Valid values: `on` (enable), `off` (disable).
+         */
+        udpProtocol: string;
+    }
+
+    export interface ProtectionPolicyProtectionPolicySpeedLimitRules {
+        /**
+         * Port rate limiting rule list.
+         */
+        rules: outputs.Antiddos.ProtectionPolicyProtectionPolicySpeedLimitRulesRule[];
+    }
+
+    export interface ProtectionPolicyProtectionPolicySpeedLimitRulesRule {
+        /**
+         * Traffic bandwidth limit. Value range: [0, 4294967295]. Unit: bps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+         */
+        bandwidthLimit: number;
+        /**
+         * Destination port range list.
+         */
+        destinationPortRanges: outputs.Antiddos.ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange[];
+        /**
+         * IP protocol numbers. Refer to the IP protocol number list. Format: numbers in the range of 0-255. A single IP protocol number and an IP protocol number range are supported. `0-255` means all protocols.
+         */
+        ipProtocolNumbers: string[];
+        /**
+         * Rate limiting statistics dimension. Valid values: `destinationIp` (statistics by destination IP), `sourceDestinationIp` (statistics by source IP + destination IP).
+         */
+        mode: string;
+        /**
+         * Packet rate limit. Value range: [0, 4294967295]. Unit: pps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+         */
+        packetRateLimit: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort: number;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyTrafficSignature {
+        /**
+         * Traffic signature configuration switch.
+         */
+        switch: string;
+        /**
+         * Port ranges checked for the TCP protocol. Multiple ports or port ranges can be entered.
+         */
+        tcpCheckPortRanges: outputs.Antiddos.ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange[];
+        /**
+         * Start offset of the signature in the packet payload under the TCP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+         */
+        tcpTrafficSignatureOffset: number;
+        /**
+         * Traffic signature keys.
+         */
+        trafficSignatureKeys: string[];
+        /**
+         * Port ranges checked for the UDP protocol. Multiple ports or port ranges can be entered.
+         */
+        udpCheckPortRanges: outputs.Antiddos.ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange[];
+        /**
+         * Start offset of the signature in the packet payload under the UDP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+         */
+        udpTrafficSignatureOffset: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort: number;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort: number;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort: number;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort: number;
+    }
+
+    export interface ProtectionTag {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
     }
 
 }
@@ -6233,7 +7206,7 @@ export namespace Cam {
          */
         policyName: string;
         /**
-         * Policy type (1 represents custom policy, 2 represents preset policy).
+         * Policy type.
          */
         strategyType: string;
     }
@@ -9027,6 +10000,10 @@ export namespace Cdn {
          */
         originType: string;
         /**
+         * Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
+         */
+        pathBasedOrigins: outputs.Cdn.DomainOriginPathBasedOrigin[];
+        /**
          * Origin path rewrite rules. Each element configures a path-based origin routing rule.
          */
         pathRules: outputs.Cdn.DomainOriginPathRule[];
@@ -9041,6 +10018,21 @@ export namespace Cdn {
          * Configuration switch, valid values are `on` and `off`.
          */
         switch: string;
+    }
+
+    export interface DomainOriginPathBasedOrigin {
+        /**
+         * Origin server list, supports domain names or IPv4 addresses.
+         */
+        origins: string[];
+        /**
+         * Matching content under the corresponding type of `ruleType`: `file`: fill in the suffix name, such as jpg, txt, `directory`: fill in the path, such as /xxx/test/, `path`: fill in the absolute path, such as /xxx/test.html, `index`: fill /.
+         */
+        rulePaths: string[];
+        /**
+         * Rule type. The following types are supported: `file`: the specified file suffix takes effect, `directory`: the specified path takes effect, `path`: specify the absolute path to take effect, `index`: home page.
+         */
+        ruleType: string;
     }
 
     export interface DomainOriginPathRule {
@@ -10501,6 +11493,51 @@ export namespace Cdwpg {
          * User.
          */
         user: string;
+    }
+
+}
+
+export namespace Cetcd {
+    export interface GetAvailableVersionsVersion {
+        /**
+         * Version name. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * Remark information. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        remark: string;
+        /**
+         * Version information. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        version: string;
+    }
+
+    export interface GetRegionsRegion {
+        /**
+         * Region alias. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        alias: string;
+        /**
+         * Region feature gates (all attributes are returned in JSON format). Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        featureGates: string;
+        /**
+         * Region ID. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        regionId: number;
+        /**
+         * Region name. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        regionName: string;
+        /**
+         * Region allowlist. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        remark: string;
+        /**
+         * Region status. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        status: string;
     }
 
 }
@@ -23340,34 +24377,49 @@ export namespace Cls {
         webCallbackId?: string;
     }
 
+    export interface CkafkaConsumerAdvancedConfig {
+        /**
+         * list of fields used to calculate hash. Supports up to 5 fields.
+         */
+        partitionFields?: string[];
+        /**
+         * whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: `false`.
+         */
+        partitionHashStatus?: boolean;
+    }
+
     export interface CkafkaConsumerCkafka {
         /**
          * instance id.
          */
         instanceId: string;
         /**
-         * instance name.
+         * instance name.If the delivery task is created using a Role ARN, this field can be left empty.
          */
-        instanceName: string;
+        instanceName?: string;
         /**
-         * topic id of ckafka.
+         * topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
          */
-        topicId: string;
+        topicId?: string;
         /**
          * topic name of ckafka.
          */
         topicName: string;
         /**
-         * vip.
+         * vip.If the delivery task is created using a Role ARN, this field can be left empty.
          */
-        vip: string;
+        vip?: string;
         /**
-         * vport.
+         * vport.If the delivery task is created using a Role ARN, this field can be left empty.
          */
-        vport: string;
+        vport?: string;
     }
 
     export interface CkafkaConsumerContent {
+        /**
+         * whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `false`.
+         */
+        autoConvertNumber?: boolean;
         /**
          * whether to deliver the TAG info.
          */
@@ -23388,6 +24440,109 @@ export namespace Cls {
          * delivery timestamp precision,1 for second, 2 for millisecond.
          */
         timestampAccuracy?: number;
+    }
+
+    export interface CloudProductLogTaskV2TopicConfig {
+        /**
+         * Whether to enable automatic split. Default value: `true`.
+         */
+        autoSplit?: boolean;
+        /**
+         * Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+         */
+        billingMode?: number;
+        /**
+         * User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+         */
+        customKmsInfo?: outputs.Cls.CloudProductLogTaskV2TopicConfigCustomKmsInfo;
+        /**
+         * Log topic description.
+         */
+        describes?: string;
+        /**
+         * Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+         */
+        encryption?: number;
+        /**
+         * Topic extension information.
+         */
+        extends?: outputs.Cls.CloudProductLogTaskV2TopicConfigExtends;
+        /**
+         * `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hotPeriod` must be greater than or equal to 7 and less than `period`. Only effective when `storageType` is `hot`. Not supported for metric topics.
+         */
+        hotPeriod?: number;
+        /**
+         * Whether to record the public network source IP and the server receiving time.
+         */
+        isSourceFrom?: boolean;
+        /**
+         * Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+         */
+        isWebTracking?: boolean;
+        /**
+         * Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+         */
+        maxSplitPartitions?: number;
+        /**
+         * Number of log topic partitions. Default: 1, maximum: 10.
+         */
+        partitionCount?: number;
+        /**
+         * Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+         */
+        period?: number;
+        /**
+         * Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+         */
+        storageType?: string;
+        /**
+         * Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+         */
+        topicId?: string;
+    }
+
+    export interface CloudProductLogTaskV2TopicConfigCustomKmsInfo {
+        /**
+         * KMS key ID.
+         */
+        kmsKeyId?: string;
+        /**
+         * KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+         */
+        kmsRegion?: string;
+    }
+
+    export interface CloudProductLogTaskV2TopicConfigExtends {
+        /**
+         * Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        anonymousAccess?: outputs.Cls.CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess;
+    }
+
+    export interface CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess {
+        /**
+         * Condition list.
+         */
+        conditions?: outputs.Cls.CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition[];
+        /**
+         * Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+         */
+        operations?: string[];
+    }
+
+    export interface CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition {
+        /**
+         * Condition attribute, currently only VpcID is supported.
+         */
+        attributes?: string;
+        /**
+         * The value of the corresponding conditional attribute.
+         */
+        conditionValue?: string;
+        /**
+         * Conditional rule, `1`: equal, `2`: not equal.
+         */
+        rule?: number;
     }
 
     export interface ConfigExcludePath {
@@ -27137,9 +28292,183 @@ export namespace Cos {
         indexDocument: string;
     }
 
+    export interface GetVectorBucketsVectorBucket {
+        /**
+         * Creation date and time of the vector bucket, a Unix timestamp.
+         */
+        creationTime: number;
+        /**
+         * Name of the vector bucket, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+         */
+        vectorBucketName: string;
+        /**
+         * QCS (resource name) of the vector bucket, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000`.
+         */
+        vectorBucketQcs: string;
+    }
+
+    export interface GetVectorIndexesIndex {
+        /**
+         * Creation date and time of the index, a Unix timestamp.
+         */
+        creationTime: number;
+        /**
+         * Name of the index, 3-63 characters in length.
+         */
+        indexName: string;
+        /**
+         * QCS (resource name) of the index, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000/index/exampleindex`.
+         */
+        indexQcs: string;
+        /**
+         * Name of the vector bucket whose indexes are queried, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+         */
+        vectorBucketName: string;
+    }
+
+    export interface VectorBucketEncryptionConfiguration {
+        /**
+         * Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+         */
+        sseType: string;
+    }
+
+    export interface VectorIndexMetadataConfiguration {
+        /**
+         * Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+         */
+        nonFilterableMetadataKeys: string[];
+    }
+
 }
 
 export namespace Csip {
+    export interface GetCheckViewRisksAssetTypeList {
+        /**
+         * CVM instance type.
+         */
+        text: string;
+        /**
+         * CVM instance name.
+         */
+        value: string;
+    }
+
+    export interface GetCheckViewRisksCheckViewRiskList {
+        /**
+         * Number of affected assets.
+         */
+        assetCount: number;
+        /**
+         * Asset type.
+         */
+        assetType: string;
+        /**
+         * Asset type icon.
+         */
+        assetTypeIconUrl: string;
+        /**
+         * Check type.
+         */
+        checkType: string;
+        /**
+         * Disposition classification.
+         */
+        classify: string;
+        /**
+         * First discovery time.
+         */
+        createTime: string;
+        /**
+         * Event type.
+         */
+        eventType: string;
+        /**
+         * Cloud provider.
+         */
+        provider: string;
+        /**
+         * Number of risks.
+         */
+        riskCount: number;
+        /**
+         * 1 risk item exists.
+         */
+        riskDesc: string;
+        /**
+         * Check item rule ID.
+         */
+        riskRuleId: string;
+        /**
+         * Risk status.
+         */
+        riskStatus: number;
+        /**
+         * Risk name.
+         */
+        riskTitle: string;
+        /**
+         * Risk level.
+         */
+        severity: string;
+        /**
+         * CSPM standard terms.
+         */
+        standardTerms: outputs.Csip.GetCheckViewRisksCheckViewRiskListStandardTerm[];
+        /**
+         * Risk update time.
+         */
+        updateTime: string;
+    }
+
+    export interface GetCheckViewRisksCheckViewRiskListStandardTerm {
+        /**
+         * Tag.
+         */
+        tag: string;
+        /**
+         * Terms.
+         */
+        terms: string[];
+    }
+
+    export interface GetCheckViewRisksFilter {
+        /**
+         * Whether to match exactly: 1 means exact match; fuzzy match by default.
+         */
+        exactMatch?: string;
+        /**
+         * Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+         */
+        name: string;
+        /**
+         * List of filter values.
+         */
+        values: string[];
+    }
+
+    export interface GetCheckViewRisksProviderList {
+        /**
+         * CVM instance type.
+         */
+        text: string;
+        /**
+         * CVM instance name.
+         */
+        value: string;
+    }
+
+    export interface GetCheckViewRisksStandardNameList {
+        /**
+         * ID of the data source, a random token.
+         */
+        id: number;
+        /**
+         * Standard name.
+         */
+        name: string;
+    }
+
     export interface RiskCenterAsset {
         /**
          * Multi-cloud asset unique idNote: This field may return null, indicating that a valid value cannot be obtained.
@@ -27868,7 +29197,7 @@ export namespace Css {
          */
         storageTime?: number;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`,`StartYear`,`StartMonth`,`StartDay`,`StartHour`,`StartMinute`,`StartSecond`,`EndYear`,`EndMonth`,`EndDay`,`EndHour`,`EndMinute`,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: string;
         /**
@@ -27903,7 +29232,7 @@ export namespace Css {
          */
         storageTime?: number;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`_ ,`StartYear`-,`StartMonth`-,`StartDay`-,`StartHour`-,`StartMinute`-,`StartSecond`_ ,`EndYear`-,`EndMonth`-,`EndDay`-,`EndHour`-,`EndMinute`-,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: string;
         /**
@@ -27945,7 +29274,7 @@ export namespace Css {
          */
         storageTime?: number;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`,`StartYear`,`StartMonth`,`StartDay`,`StartHour`,`StartMinute`,`StartSecond`,`EndYear`,`EndMonth`,`EndDay`,`EndHour`,`EndMinute`,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: string;
         /**
@@ -27987,7 +29316,7 @@ export namespace Css {
          */
         storageTime?: number;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`,`StartYear`,`StartMonth`,`StartDay`,`StartHour`,`StartMinute`, `StartSecond`,`EndYear`,`EndMonth`,`EndDay`,`EndHour`,`EndMinute`,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: string;
         /**
@@ -28022,7 +29351,7 @@ export namespace Css {
          */
         storageTime?: number;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`,`StartYear`,`StartMonth`,`StartDay`,`StartHour`,`StartMinute`,`StartSecond`,`EndYear`,`EndMonth`,`EndDay`,`EndHour`,`EndMinute`,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: string;
         /**
@@ -29261,7 +30590,7 @@ export namespace Cvm {
          */
         encrypt?: boolean;
         /**
-         * ID of the custom CMK in the format of UUID or “kms-abcd1234”. This parameter is used to encrypt cloud disks.
+         * ID of the custom CMK in the format of UUID or `kms-abcd1234`. This parameter is used to encrypt cloud disks.
          */
         kmsKeyId?: string;
         /**
@@ -29305,7 +30634,7 @@ export namespace Cvm {
          */
         period: number;
         /**
-         * Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW。If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+         * Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
          */
         renewFlag?: string;
     }
@@ -31608,6 +32937,32 @@ export namespace Cynosdb {
          * Old table name.
          */
         oldTable: string;
+    }
+
+}
+
+export namespace Databuddy {
+    export interface AnalysisSpaceResource {
+        /**
+         * Catalog source: METALAKE (professional edition tclake) / CONNECTION (analytics edition Linked Catalog) / SETATS (Setats metadata).
+         */
+        catalogSource?: string;
+        /**
+         * Data source id for direct-connect TABLE data; empty for non direct-connect TABLE.
+         */
+        connectionId?: string;
+        /**
+         * Whether the data is external (federated/direct-connect), for tables only.
+         */
+        isExternal?: boolean;
+        /**
+         * Stable unique resource identifier. For TABLE it is the catalog.schema.table three-part full name; for SEMANTIC_MODEL it is the semantic model ID string; for ENTITY it is the entity name, e.g. order_entity; for LOGICAL_VIEW it is the int64 string form of the logical view ID.
+         */
+        resourceId: string;
+        /**
+         * Resource type: TABLE= data table; SEMANTIC_MODEL= semantic model; ENTITY= entity; LOGICAL_VIEW= logical view. Other values return InvalidParameter.InvalidParameter.
+         */
+        resourceType: string;
     }
 
 }
@@ -39880,7 +41235,7 @@ export namespace Dnspod {
          */
         createTime: string;
         /**
-         * The Domain.
+         * Domain.
          */
         domain: string;
         /**
@@ -43576,7 +44931,7 @@ export namespace Eb {
          */
         key?: string;
         /**
-         * operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+         * operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
          */
         operator?: string;
         /**
@@ -43584,7 +44939,7 @@ export namespace Eb {
          */
         type?: string;
         /**
-         * Filter value, range operation needs to enter two values at the same time, separated by commas.
+         * Filter values, range operations need to enter two values at the same time, separated by commas.
          */
         value?: string;
     }
@@ -46758,11 +48113,31 @@ export namespace Emr {
          */
         addTime: string;
         /**
-         * Charge type of instance.
+         * Cluster error status alarm information.
+         */
+        alarmInfo: string;
+        /**
+         * Serialized aliases of all cluster nodes.
+         */
+        aliasInfo: string;
+        /**
+         * User APPID.
+         */
+        appId: number;
+        /**
+         * Number of file systems bound to the cluster.
+         */
+        bindFileSystemNum: number;
+        /**
+         * Charge type.
          */
         chargeType: number;
         /**
-         * Cluster id of instance.
+         * Cluster dependency information.
+         */
+        clusterExternalServiceInfos: outputs.Emr.GetInstanceClusterClusterExternalServiceInfo[];
+        /**
+         * Cluster ID of instance.
          */
         clusterId: string;
         /**
@@ -46770,37 +48145,752 @@ export namespace Emr {
          */
         clusterName: string;
         /**
+         * RSS cluster binding list.
+         */
+        clusterRelationInfoLists: outputs.Emr.GetInstanceClusterClusterRelationInfoList[];
+        /**
+         * Cluster title.
+         */
+        clusterTitle: string;
+        /**
+         * Cluster product configuration detail.
+         */
+        configDetails: outputs.Emr.GetInstanceClusterConfigDetail[];
+        /**
+         * Cluster product configuration information. It is deprecated, use `configDetail` instead.
+         */
+        configs: outputs.Emr.GetInstanceClusterConfig[];
+        /**
+         * Scene display name.
+         */
+        displayName: string;
+        /**
+         * EMR version.
+         */
+        emrVersion: string;
+        /**
          * Title of instance.
          */
         ftitle: string;
         /**
-         * Id of instance.
+         * Hive metadata information.
+         */
+        hiveMetaDb: string;
+        /**
+         * ID of instance.
          */
         id: number;
         /**
-         * Master ip of instance.
+         * Whether automatic compensation for abnormal nodes is enabled.
+         */
+        isCvmReplace: boolean;
+        /**
+         * Whether IO hang self-recovery is enabled.
+         */
+        isIoHungSelfRecovery: boolean;
+        /**
+         * Whether it is a multi-AZ cluster.
+         */
+        isMultiZoneCluster: boolean;
+        /**
+         * Whether it is a billed cluster.
+         */
+        isTradeCluster: number;
+        /**
+         * Whether the new architecture is used.
+         */
+        isWoodpeckerCluster: number;
+        /**
+         * Master node public IP of instance.
          */
         masterIp: string;
         /**
-         * Fetch all instances which owner same project. Default 0 meaning use default project id.
+         * Metadata database information.
+         */
+        metaDb: string;
+        /**
+         * Metadata database group information.
+         */
+        metaDbGroupInfos: outputs.Emr.GetInstanceClusterMetaDbGroupInfo[];
+        /**
+         * Cluster version ID.
+         */
+        productId: number;
+        /**
+         * Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
          */
         projectId: number;
         /**
-         * Region id of instance.
+         * Redis information.
+         */
+        redisId: string;
+        /**
+         * Region ID of instance.
          */
         regionId: number;
         /**
-         * Status of instance.
+         * Resource order ID.
+         */
+        resourceOrderId: number;
+        /**
+         * Running time of instance.
+         */
+        runTime: string;
+        /**
+         * Scene EMR version.
+         */
+        sceneEmrVersion: string;
+        /**
+         * Scene name.
+         */
+        sceneName: string;
+        /**
+         * Scene cluster type.
+         */
+        sceneServiceClass: string;
+        /**
+         * Cluster type: EMR, CLICKHOUSE, DRUID.
+         */
+        serviceClass: string;
+        /**
+         * Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.
          */
         status: number;
+        /**
+         * Subnet ID.
+         */
+        subnetId: number;
+        /**
+         * Subnet name.
+         */
+        subnetName: string;
+        /**
+         * Tag information.
+         */
+        tags: outputs.Emr.GetInstanceClusterTag[];
+        /**
+         * Node topology information.
+         */
+        topologyInfoLists: outputs.Emr.GetInstanceClusterTopologyInfoList[];
+        /**
+         * Trade version.
+         */
+        tradeVersion: number;
+        /**
+         * User UIN.
+         */
+        uin: string;
+        /**
+         * Subnet ID in string format.
+         */
+        uniqSubnetId: string;
+        /**
+         * Cluster VPC ID in string format.
+         */
+        uniqVpcId: string;
+        /**
+         * Cluster VPC ID.
+         */
+        vpcId: number;
+        /**
+         * VPC name.
+         */
+        vpcName: string;
         /**
          * Zone of instance.
          */
         zone: string;
         /**
-         * Zone id of instance.
+         * Zone ID of instance.
          */
         zoneId: number;
+    }
+
+    export interface GetInstanceClusterClusterExternalServiceInfo {
+        /**
+         * Cluster ID of instance.
+         */
+        clusterId: string;
+        /**
+         * Shared cluster status.
+         */
+        clusterStatus: number;
+        /**
+         * Dependency type. 0: depended on by other clusters; 1: depends on other clusters.
+         */
+        dependType: number;
+        /**
+         * Shared service.
+         */
+        service: string;
+    }
+
+    export interface GetInstanceClusterClusterRelationInfoList {
+        /**
+         * Cluster ID list.
+         */
+        clusterIdLists: string[];
+        /**
+         * Cluster type.
+         */
+        clusterType: string;
+    }
+
+    export interface GetInstanceClusterConfig {
+        /**
+         * Custom application role.
+         */
+        applicationRole: string;
+        /**
+         * Whether CBS encryption is enabled.
+         */
+        cbsEncrypt: number;
+        /**
+         * Charge type.
+         */
+        chargeType: number;
+        /**
+         * Number of common nodes.
+         */
+        comNodeSize: number;
+        /**
+         * Common node resource.
+         */
+        comResources: outputs.Emr.GetInstanceClusterConfigComResource[];
+        /**
+         * Number of core nodes.
+         */
+        coreNodeSize: number;
+        /**
+         * Core node resource.
+         */
+        coreResources: outputs.Emr.GetInstanceClusterConfigCoreResource[];
+        /**
+         * Number of master nodes.
+         */
+        masterNodeSize: number;
+        /**
+         * Master node resource.
+         */
+        masterResources: outputs.Emr.GetInstanceClusterConfigMasterResource[];
+        /**
+         * Whether COS is used.
+         */
+        onCos: boolean;
+        /**
+         * SSH key ID.
+         */
+        publicKeyId: string;
+        /**
+         * Number of router nodes.
+         */
+        routerNodeSize: number;
+        /**
+         * Initial security group ID of the cluster.
+         */
+        securityGroup: string;
+        /**
+         * Security group IDs.
+         */
+        securityGroups: string[];
+        /**
+         * Whether security mode is enabled.
+         */
+        securityOn: boolean;
+        /**
+         * Software information.
+         */
+        softInfos: string[];
+        /**
+         * Whether HA is supported.
+         */
+        supportHa: boolean;
+        /**
+         * Number of task nodes.
+         */
+        taskNodeSize: number;
+        /**
+         * Task node resource.
+         */
+        taskResources: outputs.Emr.GetInstanceClusterConfigTaskResource[];
+    }
+
+    export interface GetInstanceClusterConfigComResource {
+        /**
+         * Number of CPU cores.
+         */
+        cpu: number;
+        /**
+         * Disk size.
+         */
+        diskSize: number;
+        /**
+         * Disk type.
+         */
+        diskType: string;
+        /**
+         * Instance type.
+         */
+        instanceType: string;
+        /**
+         * Memory size.
+         */
+        memSize: number;
+        /**
+         * System disk size.
+         */
+        rootSize: number;
+        /**
+         * Specification.
+         */
+        spec: string;
+        /**
+         * Specification name.
+         */
+        specName: string;
+        /**
+         * Disk type.
+         */
+        storageType: number;
+    }
+
+    export interface GetInstanceClusterConfigCoreResource {
+        /**
+         * Number of CPU cores.
+         */
+        cpu: number;
+        /**
+         * Disk size.
+         */
+        diskSize: number;
+        /**
+         * Disk type.
+         */
+        diskType: string;
+        /**
+         * Instance type.
+         */
+        instanceType: string;
+        /**
+         * Memory size.
+         */
+        memSize: number;
+        /**
+         * System disk size.
+         */
+        rootSize: number;
+        /**
+         * Specification.
+         */
+        spec: string;
+        /**
+         * Specification name.
+         */
+        specName: string;
+        /**
+         * Disk type.
+         */
+        storageType: number;
+    }
+
+    export interface GetInstanceClusterConfigDetail {
+        /**
+         * Custom application role.
+         */
+        applicationRole: string;
+        /**
+         * Whether CBS encryption is enabled.
+         */
+        cbsEncrypt: number;
+        /**
+         * Charge type.
+         */
+        chargeType: number;
+        /**
+         * Number of common nodes.
+         */
+        comNodeSize: number;
+        /**
+         * Common node resource.
+         */
+        comResources: outputs.Emr.GetInstanceClusterConfigDetailComResource[];
+        /**
+         * Number of core nodes.
+         */
+        coreNodeSize: number;
+        /**
+         * Core node resource.
+         */
+        coreResources: outputs.Emr.GetInstanceClusterConfigDetailCoreResource[];
+        /**
+         * Number of master nodes.
+         */
+        masterNodeSize: number;
+        /**
+         * Master node resource.
+         */
+        masterResources: outputs.Emr.GetInstanceClusterConfigDetailMasterResource[];
+        /**
+         * Whether COS is used.
+         */
+        onCos: boolean;
+        /**
+         * SSH key ID.
+         */
+        publicKeyId: string;
+        /**
+         * Number of router nodes.
+         */
+        routerNodeSize: number;
+        /**
+         * Initial security group ID of the cluster.
+         */
+        securityGroup: string;
+        /**
+         * Security group IDs.
+         */
+        securityGroups: string[];
+        /**
+         * Whether security mode is enabled.
+         */
+        securityOn: boolean;
+        /**
+         * Software information.
+         */
+        softInfos: string[];
+        /**
+         * Whether HA is supported.
+         */
+        supportHa: boolean;
+        /**
+         * Number of task nodes.
+         */
+        taskNodeSize: number;
+        /**
+         * Task node resource.
+         */
+        taskResources: outputs.Emr.GetInstanceClusterConfigDetailTaskResource[];
+    }
+
+    export interface GetInstanceClusterConfigDetailComResource {
+        /**
+         * Number of CPU cores.
+         */
+        cpu: number;
+        /**
+         * Disk size.
+         */
+        diskSize: number;
+        /**
+         * Disk type.
+         */
+        diskType: string;
+        /**
+         * Instance type.
+         */
+        instanceType: string;
+        /**
+         * Memory size.
+         */
+        memSize: number;
+        /**
+         * System disk size.
+         */
+        rootSize: number;
+        /**
+         * Specification.
+         */
+        spec: string;
+        /**
+         * Specification name.
+         */
+        specName: string;
+        /**
+         * Disk type.
+         */
+        storageType: number;
+    }
+
+    export interface GetInstanceClusterConfigDetailCoreResource {
+        /**
+         * Number of CPU cores.
+         */
+        cpu: number;
+        /**
+         * Disk size.
+         */
+        diskSize: number;
+        /**
+         * Disk type.
+         */
+        diskType: string;
+        /**
+         * Instance type.
+         */
+        instanceType: string;
+        /**
+         * Memory size.
+         */
+        memSize: number;
+        /**
+         * System disk size.
+         */
+        rootSize: number;
+        /**
+         * Specification.
+         */
+        spec: string;
+        /**
+         * Specification name.
+         */
+        specName: string;
+        /**
+         * Disk type.
+         */
+        storageType: number;
+    }
+
+    export interface GetInstanceClusterConfigDetailMasterResource {
+        /**
+         * Number of CPU cores.
+         */
+        cpu: number;
+        /**
+         * Disk size.
+         */
+        diskSize: number;
+        /**
+         * Disk type.
+         */
+        diskType: string;
+        /**
+         * Instance type.
+         */
+        instanceType: string;
+        /**
+         * Memory size.
+         */
+        memSize: number;
+        /**
+         * System disk size.
+         */
+        rootSize: number;
+        /**
+         * Specification.
+         */
+        spec: string;
+        /**
+         * Specification name.
+         */
+        specName: string;
+        /**
+         * Disk type.
+         */
+        storageType: number;
+    }
+
+    export interface GetInstanceClusterConfigDetailTaskResource {
+        /**
+         * Number of CPU cores.
+         */
+        cpu: number;
+        /**
+         * Disk size.
+         */
+        diskSize: number;
+        /**
+         * Disk type.
+         */
+        diskType: string;
+        /**
+         * Instance type.
+         */
+        instanceType: string;
+        /**
+         * Memory size.
+         */
+        memSize: number;
+        /**
+         * System disk size.
+         */
+        rootSize: number;
+        /**
+         * Specification.
+         */
+        spec: string;
+        /**
+         * Specification name.
+         */
+        specName: string;
+        /**
+         * Disk type.
+         */
+        storageType: number;
+    }
+
+    export interface GetInstanceClusterConfigMasterResource {
+        /**
+         * Number of CPU cores.
+         */
+        cpu: number;
+        /**
+         * Disk size.
+         */
+        diskSize: number;
+        /**
+         * Disk type.
+         */
+        diskType: string;
+        /**
+         * Instance type.
+         */
+        instanceType: string;
+        /**
+         * Memory size.
+         */
+        memSize: number;
+        /**
+         * System disk size.
+         */
+        rootSize: number;
+        /**
+         * Specification.
+         */
+        spec: string;
+        /**
+         * Specification name.
+         */
+        specName: string;
+        /**
+         * Disk type.
+         */
+        storageType: number;
+    }
+
+    export interface GetInstanceClusterConfigTaskResource {
+        /**
+         * Number of CPU cores.
+         */
+        cpu: number;
+        /**
+         * Disk size.
+         */
+        diskSize: number;
+        /**
+         * Disk type.
+         */
+        diskType: string;
+        /**
+         * Instance type.
+         */
+        instanceType: string;
+        /**
+         * Memory size.
+         */
+        memSize: number;
+        /**
+         * System disk size.
+         */
+        rootSize: number;
+        /**
+         * Specification.
+         */
+        spec: string;
+        /**
+         * Specification name.
+         */
+        specName: string;
+        /**
+         * Disk type.
+         */
+        storageType: number;
+    }
+
+    export interface GetInstanceClusterMetaDbGroupInfo {
+        /**
+         * Components using the MetaDB.
+         */
+        components: string[];
+        /**
+         * MetaDB version.
+         */
+        defaultMetaVersion: string;
+        /**
+         * CDB instance ID.
+         */
+        linkInstanceId: string;
+        /**
+         * JDBC connection of the custom MetaDB.
+         */
+        metaDataJdbcUrl: string;
+        /**
+         * Password of the custom MetaDB.
+         */
+        metaDataPass: string;
+        /**
+         * Username of the custom MetaDB.
+         */
+        metaDataUser: string;
+        /**
+         * Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.
+         */
+        metaType: string;
+        /**
+         * EMR-MetaDB instance ID.
+         */
+        unifyMetaInstanceId: string;
+    }
+
+    export interface GetInstanceClusterTag {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
+    }
+
+    export interface GetInstanceClusterTopologyInfoList {
+        /**
+         * Node information.
+         */
+        nodeInfoLists: outputs.Emr.GetInstanceClusterTopologyInfoListNodeInfoList[];
+        /**
+         * Subnet information.
+         */
+        subnetInfoLists: outputs.Emr.GetInstanceClusterTopologyInfoListSubnetInfoList[];
+        /**
+         * Zone of instance.
+         */
+        zone: string;
+        /**
+         * Zone ID of instance.
+         */
+        zoneId: number;
+    }
+
+    export interface GetInstanceClusterTopologyInfoListNodeInfoList {
+        /**
+         * Number of nodes.
+         */
+        nodeSize: number;
+        /**
+         * Node type: Master, Core, Task, Router, Common.
+         */
+        nodeType: string;
+    }
+
+    export interface GetInstanceClusterTopologyInfoListSubnetInfoList {
+        /**
+         * Subnet ID.
+         */
+        subnetId: string;
+        /**
+         * Subnet name.
+         */
+        subnetName: string;
     }
 
     export interface GetJobStatusDetailFlowDesc {
@@ -54529,6 +56619,10 @@ export namespace Kubernetes {
          */
         management: outputs.Kubernetes.NativeNodePoolNativeManagement;
         /**
+         * Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
+         */
+        registry?: outputs.Kubernetes.NativeNodePoolNativeRegistry;
+        /**
          * Desired number of nodes.
          */
         replicas: number;
@@ -54650,6 +56744,32 @@ export namespace Kubernetes {
          * Dns configuration.
          */
         nameservers: string[];
+    }
+
+    export interface NativeNodePoolNativeRegistry {
+        /**
+         * Insecure image registries (skip certificate verification).
+         */
+        insecureRegistries?: string[];
+        /**
+         * List of image mirror sites, rendering an independent hosts.toml for each registry.
+         */
+        mirrors?: outputs.Kubernetes.NativeNodePoolNativeRegistryMirror[];
+    }
+
+    export interface NativeNodePoolNativeRegistryMirror {
+        /**
+         * List of image mirror endpoints, written to hosts.toml in order.
+         */
+        endpoints: string[];
+        /**
+         * Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.
+         */
+        overridePath?: boolean;
+        /**
+         * Source registry, such as `docker.io` or `registry.k8s.io`.
+         */
+        registry: string;
     }
 
     export interface NativeNodePoolNativeScaling {
@@ -56387,6 +58507,137 @@ export namespace Lighthouse {
          *   Default value: `NOTIFY_AND_MANUAL_RENEW`. If this parameter is specified as `NOTIFY_AND_AUTO_RENEW`, the instance will be automatically renewed on a monthly basis after expiration, when the account balance is sufficient.
          */
         renewFlag?: string;
+    }
+
+}
+
+export namespace Makers {
+    export interface GetDeploymentsDeployment {
+        /**
+         * Build cost time, in milliseconds.
+         */
+        buildCost: string;
+        /**
+         * Build exit code, 0 means success.
+         */
+        code: number;
+        /**
+         * Cover image URL.
+         */
+        coverUrl: string;
+        /**
+         * Creation time.
+         */
+        createdOn: string;
+        /**
+         * Deployment ID.
+         */
+        deploymentId: string;
+        /**
+         * Repository URL used by this deployment.
+         */
+        dplRepoUrl: string;
+        /**
+         * Environment slug.
+         */
+        env: string;
+        /**
+         * Route configuration, JSON string.
+         */
+        metaData: string;
+        /**
+         * Modification time.
+         */
+        modifiedOn: string;
+        /**
+         * Original status of the deployment before it was removed.
+         */
+        originalStatus: string;
+        /**
+         * Access URL of this deployment.
+         */
+        previewUrl: string;
+        /**
+         * Project ID.
+         */
+        projectId: string;
+        /**
+         * Default domain URL of the project.
+         */
+        projectUrl: string;
+        /**
+         * Repository branch.
+         */
+        repoBranch: string;
+        /**
+         * Commit hash.
+         */
+        repoCommitHash: string;
+        /**
+         * Commit message.
+         */
+        repoCommitMsg: string;
+        /**
+         * Deployment status. Valid values: Success, Failed, Process, Invalid, Pending, Timeout, Cancelled.
+         */
+        status: string;
+        /**
+         * Whether this is the current production version.
+         */
+        usedInProd: boolean;
+        /**
+         * Trigger source. Valid values: Github, ReDeploy, Api, Coding, Gitee, Upload, Gitlab.
+         */
+        viaMeta: string;
+    }
+
+    export interface GetDeploymentsFilter {
+        /**
+         * Filter field. Valid values: ProjectId, DeploymentId, Name, Status, StartTime, EndTime, RepoBranch.
+         */
+        name: string;
+        /**
+         * Filter values.
+         */
+        values: string[];
+    }
+
+    export interface ProjectEnvsEnvVar {
+        /**
+         * Comment, at most 255 characters.
+         */
+        comment?: string;
+        /**
+         * Slugs of the environments the variable applies to, e.g. `Production`, `Preview`. Env sets of variables sharing the same key must not overlap.
+         */
+        envs: string[];
+        /**
+         * Variable ID assigned by the cloud side. Not required when creating.
+         */
+        id: number;
+        /**
+         * Variable name, at most 255 characters.
+         */
+        key: string;
+        /**
+         * Variable value, at most 1000 characters.
+         */
+        value: string;
+    }
+
+    export interface ZoneCustomDomainTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the async custom domain binding to converge. Default is `60m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the async custom domain unbinding to converge. Default is `60m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the async environment switch to converge. Default is `60m`.
+         */
+        update?: string;
     }
 
 }
@@ -58331,6 +60582,236 @@ export namespace Monitor {
         startTime?: number;
     }
 
+    export interface DispenseExternalRuleDispenseConditions {
+        /**
+         * Filter condition id.
+         */
+        conditionId?: number;
+        /**
+         * Filter condition list.
+         */
+        dispenseFilters?: outputs.Monitor.DispenseExternalRuleDispenseConditionsDispenseFilter[];
+        /**
+         * External metric name.
+         */
+        extMetric?: string;
+    }
+
+    export interface DispenseExternalRuleDispenseConditionsDispenseFilter {
+        /**
+         * Expression.
+         */
+        expression?: string;
+        /**
+         * Dimension name.
+         */
+        key?: string;
+        /**
+         * Dimension value list.
+         */
+        values?: string[];
+    }
+
+    export interface DispenseExternalRuleProducer {
+        /**
+         * Kafka broker address to dispense to.
+         */
+        brokers: string;
+        /**
+         * Default dimension groups. Only dimensions are provided.
+         */
+        defaultTags?: string[];
+        /**
+         * Global dimension groups.
+         */
+        globalTags?: outputs.Monitor.DispenseExternalRuleProducerGlobalTag[];
+        /**
+         * Whether to merge metrics. Default value: `1` (merged).
+         */
+        merge?: number;
+        /**
+         * Kafka password.
+         */
+        password?: string;
+        /**
+         * Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+         */
+        protocolType: number;
+        /**
+         * Kafka topic to dispense to.
+         */
+        topic: string;
+        /**
+         * Target type.
+         */
+        type: string;
+        /**
+         * Kafka user name.
+         */
+        username?: string;
+    }
+
+    export interface DispenseExternalRuleProducerGlobalTag {
+        /**
+         * Dimension key.
+         */
+        key?: string;
+        /**
+         * Dimension value.
+         */
+        value?: string;
+    }
+
+    export interface DispenseExternalRuleRule {
+        /**
+         * Dispense filter condition information.
+         */
+        dispenseConditions: outputs.Monitor.DispenseExternalRuleRuleDispenseConditions;
+        /**
+         * Dispense deployment region list.
+         */
+        dispenseRegions: string[];
+        /**
+         * External metric list.
+         */
+        extMetrics: outputs.Monitor.DispenseExternalRuleRuleExtMetric[];
+        /**
+         * Cloud monitor external namespace.
+         */
+        extNamespace: string;
+        /**
+         * Rule name.
+         */
+        name: string;
+        /**
+         * Metric statistical period list.
+         */
+        periods: number[];
+        /**
+         * Dispense target producer information.
+         */
+        producer: outputs.Monitor.DispenseExternalRuleRuleProducer;
+        /**
+         * Dispense rule id assigned by the cloud side on creation.
+         */
+        ruleId: number;
+        /**
+         * Rule trigger status applied through `ModifyDispenseExternalRuleStatus` after the rule is created or updated. `0` means disabled, `1` means enabled. The effective status is always reported by `rule.status`.
+         */
+        status: number;
+        /**
+         * Update time.
+         */
+        updateTime: number;
+    }
+
+    export interface DispenseExternalRuleRuleDispenseConditions {
+        /**
+         * Filter condition id.
+         */
+        conditionId?: number;
+        /**
+         * Filter condition list.
+         */
+        dispenseFilters?: outputs.Monitor.DispenseExternalRuleRuleDispenseConditionsDispenseFilter[];
+        /**
+         * External metric name.
+         */
+        extMetric?: string;
+    }
+
+    export interface DispenseExternalRuleRuleDispenseConditionsDispenseFilter {
+        /**
+         * Expression.
+         */
+        expression?: string;
+        /**
+         * Dimension name.
+         */
+        key?: string;
+        /**
+         * Dimension value list.
+         */
+        values?: string[];
+    }
+
+    export interface DispenseExternalRuleRuleExtMetric {
+        /**
+         * Chinese meaning of the metric.
+         */
+        cnMeaning: string;
+        /**
+         * Whether external dimensions are configured for the metric.
+         */
+        dimensionFlag: boolean;
+        /**
+         * English meaning of the metric.
+         */
+        enMeaning: string;
+        /**
+         * Chinese metric name.
+         */
+        metricCName: string;
+        /**
+         * Metric name.
+         */
+        metricName: string;
+        /**
+         * Metric unit.
+         */
+        unit: string;
+    }
+
+    export interface DispenseExternalRuleRuleProducer {
+        /**
+         * Kafka broker address to dispense to.
+         */
+        brokers: string;
+        /**
+         * Default dimension groups. Only dimensions are provided.
+         */
+        defaultTags?: string[];
+        /**
+         * Global dimension groups.
+         */
+        globalTags?: outputs.Monitor.DispenseExternalRuleRuleProducerGlobalTag[];
+        /**
+         * Whether to merge metrics. Default value: `1` (merged).
+         */
+        merge?: number;
+        /**
+         * Kafka password.
+         */
+        password?: string;
+        /**
+         * Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+         */
+        protocolType: number;
+        /**
+         * Kafka topic to dispense to.
+         */
+        topic: string;
+        /**
+         * Target type.
+         */
+        type: string;
+        /**
+         * Kafka user name.
+         */
+        username?: string;
+    }
+
+    export interface DispenseExternalRuleRuleProducerGlobalTag {
+        /**
+         * Dimension key.
+         */
+        key?: string;
+        /**
+         * Dimension value.
+         */
+        value?: string;
+    }
+
     export interface ExternalClusterExternalLabel {
         /**
          * Label name.
@@ -60195,6 +62676,52 @@ export namespace Monitor {
         value: number;
     }
 
+    export interface GetDispenseRegionRegionList {
+        /**
+         * Region abbreviation, e.g. `ap-guangzhou`.
+         */
+        region: string;
+        /**
+         * Chinese name of the region.
+         */
+        regionCnName: string;
+        /**
+         * English name of the region.
+         */
+        regionEnName: string;
+        /**
+         * Number of rules deployed in this region.
+         */
+        ruleNumber: number;
+    }
+
+    export interface GetExtMetricExtMetricList {
+        /**
+         * Chinese meaning of the metric. This field may return null, which means no valid value is available.
+         */
+        cnMeaning: string;
+        /**
+         * Whether external dimensions are configured.
+         */
+        dimensionFlag: boolean;
+        /**
+         * English meaning of the metric. This field may return null, which means no valid value is available.
+         */
+        enMeaning: string;
+        /**
+         * Chinese metric name. This field may return null, which means no valid value is available.
+         */
+        metricCName: string;
+        /**
+         * Metric name. This field may return null, which means no valid value is available.
+         */
+        metricName: string;
+        /**
+         * Metric unit. This field may return null, which means no valid value is available.
+         */
+        unit: string;
+    }
+
     export interface GetGrafanaPluginOverviewsPluginSet {
         /**
          * Grafana plugin ID.
@@ -60794,7 +63321,7 @@ export namespace Monitor {
          */
         name: string;
         /**
-         * Instance dimension value.
+         * Monitoring data point valueNote: this field may return null, indicating that no valid values can be obtained.
          */
         value: string;
     }
@@ -72556,6 +75083,39 @@ export namespace Nat {
 }
 
 export namespace Oceanus {
+    export interface ClusterSlaveVpcDescription {
+        /**
+         * Subnet ID.
+         */
+        subnetId: string;
+        /**
+         * VPC ID.
+         */
+        vpcId: string;
+    }
+
+    export interface ClusterTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to reach the running state after creation. Default is `30m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to converge after a CU resize or a renewal. Default is `30m`.
+         */
+        update?: string;
+    }
+
+    export interface ClusterVpcDescription {
+        /**
+         * Subnet ID.
+         */
+        subnetId: string;
+        /**
+         * VPC ID.
+         */
+        vpcId: string;
+    }
+
     export interface GetClustersClusterSet {
         /**
          * The user AppID.
@@ -81242,7 +83802,7 @@ export namespace Sqlserver {
          */
         dbLists: string[];
         /**
-         * End time of the backup.
+         * End time of the instance list, like yyyy-MM-dd HH:mm:ss.
          */
         endTime: string;
         /**
@@ -81270,7 +83830,7 @@ export namespace Sqlserver {
          */
         size: number;
         /**
-         * Start time of the backup.
+         * Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
          */
         startTime: string;
         /**
@@ -81387,7 +83947,7 @@ export namespace Sqlserver {
 
     export interface GetDescHaLogSwitchLog {
         /**
-         * Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+         * End time (yyyy-MM-dd HH:mm:ss).
          */
         endTime: string;
         /**
@@ -81399,11 +83959,11 @@ export namespace Sqlserver {
          */
         reason: string;
         /**
-         * Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+         * Start time (yyyy-MM-dd HH:mm:ss).
          */
         startTime: string;
         /**
-         * Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+         * Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
          */
         switchType: number;
     }
@@ -87042,7 +89602,7 @@ export namespace Tdmq {
          */
         memory: number;
         /**
-         * node nameNote: This field may return null, indicating that no valid value can be obtained.
+         * Fuzzy search node name.
          */
         nodeName: string;
         /**
@@ -87488,7 +90048,7 @@ export namespace Tdmq {
          */
         maxTpsPerNamespace: number;
         /**
-         * Number of cluster nodes.
+         * Number of nodes.
          */
         nodeCount: number;
         /**
@@ -87653,6 +90213,32 @@ export namespace Tdmq {
 }
 
 export namespace Tdmysql {
+    export interface CloneInstanceResourceTag {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Tag value.
+         */
+        tagValue?: string;
+    }
+
+    export interface CloneInstanceTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+         */
+        update?: string;
+    }
+
     export interface DbInstanceAutoScaleConfig {
         /**
          * CCU max value.
@@ -87684,6 +90270,320 @@ export namespace Tdmysql {
          * Tag value.
          */
         tagValue?: string;
+    }
+
+    export interface DbsBackupPolicyConfigBackupPolicy {
+        /**
+         * Backup end time.
+         */
+        backupEndTime: string;
+        /**
+         * Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+         */
+        backupMethod: string;
+        /**
+         * Backup start time.
+         */
+        backupStartTime: string;
+        /**
+         * Whether to enable full backup.
+         */
+        enableFull: number;
+        /**
+         * Whether to enable log backup.
+         */
+        enableLog: number;
+        /**
+         * Full backup retention period. Currently can only be set to 7 days.
+         */
+        fullRetentionPeriod: number;
+        /**
+         * Log retention days. Currently can only be set to 7 days.
+         */
+        logRetentionPeriod: number;
+        /**
+         * Days of the week to perform backup.
+         */
+        periodTime: string;
+        /**
+         * Storage type. Valid values: `COS`, `SNAPSHOT`.
+         */
+        storageType: string;
+    }
+
+    export interface DbsBackupTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+         */
+        create?: string;
+    }
+
+    export interface GetDbEnginesItem {
+        /**
+         * Engine description.
+         */
+        description: string;
+        /**
+         * Whether the parameter template is supported.
+         */
+        isSupportParamTemplate: boolean;
+        /**
+         * Whether password complexity is supported.
+         */
+        isSupportPasswordComplexity: boolean;
+        /**
+         * Whether the Serverless mode is supported.
+         */
+        isSupportServerless: boolean;
+        /**
+         * Whether transparent encryption (TDE) is supported.
+         */
+        isSupportTde: boolean;
+        /**
+         * Engine name. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * Whether it is the latest version. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        new: boolean;
+        /**
+         * Supported compatibility modes, separated by ,.
+         */
+        sqlModes: string[];
+        /**
+         * Engine type. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        type: string;
+        /**
+         * Engine version. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        version: string;
+    }
+
+    export interface GetSaleInfoRegionList {
+        /**
+         * Number of optional multi-availability zones. Note: this field may return null, indicating that no valid value is obtained.
+         */
+        availableZoneNum: number;
+        /**
+         * Whether for sale. 1: for sale; 0: not for sale.
+         */
+        enable: number;
+        /**
+         * Whether serverless is supported.
+         */
+        isSupportServerless: boolean;
+        /**
+         * Whether log replica is allowed. Note: this field may return null, indicating that no valid value is obtained.
+         */
+        isSupportedLogReplica: boolean;
+        /**
+         * Region string in English.
+         */
+        region: string;
+        /**
+         * Region string in Chinese.
+         */
+        regionName: string;
+        /**
+         * Zone group combinations.
+         */
+        zoneGroups: outputs.Tdmysql.GetSaleInfoRegionListZoneGroup[];
+        /**
+         * Sale zone list.
+         */
+        zoneLists: outputs.Tdmysql.GetSaleInfoRegionListZoneList[];
+    }
+
+    export interface GetSaleInfoRegionListZoneGroup {
+        /**
+         * Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+         */
+        availableDiskTypes: string[];
+        /**
+         * Whether serverless is supported.
+         */
+        isSupportServerless: boolean;
+        /**
+         * Whether it is an exclusive zone.
+         */
+        supportTypes: string[];
+        /**
+         * Number of zones.
+         */
+        zoneNum: number;
+        /**
+         * Zone combination.
+         */
+        zones: string[];
+    }
+
+    export interface GetSaleInfoRegionListZoneList {
+        /**
+         * Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+         */
+        availableDiskTypes: string[];
+        /**
+         * Whether for sale. 1: for sale; 0: not for sale.
+         */
+        enable: number;
+        /**
+         * Whether it is the default primary zone. 0: no; 1: yes. Note: this field may return null, indicating that no valid value is obtained.
+         */
+        isDefaultMaster: number;
+        /**
+         * Whether serverless is supported.
+         */
+        isSupportServerless: boolean;
+        /**
+         * Whether it is an exclusive zone.
+         */
+        supportTypes: string[];
+        /**
+         * Zone string in English.
+         */
+        zone: string;
+        /**
+         * Zone string in Chinese.
+         */
+        zoneName: string;
+    }
+
+    export interface GetSpecsHybridNodeSpec {
+        /**
+         * Disk type category: CLOUD_DISK for cloud disk, LOCAL_DISK for local disk.
+         */
+        diskTypeCategory: string;
+        /**
+         * List of billing modes supported by the spec.
+         */
+        instanceModes: string[];
+        /**
+         * Spec code.
+         */
+        specCode: string;
+        /**
+         * Number of CPU cores of the storage node.
+         */
+        storageNodeCpu: number;
+        /**
+         * Default disk size of the storage node, used for frontend display.
+         */
+        storageNodeDefaultDisk: number;
+        /**
+         * Upper limit of the storage node disk size.
+         */
+        storageNodeMaxDisk: number;
+        /**
+         * Maximum number of storage nodes.
+         */
+        storageNodeMaxNum: number;
+        /**
+         * Memory size of the storage node.
+         */
+        storageNodeMem: number;
+        /**
+         * Lower limit of the storage node disk size.
+         */
+        storageNodeMinDisk: number;
+        /**
+         * Minimum number of storage nodes.
+         */
+        storageNodeMinNum: number;
+        /**
+         * Disk type, CLOUD_HSSD enhanced SSD, CLOUD_TCS local SSD disk.
+         */
+        storageType: string;
+    }
+
+    export interface GetSpecsServerlessCcuSpec {
+        /**
+         * Range of maximum CCU values.
+         */
+        maxCcus: number[];
+        /**
+         * Minimum CCU value.
+         */
+        minCcu: number;
+    }
+
+    export interface GetSpecsServerlessNodeNumSpec {
+        /**
+         * Maximum number of nodes.
+         */
+        maxNodeNum: number;
+        /**
+         * Minimum number of nodes.
+         */
+        minNodeNum: number;
+    }
+
+    export interface StandbyDbInstanceResourceTag {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Tag value.
+         */
+        tagValue?: string;
+    }
+
+    export interface StandbyDbInstanceTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+         */
+        update?: string;
+    }
+
+    export interface UserPrivilegeConfigDatabasePrivilege {
+        /**
+         * Database name.
+         */
+        database: string;
+        /**
+         * Privilege list.
+         */
+        privileges: string[];
+    }
+
+    export interface UserPrivilegeConfigTablePrivilege {
+        /**
+         * Database name.
+         */
+        database: string;
+        /**
+         * Privilege list.
+         */
+        privileges: string[];
+        /**
+         * Table name.
+         */
+        table: string;
+    }
+
+    export interface UserTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+         */
+        update?: string;
     }
 
 }
@@ -88164,7 +91064,7 @@ export namespace Teo {
 
     export interface ApplicationProxyIpv6 {
         /**
-         * - `on`: Enable.- `off`: Disable.
+         * `on`: Enable.- `off`: Disable.
          */
         switch: string;
     }
@@ -88630,6 +91530,47 @@ export namespace Teo {
          * The value of the variable, which is limited to a maximum of 5000 bytes. The default value is empty.
          */
         value: string;
+    }
+
+    export interface GetAvailableOriginAclFamilyFilter {
+        /**
+         * Field to be filtered.
+         */
+        name: string;
+        /**
+         * Value of the filtered field.
+         */
+        values: string[];
+    }
+
+    export interface GetAvailableOriginAclFamilyOriginAclFamilyInfo {
+        /**
+         * Version effective time in UTC+8, following the date and time format of the ISO 8601 standard.
+         */
+        activeTime: string;
+        /**
+         * Origin IP range details.
+         */
+        entireAddresses: outputs.Teo.GetAvailableOriginAclFamilyOriginAclFamilyInfoEntireAddress[];
+        /**
+         * Origin acl control domain. Values: gaz/mlc/emc/plat-gaz/plat-mlc/plat-emc.
+         */
+        originAclFamily: string;
+        /**
+         * Origin protection version number. Format description: standard version: gaz-xxxxx/mlc-xxxxx/emc-xxxxx; streamlined version: plat-gaz-xxxxxx/plat-mlc-xxxxxx/plat-emc-xxxxxx.
+         */
+        version: string;
+    }
+
+    export interface GetAvailableOriginAclFamilyOriginAclFamilyInfoEntireAddress {
+        /**
+         * IPv4 subnet list.
+         */
+        iPv4s: string[];
+        /**
+         * IPv6 subnet list.
+         */
+        iPv6s: string[];
     }
 
     export interface GetBillingDataData {
@@ -109705,7 +112646,7 @@ export namespace Teo {
          */
         conditions: outputs.Teo.SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitRuleCondition[];
         /**
-         * Rule description. Output-only.
+         * Rule description.
          */
         description: string;
         /**
@@ -110363,6 +113304,10 @@ export namespace Teo {
          * Rate limiting rule configuration.
          */
         rateLimitingRules?: outputs.Teo.SecurityPolicyConfigSecurityPolicyRateLimitingRules;
+        /**
+         * Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+         */
+        securityHeadersToOrigin: outputs.Teo.SecurityPolicyConfigSecurityPolicySecurityHeadersToOrigin;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyBotManagement {
@@ -112388,6 +115333,10 @@ export namespace Teo {
 
     export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRule {
         /**
+         * Account protection configuration.
+         */
+        accountProtectionSettings: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings;
+        /**
          * Client authentication method ID.
          */
         attesterId: string;
@@ -112419,6 +115368,210 @@ export namespace Teo {
          * Rule priority (0-100).
          */
         priority: number;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings {
+        /**
+         * Whether the account protection feature is enabled. Valid values: `on`, `off`. Defaults to `off`.
+         */
+        enabled: string;
+        /**
+         * The request purpose, used to identify the business operation scenario of the request, e.g. `ACCOUNT.LOGIN`, `ACCOUNT.REGISTER`, `PAYMENT.MAKE_PAYMENT`.
+         */
+        requestPurpose: string;
+        /**
+         * The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. `http.request.cookies["key"]`, `http.request.headers["key"]`, `http.request.uri.args["key"]`.
+         */
+        userIdSource: string;
+        /**
+         * User risk level configuration.
+         */
+        userRiskProfile: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile {
+        /**
+         * The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.
+         */
+        highRiskMinScore: number;
+        /**
+         * The handling action for high-risk requests. Defaults to `Monitor`.
+         */
+        highRiskRequestAction: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction;
+        /**
+         * The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.
+         */
+        mediumRiskMinScore: number;
+        /**
+         * The handling action for medium-risk requests. Defaults to `Monitor`.
+         */
+        mediumRiskRequestAction: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction {
+        /**
+         * Additional parameters when Name is Allow.
+         */
+        allowActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters;
+        /**
+         * Additional parameters when Name is Challenge.
+         */
+        challengeActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters;
+        /**
+         * Additional parameters when Name is Deny.
+         */
+        denyActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters;
+        /**
+         * Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+         */
+        name: string;
+        /**
+         * Additional parameters when Name is Redirect.
+         */
+        redirectActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters {
+        /**
+         * Maximum delay response time. Supported unit: seconds, range 5-10.
+         */
+        maxDelayTime?: string;
+        /**
+         * Minimum delay response time. Supported unit: seconds, range 0-5.
+         */
+        minDelayTime?: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters {
+        /**
+         * Client authentication method ID.
+         */
+        attesterId?: string;
+        /**
+         * The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+         */
+        challengeOption: string;
+        /**
+         * The time interval for repeating the challenge.
+         */
+        interval?: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters {
+        /**
+         * Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+         */
+        blockIp?: string;
+        /**
+         * IP blocking duration when BlockIP is on.
+         */
+        blockIpDuration?: string;
+        /**
+         * The PageId of the custom page.
+         */
+        errorPageId?: string;
+        /**
+         * Customize the status code of the page.
+         */
+        responseCode?: string;
+        /**
+         * Whether to use custom pages. Valid values: `on`, `off`.
+         */
+        returnCustomPage?: string;
+        /**
+         * Whether to ignore the request source suspension. Valid values: `on`, `off`.
+         */
+        stall?: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters {
+        /**
+         * The URL to redirect.
+         */
+        url: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction {
+        /**
+         * Additional parameters when Name is Allow.
+         */
+        allowActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters;
+        /**
+         * Additional parameters when Name is Challenge.
+         */
+        challengeActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters;
+        /**
+         * Additional parameters when Name is Deny.
+         */
+        denyActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters;
+        /**
+         * Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+         */
+        name: string;
+        /**
+         * Additional parameters when Name is Redirect.
+         */
+        redirectActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters {
+        /**
+         * Maximum delay response time. Supported unit: seconds, range 5-10.
+         */
+        maxDelayTime?: string;
+        /**
+         * Minimum delay response time. Supported unit: seconds, range 0-5.
+         */
+        minDelayTime?: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters {
+        /**
+         * Client authentication method ID.
+         */
+        attesterId?: string;
+        /**
+         * The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+         */
+        challengeOption: string;
+        /**
+         * The time interval for repeating the challenge.
+         */
+        interval?: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters {
+        /**
+         * Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+         */
+        blockIp?: string;
+        /**
+         * IP blocking duration when BlockIP is on.
+         */
+        blockIpDuration?: string;
+        /**
+         * The PageId of the custom page.
+         */
+        errorPageId?: string;
+        /**
+         * Customize the status code of the page.
+         */
+        responseCode?: string;
+        /**
+         * Whether to use custom pages. Valid values: `on`, `off`.
+         */
+        returnCustomPage?: string;
+        /**
+         * Whether to ignore the request source suspension. Valid values: `on`, `off`.
+         */
+        stall?: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters {
+        /**
+         * The URL to redirect.
+         */
+        url: string;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfile {
@@ -113384,6 +116537,10 @@ export namespace Teo {
          */
         enabled: string;
         /**
+         * Rule ID of adaptive frequency control, output only.
+         */
+        id: string;
+        /**
          * The restriction level of adaptive frequency control. When Enabled is on, this field is required. The values are: <li>Loose: loose; </li><li>Moderate: moderate; </li><li>Strict: strict. </li>.
          */
         sensitivity?: string;
@@ -113502,6 +116659,10 @@ export namespace Teo {
          * Whether the anti-theft feature (only applicable to mainland China) is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
          */
         enabled: string;
+        /**
+         * Rule ID of traffic anti-theft protection, output only.
+         */
+        id: string;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseAction {
@@ -113617,6 +116778,10 @@ export namespace Teo {
          * Whether smart client filtering is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
          */
         enabled: string;
+        /**
+         * Rule ID of intelligent client filtering, output only.
+         */
+        id: string;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringAction {
@@ -113732,6 +116897,10 @@ export namespace Teo {
          * Whether slow attack protection is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
          */
         enabled: string;
+        /**
+         * Rule ID of slow attack protection, output only.
+         */
+        id: string;
         /**
          * Specific configuration of the minimum rate threshold for text transmission. This field is required when Enabled is on.
          */
@@ -113882,7 +117051,7 @@ export namespace Teo {
          */
         detectionOnly: string;
         /**
-         * Indicates whether the managed rule is enabled. valid values: <li>on: enabled. all managed rules take effect as configured;</li> <li>off: disabled. all managed rules do not take effect.</li>.
+         * Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
          */
         enabled: string;
         /**
@@ -113897,6 +117066,10 @@ export namespace Teo {
          * Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <li>on: enable. perform semantic analysis on requests before processing them;</li> <li>off: disable. process requests directly without semantic analysis.</li> <br/>default off.
          */
         semanticAnalysis?: string;
+        /**
+         * Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+         */
+        semanticAnalysisRules: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRules;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyManagedRulesAutoUpdate {
@@ -114044,7 +117217,7 @@ export namespace Teo {
          */
         groupId: string;
         /**
-         * Managed rule group information, for output only.
+         * Semantic analysis configuration information, for output only.
          */
         metaDatas: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaData[];
         /**
@@ -114128,11 +117301,11 @@ export namespace Teo {
 
     export interface SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetail {
         /**
-         * Rule description. Output-only.
+         * Rule description.
          */
         description: string;
         /**
-         * Protection level of managed rules. valid values: <li>low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.</li> <li>medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.</li> <li>high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.</li> <li>extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.</li>.
+         * Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
          */
         riskLevel: string;
         /**
@@ -114144,18 +117317,18 @@ export namespace Teo {
          */
         ruleVersion: string;
         /**
-         * Rule tag. some types of rules do not have tags.
+         * Rule tag. Some types of rules do not have tags.
          */
         tags: string[];
     }
 
     export interface SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleAction {
         /**
-         * Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <li>Deny: block and respond with an interception page;</li> <li>Monitor: observe, do not process the request and record the security event in logs;</li> <li>Disabled: Disabled, do not scan the request and skip this rule.</li>.
+         * Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
          */
         action: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionAction;
         /**
-         * Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.
+         * Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
          */
         ruleId: string;
     }
@@ -114214,6 +117387,163 @@ export namespace Teo {
         responseCode: string;
     }
 
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRules {
+        /**
+         * Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
+         */
+        enabled: string;
+        /**
+         * Semantic analysis configuration information, for output only.
+         */
+        metaDatas: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaData[];
+        /**
+         * Specific configuration of rule items under semantic analysis.
+         */
+        ruleActions: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleAction[];
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaData {
+        /**
+         * Managed rule group description, for output only.
+         */
+        groupDetail: string;
+        /**
+         * Managed rule group name, for output only.
+         */
+        groupName: string;
+        /**
+         * All sub-rule information under the current managed rule group, for output only.
+         */
+        ruleDetails: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetail[];
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetail {
+        /**
+         * Rule description.
+         */
+        description: string;
+        /**
+         * Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
+         */
+        riskLevel: string;
+        /**
+         * Rule ID. Output-only.
+         */
+        ruleId: string;
+        /**
+         * Rule ownership version.
+         */
+        ruleVersion: string;
+        /**
+         * Rule tag. Some types of rules do not have tags.
+         */
+        tags: string[];
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleAction {
+        /**
+         * Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
+         */
+        action: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionAction;
+        /**
+         * Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
+         */
+        ruleId: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionAction {
+        /**
+         * Additional parameters when Name is Allow.
+         */
+        allowActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParameters;
+        /**
+         * Additional parameters when Name is Challenge.
+         */
+        challengeActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParameters;
+        /**
+         * Additional parameters when Name is Deny.
+         */
+        denyActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParameters;
+        /**
+         * The specific action of security execution. The values are:
+         * <li>Deny: intercept, block the request to access site resources;</li>
+         * <li>Monitor: observe, only record logs;</li>
+         * <li>Redirect: redirect to URL;</li>
+         * <li>Disabled: disabled, do not enable the specified rule;</li>
+         * <li>Allow: allow access, but delay processing requests;</li>
+         * <li>Challenge: challenge, respond to challenge content;</li>
+         * <li>BlockIP: to be abandoned, IP ban;</li>
+         * <li>ReturnCustomPage: to be abandoned, use the specified page to intercept;</li>
+         * <li>JSChallenge: to be abandoned, JavaScript challenge;</li>
+         * <li>ManagedChallenge: to be abandoned, managed challenge.</li>.
+         */
+        name: string;
+        /**
+         * Additional parameters when Name is Redirect.
+         */
+        redirectActionParameters?: outputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParameters;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParameters {
+        /**
+         * Maximum delay response time. Supported unit: seconds, range 5-10.
+         */
+        maxDelayTime?: string;
+        /**
+         * Minimum delay response time. Supported unit: seconds, range 0-5.
+         */
+        minDelayTime?: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParameters {
+        /**
+         * Client authentication method ID.
+         */
+        attesterId?: string;
+        /**
+         * The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+         */
+        challengeOption: string;
+        /**
+         * The time interval for repeating the challenge.
+         */
+        interval?: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParameters {
+        /**
+         * Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+         */
+        blockIp?: string;
+        /**
+         * IP blocking duration when BlockIP is on.
+         */
+        blockIpDuration?: string;
+        /**
+         * The PageId of the custom page.
+         */
+        errorPageId?: string;
+        /**
+         * Customize the status code of the page.
+         */
+        responseCode?: string;
+        /**
+         * Whether to use custom pages. Valid values: `on`, `off`.
+         */
+        returnCustomPage?: string;
+        /**
+         * Whether to ignore the request source suspension. Valid values: `on`, `off`.
+         */
+        stall?: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParameters {
+        /**
+         * The URL to redirect.
+         */
+        url: string;
+    }
+
     export interface SecurityPolicyConfigSecurityPolicyRateLimitingRules {
         /**
          * A list of precise rate limiting definitions. When using ModifySecurityPolicy to modify the Web protection configuration: <br> <li> If the Rules parameter is not specified, or the Rules parameter length is zero: clear all precise rate limiting configurations. </li>. <li> If the RateLimitingRules parameter value is not specified in the SecurityPolicy parameter: keep the existing custom rule configuration and do not modify it. </li>.
@@ -114254,6 +117584,10 @@ export namespace Teo {
          * The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.
          */
         maxRequestThreshold?: number;
+        /**
+         * Rate limit mode. Valid values: <li>Block: block the access source; </li><li>Throttle: only dispose of excess requests. </li>Defaults to `Block`.
+         */
+        mode: string;
         /**
          * The name of the precise rate limit.
          */
@@ -114366,6 +117700,21 @@ export namespace Teo {
          * Response status code.
          */
         responseCode: string;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicySecurityHeadersToOrigin {
+        /**
+         * Bot identification headers carried in origin requests. Valid values: `EO-Bot-Botnet-ID`.
+         */
+        botIdentificationHeaders: string[];
+        /**
+         * Advanced bot management module identification result headers carried in origin requests. Valid values: `EO-Bot-Client-Attestation`, `EO-Bot-Client-Risk`, `EO-Bot-Intelligence`, `EO-Bot-IP-Reputation`, `EO-Bot-Known-Tool`, `EO-Bot-Search-Engine`, `EO-Bot-Source-IDC`, `EO-Bot-User-Risk`.
+         */
+        botManagementHeaders: string[];
+        /**
+         * Client fingerprint headers carried in origin requests. Valid values: `EO-Bot-Fingerprint`.
+         */
+        clientFingerprintHeaders: string[];
     }
 
     export interface SharedCnameIpsslSetting {
@@ -118901,6 +122250,35 @@ export namespace Thpc {
          * The ID of a VPC network. If you want to create instances in a VPC network, this parameter must be set.
          */
         vpcId: string;
+    }
+
+}
+
+export namespace Tokenhub {
+    export interface ApiKeyBinding {
+        /**
+         * Resource ID (model ID or service ID).
+         */
+        resourceId: string;
+        /**
+         * Resource type. Valid values: `endpoint` (inference service), `model` (model). Binding an `endpoint` is recommended; binding a `model` is going offline. API keys that already bound a model can still be used, but the console will not display the model binding list.
+         */
+        resourceType: string;
+    }
+
+    export interface ApiKeyQuota {
+        /**
+         * Total quota of the current cycle of this dimension (number of tokens). It cannot be greater than 10 trillion. A string is used to avoid precision loss of large numbers.
+         */
+        cycleCredits: string;
+        /**
+         * Quota cycle. Valid values: `d` (daily), `m` (monthly), `lifetime` (total quota, never reset).
+         */
+        cycleUnit: string;
+        /**
+         * Start day of the monthly quota. It is optional when `cycleUnit` is `m`, ranging from 1 to 31, and defaults to 1. For a month with fewer days (e.g. February), the last day of that month is used automatically.
+         */
+        monthStartDay?: number;
     }
 
 }
@@ -126139,7 +129517,7 @@ export namespace Vpc {
          */
         protocol?: string;
         /**
-         * 源CIDR。.
+         * Source CIDR.
          */
         sourceCidr?: string;
         /**
@@ -130148,7 +133526,7 @@ export namespace Wedata {
 
     export interface GetOpsAsyncJobData {
         /**
-         * Operation ID.
+         * Asynchronous operation ID.
          */
         asyncId?: string;
         /**

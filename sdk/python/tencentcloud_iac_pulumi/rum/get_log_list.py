@@ -83,6 +83,9 @@ class GetLogListResult:
     @_builtins.property
     @pulumi.getter
     def result(self) -> _builtins.str:
+        """
+        Return value.
+        """
         return pulumi.get(self, "result")
 
     @_builtins.property
@@ -120,7 +123,34 @@ def get_log_list(end_time: Optional[_builtins.str] = None,
                  start_time: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetLogListResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of rum log_list
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    log_list = tencentcloud.rum.get_log_list(order_by="desc",
+        start_time="1625444040000",
+        query="id:123 AND type:\\"log\\"",
+        end_time="1625454840000",
+        project_id=1)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRumLogList](https://www.tencentcloud.com/document/api/1131/53259)
+
+
+    :param _builtins.str end_time: End time but is represented using a timestamp in milliseconds.
+    :param _builtins.str order_by: Sorting method. `desc`:Descending order; `asc`: Ascending order.
+    :param _builtins.int project_id: Project ID.
+    :param _builtins.str query: Log Query syntax statement.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.str start_time: Start time but is represented using a timestamp in milliseconds.
     """
     __args__ = {}
     __args__['endTime'] = end_time
@@ -149,7 +179,34 @@ def get_log_list_output(end_time: pulumi.Input[Optional[_builtins.str]] = None,
                         start_time: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLogListResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of rum log_list
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    log_list = tencentcloud.rum.get_log_list(order_by="desc",
+        start_time="1625444040000",
+        query="id:123 AND type:\\"log\\"",
+        end_time="1625454840000",
+        project_id=1)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRumLogList](https://www.tencentcloud.com/document/api/1131/53259)
+
+
+    :param _builtins.str end_time: End time but is represented using a timestamp in milliseconds.
+    :param _builtins.str order_by: Sorting method. `desc`:Descending order; `asc`: Ascending order.
+    :param _builtins.int project_id: Project ID.
+    :param _builtins.str query: Log Query syntax statement.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.str start_time: Start time but is represented using a timestamp in milliseconds.
     """
     __args__ = {}
     __args__['endTime'] = end_time

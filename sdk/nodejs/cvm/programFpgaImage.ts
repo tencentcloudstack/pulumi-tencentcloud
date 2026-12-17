@@ -4,6 +4,36 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a cvm programFpgaImage
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const programFpgaImage = new tencentcloud.cvm.ProgramFpgaImage("program_fpga_image", {
+ *     instanceId: "ins-xxxxxx",
+ *     fpgaUrl: "",
+ *     dbdFs: "",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [ProgramFpgaImage](https://www.tencentcloud.com/search/?wd=ProgramFpgaImage&type=document&lang=en)
+ *
+ * ## Import
+ *
+ * cvm programFpgaImage can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Cvm/programFpgaImage:ProgramFpgaImage program_fpga_image program_fpga_image_id
+ * ```
+ */
 export class ProgramFpgaImage extends pulumi.CustomResource {
     /**
      * Get an existing ProgramFpgaImage resource's state with the given name, ID, and optional extra

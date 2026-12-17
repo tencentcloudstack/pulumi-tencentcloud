@@ -19,39 +19,39 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// instance name.
+        /// instance name.If the delivery task is created using a Role ARN, this field can be left empty.
         /// </summary>
-        public readonly string InstanceName;
+        public readonly string? InstanceName;
         /// <summary>
-        /// topic id of ckafka.
+        /// topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
         /// </summary>
-        public readonly string TopicId;
+        public readonly string? TopicId;
         /// <summary>
         /// topic name of ckafka.
         /// </summary>
         public readonly string TopicName;
         /// <summary>
-        /// vip.
+        /// vip.If the delivery task is created using a Role ARN, this field can be left empty.
         /// </summary>
-        public readonly string Vip;
+        public readonly string? Vip;
         /// <summary>
-        /// vport.
+        /// vport.If the delivery task is created using a Role ARN, this field can be left empty.
         /// </summary>
-        public readonly string Vport;
+        public readonly string? Vport;
 
         [OutputConstructor]
         private CkafkaConsumerCkafka(
             string instanceId,
 
-            string instanceName,
+            string? instanceName,
 
-            string topicId,
+            string? topicId,
 
             string topicName,
 
-            string vip,
+            string? vip,
 
-            string vport)
+            string? vport)
         {
             InstanceId = instanceId;
             InstanceName = instanceName;

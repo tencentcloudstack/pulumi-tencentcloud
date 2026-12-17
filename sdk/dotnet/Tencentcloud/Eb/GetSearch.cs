@@ -12,12 +12,306 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eb
 {
     public static class GetSearch
     {
+        /// <summary>
+        /// Use this data source to query detailed information of eb EbSearch
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using System.Text.Json;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var foo = new Tencentcloud.Eb.EventBus("foo", new()
+        ///     {
+        ///         EventBusName = "tf-event_bus",
+        ///         Description = "event bus desc",
+        ///         EnableStore = false,
+        ///         SaveDays = 1,
+        ///         Tags = 
+        ///         {
+        ///             { "createdBy", "terraform" },
+        ///         },
+        ///     });
+        /// 
+        ///     var putEvents = new Tencentcloud.Eb.PutEvents("put_events", new()
+        ///     {
+        ///         EventLists = new[]
+        ///         {
+        ///             new Tencentcloud.Eb.Inputs.PutEventsEventListArgs
+        ///             {
+        ///                 Source = "ckafka.cloud.tencent",
+        ///                 Data = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+        ///                 {
+        ///                     ["topic"] = "test-topic",
+        ///                     ["Partition"] = 1,
+        ///                     ["offset"] = 37,
+        ///                     ["msgKey"] = "test",
+        ///                     ["msgBody"] = "Hello from Ckafka again!",
+        ///                 }),
+        ///                 Type = "connector:ckafka",
+        ///                 Subject = "qcs::ckafka:ap-guangzhou:uin/1250000000:ckafkaId/uin/1250000000/ckafka-123456",
+        ///                 Time = 1691572461939,
+        ///             },
+        ///         },
+        ///         EventBusId = foo.Id,
+        ///     });
+        /// 
+        ///     var ebSearch = Tencentcloud.Eb.GetSearch.Invoke(new()
+        ///     {
+        ///         StartTime = 1691637288422,
+        ///         EndTime = 1691648088422,
+        ///         EventBusId = "eb-jzytzr4e",
+        ///         GroupField = "RuleIds",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Eb.Inputs.GetSearchFilterInputArgs
+        ///             {
+        ///                 Type = "OR",
+        ///                 Filters = new[]
+        ///                 {
+        ///                     new Tencentcloud.Eb.Inputs.GetSearchFilterFilterInputArgs
+        ///                     {
+        ///                         Key = "status",
+        ///                         Operator = "eq",
+        ///                         Value = "1",
+        ///                     },
+        ///                 },
+        ///             },
+        ///             new Tencentcloud.Eb.Inputs.GetSearchFilterInputArgs
+        ///             {
+        ///                 Type = "OR",
+        ///                 Filters = new[]
+        ///                 {
+        ///                     new Tencentcloud.Eb.Inputs.GetSearchFilterFilterInputArgs
+        ///                     {
+        ///                         Key = "type",
+        ///                         Operator = "eq",
+        ///                         Value = "connector:ckafka",
+        ///                     },
+        ///                 },
+        ///             },
+        ///         },
+        ///         OrderBy = "desc",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeLogTagValue](https://www.tencentcloud.com/document/api/1108/57987)
+        ///   - [SearchLog](https://www.tencentcloud.com/document/api/1108/57986)
+        /// </summary>
         public static Task<GetSearchResult> InvokeAsync(GetSearchArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSearchResult>("tencentcloud:Eb/getSearch:getSearch", args ?? new GetSearchArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of eb EbSearch
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using System.Text.Json;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var foo = new Tencentcloud.Eb.EventBus("foo", new()
+        ///     {
+        ///         EventBusName = "tf-event_bus",
+        ///         Description = "event bus desc",
+        ///         EnableStore = false,
+        ///         SaveDays = 1,
+        ///         Tags = 
+        ///         {
+        ///             { "createdBy", "terraform" },
+        ///         },
+        ///     });
+        /// 
+        ///     var putEvents = new Tencentcloud.Eb.PutEvents("put_events", new()
+        ///     {
+        ///         EventLists = new[]
+        ///         {
+        ///             new Tencentcloud.Eb.Inputs.PutEventsEventListArgs
+        ///             {
+        ///                 Source = "ckafka.cloud.tencent",
+        ///                 Data = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+        ///                 {
+        ///                     ["topic"] = "test-topic",
+        ///                     ["Partition"] = 1,
+        ///                     ["offset"] = 37,
+        ///                     ["msgKey"] = "test",
+        ///                     ["msgBody"] = "Hello from Ckafka again!",
+        ///                 }),
+        ///                 Type = "connector:ckafka",
+        ///                 Subject = "qcs::ckafka:ap-guangzhou:uin/1250000000:ckafkaId/uin/1250000000/ckafka-123456",
+        ///                 Time = 1691572461939,
+        ///             },
+        ///         },
+        ///         EventBusId = foo.Id,
+        ///     });
+        /// 
+        ///     var ebSearch = Tencentcloud.Eb.GetSearch.Invoke(new()
+        ///     {
+        ///         StartTime = 1691637288422,
+        ///         EndTime = 1691648088422,
+        ///         EventBusId = "eb-jzytzr4e",
+        ///         GroupField = "RuleIds",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Eb.Inputs.GetSearchFilterInputArgs
+        ///             {
+        ///                 Type = "OR",
+        ///                 Filters = new[]
+        ///                 {
+        ///                     new Tencentcloud.Eb.Inputs.GetSearchFilterFilterInputArgs
+        ///                     {
+        ///                         Key = "status",
+        ///                         Operator = "eq",
+        ///                         Value = "1",
+        ///                     },
+        ///                 },
+        ///             },
+        ///             new Tencentcloud.Eb.Inputs.GetSearchFilterInputArgs
+        ///             {
+        ///                 Type = "OR",
+        ///                 Filters = new[]
+        ///                 {
+        ///                     new Tencentcloud.Eb.Inputs.GetSearchFilterFilterInputArgs
+        ///                     {
+        ///                         Key = "type",
+        ///                         Operator = "eq",
+        ///                         Value = "connector:ckafka",
+        ///                     },
+        ///                 },
+        ///             },
+        ///         },
+        ///         OrderBy = "desc",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeLogTagValue](https://www.tencentcloud.com/document/api/1108/57987)
+        ///   - [SearchLog](https://www.tencentcloud.com/document/api/1108/57986)
+        /// </summary>
         public static Output<GetSearchResult> Invoke(GetSearchInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetSearchResult>("tencentcloud:Eb/getSearch:getSearch", args ?? new GetSearchInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of eb EbSearch
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using System.Text.Json;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var foo = new Tencentcloud.Eb.EventBus("foo", new()
+        ///     {
+        ///         EventBusName = "tf-event_bus",
+        ///         Description = "event bus desc",
+        ///         EnableStore = false,
+        ///         SaveDays = 1,
+        ///         Tags = 
+        ///         {
+        ///             { "createdBy", "terraform" },
+        ///         },
+        ///     });
+        /// 
+        ///     var putEvents = new Tencentcloud.Eb.PutEvents("put_events", new()
+        ///     {
+        ///         EventLists = new[]
+        ///         {
+        ///             new Tencentcloud.Eb.Inputs.PutEventsEventListArgs
+        ///             {
+        ///                 Source = "ckafka.cloud.tencent",
+        ///                 Data = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+        ///                 {
+        ///                     ["topic"] = "test-topic",
+        ///                     ["Partition"] = 1,
+        ///                     ["offset"] = 37,
+        ///                     ["msgKey"] = "test",
+        ///                     ["msgBody"] = "Hello from Ckafka again!",
+        ///                 }),
+        ///                 Type = "connector:ckafka",
+        ///                 Subject = "qcs::ckafka:ap-guangzhou:uin/1250000000:ckafkaId/uin/1250000000/ckafka-123456",
+        ///                 Time = 1691572461939,
+        ///             },
+        ///         },
+        ///         EventBusId = foo.Id,
+        ///     });
+        /// 
+        ///     var ebSearch = Tencentcloud.Eb.GetSearch.Invoke(new()
+        ///     {
+        ///         StartTime = 1691637288422,
+        ///         EndTime = 1691648088422,
+        ///         EventBusId = "eb-jzytzr4e",
+        ///         GroupField = "RuleIds",
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Eb.Inputs.GetSearchFilterInputArgs
+        ///             {
+        ///                 Type = "OR",
+        ///                 Filters = new[]
+        ///                 {
+        ///                     new Tencentcloud.Eb.Inputs.GetSearchFilterFilterInputArgs
+        ///                     {
+        ///                         Key = "status",
+        ///                         Operator = "eq",
+        ///                         Value = "1",
+        ///                     },
+        ///                 },
+        ///             },
+        ///             new Tencentcloud.Eb.Inputs.GetSearchFilterInputArgs
+        ///             {
+        ///                 Type = "OR",
+        ///                 Filters = new[]
+        ///                 {
+        ///                     new Tencentcloud.Eb.Inputs.GetSearchFilterFilterInputArgs
+        ///                     {
+        ///                         Key = "type",
+        ///                         Operator = "eq",
+        ///                         Value = "connector:ckafka",
+        ///                     },
+        ///                 },
+        ///             },
+        ///         },
+        ///         OrderBy = "desc",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeLogTagValue](https://www.tencentcloud.com/document/api/1108/57987)
+        ///   - [SearchLog](https://www.tencentcloud.com/document/api/1108/57986)
+        /// </summary>
         public static Output<GetSearchResult> Invoke(GetSearchInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetSearchResult>("tencentcloud:Eb/getSearch:getSearch", args ?? new GetSearchInvokeArgs(), options.WithDefaults());
     }
@@ -25,37 +319,63 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eb
 
     public sealed class GetSearchArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// end time.
+        /// </summary>
         [Input("endTime", required: true)]
         public int EndTime { get; set; }
 
+        /// <summary>
+        /// event bus Id.
+        /// </summary>
         [Input("eventBusId", required: true)]
         public string EventBusId { get; set; } = null!;
 
         [Input("filters")]
         private List<Inputs.GetSearchFilterArgs>? _filters;
+
+        /// <summary>
+        /// filter criteria.
+        /// </summary>
         public List<Inputs.GetSearchFilterArgs> Filters
         {
             get => _filters ?? (_filters = new List<Inputs.GetSearchFilterArgs>());
             set => _filters = value;
         }
 
+        /// <summary>
+        /// aggregate field, When querying the log index dimension value, you must enter.
+        /// </summary>
         [Input("groupField")]
         public string? GroupField { get; set; }
 
+        /// <summary>
+        /// Sort by, asc from old to new, desc from new to old, take effect when the log is retrieved.
+        /// </summary>
         [Input("orderBy")]
         public string? OrderBy { get; set; }
 
         [Input("orderFields")]
         private List<string>? _orderFields;
+
+        /// <summary>
+        /// sort array, take effect when the log is retrieved.
+        /// </summary>
         public List<string> OrderFields
         {
             get => _orderFields ?? (_orderFields = new List<string>());
             set => _orderFields = value;
         }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// start time.
+        /// </summary>
         [Input("startTime", required: true)]
         public int StartTime { get; set; }
 
@@ -67,37 +387,63 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eb
 
     public sealed class GetSearchInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// end time.
+        /// </summary>
         [Input("endTime", required: true)]
         public Input<int> EndTime { get; set; } = null!;
 
+        /// <summary>
+        /// event bus Id.
+        /// </summary>
         [Input("eventBusId", required: true)]
         public Input<string> EventBusId { get; set; } = null!;
 
         [Input("filters")]
         private InputList<Inputs.GetSearchFilterInputArgs>? _filters;
+
+        /// <summary>
+        /// filter criteria.
+        /// </summary>
         public InputList<Inputs.GetSearchFilterInputArgs> Filters
         {
             get => _filters ?? (_filters = new InputList<Inputs.GetSearchFilterInputArgs>());
             set => _filters = value;
         }
 
+        /// <summary>
+        /// aggregate field, When querying the log index dimension value, you must enter.
+        /// </summary>
         [Input("groupField")]
         public Input<string>? GroupField { get; set; }
 
+        /// <summary>
+        /// Sort by, asc from old to new, desc from new to old, take effect when the log is retrieved.
+        /// </summary>
         [Input("orderBy")]
         public Input<string>? OrderBy { get; set; }
 
         [Input("orderFields")]
         private InputList<string>? _orderFields;
+
+        /// <summary>
+        /// sort array, take effect when the log is retrieved.
+        /// </summary>
         public InputList<string> OrderFields
         {
             get => _orderFields ?? (_orderFields = new InputList<string>());
             set => _orderFields = value;
         }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// start time.
+        /// </summary>
         [Input("startTime", required: true)]
         public Input<int> StartTime { get; set; } = null!;
 
@@ -111,6 +457,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eb
     [OutputType]
     public sealed class GetSearchResult
     {
+        /// <summary>
+        /// Index retrieves dimension values.
+        /// </summary>
         public readonly ImmutableArray<string> DimensionValues;
         public readonly int EndTime;
         public readonly string EventBusId;
@@ -123,6 +472,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eb
         public readonly string? OrderBy;
         public readonly ImmutableArray<string> OrderFields;
         public readonly string? ResultOutputFile;
+        /// <summary>
+        /// Log search results, note: this field may return null, indicating that no valid value can be obtained.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetSearchResultResult> Results;
         public readonly int StartTime;
 

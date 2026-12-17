@@ -10,6 +10,36 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mariadb
 {
+    /// <summary>
+    /// Provides a resource to create a mariadb EncryptAttributes
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var encryptAttributes = new Tencentcloud.Mariadb.EncryptAttributes("encrypt_attributes", new()
+    ///     {
+    ///         InstanceId = "tdsql-ow728lmc",
+    ///         EncryptEnabled = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
+    /// * Read: [DescribeDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53462)
+    /// * Update: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Mariadb/encryptAttributes:EncryptAttributes")]
     public partial class EncryptAttributes : global::Pulumi.CustomResource
     {

@@ -174,6 +174,55 @@ class RabbitmqVirtualHost(pulumi.CustomResource):
         """
         Provides a resource to create a tdmq rabbitmq_virtual_host
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc",
+            name="ap-guangzhou-6")
+        # create vpc
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc",
+            cidr_block="10.0.0.0/16")
+        # create vpc subnet
+        subnet = tencentcloud.subnet.Instance("subnet",
+            name="subnet",
+            vpc_id=vpc.id,
+            availability_zone="ap-guangzhou-6",
+            cidr_block="10.0.20.0/28",
+            is_multicast=False)
+        # create rabbitmq instance
+        example = tencentcloud.tdmq.RabbitmqVipInstance("example",
+            zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            cluster_name="tf-example-rabbitmq-vip-instance",
+            node_spec="rabbit-vip-basic-1",
+            node_num=1,
+            storage_size=200,
+            enable_create_default_ha_mirror_queue=False,
+            auto_renew_flag=True,
+            time_span=1)
+        # create virtual host
+        example_rabbitmq_virtual_host = tencentcloud.tdmq.RabbitmqVirtualHost("example",
+            instance_id=example.id,
+            virtual_host="tf-example-vhost",
+            description="desc.",
+            trace_flag=True)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=CreateRabbitMQVirtualHost&type=document&lang=en)
+        * Read: [DescribeRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVirtualHost&type=document&lang=en)
+        * Update: [ModifyRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=ModifyRabbitMQVirtualHost&type=document&lang=en)
+        * Delete: [DeleteRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=DeleteRabbitMQVirtualHost&type=document&lang=en)
+
         ## Import
 
         tdmq rabbitmq_virtual_host can be imported using the id, e.g.
@@ -198,6 +247,55 @@ class RabbitmqVirtualHost(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a tdmq rabbitmq_virtual_host
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc",
+            name="ap-guangzhou-6")
+        # create vpc
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc",
+            cidr_block="10.0.0.0/16")
+        # create vpc subnet
+        subnet = tencentcloud.subnet.Instance("subnet",
+            name="subnet",
+            vpc_id=vpc.id,
+            availability_zone="ap-guangzhou-6",
+            cidr_block="10.0.20.0/28",
+            is_multicast=False)
+        # create rabbitmq instance
+        example = tencentcloud.tdmq.RabbitmqVipInstance("example",
+            zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            cluster_name="tf-example-rabbitmq-vip-instance",
+            node_spec="rabbit-vip-basic-1",
+            node_num=1,
+            storage_size=200,
+            enable_create_default_ha_mirror_queue=False,
+            auto_renew_flag=True,
+            time_span=1)
+        # create virtual host
+        example_rabbitmq_virtual_host = tencentcloud.tdmq.RabbitmqVirtualHost("example",
+            instance_id=example.id,
+            virtual_host="tf-example-vhost",
+            description="desc.",
+            trace_flag=True)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=CreateRabbitMQVirtualHost&type=document&lang=en)
+        * Read: [DescribeRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVirtualHost&type=document&lang=en)
+        * Update: [ModifyRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=ModifyRabbitMQVirtualHost&type=document&lang=en)
+        * Delete: [DeleteRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=DeleteRabbitMQVirtualHost&type=document&lang=en)
 
         ## Import
 

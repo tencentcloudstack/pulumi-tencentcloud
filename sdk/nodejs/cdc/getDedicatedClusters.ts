@@ -19,6 +19,47 @@ import * as utilities from "../utilities";
  *
  * const example = tencentcloud.cdc.getDedicatedClusters({});
  * ```
+ *
+ * ### Query dedicated clusters by filters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.cdc.getDedicatedClusters({
+ *     name: "tf-example",
+ * });
+ * const example2 = tencentcloud.cdc.getDedicatedClusters({
+ *     dedicatedClusterIds: [
+ *         "cluster-aiaui7ei",
+ *         "cluster-262n63e8",
+ *     ],
+ * });
+ * const example3 = tencentcloud.cdc.getDedicatedClusters({
+ *     zones: [
+ *         "ap-guangzhou-2",
+ *         "ap-guangzhou-6",
+ *     ],
+ * });
+ * const example4 = tencentcloud.cdc.getDedicatedClusters({
+ *     siteIds: [
+ *         "site-2qu42ele",
+ *         "site-fp8gp962",
+ *     ],
+ * });
+ * const example5 = tencentcloud.cdc.getDedicatedClusters({
+ *     lifecycleStatuses: [
+ *         "PENDING",
+ *         "RUNNING",
+ *     ],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDedicatedClusters](https://www.tencentcloud.com/document/api/1226/66388)
  */
 export function getDedicatedClusters(args?: GetDedicatedClustersArgs, opts?: pulumi.InvokeOptions): Promise<GetDedicatedClustersResult> {
     args = args || {};
@@ -95,6 +136,47 @@ export interface GetDedicatedClustersResult {
  *
  * const example = tencentcloud.cdc.getDedicatedClusters({});
  * ```
+ *
+ * ### Query dedicated clusters by filters
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.cdc.getDedicatedClusters({
+ *     name: "tf-example",
+ * });
+ * const example2 = tencentcloud.cdc.getDedicatedClusters({
+ *     dedicatedClusterIds: [
+ *         "cluster-aiaui7ei",
+ *         "cluster-262n63e8",
+ *     ],
+ * });
+ * const example3 = tencentcloud.cdc.getDedicatedClusters({
+ *     zones: [
+ *         "ap-guangzhou-2",
+ *         "ap-guangzhou-6",
+ *     ],
+ * });
+ * const example4 = tencentcloud.cdc.getDedicatedClusters({
+ *     siteIds: [
+ *         "site-2qu42ele",
+ *         "site-fp8gp962",
+ *     ],
+ * });
+ * const example5 = tencentcloud.cdc.getDedicatedClusters({
+ *     lifecycleStatuses: [
+ *         "PENDING",
+ *         "RUNNING",
+ *     ],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDedicatedClusters](https://www.tencentcloud.com/document/api/1226/66388)
  */
 export function getDedicatedClustersOutput(args?: GetDedicatedClustersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDedicatedClustersResult> {
     args = args || {};

@@ -6,6 +6,94 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query the list of SQL Server backups.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "sqlserver",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[4]?.name),
+ *     name: "subnet-example",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const securityGroup = new tencentcloud.security.Group("security_group", {
+ *     name: "sg-example",
+ *     description: "desc.",
+ * });
+ * const exampleBasicInstance = new tencentcloud.sqlserver.BasicInstance("example", {
+ *     name: "tf-example",
+ *     availabilityZone: zones.then(zones => zones.zones?.[4]?.name),
+ *     chargeType: "POSTPAID_BY_HOUR",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     projectId: 0,
+ *     memory: 4,
+ *     storage: 100,
+ *     cpu: 2,
+ *     machineType: "CLOUD_PREMIUM",
+ *     maintenanceWeekSets: [
+ *         1,
+ *         2,
+ *         3,
+ *     ],
+ *     maintenanceStartTime: "09:00",
+ *     maintenanceTimeSpan: 3,
+ *     securityGroups: [securityGroup.id],
+ *     tags: {
+ *         test: "test",
+ *     },
+ * });
+ * const exampleDb = new tencentcloud.sqlserver.Db("example", {
+ *     instanceId: exampleBasicInstance.id,
+ *     name: "tf_example_db",
+ *     charset: "Chinese_PRC_BIN",
+ *     remark: "test-remark",
+ * });
+ * const exampleGeneralBackup = new tencentcloud.sqlserver.GeneralBackup("example", {
+ *     instanceId: exampleDb.instanceId,
+ *     backupName: "tf_example_backup",
+ *     strategy: 0,
+ * });
+ * const example = tencentcloud.sqlserver.getBackupsOutput({
+ *     instanceId: exampleGeneralBackup.instanceId,
+ *     startTime: "2023-08-01 00:00:00",
+ *     endTime: "2023-08-07 00:00:00",
+ * });
+ * ```
+ *
+ * ### Filter by backup name
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.sqlserver.getBackups({
+ *     instanceId: exampleTencentcloudSqlserverGeneralBackup.instanceId,
+ *     startTime: "2023-08-01 00:00:00",
+ *     endTime: "2023-08-07 00:00:00",
+ *     backupName: "tf-example-backup",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeBackups](https://www.tencentcloud.com/document/api/238/32127)
+ */
 export function getBackups(args: GetBackupsArgs, opts?: pulumi.InvokeOptions): Promise<GetBackupsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Sqlserver/getBackups:getBackups", {
@@ -21,10 +109,25 @@ export function getBackups(args: GetBackupsArgs, opts?: pulumi.InvokeOptions): P
  * A collection of arguments for invoking getBackups.
  */
 export interface GetBackupsArgs {
+    /**
+     * Filter by backup name, do not filter if left blank.
+     */
     backupName?: string;
+    /**
+     * End time of the instance list, like yyyy-MM-dd HH:mm:ss.
+     */
     endTime: string;
+    /**
+     * Instance ID.
+     */
     instanceId: string;
+    /**
+     * Used to store results.
+     */
     resultOutputFile?: string;
+    /**
+     * Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
+     */
     startTime: string;
 }
 
@@ -33,16 +136,116 @@ export interface GetBackupsArgs {
  */
 export interface GetBackupsResult {
     readonly backupName?: string;
+    /**
+     * End time of the backup.
+     */
     readonly endTime: string;
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * Instance ID.
+     */
     readonly instanceId: string;
+    /**
+     * A list of SQL Server backup. Each element contains the following attributes:
+     */
     readonly lists: outputs.Sqlserver.GetBackupsList[];
     readonly resultOutputFile?: string;
+    /**
+     * Start time of the backup.
+     */
     readonly startTime: string;
 }
+/**
+ * Use this data source to query the list of SQL Server backups.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "sqlserver",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[4]?.name),
+ *     name: "subnet-example",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const securityGroup = new tencentcloud.security.Group("security_group", {
+ *     name: "sg-example",
+ *     description: "desc.",
+ * });
+ * const exampleBasicInstance = new tencentcloud.sqlserver.BasicInstance("example", {
+ *     name: "tf-example",
+ *     availabilityZone: zones.then(zones => zones.zones?.[4]?.name),
+ *     chargeType: "POSTPAID_BY_HOUR",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     projectId: 0,
+ *     memory: 4,
+ *     storage: 100,
+ *     cpu: 2,
+ *     machineType: "CLOUD_PREMIUM",
+ *     maintenanceWeekSets: [
+ *         1,
+ *         2,
+ *         3,
+ *     ],
+ *     maintenanceStartTime: "09:00",
+ *     maintenanceTimeSpan: 3,
+ *     securityGroups: [securityGroup.id],
+ *     tags: {
+ *         test: "test",
+ *     },
+ * });
+ * const exampleDb = new tencentcloud.sqlserver.Db("example", {
+ *     instanceId: exampleBasicInstance.id,
+ *     name: "tf_example_db",
+ *     charset: "Chinese_PRC_BIN",
+ *     remark: "test-remark",
+ * });
+ * const exampleGeneralBackup = new tencentcloud.sqlserver.GeneralBackup("example", {
+ *     instanceId: exampleDb.instanceId,
+ *     backupName: "tf_example_backup",
+ *     strategy: 0,
+ * });
+ * const example = tencentcloud.sqlserver.getBackupsOutput({
+ *     instanceId: exampleGeneralBackup.instanceId,
+ *     startTime: "2023-08-01 00:00:00",
+ *     endTime: "2023-08-07 00:00:00",
+ * });
+ * ```
+ *
+ * ### Filter by backup name
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.sqlserver.getBackups({
+ *     instanceId: exampleTencentcloudSqlserverGeneralBackup.instanceId,
+ *     startTime: "2023-08-01 00:00:00",
+ *     endTime: "2023-08-07 00:00:00",
+ *     backupName: "tf-example-backup",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeBackups](https://www.tencentcloud.com/document/api/238/32127)
+ */
 export function getBackupsOutput(args: GetBackupsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetBackupsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Sqlserver/getBackups:getBackups", {
@@ -58,9 +261,24 @@ export function getBackupsOutput(args: GetBackupsOutputArgs, opts?: pulumi.Invok
  * A collection of arguments for invoking getBackups.
  */
 export interface GetBackupsOutputArgs {
+    /**
+     * Filter by backup name, do not filter if left blank.
+     */
     backupName?: pulumi.Input<string | undefined>;
+    /**
+     * End time of the instance list, like yyyy-MM-dd HH:mm:ss.
+     */
     endTime: pulumi.Input<string>;
+    /**
+     * Instance ID.
+     */
     instanceId: pulumi.Input<string>;
+    /**
+     * Used to store results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
+    /**
+     * Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
+     */
     startTime: pulumi.Input<string>;
 }

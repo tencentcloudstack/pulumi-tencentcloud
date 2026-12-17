@@ -58,6 +58,9 @@ class GetInstanceNodeInfoResult:
     @_builtins.property
     @pulumi.getter(name="nodesInfos")
     def nodes_infos(self) -> Sequence['outputs.GetInstanceNodeInfoNodesInfoResult']:
+        """
+        Node information.
+        """
         return pulumi.get(self, "nodes_infos")
 
     @_builtins.property
@@ -82,7 +85,26 @@ def get_instance_node_info(instance_id: Optional[_builtins.str] = None,
                            result_output_file: Optional[_builtins.str] = None,
                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetInstanceNodeInfoResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of mariadb instance_node_info
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    instance_node_info = tencentcloud.mariadb.get_instance_node_info(instance_id="tdsql-9vqvls95")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeInstanceNodeInfo](https://www.tencentcloud.com/document/api/237/40253)
+
+
+    :param _builtins.str instance_id: Instance ID, such as tdsql-6ltok4u9.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['instanceId'] = instance_id
@@ -99,7 +121,26 @@ def get_instance_node_info_output(instance_id: pulumi.Input[Optional[_builtins.s
                                   result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstanceNodeInfoResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of mariadb instance_node_info
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    instance_node_info = tencentcloud.mariadb.get_instance_node_info(instance_id="tdsql-9vqvls95")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeInstanceNodeInfo](https://www.tencentcloud.com/document/api/237/40253)
+
+
+    :param _builtins.str instance_id: Instance ID, such as tdsql-6ltok4u9.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['instanceId'] = instance_id

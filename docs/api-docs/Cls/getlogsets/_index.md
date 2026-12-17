@@ -148,6 +148,390 @@ data "tencentcloud_cls_getlogsets" "logsets" {
 </div>
 
 
+### Query by filters
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+// Query by `logsetName`
+const logsets = tencentcloud.cls.getLogsets({
+    filters: [{
+        key: "logsetName",
+        values: ["cls_service_logging"],
+    }],
+});
+// Query by `logsetId`
+const logsets2 = tencentcloud.cls.getLogsets({
+    filters: [{
+        key: "logsetId",
+        values: ["50d499a8-c4c0-4442-aa04-e8aa8a02437d"],
+    }],
+});
+// Query by `tagKey`
+const logsets3 = tencentcloud.cls.getLogsets({
+    filters: [{
+        key: "tagKey",
+        values: ["createdBy"],
+    }],
+});
+// Query by `tag:tagKey`
+const logsets4 = tencentcloud.cls.getLogsets({
+    filters: [{
+        key: "tag:createdBy",
+        values: ["terraform"],
+    }],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+# Query by `logsetName`
+logsets = tencentcloud.cls.get_logsets(filters=[{
+    "key": "logsetName",
+    "values": ["cls_service_logging"],
+}])
+# Query by `logsetId`
+logsets2 = tencentcloud.cls.get_logsets(filters=[{
+    "key": "logsetId",
+    "values": ["50d499a8-c4c0-4442-aa04-e8aa8a02437d"],
+}])
+# Query by `tagKey`
+logsets3 = tencentcloud.cls.get_logsets(filters=[{
+    "key": "tagKey",
+    "values": ["createdBy"],
+}])
+# Query by `tag:tagKey`
+logsets4 = tencentcloud.cls.get_logsets(filters=[{
+    "key": "tag:createdBy",
+    "values": ["terraform"],
+}])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cls"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		// Query by `logsetName`
+		_, err := cls.GetLogsets(ctx, &cls.GetLogsetsArgs{
+			Filters: []cls.GetLogsetsFilter{
+				{
+					Key: "logsetName",
+					Values: []string{
+						"cls_service_logging",
+					},
+				},
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// Query by `logsetId`
+		_, err = cls.GetLogsets(ctx, &cls.GetLogsetsArgs{
+			Filters: []cls.GetLogsetsFilter{
+				{
+					Key: "logsetId",
+					Values: []string{
+						"50d499a8-c4c0-4442-aa04-e8aa8a02437d",
+					},
+				},
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// Query by `tagKey`
+		_, err = cls.GetLogsets(ctx, &cls.GetLogsetsArgs{
+			Filters: []cls.GetLogsetsFilter{
+				{
+					Key: "tagKey",
+					Values: []string{
+						"createdBy",
+					},
+				},
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// Query by `tag:tagKey`
+		_, err = cls.GetLogsets(ctx, &cls.GetLogsetsArgs{
+			Filters: []cls.GetLogsetsFilter{
+				{
+					Key: "tag:createdBy",
+					Values: []string{
+						"terraform",
+					},
+				},
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    // Query by `logsetName`
+    var logsets = Tencentcloud.Cls.GetLogsets.Invoke(new()
+    {
+        Filters = new[]
+        {
+            new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+            {
+                Key = "logsetName",
+                Values = new[]
+                {
+                    "cls_service_logging",
+                },
+            },
+        },
+    });
+
+    // Query by `logsetId`
+    var logsets2 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+    {
+        Filters = new[]
+        {
+            new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+            {
+                Key = "logsetId",
+                Values = new[]
+                {
+                    "50d499a8-c4c0-4442-aa04-e8aa8a02437d",
+                },
+            },
+        },
+    });
+
+    // Query by `tagKey`
+    var logsets3 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+    {
+        Filters = new[]
+        {
+            new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+            {
+                Key = "tagKey",
+                Values = new[]
+                {
+                    "createdBy",
+                },
+            },
+        },
+    });
+
+    // Query by `tag:tagKey`
+    var logsets4 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+    {
+        Filters = new[]
+        {
+            new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+            {
+                Key = "tag:createdBy",
+                Values = new[]
+                {
+                    "terraform",
+                },
+            },
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Cls.ClsFunctions;
+import com.pulumi.tencentcloud.Cls.inputs.GetLogsetsArgs;
+import com.pulumi.tencentcloud.Cls.inputs.GetLogsetsFilterArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        // Query by `logsetName`
+        final var logsets = ClsFunctions.getLogsets(GetLogsetsArgs.builder()
+            .filters(GetLogsetsFilterArgs.builder()
+                .key("logsetName")
+                .values("cls_service_logging")
+                .build())
+            .build());
+
+        // Query by `logsetId`
+        final var logsets2 = ClsFunctions.getLogsets(GetLogsetsArgs.builder()
+            .filters(GetLogsetsFilterArgs.builder()
+                .key("logsetId")
+                .values("50d499a8-c4c0-4442-aa04-e8aa8a02437d")
+                .build())
+            .build());
+
+        // Query by `tagKey`
+        final var logsets3 = ClsFunctions.getLogsets(GetLogsetsArgs.builder()
+            .filters(GetLogsetsFilterArgs.builder()
+                .key("tagKey")
+                .values("createdBy")
+                .build())
+            .build());
+
+        // Query by `tag:tagKey`
+        final var logsets4 = ClsFunctions.getLogsets(GetLogsetsArgs.builder()
+            .filters(GetLogsetsFilterArgs.builder()
+                .key("tag:createdBy")
+                .values("terraform")
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  # Query by `logsetName`
+  logsets:
+    fn::invoke:
+      function: tencentcloud:Cls:getLogsets
+      arguments:
+        filters:
+          - key: logsetName
+            values:
+              - cls_service_logging
+  # Query by `logsetId`
+  logsets2:
+    fn::invoke:
+      function: tencentcloud:Cls:getLogsets
+      arguments:
+        filters:
+          - key: logsetId
+            values:
+              - 50d499a8-c4c0-4442-aa04-e8aa8a02437d
+  # Query by `tagKey`
+  logsets3:
+    fn::invoke:
+      function: tencentcloud:Cls:getLogsets
+      arguments:
+        filters:
+          - key: tagKey
+            values:
+              - createdBy
+  # Query by `tag:tagKey`
+  logsets4:
+    fn::invoke:
+      function: tencentcloud:Cls:getLogsets
+      arguments:
+        filters:
+          - key: tag:createdBy
+            values:
+              - terraform
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_cls_getlogsets" "logsets" {
+  filters {
+    key    = "logsetName"
+    values = ["cls_service_logging"]
+  }
+}
+data "tencentcloud_cls_getlogsets" "logsets2" {
+  filters {
+    key    = "logsetId"
+    values = ["50d499a8-c4c0-4442-aa04-e8aa8a02437d"]
+  }
+}
+data "tencentcloud_cls_getlogsets" "logsets3" {
+  filters {
+    key    = "tagKey"
+    values = ["createdBy"]
+  }
+}
+data "tencentcloud_cls_getlogsets" "logsets4" {
+  filters {
+    key    = "tag:createdBy"
+    values = ["terraform"]
+  }
+}
+
+# Query by `logsetName`
+# Query by `logsetId`
+# Query by `tagKey`
+# Query by `tag:tagKey`
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeLogsets](https://www.tencentcloud.com/document/api/614/42778)
 
 
 

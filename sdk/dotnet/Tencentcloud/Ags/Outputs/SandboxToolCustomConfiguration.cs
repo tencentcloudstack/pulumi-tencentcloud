@@ -15,7 +15,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ags.Outputs
     public sealed class SandboxToolCustomConfiguration
     {
         /// <summary>
-        /// Startup arguments.
+        /// Startup arguments. The order is preserved.
         /// </summary>
         public readonly ImmutableArray<string> Args;
         /// <summary>

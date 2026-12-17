@@ -106,7 +106,31 @@ class InstanceSsl(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a InstanceSsl resource with the given unique name, props, and options.
+        Provides a resource to create a sqlserver instance_ssl
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.InstanceSsl("example",
+            instance_id="mssql-qelbzgwf",
+            type="enable")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+          - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
+        * Read: [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+        * Update:
+          - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+          - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -120,7 +144,31 @@ class InstanceSsl(pulumi.CustomResource):
                  args: InstanceSslArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a InstanceSsl resource with the given unique name, props, and options.
+        Provides a resource to create a sqlserver instance_ssl
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.InstanceSsl("example",
+            instance_id="mssql-qelbzgwf",
+            type="enable")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+          - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
+        * Read: [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+        * Update:
+          - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+          - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
+
 
         :param str resource_name: The name of the resource.
         :param InstanceSslArgs args: The arguments to use to populate this resource's properties.

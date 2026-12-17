@@ -23,7 +23,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// </summary>
         public readonly string GroupId;
         /// <summary>
-        /// Managed rule group information, for output only.
+        /// Semantic analysis configuration information, for output only.
         /// </summary>
         public readonly ImmutableArray<Outputs.SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaData> MetaDatas;
         /// <summary>

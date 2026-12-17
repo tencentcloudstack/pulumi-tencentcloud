@@ -204,7 +204,7 @@ import (
 //
 // ## Import
 //
-// waf custom rule can be imported using the id, e.g.
+// waf custom rule can be imported using the domain#ruleId, e.g.
 //
 // ```sh
 // $ pulumi import tencentcloud:Waf/customRule:CustomRule example test.com#1100310609
@@ -212,6 +212,8 @@ import (
 type CustomRule struct {
 	pulumi.CustomResourceState
 
+	// Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+	ActionRatio pulumi.IntOutput `pulumi:"actionRatio"`
 	// Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
 	ActionType pulumi.StringOutput `pulumi:"actionType"`
 	// Domain.
@@ -222,8 +224,14 @@ type CustomRule struct {
 	JobDateTime CustomRuleJobDateTimeOutput `pulumi:"jobDateTime"`
 	// Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
 	JobType pulumi.StringOutput `pulumi:"jobType"`
+	// Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+	LogicalOp pulumi.StringOutput `pulumi:"logicalOp"`
 	// Rule Name.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// ID of the blocked page.
+	PageId pulumi.StringOutput `pulumi:"pageId"`
+	// Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+	Preview pulumi.IntOutput `pulumi:"preview"`
 	// If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
 	Redirect pulumi.StringPtrOutput `pulumi:"redirect"`
 	// rule ID.
@@ -281,6 +289,8 @@ func GetCustomRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CustomRule resources.
 type customRuleState struct {
+	// Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+	ActionRatio *int `pulumi:"actionRatio"`
 	// Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
 	ActionType *string `pulumi:"actionType"`
 	// Domain.
@@ -291,8 +301,14 @@ type customRuleState struct {
 	JobDateTime *CustomRuleJobDateTime `pulumi:"jobDateTime"`
 	// Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
 	JobType *string `pulumi:"jobType"`
+	// Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+	LogicalOp *string `pulumi:"logicalOp"`
 	// Rule Name.
 	Name *string `pulumi:"name"`
+	// ID of the blocked page.
+	PageId *string `pulumi:"pageId"`
+	// Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+	Preview *int `pulumi:"preview"`
 	// If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
 	Redirect *string `pulumi:"redirect"`
 	// rule ID.
@@ -306,6 +322,8 @@ type customRuleState struct {
 }
 
 type CustomRuleState struct {
+	// Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+	ActionRatio pulumi.IntPtrInput
 	// Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
 	ActionType pulumi.StringPtrInput
 	// Domain.
@@ -316,8 +334,14 @@ type CustomRuleState struct {
 	JobDateTime CustomRuleJobDateTimePtrInput
 	// Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
 	JobType pulumi.StringPtrInput
+	// Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+	LogicalOp pulumi.StringPtrInput
 	// Rule Name.
 	Name pulumi.StringPtrInput
+	// ID of the blocked page.
+	PageId pulumi.StringPtrInput
+	// Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+	Preview pulumi.IntPtrInput
 	// If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
 	Redirect pulumi.StringPtrInput
 	// rule ID.
@@ -335,6 +359,8 @@ func (CustomRuleState) ElementType() reflect.Type {
 }
 
 type customRuleArgs struct {
+	// Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+	ActionRatio *int `pulumi:"actionRatio"`
 	// Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
 	ActionType string `pulumi:"actionType"`
 	// Domain.
@@ -345,8 +371,14 @@ type customRuleArgs struct {
 	JobDateTime *CustomRuleJobDateTime `pulumi:"jobDateTime"`
 	// Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
 	JobType *string `pulumi:"jobType"`
+	// Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+	LogicalOp *string `pulumi:"logicalOp"`
 	// Rule Name.
 	Name *string `pulumi:"name"`
+	// ID of the blocked page.
+	PageId *string `pulumi:"pageId"`
+	// Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+	Preview *int `pulumi:"preview"`
 	// If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
 	Redirect *string `pulumi:"redirect"`
 	// Priority, value range 0-100.
@@ -359,6 +391,8 @@ type customRuleArgs struct {
 
 // The set of arguments for constructing a CustomRule resource.
 type CustomRuleArgs struct {
+	// Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+	ActionRatio pulumi.IntPtrInput
 	// Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
 	ActionType pulumi.StringInput
 	// Domain.
@@ -369,8 +403,14 @@ type CustomRuleArgs struct {
 	JobDateTime CustomRuleJobDateTimePtrInput
 	// Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.
 	JobType pulumi.StringPtrInput
+	// Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+	LogicalOp pulumi.StringPtrInput
 	// Rule Name.
 	Name pulumi.StringPtrInput
+	// ID of the blocked page.
+	PageId pulumi.StringPtrInput
+	// Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+	Preview pulumi.IntPtrInput
 	// If the action is a Redirect, it represents the redirect address; Other situations can be left blank.
 	Redirect pulumi.StringPtrInput
 	// Priority, value range 0-100.
@@ -468,6 +508,11 @@ func (o CustomRuleOutput) ToCustomRuleOutputWithContext(ctx context.Context) Cus
 	return o
 }
 
+// Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).
+func (o CustomRuleOutput) ActionRatio() pulumi.IntOutput {
+	return o.ApplyT(func(v *CustomRule) pulumi.IntOutput { return v.ActionRatio }).(pulumi.IntOutput)
+}
+
 // Action type, 1(Block), 2(Captcha), 3(log), 4(Redirect).
 func (o CustomRuleOutput) ActionType() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRule) pulumi.StringOutput { return v.ActionType }).(pulumi.StringOutput)
@@ -493,9 +538,24 @@ func (o CustomRuleOutput) JobType() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRule) pulumi.StringOutput { return v.JobType }).(pulumi.StringOutput)
 }
 
+// Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).
+func (o CustomRuleOutput) LogicalOp() pulumi.StringOutput {
+	return o.ApplyT(func(v *CustomRule) pulumi.StringOutput { return v.LogicalOp }).(pulumi.StringOutput)
+}
+
 // Rule Name.
 func (o CustomRuleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRule) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// ID of the blocked page.
+func (o CustomRuleOutput) PageId() pulumi.StringOutput {
+	return o.ApplyT(func(v *CustomRule) pulumi.StringOutput { return v.PageId }).(pulumi.StringOutput)
+}
+
+// Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.
+func (o CustomRuleOutput) Preview() pulumi.IntOutput {
+	return o.ApplyT(func(v *CustomRule) pulumi.IntOutput { return v.Preview }).(pulumi.IntOutput)
 }
 
 // If the action is a Redirect, it represents the redirect address; Other situations can be left blank.

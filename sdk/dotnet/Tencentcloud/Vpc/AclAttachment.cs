@@ -13,6 +13,68 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
     /// <summary>
     /// Provide a resource to attach an existing subnet to Network ACL.
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         Name = "subnet-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Vpc.Acl("example", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         Name = "tf-example",
+    ///         Ingresses = new[]
+    ///         {
+    ///             "ACCEPT#192.168.1.0/24#800#TCP",
+    ///             "ACCEPT#192.168.1.0/24#800-900#TCP",
+    ///         },
+    ///         Egresses = new[]
+    ///         {
+    ///             "ACCEPT#192.168.1.0/24#800#TCP",
+    ///             "ACCEPT#192.168.1.0/24#800-900#TCP",
+    ///         },
+    ///     });
+    /// 
+    ///     var attachment = new Tencentcloud.Vpc.AclAttachment("attachment", new()
+    ///     {
+    ///         AclId = example.Id,
+    ///         SubnetId = subnet.Id,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [AssociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35623)
+    /// * Read: [DescribeNetworkAcls](https://www.tencentcloud.com/document/api/215/35620)
+    /// * Delete: [DisassociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35619)
+    /// 
     /// ## Import
     /// 
     /// Acl attachment can be imported using the id, e.g.

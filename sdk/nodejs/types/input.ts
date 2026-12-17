@@ -127,6 +127,224 @@ export namespace Address {
 }
 
 export namespace Ags {
+    export interface SandboxInstanceComputerConfiguration {
+        /**
+         * Built-in OSWorld configuration.
+         */
+        osWorldConfiguration?: pulumi.Input<inputs.Ags.SandboxInstanceComputerConfigurationOsWorldConfiguration | undefined>;
+        /**
+         * WAA sandbox configuration.
+         */
+        waaConfiguration?: pulumi.Input<inputs.Ags.SandboxInstanceComputerConfigurationWaaConfiguration | undefined>;
+    }
+
+    export interface SandboxInstanceComputerConfigurationOsWorldConfiguration {
+        /**
+         * Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+         */
+        version?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SandboxInstanceComputerConfigurationWaaConfiguration {
+        /**
+         * Custom WAA image id.
+         */
+        imageId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SandboxInstanceCustomConfiguration {
+        /**
+         * Startup arguments. The order is preserved.
+         */
+        args?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Startup command.
+         */
+        commands?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Sandbox DNS configuration.
+         */
+        dnsConfig?: pulumi.Input<inputs.Ags.SandboxInstanceCustomConfigurationDnsConfig | undefined>;
+        /**
+         * Environment variables.
+         */
+        envs?: pulumi.Input<pulumi.Input<inputs.Ags.SandboxInstanceCustomConfigurationEnv>[] | undefined>;
+        /**
+         * Image address.
+         */
+        image?: pulumi.Input<string | undefined>;
+        /**
+         * Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+         */
+        imageRegistryType?: pulumi.Input<string | undefined>;
+        /**
+         * Port configuration.
+         */
+        ports?: pulumi.Input<pulumi.Input<inputs.Ags.SandboxInstanceCustomConfigurationPort>[] | undefined>;
+        /**
+         * Probe configuration.
+         */
+        probe?: pulumi.Input<inputs.Ags.SandboxInstanceCustomConfigurationProbe | undefined>;
+        /**
+         * Resource configuration.
+         */
+        resources?: pulumi.Input<inputs.Ags.SandboxInstanceCustomConfigurationResources | undefined>;
+        /**
+         * Sandbox security context.
+         */
+        securityContext?: pulumi.Input<inputs.Ags.SandboxInstanceCustomConfigurationSecurityContext | undefined>;
+    }
+
+    export interface SandboxInstanceCustomConfigurationDnsConfig {
+        /**
+         * Options, corresponding to the options of resolv.conf.
+         */
+        options?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Search domains, corresponding to the `search` directive of resolv.conf.
+         */
+        searches?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+         */
+        servers: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface SandboxInstanceCustomConfigurationEnv {
+        /**
+         * Environment variable name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Environment variable value.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SandboxInstanceCustomConfigurationPort {
+        /**
+         * Port name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Port number.
+         */
+        port?: pulumi.Input<number | undefined>;
+        /**
+         * Protocol.
+         */
+        protocol?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SandboxInstanceCustomConfigurationProbe {
+        /**
+         * Number of consecutive failures required to mark the probe as unhealthy.
+         */
+        failureThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * HTTP GET probe configuration.
+         */
+        httpGet?: pulumi.Input<inputs.Ags.SandboxInstanceCustomConfigurationProbeHttpGet | undefined>;
+        /**
+         * Interval in milliseconds between two probes.
+         */
+        probePeriodMs?: pulumi.Input<number | undefined>;
+        /**
+         * Timeout in milliseconds of a single probe.
+         */
+        probeTimeoutMs?: pulumi.Input<number | undefined>;
+        /**
+         * Timeout in milliseconds for the probe to become ready.
+         */
+        readyTimeoutMs?: pulumi.Input<number | undefined>;
+        /**
+         * Number of consecutive successes required to mark the probe as healthy.
+         */
+        successThreshold?: pulumi.Input<number | undefined>;
+    }
+
+    export interface SandboxInstanceCustomConfigurationProbeHttpGet {
+        /**
+         * Request path.
+         */
+        path?: pulumi.Input<string | undefined>;
+        /**
+         * Request port.
+         */
+        port?: pulumi.Input<number | undefined>;
+        /**
+         * Request scheme.
+         */
+        scheme?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SandboxInstanceCustomConfigurationResources {
+        /**
+         * Amount of cpu resources.
+         */
+        cpu?: pulumi.Input<string | undefined>;
+        /**
+         * Amount of memory resources.
+         */
+        memory?: pulumi.Input<string | undefined>;
+        /**
+         * Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+         */
+        storage?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SandboxInstanceCustomConfigurationSecurityContext {
+        /**
+         * POSIX capabilities that can be added to or removed from the running container.
+         */
+        capabilities?: pulumi.Input<inputs.Ags.SandboxInstanceCustomConfigurationSecurityContextCapabilities | undefined>;
+        /**
+         * Whether the sandbox runs in privileged mode. Default value: `true`.
+         */
+        privileged?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface SandboxInstanceCustomConfigurationSecurityContextCapabilities {
+        /**
+         * Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+         */
+        adds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Capabilities to drop. Reference value: `["ALL"]`.
+         */
+        drops?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface SandboxInstanceMetadata {
+        /**
+         * Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Metadata value.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SandboxInstanceMountOption {
+        /**
+         * Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+         */
+        mountPath?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the storage configuration in the sandbox tool.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+         */
+        readOnly?: pulumi.Input<boolean | undefined>;
+        /**
+         * Sub path of the storage mounted into the sandbox instance.
+         */
+        subPath?: pulumi.Input<string | undefined>;
+    }
+
     export interface SandboxToolComputerConfiguration {
         /**
          * Built-in OSWorld configuration.
@@ -154,7 +372,7 @@ export namespace Ags {
 
     export interface SandboxToolCustomConfiguration {
         /**
-         * Startup arguments.
+         * Startup arguments. The order is preserved.
          */
         args?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -499,6 +717,82 @@ export namespace Ags {
          * Tag value.
          */
         value?: pulumi.Input<string | undefined>;
+    }
+}
+
+export namespace Alb {
+    export interface LoadBalancerDeletionProtection {
+        /**
+         * Whether to enable deletion protection. Once enabled, the instance is protected from accidental deletion. `true`: enable deletion protection; `false`: disable deletion protection.
+         */
+        deletionProtectionEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Reason description for enabling deletion protection. Length: 1~255 characters. It must be composed of Chinese and harmless strings, and may contain Chinese characters, letters, digits, hyphens (-), slashes (/), periods (.) and underscores (_).
+         */
+        reason?: pulumi.Input<string | undefined>;
+    }
+
+    export interface LoadBalancerLoadBalancerBillingConfig {
+        /**
+         * ID of the bandwidth package.
+         */
+        bandwidthPackageId?: pulumi.Input<string | undefined>;
+        /**
+         * Billing type of the instance. Valid value: `POSTPAID_BY_HOUR` (pay as you go). Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        chargeType: pulumi.Input<string>;
+    }
+
+    export interface LoadBalancerModificationProtection {
+        /**
+         * Whether to enable modification protection. Once enabled, the instance is protected from accidental modification or deletion. `true`: enable modification protection; `false`: disable modification protection.
+         */
+        modificationProtectionEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * UIN of the operator that enabled the modification protection.
+         */
+        operatorUin?: pulumi.Input<string | undefined>;
+        /**
+         * Reason description for enabling modification protection. Length: 1~255 characters. It must be composed of Chinese and harmless strings, and may contain Chinese characters, letters, digits, hyphens (-), slashes (/), periods (.) and underscores (_).
+         */
+        reason?: pulumi.Input<string | undefined>;
+    }
+
+    export interface LoadBalancerTag {
+        /**
+         * Key of the tag.
+         */
+        tagKey: pulumi.Input<string>;
+        /**
+         * Value of the tag.
+         */
+        tagValue: pulumi.Input<string>;
+    }
+
+    export interface LoadBalancerTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface LoadBalancerZoneMapping {
+        /**
+         * ID of the subnet. Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        subnetId: pulumi.Input<string>;
+        /**
+         * ID of the availability zone. Up to 10 availability zones are supported. If the current region supports 2 or more availability zones, at least 2 availability zones must be added. The information of an availability zone ID can be obtained through the DescribeZones API. Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        zoneId: pulumi.Input<string>;
     }
 }
 
@@ -859,6 +1153,395 @@ export namespace Antiddos {
          * Starting from the source port, with a value range of 0~65535.
          */
         sPortStart: pulumi.Input<number>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicy {
+        /**
+         * Connection attack protection configuration.
+         */
+        connectionProtection?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyConnectionProtection | undefined>;
+        /**
+         * Default protection configuration.
+         */
+        defaultProtection?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyDefaultProtection | undefined>;
+        /**
+         * Region blocking configuration.
+         */
+        geoBlocking?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyGeoBlocking | undefined>;
+        /**
+         * IP allowlist/blocklist rule list.
+         */
+        ipAclRules?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyIpAclRules | undefined>;
+        /**
+         * Packet feature filtering rule list.
+         */
+        packetFilterRules?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRules | undefined>;
+        /**
+         * Port filtering rule list.
+         */
+        portAclRules?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPortAclRules | undefined>;
+        /**
+         * Protocol blocking configuration.
+         */
+        protocolBlocking?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyProtocolBlocking | undefined>;
+        /**
+         * Rate limiting rule list.
+         */
+        speedLimitRules?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicySpeedLimitRules | undefined>;
+        /**
+         * Traffic signature configuration.
+         */
+        trafficSignature?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyTrafficSignature | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyConnectionProtection {
+        /**
+         * Source IP abnormal connection limit.
+         */
+        abnormalConnectionLimit?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit | undefined>;
+        /**
+         * Destination IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+         */
+        destinationIpConcurrentConnectionLimit?: pulumi.Input<number | undefined>;
+        /**
+         * Destination IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+         */
+        destinationIpNewConnectionLimit?: pulumi.Input<number | undefined>;
+        /**
+         * Source IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+         */
+        sourceIpConcurrentConnectionLimit?: pulumi.Input<number | undefined>;
+        /**
+         * Source IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+         */
+        sourceIpNewConnectionLimit?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit {
+        /**
+         * Abnormal connection determination conditions. A connection is counted as one abnormal statistic when any condition is met.
+         */
+        abnormalConnectCondition?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition | undefined>;
+        /**
+         * Abnormal connection limit, which limits the number of abnormal connections of a single source IP at the same time. 0 means not enabled. Value range: [0, 4294967295].
+         */
+        abnormalConnectThreshold?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition {
+        /**
+         * Connection timeout (seconds). 0 means no check. A connection that receives no data within the configured time is handled as an abnormal connection. Value range: [0, 65535].
+         */
+        connectTimeout?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to enable empty connection protection. A client that holds a relatively large number of empty connections is handled as an abnormal connection. Valid values: `on` (enable), `off` (disable).
+         */
+        emptyConnection?: pulumi.Input<string | undefined>;
+        /**
+         * SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 65535].
+         */
+        synCountThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 100].
+         */
+        synRatioThreshold?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyDefaultProtection {
+        /**
+         * DDoS protection level configuration, which determines the sensitivity of the scrubbing policy. Valid values: `high` (high sensitivity, the scrubbing policy is relatively strict and is recommended when attack traffic is passed through in normal mode), `medium` (medium sensitivity, the default value; the scrubbing policy fits most businesses and protects against common attacks), `low` (loose sensitivity, the scrubbing policy is relatively loose and only protects against attack packets with clear attack characteristics).
+         */
+        sensitivityLevel?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyGeoBlocking {
+        /**
+         * Blocked region list. Two-letter codes of the ISO 3166-1 alpha-2 standard are used.
+         */
+        geoCodes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyIpAclRules {
+        /**
+         * IP allowlist/blocklist rule list.
+         */
+        rules?: pulumi.Input<pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyIpAclRulesRule>[] | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyIpAclRulesRule {
+        /**
+         * Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+         */
+        action?: pulumi.Input<string | undefined>;
+        /**
+         * IP list. Supported formats: IPv4, IPv6 and CIDR.
+         */
+        ips?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRules {
+        /**
+         * Feature filtering rule list.
+         */
+        rules?: pulumi.Input<pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRule>[] | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRule {
+        /**
+         * Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+         */
+        action?: pulumi.Input<string | undefined>;
+        /**
+         * Destination port range.
+         */
+        destinationPortRange?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange | undefined>;
+        /**
+         * Packet matching condition list.
+         */
+        packetFilterConditions?: pulumi.Input<pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition>[] | undefined>;
+        /**
+         * Packet length range.
+         */
+        packetSizeRange?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange | undefined>;
+        /**
+         * Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+         */
+        protocol?: pulumi.Input<string | undefined>;
+        /**
+         * Source port range.
+         */
+        sourcePortRange?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort?: pulumi.Input<number | undefined>;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition {
+        /**
+         * Packet matching content.
+         */
+        content?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent | undefined>;
+        /**
+         * Start position of packet matching. Valid values: `ipHeader` (match from the IP header), `transportHeader` (match from the TCP/UDP header), `payload` (match from the application layer payload).
+         */
+        matchBegin?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent {
+        /**
+         * Check depth, namely the maximum number of bytes to check from `offset`. Value range: [0, 1500]. Unit: byte.
+         */
+        depth?: pulumi.Input<number | undefined>;
+        /**
+         * Start offset of matching, calculated from the matching start position (`matchBegin`). Value range: [0, 1500]. Unit: byte.
+         */
+        offset?: pulumi.Input<number | undefined>;
+        /**
+         * Format type of the matching value. Valid values: `string` (plain string), `hex` (hexadecimal string).
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Matching value. When `type` is `string` it is a plain string, for example `GET /index`; when `type` is `hex` it is a hexadecimal string, for example `0x7e2f68656c6c6f`.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange {
+        /**
+         * Maximum value.
+         */
+        max?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum value. It means a single value when it is the same as `max`.
+         */
+        min?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort?: pulumi.Input<number | undefined>;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPortAclRules {
+        /**
+         * Port filtering rule list.
+         */
+        rules?: pulumi.Input<pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPortAclRulesRule>[] | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPortAclRulesRule {
+        /**
+         * Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+         */
+        action?: pulumi.Input<string | undefined>;
+        /**
+         * Destination port range.
+         */
+        destinationPortRange?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange | undefined>;
+        /**
+         * Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+         */
+        protocol?: pulumi.Input<string | undefined>;
+        /**
+         * Source port range.
+         */
+        sourcePortRange?: pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort?: pulumi.Input<number | undefined>;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort?: pulumi.Input<number | undefined>;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyProtocolBlocking {
+        /**
+         * ICMP protocol blocking. Valid values: `on` (enable), `off` (disable).
+         */
+        icmpProtocol?: pulumi.Input<string | undefined>;
+        /**
+         * Blocking of the other protocols (the protocols other than TCP/UDP/ICMP). Valid values: `on` (enable), `off` (disable).
+         */
+        otherProtocol?: pulumi.Input<string | undefined>;
+        /**
+         * TCP protocol blocking. Valid values: `on` (enable), `off` (disable).
+         */
+        tcpProtocol?: pulumi.Input<string | undefined>;
+        /**
+         * UDP protocol blocking. Valid values: `on` (enable), `off` (disable).
+         */
+        udpProtocol?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicySpeedLimitRules {
+        /**
+         * Port rate limiting rule list.
+         */
+        rules?: pulumi.Input<pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicySpeedLimitRulesRule>[] | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicySpeedLimitRulesRule {
+        /**
+         * Traffic bandwidth limit. Value range: [0, 4294967295]. Unit: bps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+         */
+        bandwidthLimit?: pulumi.Input<number | undefined>;
+        /**
+         * Destination port range list.
+         */
+        destinationPortRanges?: pulumi.Input<pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange>[] | undefined>;
+        /**
+         * IP protocol numbers. Refer to the IP protocol number list. Format: numbers in the range of 0-255. A single IP protocol number and an IP protocol number range are supported. `0-255` means all protocols.
+         */
+        ipProtocolNumbers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Rate limiting statistics dimension. Valid values: `destinationIp` (statistics by destination IP), `sourceDestinationIp` (statistics by source IP + destination IP).
+         */
+        mode?: pulumi.Input<string | undefined>;
+        /**
+         * Packet rate limit. Value range: [0, 4294967295]. Unit: pps. 0 means no limit. At least one of `bandwidthLimit` and `packetRateLimit` must be set to a value greater than 0.
+         */
+        packetRateLimit?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort?: pulumi.Input<number | undefined>;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyTrafficSignature {
+        /**
+         * Traffic signature configuration switch.
+         */
+        switch?: pulumi.Input<string | undefined>;
+        /**
+         * Port ranges checked for the TCP protocol. Multiple ports or port ranges can be entered.
+         */
+        tcpCheckPortRanges?: pulumi.Input<pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange>[] | undefined>;
+        /**
+         * Start offset of the signature in the packet payload under the TCP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+         */
+        tcpTrafficSignatureOffset?: pulumi.Input<number | undefined>;
+        /**
+         * Traffic signature keys.
+         */
+        trafficSignatureKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Port ranges checked for the UDP protocol. Multiple ports or port ranges can be entered.
+         */
+        udpCheckPortRanges?: pulumi.Input<pulumi.Input<inputs.Antiddos.ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange>[] | undefined>;
+        /**
+         * Start offset of the signature in the packet payload under the UDP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+         */
+        udpTrafficSignatureOffset?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort?: pulumi.Input<number | undefined>;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange {
+        /**
+         * Start port. Value range: [1, 65535]. It means a single port when it is the same as `toPort`.
+         */
+        fromPort?: pulumi.Input<number | undefined>;
+        /**
+         * End port. Value range: [1, 65535].
+         */
+        toPort?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ProtectionTag {
+        /**
+         * Tag key.
+         */
+        tagKey: pulumi.Input<string>;
+        /**
+         * Tag value.
+         */
+        tagValue: pulumi.Input<string>;
     }
 }
 
@@ -3671,6 +4354,10 @@ export namespace Cdn {
          */
         originType: pulumi.Input<string>;
         /**
+         * Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
+         */
+        pathBasedOrigins?: pulumi.Input<pulumi.Input<inputs.Cdn.DomainOriginPathBasedOrigin>[] | undefined>;
+        /**
          * Origin path rewrite rules. Each element configures a path-based origin routing rule.
          */
         pathRules?: pulumi.Input<pulumi.Input<inputs.Cdn.DomainOriginPathRule>[] | undefined>;
@@ -3685,6 +4372,21 @@ export namespace Cdn {
          * Configuration switch, valid values are `on` and `off`.
          */
         switch: pulumi.Input<string>;
+    }
+
+    export interface DomainOriginPathBasedOrigin {
+        /**
+         * Origin server list, supports domain names or IPv4 addresses.
+         */
+        origins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Matching content under the corresponding type of `ruleType`: `file`: fill in the suffix name, such as jpg, txt, `directory`: fill in the path, such as /xxx/test/, `path`: fill in the absolute path, such as /xxx/test.html, `index`: fill /.
+         */
+        rulePaths?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Rule type. The following types are supported: `file`: the specified file suffix takes effect, `directory`: the specified path takes effect, `path`: specify the absolute path to take effect, `index`: home page.
+         */
+        ruleType?: pulumi.Input<string | undefined>;
     }
 
     export interface DomainOriginPathRule {
@@ -4349,6 +5051,9 @@ export namespace Cdwpg {
          */
         user: pulumi.Input<string>;
     }
+}
+
+export namespace Cetcd {
 }
 
 export namespace Cfs {
@@ -10320,34 +11025,49 @@ export namespace Cls {
         webCallbackId?: pulumi.Input<string | undefined>;
     }
 
+    export interface CkafkaConsumerAdvancedConfig {
+        /**
+         * list of fields used to calculate hash. Supports up to 5 fields.
+         */
+        partitionFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: `false`.
+         */
+        partitionHashStatus?: pulumi.Input<boolean | undefined>;
+    }
+
     export interface CkafkaConsumerCkafka {
         /**
          * instance id.
          */
         instanceId: pulumi.Input<string>;
         /**
-         * instance name.
+         * instance name.If the delivery task is created using a Role ARN, this field can be left empty.
          */
-        instanceName: pulumi.Input<string>;
+        instanceName?: pulumi.Input<string | undefined>;
         /**
-         * topic id of ckafka.
+         * topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
          */
-        topicId: pulumi.Input<string>;
+        topicId?: pulumi.Input<string | undefined>;
         /**
          * topic name of ckafka.
          */
         topicName: pulumi.Input<string>;
         /**
-         * vip.
+         * vip.If the delivery task is created using a Role ARN, this field can be left empty.
          */
-        vip: pulumi.Input<string>;
+        vip?: pulumi.Input<string | undefined>;
         /**
-         * vport.
+         * vport.If the delivery task is created using a Role ARN, this field can be left empty.
          */
-        vport: pulumi.Input<string>;
+        vport?: pulumi.Input<string | undefined>;
     }
 
     export interface CkafkaConsumerContent {
+        /**
+         * whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `false`.
+         */
+        autoConvertNumber?: pulumi.Input<boolean | undefined>;
         /**
          * whether to deliver the TAG info.
          */
@@ -10368,6 +11088,109 @@ export namespace Cls {
          * delivery timestamp precision,1 for second, 2 for millisecond.
          */
         timestampAccuracy?: pulumi.Input<number | undefined>;
+    }
+
+    export interface CloudProductLogTaskV2TopicConfig {
+        /**
+         * Whether to enable automatic split. Default value: `true`.
+         */
+        autoSplit?: pulumi.Input<boolean | undefined>;
+        /**
+         * Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+         */
+        billingMode?: pulumi.Input<number | undefined>;
+        /**
+         * User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+         */
+        customKmsInfo?: pulumi.Input<inputs.Cls.CloudProductLogTaskV2TopicConfigCustomKmsInfo | undefined>;
+        /**
+         * Log topic description.
+         */
+        describes?: pulumi.Input<string | undefined>;
+        /**
+         * Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+         */
+        encryption?: pulumi.Input<number | undefined>;
+        /**
+         * Topic extension information.
+         */
+        extends?: pulumi.Input<inputs.Cls.CloudProductLogTaskV2TopicConfigExtends | undefined>;
+        /**
+         * `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hotPeriod` must be greater than or equal to 7 and less than `period`. Only effective when `storageType` is `hot`. Not supported for metric topics.
+         */
+        hotPeriod?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to record the public network source IP and the server receiving time.
+         */
+        isSourceFrom?: pulumi.Input<boolean | undefined>;
+        /**
+         * Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+         */
+        isWebTracking?: pulumi.Input<boolean | undefined>;
+        /**
+         * Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+         */
+        maxSplitPartitions?: pulumi.Input<number | undefined>;
+        /**
+         * Number of log topic partitions. Default: 1, maximum: 10.
+         */
+        partitionCount?: pulumi.Input<number | undefined>;
+        /**
+         * Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+         */
+        period?: pulumi.Input<number | undefined>;
+        /**
+         * Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+         */
+        storageType?: pulumi.Input<string | undefined>;
+        /**
+         * Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+         */
+        topicId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface CloudProductLogTaskV2TopicConfigCustomKmsInfo {
+        /**
+         * KMS key ID.
+         */
+        kmsKeyId?: pulumi.Input<string | undefined>;
+        /**
+         * KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+         */
+        kmsRegion?: pulumi.Input<string | undefined>;
+    }
+
+    export interface CloudProductLogTaskV2TopicConfigExtends {
+        /**
+         * Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        anonymousAccess?: pulumi.Input<inputs.Cls.CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess | undefined>;
+    }
+
+    export interface CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess {
+        /**
+         * Condition list.
+         */
+        conditions?: pulumi.Input<pulumi.Input<inputs.Cls.CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition>[] | undefined>;
+        /**
+         * Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+         */
+        operations?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition {
+        /**
+         * Condition attribute, currently only VpcID is supported.
+         */
+        attributes?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the corresponding conditional attribute.
+         */
+        conditionValue?: pulumi.Input<string | undefined>;
+        /**
+         * Conditional rule, `1`: equal, `2`: not equal.
+         */
+        rule?: pulumi.Input<number | undefined>;
     }
 
     export interface ConfigExcludePath {
@@ -12949,9 +13772,52 @@ export namespace Cos {
         redirectReplaceKeyPrefix?: pulumi.Input<string | undefined>;
     }
 
+    export interface VectorBucketEncryptionConfiguration {
+        /**
+         * Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+         */
+        sseType: pulumi.Input<string>;
+    }
+
+    export interface VectorIndexMetadataConfiguration {
+        /**
+         * Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+         */
+        nonFilterableMetadataKeys: pulumi.Input<pulumi.Input<string>[]>;
+    }
 }
 
 export namespace Csip {
+    export interface GetCheckViewRisksFilter {
+        /**
+         * Whether to match exactly: 1 means exact match; fuzzy match by default.
+         */
+        exactMatch?: string;
+        /**
+         * Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+         */
+        name: string;
+        /**
+         * List of filter values.
+         */
+        values: string[];
+    }
+
+    export interface GetCheckViewRisksFilterArgs {
+        /**
+         * Whether to match exactly: 1 means exact match; fuzzy match by default.
+         */
+        exactMatch?: pulumi.Input<string | undefined>;
+        /**
+         * Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+         */
+        name: pulumi.Input<string>;
+        /**
+         * List of filter values.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
     export interface RiskCenterAsset {
         /**
          * Multi-cloud asset unique idNote: This field may return null, indicating that a valid value cannot be obtained.
@@ -13191,7 +14057,7 @@ export namespace Css {
          */
         storageTime?: pulumi.Input<number | undefined>;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`,`StartYear`,`StartMonth`,`StartDay`,`StartHour`,`StartMinute`,`StartSecond`,`EndYear`,`EndMonth`,`EndDay`,`EndHour`,`EndMinute`,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: pulumi.Input<string | undefined>;
         /**
@@ -13226,7 +14092,7 @@ export namespace Css {
          */
         storageTime?: pulumi.Input<number | undefined>;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`_ ,`StartYear`-,`StartMonth`-,`StartDay`-,`StartHour`-,`StartMinute`-,`StartSecond`_ ,`EndYear`-,`EndMonth`-,`EndDay`-,`EndHour`-,`EndMinute`-,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: pulumi.Input<string | undefined>;
         /**
@@ -13268,7 +14134,7 @@ export namespace Css {
          */
         storageTime?: pulumi.Input<number | undefined>;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`,`StartYear`,`StartMonth`,`StartDay`,`StartHour`,`StartMinute`,`StartSecond`,`EndYear`,`EndMonth`,`EndDay`,`EndHour`,`EndMinute`,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: pulumi.Input<string | undefined>;
         /**
@@ -13310,7 +14176,7 @@ export namespace Css {
          */
         storageTime?: pulumi.Input<number | undefined>;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`,`StartYear`,`StartMonth`,`StartDay`,`StartHour`,`StartMinute`, `StartSecond`,`EndYear`,`EndMonth`,`EndDay`,`EndHour`,`EndMinute`,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: pulumi.Input<string | undefined>;
         /**
@@ -13345,7 +14211,7 @@ export namespace Css {
          */
         storageTime?: pulumi.Input<number | undefined>;
         /**
-         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf the default recording file name is not set as ,`StreamID`,`StartYear`,`StartMonth`,`StartDay`,`StartHour`,`StartMinute`,`StartSecond`,`EndYear`,`EndMonth`,`EndDay`,`EndHour`,`EndMinute`,`EndSecond`.
+         * Record file name.Special placeholders supported are: `StreamID`: Stream ID,`StartYear`: Start time - year,`StartMonth`: Start time - month,`StartDay`: Start time - day,`StartHour`: Start time - hour,`StartMinute`: Start time - minutes,`StartSecond`: Start time - seconds,`StartMillisecond`: Start time - milliseconds,`EndYear`: End time - year,`EndMonth`: End time - month,`EndDay`: End time - day,`EndHour`: End time - hour,`EndMinute`: End time - minutes,`EndSecond`: End time - seconds,`EndMillisecond`: End time - millisecondsIf not set, the default recording file name is: `StreamID`_`StartYear`-`StartMonth`-`StartDay`-`StartHour`-`StartMinute`-`StartSecond`_`EndYear`-`EndMonth`-`EndDay`-`EndHour`-`EndMinute`-`EndSecond`.
          */
         vodFileName?: pulumi.Input<string | undefined>;
         /**
@@ -14121,7 +14987,7 @@ export namespace Cvm {
          */
         encrypt?: pulumi.Input<boolean | undefined>;
         /**
-         * ID of the custom CMK in the format of UUID or “kms-abcd1234”. This parameter is used to encrypt cloud disks.
+         * ID of the custom CMK in the format of UUID or `kms-abcd1234`. This parameter is used to encrypt cloud disks.
          */
         kmsKeyId?: pulumi.Input<string | undefined>;
         /**
@@ -14165,7 +15031,7 @@ export namespace Cvm {
          */
         period: pulumi.Input<number>;
         /**
-         * Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW。If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
+         * Auto renewal flag. Valid values:&lt;br&gt;&lt;li&gt;NOTIFY_AND_AUTO_RENEW: notify upon expiration and renew automatically&lt;br&gt;&lt;li&gt;NOTIFY_AND_MANUAL_RENEW: notify upon expiration but do not renew automatically&lt;br&gt;&lt;li&gt;DISABLE_NOTIFY_AND_MANUAL_RENEW: neither notify upon expiration nor renew automatically&lt;br&gt;&lt;br&gt;Default value: NOTIFY_AND_AUTO_RENEW. If this parameter is specified as NOTIFY_AND_AUTO_RENEW, the instance will be automatically renewed on a monthly basis if the account balance is sufficient.
          */
         renewFlag?: pulumi.Input<string | undefined>;
     }
@@ -15013,6 +15879,31 @@ export namespace Cynosdb {
          * Old table name.
          */
         oldTable: pulumi.Input<string>;
+    }
+}
+
+export namespace Databuddy {
+    export interface AnalysisSpaceResource {
+        /**
+         * Catalog source: METALAKE (professional edition tclake) / CONNECTION (analytics edition Linked Catalog) / SETATS (Setats metadata).
+         */
+        catalogSource?: pulumi.Input<string | undefined>;
+        /**
+         * Data source id for direct-connect TABLE data; empty for non direct-connect TABLE.
+         */
+        connectionId?: pulumi.Input<string | undefined>;
+        /**
+         * Whether the data is external (federated/direct-connect), for tables only.
+         */
+        isExternal?: pulumi.Input<boolean | undefined>;
+        /**
+         * Stable unique resource identifier. For TABLE it is the catalog.schema.table three-part full name; for SEMANTIC_MODEL it is the semantic model ID string; for ENTITY it is the entity name, e.g. order_entity; for LOGICAL_VIEW it is the int64 string form of the logical view ID.
+         */
+        resourceId: pulumi.Input<string>;
+        /**
+         * Resource type: TABLE= data table; SEMANTIC_MODEL= semantic model; ENTITY= entity; LOGICAL_VIEW= logical view. Other values return InvalidParameter.InvalidParameter.
+         */
+        resourceType: pulumi.Input<string>;
     }
 }
 
@@ -19886,7 +20777,7 @@ export namespace Eb {
          */
         key?: string;
         /**
-         * operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+         * operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
          */
         operator?: string;
         /**
@@ -19894,7 +20785,7 @@ export namespace Eb {
          */
         type?: string;
         /**
-         * Filter value, range operation needs to enter two values at the same time, separated by commas.
+         * Filter values, range operations need to enter two values at the same time, separated by commas.
          */
         value?: string;
     }
@@ -19909,7 +20800,7 @@ export namespace Eb {
          */
         key?: pulumi.Input<string | undefined>;
         /**
-         * operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+         * operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
          */
         operator?: pulumi.Input<string | undefined>;
         /**
@@ -19917,7 +20808,7 @@ export namespace Eb {
          */
         type?: pulumi.Input<string | undefined>;
         /**
-         * Filter value, range operation needs to enter two values at the same time, separated by commas.
+         * Filter values, range operations need to enter two values at the same time, separated by commas.
          */
         value?: pulumi.Input<string | undefined>;
     }
@@ -24556,6 +25447,10 @@ export namespace Kubernetes {
          */
         management?: pulumi.Input<inputs.Kubernetes.NativeNodePoolNativeManagement | undefined>;
         /**
+         * Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
+         */
+        registry?: pulumi.Input<inputs.Kubernetes.NativeNodePoolNativeRegistry | undefined>;
+        /**
          * Desired number of nodes.
          */
         replicas?: pulumi.Input<number | undefined>;
@@ -24677,6 +25572,32 @@ export namespace Kubernetes {
          * Dns configuration.
          */
         nameservers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface NativeNodePoolNativeRegistry {
+        /**
+         * Insecure image registries (skip certificate verification).
+         */
+        insecureRegistries?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * List of image mirror sites, rendering an independent hosts.toml for each registry.
+         */
+        mirrors?: pulumi.Input<pulumi.Input<inputs.Kubernetes.NativeNodePoolNativeRegistryMirror>[] | undefined>;
+    }
+
+    export interface NativeNodePoolNativeRegistryMirror {
+        /**
+         * List of image mirror endpoints, written to hosts.toml in order.
+         */
+        endpoints: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.
+         */
+        overridePath?: pulumi.Input<boolean | undefined>;
+        /**
+         * Source registry, such as `docker.io` or `registry.k8s.io`.
+         */
+        registry: pulumi.Input<string>;
     }
 
     export interface NativeNodePoolNativeScaling {
@@ -25665,6 +26586,68 @@ export namespace Lighthouse {
     }
 }
 
+export namespace Makers {
+    export interface GetDeploymentsFilter {
+        /**
+         * Filter field. Valid values: ProjectId, DeploymentId, Name, Status, StartTime, EndTime, RepoBranch.
+         */
+        name: string;
+        /**
+         * Filter values.
+         */
+        values: string[];
+    }
+
+    export interface GetDeploymentsFilterArgs {
+        /**
+         * Filter field. Valid values: ProjectId, DeploymentId, Name, Status, StartTime, EndTime, RepoBranch.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Filter values.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface ProjectEnvsEnvVar {
+        /**
+         * Comment, at most 255 characters.
+         */
+        comment?: pulumi.Input<string | undefined>;
+        /**
+         * Slugs of the environments the variable applies to, e.g. `Production`, `Preview`. Env sets of variables sharing the same key must not overlap.
+         */
+        envs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Variable ID assigned by the cloud side. Not required when creating.
+         */
+        id?: pulumi.Input<number | undefined>;
+        /**
+         * Variable name, at most 255 characters.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * Variable value, at most 1000 characters.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface ZoneCustomDomainTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the async custom domain binding to converge. Default is `60m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the async custom domain unbinding to converge. Default is `60m`.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the async environment switch to converge. Default is `60m`.
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+}
+
 export namespace Mariadb {
     export interface AccountPrivilegesAccounts {
         /**
@@ -26385,6 +27368,236 @@ export namespace Monitor {
          * Alarm period start time. Valid value ranges: (0~86399). which removes the date after it is converted to Beijing time as a Unix timestamp, for example 7200 means '10:0:0'.
          */
         startTime?: pulumi.Input<number | undefined>;
+    }
+
+    export interface DispenseExternalRuleDispenseConditions {
+        /**
+         * Filter condition id.
+         */
+        conditionId?: pulumi.Input<number | undefined>;
+        /**
+         * Filter condition list.
+         */
+        dispenseFilters?: pulumi.Input<pulumi.Input<inputs.Monitor.DispenseExternalRuleDispenseConditionsDispenseFilter>[] | undefined>;
+        /**
+         * External metric name.
+         */
+        extMetric?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DispenseExternalRuleDispenseConditionsDispenseFilter {
+        /**
+         * Expression.
+         */
+        expression?: pulumi.Input<string | undefined>;
+        /**
+         * Dimension name.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Dimension value list.
+         */
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DispenseExternalRuleProducer {
+        /**
+         * Kafka broker address to dispense to.
+         */
+        brokers: pulumi.Input<string>;
+        /**
+         * Default dimension groups. Only dimensions are provided.
+         */
+        defaultTags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Global dimension groups.
+         */
+        globalTags?: pulumi.Input<pulumi.Input<inputs.Monitor.DispenseExternalRuleProducerGlobalTag>[] | undefined>;
+        /**
+         * Whether to merge metrics. Default value: `1` (merged).
+         */
+        merge?: pulumi.Input<number | undefined>;
+        /**
+         * Kafka password.
+         */
+        password?: pulumi.Input<string | undefined>;
+        /**
+         * Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+         */
+        protocolType: pulumi.Input<number>;
+        /**
+         * Kafka topic to dispense to.
+         */
+        topic: pulumi.Input<string>;
+        /**
+         * Target type.
+         */
+        type: pulumi.Input<string>;
+        /**
+         * Kafka user name.
+         */
+        username?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DispenseExternalRuleProducerGlobalTag {
+        /**
+         * Dimension key.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Dimension value.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DispenseExternalRuleRule {
+        /**
+         * Dispense filter condition information.
+         */
+        dispenseConditions?: pulumi.Input<inputs.Monitor.DispenseExternalRuleRuleDispenseConditions | undefined>;
+        /**
+         * Dispense deployment region list.
+         */
+        dispenseRegions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * External metric list.
+         */
+        extMetrics?: pulumi.Input<pulumi.Input<inputs.Monitor.DispenseExternalRuleRuleExtMetric>[] | undefined>;
+        /**
+         * Cloud monitor external namespace.
+         */
+        extNamespace?: pulumi.Input<string | undefined>;
+        /**
+         * Rule name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Metric statistical period list.
+         */
+        periods?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+        /**
+         * Dispense target producer information.
+         */
+        producer?: pulumi.Input<inputs.Monitor.DispenseExternalRuleRuleProducer | undefined>;
+        /**
+         * Dispense rule id assigned by the cloud side on creation.
+         */
+        ruleId?: pulumi.Input<number | undefined>;
+        /**
+         * Rule trigger status applied through `ModifyDispenseExternalRuleStatus` after the rule is created or updated. `0` means disabled, `1` means enabled. The effective status is always reported by `rule.status`.
+         */
+        status?: pulumi.Input<number | undefined>;
+        /**
+         * Update time.
+         */
+        updateTime?: pulumi.Input<number | undefined>;
+    }
+
+    export interface DispenseExternalRuleRuleDispenseConditions {
+        /**
+         * Filter condition id.
+         */
+        conditionId?: pulumi.Input<number | undefined>;
+        /**
+         * Filter condition list.
+         */
+        dispenseFilters?: pulumi.Input<pulumi.Input<inputs.Monitor.DispenseExternalRuleRuleDispenseConditionsDispenseFilter>[] | undefined>;
+        /**
+         * External metric name.
+         */
+        extMetric?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DispenseExternalRuleRuleDispenseConditionsDispenseFilter {
+        /**
+         * Expression.
+         */
+        expression?: pulumi.Input<string | undefined>;
+        /**
+         * Dimension name.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Dimension value list.
+         */
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DispenseExternalRuleRuleExtMetric {
+        /**
+         * Chinese meaning of the metric.
+         */
+        cnMeaning?: pulumi.Input<string | undefined>;
+        /**
+         * Whether external dimensions are configured for the metric.
+         */
+        dimensionFlag?: pulumi.Input<boolean | undefined>;
+        /**
+         * English meaning of the metric.
+         */
+        enMeaning?: pulumi.Input<string | undefined>;
+        /**
+         * Chinese metric name.
+         */
+        metricCName?: pulumi.Input<string | undefined>;
+        /**
+         * Metric name.
+         */
+        metricName?: pulumi.Input<string | undefined>;
+        /**
+         * Metric unit.
+         */
+        unit?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DispenseExternalRuleRuleProducer {
+        /**
+         * Kafka broker address to dispense to.
+         */
+        brokers: pulumi.Input<string>;
+        /**
+         * Default dimension groups. Only dimensions are provided.
+         */
+        defaultTags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Global dimension groups.
+         */
+        globalTags?: pulumi.Input<pulumi.Input<inputs.Monitor.DispenseExternalRuleRuleProducerGlobalTag>[] | undefined>;
+        /**
+         * Whether to merge metrics. Default value: `1` (merged).
+         */
+        merge?: pulumi.Input<number | undefined>;
+        /**
+         * Kafka password.
+         */
+        password?: pulumi.Input<string | undefined>;
+        /**
+         * Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+         */
+        protocolType: pulumi.Input<number>;
+        /**
+         * Kafka topic to dispense to.
+         */
+        topic: pulumi.Input<string>;
+        /**
+         * Target type.
+         */
+        type: pulumi.Input<string>;
+        /**
+         * Kafka user name.
+         */
+        username?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DispenseExternalRuleRuleProducerGlobalTag {
+        /**
+         * Dimension key.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Dimension value.
+         */
+        value?: pulumi.Input<string | undefined>;
     }
 
     export interface ExternalClusterExternalLabel {
@@ -34967,6 +36180,39 @@ export namespace Nat {
 }
 
 export namespace Oceanus {
+    export interface ClusterSlaveVpcDescription {
+        /**
+         * Subnet ID.
+         */
+        subnetId: pulumi.Input<string>;
+        /**
+         * VPC ID.
+         */
+        vpcId: pulumi.Input<string>;
+    }
+
+    export interface ClusterTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to reach the running state after creation. Default is `30m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to converge after a CU resize or a renewal. Default is `30m`.
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClusterVpcDescription {
+        /**
+         * Subnet ID.
+         */
+        subnetId: pulumi.Input<string>;
+        /**
+         * VPC ID.
+         */
+        vpcId: pulumi.Input<string>;
+    }
+
     export interface GetClustersFilter {
         /**
          * The field to be filtered.
@@ -39379,6 +40625,32 @@ export namespace Tdmq {
 }
 
 export namespace Tdmysql {
+    export interface CloneInstanceResourceTag {
+        /**
+         * Tag key.
+         */
+        tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * Tag value.
+         */
+        tagValue?: pulumi.Input<string | undefined>;
+    }
+
+    export interface CloneInstanceTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface DbInstanceAutoScaleConfig {
         /**
          * CCU max value.
@@ -39410,6 +40682,119 @@ export namespace Tdmysql {
          * Tag value.
          */
         tagValue?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DbsBackupPolicyConfigBackupPolicy {
+        /**
+         * Backup end time.
+         */
+        backupEndTime?: pulumi.Input<string | undefined>;
+        /**
+         * Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+         */
+        backupMethod?: pulumi.Input<string | undefined>;
+        /**
+         * Backup start time.
+         */
+        backupStartTime?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to enable full backup.
+         */
+        enableFull?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to enable log backup.
+         */
+        enableLog?: pulumi.Input<number | undefined>;
+        /**
+         * Full backup retention period. Currently can only be set to 7 days.
+         */
+        fullRetentionPeriod?: pulumi.Input<number | undefined>;
+        /**
+         * Log retention days. Currently can only be set to 7 days.
+         */
+        logRetentionPeriod?: pulumi.Input<number | undefined>;
+        /**
+         * Days of the week to perform backup.
+         */
+        periodTime?: pulumi.Input<string | undefined>;
+        /**
+         * Storage type. Valid values: `COS`, `SNAPSHOT`.
+         */
+        storageType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DbsBackupTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+    }
+
+    export interface StandbyDbInstanceResourceTag {
+        /**
+         * Tag key.
+         */
+        tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * Tag value.
+         */
+        tagValue?: pulumi.Input<string | undefined>;
+    }
+
+    export interface StandbyDbInstanceTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface UserPrivilegeConfigDatabasePrivilege {
+        /**
+         * Database name.
+         */
+        database: pulumi.Input<string>;
+        /**
+         * Privilege list.
+         */
+        privileges: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface UserPrivilegeConfigTablePrivilege {
+        /**
+         * Database name.
+         */
+        database: pulumi.Input<string>;
+        /**
+         * Privilege list.
+         */
+        privileges: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * Table name.
+         */
+        table: pulumi.Input<string>;
+    }
+
+    export interface UserTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+         */
+        update?: pulumi.Input<string | undefined>;
     }
 }
 
@@ -39888,7 +41273,7 @@ export namespace Teo {
 
     export interface ApplicationProxyIpv6 {
         /**
-         * - `on`: Enable.- `off`: Disable.
+         * `on`: Enable.- `off`: Disable.
          */
         switch: pulumi.Input<string>;
     }
@@ -40354,6 +41739,28 @@ export namespace Teo {
          * The value of the variable, which is limited to a maximum of 5000 bytes. The default value is empty.
          */
         value: pulumi.Input<string>;
+    }
+
+    export interface GetAvailableOriginAclFamilyFilter {
+        /**
+         * Field to be filtered.
+         */
+        name: string;
+        /**
+         * Value of the filtered field.
+         */
+        values: string[];
+    }
+
+    export interface GetAvailableOriginAclFamilyFilterArgs {
+        /**
+         * Field to be filtered.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Value of the filtered field.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface GetBillingDataFilter {
@@ -60253,7 +61660,7 @@ export namespace Teo {
          */
         conditions?: pulumi.Input<pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitRuleCondition>[] | undefined>;
         /**
-         * Rule description. Output-only.
+         * Rule description.
          */
         description?: pulumi.Input<string | undefined>;
         /**
@@ -60911,6 +62318,10 @@ export namespace Teo {
          * Rate limiting rule configuration.
          */
         rateLimitingRules?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyRateLimitingRules | undefined>;
+        /**
+         * Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+         */
+        securityHeadersToOrigin?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicySecurityHeadersToOrigin | undefined>;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyBotManagement {
@@ -62936,6 +64347,10 @@ export namespace Teo {
 
     export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRule {
         /**
+         * Account protection configuration.
+         */
+        accountProtectionSettings?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings | undefined>;
+        /**
          * Client authentication method ID.
          */
         attesterId?: pulumi.Input<string | undefined>;
@@ -62967,6 +64382,210 @@ export namespace Teo {
          * Rule priority (0-100).
          */
         priority?: pulumi.Input<number | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings {
+        /**
+         * Whether the account protection feature is enabled. Valid values: `on`, `off`. Defaults to `off`.
+         */
+        enabled?: pulumi.Input<string | undefined>;
+        /**
+         * The request purpose, used to identify the business operation scenario of the request, e.g. `ACCOUNT.LOGIN`, `ACCOUNT.REGISTER`, `PAYMENT.MAKE_PAYMENT`.
+         */
+        requestPurpose?: pulumi.Input<string | undefined>;
+        /**
+         * The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. `http.request.cookies["key"]`, `http.request.headers["key"]`, `http.request.uri.args["key"]`.
+         */
+        userIdSource?: pulumi.Input<string | undefined>;
+        /**
+         * User risk level configuration.
+         */
+        userRiskProfile?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfile {
+        /**
+         * The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.
+         */
+        highRiskMinScore?: pulumi.Input<number | undefined>;
+        /**
+         * The handling action for high-risk requests. Defaults to `Monitor`.
+         */
+        highRiskRequestAction?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction | undefined>;
+        /**
+         * The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.
+         */
+        mediumRiskMinScore?: pulumi.Input<number | undefined>;
+        /**
+         * The handling action for medium-risk requests. Defaults to `Monitor`.
+         */
+        mediumRiskRequestAction?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestAction {
+        /**
+         * Additional parameters when Name is Allow.
+         */
+        allowActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters | undefined>;
+        /**
+         * Additional parameters when Name is Challenge.
+         */
+        challengeActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters | undefined>;
+        /**
+         * Additional parameters when Name is Deny.
+         */
+        denyActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters | undefined>;
+        /**
+         * Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Additional parameters when Name is Redirect.
+         */
+        redirectActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionAllowActionParameters {
+        /**
+         * Maximum delay response time. Supported unit: seconds, range 5-10.
+         */
+        maxDelayTime?: pulumi.Input<string | undefined>;
+        /**
+         * Minimum delay response time. Supported unit: seconds, range 0-5.
+         */
+        minDelayTime?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionChallengeActionParameters {
+        /**
+         * Client authentication method ID.
+         */
+        attesterId?: pulumi.Input<string | undefined>;
+        /**
+         * The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+         */
+        challengeOption: pulumi.Input<string>;
+        /**
+         * The time interval for repeating the challenge.
+         */
+        interval?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionDenyActionParameters {
+        /**
+         * Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+         */
+        blockIp?: pulumi.Input<string | undefined>;
+        /**
+         * IP blocking duration when BlockIP is on.
+         */
+        blockIpDuration?: pulumi.Input<string | undefined>;
+        /**
+         * The PageId of the custom page.
+         */
+        errorPageId?: pulumi.Input<string | undefined>;
+        /**
+         * Customize the status code of the page.
+         */
+        responseCode?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to use custom pages. Valid values: `on`, `off`.
+         */
+        returnCustomPage?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to ignore the request source suspension. Valid values: `on`, `off`.
+         */
+        stall?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileHighRiskRequestActionRedirectActionParameters {
+        /**
+         * The URL to redirect.
+         */
+        url: pulumi.Input<string>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestAction {
+        /**
+         * Additional parameters when Name is Allow.
+         */
+        allowActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters | undefined>;
+        /**
+         * Additional parameters when Name is Challenge.
+         */
+        challengeActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters | undefined>;
+        /**
+         * Additional parameters when Name is Deny.
+         */
+        denyActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters | undefined>;
+        /**
+         * Action name. Valid values: `Deny`, `Monitor`, `Allow`, `Challenge`, `Disabled`.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Additional parameters when Name is Redirect.
+         */
+        redirectActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionAllowActionParameters {
+        /**
+         * Maximum delay response time. Supported unit: seconds, range 5-10.
+         */
+        maxDelayTime?: pulumi.Input<string | undefined>;
+        /**
+         * Minimum delay response time. Supported unit: seconds, range 0-5.
+         */
+        minDelayTime?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionChallengeActionParameters {
+        /**
+         * Client authentication method ID.
+         */
+        attesterId?: pulumi.Input<string | undefined>;
+        /**
+         * The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+         */
+        challengeOption: pulumi.Input<string>;
+        /**
+         * The time interval for repeating the challenge.
+         */
+        interval?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionDenyActionParameters {
+        /**
+         * Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+         */
+        blockIp?: pulumi.Input<string | undefined>;
+        /**
+         * IP blocking duration when BlockIP is on.
+         */
+        blockIpDuration?: pulumi.Input<string | undefined>;
+        /**
+         * The PageId of the custom page.
+         */
+        errorPageId?: pulumi.Input<string | undefined>;
+        /**
+         * Customize the status code of the page.
+         */
+        responseCode?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to use custom pages. Valid values: `on`, `off`.
+         */
+        returnCustomPage?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to ignore the request source suspension. Valid values: `on`, `off`.
+         */
+        stall?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsUserRiskProfileMediumRiskRequestActionRedirectActionParameters {
+        /**
+         * The URL to redirect.
+         */
+        url: pulumi.Input<string>;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleDeviceProfile {
@@ -63932,6 +65551,10 @@ export namespace Teo {
          */
         enabled: pulumi.Input<string>;
         /**
+         * Rule ID of adaptive frequency control, output only.
+         */
+        id?: pulumi.Input<string | undefined>;
+        /**
          * The restriction level of adaptive frequency control. When Enabled is on, this field is required. The values are: <li>Loose: loose; </li><li>Moderate: moderate; </li><li>Strict: strict. </li>.
          */
         sensitivity?: pulumi.Input<string | undefined>;
@@ -64050,6 +65673,10 @@ export namespace Teo {
          * Whether the anti-theft feature (only applicable to mainland China) is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
          */
         enabled: pulumi.Input<string>;
+        /**
+         * Rule ID of traffic anti-theft protection, output only.
+         */
+        id?: pulumi.Input<string | undefined>;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyHttpDdosProtectionBandwidthAbuseDefenseAction {
@@ -64165,6 +65792,10 @@ export namespace Teo {
          * Whether smart client filtering is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
          */
         enabled: pulumi.Input<string>;
+        /**
+         * Rule ID of intelligent client filtering, output only.
+         */
+        id?: pulumi.Input<string | undefined>;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringAction {
@@ -64280,6 +65911,10 @@ export namespace Teo {
          * Whether slow attack protection is enabled. The possible values are: <li>on: enabled; </li><li>off: disabled. </li>.
          */
         enabled: pulumi.Input<string>;
+        /**
+         * Rule ID of slow attack protection, output only.
+         */
+        id?: pulumi.Input<string | undefined>;
         /**
          * Specific configuration of the minimum rate threshold for text transmission. This field is required when Enabled is on.
          */
@@ -64430,7 +66065,7 @@ export namespace Teo {
          */
         detectionOnly: pulumi.Input<string>;
         /**
-         * Indicates whether the managed rule is enabled. valid values: <li>on: enabled. all managed rules take effect as configured;</li> <li>off: disabled. all managed rules do not take effect.</li>.
+         * Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
          */
         enabled: pulumi.Input<string>;
         /**
@@ -64445,6 +66080,10 @@ export namespace Teo {
          * Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <li>on: enable. perform semantic analysis on requests before processing them;</li> <li>off: disable. process requests directly without semantic analysis.</li> <br/>default off.
          */
         semanticAnalysis?: pulumi.Input<string | undefined>;
+        /**
+         * Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+         */
+        semanticAnalysisRules?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRules | undefined>;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyManagedRulesAutoUpdate {
@@ -64592,7 +66231,7 @@ export namespace Teo {
          */
         groupId: pulumi.Input<string>;
         /**
-         * Managed rule group information, for output only.
+         * Semantic analysis configuration information, for output only.
          */
         metaDatas?: pulumi.Input<pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaData>[] | undefined>;
         /**
@@ -64676,11 +66315,11 @@ export namespace Teo {
 
     export interface SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetail {
         /**
-         * Rule description. Output-only.
+         * Rule description.
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * Protection level of managed rules. valid values: <li>low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.</li> <li>medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.</li> <li>high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.</li> <li>extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.</li>.
+         * Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
          */
         riskLevel?: pulumi.Input<string | undefined>;
         /**
@@ -64692,18 +66331,18 @@ export namespace Teo {
          */
         ruleVersion?: pulumi.Input<string | undefined>;
         /**
-         * Rule tag. some types of rules do not have tags.
+         * Rule tag. Some types of rules do not have tags.
          */
         tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleAction {
         /**
-         * Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <li>Deny: block and respond with an interception page;</li> <li>Monitor: observe, do not process the request and record the security event in logs;</li> <li>Disabled: Disabled, do not scan the request and skip this rule.</li>.
+         * Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
          */
         action: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupRuleActionAction>;
         /**
-         * Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.
+         * Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
          */
         ruleId: pulumi.Input<string>;
     }
@@ -64762,6 +66401,163 @@ export namespace Teo {
         responseCode: pulumi.Input<string>;
     }
 
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRules {
+        /**
+         * Whether the semantic analysis rule is enabled. Valid values: `on`, `off`.
+         */
+        enabled?: pulumi.Input<string | undefined>;
+        /**
+         * Semantic analysis configuration information, for output only.
+         */
+        metaDatas?: pulumi.Input<pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaData>[] | undefined>;
+        /**
+         * Specific configuration of rule items under semantic analysis.
+         */
+        ruleActions?: pulumi.Input<pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleAction>[] | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaData {
+        /**
+         * Managed rule group description, for output only.
+         */
+        groupDetail?: pulumi.Input<string | undefined>;
+        /**
+         * Managed rule group name, for output only.
+         */
+        groupName?: pulumi.Input<string | undefined>;
+        /**
+         * All sub-rule information under the current managed rule group, for output only.
+         */
+        ruleDetails?: pulumi.Input<pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetail>[] | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesMetaDataRuleDetail {
+        /**
+         * Rule description.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * Protection level of managed rules. Valid values: <li>low: low risk; </li><li>medium: medium risk; </li><li>high: high risk; </li><li>extreme: ultra-high risk. </li>.
+         */
+        riskLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Rule ID. Output-only.
+         */
+        ruleId?: pulumi.Input<string | undefined>;
+        /**
+         * Rule ownership version.
+         */
+        ruleVersion?: pulumi.Input<string | undefined>;
+        /**
+         * Rule tag. Some types of rules do not have tags.
+         */
+        tags?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleAction {
+        /**
+         * Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <li>Deny: block and respond with an interception page; </li><li>Monitor: observe, do not process requests and record security events in logs; </li><li>Disabled: not enabled, do not scan requests and skip this rule. </li>.
+         */
+        action: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionAction>;
+        /**
+         * Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.
+         */
+        ruleId: pulumi.Input<string>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionAction {
+        /**
+         * Additional parameters when Name is Allow.
+         */
+        allowActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParameters | undefined>;
+        /**
+         * Additional parameters when Name is Challenge.
+         */
+        challengeActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParameters | undefined>;
+        /**
+         * Additional parameters when Name is Deny.
+         */
+        denyActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParameters | undefined>;
+        /**
+         * The specific action of security execution. The values are:
+         * <li>Deny: intercept, block the request to access site resources;</li>
+         * <li>Monitor: observe, only record logs;</li>
+         * <li>Redirect: redirect to URL;</li>
+         * <li>Disabled: disabled, do not enable the specified rule;</li>
+         * <li>Allow: allow access, but delay processing requests;</li>
+         * <li>Challenge: challenge, respond to challenge content;</li>
+         * <li>BlockIP: to be abandoned, IP ban;</li>
+         * <li>ReturnCustomPage: to be abandoned, use the specified page to intercept;</li>
+         * <li>JSChallenge: to be abandoned, JavaScript challenge;</li>
+         * <li>ManagedChallenge: to be abandoned, managed challenge.</li>.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Additional parameters when Name is Redirect.
+         */
+        redirectActionParameters?: pulumi.Input<inputs.Teo.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParameters | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionAllowActionParameters {
+        /**
+         * Maximum delay response time. Supported unit: seconds, range 5-10.
+         */
+        maxDelayTime?: pulumi.Input<string | undefined>;
+        /**
+         * Minimum delay response time. Supported unit: seconds, range 0-5.
+         */
+        minDelayTime?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionChallengeActionParameters {
+        /**
+         * Client authentication method ID.
+         */
+        attesterId?: pulumi.Input<string | undefined>;
+        /**
+         * The specific challenge action to be executed safely. Valid values: `InterstitialChallenge`, `InlineChallenge`, `JSChallenge`, `ManagedChallenge`.
+         */
+        challengeOption: pulumi.Input<string>;
+        /**
+         * The time interval for repeating the challenge.
+         */
+        interval?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionDenyActionParameters {
+        /**
+         * Whether to extend the blocking of source IP. Valid values: `on`, `off`.
+         */
+        blockIp?: pulumi.Input<string | undefined>;
+        /**
+         * IP blocking duration when BlockIP is on.
+         */
+        blockIpDuration?: pulumi.Input<string | undefined>;
+        /**
+         * The PageId of the custom page.
+         */
+        errorPageId?: pulumi.Input<string | undefined>;
+        /**
+         * Customize the status code of the page.
+         */
+        responseCode?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to use custom pages. Valid values: `on`, `off`.
+         */
+        returnCustomPage?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to ignore the request source suspension. Valid values: `on`, `off`.
+         */
+        stall?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesRuleActionActionRedirectActionParameters {
+        /**
+         * The URL to redirect.
+         */
+        url: pulumi.Input<string>;
+    }
+
     export interface SecurityPolicyConfigSecurityPolicyRateLimitingRules {
         /**
          * A list of precise rate limiting definitions. When using ModifySecurityPolicy to modify the Web protection configuration: <br> <li> If the Rules parameter is not specified, or the Rules parameter length is zero: clear all precise rate limiting configurations. </li>. <li> If the RateLimitingRules parameter value is not specified in the SecurityPolicy parameter: keep the existing custom rule configuration and do not modify it. </li>.
@@ -64802,6 +66598,10 @@ export namespace Teo {
          * The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.
          */
         maxRequestThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Rate limit mode. Valid values: <li>Block: block the access source; </li><li>Throttle: only dispose of excess requests. </li>Defaults to `Block`.
+         */
+        mode?: pulumi.Input<string | undefined>;
         /**
          * The name of the precise rate limit.
          */
@@ -64914,6 +66714,21 @@ export namespace Teo {
          * Response status code.
          */
         responseCode: pulumi.Input<string>;
+    }
+
+    export interface SecurityPolicyConfigSecurityPolicySecurityHeadersToOrigin {
+        /**
+         * Bot identification headers carried in origin requests. Valid values: `EO-Bot-Botnet-ID`.
+         */
+        botIdentificationHeaders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Advanced bot management module identification result headers carried in origin requests. Valid values: `EO-Bot-Client-Attestation`, `EO-Bot-Client-Risk`, `EO-Bot-Intelligence`, `EO-Bot-IP-Reputation`, `EO-Bot-Known-Tool`, `EO-Bot-Search-Engine`, `EO-Bot-Source-IDC`, `EO-Bot-User-Risk`.
+         */
+        botManagementHeaders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Client fingerprint headers carried in origin requests. Valid values: `EO-Bot-Fingerprint`.
+         */
+        clientFingerprintHeaders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface SharedCnameIpsslSetting {
@@ -69451,6 +71266,34 @@ export namespace Thpc {
     }
 }
 
+export namespace Tokenhub {
+    export interface ApiKeyBinding {
+        /**
+         * Resource ID (model ID or service ID).
+         */
+        resourceId: pulumi.Input<string>;
+        /**
+         * Resource type. Valid values: `endpoint` (inference service), `model` (model). Binding an `endpoint` is recommended; binding a `model` is going offline. API keys that already bound a model can still be used, but the console will not display the model binding list.
+         */
+        resourceType: pulumi.Input<string>;
+    }
+
+    export interface ApiKeyQuota {
+        /**
+         * Total quota of the current cycle of this dimension (number of tokens). It cannot be greater than 10 trillion. A string is used to avoid precision loss of large numbers.
+         */
+        cycleCredits: pulumi.Input<string>;
+        /**
+         * Quota cycle. Valid values: `d` (daily), `m` (monthly), `lifetime` (total quota, never reset).
+         */
+        cycleUnit: pulumi.Input<string>;
+        /**
+         * Start day of the monthly quota. It is optional when `cycleUnit` is `m`, ranging from 1 to 31, and defaults to 1. For a month with fewer days (e.g. February), the last day of that month is used automatically.
+         */
+        monthStartDay?: pulumi.Input<number | undefined>;
+    }
+}
+
 export namespace Trocket {
     export interface GetRocketmqInstancesFilter {
         /**
@@ -71967,7 +73810,7 @@ export namespace Vpc {
          */
         protocol?: pulumi.Input<string | undefined>;
         /**
-         * 源CIDR。.
+         * Source CIDR.
          */
         sourceCidr?: pulumi.Input<string | undefined>;
         /**

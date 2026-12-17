@@ -45,6 +45,10 @@ const example = new tencentcloud.mongodb.Instance("example", {
     subnetId: "subnet-hhi88a58",
     projectId: 0,
     password: "Password@2026",
+    securityGroups: [
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ],
 });
 ```
 </pulumi-choosable>
@@ -66,7 +70,11 @@ example = tencentcloud.mongodb.Instance("example",
     vpc_id="vpc-i5yyodl9",
     subnet_id="subnet-hhi88a58",
     project_id=0,
-    password="Password@2026")
+    password="Password@2026",
+    security_groups=[
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ])
 ```
 </pulumi-choosable>
 </div>
@@ -94,6 +102,10 @@ func main() {
 			SubnetId:      pulumi.String("subnet-hhi88a58"),
 			ProjectId:     pulumi.Int(0),
 			Password:      pulumi.String("Password@2026"),
+			SecurityGroups: pulumi.StringArray{
+				pulumi.String("sg-8gbd3tj9"),
+				pulumi.String("sg-2g6p85pr"),
+			},
 		})
 		if err != nil {
 			return err
@@ -127,6 +139,11 @@ return await Deployment.RunAsync(() =>
         SubnetId = "subnet-hhi88a58",
         ProjectId = 0,
         Password = "Password@2026",
+        SecurityGroups = new[]
+        {
+            "sg-8gbd3tj9",
+            "sg-2g6p85pr",
+        },
     });
 
 });
@@ -168,6 +185,9 @@ public class App {
             .subnetId("subnet-hhi88a58")
             .projectId(0)
             .password("Password@2026")
+            .securityGroups(            
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr")
             .build());
 
     }
@@ -193,6 +213,9 @@ resources:
       subnetId: subnet-hhi88a58
       projectId: 0
       password: Password@2026
+      securityGroups:
+        - sg-8gbd3tj9
+        - sg-2g6p85pr
 ```
 </pulumi-choosable>
 </div>
@@ -209,16 +232,17 @@ pulumi {
 }
 
 resource "tencentcloud_mongodb_instance" "example" {
-  instance_name  = "tf-example"
-  memory         = 4
-  volume         = 100
-  engine_version = "MONGO_40_WT"
-  machine_type   = "HIO10G"
-  available_zone = "ap-guangzhou-6"
-  vpc_id         = "vpc-i5yyodl9"
-  subnet_id      = "subnet-hhi88a58"
-  project_id     = 0
-  password       = "Password@2026"
+  instance_name   = "tf-example"
+  memory          = 4
+  volume          = 100
+  engine_version  = "MONGO_40_WT"
+  machine_type    = "HIO10G"
+  available_zone  = "ap-guangzhou-6"
+  vpc_id          = "vpc-i5yyodl9"
+  subnet_id       = "subnet-hhi88a58"
+  project_id      = 0
+  password        = "Password@2026"
+  security_groups = ["sg-8gbd3tj9", "sg-2g6p85pr"]
 }
 ```
 </pulumi-choosable>
@@ -249,6 +273,10 @@ const example = new tencentcloud.mongodb.Instance("example", {
     projectId: 0,
     password: "Password@2026",
     cpu: 2,
+    securityGroups: [
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ],
 });
 ```
 </pulumi-choosable>
@@ -271,7 +299,11 @@ example = tencentcloud.mongodb.Instance("example",
     subnet_id="subnet-hhi88a58",
     project_id=0,
     password="Password@2026",
-    cpu=2)
+    cpu=2,
+    security_groups=[
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ])
 ```
 </pulumi-choosable>
 </div>
@@ -300,6 +332,10 @@ func main() {
 			ProjectId:     pulumi.Int(0),
 			Password:      pulumi.String("Password@2026"),
 			Cpu:           pulumi.Int(2),
+			SecurityGroups: pulumi.StringArray{
+				pulumi.String("sg-8gbd3tj9"),
+				pulumi.String("sg-2g6p85pr"),
+			},
 		})
 		if err != nil {
 			return err
@@ -334,6 +370,11 @@ return await Deployment.RunAsync(() =>
         ProjectId = 0,
         Password = "Password@2026",
         Cpu = 2,
+        SecurityGroups = new[]
+        {
+            "sg-8gbd3tj9",
+            "sg-2g6p85pr",
+        },
     });
 
 });
@@ -376,6 +417,9 @@ public class App {
             .projectId(0)
             .password("Password@2026")
             .cpu(2)
+            .securityGroups(            
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr")
             .build());
 
     }
@@ -402,6 +446,9 @@ resources:
       projectId: 0
       password: Password@2026
       cpu: 2
+      securityGroups:
+        - sg-8gbd3tj9
+        - sg-2g6p85pr
 ```
 </pulumi-choosable>
 </div>
@@ -418,17 +465,18 @@ pulumi {
 }
 
 resource "tencentcloud_mongodb_instance" "example" {
-  instance_name  = "tf-example"
-  memory         = 4
-  volume         = 100
-  engine_version = "MONGO_40_WT"
-  machine_type   = "HIO10G"
-  available_zone = "ap-guangzhou-6"
-  vpc_id         = "vpc-i5yyodl9"
-  subnet_id      = "subnet-hhi88a58"
-  project_id     = 0
-  password       = "Password@2026"
-  cpu            = 2
+  instance_name   = "tf-example"
+  memory          = 4
+  volume          = 100
+  engine_version  = "MONGO_40_WT"
+  machine_type    = "HIO10G"
+  available_zone  = "ap-guangzhou-6"
+  vpc_id          = "vpc-i5yyodl9"
+  subnet_id       = "subnet-hhi88a58"
+  project_id      = 0
+  password        = "Password@2026"
+  cpu             = 2
+  security_groups = ["sg-8gbd3tj9", "sg-2g6p85pr"]
 }
 ```
 </pulumi-choosable>
@@ -464,6 +512,10 @@ const example = new tencentcloud.mongodb.Instance("example", {
     subnetId: "subnet-hhi88a58",
     projectId: 0,
     password: "Password@2026",
+    securityGroups: [
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ],
 });
 ```
 </pulumi-choosable>
@@ -491,7 +543,11 @@ example = tencentcloud.mongodb.Instance("example",
     vpc_id="vpc-i5yyodl9",
     subnet_id="subnet-hhi88a58",
     project_id=0,
-    password="Password@2026")
+    password="Password@2026",
+    security_groups=[
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ])
 ```
 </pulumi-choosable>
 </div>
@@ -525,6 +581,10 @@ func main() {
 			SubnetId:   pulumi.String("subnet-hhi88a58"),
 			ProjectId:  pulumi.Int(0),
 			Password:   pulumi.String("Password@2026"),
+			SecurityGroups: pulumi.StringArray{
+				pulumi.String("sg-8gbd3tj9"),
+				pulumi.String("sg-2g6p85pr"),
+			},
 		})
 		if err != nil {
 			return err
@@ -565,6 +625,11 @@ return await Deployment.RunAsync(() =>
         SubnetId = "subnet-hhi88a58",
         ProjectId = 0,
         Password = "Password@2026",
+        SecurityGroups = new[]
+        {
+            "sg-8gbd3tj9",
+            "sg-2g6p85pr",
+        },
     });
 
 });
@@ -611,6 +676,9 @@ public class App {
             .subnetId("subnet-hhi88a58")
             .projectId(0)
             .password("Password@2026")
+            .securityGroups(            
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr")
             .build());
 
     }
@@ -641,6 +709,9 @@ resources:
       subnetId: subnet-hhi88a58
       projectId: 0
       password: Password@2026
+      securityGroups:
+        - sg-8gbd3tj9
+        - sg-2g6p85pr
 ```
 </pulumi-choosable>
 </div>
@@ -669,6 +740,7 @@ resource "tencentcloud_mongodb_instance" "example" {
   subnet_id               = "subnet-hhi88a58"
   project_id              = 0
   password                = "Password@2026"
+  security_groups         = ["sg-8gbd3tj9", "sg-2g6p85pr"]
 }
 ```
 </pulumi-choosable>
@@ -701,6 +773,10 @@ const example = new tencentcloud.mongodb.Instance("example", {
     password: "Password@2026",
     dataEncryption: "TDE",
     encryptionKeySource: "auto",
+    securityGroups: [
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ],
 });
 ```
 </pulumi-choosable>
@@ -725,7 +801,11 @@ example = tencentcloud.mongodb.Instance("example",
     project_id=0,
     password="Password@2026",
     data_encryption="TDE",
-    encryption_key_source="auto")
+    encryption_key_source="auto",
+    security_groups=[
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ])
 ```
 </pulumi-choosable>
 </div>
@@ -756,6 +836,10 @@ func main() {
 			Password:            pulumi.String("Password@2026"),
 			DataEncryption:      pulumi.String("TDE"),
 			EncryptionKeySource: pulumi.String("auto"),
+			SecurityGroups: pulumi.StringArray{
+				pulumi.String("sg-8gbd3tj9"),
+				pulumi.String("sg-2g6p85pr"),
+			},
 		})
 		if err != nil {
 			return err
@@ -792,6 +876,11 @@ return await Deployment.RunAsync(() =>
         Password = "Password@2026",
         DataEncryption = "TDE",
         EncryptionKeySource = "auto",
+        SecurityGroups = new[]
+        {
+            "sg-8gbd3tj9",
+            "sg-2g6p85pr",
+        },
     });
 
 });
@@ -836,6 +925,9 @@ public class App {
             .password("Password@2026")
             .dataEncryption("TDE")
             .encryptionKeySource("auto")
+            .securityGroups(            
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr")
             .build());
 
     }
@@ -864,6 +956,9 @@ resources:
       password: Password@2026
       dataEncryption: TDE
       encryptionKeySource: auto
+      securityGroups:
+        - sg-8gbd3tj9
+        - sg-2g6p85pr
 ```
 </pulumi-choosable>
 </div>
@@ -893,6 +988,7 @@ resource "tencentcloud_mongodb_instance" "example" {
   password              = "Password@2026"
   data_encryption       = "TDE"
   encryption_key_source = "auto"
+  security_groups       = ["sg-8gbd3tj9", "sg-2g6p85pr"]
 }
 ```
 </pulumi-choosable>
@@ -927,6 +1023,10 @@ const example = new tencentcloud.mongodb.Instance("example", {
     encryptionKeySource: "manual",
     keyId: "kms-alias",
     kmsRegion: "ap-guangzhou",
+    securityGroups: [
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ],
 });
 ```
 </pulumi-choosable>
@@ -953,7 +1053,11 @@ example = tencentcloud.mongodb.Instance("example",
     data_encryption="TDE",
     encryption_key_source="manual",
     key_id="kms-alias",
-    kms_region="ap-guangzhou")
+    kms_region="ap-guangzhou",
+    security_groups=[
+        "sg-8gbd3tj9",
+        "sg-2g6p85pr",
+    ])
 ```
 </pulumi-choosable>
 </div>
@@ -986,6 +1090,10 @@ func main() {
 			EncryptionKeySource: pulumi.String("manual"),
 			KeyId:               pulumi.String("kms-alias"),
 			KmsRegion:           pulumi.String("ap-guangzhou"),
+			SecurityGroups: pulumi.StringArray{
+				pulumi.String("sg-8gbd3tj9"),
+				pulumi.String("sg-2g6p85pr"),
+			},
 		})
 		if err != nil {
 			return err
@@ -1024,6 +1132,11 @@ return await Deployment.RunAsync(() =>
         EncryptionKeySource = "manual",
         KeyId = "kms-alias",
         KmsRegion = "ap-guangzhou",
+        SecurityGroups = new[]
+        {
+            "sg-8gbd3tj9",
+            "sg-2g6p85pr",
+        },
     });
 
 });
@@ -1070,6 +1183,9 @@ public class App {
             .encryptionKeySource("manual")
             .keyId("kms-alias")
             .kmsRegion("ap-guangzhou")
+            .securityGroups(            
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr")
             .build());
 
     }
@@ -1100,6 +1216,9 @@ resources:
       encryptionKeySource: manual
       keyId: kms-alias
       kmsRegion: ap-guangzhou
+      securityGroups:
+        - sg-8gbd3tj9
+        - sg-2g6p85pr
 ```
 </pulumi-choosable>
 </div>
@@ -1131,6 +1250,7 @@ resource "tencentcloud_mongodb_instance" "example" {
   encryption_key_source = "manual"
   key_id                = "kms-alias"
   kms_region            = "ap-guangzhou"
+  security_groups       = ["sg-8gbd3tj9", "sg-2g6p85pr"]
 }
 ```
 </pulumi-choosable>
@@ -1454,6 +1574,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-required"
             title="Required">
         <span id="instancename_csharp">
@@ -1652,7 +1773,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;string&gt;</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_csharp" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
@@ -1668,7 +1789,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Dictionary&lt;string, string&gt;</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_csharp" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
@@ -1707,6 +1828,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-required"
             title="Required">
         <span id="instancename_go">
@@ -1905,7 +2027,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">[]string</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_go" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
@@ -1921,7 +2043,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">map[string]string</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_go" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
@@ -1960,6 +2082,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-required"
             title="Required">
         <span id="instance_name_hcl">
@@ -2158,7 +2281,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">list(string)</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnet_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_id_hcl" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
@@ -2174,7 +2297,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">map(string)</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpc_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpc_id_hcl" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
@@ -2213,6 +2336,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-required"
             title="Required">
         <span id="instancename_java">
@@ -2411,7 +2535,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_java" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -2427,7 +2551,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Map&lt;String,String&gt;</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_java" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -2466,6 +2590,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-required"
             title="Required">
         <span id="instancename_nodejs">
@@ -2664,7 +2789,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">string[]</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_nodejs" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -2680,7 +2805,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">{[key: string]: string}</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_nodejs" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -2719,6 +2844,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-required"
             title="Required">
         <span id="instance_name_python">
@@ -2917,7 +3043,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Sequence[str]</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnet_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_id_python" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
@@ -2933,7 +3059,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Mapping[str, str]</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpc_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpc_id_python" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
@@ -2972,6 +3098,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-required"
             title="Required">
         <span id="instancename_yaml">
@@ -3170,7 +3297,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_yaml" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -3186,7 +3313,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Map&lt;String&gt;</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_yaml" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -3943,6 +4070,7 @@ The following state arguments are supported:
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-optional"
             title="Optional">
         <span id="state_hiddenzone_csharp">
@@ -4088,7 +4216,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_csharp" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
@@ -4120,7 +4248,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_csharp" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
@@ -4236,6 +4364,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-optional"
             title="Optional">
         <span id="state_hiddenzone_go">
@@ -4381,7 +4510,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_go" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
@@ -4413,7 +4542,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_go" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
@@ -4529,6 +4658,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-optional"
             title="Optional">
         <span id="state_hidden_zone_hcl">
@@ -4674,7 +4804,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnet_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnet_id_hcl" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
@@ -4706,7 +4836,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpc_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpc_id_hcl" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
@@ -4822,6 +4952,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-optional"
             title="Optional">
         <span id="state_hiddenzone_java">
@@ -4967,7 +5098,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_java" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -4999,7 +5130,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_java" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -5115,6 +5246,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-optional"
             title="Optional">
         <span id="state_hiddenzone_nodejs">
@@ -5260,7 +5392,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_nodejs" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -5292,7 +5424,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_nodejs" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -5408,6 +5540,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-optional"
             title="Optional">
         <span id="state_hidden_zone_python">
@@ -5553,7 +5686,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnet_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnet_id_python" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
@@ -5585,7 +5718,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpc_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpc_id_python" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
@@ -5701,6 +5834,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
 <li>MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.</li>
 <li>MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.</li>
 <li>MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.</li>
+<li>MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.</li>
 </ul></dd><dt class="property-optional"
             title="Optional">
         <span id="state_hiddenzone_yaml">
@@ -5846,7 +5980,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_yaml" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -5878,7 +6012,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_yaml" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>

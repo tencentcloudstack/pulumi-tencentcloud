@@ -7,6 +7,72 @@ import * as utilities from "../utilities";
 /**
  * Provides a resource to detailed information of attached backend server to an ENI.
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const images = tencentcloud.images.getInstance({
+ *     imageTypes: ["PUBLIC_IMAGE"],
+ *     osName: "centos",
+ * });
+ * const instanceTypes = tencentcloud.instance.getTypes({
+ *     filters: [{
+ *         name: "instance-family",
+ *         values: ["S3"],
+ *     }],
+ *     cpuCoreCount: 1,
+ *     memorySize: 1,
+ * });
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cvm",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "ci-test-eni-vpc",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: "ap-guangzhou-3",
+ *     name: "ci-test-eni-subnet",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const eni = new tencentcloud.eni.Instance("eni", {
+ *     name: "ci-test-eni",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     description: "eni desc",
+ *     ipv4Count: 1,
+ * });
+ * const example = new tencentcloud.instance.Instance("example", {
+ *     instanceName: "ci-test-eni-attach",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     imageId: images.then(images => images.images?.[0]?.imageId),
+ *     instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+ *     systemDiskType: "CLOUD_PREMIUM",
+ *     disableSecurityService: true,
+ *     disableMonitorService: true,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ * });
+ * const exampleAttachment = new tencentcloud.eni.Attachment("example", {
+ *     eniId: eni.id,
+ *     instanceId: example.id,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [AttachNetworkInterface](https://www.tencentcloud.com/document/api/215/15819)
+ *   - [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+ * * Read: [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+ * * Delete: [DetachNetworkInterface](https://www.tencentcloud.com/document/api/215/15816)
+ *
  * ## Import
  *
  * ENI attachment can be imported using the id, e.g.

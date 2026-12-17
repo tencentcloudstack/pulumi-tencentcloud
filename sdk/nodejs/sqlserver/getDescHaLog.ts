@@ -6,6 +6,29 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of sqlserver descHaLog
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const descHaLog = tencentcloud.sqlserver.getDescHaLog({
+ *     instanceId: "mssql-jdk2pwld",
+ *     startTime: "2023-12-01 00:00:00",
+ *     endTime: "2023-12-15 00:00:00",
+ *     switchType: 1,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeHASwitchLog](https://www.tencentcloud.com/document/api/238/72752)
+ */
 export function getDescHaLog(args: GetDescHaLogArgs, opts?: pulumi.InvokeOptions): Promise<GetDescHaLogResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Sqlserver/getDescHaLog:getDescHaLog", {
@@ -21,10 +44,25 @@ export function getDescHaLog(args: GetDescHaLogArgs, opts?: pulumi.InvokeOptions
  * A collection of arguments for invoking getDescHaLog.
  */
 export interface GetDescHaLogArgs {
+    /**
+     * End time (yyyy-MM-dd HH:mm:ss).
+     */
     endTime: string;
+    /**
+     * Instance ID.
+     */
     instanceId: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
+    /**
+     * Start time (yyyy-MM-dd HH:mm:ss).
+     */
     startTime: string;
+    /**
+     * Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
+     */
     switchType?: number;
 }
 
@@ -32,6 +70,9 @@ export interface GetDescHaLogArgs {
  * A collection of values returned by getDescHaLog.
  */
 export interface GetDescHaLogResult {
+    /**
+     * Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+     */
     readonly endTime: string;
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -39,10 +80,42 @@ export interface GetDescHaLogResult {
     readonly id: string;
     readonly instanceId: string;
     readonly resultOutputFile?: string;
+    /**
+     * Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+     */
     readonly startTime: string;
+    /**
+     * Master/Slave switching log.
+     */
     readonly switchLogs: outputs.Sqlserver.GetDescHaLogSwitchLog[];
+    /**
+     * Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+     */
     readonly switchType?: number;
 }
+/**
+ * Use this data source to query detailed information of sqlserver descHaLog
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const descHaLog = tencentcloud.sqlserver.getDescHaLog({
+ *     instanceId: "mssql-jdk2pwld",
+ *     startTime: "2023-12-01 00:00:00",
+ *     endTime: "2023-12-15 00:00:00",
+ *     switchType: 1,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeHASwitchLog](https://www.tencentcloud.com/document/api/238/72752)
+ */
 export function getDescHaLogOutput(args: GetDescHaLogOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDescHaLogResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Sqlserver/getDescHaLog:getDescHaLog", {
@@ -58,9 +131,24 @@ export function getDescHaLogOutput(args: GetDescHaLogOutputArgs, opts?: pulumi.I
  * A collection of arguments for invoking getDescHaLog.
  */
 export interface GetDescHaLogOutputArgs {
+    /**
+     * End time (yyyy-MM-dd HH:mm:ss).
+     */
     endTime: pulumi.Input<string>;
+    /**
+     * Instance ID.
+     */
     instanceId: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
+    /**
+     * Start time (yyyy-MM-dd HH:mm:ss).
+     */
     startTime: pulumi.Input<string>;
+    /**
+     * Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
+     */
     switchType?: pulumi.Input<number | undefined>;
 }

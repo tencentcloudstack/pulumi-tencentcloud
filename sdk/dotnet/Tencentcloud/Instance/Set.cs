@@ -18,6 +18,90 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Instance
     /// &gt; **NOTE:** This resource is designed to cater for the scenario of creating CVM in large batches.
     /// 
     /// &gt; **NOTE:** After run command `pulumi up`, must wait all cvms is ready, then run command `pulumi preview`, either it will cause state change.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var myFavoriteImage = Tencentcloud.Images.GetInstance.Invoke(new()
+    ///     {
+    ///         ImageTypes = new[]
+    ///         {
+    ///             "PUBLIC_IMAGE",
+    ///         },
+    ///         OsName = "Tencent Linux release 3.2 (Final)",
+    ///     });
+    /// 
+    ///     var myFavoriteInstanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    ///     {
+    ///         Filters = new[]
+    ///         {
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "instance-family",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "S3",
+    ///                 },
+    ///             },
+    ///         },
+    ///         CpuCoreCount = 1,
+    ///         MemorySize = 1,
+    ///     });
+    /// 
+    ///     var myFavoriteZones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "cvm",
+    ///     });
+    /// 
+    ///     // Create VPC resource
+    ///     var app = new Tencentcloud.Vpc.Instance("app", new()
+    ///     {
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         Name = "awesome_app_vpc",
+    ///     });
+    /// 
+    ///     var appInstance = new Tencentcloud.Subnet.Instance("app", new()
+    ///     {
+    ///         VpcId = app.Id,
+    ///         AvailabilityZone = myFavoriteZones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "awesome_app_subnet",
+    ///         CidrBlock = "10.0.1.0/24",
+    ///     });
+    /// 
+    ///     // Create 10 CVM instances to host awesome_app
+    ///     var myAwesomeApp = new Tencentcloud.Instance.Set("my_awesome_app", new()
+    ///     {
+    ///         InstanceCount = 10,
+    ///         InstanceName = "awesome_app",
+    ///         AvailabilityZone = myFavoriteZones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         ImageId = myFavoriteImage.Apply(getInstanceResult =&gt; getInstanceResult.Images[0]?.ImageId),
+    ///         InstanceType = myFavoriteInstanceTypes.Apply(getTypesResult =&gt; getTypesResult.InstanceTypes[0]?.InstanceType),
+    ///         SystemDiskType = "CLOUD_PREMIUM",
+    ///         SystemDiskSize = 50,
+    ///         Hostname = "user",
+    ///         ProjectId = 0,
+    ///         VpcId = app.Id,
+    ///         SubnetId = appInstance.Id,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+    /// * Update:
+    ///   - [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+    ///   - [TerminateInstances](https://www.tencentcloud.com/document/api/213/33234)
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Instance/set:Set")]
     public partial class Set : global::Pulumi.CustomResource

@@ -4,6 +4,40 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a cfs userQuota
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const userQuota = new tencentcloud.cfs.UserQuota("user_quota", {
+ *     fileSystemId: "cfs-4636029bc",
+ *     userType: "Uid",
+ *     userId: "2159973417",
+ *     capacityHardLimit: 10,
+ *     fileHardLimit: 10000,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [SetUserQuota](https://www.tencentcloud.com/search/?wd=SetUserQuota&type=document&lang=en)
+ * * Read: [DescribeUserQuota](https://www.tencentcloud.com/search/?wd=DescribeUserQuota&type=document&lang=en)
+ * * Delete: [DeleteUserQuota](https://www.tencentcloud.com/search/?wd=DeleteUserQuota&type=document&lang=en)
+ *
+ * ## Import
+ *
+ * cfs userQuota can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Cfs/userQuota:UserQuota user_quota fileSystemId#userType#userId
+ * ```
+ */
 export class UserQuota extends pulumi.CustomResource {
     /**
      * Get an existing UserQuota resource's state with the given name, ID, and optional extra

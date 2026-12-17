@@ -31,6 +31,45 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ha
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query HA vips by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var haVips = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///     });
+        /// 
+        ///     var haVips2 = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         Id = "havip-rg9y1k2c",
+        ///     });
+        /// 
+        ///     var haVips3 = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         VpcId = "vpc-q23dnivj",
+        ///     });
+        /// 
+        ///     var haVips4 = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         SubnetId = "subnet-g6c7yi7o",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeHaVips](https://www.tencentcloud.com/document/api/215/34762)
         /// </summary>
         public static Task<GetVipsResult> InvokeAsync(GetVipsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetVipsResult>("tencentcloud:Ha/getVips:getVips", args ?? new GetVipsArgs(), options.WithDefaults());
@@ -54,6 +93,45 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ha
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query HA vips by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var haVips = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///     });
+        /// 
+        ///     var haVips2 = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         Id = "havip-rg9y1k2c",
+        ///     });
+        /// 
+        ///     var haVips3 = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         VpcId = "vpc-q23dnivj",
+        ///     });
+        /// 
+        ///     var haVips4 = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         SubnetId = "subnet-g6c7yi7o",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeHaVips](https://www.tencentcloud.com/document/api/215/34762)
         /// </summary>
         public static Output<GetVipsResult> Invoke(GetVipsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetVipsResult>("tencentcloud:Ha/getVips:getVips", args ?? new GetVipsInvokeArgs(), options.WithDefaults());
@@ -77,6 +155,45 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ha
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query HA vips by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var haVips = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///     });
+        /// 
+        ///     var haVips2 = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         Id = "havip-rg9y1k2c",
+        ///     });
+        /// 
+        ///     var haVips3 = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         VpcId = "vpc-q23dnivj",
+        ///     });
+        /// 
+        ///     var haVips4 = Tencentcloud.Ha.GetVips.Invoke(new()
+        ///     {
+        ///         SubnetId = "subnet-g6c7yi7o",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeHaVips](https://www.tencentcloud.com/document/api/215/34762)
         /// </summary>
         public static Output<GetVipsResult> Invoke(GetVipsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetVipsResult>("tencentcloud:Ha/getVips:getVips", args ?? new GetVipsInvokeArgs(), options.WithDefaults());

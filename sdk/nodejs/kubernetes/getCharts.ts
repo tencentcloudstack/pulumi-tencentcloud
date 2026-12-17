@@ -19,6 +19,25 @@ import * as utilities from "../utilities";
  *
  * const example = tencentcloud.kubernetes.getCharts({});
  * ```
+ *
+ * ### Query kubernetes charts by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.kubernetes.getCharts({
+ *     kind: "network",
+ *     arch: "amd64",
+ *     clusterType: "tke",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [GetTkeAppChartList](https://www.tencentcloud.com/document/api/457/69893)
  */
 export function getCharts(args?: GetChartsArgs, opts?: pulumi.InvokeOptions): Promise<GetChartsResult> {
     args = args || {};
@@ -83,6 +102,25 @@ export interface GetChartsResult {
  *
  * const example = tencentcloud.kubernetes.getCharts({});
  * ```
+ *
+ * ### Query kubernetes charts by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.kubernetes.getCharts({
+ *     kind: "network",
+ *     arch: "amd64",
+ *     clusterType: "tke",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [GetTkeAppChartList](https://www.tencentcloud.com/document/api/457/69893)
  */
 export function getChartsOutput(args?: GetChartsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetChartsResult> {
     args = args || {};

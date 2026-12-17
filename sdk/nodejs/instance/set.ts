@@ -12,6 +12,63 @@ import * as utilities from "../utilities";
  * > **NOTE:** This resource is designed to cater for the scenario of creating CVM in large batches.
  *
  * > **NOTE:** After run command `pulumi up`, must wait all cvms is ready, then run command `pulumi preview`, either it will cause state change.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const myFavoriteImage = tencentcloud.images.getInstance({
+ *     imageTypes: ["PUBLIC_IMAGE"],
+ *     osName: "Tencent Linux release 3.2 (Final)",
+ * });
+ * const myFavoriteInstanceTypes = tencentcloud.instance.getTypes({
+ *     filters: [{
+ *         name: "instance-family",
+ *         values: ["S3"],
+ *     }],
+ *     cpuCoreCount: 1,
+ *     memorySize: 1,
+ * });
+ * const myFavoriteZones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cvm",
+ * });
+ * // Create VPC resource
+ * const app = new tencentcloud.vpc.Instance("app", {
+ *     cidrBlock: "10.0.0.0/16",
+ *     name: "awesome_app_vpc",
+ * });
+ * const appInstance = new tencentcloud.subnet.Instance("app", {
+ *     vpcId: app.id,
+ *     availabilityZone: myFavoriteZones.then(myFavoriteZones => myFavoriteZones.zones?.[0]?.name),
+ *     name: "awesome_app_subnet",
+ *     cidrBlock: "10.0.1.0/24",
+ * });
+ * // Create 10 CVM instances to host awesome_app
+ * const myAwesomeApp = new tencentcloud.instance.Set("my_awesome_app", {
+ *     instanceCount: 10,
+ *     instanceName: "awesome_app",
+ *     availabilityZone: myFavoriteZones.then(myFavoriteZones => myFavoriteZones.zones?.[0]?.name),
+ *     imageId: myFavoriteImage.then(myFavoriteImage => myFavoriteImage.images?.[0]?.imageId),
+ *     instanceType: myFavoriteInstanceTypes.then(myFavoriteInstanceTypes => myFavoriteInstanceTypes.instanceTypes?.[0]?.instanceType),
+ *     systemDiskType: "CLOUD_PREMIUM",
+ *     systemDiskSize: 50,
+ *     hostname: "user",
+ *     projectId: 0,
+ *     vpcId: app.id,
+ *     subnetId: appInstance.id,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+ * * Update:
+ *   - [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+ *   - [TerminateInstances](https://www.tencentcloud.com/document/api/213/33234)
  */
 export class Set extends pulumi.CustomResource {
     /**

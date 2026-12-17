@@ -14,6 +14,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
     public sealed class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Account protection configuration.
+        /// </summary>
+        [Input("accountProtectionSettings")]
+        public Input<Inputs.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettingsArgs>? AccountProtectionSettings { get; set; }
+
+        /// <summary>
         /// Client authentication method ID.
         /// </summary>
         [Input("attesterId")]

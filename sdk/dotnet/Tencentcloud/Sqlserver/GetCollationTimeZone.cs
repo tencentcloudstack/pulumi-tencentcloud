@@ -12,12 +12,93 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 {
     public static class GetCollationTimeZone
     {
+        /// <summary>
+        /// Use this data source to query detailed information of sqlserver DatasourceCollationTimeZone
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var sqlserverCollationTimeZone = Tencentcloud.Sqlserver.GetCollationTimeZone.Invoke(new()
+        ///     {
+        ///         MachineType = "CLOUD_PREMIUM",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeCollationTimeZone](https://www.tencentcloud.com/document/api/238/72700)
+        /// </summary>
         public static Task<GetCollationTimeZoneResult> InvokeAsync(GetCollationTimeZoneArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetCollationTimeZoneResult>("tencentcloud:Sqlserver/getCollationTimeZone:getCollationTimeZone", args ?? new GetCollationTimeZoneArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of sqlserver DatasourceCollationTimeZone
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var sqlserverCollationTimeZone = Tencentcloud.Sqlserver.GetCollationTimeZone.Invoke(new()
+        ///     {
+        ///         MachineType = "CLOUD_PREMIUM",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeCollationTimeZone](https://www.tencentcloud.com/document/api/238/72700)
+        /// </summary>
         public static Output<GetCollationTimeZoneResult> Invoke(GetCollationTimeZoneInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetCollationTimeZoneResult>("tencentcloud:Sqlserver/getCollationTimeZone:getCollationTimeZone", args ?? new GetCollationTimeZoneInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of sqlserver DatasourceCollationTimeZone
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var sqlserverCollationTimeZone = Tencentcloud.Sqlserver.GetCollationTimeZone.Invoke(new()
+        ///     {
+        ///         MachineType = "CLOUD_PREMIUM",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeCollationTimeZone](https://www.tencentcloud.com/document/api/238/72700)
+        /// </summary>
         public static Output<GetCollationTimeZoneResult> Invoke(GetCollationTimeZoneInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetCollationTimeZoneResult>("tencentcloud:Sqlserver/getCollationTimeZone:getCollationTimeZone", args ?? new GetCollationTimeZoneInvokeArgs(), options.WithDefaults());
     }
@@ -25,12 +106,21 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 
     public sealed class GetCollationTimeZoneArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Purchase instance version number.
+        /// </summary>
         [Input("dbVersion")]
         public string? DbVersion { get; set; }
 
+        /// <summary>
+        /// The host type of the purchased instance, PM-physical machine, CLOUD_PREMIUM-cloud server high-performance cloud disk, CLOUD_SSD-cloud server SSD cloud disk, CLOUD_HSSD-cloud server enhanced SSD cloud disk, CLOUD_TSSD-cloud server ultra-fast SSD cloud disk, CLOUD_BSSD-cloud server general SSD cloud disk, CLOUD_BASIC-cloud server cloud hard disk, the default value is PM.
+        /// </summary>
         [Input("machineType")]
         public string? MachineType { get; set; }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -42,12 +132,21 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 
     public sealed class GetCollationTimeZoneInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Purchase instance version number.
+        /// </summary>
         [Input("dbVersion")]
         public Input<string>? DbVersion { get; set; }
 
+        /// <summary>
+        /// The host type of the purchased instance, PM-physical machine, CLOUD_PREMIUM-cloud server high-performance cloud disk, CLOUD_SSD-cloud server SSD cloud disk, CLOUD_HSSD-cloud server enhanced SSD cloud disk, CLOUD_TSSD-cloud server ultra-fast SSD cloud disk, CLOUD_BSSD-cloud server general SSD cloud disk, CLOUD_BASIC-cloud server cloud hard disk, the default value is PM.
+        /// </summary>
         [Input("machineType")]
         public Input<string>? MachineType { get; set; }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -61,6 +160,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
     [OutputType]
     public sealed class GetCollationTimeZoneResult
     {
+        /// <summary>
+        /// List of system character set collations.
+        /// </summary>
         public readonly ImmutableArray<string> Collations;
         public readonly string? DbVersion;
         /// <summary>
@@ -69,6 +171,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
         public readonly string Id;
         public readonly string? MachineType;
         public readonly string? ResultOutputFile;
+        /// <summary>
+        /// System time zone list.
+        /// </summary>
         public readonly ImmutableArray<string> TimeZones;
 
         [OutputConstructor]

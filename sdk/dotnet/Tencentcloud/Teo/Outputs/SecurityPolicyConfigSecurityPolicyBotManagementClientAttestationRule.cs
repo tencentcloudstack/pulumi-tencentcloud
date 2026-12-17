@@ -15,6 +15,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
     public sealed class SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRule
     {
         /// <summary>
+        /// Account protection configuration.
+        /// </summary>
+        public readonly Outputs.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings? AccountProtectionSettings;
+        /// <summary>
         /// Client authentication method ID.
         /// </summary>
         public readonly string? AttesterId;
@@ -49,6 +53,8 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
 
         [OutputConstructor]
         private SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRule(
+            Outputs.SecurityPolicyConfigSecurityPolicyBotManagementClientAttestationRuleAccountProtectionSettings? accountProtectionSettings,
+
             string? attesterId,
 
             string condition,
@@ -65,6 +71,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
 
             int? priority)
         {
+            AccountProtectionSettings = accountProtectionSettings;
             AttesterId = attesterId;
             Condition = condition;
             DeviceProfiles = deviceProfiles;

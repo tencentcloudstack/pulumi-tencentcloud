@@ -75,6 +75,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes.Outputs
         /// </summary>
         public readonly Outputs.NativeNodePoolNativeManagement? Management;
         /// <summary>
+        /// Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
+        /// </summary>
+        public readonly Outputs.NativeNodePoolNativeRegistry? Registry;
+        /// <summary>
         /// Desired number of nodes.
         /// </summary>
         public readonly int? Replicas;
@@ -131,6 +135,8 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes.Outputs
 
             Outputs.NativeNodePoolNativeManagement? management,
 
+            Outputs.NativeNodePoolNativeRegistry? registry,
+
             int? replicas,
 
             string? runtimeRootDir,
@@ -158,6 +164,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes.Outputs
             Lifecycle = lifecycle;
             MachineType = machineType;
             Management = management;
+            Registry = registry;
             Replicas = replicas;
             RuntimeRootDir = runtimeRootDir;
             Scaling = scaling;

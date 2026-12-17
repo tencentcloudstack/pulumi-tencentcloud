@@ -8,6 +8,27 @@ import * as utilities from "../utilities";
 
 /**
  * Use this data source to query detailed information of tsf applicationConfig
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const applicationConfig = tencentcloud.tsf.getApplicationConfig({
+ *     applicationId: "app-123456",
+ *     configId: "config-123456",
+ *     configIdLists: ["config-123456"],
+ *     configName: "test-config",
+ *     configVersion: "1.0",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeConfigs](https://www.tencentcloud.com/search/?wd=DescribeConfigs&type=document&lang=en)
  */
 export function getApplicationConfig(args?: GetApplicationConfigArgs, opts?: pulumi.InvokeOptions): Promise<GetApplicationConfigResult> {
     args = args || {};
@@ -85,6 +106,27 @@ export interface GetApplicationConfigResult {
 }
 /**
  * Use this data source to query detailed information of tsf applicationConfig
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const applicationConfig = tencentcloud.tsf.getApplicationConfig({
+ *     applicationId: "app-123456",
+ *     configId: "config-123456",
+ *     configIdLists: ["config-123456"],
+ *     configName: "test-config",
+ *     configVersion: "1.0",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeConfigs](https://www.tencentcloud.com/search/?wd=DescribeConfigs&type=document&lang=en)
  */
 export function getApplicationConfigOutput(args?: GetApplicationConfigOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetApplicationConfigResult> {
     args = args || {};

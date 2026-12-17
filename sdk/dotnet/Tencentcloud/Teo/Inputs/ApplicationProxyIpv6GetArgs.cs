@@ -14,7 +14,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
     public sealed class ApplicationProxyIpv6GetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// - `On`: Enable.- `Off`: Disable.
+        /// `On`: Enable.- `Off`: Disable.
         /// </summary>
         [Input("switch", required: true)]
         public Input<string> Switch { get; set; } = null!;

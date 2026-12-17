@@ -101,7 +101,23 @@ def get_api_apps(api_app_id: Optional[_builtins.str] = None,
                  result_output_file: Optional[_builtins.str] = None,
                  opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetApiAppsResult:
     """
-    Use this data source to query list information of api_gateway api_app
+    Use this data source to query list information of api gateway api app
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.apigateway.get_api_apps(api_app_id="app-rj8t6zx3",
+        api_app_name="app_test")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeApiAppsStatus](https://www.tencentcloud.com/search/?wd=DescribeApiAppsStatus&type=document&lang=en)
 
 
     :param _builtins.str api_app_id: Api app ID.
@@ -126,7 +142,23 @@ def get_api_apps_output(api_app_id: pulumi.Input[Optional[Optional[_builtins.str
                         result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApiAppsResult]:
     """
-    Use this data source to query list information of api_gateway api_app
+    Use this data source to query list information of api gateway api app
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.apigateway.get_api_apps(api_app_id="app-rj8t6zx3",
+        api_app_name="app_test")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeApiAppsStatus](https://www.tencentcloud.com/search/?wd=DescribeApiAppsStatus&type=document&lang=en)
 
 
     :param _builtins.str api_app_id: Api app ID.

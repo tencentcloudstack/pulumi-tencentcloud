@@ -10,6 +10,38 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cvm
 {
+    /// <summary>
+    /// Provides a resource to create a cvm RenewHost
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var renewHost = new Tencentcloud.Cvm.RenewHost("renew_host", new()
+    ///     {
+    ///         HostId = "xxxxxx",
+    ///         HostChargePrepaid = new Tencentcloud.Cvm.Inputs.RenewHostHostChargePrepaidArgs
+    ///         {
+    ///             Period = 1,
+    ///             RenewFlag = "NOTIFY_AND_MANUAL_RENEW",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [RenewHosts](https://www.tencentcloud.com/search/?wd=RenewHosts&amp;type=document&amp;lang=en)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Cvm/renewHost:RenewHost")]
     public partial class RenewHost : global::Pulumi.CustomResource
     {

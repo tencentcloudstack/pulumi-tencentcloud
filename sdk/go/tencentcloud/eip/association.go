@@ -18,6 +18,188 @@ import (
 //
 // ## Example Usage
 //
+// ### Bind elastic public IP By Instance ID
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eip"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cvm",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			image, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+//				ImageTypes: []string{
+//					"PUBLIC_IMAGE",
+//				},
+//				ImageNameRegex: pulumi.StringRef("Final"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+//				Filters: []instance.GetTypesFilter{
+//					{
+//						Name: "zone",
+//						Values: pulumi.StringArray{
+//							zones.Zones[0].Name,
+//						},
+//					},
+//					{
+//						Name: "instance-family",
+//						Values: []string{
+//							"S5",
+//						},
+//					},
+//				},
+//				CpuCoreCount:   pulumi.IntRef(2),
+//				ExcludeSoldOut: pulumi.BoolRef(true),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("example-vpc"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("example-vpc"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			eip2, err := eip.NewInstance(ctx, "eip", &eip.InstanceArgs{
+//				Name:               pulumi.String("example-eip"),
+//				InternetChargeType: pulumi.String("TRAFFIC_POSTPAID_BY_HOUR"),
+//				Type:               pulumi.String("EIP"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+//				InstanceName:           pulumi.String("example-cvm"),
+//				AvailabilityZone:       pulumi.String(zones.Zones[0].Name),
+//				ImageId:                pulumi.String(image.Images[0].ImageId),
+//				InstanceType:           pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+//				SystemDiskType:         pulumi.String("CLOUD_PREMIUM"),
+//				DisableSecurityService: pulumi.Bool(true),
+//				DisableMonitorService:  pulumi.Bool(true),
+//				VpcId:                  vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               subnet2.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = eip.NewAssociation(ctx, "example", &eip.AssociationArgs{
+//				EipId:      eip2.ID().ToIDOutput().ToStringOutput(),
+//				InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Bind elastic public IP By elastic network card
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eip"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eni"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cvm",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("example-vpc"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("example-vpc"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			eni2, err := eni.NewInstance(ctx, "eni", &eni.InstanceArgs{
+//				Name:        pulumi.String("example-eni"),
+//				VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:    subnet2.ID().ToIDOutput().ToStringOutput(),
+//				Description: pulumi.String("eni desc"),
+//				Ipv4Count:   pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			eip2, err := eip.NewInstance(ctx, "eip", &eip.InstanceArgs{
+//				Name:               pulumi.String("example-eip"),
+//				InternetChargeType: pulumi.String("TRAFFIC_POSTPAID_BY_HOUR"),
+//				Type:               pulumi.String("EIP"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = eip.NewAssociation(ctx, "example", &eip.AssociationArgs{
+//				EipId:              eip2.ID().ToIDOutput().ToStringOutput(),
+//				NetworkInterfaceId: eni2.ID().ToIDOutput().ToStringOutput(),
+//				PrivateIp: eni2.Ipv4Infos.ApplyT(func(ipv4Infos []eni.InstanceIpv4Info) (*string, error) {
+//					return ipv4Infos[0].Ip, nil
+//				}).(pulumi.StringPtrOutput),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### Bind elastic public IP By WAF(SaaS)
 //
 // ```go

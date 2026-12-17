@@ -110,6 +110,44 @@ class PacketFilterConfig(pulumi.CustomResource):
         """
         Provides a resource to create a antiddos packet filter config
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        packet_filter_config = tencentcloud.antiddos.PacketFilterConfig("packet_filter_config",
+            instance_id="bgp-00000ry7",
+            packet_filter_config={
+                "action": "drop",
+                "depth": 1,
+                "dport_start": 80,
+                "dport_end": 80,
+                "is_not": 0,
+                "match_begin": "begin_l5",
+                "match_type": "pcre",
+                "offset": 1,
+                "pktlen_min": 1400,
+                "pktlen_max": 1400,
+                "protocol": "all",
+                "sport_start": 8080,
+                "sport_end": 8080,
+                "str": "a",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreatePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61378)
+          - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+        * Read: [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+        * Delete:
+          - [DeletePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61370)
+          - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+
         ## Import
 
         antiddos packet_filter_config can be imported using the id, e.g.
@@ -132,6 +170,44 @@ class PacketFilterConfig(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a antiddos packet filter config
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        packet_filter_config = tencentcloud.antiddos.PacketFilterConfig("packet_filter_config",
+            instance_id="bgp-00000ry7",
+            packet_filter_config={
+                "action": "drop",
+                "depth": 1,
+                "dport_start": 80,
+                "dport_end": 80,
+                "is_not": 0,
+                "match_begin": "begin_l5",
+                "match_type": "pcre",
+                "offset": 1,
+                "pktlen_min": 1400,
+                "pktlen_max": 1400,
+                "protocol": "all",
+                "sport_start": 8080,
+                "sport_end": 8080,
+                "str": "a",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreatePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61378)
+          - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+        * Read: [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+        * Delete:
+          - [DeletePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61370)
+          - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
 
         ## Import
 

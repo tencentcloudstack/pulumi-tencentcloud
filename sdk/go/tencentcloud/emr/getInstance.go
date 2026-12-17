@@ -33,7 +33,11 @@ import (
 //				DisplayStrategy: "clusterList",
 //				InstanceIds: []string{
 //					"emr-rnzqrleq",
+//					"emr-3dn6ylu0",
 //				},
+//				ProjectId:  pulumi.IntRef(-1),
+//				OrderField: pulumi.StringRef("addTime"),
+//				Asc:        pulumi.IntRef(0),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -61,11 +65,15 @@ func GetInstance(ctx *pulumi.Context, args *GetInstanceArgs, opts ...pulumi.Invo
 
 // A collection of arguments for invoking getInstance.
 type GetInstanceArgs struct {
-	// Display strategy(e.g.:clusterList, monitorManage).
+	// Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.
+	Asc *int `pulumi:"asc"`
+	// Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).
 	DisplayStrategy string `pulumi:"displayStrategy"`
-	// fetch all instances with same prefix(e.g.:emr-xxxxxx).
+	// Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.
 	InstanceIds []string `pulumi:"instanceIds"`
-	// Fetch all instances which owner same project. Default 0 meaning use default project id.
+	// Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).
+	OrderField *string `pulumi:"orderField"`
+	// Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
 	ProjectId *int `pulumi:"projectId"`
 	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
@@ -73,13 +81,15 @@ type GetInstanceArgs struct {
 
 // A collection of values returned by getInstance.
 type GetInstanceResult struct {
+	Asc *int `pulumi:"asc"`
 	// A list of clusters will be exported and its every element contains the following attributes:
 	Clusters        []GetInstanceCluster `pulumi:"clusters"`
 	DisplayStrategy string               `pulumi:"displayStrategy"`
 	// The provider-assigned unique ID for this managed resource.
 	Id          string   `pulumi:"id"`
 	InstanceIds []string `pulumi:"instanceIds"`
-	// Project id of instance.
+	OrderField  *string  `pulumi:"orderField"`
+	// Project ID of instance.
 	ProjectId        *int    `pulumi:"projectId"`
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
@@ -91,11 +101,15 @@ func GetInstanceOutput(ctx *pulumi.Context, args GetInstanceOutputArgs, opts ...
 
 // A collection of arguments for invoking getInstance.
 type GetInstanceOutputArgs struct {
-	// Display strategy(e.g.:clusterList, monitorManage).
+	// Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.
+	Asc pulumi.IntPtrInput `pulumi:"asc"`
+	// Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).
 	DisplayStrategy pulumi.StringInput `pulumi:"displayStrategy"`
-	// fetch all instances with same prefix(e.g.:emr-xxxxxx).
+	// Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.
 	InstanceIds pulumi.StringArrayInput `pulumi:"instanceIds"`
-	// Fetch all instances which owner same project. Default 0 meaning use default project id.
+	// Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).
+	OrderField pulumi.StringPtrInput `pulumi:"orderField"`
+	// Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
 	ProjectId pulumi.IntPtrInput `pulumi:"projectId"`
 	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
@@ -120,6 +134,10 @@ func (o GetInstanceResultOutput) ToGetInstanceResultOutputWithContext(ctx contex
 	return o
 }
 
+func (o GetInstanceResultOutput) Asc() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetInstanceResult) *int { return v.Asc }).(pulumi.IntPtrOutput)
+}
+
 // A list of clusters will be exported and its every element contains the following attributes:
 func (o GetInstanceResultOutput) Clusters() GetInstanceClusterArrayOutput {
 	return o.ApplyT(func(v GetInstanceResult) []GetInstanceCluster { return v.Clusters }).(GetInstanceClusterArrayOutput)
@@ -138,7 +156,11 @@ func (o GetInstanceResultOutput) InstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceResult) []string { return v.InstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// Project id of instance.
+func (o GetInstanceResultOutput) OrderField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetInstanceResult) *string { return v.OrderField }).(pulumi.StringPtrOutput)
+}
+
+// Project ID of instance.
 func (o GetInstanceResultOutput) ProjectId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetInstanceResult) *int { return v.ProjectId }).(pulumi.IntPtrOutput)
 }

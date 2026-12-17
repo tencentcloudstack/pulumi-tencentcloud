@@ -13,6 +13,2278 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type SandboxInstanceComputerConfiguration struct {
+	// Built-in OSWorld configuration.
+	OsWorldConfiguration *SandboxInstanceComputerConfigurationOsWorldConfiguration `pulumi:"osWorldConfiguration"`
+	// WAA sandbox configuration.
+	WaaConfiguration *SandboxInstanceComputerConfigurationWaaConfiguration `pulumi:"waaConfiguration"`
+}
+
+// SandboxInstanceComputerConfigurationInput is an input type that accepts SandboxInstanceComputerConfigurationArgs and SandboxInstanceComputerConfigurationOutput values.
+// You can construct a concrete instance of `SandboxInstanceComputerConfigurationInput` via:
+//
+//	SandboxInstanceComputerConfigurationArgs{...}
+type SandboxInstanceComputerConfigurationInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceComputerConfigurationOutput() SandboxInstanceComputerConfigurationOutput
+	ToSandboxInstanceComputerConfigurationOutputWithContext(context.Context) SandboxInstanceComputerConfigurationOutput
+}
+
+type SandboxInstanceComputerConfigurationArgs struct {
+	// Built-in OSWorld configuration.
+	OsWorldConfiguration SandboxInstanceComputerConfigurationOsWorldConfigurationPtrInput `pulumi:"osWorldConfiguration"`
+	// WAA sandbox configuration.
+	WaaConfiguration SandboxInstanceComputerConfigurationWaaConfigurationPtrInput `pulumi:"waaConfiguration"`
+}
+
+func (SandboxInstanceComputerConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceComputerConfiguration)(nil)).Elem()
+}
+
+func (i SandboxInstanceComputerConfigurationArgs) ToSandboxInstanceComputerConfigurationOutput() SandboxInstanceComputerConfigurationOutput {
+	return i.ToSandboxInstanceComputerConfigurationOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceComputerConfigurationArgs) ToSandboxInstanceComputerConfigurationOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceComputerConfigurationOutput)
+}
+
+func (i SandboxInstanceComputerConfigurationArgs) ToSandboxInstanceComputerConfigurationPtrOutput() SandboxInstanceComputerConfigurationPtrOutput {
+	return i.ToSandboxInstanceComputerConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceComputerConfigurationArgs) ToSandboxInstanceComputerConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceComputerConfigurationOutput).ToSandboxInstanceComputerConfigurationPtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceComputerConfigurationPtrInput is an input type that accepts SandboxInstanceComputerConfigurationArgs, SandboxInstanceComputerConfigurationPtr and SandboxInstanceComputerConfigurationPtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceComputerConfigurationPtrInput` via:
+//
+//	        SandboxInstanceComputerConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceComputerConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceComputerConfigurationPtrOutput() SandboxInstanceComputerConfigurationPtrOutput
+	ToSandboxInstanceComputerConfigurationPtrOutputWithContext(context.Context) SandboxInstanceComputerConfigurationPtrOutput
+}
+
+type sandboxInstanceComputerConfigurationPtrType SandboxInstanceComputerConfigurationArgs
+
+func SandboxInstanceComputerConfigurationPtr(v *SandboxInstanceComputerConfigurationArgs) SandboxInstanceComputerConfigurationPtrInput {
+	return (*sandboxInstanceComputerConfigurationPtrType)(v)
+}
+
+func (*sandboxInstanceComputerConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceComputerConfiguration)(nil)).Elem()
+}
+
+func (i *sandboxInstanceComputerConfigurationPtrType) ToSandboxInstanceComputerConfigurationPtrOutput() SandboxInstanceComputerConfigurationPtrOutput {
+	return i.ToSandboxInstanceComputerConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceComputerConfigurationPtrType) ToSandboxInstanceComputerConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceComputerConfigurationPtrOutput)
+}
+
+type SandboxInstanceComputerConfigurationOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceComputerConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceComputerConfiguration)(nil)).Elem()
+}
+
+func (o SandboxInstanceComputerConfigurationOutput) ToSandboxInstanceComputerConfigurationOutput() SandboxInstanceComputerConfigurationOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationOutput) ToSandboxInstanceComputerConfigurationOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationOutput) ToSandboxInstanceComputerConfigurationPtrOutput() SandboxInstanceComputerConfigurationPtrOutput {
+	return o.ToSandboxInstanceComputerConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceComputerConfigurationOutput) ToSandboxInstanceComputerConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceComputerConfiguration) *SandboxInstanceComputerConfiguration {
+		return &v
+	}).(SandboxInstanceComputerConfigurationPtrOutput)
+}
+
+// Built-in OSWorld configuration.
+func (o SandboxInstanceComputerConfigurationOutput) OsWorldConfiguration() SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceComputerConfiguration) *SandboxInstanceComputerConfigurationOsWorldConfiguration {
+		return v.OsWorldConfiguration
+	}).(SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput)
+}
+
+// WAA sandbox configuration.
+func (o SandboxInstanceComputerConfigurationOutput) WaaConfiguration() SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceComputerConfiguration) *SandboxInstanceComputerConfigurationWaaConfiguration {
+		return v.WaaConfiguration
+	}).(SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput)
+}
+
+type SandboxInstanceComputerConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceComputerConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceComputerConfiguration)(nil)).Elem()
+}
+
+func (o SandboxInstanceComputerConfigurationPtrOutput) ToSandboxInstanceComputerConfigurationPtrOutput() SandboxInstanceComputerConfigurationPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationPtrOutput) ToSandboxInstanceComputerConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationPtrOutput) Elem() SandboxInstanceComputerConfigurationOutput {
+	return o.ApplyT(func(v *SandboxInstanceComputerConfiguration) SandboxInstanceComputerConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceComputerConfiguration
+		return ret
+	}).(SandboxInstanceComputerConfigurationOutput)
+}
+
+// Built-in OSWorld configuration.
+func (o SandboxInstanceComputerConfigurationPtrOutput) OsWorldConfiguration() SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceComputerConfiguration) *SandboxInstanceComputerConfigurationOsWorldConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.OsWorldConfiguration
+	}).(SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput)
+}
+
+// WAA sandbox configuration.
+func (o SandboxInstanceComputerConfigurationPtrOutput) WaaConfiguration() SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceComputerConfiguration) *SandboxInstanceComputerConfigurationWaaConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.WaaConfiguration
+	}).(SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput)
+}
+
+type SandboxInstanceComputerConfigurationOsWorldConfiguration struct {
+	// Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+	Version *string `pulumi:"version"`
+}
+
+// SandboxInstanceComputerConfigurationOsWorldConfigurationInput is an input type that accepts SandboxInstanceComputerConfigurationOsWorldConfigurationArgs and SandboxInstanceComputerConfigurationOsWorldConfigurationOutput values.
+// You can construct a concrete instance of `SandboxInstanceComputerConfigurationOsWorldConfigurationInput` via:
+//
+//	SandboxInstanceComputerConfigurationOsWorldConfigurationArgs{...}
+type SandboxInstanceComputerConfigurationOsWorldConfigurationInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceComputerConfigurationOsWorldConfigurationOutput() SandboxInstanceComputerConfigurationOsWorldConfigurationOutput
+	ToSandboxInstanceComputerConfigurationOsWorldConfigurationOutputWithContext(context.Context) SandboxInstanceComputerConfigurationOsWorldConfigurationOutput
+}
+
+type SandboxInstanceComputerConfigurationOsWorldConfigurationArgs struct {
+	// Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (SandboxInstanceComputerConfigurationOsWorldConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceComputerConfigurationOsWorldConfiguration)(nil)).Elem()
+}
+
+func (i SandboxInstanceComputerConfigurationOsWorldConfigurationArgs) ToSandboxInstanceComputerConfigurationOsWorldConfigurationOutput() SandboxInstanceComputerConfigurationOsWorldConfigurationOutput {
+	return i.ToSandboxInstanceComputerConfigurationOsWorldConfigurationOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceComputerConfigurationOsWorldConfigurationArgs) ToSandboxInstanceComputerConfigurationOsWorldConfigurationOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationOsWorldConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceComputerConfigurationOsWorldConfigurationOutput)
+}
+
+func (i SandboxInstanceComputerConfigurationOsWorldConfigurationArgs) ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput() SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return i.ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceComputerConfigurationOsWorldConfigurationArgs) ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceComputerConfigurationOsWorldConfigurationOutput).ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceComputerConfigurationOsWorldConfigurationPtrInput is an input type that accepts SandboxInstanceComputerConfigurationOsWorldConfigurationArgs, SandboxInstanceComputerConfigurationOsWorldConfigurationPtr and SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceComputerConfigurationOsWorldConfigurationPtrInput` via:
+//
+//	        SandboxInstanceComputerConfigurationOsWorldConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceComputerConfigurationOsWorldConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput() SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput
+	ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutputWithContext(context.Context) SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput
+}
+
+type sandboxInstanceComputerConfigurationOsWorldConfigurationPtrType SandboxInstanceComputerConfigurationOsWorldConfigurationArgs
+
+func SandboxInstanceComputerConfigurationOsWorldConfigurationPtr(v *SandboxInstanceComputerConfigurationOsWorldConfigurationArgs) SandboxInstanceComputerConfigurationOsWorldConfigurationPtrInput {
+	return (*sandboxInstanceComputerConfigurationOsWorldConfigurationPtrType)(v)
+}
+
+func (*sandboxInstanceComputerConfigurationOsWorldConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceComputerConfigurationOsWorldConfiguration)(nil)).Elem()
+}
+
+func (i *sandboxInstanceComputerConfigurationOsWorldConfigurationPtrType) ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput() SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return i.ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceComputerConfigurationOsWorldConfigurationPtrType) ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput)
+}
+
+type SandboxInstanceComputerConfigurationOsWorldConfigurationOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceComputerConfigurationOsWorldConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceComputerConfigurationOsWorldConfiguration)(nil)).Elem()
+}
+
+func (o SandboxInstanceComputerConfigurationOsWorldConfigurationOutput) ToSandboxInstanceComputerConfigurationOsWorldConfigurationOutput() SandboxInstanceComputerConfigurationOsWorldConfigurationOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationOsWorldConfigurationOutput) ToSandboxInstanceComputerConfigurationOsWorldConfigurationOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationOsWorldConfigurationOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationOsWorldConfigurationOutput) ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput() SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return o.ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceComputerConfigurationOsWorldConfigurationOutput) ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceComputerConfigurationOsWorldConfiguration) *SandboxInstanceComputerConfigurationOsWorldConfiguration {
+		return &v
+	}).(SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput)
+}
+
+// Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+func (o SandboxInstanceComputerConfigurationOsWorldConfigurationOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceComputerConfigurationOsWorldConfiguration) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceComputerConfigurationOsWorldConfiguration)(nil)).Elem()
+}
+
+func (o SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput) ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput() SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput) ToSandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput) Elem() SandboxInstanceComputerConfigurationOsWorldConfigurationOutput {
+	return o.ApplyT(func(v *SandboxInstanceComputerConfigurationOsWorldConfiguration) SandboxInstanceComputerConfigurationOsWorldConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceComputerConfigurationOsWorldConfiguration
+		return ret
+	}).(SandboxInstanceComputerConfigurationOsWorldConfigurationOutput)
+}
+
+// Built-in OSWorld version. Valid values: `osworld1`, `osworld2`. Default value: `osworld1`.
+func (o SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceComputerConfigurationOsWorldConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Version
+	}).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceComputerConfigurationWaaConfiguration struct {
+	// Custom WAA image id.
+	ImageId *string `pulumi:"imageId"`
+}
+
+// SandboxInstanceComputerConfigurationWaaConfigurationInput is an input type that accepts SandboxInstanceComputerConfigurationWaaConfigurationArgs and SandboxInstanceComputerConfigurationWaaConfigurationOutput values.
+// You can construct a concrete instance of `SandboxInstanceComputerConfigurationWaaConfigurationInput` via:
+//
+//	SandboxInstanceComputerConfigurationWaaConfigurationArgs{...}
+type SandboxInstanceComputerConfigurationWaaConfigurationInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceComputerConfigurationWaaConfigurationOutput() SandboxInstanceComputerConfigurationWaaConfigurationOutput
+	ToSandboxInstanceComputerConfigurationWaaConfigurationOutputWithContext(context.Context) SandboxInstanceComputerConfigurationWaaConfigurationOutput
+}
+
+type SandboxInstanceComputerConfigurationWaaConfigurationArgs struct {
+	// Custom WAA image id.
+	ImageId pulumi.StringPtrInput `pulumi:"imageId"`
+}
+
+func (SandboxInstanceComputerConfigurationWaaConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceComputerConfigurationWaaConfiguration)(nil)).Elem()
+}
+
+func (i SandboxInstanceComputerConfigurationWaaConfigurationArgs) ToSandboxInstanceComputerConfigurationWaaConfigurationOutput() SandboxInstanceComputerConfigurationWaaConfigurationOutput {
+	return i.ToSandboxInstanceComputerConfigurationWaaConfigurationOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceComputerConfigurationWaaConfigurationArgs) ToSandboxInstanceComputerConfigurationWaaConfigurationOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationWaaConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceComputerConfigurationWaaConfigurationOutput)
+}
+
+func (i SandboxInstanceComputerConfigurationWaaConfigurationArgs) ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutput() SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return i.ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceComputerConfigurationWaaConfigurationArgs) ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceComputerConfigurationWaaConfigurationOutput).ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceComputerConfigurationWaaConfigurationPtrInput is an input type that accepts SandboxInstanceComputerConfigurationWaaConfigurationArgs, SandboxInstanceComputerConfigurationWaaConfigurationPtr and SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceComputerConfigurationWaaConfigurationPtrInput` via:
+//
+//	        SandboxInstanceComputerConfigurationWaaConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceComputerConfigurationWaaConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutput() SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput
+	ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutputWithContext(context.Context) SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput
+}
+
+type sandboxInstanceComputerConfigurationWaaConfigurationPtrType SandboxInstanceComputerConfigurationWaaConfigurationArgs
+
+func SandboxInstanceComputerConfigurationWaaConfigurationPtr(v *SandboxInstanceComputerConfigurationWaaConfigurationArgs) SandboxInstanceComputerConfigurationWaaConfigurationPtrInput {
+	return (*sandboxInstanceComputerConfigurationWaaConfigurationPtrType)(v)
+}
+
+func (*sandboxInstanceComputerConfigurationWaaConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceComputerConfigurationWaaConfiguration)(nil)).Elem()
+}
+
+func (i *sandboxInstanceComputerConfigurationWaaConfigurationPtrType) ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutput() SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return i.ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceComputerConfigurationWaaConfigurationPtrType) ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput)
+}
+
+type SandboxInstanceComputerConfigurationWaaConfigurationOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceComputerConfigurationWaaConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceComputerConfigurationWaaConfiguration)(nil)).Elem()
+}
+
+func (o SandboxInstanceComputerConfigurationWaaConfigurationOutput) ToSandboxInstanceComputerConfigurationWaaConfigurationOutput() SandboxInstanceComputerConfigurationWaaConfigurationOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationWaaConfigurationOutput) ToSandboxInstanceComputerConfigurationWaaConfigurationOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationWaaConfigurationOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationWaaConfigurationOutput) ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutput() SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return o.ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceComputerConfigurationWaaConfigurationOutput) ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceComputerConfigurationWaaConfiguration) *SandboxInstanceComputerConfigurationWaaConfiguration {
+		return &v
+	}).(SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput)
+}
+
+// Custom WAA image id.
+func (o SandboxInstanceComputerConfigurationWaaConfigurationOutput) ImageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceComputerConfigurationWaaConfiguration) *string { return v.ImageId }).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceComputerConfigurationWaaConfiguration)(nil)).Elem()
+}
+
+func (o SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput) ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutput() SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput) ToSandboxInstanceComputerConfigurationWaaConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput) Elem() SandboxInstanceComputerConfigurationWaaConfigurationOutput {
+	return o.ApplyT(func(v *SandboxInstanceComputerConfigurationWaaConfiguration) SandboxInstanceComputerConfigurationWaaConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceComputerConfigurationWaaConfiguration
+		return ret
+	}).(SandboxInstanceComputerConfigurationWaaConfigurationOutput)
+}
+
+// Custom WAA image id.
+func (o SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput) ImageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceComputerConfigurationWaaConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ImageId
+	}).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceCustomConfiguration struct {
+	// Startup arguments. The order is preserved.
+	Args []string `pulumi:"args"`
+	// Startup command.
+	Commands []string `pulumi:"commands"`
+	// Sandbox DNS configuration.
+	DnsConfig *SandboxInstanceCustomConfigurationDnsConfig `pulumi:"dnsConfig"`
+	// Environment variables.
+	Envs []SandboxInstanceCustomConfigurationEnv `pulumi:"envs"`
+	// Image address.
+	Image *string `pulumi:"image"`
+	// Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+	ImageRegistryType *string `pulumi:"imageRegistryType"`
+	// Port configuration.
+	Ports []SandboxInstanceCustomConfigurationPort `pulumi:"ports"`
+	// Probe configuration.
+	Probe *SandboxInstanceCustomConfigurationProbe `pulumi:"probe"`
+	// Resource configuration.
+	Resources *SandboxInstanceCustomConfigurationResources `pulumi:"resources"`
+	// Sandbox security context.
+	SecurityContext *SandboxInstanceCustomConfigurationSecurityContext `pulumi:"securityContext"`
+}
+
+// SandboxInstanceCustomConfigurationInput is an input type that accepts SandboxInstanceCustomConfigurationArgs and SandboxInstanceCustomConfigurationOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationInput` via:
+//
+//	SandboxInstanceCustomConfigurationArgs{...}
+type SandboxInstanceCustomConfigurationInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationOutput() SandboxInstanceCustomConfigurationOutput
+	ToSandboxInstanceCustomConfigurationOutputWithContext(context.Context) SandboxInstanceCustomConfigurationOutput
+}
+
+type SandboxInstanceCustomConfigurationArgs struct {
+	// Startup arguments. The order is preserved.
+	Args pulumi.StringArrayInput `pulumi:"args"`
+	// Startup command.
+	Commands pulumi.StringArrayInput `pulumi:"commands"`
+	// Sandbox DNS configuration.
+	DnsConfig SandboxInstanceCustomConfigurationDnsConfigPtrInput `pulumi:"dnsConfig"`
+	// Environment variables.
+	Envs SandboxInstanceCustomConfigurationEnvArrayInput `pulumi:"envs"`
+	// Image address.
+	Image pulumi.StringPtrInput `pulumi:"image"`
+	// Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+	ImageRegistryType pulumi.StringPtrInput `pulumi:"imageRegistryType"`
+	// Port configuration.
+	Ports SandboxInstanceCustomConfigurationPortArrayInput `pulumi:"ports"`
+	// Probe configuration.
+	Probe SandboxInstanceCustomConfigurationProbePtrInput `pulumi:"probe"`
+	// Resource configuration.
+	Resources SandboxInstanceCustomConfigurationResourcesPtrInput `pulumi:"resources"`
+	// Sandbox security context.
+	SecurityContext SandboxInstanceCustomConfigurationSecurityContextPtrInput `pulumi:"securityContext"`
+}
+
+func (SandboxInstanceCustomConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfiguration)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationArgs) ToSandboxInstanceCustomConfigurationOutput() SandboxInstanceCustomConfigurationOutput {
+	return i.ToSandboxInstanceCustomConfigurationOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationArgs) ToSandboxInstanceCustomConfigurationOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationOutput)
+}
+
+func (i SandboxInstanceCustomConfigurationArgs) ToSandboxInstanceCustomConfigurationPtrOutput() SandboxInstanceCustomConfigurationPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationArgs) ToSandboxInstanceCustomConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationOutput).ToSandboxInstanceCustomConfigurationPtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceCustomConfigurationPtrInput is an input type that accepts SandboxInstanceCustomConfigurationArgs, SandboxInstanceCustomConfigurationPtr and SandboxInstanceCustomConfigurationPtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationPtrInput` via:
+//
+//	        SandboxInstanceCustomConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceCustomConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationPtrOutput() SandboxInstanceCustomConfigurationPtrOutput
+	ToSandboxInstanceCustomConfigurationPtrOutputWithContext(context.Context) SandboxInstanceCustomConfigurationPtrOutput
+}
+
+type sandboxInstanceCustomConfigurationPtrType SandboxInstanceCustomConfigurationArgs
+
+func SandboxInstanceCustomConfigurationPtr(v *SandboxInstanceCustomConfigurationArgs) SandboxInstanceCustomConfigurationPtrInput {
+	return (*sandboxInstanceCustomConfigurationPtrType)(v)
+}
+
+func (*sandboxInstanceCustomConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfiguration)(nil)).Elem()
+}
+
+func (i *sandboxInstanceCustomConfigurationPtrType) ToSandboxInstanceCustomConfigurationPtrOutput() SandboxInstanceCustomConfigurationPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceCustomConfigurationPtrType) ToSandboxInstanceCustomConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfiguration)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationOutput) ToSandboxInstanceCustomConfigurationOutput() SandboxInstanceCustomConfigurationOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationOutput) ToSandboxInstanceCustomConfigurationOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationOutput) ToSandboxInstanceCustomConfigurationPtrOutput() SandboxInstanceCustomConfigurationPtrOutput {
+	return o.ToSandboxInstanceCustomConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceCustomConfigurationOutput) ToSandboxInstanceCustomConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceCustomConfiguration) *SandboxInstanceCustomConfiguration {
+		return &v
+	}).(SandboxInstanceCustomConfigurationPtrOutput)
+}
+
+// Startup arguments. The order is preserved.
+func (o SandboxInstanceCustomConfigurationOutput) Args() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) []string { return v.Args }).(pulumi.StringArrayOutput)
+}
+
+// Startup command.
+func (o SandboxInstanceCustomConfigurationOutput) Commands() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) []string { return v.Commands }).(pulumi.StringArrayOutput)
+}
+
+// Sandbox DNS configuration.
+func (o SandboxInstanceCustomConfigurationOutput) DnsConfig() SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) *SandboxInstanceCustomConfigurationDnsConfig {
+		return v.DnsConfig
+	}).(SandboxInstanceCustomConfigurationDnsConfigPtrOutput)
+}
+
+// Environment variables.
+func (o SandboxInstanceCustomConfigurationOutput) Envs() SandboxInstanceCustomConfigurationEnvArrayOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) []SandboxInstanceCustomConfigurationEnv { return v.Envs }).(SandboxInstanceCustomConfigurationEnvArrayOutput)
+}
+
+// Image address.
+func (o SandboxInstanceCustomConfigurationOutput) Image() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) *string { return v.Image }).(pulumi.StringPtrOutput)
+}
+
+// Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+func (o SandboxInstanceCustomConfigurationOutput) ImageRegistryType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) *string { return v.ImageRegistryType }).(pulumi.StringPtrOutput)
+}
+
+// Port configuration.
+func (o SandboxInstanceCustomConfigurationOutput) Ports() SandboxInstanceCustomConfigurationPortArrayOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) []SandboxInstanceCustomConfigurationPort { return v.Ports }).(SandboxInstanceCustomConfigurationPortArrayOutput)
+}
+
+// Probe configuration.
+func (o SandboxInstanceCustomConfigurationOutput) Probe() SandboxInstanceCustomConfigurationProbePtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) *SandboxInstanceCustomConfigurationProbe { return v.Probe }).(SandboxInstanceCustomConfigurationProbePtrOutput)
+}
+
+// Resource configuration.
+func (o SandboxInstanceCustomConfigurationOutput) Resources() SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) *SandboxInstanceCustomConfigurationResources {
+		return v.Resources
+	}).(SandboxInstanceCustomConfigurationResourcesPtrOutput)
+}
+
+// Sandbox security context.
+func (o SandboxInstanceCustomConfigurationOutput) SecurityContext() SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfiguration) *SandboxInstanceCustomConfigurationSecurityContext {
+		return v.SecurityContext
+	}).(SandboxInstanceCustomConfigurationSecurityContextPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfiguration)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationPtrOutput) ToSandboxInstanceCustomConfigurationPtrOutput() SandboxInstanceCustomConfigurationPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationPtrOutput) ToSandboxInstanceCustomConfigurationPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationPtrOutput) Elem() SandboxInstanceCustomConfigurationOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) SandboxInstanceCustomConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceCustomConfiguration
+		return ret
+	}).(SandboxInstanceCustomConfigurationOutput)
+}
+
+// Startup arguments. The order is preserved.
+func (o SandboxInstanceCustomConfigurationPtrOutput) Args() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Args
+	}).(pulumi.StringArrayOutput)
+}
+
+// Startup command.
+func (o SandboxInstanceCustomConfigurationPtrOutput) Commands() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Commands
+	}).(pulumi.StringArrayOutput)
+}
+
+// Sandbox DNS configuration.
+func (o SandboxInstanceCustomConfigurationPtrOutput) DnsConfig() SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) *SandboxInstanceCustomConfigurationDnsConfig {
+		if v == nil {
+			return nil
+		}
+		return v.DnsConfig
+	}).(SandboxInstanceCustomConfigurationDnsConfigPtrOutput)
+}
+
+// Environment variables.
+func (o SandboxInstanceCustomConfigurationPtrOutput) Envs() SandboxInstanceCustomConfigurationEnvArrayOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) []SandboxInstanceCustomConfigurationEnv {
+		if v == nil {
+			return nil
+		}
+		return v.Envs
+	}).(SandboxInstanceCustomConfigurationEnvArrayOutput)
+}
+
+// Image address.
+func (o SandboxInstanceCustomConfigurationPtrOutput) Image() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Image
+	}).(pulumi.StringPtrOutput)
+}
+
+// Image registry type. Valid values: `enterprise`, `personal`, `custom`.
+func (o SandboxInstanceCustomConfigurationPtrOutput) ImageRegistryType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ImageRegistryType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Port configuration.
+func (o SandboxInstanceCustomConfigurationPtrOutput) Ports() SandboxInstanceCustomConfigurationPortArrayOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) []SandboxInstanceCustomConfigurationPort {
+		if v == nil {
+			return nil
+		}
+		return v.Ports
+	}).(SandboxInstanceCustomConfigurationPortArrayOutput)
+}
+
+// Probe configuration.
+func (o SandboxInstanceCustomConfigurationPtrOutput) Probe() SandboxInstanceCustomConfigurationProbePtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) *SandboxInstanceCustomConfigurationProbe {
+		if v == nil {
+			return nil
+		}
+		return v.Probe
+	}).(SandboxInstanceCustomConfigurationProbePtrOutput)
+}
+
+// Resource configuration.
+func (o SandboxInstanceCustomConfigurationPtrOutput) Resources() SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) *SandboxInstanceCustomConfigurationResources {
+		if v == nil {
+			return nil
+		}
+		return v.Resources
+	}).(SandboxInstanceCustomConfigurationResourcesPtrOutput)
+}
+
+// Sandbox security context.
+func (o SandboxInstanceCustomConfigurationPtrOutput) SecurityContext() SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfiguration) *SandboxInstanceCustomConfigurationSecurityContext {
+		if v == nil {
+			return nil
+		}
+		return v.SecurityContext
+	}).(SandboxInstanceCustomConfigurationSecurityContextPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationDnsConfig struct {
+	// Options, corresponding to the options of resolv.conf.
+	Options []string `pulumi:"options"`
+	// Search domains, corresponding to the `search` directive of resolv.conf.
+	Searches []string `pulumi:"searches"`
+	// DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+	Servers []string `pulumi:"servers"`
+}
+
+// SandboxInstanceCustomConfigurationDnsConfigInput is an input type that accepts SandboxInstanceCustomConfigurationDnsConfigArgs and SandboxInstanceCustomConfigurationDnsConfigOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationDnsConfigInput` via:
+//
+//	SandboxInstanceCustomConfigurationDnsConfigArgs{...}
+type SandboxInstanceCustomConfigurationDnsConfigInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationDnsConfigOutput() SandboxInstanceCustomConfigurationDnsConfigOutput
+	ToSandboxInstanceCustomConfigurationDnsConfigOutputWithContext(context.Context) SandboxInstanceCustomConfigurationDnsConfigOutput
+}
+
+type SandboxInstanceCustomConfigurationDnsConfigArgs struct {
+	// Options, corresponding to the options of resolv.conf.
+	Options pulumi.StringArrayInput `pulumi:"options"`
+	// Search domains, corresponding to the `search` directive of resolv.conf.
+	Searches pulumi.StringArrayInput `pulumi:"searches"`
+	// DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+	Servers pulumi.StringArrayInput `pulumi:"servers"`
+}
+
+func (SandboxInstanceCustomConfigurationDnsConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationDnsConfig)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationDnsConfigArgs) ToSandboxInstanceCustomConfigurationDnsConfigOutput() SandboxInstanceCustomConfigurationDnsConfigOutput {
+	return i.ToSandboxInstanceCustomConfigurationDnsConfigOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationDnsConfigArgs) ToSandboxInstanceCustomConfigurationDnsConfigOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationDnsConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationDnsConfigOutput)
+}
+
+func (i SandboxInstanceCustomConfigurationDnsConfigArgs) ToSandboxInstanceCustomConfigurationDnsConfigPtrOutput() SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationDnsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationDnsConfigArgs) ToSandboxInstanceCustomConfigurationDnsConfigPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationDnsConfigOutput).ToSandboxInstanceCustomConfigurationDnsConfigPtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceCustomConfigurationDnsConfigPtrInput is an input type that accepts SandboxInstanceCustomConfigurationDnsConfigArgs, SandboxInstanceCustomConfigurationDnsConfigPtr and SandboxInstanceCustomConfigurationDnsConfigPtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationDnsConfigPtrInput` via:
+//
+//	        SandboxInstanceCustomConfigurationDnsConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceCustomConfigurationDnsConfigPtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationDnsConfigPtrOutput() SandboxInstanceCustomConfigurationDnsConfigPtrOutput
+	ToSandboxInstanceCustomConfigurationDnsConfigPtrOutputWithContext(context.Context) SandboxInstanceCustomConfigurationDnsConfigPtrOutput
+}
+
+type sandboxInstanceCustomConfigurationDnsConfigPtrType SandboxInstanceCustomConfigurationDnsConfigArgs
+
+func SandboxInstanceCustomConfigurationDnsConfigPtr(v *SandboxInstanceCustomConfigurationDnsConfigArgs) SandboxInstanceCustomConfigurationDnsConfigPtrInput {
+	return (*sandboxInstanceCustomConfigurationDnsConfigPtrType)(v)
+}
+
+func (*sandboxInstanceCustomConfigurationDnsConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationDnsConfig)(nil)).Elem()
+}
+
+func (i *sandboxInstanceCustomConfigurationDnsConfigPtrType) ToSandboxInstanceCustomConfigurationDnsConfigPtrOutput() SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationDnsConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceCustomConfigurationDnsConfigPtrType) ToSandboxInstanceCustomConfigurationDnsConfigPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationDnsConfigPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationDnsConfigOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationDnsConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationDnsConfig)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationDnsConfigOutput) ToSandboxInstanceCustomConfigurationDnsConfigOutput() SandboxInstanceCustomConfigurationDnsConfigOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationDnsConfigOutput) ToSandboxInstanceCustomConfigurationDnsConfigOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationDnsConfigOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationDnsConfigOutput) ToSandboxInstanceCustomConfigurationDnsConfigPtrOutput() SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return o.ToSandboxInstanceCustomConfigurationDnsConfigPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceCustomConfigurationDnsConfigOutput) ToSandboxInstanceCustomConfigurationDnsConfigPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceCustomConfigurationDnsConfig) *SandboxInstanceCustomConfigurationDnsConfig {
+		return &v
+	}).(SandboxInstanceCustomConfigurationDnsConfigPtrOutput)
+}
+
+// Options, corresponding to the options of resolv.conf.
+func (o SandboxInstanceCustomConfigurationDnsConfigOutput) Options() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationDnsConfig) []string { return v.Options }).(pulumi.StringArrayOutput)
+}
+
+// Search domains, corresponding to the `search` directive of resolv.conf.
+func (o SandboxInstanceCustomConfigurationDnsConfigOutput) Searches() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationDnsConfig) []string { return v.Searches }).(pulumi.StringArrayOutput)
+}
+
+// DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+func (o SandboxInstanceCustomConfigurationDnsConfigOutput) Servers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationDnsConfig) []string { return v.Servers }).(pulumi.StringArrayOutput)
+}
+
+type SandboxInstanceCustomConfigurationDnsConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationDnsConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationDnsConfig)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationDnsConfigPtrOutput) ToSandboxInstanceCustomConfigurationDnsConfigPtrOutput() SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationDnsConfigPtrOutput) ToSandboxInstanceCustomConfigurationDnsConfigPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationDnsConfigPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationDnsConfigPtrOutput) Elem() SandboxInstanceCustomConfigurationDnsConfigOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationDnsConfig) SandboxInstanceCustomConfigurationDnsConfig {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceCustomConfigurationDnsConfig
+		return ret
+	}).(SandboxInstanceCustomConfigurationDnsConfigOutput)
+}
+
+// Options, corresponding to the options of resolv.conf.
+func (o SandboxInstanceCustomConfigurationDnsConfigPtrOutput) Options() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationDnsConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Options
+	}).(pulumi.StringArrayOutput)
+}
+
+// Search domains, corresponding to the `search` directive of resolv.conf.
+func (o SandboxInstanceCustomConfigurationDnsConfigPtrOutput) Searches() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationDnsConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Searches
+	}).(pulumi.StringArrayOutput)
+}
+
+// DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+func (o SandboxInstanceCustomConfigurationDnsConfigPtrOutput) Servers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationDnsConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Servers
+	}).(pulumi.StringArrayOutput)
+}
+
+type SandboxInstanceCustomConfigurationEnv struct {
+	// Environment variable name.
+	Name *string `pulumi:"name"`
+	// Environment variable value.
+	Value *string `pulumi:"value"`
+}
+
+// SandboxInstanceCustomConfigurationEnvInput is an input type that accepts SandboxInstanceCustomConfigurationEnvArgs and SandboxInstanceCustomConfigurationEnvOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationEnvInput` via:
+//
+//	SandboxInstanceCustomConfigurationEnvArgs{...}
+type SandboxInstanceCustomConfigurationEnvInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationEnvOutput() SandboxInstanceCustomConfigurationEnvOutput
+	ToSandboxInstanceCustomConfigurationEnvOutputWithContext(context.Context) SandboxInstanceCustomConfigurationEnvOutput
+}
+
+type SandboxInstanceCustomConfigurationEnvArgs struct {
+	// Environment variable name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Environment variable value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (SandboxInstanceCustomConfigurationEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationEnv)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationEnvArgs) ToSandboxInstanceCustomConfigurationEnvOutput() SandboxInstanceCustomConfigurationEnvOutput {
+	return i.ToSandboxInstanceCustomConfigurationEnvOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationEnvArgs) ToSandboxInstanceCustomConfigurationEnvOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationEnvOutput)
+}
+
+// SandboxInstanceCustomConfigurationEnvArrayInput is an input type that accepts SandboxInstanceCustomConfigurationEnvArray and SandboxInstanceCustomConfigurationEnvArrayOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationEnvArrayInput` via:
+//
+//	SandboxInstanceCustomConfigurationEnvArray{ SandboxInstanceCustomConfigurationEnvArgs{...} }
+type SandboxInstanceCustomConfigurationEnvArrayInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationEnvArrayOutput() SandboxInstanceCustomConfigurationEnvArrayOutput
+	ToSandboxInstanceCustomConfigurationEnvArrayOutputWithContext(context.Context) SandboxInstanceCustomConfigurationEnvArrayOutput
+}
+
+type SandboxInstanceCustomConfigurationEnvArray []SandboxInstanceCustomConfigurationEnvInput
+
+func (SandboxInstanceCustomConfigurationEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SandboxInstanceCustomConfigurationEnv)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationEnvArray) ToSandboxInstanceCustomConfigurationEnvArrayOutput() SandboxInstanceCustomConfigurationEnvArrayOutput {
+	return i.ToSandboxInstanceCustomConfigurationEnvArrayOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationEnvArray) ToSandboxInstanceCustomConfigurationEnvArrayOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationEnvArrayOutput)
+}
+
+type SandboxInstanceCustomConfigurationEnvOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationEnv)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationEnvOutput) ToSandboxInstanceCustomConfigurationEnvOutput() SandboxInstanceCustomConfigurationEnvOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationEnvOutput) ToSandboxInstanceCustomConfigurationEnvOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationEnvOutput {
+	return o
+}
+
+// Environment variable name.
+func (o SandboxInstanceCustomConfigurationEnvOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationEnv) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Environment variable value.
+func (o SandboxInstanceCustomConfigurationEnvOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SandboxInstanceCustomConfigurationEnv)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationEnvArrayOutput) ToSandboxInstanceCustomConfigurationEnvArrayOutput() SandboxInstanceCustomConfigurationEnvArrayOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationEnvArrayOutput) ToSandboxInstanceCustomConfigurationEnvArrayOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationEnvArrayOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationEnvArrayOutput) Index(i pulumi.IntInput) SandboxInstanceCustomConfigurationEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SandboxInstanceCustomConfigurationEnv {
+		return vs[0].([]SandboxInstanceCustomConfigurationEnv)[vs[1].(int)]
+	}).(SandboxInstanceCustomConfigurationEnvOutput)
+}
+
+type SandboxInstanceCustomConfigurationPort struct {
+	// Port name.
+	Name *string `pulumi:"name"`
+	// Port number.
+	Port *int `pulumi:"port"`
+	// Protocol.
+	Protocol *string `pulumi:"protocol"`
+}
+
+// SandboxInstanceCustomConfigurationPortInput is an input type that accepts SandboxInstanceCustomConfigurationPortArgs and SandboxInstanceCustomConfigurationPortOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationPortInput` via:
+//
+//	SandboxInstanceCustomConfigurationPortArgs{...}
+type SandboxInstanceCustomConfigurationPortInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationPortOutput() SandboxInstanceCustomConfigurationPortOutput
+	ToSandboxInstanceCustomConfigurationPortOutputWithContext(context.Context) SandboxInstanceCustomConfigurationPortOutput
+}
+
+type SandboxInstanceCustomConfigurationPortArgs struct {
+	// Port name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Port number.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// Protocol.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+}
+
+func (SandboxInstanceCustomConfigurationPortArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationPort)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationPortArgs) ToSandboxInstanceCustomConfigurationPortOutput() SandboxInstanceCustomConfigurationPortOutput {
+	return i.ToSandboxInstanceCustomConfigurationPortOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationPortArgs) ToSandboxInstanceCustomConfigurationPortOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationPortOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationPortOutput)
+}
+
+// SandboxInstanceCustomConfigurationPortArrayInput is an input type that accepts SandboxInstanceCustomConfigurationPortArray and SandboxInstanceCustomConfigurationPortArrayOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationPortArrayInput` via:
+//
+//	SandboxInstanceCustomConfigurationPortArray{ SandboxInstanceCustomConfigurationPortArgs{...} }
+type SandboxInstanceCustomConfigurationPortArrayInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationPortArrayOutput() SandboxInstanceCustomConfigurationPortArrayOutput
+	ToSandboxInstanceCustomConfigurationPortArrayOutputWithContext(context.Context) SandboxInstanceCustomConfigurationPortArrayOutput
+}
+
+type SandboxInstanceCustomConfigurationPortArray []SandboxInstanceCustomConfigurationPortInput
+
+func (SandboxInstanceCustomConfigurationPortArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SandboxInstanceCustomConfigurationPort)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationPortArray) ToSandboxInstanceCustomConfigurationPortArrayOutput() SandboxInstanceCustomConfigurationPortArrayOutput {
+	return i.ToSandboxInstanceCustomConfigurationPortArrayOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationPortArray) ToSandboxInstanceCustomConfigurationPortArrayOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationPortArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationPortArrayOutput)
+}
+
+type SandboxInstanceCustomConfigurationPortOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationPortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationPort)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationPortOutput) ToSandboxInstanceCustomConfigurationPortOutput() SandboxInstanceCustomConfigurationPortOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationPortOutput) ToSandboxInstanceCustomConfigurationPortOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationPortOutput {
+	return o
+}
+
+// Port name.
+func (o SandboxInstanceCustomConfigurationPortOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationPort) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Port number.
+func (o SandboxInstanceCustomConfigurationPortOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationPort) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// Protocol.
+func (o SandboxInstanceCustomConfigurationPortOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationPort) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationPortArrayOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationPortArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SandboxInstanceCustomConfigurationPort)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationPortArrayOutput) ToSandboxInstanceCustomConfigurationPortArrayOutput() SandboxInstanceCustomConfigurationPortArrayOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationPortArrayOutput) ToSandboxInstanceCustomConfigurationPortArrayOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationPortArrayOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationPortArrayOutput) Index(i pulumi.IntInput) SandboxInstanceCustomConfigurationPortOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SandboxInstanceCustomConfigurationPort {
+		return vs[0].([]SandboxInstanceCustomConfigurationPort)[vs[1].(int)]
+	}).(SandboxInstanceCustomConfigurationPortOutput)
+}
+
+type SandboxInstanceCustomConfigurationProbe struct {
+	// Number of consecutive failures required to mark the probe as unhealthy.
+	FailureThreshold *int `pulumi:"failureThreshold"`
+	// HTTP GET probe configuration.
+	HttpGet *SandboxInstanceCustomConfigurationProbeHttpGet `pulumi:"httpGet"`
+	// Interval in milliseconds between two probes.
+	ProbePeriodMs *int `pulumi:"probePeriodMs"`
+	// Timeout in milliseconds of a single probe.
+	ProbeTimeoutMs *int `pulumi:"probeTimeoutMs"`
+	// Timeout in milliseconds for the probe to become ready.
+	ReadyTimeoutMs *int `pulumi:"readyTimeoutMs"`
+	// Number of consecutive successes required to mark the probe as healthy.
+	SuccessThreshold *int `pulumi:"successThreshold"`
+}
+
+// SandboxInstanceCustomConfigurationProbeInput is an input type that accepts SandboxInstanceCustomConfigurationProbeArgs and SandboxInstanceCustomConfigurationProbeOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationProbeInput` via:
+//
+//	SandboxInstanceCustomConfigurationProbeArgs{...}
+type SandboxInstanceCustomConfigurationProbeInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationProbeOutput() SandboxInstanceCustomConfigurationProbeOutput
+	ToSandboxInstanceCustomConfigurationProbeOutputWithContext(context.Context) SandboxInstanceCustomConfigurationProbeOutput
+}
+
+type SandboxInstanceCustomConfigurationProbeArgs struct {
+	// Number of consecutive failures required to mark the probe as unhealthy.
+	FailureThreshold pulumi.IntPtrInput `pulumi:"failureThreshold"`
+	// HTTP GET probe configuration.
+	HttpGet SandboxInstanceCustomConfigurationProbeHttpGetPtrInput `pulumi:"httpGet"`
+	// Interval in milliseconds between two probes.
+	ProbePeriodMs pulumi.IntPtrInput `pulumi:"probePeriodMs"`
+	// Timeout in milliseconds of a single probe.
+	ProbeTimeoutMs pulumi.IntPtrInput `pulumi:"probeTimeoutMs"`
+	// Timeout in milliseconds for the probe to become ready.
+	ReadyTimeoutMs pulumi.IntPtrInput `pulumi:"readyTimeoutMs"`
+	// Number of consecutive successes required to mark the probe as healthy.
+	SuccessThreshold pulumi.IntPtrInput `pulumi:"successThreshold"`
+}
+
+func (SandboxInstanceCustomConfigurationProbeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationProbe)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationProbeArgs) ToSandboxInstanceCustomConfigurationProbeOutput() SandboxInstanceCustomConfigurationProbeOutput {
+	return i.ToSandboxInstanceCustomConfigurationProbeOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationProbeArgs) ToSandboxInstanceCustomConfigurationProbeOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationProbeOutput)
+}
+
+func (i SandboxInstanceCustomConfigurationProbeArgs) ToSandboxInstanceCustomConfigurationProbePtrOutput() SandboxInstanceCustomConfigurationProbePtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationProbePtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationProbeArgs) ToSandboxInstanceCustomConfigurationProbePtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationProbeOutput).ToSandboxInstanceCustomConfigurationProbePtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceCustomConfigurationProbePtrInput is an input type that accepts SandboxInstanceCustomConfigurationProbeArgs, SandboxInstanceCustomConfigurationProbePtr and SandboxInstanceCustomConfigurationProbePtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationProbePtrInput` via:
+//
+//	        SandboxInstanceCustomConfigurationProbeArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceCustomConfigurationProbePtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationProbePtrOutput() SandboxInstanceCustomConfigurationProbePtrOutput
+	ToSandboxInstanceCustomConfigurationProbePtrOutputWithContext(context.Context) SandboxInstanceCustomConfigurationProbePtrOutput
+}
+
+type sandboxInstanceCustomConfigurationProbePtrType SandboxInstanceCustomConfigurationProbeArgs
+
+func SandboxInstanceCustomConfigurationProbePtr(v *SandboxInstanceCustomConfigurationProbeArgs) SandboxInstanceCustomConfigurationProbePtrInput {
+	return (*sandboxInstanceCustomConfigurationProbePtrType)(v)
+}
+
+func (*sandboxInstanceCustomConfigurationProbePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationProbe)(nil)).Elem()
+}
+
+func (i *sandboxInstanceCustomConfigurationProbePtrType) ToSandboxInstanceCustomConfigurationProbePtrOutput() SandboxInstanceCustomConfigurationProbePtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationProbePtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceCustomConfigurationProbePtrType) ToSandboxInstanceCustomConfigurationProbePtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationProbePtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationProbeOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationProbeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationProbe)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationProbeOutput) ToSandboxInstanceCustomConfigurationProbeOutput() SandboxInstanceCustomConfigurationProbeOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationProbeOutput) ToSandboxInstanceCustomConfigurationProbeOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbeOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationProbeOutput) ToSandboxInstanceCustomConfigurationProbePtrOutput() SandboxInstanceCustomConfigurationProbePtrOutput {
+	return o.ToSandboxInstanceCustomConfigurationProbePtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceCustomConfigurationProbeOutput) ToSandboxInstanceCustomConfigurationProbePtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceCustomConfigurationProbe) *SandboxInstanceCustomConfigurationProbe {
+		return &v
+	}).(SandboxInstanceCustomConfigurationProbePtrOutput)
+}
+
+// Number of consecutive failures required to mark the probe as unhealthy.
+func (o SandboxInstanceCustomConfigurationProbeOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationProbe) *int { return v.FailureThreshold }).(pulumi.IntPtrOutput)
+}
+
+// HTTP GET probe configuration.
+func (o SandboxInstanceCustomConfigurationProbeOutput) HttpGet() SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationProbe) *SandboxInstanceCustomConfigurationProbeHttpGet {
+		return v.HttpGet
+	}).(SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput)
+}
+
+// Interval in milliseconds between two probes.
+func (o SandboxInstanceCustomConfigurationProbeOutput) ProbePeriodMs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationProbe) *int { return v.ProbePeriodMs }).(pulumi.IntPtrOutput)
+}
+
+// Timeout in milliseconds of a single probe.
+func (o SandboxInstanceCustomConfigurationProbeOutput) ProbeTimeoutMs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationProbe) *int { return v.ProbeTimeoutMs }).(pulumi.IntPtrOutput)
+}
+
+// Timeout in milliseconds for the probe to become ready.
+func (o SandboxInstanceCustomConfigurationProbeOutput) ReadyTimeoutMs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationProbe) *int { return v.ReadyTimeoutMs }).(pulumi.IntPtrOutput)
+}
+
+// Number of consecutive successes required to mark the probe as healthy.
+func (o SandboxInstanceCustomConfigurationProbeOutput) SuccessThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationProbe) *int { return v.SuccessThreshold }).(pulumi.IntPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationProbePtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationProbePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationProbe)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationProbePtrOutput) ToSandboxInstanceCustomConfigurationProbePtrOutput() SandboxInstanceCustomConfigurationProbePtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationProbePtrOutput) ToSandboxInstanceCustomConfigurationProbePtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbePtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationProbePtrOutput) Elem() SandboxInstanceCustomConfigurationProbeOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbe) SandboxInstanceCustomConfigurationProbe {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceCustomConfigurationProbe
+		return ret
+	}).(SandboxInstanceCustomConfigurationProbeOutput)
+}
+
+// Number of consecutive failures required to mark the probe as unhealthy.
+func (o SandboxInstanceCustomConfigurationProbePtrOutput) FailureThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbe) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FailureThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// HTTP GET probe configuration.
+func (o SandboxInstanceCustomConfigurationProbePtrOutput) HttpGet() SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbe) *SandboxInstanceCustomConfigurationProbeHttpGet {
+		if v == nil {
+			return nil
+		}
+		return v.HttpGet
+	}).(SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput)
+}
+
+// Interval in milliseconds between two probes.
+func (o SandboxInstanceCustomConfigurationProbePtrOutput) ProbePeriodMs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbe) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ProbePeriodMs
+	}).(pulumi.IntPtrOutput)
+}
+
+// Timeout in milliseconds of a single probe.
+func (o SandboxInstanceCustomConfigurationProbePtrOutput) ProbeTimeoutMs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbe) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ProbeTimeoutMs
+	}).(pulumi.IntPtrOutput)
+}
+
+// Timeout in milliseconds for the probe to become ready.
+func (o SandboxInstanceCustomConfigurationProbePtrOutput) ReadyTimeoutMs() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbe) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ReadyTimeoutMs
+	}).(pulumi.IntPtrOutput)
+}
+
+// Number of consecutive successes required to mark the probe as healthy.
+func (o SandboxInstanceCustomConfigurationProbePtrOutput) SuccessThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbe) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SuccessThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationProbeHttpGet struct {
+	// Request path.
+	Path *string `pulumi:"path"`
+	// Request port.
+	Port *int `pulumi:"port"`
+	// Request scheme.
+	Scheme *string `pulumi:"scheme"`
+}
+
+// SandboxInstanceCustomConfigurationProbeHttpGetInput is an input type that accepts SandboxInstanceCustomConfigurationProbeHttpGetArgs and SandboxInstanceCustomConfigurationProbeHttpGetOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationProbeHttpGetInput` via:
+//
+//	SandboxInstanceCustomConfigurationProbeHttpGetArgs{...}
+type SandboxInstanceCustomConfigurationProbeHttpGetInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationProbeHttpGetOutput() SandboxInstanceCustomConfigurationProbeHttpGetOutput
+	ToSandboxInstanceCustomConfigurationProbeHttpGetOutputWithContext(context.Context) SandboxInstanceCustomConfigurationProbeHttpGetOutput
+}
+
+type SandboxInstanceCustomConfigurationProbeHttpGetArgs struct {
+	// Request path.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// Request port.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// Request scheme.
+	Scheme pulumi.StringPtrInput `pulumi:"scheme"`
+}
+
+func (SandboxInstanceCustomConfigurationProbeHttpGetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationProbeHttpGet)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationProbeHttpGetArgs) ToSandboxInstanceCustomConfigurationProbeHttpGetOutput() SandboxInstanceCustomConfigurationProbeHttpGetOutput {
+	return i.ToSandboxInstanceCustomConfigurationProbeHttpGetOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationProbeHttpGetArgs) ToSandboxInstanceCustomConfigurationProbeHttpGetOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbeHttpGetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationProbeHttpGetOutput)
+}
+
+func (i SandboxInstanceCustomConfigurationProbeHttpGetArgs) ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutput() SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationProbeHttpGetArgs) ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationProbeHttpGetOutput).ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceCustomConfigurationProbeHttpGetPtrInput is an input type that accepts SandboxInstanceCustomConfigurationProbeHttpGetArgs, SandboxInstanceCustomConfigurationProbeHttpGetPtr and SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationProbeHttpGetPtrInput` via:
+//
+//	        SandboxInstanceCustomConfigurationProbeHttpGetArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceCustomConfigurationProbeHttpGetPtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutput() SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput
+	ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutputWithContext(context.Context) SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput
+}
+
+type sandboxInstanceCustomConfigurationProbeHttpGetPtrType SandboxInstanceCustomConfigurationProbeHttpGetArgs
+
+func SandboxInstanceCustomConfigurationProbeHttpGetPtr(v *SandboxInstanceCustomConfigurationProbeHttpGetArgs) SandboxInstanceCustomConfigurationProbeHttpGetPtrInput {
+	return (*sandboxInstanceCustomConfigurationProbeHttpGetPtrType)(v)
+}
+
+func (*sandboxInstanceCustomConfigurationProbeHttpGetPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationProbeHttpGet)(nil)).Elem()
+}
+
+func (i *sandboxInstanceCustomConfigurationProbeHttpGetPtrType) ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutput() SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceCustomConfigurationProbeHttpGetPtrType) ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationProbeHttpGetOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationProbeHttpGetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationProbeHttpGet)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationProbeHttpGetOutput) ToSandboxInstanceCustomConfigurationProbeHttpGetOutput() SandboxInstanceCustomConfigurationProbeHttpGetOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationProbeHttpGetOutput) ToSandboxInstanceCustomConfigurationProbeHttpGetOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbeHttpGetOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationProbeHttpGetOutput) ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutput() SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return o.ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceCustomConfigurationProbeHttpGetOutput) ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceCustomConfigurationProbeHttpGet) *SandboxInstanceCustomConfigurationProbeHttpGet {
+		return &v
+	}).(SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput)
+}
+
+// Request path.
+func (o SandboxInstanceCustomConfigurationProbeHttpGetOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationProbeHttpGet) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// Request port.
+func (o SandboxInstanceCustomConfigurationProbeHttpGetOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationProbeHttpGet) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// Request scheme.
+func (o SandboxInstanceCustomConfigurationProbeHttpGetOutput) Scheme() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationProbeHttpGet) *string { return v.Scheme }).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationProbeHttpGet)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput) ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutput() SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput) ToSandboxInstanceCustomConfigurationProbeHttpGetPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput) Elem() SandboxInstanceCustomConfigurationProbeHttpGetOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbeHttpGet) SandboxInstanceCustomConfigurationProbeHttpGet {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceCustomConfigurationProbeHttpGet
+		return ret
+	}).(SandboxInstanceCustomConfigurationProbeHttpGetOutput)
+}
+
+// Request path.
+func (o SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbeHttpGet) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Request port.
+func (o SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbeHttpGet) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// Request scheme.
+func (o SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput) Scheme() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationProbeHttpGet) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Scheme
+	}).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationResources struct {
+	// Amount of cpu resources.
+	Cpu *string `pulumi:"cpu"`
+	// Amount of memory resources.
+	Memory *string `pulumi:"memory"`
+	// Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+	Storage *string `pulumi:"storage"`
+}
+
+// SandboxInstanceCustomConfigurationResourcesInput is an input type that accepts SandboxInstanceCustomConfigurationResourcesArgs and SandboxInstanceCustomConfigurationResourcesOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationResourcesInput` via:
+//
+//	SandboxInstanceCustomConfigurationResourcesArgs{...}
+type SandboxInstanceCustomConfigurationResourcesInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationResourcesOutput() SandboxInstanceCustomConfigurationResourcesOutput
+	ToSandboxInstanceCustomConfigurationResourcesOutputWithContext(context.Context) SandboxInstanceCustomConfigurationResourcesOutput
+}
+
+type SandboxInstanceCustomConfigurationResourcesArgs struct {
+	// Amount of cpu resources.
+	Cpu pulumi.StringPtrInput `pulumi:"cpu"`
+	// Amount of memory resources.
+	Memory pulumi.StringPtrInput `pulumi:"memory"`
+	// Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+	Storage pulumi.StringPtrInput `pulumi:"storage"`
+}
+
+func (SandboxInstanceCustomConfigurationResourcesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationResources)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationResourcesArgs) ToSandboxInstanceCustomConfigurationResourcesOutput() SandboxInstanceCustomConfigurationResourcesOutput {
+	return i.ToSandboxInstanceCustomConfigurationResourcesOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationResourcesArgs) ToSandboxInstanceCustomConfigurationResourcesOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationResourcesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationResourcesOutput)
+}
+
+func (i SandboxInstanceCustomConfigurationResourcesArgs) ToSandboxInstanceCustomConfigurationResourcesPtrOutput() SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationResourcesPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationResourcesArgs) ToSandboxInstanceCustomConfigurationResourcesPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationResourcesOutput).ToSandboxInstanceCustomConfigurationResourcesPtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceCustomConfigurationResourcesPtrInput is an input type that accepts SandboxInstanceCustomConfigurationResourcesArgs, SandboxInstanceCustomConfigurationResourcesPtr and SandboxInstanceCustomConfigurationResourcesPtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationResourcesPtrInput` via:
+//
+//	        SandboxInstanceCustomConfigurationResourcesArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceCustomConfigurationResourcesPtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationResourcesPtrOutput() SandboxInstanceCustomConfigurationResourcesPtrOutput
+	ToSandboxInstanceCustomConfigurationResourcesPtrOutputWithContext(context.Context) SandboxInstanceCustomConfigurationResourcesPtrOutput
+}
+
+type sandboxInstanceCustomConfigurationResourcesPtrType SandboxInstanceCustomConfigurationResourcesArgs
+
+func SandboxInstanceCustomConfigurationResourcesPtr(v *SandboxInstanceCustomConfigurationResourcesArgs) SandboxInstanceCustomConfigurationResourcesPtrInput {
+	return (*sandboxInstanceCustomConfigurationResourcesPtrType)(v)
+}
+
+func (*sandboxInstanceCustomConfigurationResourcesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationResources)(nil)).Elem()
+}
+
+func (i *sandboxInstanceCustomConfigurationResourcesPtrType) ToSandboxInstanceCustomConfigurationResourcesPtrOutput() SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationResourcesPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceCustomConfigurationResourcesPtrType) ToSandboxInstanceCustomConfigurationResourcesPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationResourcesPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationResourcesOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationResourcesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationResources)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationResourcesOutput) ToSandboxInstanceCustomConfigurationResourcesOutput() SandboxInstanceCustomConfigurationResourcesOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationResourcesOutput) ToSandboxInstanceCustomConfigurationResourcesOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationResourcesOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationResourcesOutput) ToSandboxInstanceCustomConfigurationResourcesPtrOutput() SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return o.ToSandboxInstanceCustomConfigurationResourcesPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceCustomConfigurationResourcesOutput) ToSandboxInstanceCustomConfigurationResourcesPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceCustomConfigurationResources) *SandboxInstanceCustomConfigurationResources {
+		return &v
+	}).(SandboxInstanceCustomConfigurationResourcesPtrOutput)
+}
+
+// Amount of cpu resources.
+func (o SandboxInstanceCustomConfigurationResourcesOutput) Cpu() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationResources) *string { return v.Cpu }).(pulumi.StringPtrOutput)
+}
+
+// Amount of memory resources.
+func (o SandboxInstanceCustomConfigurationResourcesOutput) Memory() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationResources) *string { return v.Memory }).(pulumi.StringPtrOutput)
+}
+
+// Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+func (o SandboxInstanceCustomConfigurationResourcesOutput) Storage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationResources) *string { return v.Storage }).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationResourcesPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationResourcesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationResources)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationResourcesPtrOutput) ToSandboxInstanceCustomConfigurationResourcesPtrOutput() SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationResourcesPtrOutput) ToSandboxInstanceCustomConfigurationResourcesPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationResourcesPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationResourcesPtrOutput) Elem() SandboxInstanceCustomConfigurationResourcesOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationResources) SandboxInstanceCustomConfigurationResources {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceCustomConfigurationResources
+		return ret
+	}).(SandboxInstanceCustomConfigurationResourcesOutput)
+}
+
+// Amount of cpu resources.
+func (o SandboxInstanceCustomConfigurationResourcesPtrOutput) Cpu() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationResources) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Cpu
+	}).(pulumi.StringPtrOutput)
+}
+
+// Amount of memory resources.
+func (o SandboxInstanceCustomConfigurationResourcesPtrOutput) Memory() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationResources) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Memory
+	}).(pulumi.StringPtrOutput)
+}
+
+// Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`.
+func (o SandboxInstanceCustomConfigurationResourcesPtrOutput) Storage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationResources) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Storage
+	}).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationSecurityContext struct {
+	// POSIX capabilities that can be added to or removed from the running container.
+	Capabilities *SandboxInstanceCustomConfigurationSecurityContextCapabilities `pulumi:"capabilities"`
+	// Whether the sandbox runs in privileged mode. Default value: `true`.
+	Privileged *bool `pulumi:"privileged"`
+}
+
+// SandboxInstanceCustomConfigurationSecurityContextInput is an input type that accepts SandboxInstanceCustomConfigurationSecurityContextArgs and SandboxInstanceCustomConfigurationSecurityContextOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationSecurityContextInput` via:
+//
+//	SandboxInstanceCustomConfigurationSecurityContextArgs{...}
+type SandboxInstanceCustomConfigurationSecurityContextInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationSecurityContextOutput() SandboxInstanceCustomConfigurationSecurityContextOutput
+	ToSandboxInstanceCustomConfigurationSecurityContextOutputWithContext(context.Context) SandboxInstanceCustomConfigurationSecurityContextOutput
+}
+
+type SandboxInstanceCustomConfigurationSecurityContextArgs struct {
+	// POSIX capabilities that can be added to or removed from the running container.
+	Capabilities SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrInput `pulumi:"capabilities"`
+	// Whether the sandbox runs in privileged mode. Default value: `true`.
+	Privileged pulumi.BoolPtrInput `pulumi:"privileged"`
+}
+
+func (SandboxInstanceCustomConfigurationSecurityContextArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationSecurityContext)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationSecurityContextArgs) ToSandboxInstanceCustomConfigurationSecurityContextOutput() SandboxInstanceCustomConfigurationSecurityContextOutput {
+	return i.ToSandboxInstanceCustomConfigurationSecurityContextOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationSecurityContextArgs) ToSandboxInstanceCustomConfigurationSecurityContextOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationSecurityContextOutput)
+}
+
+func (i SandboxInstanceCustomConfigurationSecurityContextArgs) ToSandboxInstanceCustomConfigurationSecurityContextPtrOutput() SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationSecurityContextPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationSecurityContextArgs) ToSandboxInstanceCustomConfigurationSecurityContextPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationSecurityContextOutput).ToSandboxInstanceCustomConfigurationSecurityContextPtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceCustomConfigurationSecurityContextPtrInput is an input type that accepts SandboxInstanceCustomConfigurationSecurityContextArgs, SandboxInstanceCustomConfigurationSecurityContextPtr and SandboxInstanceCustomConfigurationSecurityContextPtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationSecurityContextPtrInput` via:
+//
+//	        SandboxInstanceCustomConfigurationSecurityContextArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceCustomConfigurationSecurityContextPtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationSecurityContextPtrOutput() SandboxInstanceCustomConfigurationSecurityContextPtrOutput
+	ToSandboxInstanceCustomConfigurationSecurityContextPtrOutputWithContext(context.Context) SandboxInstanceCustomConfigurationSecurityContextPtrOutput
+}
+
+type sandboxInstanceCustomConfigurationSecurityContextPtrType SandboxInstanceCustomConfigurationSecurityContextArgs
+
+func SandboxInstanceCustomConfigurationSecurityContextPtr(v *SandboxInstanceCustomConfigurationSecurityContextArgs) SandboxInstanceCustomConfigurationSecurityContextPtrInput {
+	return (*sandboxInstanceCustomConfigurationSecurityContextPtrType)(v)
+}
+
+func (*sandboxInstanceCustomConfigurationSecurityContextPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationSecurityContext)(nil)).Elem()
+}
+
+func (i *sandboxInstanceCustomConfigurationSecurityContextPtrType) ToSandboxInstanceCustomConfigurationSecurityContextPtrOutput() SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationSecurityContextPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceCustomConfigurationSecurityContextPtrType) ToSandboxInstanceCustomConfigurationSecurityContextPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationSecurityContextPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationSecurityContextOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationSecurityContextOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationSecurityContext)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextOutput) ToSandboxInstanceCustomConfigurationSecurityContextOutput() SandboxInstanceCustomConfigurationSecurityContextOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextOutput) ToSandboxInstanceCustomConfigurationSecurityContextOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextOutput) ToSandboxInstanceCustomConfigurationSecurityContextPtrOutput() SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return o.ToSandboxInstanceCustomConfigurationSecurityContextPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextOutput) ToSandboxInstanceCustomConfigurationSecurityContextPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceCustomConfigurationSecurityContext) *SandboxInstanceCustomConfigurationSecurityContext {
+		return &v
+	}).(SandboxInstanceCustomConfigurationSecurityContextPtrOutput)
+}
+
+// POSIX capabilities that can be added to or removed from the running container.
+func (o SandboxInstanceCustomConfigurationSecurityContextOutput) Capabilities() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationSecurityContext) *SandboxInstanceCustomConfigurationSecurityContextCapabilities {
+		return v.Capabilities
+	}).(SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput)
+}
+
+// Whether the sandbox runs in privileged mode. Default value: `true`.
+func (o SandboxInstanceCustomConfigurationSecurityContextOutput) Privileged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationSecurityContext) *bool { return v.Privileged }).(pulumi.BoolPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationSecurityContextPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationSecurityContextPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationSecurityContext)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextPtrOutput) ToSandboxInstanceCustomConfigurationSecurityContextPtrOutput() SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextPtrOutput) ToSandboxInstanceCustomConfigurationSecurityContextPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextPtrOutput) Elem() SandboxInstanceCustomConfigurationSecurityContextOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationSecurityContext) SandboxInstanceCustomConfigurationSecurityContext {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceCustomConfigurationSecurityContext
+		return ret
+	}).(SandboxInstanceCustomConfigurationSecurityContextOutput)
+}
+
+// POSIX capabilities that can be added to or removed from the running container.
+func (o SandboxInstanceCustomConfigurationSecurityContextPtrOutput) Capabilities() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationSecurityContext) *SandboxInstanceCustomConfigurationSecurityContextCapabilities {
+		if v == nil {
+			return nil
+		}
+		return v.Capabilities
+	}).(SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput)
+}
+
+// Whether the sandbox runs in privileged mode. Default value: `true`.
+func (o SandboxInstanceCustomConfigurationSecurityContextPtrOutput) Privileged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationSecurityContext) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Privileged
+	}).(pulumi.BoolPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationSecurityContextCapabilities struct {
+	// Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+	Adds []string `pulumi:"adds"`
+	// Capabilities to drop. Reference value: `["ALL"]`.
+	Drops []string `pulumi:"drops"`
+}
+
+// SandboxInstanceCustomConfigurationSecurityContextCapabilitiesInput is an input type that accepts SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs and SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationSecurityContextCapabilitiesInput` via:
+//
+//	SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs{...}
+type SandboxInstanceCustomConfigurationSecurityContextCapabilitiesInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput
+	ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutputWithContext(context.Context) SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput
+}
+
+type SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs struct {
+	// Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+	Adds pulumi.StringArrayInput `pulumi:"adds"`
+	// Capabilities to drop. Reference value: `["ALL"]`.
+	Drops pulumi.StringArrayInput `pulumi:"drops"`
+}
+
+func (SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationSecurityContextCapabilities)(nil)).Elem()
+}
+
+func (i SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput {
+	return i.ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput)
+}
+
+func (i SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput).ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutputWithContext(ctx)
+}
+
+// SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrInput is an input type that accepts SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs, SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtr and SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput values.
+// You can construct a concrete instance of `SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrInput` via:
+//
+//	        SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput
+	ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutputWithContext(context.Context) SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput
+}
+
+type sandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrType SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs
+
+func SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtr(v *SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs) SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrInput {
+	return (*sandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrType)(v)
+}
+
+func (*sandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationSecurityContextCapabilities)(nil)).Elem()
+}
+
+func (i *sandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrType) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return i.ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutputWithContext(context.Background())
+}
+
+func (i *sandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrType) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput)
+}
+
+type SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceCustomConfigurationSecurityContextCapabilities)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return o.ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutputWithContext(context.Background())
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SandboxInstanceCustomConfigurationSecurityContextCapabilities) *SandboxInstanceCustomConfigurationSecurityContextCapabilities {
+		return &v
+	}).(SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput)
+}
+
+// Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput) Adds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationSecurityContextCapabilities) []string { return v.Adds }).(pulumi.StringArrayOutput)
+}
+
+// Capabilities to drop. Reference value: `["ALL"]`.
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput) Drops() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v SandboxInstanceCustomConfigurationSecurityContextCapabilities) []string { return v.Drops }).(pulumi.StringArrayOutput)
+}
+
+type SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SandboxInstanceCustomConfigurationSecurityContextCapabilities)(nil)).Elem()
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput) ToSandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutputWithContext(ctx context.Context) SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput {
+	return o
+}
+
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput) Elem() SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationSecurityContextCapabilities) SandboxInstanceCustomConfigurationSecurityContextCapabilities {
+		if v != nil {
+			return *v
+		}
+		var ret SandboxInstanceCustomConfigurationSecurityContextCapabilities
+		return ret
+	}).(SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput)
+}
+
+// Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput) Adds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationSecurityContextCapabilities) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Adds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Capabilities to drop. Reference value: `["ALL"]`.
+func (o SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput) Drops() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *SandboxInstanceCustomConfigurationSecurityContextCapabilities) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Drops
+	}).(pulumi.StringArrayOutput)
+}
+
+type SandboxInstanceMetadata struct {
+	// Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+	Name *string `pulumi:"name"`
+	// Metadata value.
+	Value *string `pulumi:"value"`
+}
+
+// SandboxInstanceMetadataInput is an input type that accepts SandboxInstanceMetadataArgs and SandboxInstanceMetadataOutput values.
+// You can construct a concrete instance of `SandboxInstanceMetadataInput` via:
+//
+//	SandboxInstanceMetadataArgs{...}
+type SandboxInstanceMetadataInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceMetadataOutput() SandboxInstanceMetadataOutput
+	ToSandboxInstanceMetadataOutputWithContext(context.Context) SandboxInstanceMetadataOutput
+}
+
+type SandboxInstanceMetadataArgs struct {
+	// Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Metadata value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (SandboxInstanceMetadataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceMetadata)(nil)).Elem()
+}
+
+func (i SandboxInstanceMetadataArgs) ToSandboxInstanceMetadataOutput() SandboxInstanceMetadataOutput {
+	return i.ToSandboxInstanceMetadataOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceMetadataArgs) ToSandboxInstanceMetadataOutputWithContext(ctx context.Context) SandboxInstanceMetadataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceMetadataOutput)
+}
+
+// SandboxInstanceMetadataArrayInput is an input type that accepts SandboxInstanceMetadataArray and SandboxInstanceMetadataArrayOutput values.
+// You can construct a concrete instance of `SandboxInstanceMetadataArrayInput` via:
+//
+//	SandboxInstanceMetadataArray{ SandboxInstanceMetadataArgs{...} }
+type SandboxInstanceMetadataArrayInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceMetadataArrayOutput() SandboxInstanceMetadataArrayOutput
+	ToSandboxInstanceMetadataArrayOutputWithContext(context.Context) SandboxInstanceMetadataArrayOutput
+}
+
+type SandboxInstanceMetadataArray []SandboxInstanceMetadataInput
+
+func (SandboxInstanceMetadataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SandboxInstanceMetadata)(nil)).Elem()
+}
+
+func (i SandboxInstanceMetadataArray) ToSandboxInstanceMetadataArrayOutput() SandboxInstanceMetadataArrayOutput {
+	return i.ToSandboxInstanceMetadataArrayOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceMetadataArray) ToSandboxInstanceMetadataArrayOutputWithContext(ctx context.Context) SandboxInstanceMetadataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceMetadataArrayOutput)
+}
+
+type SandboxInstanceMetadataOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceMetadataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceMetadata)(nil)).Elem()
+}
+
+func (o SandboxInstanceMetadataOutput) ToSandboxInstanceMetadataOutput() SandboxInstanceMetadataOutput {
+	return o
+}
+
+func (o SandboxInstanceMetadataOutput) ToSandboxInstanceMetadataOutputWithContext(ctx context.Context) SandboxInstanceMetadataOutput {
+	return o
+}
+
+// Metadata name. The `x-ags-` prefix is reserved by the system and must not be used here, otherwise a permanent diff is reported.
+func (o SandboxInstanceMetadataOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceMetadata) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Metadata value.
+func (o SandboxInstanceMetadataOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceMetadata) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceMetadataArrayOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceMetadataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SandboxInstanceMetadata)(nil)).Elem()
+}
+
+func (o SandboxInstanceMetadataArrayOutput) ToSandboxInstanceMetadataArrayOutput() SandboxInstanceMetadataArrayOutput {
+	return o
+}
+
+func (o SandboxInstanceMetadataArrayOutput) ToSandboxInstanceMetadataArrayOutputWithContext(ctx context.Context) SandboxInstanceMetadataArrayOutput {
+	return o
+}
+
+func (o SandboxInstanceMetadataArrayOutput) Index(i pulumi.IntInput) SandboxInstanceMetadataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SandboxInstanceMetadata {
+		return vs[0].([]SandboxInstanceMetadata)[vs[1].(int)]
+	}).(SandboxInstanceMetadataOutput)
+}
+
+type SandboxInstanceMountOption struct {
+	// Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+	MountPath *string `pulumi:"mountPath"`
+	// Name of the storage configuration in the sandbox tool.
+	Name *string `pulumi:"name"`
+	// Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+	ReadOnly *bool `pulumi:"readOnly"`
+	// Sub path of the storage mounted into the sandbox instance.
+	SubPath *string `pulumi:"subPath"`
+}
+
+// SandboxInstanceMountOptionInput is an input type that accepts SandboxInstanceMountOptionArgs and SandboxInstanceMountOptionOutput values.
+// You can construct a concrete instance of `SandboxInstanceMountOptionInput` via:
+//
+//	SandboxInstanceMountOptionArgs{...}
+type SandboxInstanceMountOptionInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceMountOptionOutput() SandboxInstanceMountOptionOutput
+	ToSandboxInstanceMountOptionOutputWithContext(context.Context) SandboxInstanceMountOptionOutput
+}
+
+type SandboxInstanceMountOptionArgs struct {
+	// Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+	MountPath pulumi.StringPtrInput `pulumi:"mountPath"`
+	// Name of the storage configuration in the sandbox tool.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+	ReadOnly pulumi.BoolPtrInput `pulumi:"readOnly"`
+	// Sub path of the storage mounted into the sandbox instance.
+	SubPath pulumi.StringPtrInput `pulumi:"subPath"`
+}
+
+func (SandboxInstanceMountOptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceMountOption)(nil)).Elem()
+}
+
+func (i SandboxInstanceMountOptionArgs) ToSandboxInstanceMountOptionOutput() SandboxInstanceMountOptionOutput {
+	return i.ToSandboxInstanceMountOptionOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceMountOptionArgs) ToSandboxInstanceMountOptionOutputWithContext(ctx context.Context) SandboxInstanceMountOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceMountOptionOutput)
+}
+
+// SandboxInstanceMountOptionArrayInput is an input type that accepts SandboxInstanceMountOptionArray and SandboxInstanceMountOptionArrayOutput values.
+// You can construct a concrete instance of `SandboxInstanceMountOptionArrayInput` via:
+//
+//	SandboxInstanceMountOptionArray{ SandboxInstanceMountOptionArgs{...} }
+type SandboxInstanceMountOptionArrayInput interface {
+	pulumi.Input
+
+	ToSandboxInstanceMountOptionArrayOutput() SandboxInstanceMountOptionArrayOutput
+	ToSandboxInstanceMountOptionArrayOutputWithContext(context.Context) SandboxInstanceMountOptionArrayOutput
+}
+
+type SandboxInstanceMountOptionArray []SandboxInstanceMountOptionInput
+
+func (SandboxInstanceMountOptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SandboxInstanceMountOption)(nil)).Elem()
+}
+
+func (i SandboxInstanceMountOptionArray) ToSandboxInstanceMountOptionArrayOutput() SandboxInstanceMountOptionArrayOutput {
+	return i.ToSandboxInstanceMountOptionArrayOutputWithContext(context.Background())
+}
+
+func (i SandboxInstanceMountOptionArray) ToSandboxInstanceMountOptionArrayOutputWithContext(ctx context.Context) SandboxInstanceMountOptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SandboxInstanceMountOptionArrayOutput)
+}
+
+type SandboxInstanceMountOptionOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceMountOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SandboxInstanceMountOption)(nil)).Elem()
+}
+
+func (o SandboxInstanceMountOptionOutput) ToSandboxInstanceMountOptionOutput() SandboxInstanceMountOptionOutput {
+	return o
+}
+
+func (o SandboxInstanceMountOptionOutput) ToSandboxInstanceMountOptionOutputWithContext(ctx context.Context) SandboxInstanceMountOptionOutput {
+	return o
+}
+
+// Local mount path inside the sandbox instance. By default it inherits the mount path of the storage configuration in the tool.
+func (o SandboxInstanceMountOptionOutput) MountPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceMountOption) *string { return v.MountPath }).(pulumi.StringPtrOutput)
+}
+
+// Name of the storage configuration in the sandbox tool.
+func (o SandboxInstanceMountOptionOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceMountOption) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Read and write permission of the mount. By default it inherits the storage configuration in the tool.
+func (o SandboxInstanceMountOptionOutput) ReadOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceMountOption) *bool { return v.ReadOnly }).(pulumi.BoolPtrOutput)
+}
+
+// Sub path of the storage mounted into the sandbox instance.
+func (o SandboxInstanceMountOptionOutput) SubPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SandboxInstanceMountOption) *string { return v.SubPath }).(pulumi.StringPtrOutput)
+}
+
+type SandboxInstanceMountOptionArrayOutput struct{ *pulumi.OutputState }
+
+func (SandboxInstanceMountOptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SandboxInstanceMountOption)(nil)).Elem()
+}
+
+func (o SandboxInstanceMountOptionArrayOutput) ToSandboxInstanceMountOptionArrayOutput() SandboxInstanceMountOptionArrayOutput {
+	return o
+}
+
+func (o SandboxInstanceMountOptionArrayOutput) ToSandboxInstanceMountOptionArrayOutputWithContext(ctx context.Context) SandboxInstanceMountOptionArrayOutput {
+	return o
+}
+
+func (o SandboxInstanceMountOptionArrayOutput) Index(i pulumi.IntInput) SandboxInstanceMountOptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SandboxInstanceMountOption {
+		return vs[0].([]SandboxInstanceMountOption)[vs[1].(int)]
+	}).(SandboxInstanceMountOptionOutput)
+}
+
 type SandboxToolComputerConfiguration struct {
 	// Built-in OSWorld configuration.
 	OsWorldConfiguration *SandboxToolComputerConfigurationOsWorldConfiguration `pulumi:"osWorldConfiguration"`
@@ -448,7 +2720,7 @@ func (o SandboxToolComputerConfigurationWaaConfigurationPtrOutput) ImageId() pul
 }
 
 type SandboxToolCustomConfiguration struct {
-	// Startup arguments.
+	// Startup arguments. The order is preserved.
 	Args []string `pulumi:"args"`
 	// Startup command.
 	Commands []string `pulumi:"commands"`
@@ -482,7 +2754,7 @@ type SandboxToolCustomConfigurationInput interface {
 }
 
 type SandboxToolCustomConfigurationArgs struct {
-	// Startup arguments.
+	// Startup arguments. The order is preserved.
 	Args pulumi.StringArrayInput `pulumi:"args"`
 	// Startup command.
 	Commands pulumi.StringArrayInput `pulumi:"commands"`
@@ -581,7 +2853,7 @@ func (o SandboxToolCustomConfigurationOutput) ToSandboxToolCustomConfigurationPt
 	}).(SandboxToolCustomConfigurationPtrOutput)
 }
 
-// Startup arguments.
+// Startup arguments. The order is preserved.
 func (o SandboxToolCustomConfigurationOutput) Args() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v SandboxToolCustomConfiguration) []string { return v.Args }).(pulumi.StringArrayOutput)
 }
@@ -657,7 +2929,7 @@ func (o SandboxToolCustomConfigurationPtrOutput) Elem() SandboxToolCustomConfigu
 	}).(SandboxToolCustomConfigurationOutput)
 }
 
-// Startup arguments.
+// Startup arguments. The order is preserved.
 func (o SandboxToolCustomConfigurationPtrOutput) Args() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SandboxToolCustomConfiguration) []string {
 		if v == nil {
@@ -4251,7 +6523,1486 @@ func (o SandboxToolTagArrayOutput) Index(i pulumi.IntInput) SandboxToolTagOutput
 	}).(SandboxToolTagOutput)
 }
 
+type GetSandboxInstancesInstanceSet struct {
+	// Sandbox access authentication mode. Valid values: `DEFAULT` (default, i.e. TOKEN authentication), `TOKEN` (Token authentication, all port access requires a TOKEN), `NONE` (no authentication, all port access does not require a TOKEN), `PUBLIC` (public mode, the ENVD management port (49983) access requires a TOKEN while other ports do not). Default value: `DEFAULT`.
+	AuthMode string `pulumi:"authMode"`
+	// Sandbox configuration of desktop computer environments.
+	ComputerConfiguration GetSandboxInstancesInstanceSetComputerConfiguration `pulumi:"computerConfiguration"`
+	// Creation time in ISO 8601 format.
+	CreateTime string `pulumi:"createTime"`
+	// Custom configuration of the sandbox instance.
+	CustomConfiguration GetSandboxInstancesInstanceSetCustomConfiguration `pulumi:"customConfiguration"`
+	// Expiration time in ISO 8601 format. Null means no expiration time.
+	ExpiresAt string `pulumi:"expiresAt"`
+	// Unique identifier of the sandbox instance.
+	InstanceId string `pulumi:"instanceId"`
+	// Sandbox instance metadata.
+	Metadatas []GetSandboxInstancesInstanceSetMetadata `pulumi:"metadatas"`
+	// Storage mount options.
+	MountOptions []GetSandboxInstancesInstanceSetMountOption `pulumi:"mountOptions"`
+	// Network mode. Valid values: `PUBLIC` (public network access), `SANDBOX` (no network), `INTERNAL_SERVICE` (Tencent Cloud internal public services). It can override the network configuration at the tool level, but it is ineffective if the tool itself does not support VPC networks.
+	NetworkMode string `pulumi:"networkMode"`
+	// Whether the instance is persistent.
+	Persistent bool `pulumi:"persistent"`
+	// Instance status. Valid values: `STARTING` (starting), `RUNNING` (running), `STOPPING` (stopping), `STOPPED` (stopped), `STOP_FAILED` (stop failed), `FAILED` (failed), `RESIZING` (updating instance specifications).
+	Status string `pulumi:"status"`
+	// Stop reason: `manual` (manual), `timeout` (timeout), `error` (error), `system` (system). It has a value only when the status is `STOPPED`, `STOP_FAILED` or `FAILED`. When the provider fails to stop the instance, the status is `STOP_FAILED` and the reason is `error`.
+	StopReason string `pulumi:"stopReason"`
+	// Timeout in seconds. Null means no timeout is set.
+	TimeoutSeconds int `pulumi:"timeoutSeconds"`
+	// Id of the sandbox tool the instance belongs to.
+	ToolId string `pulumi:"toolId"`
+	// Name of the sandbox tool the instance belongs to.
+	ToolName string `pulumi:"toolName"`
+	// Last updated time in ISO 8601 format.
+	UpdateTime string `pulumi:"updateTime"`
+}
+
+// GetSandboxInstancesInstanceSetInput is an input type that accepts GetSandboxInstancesInstanceSetArgs and GetSandboxInstancesInstanceSetOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetInput` via:
+//
+//	GetSandboxInstancesInstanceSetArgs{...}
+type GetSandboxInstancesInstanceSetInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetOutput() GetSandboxInstancesInstanceSetOutput
+	ToGetSandboxInstancesInstanceSetOutputWithContext(context.Context) GetSandboxInstancesInstanceSetOutput
+}
+
+type GetSandboxInstancesInstanceSetArgs struct {
+	// Sandbox access authentication mode. Valid values: `DEFAULT` (default, i.e. TOKEN authentication), `TOKEN` (Token authentication, all port access requires a TOKEN), `NONE` (no authentication, all port access does not require a TOKEN), `PUBLIC` (public mode, the ENVD management port (49983) access requires a TOKEN while other ports do not). Default value: `DEFAULT`.
+	AuthMode pulumi.StringInput `pulumi:"authMode"`
+	// Sandbox configuration of desktop computer environments.
+	ComputerConfiguration GetSandboxInstancesInstanceSetComputerConfigurationInput `pulumi:"computerConfiguration"`
+	// Creation time in ISO 8601 format.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// Custom configuration of the sandbox instance.
+	CustomConfiguration GetSandboxInstancesInstanceSetCustomConfigurationInput `pulumi:"customConfiguration"`
+	// Expiration time in ISO 8601 format. Null means no expiration time.
+	ExpiresAt pulumi.StringInput `pulumi:"expiresAt"`
+	// Unique identifier of the sandbox instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Sandbox instance metadata.
+	Metadatas GetSandboxInstancesInstanceSetMetadataArrayInput `pulumi:"metadatas"`
+	// Storage mount options.
+	MountOptions GetSandboxInstancesInstanceSetMountOptionArrayInput `pulumi:"mountOptions"`
+	// Network mode. Valid values: `PUBLIC` (public network access), `SANDBOX` (no network), `INTERNAL_SERVICE` (Tencent Cloud internal public services). It can override the network configuration at the tool level, but it is ineffective if the tool itself does not support VPC networks.
+	NetworkMode pulumi.StringInput `pulumi:"networkMode"`
+	// Whether the instance is persistent.
+	Persistent pulumi.BoolInput `pulumi:"persistent"`
+	// Instance status. Valid values: `STARTING` (starting), `RUNNING` (running), `STOPPING` (stopping), `STOPPED` (stopped), `STOP_FAILED` (stop failed), `FAILED` (failed), `RESIZING` (updating instance specifications).
+	Status pulumi.StringInput `pulumi:"status"`
+	// Stop reason: `manual` (manual), `timeout` (timeout), `error` (error), `system` (system). It has a value only when the status is `STOPPED`, `STOP_FAILED` or `FAILED`. When the provider fails to stop the instance, the status is `STOP_FAILED` and the reason is `error`.
+	StopReason pulumi.StringInput `pulumi:"stopReason"`
+	// Timeout in seconds. Null means no timeout is set.
+	TimeoutSeconds pulumi.IntInput `pulumi:"timeoutSeconds"`
+	// Id of the sandbox tool the instance belongs to.
+	ToolId pulumi.StringInput `pulumi:"toolId"`
+	// Name of the sandbox tool the instance belongs to.
+	ToolName pulumi.StringInput `pulumi:"toolName"`
+	// Last updated time in ISO 8601 format.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+}
+
+func (GetSandboxInstancesInstanceSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSet)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetArgs) ToGetSandboxInstancesInstanceSetOutput() GetSandboxInstancesInstanceSetOutput {
+	return i.ToGetSandboxInstancesInstanceSetOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetArgs) ToGetSandboxInstancesInstanceSetOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetOutput)
+}
+
+// GetSandboxInstancesInstanceSetArrayInput is an input type that accepts GetSandboxInstancesInstanceSetArray and GetSandboxInstancesInstanceSetArrayOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetArrayInput` via:
+//
+//	GetSandboxInstancesInstanceSetArray{ GetSandboxInstancesInstanceSetArgs{...} }
+type GetSandboxInstancesInstanceSetArrayInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetArrayOutput() GetSandboxInstancesInstanceSetArrayOutput
+	ToGetSandboxInstancesInstanceSetArrayOutputWithContext(context.Context) GetSandboxInstancesInstanceSetArrayOutput
+}
+
+type GetSandboxInstancesInstanceSetArray []GetSandboxInstancesInstanceSetInput
+
+func (GetSandboxInstancesInstanceSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSet)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetArray) ToGetSandboxInstancesInstanceSetArrayOutput() GetSandboxInstancesInstanceSetArrayOutput {
+	return i.ToGetSandboxInstancesInstanceSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetArray) ToGetSandboxInstancesInstanceSetArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetArrayOutput)
+}
+
+type GetSandboxInstancesInstanceSetOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSet)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetOutput) ToGetSandboxInstancesInstanceSetOutput() GetSandboxInstancesInstanceSetOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetOutput) ToGetSandboxInstancesInstanceSetOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetOutput {
+	return o
+}
+
+// Sandbox access authentication mode. Valid values: `DEFAULT` (default, i.e. TOKEN authentication), `TOKEN` (Token authentication, all port access requires a TOKEN), `NONE` (no authentication, all port access does not require a TOKEN), `PUBLIC` (public mode, the ENVD management port (49983) access requires a TOKEN while other ports do not). Default value: `DEFAULT`.
+func (o GetSandboxInstancesInstanceSetOutput) AuthMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.AuthMode }).(pulumi.StringOutput)
+}
+
+// Sandbox configuration of desktop computer environments.
+func (o GetSandboxInstancesInstanceSetOutput) ComputerConfiguration() GetSandboxInstancesInstanceSetComputerConfigurationOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) GetSandboxInstancesInstanceSetComputerConfiguration {
+		return v.ComputerConfiguration
+	}).(GetSandboxInstancesInstanceSetComputerConfigurationOutput)
+}
+
+// Creation time in ISO 8601 format.
+func (o GetSandboxInstancesInstanceSetOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Custom configuration of the sandbox instance.
+func (o GetSandboxInstancesInstanceSetOutput) CustomConfiguration() GetSandboxInstancesInstanceSetCustomConfigurationOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) GetSandboxInstancesInstanceSetCustomConfiguration {
+		return v.CustomConfiguration
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationOutput)
+}
+
+// Expiration time in ISO 8601 format. Null means no expiration time.
+func (o GetSandboxInstancesInstanceSetOutput) ExpiresAt() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.ExpiresAt }).(pulumi.StringOutput)
+}
+
+// Unique identifier of the sandbox instance.
+func (o GetSandboxInstancesInstanceSetOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// Sandbox instance metadata.
+func (o GetSandboxInstancesInstanceSetOutput) Metadatas() GetSandboxInstancesInstanceSetMetadataArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) []GetSandboxInstancesInstanceSetMetadata { return v.Metadatas }).(GetSandboxInstancesInstanceSetMetadataArrayOutput)
+}
+
+// Storage mount options.
+func (o GetSandboxInstancesInstanceSetOutput) MountOptions() GetSandboxInstancesInstanceSetMountOptionArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) []GetSandboxInstancesInstanceSetMountOption {
+		return v.MountOptions
+	}).(GetSandboxInstancesInstanceSetMountOptionArrayOutput)
+}
+
+// Network mode. Valid values: `PUBLIC` (public network access), `SANDBOX` (no network), `INTERNAL_SERVICE` (Tencent Cloud internal public services). It can override the network configuration at the tool level, but it is ineffective if the tool itself does not support VPC networks.
+func (o GetSandboxInstancesInstanceSetOutput) NetworkMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.NetworkMode }).(pulumi.StringOutput)
+}
+
+// Whether the instance is persistent.
+func (o GetSandboxInstancesInstanceSetOutput) Persistent() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) bool { return v.Persistent }).(pulumi.BoolOutput)
+}
+
+// Instance status. Valid values: `STARTING` (starting), `RUNNING` (running), `STOPPING` (stopping), `STOPPED` (stopped), `STOP_FAILED` (stop failed), `FAILED` (failed), `RESIZING` (updating instance specifications).
+func (o GetSandboxInstancesInstanceSetOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Stop reason: `manual` (manual), `timeout` (timeout), `error` (error), `system` (system). It has a value only when the status is `STOPPED`, `STOP_FAILED` or `FAILED`. When the provider fails to stop the instance, the status is `STOP_FAILED` and the reason is `error`.
+func (o GetSandboxInstancesInstanceSetOutput) StopReason() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.StopReason }).(pulumi.StringOutput)
+}
+
+// Timeout in seconds. Null means no timeout is set.
+func (o GetSandboxInstancesInstanceSetOutput) TimeoutSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) int { return v.TimeoutSeconds }).(pulumi.IntOutput)
+}
+
+// Id of the sandbox tool the instance belongs to.
+func (o GetSandboxInstancesInstanceSetOutput) ToolId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.ToolId }).(pulumi.StringOutput)
+}
+
+// Name of the sandbox tool the instance belongs to.
+func (o GetSandboxInstancesInstanceSetOutput) ToolName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.ToolName }).(pulumi.StringOutput)
+}
+
+// Last updated time in ISO 8601 format.
+func (o GetSandboxInstancesInstanceSetOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSet) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+type GetSandboxInstancesInstanceSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSet)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetArrayOutput) ToGetSandboxInstancesInstanceSetArrayOutput() GetSandboxInstancesInstanceSetArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetArrayOutput) ToGetSandboxInstancesInstanceSetArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetArrayOutput) Index(i pulumi.IntInput) GetSandboxInstancesInstanceSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSandboxInstancesInstanceSet {
+		return vs[0].([]GetSandboxInstancesInstanceSet)[vs[1].(int)]
+	}).(GetSandboxInstancesInstanceSetOutput)
+}
+
+type GetSandboxInstancesInstanceSetComputerConfiguration struct {
+	// Built-in OSWorld configuration.
+	OsWorldConfiguration GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfiguration `pulumi:"osWorldConfiguration"`
+	// WAA sandbox tool configuration.
+	WaaConfiguration GetSandboxInstancesInstanceSetComputerConfigurationWaaConfiguration `pulumi:"waaConfiguration"`
+}
+
+// GetSandboxInstancesInstanceSetComputerConfigurationInput is an input type that accepts GetSandboxInstancesInstanceSetComputerConfigurationArgs and GetSandboxInstancesInstanceSetComputerConfigurationOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetComputerConfigurationInput` via:
+//
+//	GetSandboxInstancesInstanceSetComputerConfigurationArgs{...}
+type GetSandboxInstancesInstanceSetComputerConfigurationInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetComputerConfigurationOutput() GetSandboxInstancesInstanceSetComputerConfigurationOutput
+	ToGetSandboxInstancesInstanceSetComputerConfigurationOutputWithContext(context.Context) GetSandboxInstancesInstanceSetComputerConfigurationOutput
+}
+
+type GetSandboxInstancesInstanceSetComputerConfigurationArgs struct {
+	// Built-in OSWorld configuration.
+	OsWorldConfiguration GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationInput `pulumi:"osWorldConfiguration"`
+	// WAA sandbox tool configuration.
+	WaaConfiguration GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationInput `pulumi:"waaConfiguration"`
+}
+
+func (GetSandboxInstancesInstanceSetComputerConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetComputerConfiguration)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetComputerConfigurationArgs) ToGetSandboxInstancesInstanceSetComputerConfigurationOutput() GetSandboxInstancesInstanceSetComputerConfigurationOutput {
+	return i.ToGetSandboxInstancesInstanceSetComputerConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetComputerConfigurationArgs) ToGetSandboxInstancesInstanceSetComputerConfigurationOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetComputerConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetComputerConfigurationOutput)
+}
+
+type GetSandboxInstancesInstanceSetComputerConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetComputerConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetComputerConfiguration)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetComputerConfigurationOutput) ToGetSandboxInstancesInstanceSetComputerConfigurationOutput() GetSandboxInstancesInstanceSetComputerConfigurationOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetComputerConfigurationOutput) ToGetSandboxInstancesInstanceSetComputerConfigurationOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetComputerConfigurationOutput {
+	return o
+}
+
+// Built-in OSWorld configuration.
+func (o GetSandboxInstancesInstanceSetComputerConfigurationOutput) OsWorldConfiguration() GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetComputerConfiguration) GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfiguration {
+		return v.OsWorldConfiguration
+	}).(GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput)
+}
+
+// WAA sandbox tool configuration.
+func (o GetSandboxInstancesInstanceSetComputerConfigurationOutput) WaaConfiguration() GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetComputerConfiguration) GetSandboxInstancesInstanceSetComputerConfigurationWaaConfiguration {
+		return v.WaaConfiguration
+	}).(GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput)
+}
+
+type GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfiguration struct {
+	// Built-in OSWorld version. Valid values: `osworld1` (osworld v1), `osworld2` (osworld v2). Default value: `osworld1`.
+	Version string `pulumi:"version"`
+}
+
+// GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationInput is an input type that accepts GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationArgs and GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationInput` via:
+//
+//	GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationArgs{...}
+type GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput() GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput
+	ToGetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutputWithContext(context.Context) GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput
+}
+
+type GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationArgs struct {
+	// Built-in OSWorld version. Valid values: `osworld1` (osworld v1), `osworld2` (osworld v2). Default value: `osworld1`.
+	Version pulumi.StringInput `pulumi:"version"`
+}
+
+func (GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfiguration)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationArgs) ToGetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput() GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput {
+	return i.ToGetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationArgs) ToGetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput)
+}
+
+type GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfiguration)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput) ToGetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput() GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput) ToGetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput {
+	return o
+}
+
+// Built-in OSWorld version. Valid values: `osworld1` (osworld v1), `osworld2` (osworld v2). Default value: `osworld1`.
+func (o GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfiguration) string {
+		return v.Version
+	}).(pulumi.StringOutput)
+}
+
+type GetSandboxInstancesInstanceSetComputerConfigurationWaaConfiguration struct {
+	// Id of the custom WAA image.
+	ImageId string `pulumi:"imageId"`
+}
+
+// GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationInput is an input type that accepts GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationArgs and GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationInput` via:
+//
+//	GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationArgs{...}
+type GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput() GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput
+	ToGetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutputWithContext(context.Context) GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput
+}
+
+type GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationArgs struct {
+	// Id of the custom WAA image.
+	ImageId pulumi.StringInput `pulumi:"imageId"`
+}
+
+func (GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetComputerConfigurationWaaConfiguration)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationArgs) ToGetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput() GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput {
+	return i.ToGetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationArgs) ToGetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput)
+}
+
+type GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetComputerConfigurationWaaConfiguration)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput) ToGetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput() GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput) ToGetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput {
+	return o
+}
+
+// Id of the custom WAA image.
+func (o GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput) ImageId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetComputerConfigurationWaaConfiguration) string { return v.ImageId }).(pulumi.StringOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfiguration struct {
+	// Startup arguments.
+	Args []string `pulumi:"args"`
+	// Startup command.
+	Commands []string `pulumi:"commands"`
+	// Sandbox DNS configuration.
+	DnsConfig GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig `pulumi:"dnsConfig"`
+	// Environment variables.
+	Envs []GetSandboxInstancesInstanceSetCustomConfigurationEnv `pulumi:"envs"`
+	// Image address.
+	Image string `pulumi:"image"`
+	// Image digest.
+	ImageDigest string `pulumi:"imageDigest"`
+	// Image registry type. Valid values: `enterprise`, `personal`, `custom`. `enterprise`: TCR enterprise container image service; `personal`: CCR personal container image service.
+	ImageRegistryType string `pulumi:"imageRegistryType"`
+	// Port configuration.
+	Ports []GetSandboxInstancesInstanceSetCustomConfigurationPort `pulumi:"ports"`
+	// Probe configuration.
+	Probe GetSandboxInstancesInstanceSetCustomConfigurationProbe `pulumi:"probe"`
+	// Resource configuration.
+	Resources GetSandboxInstancesInstanceSetCustomConfigurationResources `pulumi:"resources"`
+	// Sandbox security context.
+	SecurityContext GetSandboxInstancesInstanceSetCustomConfigurationSecurityContext `pulumi:"securityContext"`
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationArgs and GetSandboxInstancesInstanceSetCustomConfigurationOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationArgs{...}
+type GetSandboxInstancesInstanceSetCustomConfigurationInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationOutput() GetSandboxInstancesInstanceSetCustomConfigurationOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationArgs struct {
+	// Startup arguments.
+	Args pulumi.StringArrayInput `pulumi:"args"`
+	// Startup command.
+	Commands pulumi.StringArrayInput `pulumi:"commands"`
+	// Sandbox DNS configuration.
+	DnsConfig GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigInput `pulumi:"dnsConfig"`
+	// Environment variables.
+	Envs GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayInput `pulumi:"envs"`
+	// Image address.
+	Image pulumi.StringInput `pulumi:"image"`
+	// Image digest.
+	ImageDigest pulumi.StringInput `pulumi:"imageDigest"`
+	// Image registry type. Valid values: `enterprise`, `personal`, `custom`. `enterprise`: TCR enterprise container image service; `personal`: CCR personal container image service.
+	ImageRegistryType pulumi.StringInput `pulumi:"imageRegistryType"`
+	// Port configuration.
+	Ports GetSandboxInstancesInstanceSetCustomConfigurationPortArrayInput `pulumi:"ports"`
+	// Probe configuration.
+	Probe GetSandboxInstancesInstanceSetCustomConfigurationProbeInput `pulumi:"probe"`
+	// Resource configuration.
+	Resources GetSandboxInstancesInstanceSetCustomConfigurationResourcesInput `pulumi:"resources"`
+	// Sandbox security context.
+	SecurityContext GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextInput `pulumi:"securityContext"`
+}
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfiguration)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationOutput() GetSandboxInstancesInstanceSetCustomConfigurationOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfiguration)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationOutput() GetSandboxInstancesInstanceSetCustomConfigurationOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationOutput {
+	return o
+}
+
+// Startup arguments.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) Args() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) []string { return v.Args }).(pulumi.StringArrayOutput)
+}
+
+// Startup command.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) Commands() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) []string { return v.Commands }).(pulumi.StringArrayOutput)
+}
+
+// Sandbox DNS configuration.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) DnsConfig() GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig {
+		return v.DnsConfig
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput)
+}
+
+// Environment variables.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) Envs() GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) []GetSandboxInstancesInstanceSetCustomConfigurationEnv {
+		return v.Envs
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput)
+}
+
+// Image address.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) Image() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) string { return v.Image }).(pulumi.StringOutput)
+}
+
+// Image digest.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) ImageDigest() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) string { return v.ImageDigest }).(pulumi.StringOutput)
+}
+
+// Image registry type. Valid values: `enterprise`, `personal`, `custom`. `enterprise`: TCR enterprise container image service; `personal`: CCR personal container image service.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) ImageRegistryType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) string { return v.ImageRegistryType }).(pulumi.StringOutput)
+}
+
+// Port configuration.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) Ports() GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) []GetSandboxInstancesInstanceSetCustomConfigurationPort {
+		return v.Ports
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput)
+}
+
+// Probe configuration.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) Probe() GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) GetSandboxInstancesInstanceSetCustomConfigurationProbe {
+		return v.Probe
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput)
+}
+
+// Resource configuration.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) Resources() GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) GetSandboxInstancesInstanceSetCustomConfigurationResources {
+		return v.Resources
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput)
+}
+
+// Sandbox security context.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationOutput) SecurityContext() GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfiguration) GetSandboxInstancesInstanceSetCustomConfigurationSecurityContext {
+		return v.SecurityContext
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig struct {
+	// Configuration options, corresponding to the options of resolv.conf.
+	Options []string `pulumi:"options"`
+	// Search domains, corresponding to the `search` directive of resolv.conf.
+	Searches []string `pulumi:"searches"`
+	// DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+	Servers []string `pulumi:"servers"`
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigArgs and GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigArgs{...}
+type GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput() GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigArgs struct {
+	// Configuration options, corresponding to the options of resolv.conf.
+	Options pulumi.StringArrayInput `pulumi:"options"`
+	// Search domains, corresponding to the `search` directive of resolv.conf.
+	Searches pulumi.StringArrayInput `pulumi:"searches"`
+	// DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+	Servers pulumi.StringArrayInput `pulumi:"servers"`
+}
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput() GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput() GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput {
+	return o
+}
+
+// Configuration options, corresponding to the options of resolv.conf.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput) Options() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig) []string { return v.Options }).(pulumi.StringArrayOutput)
+}
+
+// Search domains, corresponding to the `search` directive of resolv.conf.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput) Searches() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig) []string { return v.Searches }).(pulumi.StringArrayOutput)
+}
+
+// DNS server addresses. Valid IP addresses are required. Default value: `10.0.0.1`.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput) Servers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationDnsConfig) []string { return v.Servers }).(pulumi.StringArrayOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationEnv struct {
+	// Name of the storage configuration in the sandbox tool.
+	Name string `pulumi:"name"`
+	// Metadata value.
+	Value string `pulumi:"value"`
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationEnvInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationEnvArgs and GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationEnvInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationEnvArgs{...}
+type GetSandboxInstancesInstanceSetCustomConfigurationEnvInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationEnvOutput() GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationEnvOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationEnvArgs struct {
+	// Name of the storage configuration in the sandbox tool.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Metadata value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationEnv)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationEnvArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationEnvOutput() GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationEnvOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationEnvArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationEnvOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput)
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationEnvArray and GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationEnvArray{ GetSandboxInstancesInstanceSetCustomConfigurationEnvArgs{...} }
+type GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput() GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationEnvArray []GetSandboxInstancesInstanceSetCustomConfigurationEnvInput
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSetCustomConfigurationEnv)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationEnvArray) ToGetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput() GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationEnvArray) ToGetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationEnv)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationEnvOutput() GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationEnvOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput {
+	return o
+}
+
+// Name of the storage configuration in the sandbox tool.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationEnv) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Metadata value.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationEnv) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSetCustomConfigurationEnv)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput() GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput) Index(i pulumi.IntInput) GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSandboxInstancesInstanceSetCustomConfigurationEnv {
+		return vs[0].([]GetSandboxInstancesInstanceSetCustomConfigurationEnv)[vs[1].(int)]
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationPort struct {
+	// Name of the storage configuration in the sandbox tool.
+	Name string `pulumi:"name"`
+	// Port number.
+	Port int `pulumi:"port"`
+	// Protocol.
+	Protocol string `pulumi:"protocol"`
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationPortInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationPortArgs and GetSandboxInstancesInstanceSetCustomConfigurationPortOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationPortInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationPortArgs{...}
+type GetSandboxInstancesInstanceSetCustomConfigurationPortInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationPortOutput() GetSandboxInstancesInstanceSetCustomConfigurationPortOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationPortOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationPortOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationPortArgs struct {
+	// Name of the storage configuration in the sandbox tool.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Port number.
+	Port pulumi.IntInput `pulumi:"port"`
+	// Protocol.
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+}
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationPortArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationPort)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationPortArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationPortOutput() GetSandboxInstancesInstanceSetCustomConfigurationPortOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationPortOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationPortArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationPortOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationPortOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationPortOutput)
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationPortArrayInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationPortArray and GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationPortArrayInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationPortArray{ GetSandboxInstancesInstanceSetCustomConfigurationPortArgs{...} }
+type GetSandboxInstancesInstanceSetCustomConfigurationPortArrayInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput() GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationPortArray []GetSandboxInstancesInstanceSetCustomConfigurationPortInput
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationPortArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSetCustomConfigurationPort)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationPortArray) ToGetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput() GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationPortArray) ToGetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationPortOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationPortOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationPort)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationPortOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationPortOutput() GetSandboxInstancesInstanceSetCustomConfigurationPortOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationPortOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationPortOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationPortOutput {
+	return o
+}
+
+// Name of the storage configuration in the sandbox tool.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationPortOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationPort) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Port number.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationPortOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationPort) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// Protocol.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationPortOutput) Protocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationPort) string { return v.Protocol }).(pulumi.StringOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSetCustomConfigurationPort)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput() GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput) Index(i pulumi.IntInput) GetSandboxInstancesInstanceSetCustomConfigurationPortOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSandboxInstancesInstanceSetCustomConfigurationPort {
+		return vs[0].([]GetSandboxInstancesInstanceSetCustomConfigurationPort)[vs[1].(int)]
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationPortOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationProbe struct {
+	// Failure threshold of the health check.
+	FailureThreshold int `pulumi:"failureThreshold"`
+	// HTTP GET probe configuration.
+	HttpGet GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet `pulumi:"httpGet"`
+	// Interval in milliseconds between two health check probes.
+	ProbePeriodMs int `pulumi:"probePeriodMs"`
+	// Timeout in milliseconds of a single health check probe.
+	ProbeTimeoutMs int `pulumi:"probeTimeoutMs"`
+	// Timeout in milliseconds for the health check to become ready.
+	ReadyTimeoutMs int `pulumi:"readyTimeoutMs"`
+	// Success threshold of the health check.
+	SuccessThreshold int `pulumi:"successThreshold"`
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationProbeInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationProbeArgs and GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationProbeInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationProbeArgs{...}
+type GetSandboxInstancesInstanceSetCustomConfigurationProbeInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationProbeOutput() GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationProbeOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationProbeArgs struct {
+	// Failure threshold of the health check.
+	FailureThreshold pulumi.IntInput `pulumi:"failureThreshold"`
+	// HTTP GET probe configuration.
+	HttpGet GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetInput `pulumi:"httpGet"`
+	// Interval in milliseconds between two health check probes.
+	ProbePeriodMs pulumi.IntInput `pulumi:"probePeriodMs"`
+	// Timeout in milliseconds of a single health check probe.
+	ProbeTimeoutMs pulumi.IntInput `pulumi:"probeTimeoutMs"`
+	// Timeout in milliseconds for the health check to become ready.
+	ReadyTimeoutMs pulumi.IntInput `pulumi:"readyTimeoutMs"`
+	// Success threshold of the health check.
+	SuccessThreshold pulumi.IntInput `pulumi:"successThreshold"`
+}
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationProbeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationProbe)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationProbeArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationProbeOutput() GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationProbeOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationProbeArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationProbeOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationProbe)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationProbeOutput() GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationProbeOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput {
+	return o
+}
+
+// Failure threshold of the health check.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput) FailureThreshold() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationProbe) int { return v.FailureThreshold }).(pulumi.IntOutput)
+}
+
+// HTTP GET probe configuration.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput) HttpGet() GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationProbe) GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet {
+		return v.HttpGet
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput)
+}
+
+// Interval in milliseconds between two health check probes.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput) ProbePeriodMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationProbe) int { return v.ProbePeriodMs }).(pulumi.IntOutput)
+}
+
+// Timeout in milliseconds of a single health check probe.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput) ProbeTimeoutMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationProbe) int { return v.ProbeTimeoutMs }).(pulumi.IntOutput)
+}
+
+// Timeout in milliseconds for the health check to become ready.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput) ReadyTimeoutMs() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationProbe) int { return v.ReadyTimeoutMs }).(pulumi.IntOutput)
+}
+
+// Success threshold of the health check.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput) SuccessThreshold() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationProbe) int { return v.SuccessThreshold }).(pulumi.IntOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet struct {
+	// Request path.
+	Path string `pulumi:"path"`
+	// Port number.
+	Port int `pulumi:"port"`
+	// Request scheme.
+	Scheme string `pulumi:"scheme"`
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetArgs and GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetArgs{...}
+type GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput() GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetArgs struct {
+	// Request path.
+	Path pulumi.StringInput `pulumi:"path"`
+	// Port number.
+	Port pulumi.IntInput `pulumi:"port"`
+	// Request scheme.
+	Scheme pulumi.StringInput `pulumi:"scheme"`
+}
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput() GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput() GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput {
+	return o
+}
+
+// Request path.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet) string { return v.Path }).(pulumi.StringOutput)
+}
+
+// Port number.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput) Port() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet) int { return v.Port }).(pulumi.IntOutput)
+}
+
+// Request scheme.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput) Scheme() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGet) string { return v.Scheme }).(pulumi.StringOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationResources struct {
+	// Amount of cpu resources.
+	Cpu string `pulumi:"cpu"`
+	// Amount of memory resources.
+	Memory string `pulumi:"memory"`
+	// Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`. Note: this field may return null, which indicates no valid value.
+	Storage string `pulumi:"storage"`
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationResourcesInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationResourcesArgs and GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationResourcesInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationResourcesArgs{...}
+type GetSandboxInstancesInstanceSetCustomConfigurationResourcesInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput() GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationResourcesOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationResourcesArgs struct {
+	// Amount of cpu resources.
+	Cpu pulumi.StringInput `pulumi:"cpu"`
+	// Amount of memory resources.
+	Memory pulumi.StringInput `pulumi:"memory"`
+	// Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`. Note: this field may return null, which indicates no valid value.
+	Storage pulumi.StringInput `pulumi:"storage"`
+}
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationResourcesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationResources)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationResourcesArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput() GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationResourcesOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationResourcesArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationResourcesOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationResources)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput() GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationResourcesOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput {
+	return o
+}
+
+// Amount of cpu resources.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput) Cpu() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationResources) string { return v.Cpu }).(pulumi.StringOutput)
+}
+
+// Amount of memory resources.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput) Memory() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationResources) string { return v.Memory }).(pulumi.StringOutput)
+}
+
+// Custom disk size. Valid values: `1Gi`, `5Gi`, `10Gi`, `20Gi`. Note: this field may return null, which indicates no valid value.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput) Storage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationResources) string { return v.Storage }).(pulumi.StringOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationSecurityContext struct {
+	// POSIX capabilities that can be added to or removed from the running container.
+	Capabilities GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilities `pulumi:"capabilities"`
+	// Whether privileged mode is enabled. Default value: `true`.
+	Privileged bool `pulumi:"privileged"`
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextArgs and GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextArgs{...}
+type GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput() GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextArgs struct {
+	// POSIX capabilities that can be added to or removed from the running container.
+	Capabilities GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesInput `pulumi:"capabilities"`
+	// Whether privileged mode is enabled. Default value: `true`.
+	Privileged pulumi.BoolInput `pulumi:"privileged"`
+}
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationSecurityContext)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput() GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationSecurityContext)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput() GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput {
+	return o
+}
+
+// POSIX capabilities that can be added to or removed from the running container.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput) Capabilities() GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationSecurityContext) GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilities {
+		return v.Capabilities
+	}).(GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput)
+}
+
+// Whether privileged mode is enabled. Default value: `true`.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput) Privileged() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationSecurityContext) bool { return v.Privileged }).(pulumi.BoolOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilities struct {
+	// Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+	Adds []string `pulumi:"adds"`
+	// Capabilities to drop. Reference value: `["ALL"]`.
+	Drops []string `pulumi:"drops"`
+}
+
+// GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesInput is an input type that accepts GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesArgs and GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesInput` via:
+//
+//	GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesArgs{...}
+type GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput() GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput
+	ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutputWithContext(context.Context) GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesArgs struct {
+	// Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+	Adds pulumi.StringArrayInput `pulumi:"adds"`
+	// Capabilities to drop. Reference value: `["ALL"]`.
+	Drops pulumi.StringArrayInput `pulumi:"drops"`
+}
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilities)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput() GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput {
+	return i.ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesArgs) ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput)
+}
+
+type GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilities)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput() GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput) ToGetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput {
+	return o
+}
+
+// Capabilities to add. Reference value: `["SYS_ADMIN"]`.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput) Adds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilities) []string {
+		return v.Adds
+	}).(pulumi.StringArrayOutput)
+}
+
+// Capabilities to drop. Reference value: `["ALL"]`.
+func (o GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput) Drops() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilities) []string {
+		return v.Drops
+	}).(pulumi.StringArrayOutput)
+}
+
+type GetSandboxInstancesInstanceSetMetadata struct {
+	// Name of the storage configuration in the sandbox tool.
+	Name string `pulumi:"name"`
+	// Metadata value.
+	Value string `pulumi:"value"`
+}
+
+// GetSandboxInstancesInstanceSetMetadataInput is an input type that accepts GetSandboxInstancesInstanceSetMetadataArgs and GetSandboxInstancesInstanceSetMetadataOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetMetadataInput` via:
+//
+//	GetSandboxInstancesInstanceSetMetadataArgs{...}
+type GetSandboxInstancesInstanceSetMetadataInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetMetadataOutput() GetSandboxInstancesInstanceSetMetadataOutput
+	ToGetSandboxInstancesInstanceSetMetadataOutputWithContext(context.Context) GetSandboxInstancesInstanceSetMetadataOutput
+}
+
+type GetSandboxInstancesInstanceSetMetadataArgs struct {
+	// Name of the storage configuration in the sandbox tool.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Metadata value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetSandboxInstancesInstanceSetMetadataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetMetadata)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetMetadataArgs) ToGetSandboxInstancesInstanceSetMetadataOutput() GetSandboxInstancesInstanceSetMetadataOutput {
+	return i.ToGetSandboxInstancesInstanceSetMetadataOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetMetadataArgs) ToGetSandboxInstancesInstanceSetMetadataOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetMetadataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetMetadataOutput)
+}
+
+// GetSandboxInstancesInstanceSetMetadataArrayInput is an input type that accepts GetSandboxInstancesInstanceSetMetadataArray and GetSandboxInstancesInstanceSetMetadataArrayOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetMetadataArrayInput` via:
+//
+//	GetSandboxInstancesInstanceSetMetadataArray{ GetSandboxInstancesInstanceSetMetadataArgs{...} }
+type GetSandboxInstancesInstanceSetMetadataArrayInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetMetadataArrayOutput() GetSandboxInstancesInstanceSetMetadataArrayOutput
+	ToGetSandboxInstancesInstanceSetMetadataArrayOutputWithContext(context.Context) GetSandboxInstancesInstanceSetMetadataArrayOutput
+}
+
+type GetSandboxInstancesInstanceSetMetadataArray []GetSandboxInstancesInstanceSetMetadataInput
+
+func (GetSandboxInstancesInstanceSetMetadataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSetMetadata)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetMetadataArray) ToGetSandboxInstancesInstanceSetMetadataArrayOutput() GetSandboxInstancesInstanceSetMetadataArrayOutput {
+	return i.ToGetSandboxInstancesInstanceSetMetadataArrayOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetMetadataArray) ToGetSandboxInstancesInstanceSetMetadataArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetMetadataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetMetadataArrayOutput)
+}
+
+type GetSandboxInstancesInstanceSetMetadataOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetMetadataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetMetadata)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetMetadataOutput) ToGetSandboxInstancesInstanceSetMetadataOutput() GetSandboxInstancesInstanceSetMetadataOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetMetadataOutput) ToGetSandboxInstancesInstanceSetMetadataOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetMetadataOutput {
+	return o
+}
+
+// Name of the storage configuration in the sandbox tool.
+func (o GetSandboxInstancesInstanceSetMetadataOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetMetadata) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Metadata value.
+func (o GetSandboxInstancesInstanceSetMetadataOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetMetadata) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetSandboxInstancesInstanceSetMetadataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetMetadataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSetMetadata)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetMetadataArrayOutput) ToGetSandboxInstancesInstanceSetMetadataArrayOutput() GetSandboxInstancesInstanceSetMetadataArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetMetadataArrayOutput) ToGetSandboxInstancesInstanceSetMetadataArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetMetadataArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetMetadataArrayOutput) Index(i pulumi.IntInput) GetSandboxInstancesInstanceSetMetadataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSandboxInstancesInstanceSetMetadata {
+		return vs[0].([]GetSandboxInstancesInstanceSetMetadata)[vs[1].(int)]
+	}).(GetSandboxInstancesInstanceSetMetadataOutput)
+}
+
+type GetSandboxInstancesInstanceSetMountOption struct {
+	// Local mount path of the sandbox instance (optional). By default it inherits the storage configuration of the tool.
+	MountPath string `pulumi:"mountPath"`
+	// Name of the storage configuration in the sandbox tool.
+	Name string `pulumi:"name"`
+	// Read and write permission of the sandbox instance storage mount (optional). By default it inherits the storage configuration of the tool.
+	ReadOnly bool `pulumi:"readOnly"`
+	// Sub path of the sandbox instance storage mount (optional).
+	SubPath string `pulumi:"subPath"`
+}
+
+// GetSandboxInstancesInstanceSetMountOptionInput is an input type that accepts GetSandboxInstancesInstanceSetMountOptionArgs and GetSandboxInstancesInstanceSetMountOptionOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetMountOptionInput` via:
+//
+//	GetSandboxInstancesInstanceSetMountOptionArgs{...}
+type GetSandboxInstancesInstanceSetMountOptionInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetMountOptionOutput() GetSandboxInstancesInstanceSetMountOptionOutput
+	ToGetSandboxInstancesInstanceSetMountOptionOutputWithContext(context.Context) GetSandboxInstancesInstanceSetMountOptionOutput
+}
+
+type GetSandboxInstancesInstanceSetMountOptionArgs struct {
+	// Local mount path of the sandbox instance (optional). By default it inherits the storage configuration of the tool.
+	MountPath pulumi.StringInput `pulumi:"mountPath"`
+	// Name of the storage configuration in the sandbox tool.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Read and write permission of the sandbox instance storage mount (optional). By default it inherits the storage configuration of the tool.
+	ReadOnly pulumi.BoolInput `pulumi:"readOnly"`
+	// Sub path of the sandbox instance storage mount (optional).
+	SubPath pulumi.StringInput `pulumi:"subPath"`
+}
+
+func (GetSandboxInstancesInstanceSetMountOptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetMountOption)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetMountOptionArgs) ToGetSandboxInstancesInstanceSetMountOptionOutput() GetSandboxInstancesInstanceSetMountOptionOutput {
+	return i.ToGetSandboxInstancesInstanceSetMountOptionOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetMountOptionArgs) ToGetSandboxInstancesInstanceSetMountOptionOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetMountOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetMountOptionOutput)
+}
+
+// GetSandboxInstancesInstanceSetMountOptionArrayInput is an input type that accepts GetSandboxInstancesInstanceSetMountOptionArray and GetSandboxInstancesInstanceSetMountOptionArrayOutput values.
+// You can construct a concrete instance of `GetSandboxInstancesInstanceSetMountOptionArrayInput` via:
+//
+//	GetSandboxInstancesInstanceSetMountOptionArray{ GetSandboxInstancesInstanceSetMountOptionArgs{...} }
+type GetSandboxInstancesInstanceSetMountOptionArrayInput interface {
+	pulumi.Input
+
+	ToGetSandboxInstancesInstanceSetMountOptionArrayOutput() GetSandboxInstancesInstanceSetMountOptionArrayOutput
+	ToGetSandboxInstancesInstanceSetMountOptionArrayOutputWithContext(context.Context) GetSandboxInstancesInstanceSetMountOptionArrayOutput
+}
+
+type GetSandboxInstancesInstanceSetMountOptionArray []GetSandboxInstancesInstanceSetMountOptionInput
+
+func (GetSandboxInstancesInstanceSetMountOptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSetMountOption)(nil)).Elem()
+}
+
+func (i GetSandboxInstancesInstanceSetMountOptionArray) ToGetSandboxInstancesInstanceSetMountOptionArrayOutput() GetSandboxInstancesInstanceSetMountOptionArrayOutput {
+	return i.ToGetSandboxInstancesInstanceSetMountOptionArrayOutputWithContext(context.Background())
+}
+
+func (i GetSandboxInstancesInstanceSetMountOptionArray) ToGetSandboxInstancesInstanceSetMountOptionArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetMountOptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSandboxInstancesInstanceSetMountOptionArrayOutput)
+}
+
+type GetSandboxInstancesInstanceSetMountOptionOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetMountOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSandboxInstancesInstanceSetMountOption)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetMountOptionOutput) ToGetSandboxInstancesInstanceSetMountOptionOutput() GetSandboxInstancesInstanceSetMountOptionOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetMountOptionOutput) ToGetSandboxInstancesInstanceSetMountOptionOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetMountOptionOutput {
+	return o
+}
+
+// Local mount path of the sandbox instance (optional). By default it inherits the storage configuration of the tool.
+func (o GetSandboxInstancesInstanceSetMountOptionOutput) MountPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetMountOption) string { return v.MountPath }).(pulumi.StringOutput)
+}
+
+// Name of the storage configuration in the sandbox tool.
+func (o GetSandboxInstancesInstanceSetMountOptionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetMountOption) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Read and write permission of the sandbox instance storage mount (optional). By default it inherits the storage configuration of the tool.
+func (o GetSandboxInstancesInstanceSetMountOptionOutput) ReadOnly() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetMountOption) bool { return v.ReadOnly }).(pulumi.BoolOutput)
+}
+
+// Sub path of the sandbox instance storage mount (optional).
+func (o GetSandboxInstancesInstanceSetMountOptionOutput) SubPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSandboxInstancesInstanceSetMountOption) string { return v.SubPath }).(pulumi.StringOutput)
+}
+
+type GetSandboxInstancesInstanceSetMountOptionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSandboxInstancesInstanceSetMountOptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSandboxInstancesInstanceSetMountOption)(nil)).Elem()
+}
+
+func (o GetSandboxInstancesInstanceSetMountOptionArrayOutput) ToGetSandboxInstancesInstanceSetMountOptionArrayOutput() GetSandboxInstancesInstanceSetMountOptionArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetMountOptionArrayOutput) ToGetSandboxInstancesInstanceSetMountOptionArrayOutputWithContext(ctx context.Context) GetSandboxInstancesInstanceSetMountOptionArrayOutput {
+	return o
+}
+
+func (o GetSandboxInstancesInstanceSetMountOptionArrayOutput) Index(i pulumi.IntInput) GetSandboxInstancesInstanceSetMountOptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSandboxInstancesInstanceSetMountOption {
+		return vs[0].([]GetSandboxInstancesInstanceSetMountOption)[vs[1].(int)]
+	}).(GetSandboxInstancesInstanceSetMountOptionOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceComputerConfigurationInput)(nil)).Elem(), SandboxInstanceComputerConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceComputerConfigurationPtrInput)(nil)).Elem(), SandboxInstanceComputerConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceComputerConfigurationOsWorldConfigurationInput)(nil)).Elem(), SandboxInstanceComputerConfigurationOsWorldConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceComputerConfigurationOsWorldConfigurationPtrInput)(nil)).Elem(), SandboxInstanceComputerConfigurationOsWorldConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceComputerConfigurationWaaConfigurationInput)(nil)).Elem(), SandboxInstanceComputerConfigurationWaaConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceComputerConfigurationWaaConfigurationPtrInput)(nil)).Elem(), SandboxInstanceComputerConfigurationWaaConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationInput)(nil)).Elem(), SandboxInstanceCustomConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationPtrInput)(nil)).Elem(), SandboxInstanceCustomConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationDnsConfigInput)(nil)).Elem(), SandboxInstanceCustomConfigurationDnsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationDnsConfigPtrInput)(nil)).Elem(), SandboxInstanceCustomConfigurationDnsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationEnvInput)(nil)).Elem(), SandboxInstanceCustomConfigurationEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationEnvArrayInput)(nil)).Elem(), SandboxInstanceCustomConfigurationEnvArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationPortInput)(nil)).Elem(), SandboxInstanceCustomConfigurationPortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationPortArrayInput)(nil)).Elem(), SandboxInstanceCustomConfigurationPortArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationProbeInput)(nil)).Elem(), SandboxInstanceCustomConfigurationProbeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationProbePtrInput)(nil)).Elem(), SandboxInstanceCustomConfigurationProbeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationProbeHttpGetInput)(nil)).Elem(), SandboxInstanceCustomConfigurationProbeHttpGetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationProbeHttpGetPtrInput)(nil)).Elem(), SandboxInstanceCustomConfigurationProbeHttpGetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationResourcesInput)(nil)).Elem(), SandboxInstanceCustomConfigurationResourcesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationResourcesPtrInput)(nil)).Elem(), SandboxInstanceCustomConfigurationResourcesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationSecurityContextInput)(nil)).Elem(), SandboxInstanceCustomConfigurationSecurityContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationSecurityContextPtrInput)(nil)).Elem(), SandboxInstanceCustomConfigurationSecurityContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationSecurityContextCapabilitiesInput)(nil)).Elem(), SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrInput)(nil)).Elem(), SandboxInstanceCustomConfigurationSecurityContextCapabilitiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceMetadataInput)(nil)).Elem(), SandboxInstanceMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceMetadataArrayInput)(nil)).Elem(), SandboxInstanceMetadataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceMountOptionInput)(nil)).Elem(), SandboxInstanceMountOptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SandboxInstanceMountOptionArrayInput)(nil)).Elem(), SandboxInstanceMountOptionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxToolComputerConfigurationInput)(nil)).Elem(), SandboxToolComputerConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxToolComputerConfigurationPtrInput)(nil)).Elem(), SandboxToolComputerConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxToolComputerConfigurationOsWorldConfigurationInput)(nil)).Elem(), SandboxToolComputerConfigurationOsWorldConfigurationArgs{})
@@ -4304,6 +8055,54 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxToolStorageMountVolumeTemplatePtrInput)(nil)).Elem(), SandboxToolStorageMountVolumeTemplateArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxToolTagInput)(nil)).Elem(), SandboxToolTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SandboxToolTagArrayInput)(nil)).Elem(), SandboxToolTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetInput)(nil)).Elem(), GetSandboxInstancesInstanceSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetArrayInput)(nil)).Elem(), GetSandboxInstancesInstanceSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetComputerConfigurationInput)(nil)).Elem(), GetSandboxInstancesInstanceSetComputerConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationInput)(nil)).Elem(), GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationInput)(nil)).Elem(), GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationEnvInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationEnvArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationPortInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationPortArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationPortArrayInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationPortArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationProbeInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationProbeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationResourcesInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationResourcesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesInput)(nil)).Elem(), GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetMetadataInput)(nil)).Elem(), GetSandboxInstancesInstanceSetMetadataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetMetadataArrayInput)(nil)).Elem(), GetSandboxInstancesInstanceSetMetadataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetMountOptionInput)(nil)).Elem(), GetSandboxInstancesInstanceSetMountOptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSandboxInstancesInstanceSetMountOptionArrayInput)(nil)).Elem(), GetSandboxInstancesInstanceSetMountOptionArray{})
+	pulumi.RegisterOutputType(SandboxInstanceComputerConfigurationOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceComputerConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceComputerConfigurationOsWorldConfigurationOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceComputerConfigurationOsWorldConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceComputerConfigurationWaaConfigurationOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceComputerConfigurationWaaConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationDnsConfigOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationDnsConfigPtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationEnvOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationEnvArrayOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationPortOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationPortArrayOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationProbeOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationProbePtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationProbeHttpGetOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationProbeHttpGetPtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationResourcesOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationResourcesPtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationSecurityContextOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationSecurityContextPtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationSecurityContextCapabilitiesOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceCustomConfigurationSecurityContextCapabilitiesPtrOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceMetadataOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceMetadataArrayOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceMountOptionOutput{})
+	pulumi.RegisterOutputType(SandboxInstanceMountOptionArrayOutput{})
 	pulumi.RegisterOutputType(SandboxToolComputerConfigurationOutput{})
 	pulumi.RegisterOutputType(SandboxToolComputerConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(SandboxToolComputerConfigurationOsWorldConfigurationOutput{})
@@ -4356,4 +8155,24 @@ func init() {
 	pulumi.RegisterOutputType(SandboxToolStorageMountVolumeTemplatePtrOutput{})
 	pulumi.RegisterOutputType(SandboxToolTagOutput{})
 	pulumi.RegisterOutputType(SandboxToolTagArrayOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetArrayOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetComputerConfigurationOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetComputerConfigurationOsWorldConfigurationOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetComputerConfigurationWaaConfigurationOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationDnsConfigOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationEnvOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationEnvArrayOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationPortOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationPortArrayOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationProbeOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationProbeHttpGetOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationResourcesOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetCustomConfigurationSecurityContextCapabilitiesOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetMetadataOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetMetadataArrayOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetMountOptionOutput{})
+	pulumi.RegisterOutputType(GetSandboxInstancesInstanceSetMountOptionArrayOutput{})
 }

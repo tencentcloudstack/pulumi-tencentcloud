@@ -3705,6 +3705,13 @@ $ pulumi import tencentcloud:Scf/trigger:Trigger timer tf-example-function#defau
 
 Or use Terraform 1.5+ `import` block:
 
+```sh
+import {
+  to = tencentcloud_scf_trigger.http
+  id = "tf-example-function#default#tf-example-trigger"
+}
+```
+
 
 
 To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).

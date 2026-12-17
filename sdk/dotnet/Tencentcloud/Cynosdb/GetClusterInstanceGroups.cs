@@ -14,18 +14,90 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
     {
         /// <summary>
         /// Use this data source to query detailed information of cynosdb ClusterInstanceGroups
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var clusterInstanceGroups = Tencentcloud.Cynosdb.GetClusterInstanceGroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "cynosdbmysql-xxxxxx",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeClusterInstanceGrps](https://www.tencentcloud.com/document/api/1098/40751)
         /// </summary>
         public static Task<GetClusterInstanceGroupsResult> InvokeAsync(GetClusterInstanceGroupsArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetClusterInstanceGroupsResult>("tencentcloud:Cynosdb/getClusterInstanceGroups:getClusterInstanceGroups", args ?? new GetClusterInstanceGroupsArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of cynosdb ClusterInstanceGroups
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var clusterInstanceGroups = Tencentcloud.Cynosdb.GetClusterInstanceGroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "cynosdbmysql-xxxxxx",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeClusterInstanceGrps](https://www.tencentcloud.com/document/api/1098/40751)
         /// </summary>
         public static Output<GetClusterInstanceGroupsResult> Invoke(GetClusterInstanceGroupsInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetClusterInstanceGroupsResult>("tencentcloud:Cynosdb/getClusterInstanceGroups:getClusterInstanceGroups", args ?? new GetClusterInstanceGroupsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of cynosdb ClusterInstanceGroups
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var clusterInstanceGroups = Tencentcloud.Cynosdb.GetClusterInstanceGroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "cynosdbmysql-xxxxxx",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeClusterInstanceGrps](https://www.tencentcloud.com/document/api/1098/40751)
         /// </summary>
         public static Output<GetClusterInstanceGroupsResult> Invoke(GetClusterInstanceGroupsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetClusterInstanceGroupsResult>("tencentcloud:Cynosdb/getClusterInstanceGroups:getClusterInstanceGroups", args ?? new GetClusterInstanceGroupsInvokeArgs(), options.WithDefaults());

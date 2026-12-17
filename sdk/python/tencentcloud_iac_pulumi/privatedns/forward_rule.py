@@ -199,7 +199,9 @@ class ForwardRule(pulumi.CustomResource):
 
         This resource interacts with the following TencentCloud APIs:
 
-        * Create: [CreateForwardRule](https://www.tencentcloud.com/document/api/1097/65937)
+        * Create:
+          - [CreateForwardRule](https://www.tencentcloud.com/document/api/1097/65937)
+          - [DescribeForwardRule](https://www.tencentcloud.com/document/api/1097/67594)
         * Read: [DescribeForwardRule](https://www.tencentcloud.com/document/api/1097/67594)
         * Update: [ModifyForwardRule](https://www.tencentcloud.com/document/api/1097/67593)
         * Delete: [DeleteForwardRule](https://www.tencentcloud.com/document/api/1097/67597)
@@ -256,7 +258,9 @@ class ForwardRule(pulumi.CustomResource):
 
         This resource interacts with the following TencentCloud APIs:
 
-        * Create: [CreateForwardRule](https://www.tencentcloud.com/document/api/1097/65937)
+        * Create:
+          - [CreateForwardRule](https://www.tencentcloud.com/document/api/1097/65937)
+          - [DescribeForwardRule](https://www.tencentcloud.com/document/api/1097/67594)
         * Read: [DescribeForwardRule](https://www.tencentcloud.com/document/api/1097/67594)
         * Update: [ModifyForwardRule](https://www.tencentcloud.com/document/api/1097/67593)
         * Delete: [DeleteForwardRule](https://www.tencentcloud.com/document/api/1097/67597)

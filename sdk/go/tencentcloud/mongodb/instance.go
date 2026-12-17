@@ -45,6 +45,10 @@ import (
 //				SubnetId:      pulumi.String("subnet-hhi88a58"),
 //				ProjectId:     pulumi.Int(0),
 //				Password:      pulumi.String("Password@2026"),
+//				SecurityGroups: pulumi.StringArray{
+//					pulumi.String("sg-8gbd3tj9"),
+//					pulumi.String("sg-2g6p85pr"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -81,6 +85,10 @@ import (
 //				ProjectId:     pulumi.Int(0),
 //				Password:      pulumi.String("Password@2026"),
 //				Cpu:           pulumi.Int(2),
+//				SecurityGroups: pulumi.StringArray{
+//					pulumi.String("sg-8gbd3tj9"),
+//					pulumi.String("sg-2g6p85pr"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -122,6 +130,10 @@ import (
 //				SubnetId:   pulumi.String("subnet-hhi88a58"),
 //				ProjectId:  pulumi.Int(0),
 //				Password:   pulumi.String("Password@2026"),
+//				SecurityGroups: pulumi.StringArray{
+//					pulumi.String("sg-8gbd3tj9"),
+//					pulumi.String("sg-2g6p85pr"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -160,6 +172,10 @@ import (
 //				Password:            pulumi.String("Password@2026"),
 //				DataEncryption:      pulumi.String("TDE"),
 //				EncryptionKeySource: pulumi.String("auto"),
+//				SecurityGroups: pulumi.StringArray{
+//					pulumi.String("sg-8gbd3tj9"),
+//					pulumi.String("sg-2g6p85pr"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -200,6 +216,10 @@ import (
 //				EncryptionKeySource: pulumi.String("manual"),
 //				KeyId:               pulumi.String("kms-alias"),
 //				KmsRegion:           pulumi.String("ap-guangzhou"),
+//				SecurityGroups: pulumi.StringArray{
+//					pulumi.String("sg-8gbd3tj9"),
+//					pulumi.String("sg-2g6p85pr"),
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -289,6 +309,7 @@ type Instance struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone pulumi.StringOutput `pulumi:"hiddenZone"`
@@ -427,6 +448,7 @@ type instanceState struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone *string `pulumi:"hiddenZone"`
@@ -511,6 +533,7 @@ type InstanceState struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion pulumi.StringPtrInput
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone pulumi.StringPtrInput
@@ -597,6 +620,7 @@ type instanceArgs struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion string `pulumi:"engineVersion"`
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone *string `pulumi:"hiddenZone"`
@@ -672,6 +696,7 @@ type InstanceArgs struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion pulumi.StringInput
 	// The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
 	HiddenZone pulumi.StringPtrInput
@@ -861,6 +886,7 @@ func (o InstanceOutput) EncryptionKeySource() pulumi.StringPtrOutput {
 // - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 // - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 // - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 func (o InstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }

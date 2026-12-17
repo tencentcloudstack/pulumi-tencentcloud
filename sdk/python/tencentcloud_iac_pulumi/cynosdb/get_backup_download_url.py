@@ -56,6 +56,9 @@ class GetBackupDownloadUrlResult:
     @_builtins.property
     @pulumi.getter(name="downloadUrl")
     def download_url(self) -> _builtins.str:
+        """
+        Backup download address.
+        """
         return pulumi.get(self, "download_url")
 
     @_builtins.property
@@ -90,7 +93,28 @@ def get_backup_download_url(backup_id: Optional[_builtins.int] = None,
                             result_output_file: Optional[_builtins.str] = None,
                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetBackupDownloadUrlResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of cynosdb backup_download_url
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    backup_download_url = tencentcloud.cynosdb.get_backup_download_url(cluster_id="cynosdbmysql-bws8h88b",
+        backup_id=480782)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeBackupDownloadUrl](https://www.tencentcloud.com/document/api/1098/48597)
+
+
+    :param _builtins.int backup_id: Backup ID.
+    :param _builtins.str cluster_id: Cluster ID.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['backupId'] = backup_id
@@ -110,7 +134,28 @@ def get_backup_download_url_output(backup_id: pulumi.Input[Optional[_builtins.in
                                    result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetBackupDownloadUrlResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of cynosdb backup_download_url
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    backup_download_url = tencentcloud.cynosdb.get_backup_download_url(cluster_id="cynosdbmysql-bws8h88b",
+        backup_id=480782)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeBackupDownloadUrl](https://www.tencentcloud.com/document/api/1098/48597)
+
+
+    :param _builtins.int backup_id: Backup ID.
+    :param _builtins.str cluster_id: Cluster ID.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['backupId'] = backup_id

@@ -26,6 +26,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
         public Input<string> Enabled { get; set; } = null!;
 
         /// <summary>
+        /// Rule ID of slow attack protection, output only.
+        /// </summary>
+        [Input("id")]
+        public Input<string>? Id { get; set; }
+
+        /// <summary>
         /// Specific configuration of the minimum rate threshold for text transmission. This field is required when Enabled is on.
         /// </summary>
         [Input("minimalRequestBodyTransferRate")]

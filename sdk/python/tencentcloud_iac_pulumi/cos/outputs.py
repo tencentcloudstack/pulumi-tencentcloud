@@ -86,6 +86,10 @@ __all__ = [
     'GetBucketsBucketListOriginPullRuleResult',
     'GetBucketsBucketListResult',
     'GetBucketsBucketListWebsiteResult',
+    'GetVectorBucketsVectorBucketResult',
+    'GetVectorIndexesIndexResult',
+    'VectorBucketEncryptionConfiguration',
+    'VectorIndexMetadataConfiguration',
 ]
 
 @pulumi.output_type
@@ -2755,6 +2759,76 @@ class BucketWebsiteRoutingRulesRule(dict):
 
 
 @pulumi.output_type
+class VectorBucketEncryptionConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sseType":
+            suggest = "sse_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VectorBucketEncryptionConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VectorBucketEncryptionConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VectorBucketEncryptionConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 sse_type: _builtins.str):
+        """
+        :param _builtins.str sse_type: Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+        """
+        pulumi.set(__self__, "sse_type", sse_type)
+
+    @_builtins.property
+    @pulumi.getter(name="sseType")
+    def sse_type(self) -> _builtins.str:
+        """
+        Server-side encryption type of the vector bucket. Only `AES256` (SSE-COS) is supported.
+        """
+        return pulumi.get(self, "sse_type")
+
+
+@pulumi.output_type
+class VectorIndexMetadataConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nonFilterableMetadataKeys":
+            suggest = "non_filterable_metadata_keys"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VectorIndexMetadataConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VectorIndexMetadataConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VectorIndexMetadataConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 non_filterable_metadata_keys: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] non_filterable_metadata_keys: Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+        """
+        pulumi.set(__self__, "non_filterable_metadata_keys", non_filterable_metadata_keys)
+
+    @_builtins.property
+    @pulumi.getter(name="nonFilterableMetadataKeys")
+    def non_filterable_metadata_keys(self) -> Sequence[_builtins.str]:
+        """
+        Metadata keys that cannot be used for filtering. At least 1 and at most 10 keys, each 1-63 characters in length.
+        """
+        return pulumi.get(self, "non_filterable_metadata_keys")
+
+
+@pulumi.output_type
 class GetBatchsJobResult(dict):
     def __init__(__self__, *,
                  creation_time: _builtins.str,
@@ -3849,5 +3923,96 @@ class GetBucketsBucketListWebsiteResult(dict):
         COS returns this index document when requests are made to the root domain or any of the subfolders.
         """
         return pulumi.get(self, "index_document")
+
+
+@pulumi.output_type
+class GetVectorBucketsVectorBucketResult(dict):
+    def __init__(__self__, *,
+                 creation_time: _builtins.int,
+                 vector_bucket_name: _builtins.str,
+                 vector_bucket_qcs: _builtins.str):
+        """
+        :param _builtins.int creation_time: Creation date and time of the vector bucket, a Unix timestamp.
+        :param _builtins.str vector_bucket_name: Name of the vector bucket, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+        :param _builtins.str vector_bucket_qcs: QCS (resource name) of the vector bucket, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000`.
+        """
+        pulumi.set(__self__, "creation_time", creation_time)
+        pulumi.set(__self__, "vector_bucket_name", vector_bucket_name)
+        pulumi.set(__self__, "vector_bucket_qcs", vector_bucket_qcs)
+
+    @_builtins.property
+    @pulumi.getter(name="creationTime")
+    def creation_time(self) -> _builtins.int:
+        """
+        Creation date and time of the vector bucket, a Unix timestamp.
+        """
+        return pulumi.get(self, "creation_time")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorBucketName")
+    def vector_bucket_name(self) -> _builtins.str:
+        """
+        Name of the vector bucket, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+        """
+        return pulumi.get(self, "vector_bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorBucketQcs")
+    def vector_bucket_qcs(self) -> _builtins.str:
+        """
+        QCS (resource name) of the vector bucket, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000`.
+        """
+        return pulumi.get(self, "vector_bucket_qcs")
+
+
+@pulumi.output_type
+class GetVectorIndexesIndexResult(dict):
+    def __init__(__self__, *,
+                 creation_time: _builtins.int,
+                 index_name: _builtins.str,
+                 index_qcs: _builtins.str,
+                 vector_bucket_name: _builtins.str):
+        """
+        :param _builtins.int creation_time: Creation date and time of the index, a Unix timestamp.
+        :param _builtins.str index_name: Name of the index, 3-63 characters in length.
+        :param _builtins.str index_qcs: QCS (resource name) of the index, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000/index/exampleindex`.
+        :param _builtins.str vector_bucket_name: Name of the vector bucket whose indexes are queried, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+        """
+        pulumi.set(__self__, "creation_time", creation_time)
+        pulumi.set(__self__, "index_name", index_name)
+        pulumi.set(__self__, "index_qcs", index_qcs)
+        pulumi.set(__self__, "vector_bucket_name", vector_bucket_name)
+
+    @_builtins.property
+    @pulumi.getter(name="creationTime")
+    def creation_time(self) -> _builtins.int:
+        """
+        Creation date and time of the index, a Unix timestamp.
+        """
+        return pulumi.get(self, "creation_time")
+
+    @_builtins.property
+    @pulumi.getter(name="indexName")
+    def index_name(self) -> _builtins.str:
+        """
+        Name of the index, 3-63 characters in length.
+        """
+        return pulumi.get(self, "index_name")
+
+    @_builtins.property
+    @pulumi.getter(name="indexQcs")
+    def index_qcs(self) -> _builtins.str:
+        """
+        QCS (resource name) of the index, e.g. `qcs::cosvector:ap-guangzhou:uid/1250000000:bucket/examplebucket-1250000000/index/exampleindex`.
+        """
+        return pulumi.get(self, "index_qcs")
+
+    @_builtins.property
+    @pulumi.getter(name="vectorBucketName")
+    def vector_bucket_name(self) -> _builtins.str:
+        """
+        Name of the vector bucket whose indexes are queried, in the format of `<BucketName-APPID>`, e.g. `examplebucket-1250000000`.
+        """
+        return pulumi.get(self, "vector_bucket_name")
 
 

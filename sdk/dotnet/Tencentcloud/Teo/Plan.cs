@@ -10,6 +10,52 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
 {
+    /// <summary>
+    /// Provides a resource to create a TEO plan
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Teo.Plan("example", new()
+    ///     {
+    ///         PlanType = "personal",
+    ///         PrepaidPlanParam = new Tencentcloud.Teo.Inputs.PlanPrepaidPlanParamArgs
+    ///         {
+    ///             Period = 1,
+    ///             RenewFlag = "off",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreatePlan](https://www.tencentcloud.com/document/api/1145/60514)
+    /// * Read: [DescribePlans](https://www.tencentcloud.com/document/api/1145/72310)
+    /// * Update:
+    ///   - [ModifyPlan](https://www.tencentcloud.com/document/api/1145/60511)
+    ///   - [RenewPlan](https://www.tencentcloud.com/document/api/1145/60510)
+    ///   - [UpgradePlan](https://www.tencentcloud.com/document/api/1145/60509)
+    /// * Delete: [DestroyPlan](https://www.tencentcloud.com/document/api/1145/60513)
+    /// 
+    /// ## Import
+    /// 
+    /// TEO plan can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Teo/plan:Plan example edgeone-2o1xvpmq7nn
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Teo/plan:Plan")]
     public partial class Plan : global::Pulumi.CustomResource
     {

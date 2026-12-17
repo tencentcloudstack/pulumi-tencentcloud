@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { GetCheckViewRisksArgs, GetCheckViewRisksResult, GetCheckViewRisksOutputArgs } from "./getCheckViewRisks";
+export const getCheckViewRisks: typeof import("./getCheckViewRisks").getCheckViewRisks = null as any;
+export const getCheckViewRisksOutput: typeof import("./getCheckViewRisks").getCheckViewRisksOutput = null as any;
+utilities.lazyLoad(exports, ["getCheckViewRisks","getCheckViewRisksOutput"], () => require("./getCheckViewRisks"));
+
 export { RiskCenterArgs, RiskCenterState } from "./riskCenter";
 export type RiskCenter = import("./riskCenter").RiskCenter;
 export const RiskCenter: typeof import("./riskCenter").RiskCenter = null as any;

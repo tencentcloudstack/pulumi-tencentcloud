@@ -2346,7 +2346,7 @@ func (o GetBackupUploadSizeCosUploadBackupFileSetArrayOutput) Index(i pulumi.Int
 type GetBackupsList struct {
 	// Database name list of the backup.
 	DbLists []string `pulumi:"dbLists"`
-	// End time of the backup.
+	// End time of the instance list, like yyyy-MM-dd HH:mm:ss.
 	EndTime string `pulumi:"endTime"`
 	// File name of the backup.
 	FileName string `pulumi:"fileName"`
@@ -2360,7 +2360,7 @@ type GetBackupsList struct {
 	IntranetUrl string `pulumi:"intranetUrl"`
 	// The size of backup file. Unit is KB.
 	Size int `pulumi:"size"`
-	// Start time of the backup.
+	// Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
 	StartTime string `pulumi:"startTime"`
 	// Status of the backup. `1` for creating, `2` for successfully created, 3 for failed.
 	Status int `pulumi:"status"`
@@ -2384,7 +2384,7 @@ type GetBackupsListInput interface {
 type GetBackupsListArgs struct {
 	// Database name list of the backup.
 	DbLists pulumi.StringArrayInput `pulumi:"dbLists"`
-	// End time of the backup.
+	// End time of the instance list, like yyyy-MM-dd HH:mm:ss.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
 	// File name of the backup.
 	FileName pulumi.StringInput `pulumi:"fileName"`
@@ -2398,7 +2398,7 @@ type GetBackupsListArgs struct {
 	IntranetUrl pulumi.StringInput `pulumi:"intranetUrl"`
 	// The size of backup file. Unit is KB.
 	Size pulumi.IntInput `pulumi:"size"`
-	// Start time of the backup.
+	// Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
 	// Status of the backup. `1` for creating, `2` for successfully created, 3 for failed.
 	Status pulumi.IntInput `pulumi:"status"`
@@ -2464,7 +2464,7 @@ func (o GetBackupsListOutput) DbLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBackupsList) []string { return v.DbLists }).(pulumi.StringArrayOutput)
 }
 
-// End time of the backup.
+// End time of the instance list, like yyyy-MM-dd HH:mm:ss.
 func (o GetBackupsListOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsList) string { return v.EndTime }).(pulumi.StringOutput)
 }
@@ -2499,7 +2499,7 @@ func (o GetBackupsListOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupsList) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// Start time of the backup.
+// Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
 func (o GetBackupsListOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsList) string { return v.StartTime }).(pulumi.StringOutput)
 }
@@ -2923,15 +2923,15 @@ func (o GetDbsDbListArrayOutput) Index(i pulumi.IntInput) GetDbsDbListOutput {
 }
 
 type GetDescHaLogSwitchLog struct {
-	// Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+	// End time (yyyy-MM-dd HH:mm:ss).
 	EndTime string `pulumi:"endTime"`
 	// Switch event ID Note: This field may return null, indicating that no valid value can be obtained.
 	EventId string `pulumi:"eventId"`
 	// Machine failure causes automatic switching Note: This field may return null, indicating that no valid value can be obtained.
 	Reason string `pulumi:"reason"`
-	// Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+	// Start time (yyyy-MM-dd HH:mm:ss).
 	StartTime string `pulumi:"startTime"`
-	// Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+	// Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
 	SwitchType int `pulumi:"switchType"`
 }
 
@@ -2947,15 +2947,15 @@ type GetDescHaLogSwitchLogInput interface {
 }
 
 type GetDescHaLogSwitchLogArgs struct {
-	// Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+	// End time (yyyy-MM-dd HH:mm:ss).
 	EndTime pulumi.StringInput `pulumi:"endTime"`
 	// Switch event ID Note: This field may return null, indicating that no valid value can be obtained.
 	EventId pulumi.StringInput `pulumi:"eventId"`
 	// Machine failure causes automatic switching Note: This field may return null, indicating that no valid value can be obtained.
 	Reason pulumi.StringInput `pulumi:"reason"`
-	// Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+	// Start time (yyyy-MM-dd HH:mm:ss).
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+	// Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
 	SwitchType pulumi.IntInput `pulumi:"switchType"`
 }
 
@@ -3010,7 +3010,7 @@ func (o GetDescHaLogSwitchLogOutput) ToGetDescHaLogSwitchLogOutputWithContext(ct
 	return o
 }
 
-// Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+// End time (yyyy-MM-dd HH:mm:ss).
 func (o GetDescHaLogSwitchLogOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDescHaLogSwitchLog) string { return v.EndTime }).(pulumi.StringOutput)
 }
@@ -3025,12 +3025,12 @@ func (o GetDescHaLogSwitchLogOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDescHaLogSwitchLog) string { return v.Reason }).(pulumi.StringOutput)
 }
 
-// Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+// Start time (yyyy-MM-dd HH:mm:ss).
 func (o GetDescHaLogSwitchLogOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDescHaLogSwitchLog) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+// Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
 func (o GetDescHaLogSwitchLogOutput) SwitchType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDescHaLogSwitchLog) int { return v.SwitchType }).(pulumi.IntOutput)
 }

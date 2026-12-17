@@ -29,6 +29,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
         /// {
         ///     var config = new Config();
         ///     var availabilityZone = config.Get("availabilityZone") ?? "ap-guangzhou-3";
+        ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+        ///     {
+        ///         Product = "vpc",
+        ///     });
+        /// 
         ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
         ///     {
         ///         Name = "vpc",
@@ -54,7 +59,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
         ///         Name = "subnet2",
         ///         CidrBlock = "10.0.0.0/16",
         ///         CdcId = "cluster-lchwgxhs",
-        ///         AvailabilityZone = zones.Zones[0].Name,
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
         ///         IsMulticast = false,
         ///     });
         /// 
@@ -75,6 +80,52 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query subnets by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var byVpc = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         VpcId = vpc.Id,
+        ///     });
+        /// 
+        ///     var bySubnetId = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         SubnetId = subnet.Id,
+        ///     });
+        /// 
+        ///     var byName = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         Name = subnet.Name,
+        ///     });
+        /// 
+        ///     var byTags = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         Tags = subnet.Tags,
+        ///     });
+        /// 
+        ///     var byCdcId = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         CdcId = subnetCDC.CdcId,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+        ///   - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
         /// </summary>
         public static Task<GetSubnetsResult> InvokeAsync(GetSubnetsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSubnetsResult>("tencentcloud:Vpc/getSubnets:getSubnets", args ?? new GetSubnetsArgs(), options.WithDefaults());
@@ -96,6 +147,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
         /// {
         ///     var config = new Config();
         ///     var availabilityZone = config.Get("availabilityZone") ?? "ap-guangzhou-3";
+        ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+        ///     {
+        ///         Product = "vpc",
+        ///     });
+        /// 
         ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
         ///     {
         ///         Name = "vpc",
@@ -121,7 +177,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
         ///         Name = "subnet2",
         ///         CidrBlock = "10.0.0.0/16",
         ///         CdcId = "cluster-lchwgxhs",
-        ///         AvailabilityZone = zones.Zones[0].Name,
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
         ///         IsMulticast = false,
         ///     });
         /// 
@@ -142,6 +198,52 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query subnets by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var byVpc = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         VpcId = vpc.Id,
+        ///     });
+        /// 
+        ///     var bySubnetId = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         SubnetId = subnet.Id,
+        ///     });
+        /// 
+        ///     var byName = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         Name = subnet.Name,
+        ///     });
+        /// 
+        ///     var byTags = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         Tags = subnet.Tags,
+        ///     });
+        /// 
+        ///     var byCdcId = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         CdcId = subnetCDC.CdcId,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+        ///   - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
         /// </summary>
         public static Output<GetSubnetsResult> Invoke(GetSubnetsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetSubnetsResult>("tencentcloud:Vpc/getSubnets:getSubnets", args ?? new GetSubnetsInvokeArgs(), options.WithDefaults());
@@ -163,6 +265,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
         /// {
         ///     var config = new Config();
         ///     var availabilityZone = config.Get("availabilityZone") ?? "ap-guangzhou-3";
+        ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+        ///     {
+        ///         Product = "vpc",
+        ///     });
+        /// 
         ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
         ///     {
         ///         Name = "vpc",
@@ -188,7 +295,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
         ///         Name = "subnet2",
         ///         CidrBlock = "10.0.0.0/16",
         ///         CdcId = "cluster-lchwgxhs",
-        ///         AvailabilityZone = zones.Zones[0].Name,
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
         ///         IsMulticast = false,
         ///     });
         /// 
@@ -209,6 +316,52 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query subnets by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var byVpc = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         VpcId = vpc.Id,
+        ///     });
+        /// 
+        ///     var bySubnetId = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         SubnetId = subnet.Id,
+        ///     });
+        /// 
+        ///     var byName = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         Name = subnet.Name,
+        ///     });
+        /// 
+        ///     var byTags = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         Tags = subnet.Tags,
+        ///     });
+        /// 
+        ///     var byCdcId = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+        ///     {
+        ///         CdcId = subnetCDC.CdcId,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read:
+        ///   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+        ///   - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
         /// </summary>
         public static Output<GetSubnetsResult> Invoke(GetSubnetsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetSubnetsResult>("tencentcloud:Vpc/getSubnets:getSubnets", args ?? new GetSubnetsInvokeArgs(), options.WithDefaults());

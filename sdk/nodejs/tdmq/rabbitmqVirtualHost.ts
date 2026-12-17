@@ -7,6 +7,60 @@ import * as utilities from "../utilities";
 /**
  * Provides a resource to create a tdmq rabbitmqVirtualHost
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ *     name: "ap-guangzhou-6",
+ * });
+ * // create vpc
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * // create vpc subnet
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     name: "subnet",
+ *     vpcId: vpc.id,
+ *     availabilityZone: "ap-guangzhou-6",
+ *     cidrBlock: "10.0.20.0/28",
+ *     isMulticast: false,
+ * });
+ * // create rabbitmq instance
+ * const example = new tencentcloud.tdmq.RabbitmqVipInstance("example", {
+ *     zoneIds: [output(zones.then(zones => zones.zones?.[0]?.id)).apply(x =>Number(x))],
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     clusterName: "tf-example-rabbitmq-vip-instance",
+ *     nodeSpec: "rabbit-vip-basic-1",
+ *     nodeNum: 1,
+ *     storageSize: 200,
+ *     enableCreateDefaultHaMirrorQueue: false,
+ *     autoRenewFlag: true,
+ *     timeSpan: 1,
+ * });
+ * // create virtual host
+ * const exampleRabbitmqVirtualHost = new tencentcloud.tdmq.RabbitmqVirtualHost("example", {
+ *     instanceId: example.id,
+ *     virtualHost: "tf-example-vhost",
+ *     description: "desc.",
+ *     traceFlag: true,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=CreateRabbitMQVirtualHost&type=document&lang=en)
+ * * Read: [DescribeRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVirtualHost&type=document&lang=en)
+ * * Update: [ModifyRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=ModifyRabbitMQVirtualHost&type=document&lang=en)
+ * * Delete: [DeleteRabbitMQVirtualHost](https://www.tencentcloud.com/search/?wd=DeleteRabbitMQVirtualHost&type=document&lang=en)
+ *
  * ## Import
  *
  * tdmq rabbitmqVirtualHost can be imported using the id, e.g.

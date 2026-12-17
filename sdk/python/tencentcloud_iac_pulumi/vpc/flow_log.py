@@ -404,11 +404,106 @@ class FlowLog(pulumi.CustomResource):
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a resource to create a vpc flow_log
+        Provides a resource to create a vpc flow log
 
         > **NOTE:** The cloud server instance specifications that support stream log collection include: M6ce, M6p, SA3se, S4m, DA3, ITA3, I6t, I6, S5se, SA2, SK1, S4, S5, SN3ne, S3ne, S2ne, SA2a, S3ne, SW3a, SW3b, SW3ne, ITA3, IT5c, IT5, IT5c, IT3, I3, D3, DA2, D2, M6, MA2, M4, C6, IT3a, IT3b, IT3c, C4ne, CN3ne, C3ne, GI1, PNV4, GNV4v, GNV4, GT4, GI3X, GN7, GN7vw.
 
         > **NOTE:** The following models no longer support the collection of new stream logs, and the stock stream logs will no longer be reported for data from July 25, 2022: Standard models: S3, SA1, S2, S1;Memory type: M3, M2, M1;Calculation type: C4, CN3, C3, C2;Batch calculation type: BC1, BS1;HPCC: HCCIC5, HCCG5v.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            image_name_regex="Final")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        logset = tencentcloud.cls.Logset("logset",
+            logset_name="logset",
+            tags={
+                "createBy": "Terraform",
+            })
+        topic = tencentcloud.cls.Topic("topic",
+            topic_name="topic",
+            logset_id=logset.id,
+            auto_split=False,
+            max_split_partitions=20,
+            partition_count=1,
+            period=10,
+            storage_type="hot",
+            tags={
+                "createBy": "Terraform",
+            })
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.eni.Instance("example",
+            name="tf-example",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            description="eni desc",
+            ipv4_count=1)
+        example_instance = tencentcloud.instance.Instance("example",
+            instance_name="tf-example",
+            availability_zone=zones.zones[0].name,
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_attachment = tencentcloud.eni.Attachment("example",
+            eni_id=example.id,
+            instance_id=example_instance.id)
+        example_flow_log = tencentcloud.vpc.FlowLog("example",
+            flow_log_name="tf-example",
+            resource_type="NETWORKINTERFACE",
+            resource_id=example_attachment.eni_id,
+            traffic_type="ACCEPT",
+            vpc_id=vpc.id,
+            flow_log_description="this is a testing flow log",
+            cloud_log_id=topic.id,
+            storage_type="cls",
+            tags={
+                "createBy": "Terraform",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateFlowLog](https://www.tencentcloud.com/document/api/215/36911)
+          - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+        * Read:
+          - [DescribeFlowLogs](https://www.tencentcloud.com/document/api/215/36908)
+          - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+        * Update:
+          - [ModifyFlowLogAttribute](https://www.tencentcloud.com/document/api/215/36907)
+          - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+        * Delete: [DeleteFlowLog](https://www.tencentcloud.com/document/api/215/36910)
 
         ## Import
 
@@ -440,11 +535,106 @@ class FlowLog(pulumi.CustomResource):
                  args: FlowLogArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a resource to create a vpc flow_log
+        Provides a resource to create a vpc flow log
 
         > **NOTE:** The cloud server instance specifications that support stream log collection include: M6ce, M6p, SA3se, S4m, DA3, ITA3, I6t, I6, S5se, SA2, SK1, S4, S5, SN3ne, S3ne, S2ne, SA2a, S3ne, SW3a, SW3b, SW3ne, ITA3, IT5c, IT5, IT5c, IT3, I3, D3, DA2, D2, M6, MA2, M4, C6, IT3a, IT3b, IT3c, C4ne, CN3ne, C3ne, GI1, PNV4, GNV4v, GNV4, GT4, GI3X, GN7, GN7vw.
 
         > **NOTE:** The following models no longer support the collection of new stream logs, and the stock stream logs will no longer be reported for data from July 25, 2022: Standard models: S3, SA1, S2, S1;Memory type: M3, M2, M1;Calculation type: C4, CN3, C3, C2;Batch calculation type: BC1, BS1;HPCC: HCCIC5, HCCG5v.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            image_name_regex="Final")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        logset = tencentcloud.cls.Logset("logset",
+            logset_name="logset",
+            tags={
+                "createBy": "Terraform",
+            })
+        topic = tencentcloud.cls.Topic("topic",
+            topic_name="topic",
+            logset_id=logset.id,
+            auto_split=False,
+            max_split_partitions=20,
+            partition_count=1,
+            period=10,
+            storage_type="hot",
+            tags={
+                "createBy": "Terraform",
+            })
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.eni.Instance("example",
+            name="tf-example",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            description="eni desc",
+            ipv4_count=1)
+        example_instance = tencentcloud.instance.Instance("example",
+            instance_name="tf-example",
+            availability_zone=zones.zones[0].name,
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_attachment = tencentcloud.eni.Attachment("example",
+            eni_id=example.id,
+            instance_id=example_instance.id)
+        example_flow_log = tencentcloud.vpc.FlowLog("example",
+            flow_log_name="tf-example",
+            resource_type="NETWORKINTERFACE",
+            resource_id=example_attachment.eni_id,
+            traffic_type="ACCEPT",
+            vpc_id=vpc.id,
+            flow_log_description="this is a testing flow log",
+            cloud_log_id=topic.id,
+            storage_type="cls",
+            tags={
+                "createBy": "Terraform",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateFlowLog](https://www.tencentcloud.com/document/api/215/36911)
+          - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+        * Read:
+          - [DescribeFlowLogs](https://www.tencentcloud.com/document/api/215/36908)
+          - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+        * Update:
+          - [ModifyFlowLogAttribute](https://www.tencentcloud.com/document/api/215/36907)
+          - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+        * Delete: [DeleteFlowLog](https://www.tencentcloud.com/document/api/215/36910)
 
         ## Import
 

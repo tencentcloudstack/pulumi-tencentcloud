@@ -11,7 +11,40 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Use this data source to query detailed information of tcr replicationInstanceCreateTasks
+// Use this data source to query detailed information of tcr replication instance create tasks
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcr"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tcr.GetReplicationInstanceCreateTasks(ctx, &tcr.GetReplicationInstanceCreateTasksArgs{
+//				ReplicationRegistryId: "tcr-dg284imq-5-os5gcu",
+//				ReplicationRegionId:   5,
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeReplicationInstanceCreateTasks](https://www.tencentcloud.com/document/api/1051/42672)
 func GetReplicationInstanceCreateTasks(ctx *pulumi.Context, args *GetReplicationInstanceCreateTasksArgs, opts ...pulumi.InvokeOption) (*GetReplicationInstanceCreateTasksResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetReplicationInstanceCreateTasksResult

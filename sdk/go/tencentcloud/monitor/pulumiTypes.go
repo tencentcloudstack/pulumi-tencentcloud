@@ -2157,6 +2157,1834 @@ func (o BindingReceiverReceiversPtrOutput) StartTime() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+type DispenseExternalRuleDispenseConditions struct {
+	// Filter condition id.
+	ConditionId *int `pulumi:"conditionId"`
+	// Filter condition list.
+	DispenseFilters []DispenseExternalRuleDispenseConditionsDispenseFilter `pulumi:"dispenseFilters"`
+	// External metric name.
+	ExtMetric *string `pulumi:"extMetric"`
+}
+
+// DispenseExternalRuleDispenseConditionsInput is an input type that accepts DispenseExternalRuleDispenseConditionsArgs and DispenseExternalRuleDispenseConditionsOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleDispenseConditionsInput` via:
+//
+//	DispenseExternalRuleDispenseConditionsArgs{...}
+type DispenseExternalRuleDispenseConditionsInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleDispenseConditionsOutput() DispenseExternalRuleDispenseConditionsOutput
+	ToDispenseExternalRuleDispenseConditionsOutputWithContext(context.Context) DispenseExternalRuleDispenseConditionsOutput
+}
+
+type DispenseExternalRuleDispenseConditionsArgs struct {
+	// Filter condition id.
+	ConditionId pulumi.IntPtrInput `pulumi:"conditionId"`
+	// Filter condition list.
+	DispenseFilters DispenseExternalRuleDispenseConditionsDispenseFilterArrayInput `pulumi:"dispenseFilters"`
+	// External metric name.
+	ExtMetric pulumi.StringPtrInput `pulumi:"extMetric"`
+}
+
+func (DispenseExternalRuleDispenseConditionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleDispenseConditions)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleDispenseConditionsArgs) ToDispenseExternalRuleDispenseConditionsOutput() DispenseExternalRuleDispenseConditionsOutput {
+	return i.ToDispenseExternalRuleDispenseConditionsOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleDispenseConditionsArgs) ToDispenseExternalRuleDispenseConditionsOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleDispenseConditionsOutput)
+}
+
+func (i DispenseExternalRuleDispenseConditionsArgs) ToDispenseExternalRuleDispenseConditionsPtrOutput() DispenseExternalRuleDispenseConditionsPtrOutput {
+	return i.ToDispenseExternalRuleDispenseConditionsPtrOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleDispenseConditionsArgs) ToDispenseExternalRuleDispenseConditionsPtrOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleDispenseConditionsOutput).ToDispenseExternalRuleDispenseConditionsPtrOutputWithContext(ctx)
+}
+
+// DispenseExternalRuleDispenseConditionsPtrInput is an input type that accepts DispenseExternalRuleDispenseConditionsArgs, DispenseExternalRuleDispenseConditionsPtr and DispenseExternalRuleDispenseConditionsPtrOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleDispenseConditionsPtrInput` via:
+//
+//	        DispenseExternalRuleDispenseConditionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DispenseExternalRuleDispenseConditionsPtrInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleDispenseConditionsPtrOutput() DispenseExternalRuleDispenseConditionsPtrOutput
+	ToDispenseExternalRuleDispenseConditionsPtrOutputWithContext(context.Context) DispenseExternalRuleDispenseConditionsPtrOutput
+}
+
+type dispenseExternalRuleDispenseConditionsPtrType DispenseExternalRuleDispenseConditionsArgs
+
+func DispenseExternalRuleDispenseConditionsPtr(v *DispenseExternalRuleDispenseConditionsArgs) DispenseExternalRuleDispenseConditionsPtrInput {
+	return (*dispenseExternalRuleDispenseConditionsPtrType)(v)
+}
+
+func (*dispenseExternalRuleDispenseConditionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleDispenseConditions)(nil)).Elem()
+}
+
+func (i *dispenseExternalRuleDispenseConditionsPtrType) ToDispenseExternalRuleDispenseConditionsPtrOutput() DispenseExternalRuleDispenseConditionsPtrOutput {
+	return i.ToDispenseExternalRuleDispenseConditionsPtrOutputWithContext(context.Background())
+}
+
+func (i *dispenseExternalRuleDispenseConditionsPtrType) ToDispenseExternalRuleDispenseConditionsPtrOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleDispenseConditionsPtrOutput)
+}
+
+type DispenseExternalRuleDispenseConditionsOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleDispenseConditionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleDispenseConditions)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleDispenseConditionsOutput) ToDispenseExternalRuleDispenseConditionsOutput() DispenseExternalRuleDispenseConditionsOutput {
+	return o
+}
+
+func (o DispenseExternalRuleDispenseConditionsOutput) ToDispenseExternalRuleDispenseConditionsOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsOutput {
+	return o
+}
+
+func (o DispenseExternalRuleDispenseConditionsOutput) ToDispenseExternalRuleDispenseConditionsPtrOutput() DispenseExternalRuleDispenseConditionsPtrOutput {
+	return o.ToDispenseExternalRuleDispenseConditionsPtrOutputWithContext(context.Background())
+}
+
+func (o DispenseExternalRuleDispenseConditionsOutput) ToDispenseExternalRuleDispenseConditionsPtrOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DispenseExternalRuleDispenseConditions) *DispenseExternalRuleDispenseConditions {
+		return &v
+	}).(DispenseExternalRuleDispenseConditionsPtrOutput)
+}
+
+// Filter condition id.
+func (o DispenseExternalRuleDispenseConditionsOutput) ConditionId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleDispenseConditions) *int { return v.ConditionId }).(pulumi.IntPtrOutput)
+}
+
+// Filter condition list.
+func (o DispenseExternalRuleDispenseConditionsOutput) DispenseFilters() DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleDispenseConditions) []DispenseExternalRuleDispenseConditionsDispenseFilter {
+		return v.DispenseFilters
+	}).(DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput)
+}
+
+// External metric name.
+func (o DispenseExternalRuleDispenseConditionsOutput) ExtMetric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleDispenseConditions) *string { return v.ExtMetric }).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleDispenseConditionsPtrOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleDispenseConditionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleDispenseConditions)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleDispenseConditionsPtrOutput) ToDispenseExternalRuleDispenseConditionsPtrOutput() DispenseExternalRuleDispenseConditionsPtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleDispenseConditionsPtrOutput) ToDispenseExternalRuleDispenseConditionsPtrOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsPtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleDispenseConditionsPtrOutput) Elem() DispenseExternalRuleDispenseConditionsOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleDispenseConditions) DispenseExternalRuleDispenseConditions {
+		if v != nil {
+			return *v
+		}
+		var ret DispenseExternalRuleDispenseConditions
+		return ret
+	}).(DispenseExternalRuleDispenseConditionsOutput)
+}
+
+// Filter condition id.
+func (o DispenseExternalRuleDispenseConditionsPtrOutput) ConditionId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleDispenseConditions) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ConditionId
+	}).(pulumi.IntPtrOutput)
+}
+
+// Filter condition list.
+func (o DispenseExternalRuleDispenseConditionsPtrOutput) DispenseFilters() DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleDispenseConditions) []DispenseExternalRuleDispenseConditionsDispenseFilter {
+		if v == nil {
+			return nil
+		}
+		return v.DispenseFilters
+	}).(DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput)
+}
+
+// External metric name.
+func (o DispenseExternalRuleDispenseConditionsPtrOutput) ExtMetric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleDispenseConditions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExtMetric
+	}).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleDispenseConditionsDispenseFilter struct {
+	// Expression.
+	Expression *string `pulumi:"expression"`
+	// Dimension name.
+	Key *string `pulumi:"key"`
+	// Dimension value list.
+	Values []string `pulumi:"values"`
+}
+
+// DispenseExternalRuleDispenseConditionsDispenseFilterInput is an input type that accepts DispenseExternalRuleDispenseConditionsDispenseFilterArgs and DispenseExternalRuleDispenseConditionsDispenseFilterOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleDispenseConditionsDispenseFilterInput` via:
+//
+//	DispenseExternalRuleDispenseConditionsDispenseFilterArgs{...}
+type DispenseExternalRuleDispenseConditionsDispenseFilterInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleDispenseConditionsDispenseFilterOutput() DispenseExternalRuleDispenseConditionsDispenseFilterOutput
+	ToDispenseExternalRuleDispenseConditionsDispenseFilterOutputWithContext(context.Context) DispenseExternalRuleDispenseConditionsDispenseFilterOutput
+}
+
+type DispenseExternalRuleDispenseConditionsDispenseFilterArgs struct {
+	// Expression.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+	// Dimension name.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Dimension value list.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (DispenseExternalRuleDispenseConditionsDispenseFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleDispenseConditionsDispenseFilter)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleDispenseConditionsDispenseFilterArgs) ToDispenseExternalRuleDispenseConditionsDispenseFilterOutput() DispenseExternalRuleDispenseConditionsDispenseFilterOutput {
+	return i.ToDispenseExternalRuleDispenseConditionsDispenseFilterOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleDispenseConditionsDispenseFilterArgs) ToDispenseExternalRuleDispenseConditionsDispenseFilterOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsDispenseFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleDispenseConditionsDispenseFilterOutput)
+}
+
+// DispenseExternalRuleDispenseConditionsDispenseFilterArrayInput is an input type that accepts DispenseExternalRuleDispenseConditionsDispenseFilterArray and DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleDispenseConditionsDispenseFilterArrayInput` via:
+//
+//	DispenseExternalRuleDispenseConditionsDispenseFilterArray{ DispenseExternalRuleDispenseConditionsDispenseFilterArgs{...} }
+type DispenseExternalRuleDispenseConditionsDispenseFilterArrayInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput() DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput
+	ToDispenseExternalRuleDispenseConditionsDispenseFilterArrayOutputWithContext(context.Context) DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput
+}
+
+type DispenseExternalRuleDispenseConditionsDispenseFilterArray []DispenseExternalRuleDispenseConditionsDispenseFilterInput
+
+func (DispenseExternalRuleDispenseConditionsDispenseFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleDispenseConditionsDispenseFilter)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleDispenseConditionsDispenseFilterArray) ToDispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput() DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput {
+	return i.ToDispenseExternalRuleDispenseConditionsDispenseFilterArrayOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleDispenseConditionsDispenseFilterArray) ToDispenseExternalRuleDispenseConditionsDispenseFilterArrayOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput)
+}
+
+type DispenseExternalRuleDispenseConditionsDispenseFilterOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleDispenseConditionsDispenseFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleDispenseConditionsDispenseFilter)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleDispenseConditionsDispenseFilterOutput) ToDispenseExternalRuleDispenseConditionsDispenseFilterOutput() DispenseExternalRuleDispenseConditionsDispenseFilterOutput {
+	return o
+}
+
+func (o DispenseExternalRuleDispenseConditionsDispenseFilterOutput) ToDispenseExternalRuleDispenseConditionsDispenseFilterOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsDispenseFilterOutput {
+	return o
+}
+
+// Expression.
+func (o DispenseExternalRuleDispenseConditionsDispenseFilterOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleDispenseConditionsDispenseFilter) *string { return v.Expression }).(pulumi.StringPtrOutput)
+}
+
+// Dimension name.
+func (o DispenseExternalRuleDispenseConditionsDispenseFilterOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleDispenseConditionsDispenseFilter) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Dimension value list.
+func (o DispenseExternalRuleDispenseConditionsDispenseFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleDispenseConditionsDispenseFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleDispenseConditionsDispenseFilter)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput) ToDispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput() DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput) ToDispenseExternalRuleDispenseConditionsDispenseFilterArrayOutputWithContext(ctx context.Context) DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput) Index(i pulumi.IntInput) DispenseExternalRuleDispenseConditionsDispenseFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DispenseExternalRuleDispenseConditionsDispenseFilter {
+		return vs[0].([]DispenseExternalRuleDispenseConditionsDispenseFilter)[vs[1].(int)]
+	}).(DispenseExternalRuleDispenseConditionsDispenseFilterOutput)
+}
+
+type DispenseExternalRuleProducer struct {
+	// Kafka broker address to dispense to.
+	Brokers string `pulumi:"brokers"`
+	// Default dimension groups. Only dimensions are provided.
+	DefaultTags []string `pulumi:"defaultTags"`
+	// Global dimension groups.
+	GlobalTags []DispenseExternalRuleProducerGlobalTag `pulumi:"globalTags"`
+	// Whether to merge metrics. Default value: `1` (merged).
+	Merge *int `pulumi:"merge"`
+	// Kafka password.
+	Password *string `pulumi:"password"`
+	// Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+	ProtocolType int `pulumi:"protocolType"`
+	// Kafka topic to dispense to.
+	Topic string `pulumi:"topic"`
+	// Target type.
+	Type string `pulumi:"type"`
+	// Kafka user name.
+	Username *string `pulumi:"username"`
+}
+
+// DispenseExternalRuleProducerInput is an input type that accepts DispenseExternalRuleProducerArgs and DispenseExternalRuleProducerOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleProducerInput` via:
+//
+//	DispenseExternalRuleProducerArgs{...}
+type DispenseExternalRuleProducerInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleProducerOutput() DispenseExternalRuleProducerOutput
+	ToDispenseExternalRuleProducerOutputWithContext(context.Context) DispenseExternalRuleProducerOutput
+}
+
+type DispenseExternalRuleProducerArgs struct {
+	// Kafka broker address to dispense to.
+	Brokers pulumi.StringInput `pulumi:"brokers"`
+	// Default dimension groups. Only dimensions are provided.
+	DefaultTags pulumi.StringArrayInput `pulumi:"defaultTags"`
+	// Global dimension groups.
+	GlobalTags DispenseExternalRuleProducerGlobalTagArrayInput `pulumi:"globalTags"`
+	// Whether to merge metrics. Default value: `1` (merged).
+	Merge pulumi.IntPtrInput `pulumi:"merge"`
+	// Kafka password.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+	ProtocolType pulumi.IntInput `pulumi:"protocolType"`
+	// Kafka topic to dispense to.
+	Topic pulumi.StringInput `pulumi:"topic"`
+	// Target type.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Kafka user name.
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (DispenseExternalRuleProducerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleProducer)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleProducerArgs) ToDispenseExternalRuleProducerOutput() DispenseExternalRuleProducerOutput {
+	return i.ToDispenseExternalRuleProducerOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleProducerArgs) ToDispenseExternalRuleProducerOutputWithContext(ctx context.Context) DispenseExternalRuleProducerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleProducerOutput)
+}
+
+func (i DispenseExternalRuleProducerArgs) ToDispenseExternalRuleProducerPtrOutput() DispenseExternalRuleProducerPtrOutput {
+	return i.ToDispenseExternalRuleProducerPtrOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleProducerArgs) ToDispenseExternalRuleProducerPtrOutputWithContext(ctx context.Context) DispenseExternalRuleProducerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleProducerOutput).ToDispenseExternalRuleProducerPtrOutputWithContext(ctx)
+}
+
+// DispenseExternalRuleProducerPtrInput is an input type that accepts DispenseExternalRuleProducerArgs, DispenseExternalRuleProducerPtr and DispenseExternalRuleProducerPtrOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleProducerPtrInput` via:
+//
+//	        DispenseExternalRuleProducerArgs{...}
+//
+//	or:
+//
+//	        nil
+type DispenseExternalRuleProducerPtrInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleProducerPtrOutput() DispenseExternalRuleProducerPtrOutput
+	ToDispenseExternalRuleProducerPtrOutputWithContext(context.Context) DispenseExternalRuleProducerPtrOutput
+}
+
+type dispenseExternalRuleProducerPtrType DispenseExternalRuleProducerArgs
+
+func DispenseExternalRuleProducerPtr(v *DispenseExternalRuleProducerArgs) DispenseExternalRuleProducerPtrInput {
+	return (*dispenseExternalRuleProducerPtrType)(v)
+}
+
+func (*dispenseExternalRuleProducerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleProducer)(nil)).Elem()
+}
+
+func (i *dispenseExternalRuleProducerPtrType) ToDispenseExternalRuleProducerPtrOutput() DispenseExternalRuleProducerPtrOutput {
+	return i.ToDispenseExternalRuleProducerPtrOutputWithContext(context.Background())
+}
+
+func (i *dispenseExternalRuleProducerPtrType) ToDispenseExternalRuleProducerPtrOutputWithContext(ctx context.Context) DispenseExternalRuleProducerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleProducerPtrOutput)
+}
+
+type DispenseExternalRuleProducerOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleProducerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleProducer)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleProducerOutput) ToDispenseExternalRuleProducerOutput() DispenseExternalRuleProducerOutput {
+	return o
+}
+
+func (o DispenseExternalRuleProducerOutput) ToDispenseExternalRuleProducerOutputWithContext(ctx context.Context) DispenseExternalRuleProducerOutput {
+	return o
+}
+
+func (o DispenseExternalRuleProducerOutput) ToDispenseExternalRuleProducerPtrOutput() DispenseExternalRuleProducerPtrOutput {
+	return o.ToDispenseExternalRuleProducerPtrOutputWithContext(context.Background())
+}
+
+func (o DispenseExternalRuleProducerOutput) ToDispenseExternalRuleProducerPtrOutputWithContext(ctx context.Context) DispenseExternalRuleProducerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DispenseExternalRuleProducer) *DispenseExternalRuleProducer {
+		return &v
+	}).(DispenseExternalRuleProducerPtrOutput)
+}
+
+// Kafka broker address to dispense to.
+func (o DispenseExternalRuleProducerOutput) Brokers() pulumi.StringOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducer) string { return v.Brokers }).(pulumi.StringOutput)
+}
+
+// Default dimension groups. Only dimensions are provided.
+func (o DispenseExternalRuleProducerOutput) DefaultTags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducer) []string { return v.DefaultTags }).(pulumi.StringArrayOutput)
+}
+
+// Global dimension groups.
+func (o DispenseExternalRuleProducerOutput) GlobalTags() DispenseExternalRuleProducerGlobalTagArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducer) []DispenseExternalRuleProducerGlobalTag { return v.GlobalTags }).(DispenseExternalRuleProducerGlobalTagArrayOutput)
+}
+
+// Whether to merge metrics. Default value: `1` (merged).
+func (o DispenseExternalRuleProducerOutput) Merge() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducer) *int { return v.Merge }).(pulumi.IntPtrOutput)
+}
+
+// Kafka password.
+func (o DispenseExternalRuleProducerOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducer) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+func (o DispenseExternalRuleProducerOutput) ProtocolType() pulumi.IntOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducer) int { return v.ProtocolType }).(pulumi.IntOutput)
+}
+
+// Kafka topic to dispense to.
+func (o DispenseExternalRuleProducerOutput) Topic() pulumi.StringOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducer) string { return v.Topic }).(pulumi.StringOutput)
+}
+
+// Target type.
+func (o DispenseExternalRuleProducerOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducer) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Kafka user name.
+func (o DispenseExternalRuleProducerOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducer) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleProducerPtrOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleProducerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleProducer)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleProducerPtrOutput) ToDispenseExternalRuleProducerPtrOutput() DispenseExternalRuleProducerPtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleProducerPtrOutput) ToDispenseExternalRuleProducerPtrOutputWithContext(ctx context.Context) DispenseExternalRuleProducerPtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleProducerPtrOutput) Elem() DispenseExternalRuleProducerOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) DispenseExternalRuleProducer {
+		if v != nil {
+			return *v
+		}
+		var ret DispenseExternalRuleProducer
+		return ret
+	}).(DispenseExternalRuleProducerOutput)
+}
+
+// Kafka broker address to dispense to.
+func (o DispenseExternalRuleProducerPtrOutput) Brokers() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Brokers
+	}).(pulumi.StringPtrOutput)
+}
+
+// Default dimension groups. Only dimensions are provided.
+func (o DispenseExternalRuleProducerPtrOutput) DefaultTags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultTags
+	}).(pulumi.StringArrayOutput)
+}
+
+// Global dimension groups.
+func (o DispenseExternalRuleProducerPtrOutput) GlobalTags() DispenseExternalRuleProducerGlobalTagArrayOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) []DispenseExternalRuleProducerGlobalTag {
+		if v == nil {
+			return nil
+		}
+		return v.GlobalTags
+	}).(DispenseExternalRuleProducerGlobalTagArrayOutput)
+}
+
+// Whether to merge metrics. Default value: `1` (merged).
+func (o DispenseExternalRuleProducerPtrOutput) Merge() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Merge
+	}).(pulumi.IntPtrOutput)
+}
+
+// Kafka password.
+func (o DispenseExternalRuleProducerPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+func (o DispenseExternalRuleProducerPtrOutput) ProtocolType() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.ProtocolType
+	}).(pulumi.IntPtrOutput)
+}
+
+// Kafka topic to dispense to.
+func (o DispenseExternalRuleProducerPtrOutput) Topic() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Topic
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target type.
+func (o DispenseExternalRuleProducerPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Kafka user name.
+func (o DispenseExternalRuleProducerPtrOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Username
+	}).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleProducerGlobalTag struct {
+	// Dimension key.
+	Key *string `pulumi:"key"`
+	// Dimension value.
+	Value *string `pulumi:"value"`
+}
+
+// DispenseExternalRuleProducerGlobalTagInput is an input type that accepts DispenseExternalRuleProducerGlobalTagArgs and DispenseExternalRuleProducerGlobalTagOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleProducerGlobalTagInput` via:
+//
+//	DispenseExternalRuleProducerGlobalTagArgs{...}
+type DispenseExternalRuleProducerGlobalTagInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleProducerGlobalTagOutput() DispenseExternalRuleProducerGlobalTagOutput
+	ToDispenseExternalRuleProducerGlobalTagOutputWithContext(context.Context) DispenseExternalRuleProducerGlobalTagOutput
+}
+
+type DispenseExternalRuleProducerGlobalTagArgs struct {
+	// Dimension key.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Dimension value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (DispenseExternalRuleProducerGlobalTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleProducerGlobalTag)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleProducerGlobalTagArgs) ToDispenseExternalRuleProducerGlobalTagOutput() DispenseExternalRuleProducerGlobalTagOutput {
+	return i.ToDispenseExternalRuleProducerGlobalTagOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleProducerGlobalTagArgs) ToDispenseExternalRuleProducerGlobalTagOutputWithContext(ctx context.Context) DispenseExternalRuleProducerGlobalTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleProducerGlobalTagOutput)
+}
+
+// DispenseExternalRuleProducerGlobalTagArrayInput is an input type that accepts DispenseExternalRuleProducerGlobalTagArray and DispenseExternalRuleProducerGlobalTagArrayOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleProducerGlobalTagArrayInput` via:
+//
+//	DispenseExternalRuleProducerGlobalTagArray{ DispenseExternalRuleProducerGlobalTagArgs{...} }
+type DispenseExternalRuleProducerGlobalTagArrayInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleProducerGlobalTagArrayOutput() DispenseExternalRuleProducerGlobalTagArrayOutput
+	ToDispenseExternalRuleProducerGlobalTagArrayOutputWithContext(context.Context) DispenseExternalRuleProducerGlobalTagArrayOutput
+}
+
+type DispenseExternalRuleProducerGlobalTagArray []DispenseExternalRuleProducerGlobalTagInput
+
+func (DispenseExternalRuleProducerGlobalTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleProducerGlobalTag)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleProducerGlobalTagArray) ToDispenseExternalRuleProducerGlobalTagArrayOutput() DispenseExternalRuleProducerGlobalTagArrayOutput {
+	return i.ToDispenseExternalRuleProducerGlobalTagArrayOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleProducerGlobalTagArray) ToDispenseExternalRuleProducerGlobalTagArrayOutputWithContext(ctx context.Context) DispenseExternalRuleProducerGlobalTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleProducerGlobalTagArrayOutput)
+}
+
+type DispenseExternalRuleProducerGlobalTagOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleProducerGlobalTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleProducerGlobalTag)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleProducerGlobalTagOutput) ToDispenseExternalRuleProducerGlobalTagOutput() DispenseExternalRuleProducerGlobalTagOutput {
+	return o
+}
+
+func (o DispenseExternalRuleProducerGlobalTagOutput) ToDispenseExternalRuleProducerGlobalTagOutputWithContext(ctx context.Context) DispenseExternalRuleProducerGlobalTagOutput {
+	return o
+}
+
+// Dimension key.
+func (o DispenseExternalRuleProducerGlobalTagOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducerGlobalTag) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Dimension value.
+func (o DispenseExternalRuleProducerGlobalTagOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleProducerGlobalTag) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleProducerGlobalTagArrayOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleProducerGlobalTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleProducerGlobalTag)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleProducerGlobalTagArrayOutput) ToDispenseExternalRuleProducerGlobalTagArrayOutput() DispenseExternalRuleProducerGlobalTagArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleProducerGlobalTagArrayOutput) ToDispenseExternalRuleProducerGlobalTagArrayOutputWithContext(ctx context.Context) DispenseExternalRuleProducerGlobalTagArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleProducerGlobalTagArrayOutput) Index(i pulumi.IntInput) DispenseExternalRuleProducerGlobalTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DispenseExternalRuleProducerGlobalTag {
+		return vs[0].([]DispenseExternalRuleProducerGlobalTag)[vs[1].(int)]
+	}).(DispenseExternalRuleProducerGlobalTagOutput)
+}
+
+type DispenseExternalRuleRule struct {
+	// Dispense filter condition information.
+	DispenseConditions *DispenseExternalRuleRuleDispenseConditions `pulumi:"dispenseConditions"`
+	// Dispense deployment region list.
+	DispenseRegions []string `pulumi:"dispenseRegions"`
+	// External metric list.
+	ExtMetrics []DispenseExternalRuleRuleExtMetric `pulumi:"extMetrics"`
+	// Cloud monitor external namespace.
+	ExtNamespace *string `pulumi:"extNamespace"`
+	// Rule name.
+	Name *string `pulumi:"name"`
+	// Metric statistical period list.
+	Periods []int `pulumi:"periods"`
+	// Dispense target producer information.
+	Producer *DispenseExternalRuleRuleProducer `pulumi:"producer"`
+	// Dispense rule id assigned by the cloud side on creation.
+	RuleId *int `pulumi:"ruleId"`
+	// Rule trigger status applied through `ModifyDispenseExternalRuleStatus` after the rule is created or updated. `0` means disabled, `1` means enabled. The effective status is always reported by `rule.status`.
+	Status *int `pulumi:"status"`
+	// Update time.
+	UpdateTime *int `pulumi:"updateTime"`
+}
+
+// DispenseExternalRuleRuleInput is an input type that accepts DispenseExternalRuleRuleArgs and DispenseExternalRuleRuleOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleInput` via:
+//
+//	DispenseExternalRuleRuleArgs{...}
+type DispenseExternalRuleRuleInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleOutput() DispenseExternalRuleRuleOutput
+	ToDispenseExternalRuleRuleOutputWithContext(context.Context) DispenseExternalRuleRuleOutput
+}
+
+type DispenseExternalRuleRuleArgs struct {
+	// Dispense filter condition information.
+	DispenseConditions DispenseExternalRuleRuleDispenseConditionsPtrInput `pulumi:"dispenseConditions"`
+	// Dispense deployment region list.
+	DispenseRegions pulumi.StringArrayInput `pulumi:"dispenseRegions"`
+	// External metric list.
+	ExtMetrics DispenseExternalRuleRuleExtMetricArrayInput `pulumi:"extMetrics"`
+	// Cloud monitor external namespace.
+	ExtNamespace pulumi.StringPtrInput `pulumi:"extNamespace"`
+	// Rule name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Metric statistical period list.
+	Periods pulumi.IntArrayInput `pulumi:"periods"`
+	// Dispense target producer information.
+	Producer DispenseExternalRuleRuleProducerPtrInput `pulumi:"producer"`
+	// Dispense rule id assigned by the cloud side on creation.
+	RuleId pulumi.IntPtrInput `pulumi:"ruleId"`
+	// Rule trigger status applied through `ModifyDispenseExternalRuleStatus` after the rule is created or updated. `0` means disabled, `1` means enabled. The effective status is always reported by `rule.status`.
+	Status pulumi.IntPtrInput `pulumi:"status"`
+	// Update time.
+	UpdateTime pulumi.IntPtrInput `pulumi:"updateTime"`
+}
+
+func (DispenseExternalRuleRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRule)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleRuleArgs) ToDispenseExternalRuleRuleOutput() DispenseExternalRuleRuleOutput {
+	return i.ToDispenseExternalRuleRuleOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleArgs) ToDispenseExternalRuleRuleOutputWithContext(ctx context.Context) DispenseExternalRuleRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleOutput)
+}
+
+func (i DispenseExternalRuleRuleArgs) ToDispenseExternalRuleRulePtrOutput() DispenseExternalRuleRulePtrOutput {
+	return i.ToDispenseExternalRuleRulePtrOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleArgs) ToDispenseExternalRuleRulePtrOutputWithContext(ctx context.Context) DispenseExternalRuleRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleOutput).ToDispenseExternalRuleRulePtrOutputWithContext(ctx)
+}
+
+// DispenseExternalRuleRulePtrInput is an input type that accepts DispenseExternalRuleRuleArgs, DispenseExternalRuleRulePtr and DispenseExternalRuleRulePtrOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRulePtrInput` via:
+//
+//	        DispenseExternalRuleRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type DispenseExternalRuleRulePtrInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRulePtrOutput() DispenseExternalRuleRulePtrOutput
+	ToDispenseExternalRuleRulePtrOutputWithContext(context.Context) DispenseExternalRuleRulePtrOutput
+}
+
+type dispenseExternalRuleRulePtrType DispenseExternalRuleRuleArgs
+
+func DispenseExternalRuleRulePtr(v *DispenseExternalRuleRuleArgs) DispenseExternalRuleRulePtrInput {
+	return (*dispenseExternalRuleRulePtrType)(v)
+}
+
+func (*dispenseExternalRuleRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleRule)(nil)).Elem()
+}
+
+func (i *dispenseExternalRuleRulePtrType) ToDispenseExternalRuleRulePtrOutput() DispenseExternalRuleRulePtrOutput {
+	return i.ToDispenseExternalRuleRulePtrOutputWithContext(context.Background())
+}
+
+func (i *dispenseExternalRuleRulePtrType) ToDispenseExternalRuleRulePtrOutputWithContext(ctx context.Context) DispenseExternalRuleRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRulePtrOutput)
+}
+
+type DispenseExternalRuleRuleOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRule)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleOutput) ToDispenseExternalRuleRuleOutput() DispenseExternalRuleRuleOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleOutput) ToDispenseExternalRuleRuleOutputWithContext(ctx context.Context) DispenseExternalRuleRuleOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleOutput) ToDispenseExternalRuleRulePtrOutput() DispenseExternalRuleRulePtrOutput {
+	return o.ToDispenseExternalRuleRulePtrOutputWithContext(context.Background())
+}
+
+func (o DispenseExternalRuleRuleOutput) ToDispenseExternalRuleRulePtrOutputWithContext(ctx context.Context) DispenseExternalRuleRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DispenseExternalRuleRule) *DispenseExternalRuleRule {
+		return &v
+	}).(DispenseExternalRuleRulePtrOutput)
+}
+
+// Dispense filter condition information.
+func (o DispenseExternalRuleRuleOutput) DispenseConditions() DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) *DispenseExternalRuleRuleDispenseConditions {
+		return v.DispenseConditions
+	}).(DispenseExternalRuleRuleDispenseConditionsPtrOutput)
+}
+
+// Dispense deployment region list.
+func (o DispenseExternalRuleRuleOutput) DispenseRegions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) []string { return v.DispenseRegions }).(pulumi.StringArrayOutput)
+}
+
+// External metric list.
+func (o DispenseExternalRuleRuleOutput) ExtMetrics() DispenseExternalRuleRuleExtMetricArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) []DispenseExternalRuleRuleExtMetric { return v.ExtMetrics }).(DispenseExternalRuleRuleExtMetricArrayOutput)
+}
+
+// Cloud monitor external namespace.
+func (o DispenseExternalRuleRuleOutput) ExtNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) *string { return v.ExtNamespace }).(pulumi.StringPtrOutput)
+}
+
+// Rule name.
+func (o DispenseExternalRuleRuleOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Metric statistical period list.
+func (o DispenseExternalRuleRuleOutput) Periods() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) []int { return v.Periods }).(pulumi.IntArrayOutput)
+}
+
+// Dispense target producer information.
+func (o DispenseExternalRuleRuleOutput) Producer() DispenseExternalRuleRuleProducerPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) *DispenseExternalRuleRuleProducer { return v.Producer }).(DispenseExternalRuleRuleProducerPtrOutput)
+}
+
+// Dispense rule id assigned by the cloud side on creation.
+func (o DispenseExternalRuleRuleOutput) RuleId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) *int { return v.RuleId }).(pulumi.IntPtrOutput)
+}
+
+// Rule trigger status applied through `ModifyDispenseExternalRuleStatus` after the rule is created or updated. `0` means disabled, `1` means enabled. The effective status is always reported by `rule.status`.
+func (o DispenseExternalRuleRuleOutput) Status() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) *int { return v.Status }).(pulumi.IntPtrOutput)
+}
+
+// Update time.
+func (o DispenseExternalRuleRuleOutput) UpdateTime() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRule) *int { return v.UpdateTime }).(pulumi.IntPtrOutput)
+}
+
+type DispenseExternalRuleRulePtrOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleRule)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRulePtrOutput) ToDispenseExternalRuleRulePtrOutput() DispenseExternalRuleRulePtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRulePtrOutput) ToDispenseExternalRuleRulePtrOutputWithContext(ctx context.Context) DispenseExternalRuleRulePtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRulePtrOutput) Elem() DispenseExternalRuleRuleOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) DispenseExternalRuleRule {
+		if v != nil {
+			return *v
+		}
+		var ret DispenseExternalRuleRule
+		return ret
+	}).(DispenseExternalRuleRuleOutput)
+}
+
+// Dispense filter condition information.
+func (o DispenseExternalRuleRulePtrOutput) DispenseConditions() DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) *DispenseExternalRuleRuleDispenseConditions {
+		if v == nil {
+			return nil
+		}
+		return v.DispenseConditions
+	}).(DispenseExternalRuleRuleDispenseConditionsPtrOutput)
+}
+
+// Dispense deployment region list.
+func (o DispenseExternalRuleRulePtrOutput) DispenseRegions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DispenseRegions
+	}).(pulumi.StringArrayOutput)
+}
+
+// External metric list.
+func (o DispenseExternalRuleRulePtrOutput) ExtMetrics() DispenseExternalRuleRuleExtMetricArrayOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) []DispenseExternalRuleRuleExtMetric {
+		if v == nil {
+			return nil
+		}
+		return v.ExtMetrics
+	}).(DispenseExternalRuleRuleExtMetricArrayOutput)
+}
+
+// Cloud monitor external namespace.
+func (o DispenseExternalRuleRulePtrOutput) ExtNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExtNamespace
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule name.
+func (o DispenseExternalRuleRulePtrOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Name
+	}).(pulumi.StringPtrOutput)
+}
+
+// Metric statistical period list.
+func (o DispenseExternalRuleRulePtrOutput) Periods() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) []int {
+		if v == nil {
+			return nil
+		}
+		return v.Periods
+	}).(pulumi.IntArrayOutput)
+}
+
+// Dispense target producer information.
+func (o DispenseExternalRuleRulePtrOutput) Producer() DispenseExternalRuleRuleProducerPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) *DispenseExternalRuleRuleProducer {
+		if v == nil {
+			return nil
+		}
+		return v.Producer
+	}).(DispenseExternalRuleRuleProducerPtrOutput)
+}
+
+// Dispense rule id assigned by the cloud side on creation.
+func (o DispenseExternalRuleRulePtrOutput) RuleId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RuleId
+	}).(pulumi.IntPtrOutput)
+}
+
+// Rule trigger status applied through `ModifyDispenseExternalRuleStatus` after the rule is created or updated. `0` means disabled, `1` means enabled. The effective status is always reported by `rule.status`.
+func (o DispenseExternalRuleRulePtrOutput) Status() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(pulumi.IntPtrOutput)
+}
+
+// Update time.
+func (o DispenseExternalRuleRulePtrOutput) UpdateTime() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRule) *int {
+		if v == nil {
+			return nil
+		}
+		return v.UpdateTime
+	}).(pulumi.IntPtrOutput)
+}
+
+type DispenseExternalRuleRuleDispenseConditions struct {
+	// Filter condition id.
+	ConditionId *int `pulumi:"conditionId"`
+	// Filter condition list.
+	DispenseFilters []DispenseExternalRuleRuleDispenseConditionsDispenseFilter `pulumi:"dispenseFilters"`
+	// External metric name.
+	ExtMetric *string `pulumi:"extMetric"`
+}
+
+// DispenseExternalRuleRuleDispenseConditionsInput is an input type that accepts DispenseExternalRuleRuleDispenseConditionsArgs and DispenseExternalRuleRuleDispenseConditionsOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleDispenseConditionsInput` via:
+//
+//	DispenseExternalRuleRuleDispenseConditionsArgs{...}
+type DispenseExternalRuleRuleDispenseConditionsInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleDispenseConditionsOutput() DispenseExternalRuleRuleDispenseConditionsOutput
+	ToDispenseExternalRuleRuleDispenseConditionsOutputWithContext(context.Context) DispenseExternalRuleRuleDispenseConditionsOutput
+}
+
+type DispenseExternalRuleRuleDispenseConditionsArgs struct {
+	// Filter condition id.
+	ConditionId pulumi.IntPtrInput `pulumi:"conditionId"`
+	// Filter condition list.
+	DispenseFilters DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayInput `pulumi:"dispenseFilters"`
+	// External metric name.
+	ExtMetric pulumi.StringPtrInput `pulumi:"extMetric"`
+}
+
+func (DispenseExternalRuleRuleDispenseConditionsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleDispenseConditions)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleRuleDispenseConditionsArgs) ToDispenseExternalRuleRuleDispenseConditionsOutput() DispenseExternalRuleRuleDispenseConditionsOutput {
+	return i.ToDispenseExternalRuleRuleDispenseConditionsOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleDispenseConditionsArgs) ToDispenseExternalRuleRuleDispenseConditionsOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleDispenseConditionsOutput)
+}
+
+func (i DispenseExternalRuleRuleDispenseConditionsArgs) ToDispenseExternalRuleRuleDispenseConditionsPtrOutput() DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return i.ToDispenseExternalRuleRuleDispenseConditionsPtrOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleDispenseConditionsArgs) ToDispenseExternalRuleRuleDispenseConditionsPtrOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleDispenseConditionsOutput).ToDispenseExternalRuleRuleDispenseConditionsPtrOutputWithContext(ctx)
+}
+
+// DispenseExternalRuleRuleDispenseConditionsPtrInput is an input type that accepts DispenseExternalRuleRuleDispenseConditionsArgs, DispenseExternalRuleRuleDispenseConditionsPtr and DispenseExternalRuleRuleDispenseConditionsPtrOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleDispenseConditionsPtrInput` via:
+//
+//	        DispenseExternalRuleRuleDispenseConditionsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DispenseExternalRuleRuleDispenseConditionsPtrInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleDispenseConditionsPtrOutput() DispenseExternalRuleRuleDispenseConditionsPtrOutput
+	ToDispenseExternalRuleRuleDispenseConditionsPtrOutputWithContext(context.Context) DispenseExternalRuleRuleDispenseConditionsPtrOutput
+}
+
+type dispenseExternalRuleRuleDispenseConditionsPtrType DispenseExternalRuleRuleDispenseConditionsArgs
+
+func DispenseExternalRuleRuleDispenseConditionsPtr(v *DispenseExternalRuleRuleDispenseConditionsArgs) DispenseExternalRuleRuleDispenseConditionsPtrInput {
+	return (*dispenseExternalRuleRuleDispenseConditionsPtrType)(v)
+}
+
+func (*dispenseExternalRuleRuleDispenseConditionsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleRuleDispenseConditions)(nil)).Elem()
+}
+
+func (i *dispenseExternalRuleRuleDispenseConditionsPtrType) ToDispenseExternalRuleRuleDispenseConditionsPtrOutput() DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return i.ToDispenseExternalRuleRuleDispenseConditionsPtrOutputWithContext(context.Background())
+}
+
+func (i *dispenseExternalRuleRuleDispenseConditionsPtrType) ToDispenseExternalRuleRuleDispenseConditionsPtrOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleDispenseConditionsPtrOutput)
+}
+
+type DispenseExternalRuleRuleDispenseConditionsOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleDispenseConditionsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleDispenseConditions)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsOutput) ToDispenseExternalRuleRuleDispenseConditionsOutput() DispenseExternalRuleRuleDispenseConditionsOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsOutput) ToDispenseExternalRuleRuleDispenseConditionsOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsOutput) ToDispenseExternalRuleRuleDispenseConditionsPtrOutput() DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return o.ToDispenseExternalRuleRuleDispenseConditionsPtrOutputWithContext(context.Background())
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsOutput) ToDispenseExternalRuleRuleDispenseConditionsPtrOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DispenseExternalRuleRuleDispenseConditions) *DispenseExternalRuleRuleDispenseConditions {
+		return &v
+	}).(DispenseExternalRuleRuleDispenseConditionsPtrOutput)
+}
+
+// Filter condition id.
+func (o DispenseExternalRuleRuleDispenseConditionsOutput) ConditionId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleDispenseConditions) *int { return v.ConditionId }).(pulumi.IntPtrOutput)
+}
+
+// Filter condition list.
+func (o DispenseExternalRuleRuleDispenseConditionsOutput) DispenseFilters() DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleDispenseConditions) []DispenseExternalRuleRuleDispenseConditionsDispenseFilter {
+		return v.DispenseFilters
+	}).(DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput)
+}
+
+// External metric name.
+func (o DispenseExternalRuleRuleDispenseConditionsOutput) ExtMetric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleDispenseConditions) *string { return v.ExtMetric }).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleRuleDispenseConditionsPtrOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleDispenseConditionsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleRuleDispenseConditions)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsPtrOutput) ToDispenseExternalRuleRuleDispenseConditionsPtrOutput() DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsPtrOutput) ToDispenseExternalRuleRuleDispenseConditionsPtrOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsPtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsPtrOutput) Elem() DispenseExternalRuleRuleDispenseConditionsOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleDispenseConditions) DispenseExternalRuleRuleDispenseConditions {
+		if v != nil {
+			return *v
+		}
+		var ret DispenseExternalRuleRuleDispenseConditions
+		return ret
+	}).(DispenseExternalRuleRuleDispenseConditionsOutput)
+}
+
+// Filter condition id.
+func (o DispenseExternalRuleRuleDispenseConditionsPtrOutput) ConditionId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleDispenseConditions) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ConditionId
+	}).(pulumi.IntPtrOutput)
+}
+
+// Filter condition list.
+func (o DispenseExternalRuleRuleDispenseConditionsPtrOutput) DispenseFilters() DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleDispenseConditions) []DispenseExternalRuleRuleDispenseConditionsDispenseFilter {
+		if v == nil {
+			return nil
+		}
+		return v.DispenseFilters
+	}).(DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput)
+}
+
+// External metric name.
+func (o DispenseExternalRuleRuleDispenseConditionsPtrOutput) ExtMetric() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleDispenseConditions) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExtMetric
+	}).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleRuleDispenseConditionsDispenseFilter struct {
+	// Expression.
+	Expression *string `pulumi:"expression"`
+	// Dimension name.
+	Key *string `pulumi:"key"`
+	// Dimension value list.
+	Values []string `pulumi:"values"`
+}
+
+// DispenseExternalRuleRuleDispenseConditionsDispenseFilterInput is an input type that accepts DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs and DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleDispenseConditionsDispenseFilterInput` via:
+//
+//	DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs{...}
+type DispenseExternalRuleRuleDispenseConditionsDispenseFilterInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput() DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput
+	ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterOutputWithContext(context.Context) DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput
+}
+
+type DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs struct {
+	// Expression.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+	// Dimension name.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Dimension value list.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleDispenseConditionsDispenseFilter)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs) ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput() DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput {
+	return i.ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs) ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput)
+}
+
+// DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayInput is an input type that accepts DispenseExternalRuleRuleDispenseConditionsDispenseFilterArray and DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayInput` via:
+//
+//	DispenseExternalRuleRuleDispenseConditionsDispenseFilterArray{ DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs{...} }
+type DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput() DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput
+	ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutputWithContext(context.Context) DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput
+}
+
+type DispenseExternalRuleRuleDispenseConditionsDispenseFilterArray []DispenseExternalRuleRuleDispenseConditionsDispenseFilterInput
+
+func (DispenseExternalRuleRuleDispenseConditionsDispenseFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleRuleDispenseConditionsDispenseFilter)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleRuleDispenseConditionsDispenseFilterArray) ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput() DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput {
+	return i.ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleDispenseConditionsDispenseFilterArray) ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput)
+}
+
+type DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleDispenseConditionsDispenseFilter)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput) ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput() DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput) ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput {
+	return o
+}
+
+// Expression.
+func (o DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleDispenseConditionsDispenseFilter) *string { return v.Expression }).(pulumi.StringPtrOutput)
+}
+
+// Dimension name.
+func (o DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleDispenseConditionsDispenseFilter) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Dimension value list.
+func (o DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleDispenseConditionsDispenseFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleRuleDispenseConditionsDispenseFilter)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput) ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput() DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput) ToDispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutputWithContext(ctx context.Context) DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput) Index(i pulumi.IntInput) DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DispenseExternalRuleRuleDispenseConditionsDispenseFilter {
+		return vs[0].([]DispenseExternalRuleRuleDispenseConditionsDispenseFilter)[vs[1].(int)]
+	}).(DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput)
+}
+
+type DispenseExternalRuleRuleExtMetric struct {
+	// Chinese meaning of the metric.
+	CnMeaning *string `pulumi:"cnMeaning"`
+	// Whether external dimensions are configured for the metric.
+	DimensionFlag *bool `pulumi:"dimensionFlag"`
+	// English meaning of the metric.
+	EnMeaning *string `pulumi:"enMeaning"`
+	// Chinese metric name.
+	MetricCName *string `pulumi:"metricCName"`
+	// Metric name.
+	MetricName *string `pulumi:"metricName"`
+	// Metric unit.
+	Unit *string `pulumi:"unit"`
+}
+
+// DispenseExternalRuleRuleExtMetricInput is an input type that accepts DispenseExternalRuleRuleExtMetricArgs and DispenseExternalRuleRuleExtMetricOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleExtMetricInput` via:
+//
+//	DispenseExternalRuleRuleExtMetricArgs{...}
+type DispenseExternalRuleRuleExtMetricInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleExtMetricOutput() DispenseExternalRuleRuleExtMetricOutput
+	ToDispenseExternalRuleRuleExtMetricOutputWithContext(context.Context) DispenseExternalRuleRuleExtMetricOutput
+}
+
+type DispenseExternalRuleRuleExtMetricArgs struct {
+	// Chinese meaning of the metric.
+	CnMeaning pulumi.StringPtrInput `pulumi:"cnMeaning"`
+	// Whether external dimensions are configured for the metric.
+	DimensionFlag pulumi.BoolPtrInput `pulumi:"dimensionFlag"`
+	// English meaning of the metric.
+	EnMeaning pulumi.StringPtrInput `pulumi:"enMeaning"`
+	// Chinese metric name.
+	MetricCName pulumi.StringPtrInput `pulumi:"metricCName"`
+	// Metric name.
+	MetricName pulumi.StringPtrInput `pulumi:"metricName"`
+	// Metric unit.
+	Unit pulumi.StringPtrInput `pulumi:"unit"`
+}
+
+func (DispenseExternalRuleRuleExtMetricArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleExtMetric)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleRuleExtMetricArgs) ToDispenseExternalRuleRuleExtMetricOutput() DispenseExternalRuleRuleExtMetricOutput {
+	return i.ToDispenseExternalRuleRuleExtMetricOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleExtMetricArgs) ToDispenseExternalRuleRuleExtMetricOutputWithContext(ctx context.Context) DispenseExternalRuleRuleExtMetricOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleExtMetricOutput)
+}
+
+// DispenseExternalRuleRuleExtMetricArrayInput is an input type that accepts DispenseExternalRuleRuleExtMetricArray and DispenseExternalRuleRuleExtMetricArrayOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleExtMetricArrayInput` via:
+//
+//	DispenseExternalRuleRuleExtMetricArray{ DispenseExternalRuleRuleExtMetricArgs{...} }
+type DispenseExternalRuleRuleExtMetricArrayInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleExtMetricArrayOutput() DispenseExternalRuleRuleExtMetricArrayOutput
+	ToDispenseExternalRuleRuleExtMetricArrayOutputWithContext(context.Context) DispenseExternalRuleRuleExtMetricArrayOutput
+}
+
+type DispenseExternalRuleRuleExtMetricArray []DispenseExternalRuleRuleExtMetricInput
+
+func (DispenseExternalRuleRuleExtMetricArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleRuleExtMetric)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleRuleExtMetricArray) ToDispenseExternalRuleRuleExtMetricArrayOutput() DispenseExternalRuleRuleExtMetricArrayOutput {
+	return i.ToDispenseExternalRuleRuleExtMetricArrayOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleExtMetricArray) ToDispenseExternalRuleRuleExtMetricArrayOutputWithContext(ctx context.Context) DispenseExternalRuleRuleExtMetricArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleExtMetricArrayOutput)
+}
+
+type DispenseExternalRuleRuleExtMetricOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleExtMetricOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleExtMetric)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleExtMetricOutput) ToDispenseExternalRuleRuleExtMetricOutput() DispenseExternalRuleRuleExtMetricOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleExtMetricOutput) ToDispenseExternalRuleRuleExtMetricOutputWithContext(ctx context.Context) DispenseExternalRuleRuleExtMetricOutput {
+	return o
+}
+
+// Chinese meaning of the metric.
+func (o DispenseExternalRuleRuleExtMetricOutput) CnMeaning() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleExtMetric) *string { return v.CnMeaning }).(pulumi.StringPtrOutput)
+}
+
+// Whether external dimensions are configured for the metric.
+func (o DispenseExternalRuleRuleExtMetricOutput) DimensionFlag() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleExtMetric) *bool { return v.DimensionFlag }).(pulumi.BoolPtrOutput)
+}
+
+// English meaning of the metric.
+func (o DispenseExternalRuleRuleExtMetricOutput) EnMeaning() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleExtMetric) *string { return v.EnMeaning }).(pulumi.StringPtrOutput)
+}
+
+// Chinese metric name.
+func (o DispenseExternalRuleRuleExtMetricOutput) MetricCName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleExtMetric) *string { return v.MetricCName }).(pulumi.StringPtrOutput)
+}
+
+// Metric name.
+func (o DispenseExternalRuleRuleExtMetricOutput) MetricName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleExtMetric) *string { return v.MetricName }).(pulumi.StringPtrOutput)
+}
+
+// Metric unit.
+func (o DispenseExternalRuleRuleExtMetricOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleExtMetric) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleRuleExtMetricArrayOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleExtMetricArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleRuleExtMetric)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleExtMetricArrayOutput) ToDispenseExternalRuleRuleExtMetricArrayOutput() DispenseExternalRuleRuleExtMetricArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleExtMetricArrayOutput) ToDispenseExternalRuleRuleExtMetricArrayOutputWithContext(ctx context.Context) DispenseExternalRuleRuleExtMetricArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleExtMetricArrayOutput) Index(i pulumi.IntInput) DispenseExternalRuleRuleExtMetricOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DispenseExternalRuleRuleExtMetric {
+		return vs[0].([]DispenseExternalRuleRuleExtMetric)[vs[1].(int)]
+	}).(DispenseExternalRuleRuleExtMetricOutput)
+}
+
+type DispenseExternalRuleRuleProducer struct {
+	// Kafka broker address to dispense to.
+	Brokers string `pulumi:"brokers"`
+	// Default dimension groups. Only dimensions are provided.
+	DefaultTags []string `pulumi:"defaultTags"`
+	// Global dimension groups.
+	GlobalTags []DispenseExternalRuleRuleProducerGlobalTag `pulumi:"globalTags"`
+	// Whether to merge metrics. Default value: `1` (merged).
+	Merge *int `pulumi:"merge"`
+	// Kafka password.
+	Password *string `pulumi:"password"`
+	// Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+	ProtocolType int `pulumi:"protocolType"`
+	// Kafka topic to dispense to.
+	Topic string `pulumi:"topic"`
+	// Target type.
+	Type string `pulumi:"type"`
+	// Kafka user name.
+	Username *string `pulumi:"username"`
+}
+
+// DispenseExternalRuleRuleProducerInput is an input type that accepts DispenseExternalRuleRuleProducerArgs and DispenseExternalRuleRuleProducerOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleProducerInput` via:
+//
+//	DispenseExternalRuleRuleProducerArgs{...}
+type DispenseExternalRuleRuleProducerInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleProducerOutput() DispenseExternalRuleRuleProducerOutput
+	ToDispenseExternalRuleRuleProducerOutputWithContext(context.Context) DispenseExternalRuleRuleProducerOutput
+}
+
+type DispenseExternalRuleRuleProducerArgs struct {
+	// Kafka broker address to dispense to.
+	Brokers pulumi.StringInput `pulumi:"brokers"`
+	// Default dimension groups. Only dimensions are provided.
+	DefaultTags pulumi.StringArrayInput `pulumi:"defaultTags"`
+	// Global dimension groups.
+	GlobalTags DispenseExternalRuleRuleProducerGlobalTagArrayInput `pulumi:"globalTags"`
+	// Whether to merge metrics. Default value: `1` (merged).
+	Merge pulumi.IntPtrInput `pulumi:"merge"`
+	// Kafka password.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+	ProtocolType pulumi.IntInput `pulumi:"protocolType"`
+	// Kafka topic to dispense to.
+	Topic pulumi.StringInput `pulumi:"topic"`
+	// Target type.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Kafka user name.
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (DispenseExternalRuleRuleProducerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleProducer)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleRuleProducerArgs) ToDispenseExternalRuleRuleProducerOutput() DispenseExternalRuleRuleProducerOutput {
+	return i.ToDispenseExternalRuleRuleProducerOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleProducerArgs) ToDispenseExternalRuleRuleProducerOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleProducerOutput)
+}
+
+func (i DispenseExternalRuleRuleProducerArgs) ToDispenseExternalRuleRuleProducerPtrOutput() DispenseExternalRuleRuleProducerPtrOutput {
+	return i.ToDispenseExternalRuleRuleProducerPtrOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleProducerArgs) ToDispenseExternalRuleRuleProducerPtrOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleProducerOutput).ToDispenseExternalRuleRuleProducerPtrOutputWithContext(ctx)
+}
+
+// DispenseExternalRuleRuleProducerPtrInput is an input type that accepts DispenseExternalRuleRuleProducerArgs, DispenseExternalRuleRuleProducerPtr and DispenseExternalRuleRuleProducerPtrOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleProducerPtrInput` via:
+//
+//	        DispenseExternalRuleRuleProducerArgs{...}
+//
+//	or:
+//
+//	        nil
+type DispenseExternalRuleRuleProducerPtrInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleProducerPtrOutput() DispenseExternalRuleRuleProducerPtrOutput
+	ToDispenseExternalRuleRuleProducerPtrOutputWithContext(context.Context) DispenseExternalRuleRuleProducerPtrOutput
+}
+
+type dispenseExternalRuleRuleProducerPtrType DispenseExternalRuleRuleProducerArgs
+
+func DispenseExternalRuleRuleProducerPtr(v *DispenseExternalRuleRuleProducerArgs) DispenseExternalRuleRuleProducerPtrInput {
+	return (*dispenseExternalRuleRuleProducerPtrType)(v)
+}
+
+func (*dispenseExternalRuleRuleProducerPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleRuleProducer)(nil)).Elem()
+}
+
+func (i *dispenseExternalRuleRuleProducerPtrType) ToDispenseExternalRuleRuleProducerPtrOutput() DispenseExternalRuleRuleProducerPtrOutput {
+	return i.ToDispenseExternalRuleRuleProducerPtrOutputWithContext(context.Background())
+}
+
+func (i *dispenseExternalRuleRuleProducerPtrType) ToDispenseExternalRuleRuleProducerPtrOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleProducerPtrOutput)
+}
+
+type DispenseExternalRuleRuleProducerOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleProducerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleProducer)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleProducerOutput) ToDispenseExternalRuleRuleProducerOutput() DispenseExternalRuleRuleProducerOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleProducerOutput) ToDispenseExternalRuleRuleProducerOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleProducerOutput) ToDispenseExternalRuleRuleProducerPtrOutput() DispenseExternalRuleRuleProducerPtrOutput {
+	return o.ToDispenseExternalRuleRuleProducerPtrOutputWithContext(context.Background())
+}
+
+func (o DispenseExternalRuleRuleProducerOutput) ToDispenseExternalRuleRuleProducerPtrOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DispenseExternalRuleRuleProducer) *DispenseExternalRuleRuleProducer {
+		return &v
+	}).(DispenseExternalRuleRuleProducerPtrOutput)
+}
+
+// Kafka broker address to dispense to.
+func (o DispenseExternalRuleRuleProducerOutput) Brokers() pulumi.StringOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducer) string { return v.Brokers }).(pulumi.StringOutput)
+}
+
+// Default dimension groups. Only dimensions are provided.
+func (o DispenseExternalRuleRuleProducerOutput) DefaultTags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducer) []string { return v.DefaultTags }).(pulumi.StringArrayOutput)
+}
+
+// Global dimension groups.
+func (o DispenseExternalRuleRuleProducerOutput) GlobalTags() DispenseExternalRuleRuleProducerGlobalTagArrayOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducer) []DispenseExternalRuleRuleProducerGlobalTag {
+		return v.GlobalTags
+	}).(DispenseExternalRuleRuleProducerGlobalTagArrayOutput)
+}
+
+// Whether to merge metrics. Default value: `1` (merged).
+func (o DispenseExternalRuleRuleProducerOutput) Merge() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducer) *int { return v.Merge }).(pulumi.IntPtrOutput)
+}
+
+// Kafka password.
+func (o DispenseExternalRuleRuleProducerOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducer) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+func (o DispenseExternalRuleRuleProducerOutput) ProtocolType() pulumi.IntOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducer) int { return v.ProtocolType }).(pulumi.IntOutput)
+}
+
+// Kafka topic to dispense to.
+func (o DispenseExternalRuleRuleProducerOutput) Topic() pulumi.StringOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducer) string { return v.Topic }).(pulumi.StringOutput)
+}
+
+// Target type.
+func (o DispenseExternalRuleRuleProducerOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducer) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Kafka user name.
+func (o DispenseExternalRuleRuleProducerOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducer) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleRuleProducerPtrOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleProducerPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DispenseExternalRuleRuleProducer)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleProducerPtrOutput) ToDispenseExternalRuleRuleProducerPtrOutput() DispenseExternalRuleRuleProducerPtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleProducerPtrOutput) ToDispenseExternalRuleRuleProducerPtrOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerPtrOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleProducerPtrOutput) Elem() DispenseExternalRuleRuleProducerOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) DispenseExternalRuleRuleProducer {
+		if v != nil {
+			return *v
+		}
+		var ret DispenseExternalRuleRuleProducer
+		return ret
+	}).(DispenseExternalRuleRuleProducerOutput)
+}
+
+// Kafka broker address to dispense to.
+func (o DispenseExternalRuleRuleProducerPtrOutput) Brokers() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Brokers
+	}).(pulumi.StringPtrOutput)
+}
+
+// Default dimension groups. Only dimensions are provided.
+func (o DispenseExternalRuleRuleProducerPtrOutput) DefaultTags() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DefaultTags
+	}).(pulumi.StringArrayOutput)
+}
+
+// Global dimension groups.
+func (o DispenseExternalRuleRuleProducerPtrOutput) GlobalTags() DispenseExternalRuleRuleProducerGlobalTagArrayOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) []DispenseExternalRuleRuleProducerGlobalTag {
+		if v == nil {
+			return nil
+		}
+		return v.GlobalTags
+	}).(DispenseExternalRuleRuleProducerGlobalTagArrayOutput)
+}
+
+// Whether to merge metrics. Default value: `1` (merged).
+func (o DispenseExternalRuleRuleProducerPtrOutput) Merge() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Merge
+	}).(pulumi.IntPtrOutput)
+}
+
+// Kafka password.
+func (o DispenseExternalRuleRuleProducerPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// Dispense protocol type. Valid values: `0` stormRetPb, `1` tcbDispensePb, `2` stormRetJson, `3` ADPPb (deprecated), `4` zhongtai pb.
+func (o DispenseExternalRuleRuleProducerPtrOutput) ProtocolType() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.ProtocolType
+	}).(pulumi.IntPtrOutput)
+}
+
+// Kafka topic to dispense to.
+func (o DispenseExternalRuleRuleProducerPtrOutput) Topic() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Topic
+	}).(pulumi.StringPtrOutput)
+}
+
+// Target type.
+func (o DispenseExternalRuleRuleProducerPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// Kafka user name.
+func (o DispenseExternalRuleRuleProducerPtrOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DispenseExternalRuleRuleProducer) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Username
+	}).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleRuleProducerGlobalTag struct {
+	// Dimension key.
+	Key *string `pulumi:"key"`
+	// Dimension value.
+	Value *string `pulumi:"value"`
+}
+
+// DispenseExternalRuleRuleProducerGlobalTagInput is an input type that accepts DispenseExternalRuleRuleProducerGlobalTagArgs and DispenseExternalRuleRuleProducerGlobalTagOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleProducerGlobalTagInput` via:
+//
+//	DispenseExternalRuleRuleProducerGlobalTagArgs{...}
+type DispenseExternalRuleRuleProducerGlobalTagInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleProducerGlobalTagOutput() DispenseExternalRuleRuleProducerGlobalTagOutput
+	ToDispenseExternalRuleRuleProducerGlobalTagOutputWithContext(context.Context) DispenseExternalRuleRuleProducerGlobalTagOutput
+}
+
+type DispenseExternalRuleRuleProducerGlobalTagArgs struct {
+	// Dimension key.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Dimension value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (DispenseExternalRuleRuleProducerGlobalTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleProducerGlobalTag)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleRuleProducerGlobalTagArgs) ToDispenseExternalRuleRuleProducerGlobalTagOutput() DispenseExternalRuleRuleProducerGlobalTagOutput {
+	return i.ToDispenseExternalRuleRuleProducerGlobalTagOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleProducerGlobalTagArgs) ToDispenseExternalRuleRuleProducerGlobalTagOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerGlobalTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleProducerGlobalTagOutput)
+}
+
+// DispenseExternalRuleRuleProducerGlobalTagArrayInput is an input type that accepts DispenseExternalRuleRuleProducerGlobalTagArray and DispenseExternalRuleRuleProducerGlobalTagArrayOutput values.
+// You can construct a concrete instance of `DispenseExternalRuleRuleProducerGlobalTagArrayInput` via:
+//
+//	DispenseExternalRuleRuleProducerGlobalTagArray{ DispenseExternalRuleRuleProducerGlobalTagArgs{...} }
+type DispenseExternalRuleRuleProducerGlobalTagArrayInput interface {
+	pulumi.Input
+
+	ToDispenseExternalRuleRuleProducerGlobalTagArrayOutput() DispenseExternalRuleRuleProducerGlobalTagArrayOutput
+	ToDispenseExternalRuleRuleProducerGlobalTagArrayOutputWithContext(context.Context) DispenseExternalRuleRuleProducerGlobalTagArrayOutput
+}
+
+type DispenseExternalRuleRuleProducerGlobalTagArray []DispenseExternalRuleRuleProducerGlobalTagInput
+
+func (DispenseExternalRuleRuleProducerGlobalTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleRuleProducerGlobalTag)(nil)).Elem()
+}
+
+func (i DispenseExternalRuleRuleProducerGlobalTagArray) ToDispenseExternalRuleRuleProducerGlobalTagArrayOutput() DispenseExternalRuleRuleProducerGlobalTagArrayOutput {
+	return i.ToDispenseExternalRuleRuleProducerGlobalTagArrayOutputWithContext(context.Background())
+}
+
+func (i DispenseExternalRuleRuleProducerGlobalTagArray) ToDispenseExternalRuleRuleProducerGlobalTagArrayOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerGlobalTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DispenseExternalRuleRuleProducerGlobalTagArrayOutput)
+}
+
+type DispenseExternalRuleRuleProducerGlobalTagOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleProducerGlobalTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DispenseExternalRuleRuleProducerGlobalTag)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleProducerGlobalTagOutput) ToDispenseExternalRuleRuleProducerGlobalTagOutput() DispenseExternalRuleRuleProducerGlobalTagOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleProducerGlobalTagOutput) ToDispenseExternalRuleRuleProducerGlobalTagOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerGlobalTagOutput {
+	return o
+}
+
+// Dimension key.
+func (o DispenseExternalRuleRuleProducerGlobalTagOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducerGlobalTag) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Dimension value.
+func (o DispenseExternalRuleRuleProducerGlobalTagOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DispenseExternalRuleRuleProducerGlobalTag) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type DispenseExternalRuleRuleProducerGlobalTagArrayOutput struct{ *pulumi.OutputState }
+
+func (DispenseExternalRuleRuleProducerGlobalTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DispenseExternalRuleRuleProducerGlobalTag)(nil)).Elem()
+}
+
+func (o DispenseExternalRuleRuleProducerGlobalTagArrayOutput) ToDispenseExternalRuleRuleProducerGlobalTagArrayOutput() DispenseExternalRuleRuleProducerGlobalTagArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleProducerGlobalTagArrayOutput) ToDispenseExternalRuleRuleProducerGlobalTagArrayOutputWithContext(ctx context.Context) DispenseExternalRuleRuleProducerGlobalTagArrayOutput {
+	return o
+}
+
+func (o DispenseExternalRuleRuleProducerGlobalTagArrayOutput) Index(i pulumi.IntInput) DispenseExternalRuleRuleProducerGlobalTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DispenseExternalRuleRuleProducerGlobalTag {
+		return vs[0].([]DispenseExternalRuleRuleProducerGlobalTag)[vs[1].(int)]
+	}).(DispenseExternalRuleRuleProducerGlobalTagOutput)
+}
+
 type ExternalClusterExternalLabel struct {
 	// Label name.
 	Name string `pulumi:"name"`
@@ -20062,6 +21890,272 @@ func (o GetDataListArrayOutput) Index(i pulumi.IntInput) GetDataListOutput {
 	}).(GetDataListOutput)
 }
 
+type GetDispenseRegionRegionList struct {
+	// Region abbreviation, e.g. `ap-guangzhou`.
+	Region string `pulumi:"region"`
+	// Chinese name of the region.
+	RegionCnName string `pulumi:"regionCnName"`
+	// English name of the region.
+	RegionEnName string `pulumi:"regionEnName"`
+	// Number of rules deployed in this region.
+	RuleNumber int `pulumi:"ruleNumber"`
+}
+
+// GetDispenseRegionRegionListInput is an input type that accepts GetDispenseRegionRegionListArgs and GetDispenseRegionRegionListOutput values.
+// You can construct a concrete instance of `GetDispenseRegionRegionListInput` via:
+//
+//	GetDispenseRegionRegionListArgs{...}
+type GetDispenseRegionRegionListInput interface {
+	pulumi.Input
+
+	ToGetDispenseRegionRegionListOutput() GetDispenseRegionRegionListOutput
+	ToGetDispenseRegionRegionListOutputWithContext(context.Context) GetDispenseRegionRegionListOutput
+}
+
+type GetDispenseRegionRegionListArgs struct {
+	// Region abbreviation, e.g. `ap-guangzhou`.
+	Region pulumi.StringInput `pulumi:"region"`
+	// Chinese name of the region.
+	RegionCnName pulumi.StringInput `pulumi:"regionCnName"`
+	// English name of the region.
+	RegionEnName pulumi.StringInput `pulumi:"regionEnName"`
+	// Number of rules deployed in this region.
+	RuleNumber pulumi.IntInput `pulumi:"ruleNumber"`
+}
+
+func (GetDispenseRegionRegionListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDispenseRegionRegionList)(nil)).Elem()
+}
+
+func (i GetDispenseRegionRegionListArgs) ToGetDispenseRegionRegionListOutput() GetDispenseRegionRegionListOutput {
+	return i.ToGetDispenseRegionRegionListOutputWithContext(context.Background())
+}
+
+func (i GetDispenseRegionRegionListArgs) ToGetDispenseRegionRegionListOutputWithContext(ctx context.Context) GetDispenseRegionRegionListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDispenseRegionRegionListOutput)
+}
+
+// GetDispenseRegionRegionListArrayInput is an input type that accepts GetDispenseRegionRegionListArray and GetDispenseRegionRegionListArrayOutput values.
+// You can construct a concrete instance of `GetDispenseRegionRegionListArrayInput` via:
+//
+//	GetDispenseRegionRegionListArray{ GetDispenseRegionRegionListArgs{...} }
+type GetDispenseRegionRegionListArrayInput interface {
+	pulumi.Input
+
+	ToGetDispenseRegionRegionListArrayOutput() GetDispenseRegionRegionListArrayOutput
+	ToGetDispenseRegionRegionListArrayOutputWithContext(context.Context) GetDispenseRegionRegionListArrayOutput
+}
+
+type GetDispenseRegionRegionListArray []GetDispenseRegionRegionListInput
+
+func (GetDispenseRegionRegionListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDispenseRegionRegionList)(nil)).Elem()
+}
+
+func (i GetDispenseRegionRegionListArray) ToGetDispenseRegionRegionListArrayOutput() GetDispenseRegionRegionListArrayOutput {
+	return i.ToGetDispenseRegionRegionListArrayOutputWithContext(context.Background())
+}
+
+func (i GetDispenseRegionRegionListArray) ToGetDispenseRegionRegionListArrayOutputWithContext(ctx context.Context) GetDispenseRegionRegionListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDispenseRegionRegionListArrayOutput)
+}
+
+type GetDispenseRegionRegionListOutput struct{ *pulumi.OutputState }
+
+func (GetDispenseRegionRegionListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDispenseRegionRegionList)(nil)).Elem()
+}
+
+func (o GetDispenseRegionRegionListOutput) ToGetDispenseRegionRegionListOutput() GetDispenseRegionRegionListOutput {
+	return o
+}
+
+func (o GetDispenseRegionRegionListOutput) ToGetDispenseRegionRegionListOutputWithContext(ctx context.Context) GetDispenseRegionRegionListOutput {
+	return o
+}
+
+// Region abbreviation, e.g. `ap-guangzhou`.
+func (o GetDispenseRegionRegionListOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDispenseRegionRegionList) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// Chinese name of the region.
+func (o GetDispenseRegionRegionListOutput) RegionCnName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDispenseRegionRegionList) string { return v.RegionCnName }).(pulumi.StringOutput)
+}
+
+// English name of the region.
+func (o GetDispenseRegionRegionListOutput) RegionEnName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDispenseRegionRegionList) string { return v.RegionEnName }).(pulumi.StringOutput)
+}
+
+// Number of rules deployed in this region.
+func (o GetDispenseRegionRegionListOutput) RuleNumber() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDispenseRegionRegionList) int { return v.RuleNumber }).(pulumi.IntOutput)
+}
+
+type GetDispenseRegionRegionListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDispenseRegionRegionListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDispenseRegionRegionList)(nil)).Elem()
+}
+
+func (o GetDispenseRegionRegionListArrayOutput) ToGetDispenseRegionRegionListArrayOutput() GetDispenseRegionRegionListArrayOutput {
+	return o
+}
+
+func (o GetDispenseRegionRegionListArrayOutput) ToGetDispenseRegionRegionListArrayOutputWithContext(ctx context.Context) GetDispenseRegionRegionListArrayOutput {
+	return o
+}
+
+func (o GetDispenseRegionRegionListArrayOutput) Index(i pulumi.IntInput) GetDispenseRegionRegionListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDispenseRegionRegionList {
+		return vs[0].([]GetDispenseRegionRegionList)[vs[1].(int)]
+	}).(GetDispenseRegionRegionListOutput)
+}
+
+type GetExtMetricExtMetricList struct {
+	// Chinese meaning of the metric. This field may return null, which means no valid value is available.
+	CnMeaning string `pulumi:"cnMeaning"`
+	// Whether external dimensions are configured.
+	DimensionFlag bool `pulumi:"dimensionFlag"`
+	// English meaning of the metric. This field may return null, which means no valid value is available.
+	EnMeaning string `pulumi:"enMeaning"`
+	// Chinese metric name. This field may return null, which means no valid value is available.
+	MetricCName string `pulumi:"metricCName"`
+	// Metric name. This field may return null, which means no valid value is available.
+	MetricName string `pulumi:"metricName"`
+	// Metric unit. This field may return null, which means no valid value is available.
+	Unit string `pulumi:"unit"`
+}
+
+// GetExtMetricExtMetricListInput is an input type that accepts GetExtMetricExtMetricListArgs and GetExtMetricExtMetricListOutput values.
+// You can construct a concrete instance of `GetExtMetricExtMetricListInput` via:
+//
+//	GetExtMetricExtMetricListArgs{...}
+type GetExtMetricExtMetricListInput interface {
+	pulumi.Input
+
+	ToGetExtMetricExtMetricListOutput() GetExtMetricExtMetricListOutput
+	ToGetExtMetricExtMetricListOutputWithContext(context.Context) GetExtMetricExtMetricListOutput
+}
+
+type GetExtMetricExtMetricListArgs struct {
+	// Chinese meaning of the metric. This field may return null, which means no valid value is available.
+	CnMeaning pulumi.StringInput `pulumi:"cnMeaning"`
+	// Whether external dimensions are configured.
+	DimensionFlag pulumi.BoolInput `pulumi:"dimensionFlag"`
+	// English meaning of the metric. This field may return null, which means no valid value is available.
+	EnMeaning pulumi.StringInput `pulumi:"enMeaning"`
+	// Chinese metric name. This field may return null, which means no valid value is available.
+	MetricCName pulumi.StringInput `pulumi:"metricCName"`
+	// Metric name. This field may return null, which means no valid value is available.
+	MetricName pulumi.StringInput `pulumi:"metricName"`
+	// Metric unit. This field may return null, which means no valid value is available.
+	Unit pulumi.StringInput `pulumi:"unit"`
+}
+
+func (GetExtMetricExtMetricListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetExtMetricExtMetricList)(nil)).Elem()
+}
+
+func (i GetExtMetricExtMetricListArgs) ToGetExtMetricExtMetricListOutput() GetExtMetricExtMetricListOutput {
+	return i.ToGetExtMetricExtMetricListOutputWithContext(context.Background())
+}
+
+func (i GetExtMetricExtMetricListArgs) ToGetExtMetricExtMetricListOutputWithContext(ctx context.Context) GetExtMetricExtMetricListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetExtMetricExtMetricListOutput)
+}
+
+// GetExtMetricExtMetricListArrayInput is an input type that accepts GetExtMetricExtMetricListArray and GetExtMetricExtMetricListArrayOutput values.
+// You can construct a concrete instance of `GetExtMetricExtMetricListArrayInput` via:
+//
+//	GetExtMetricExtMetricListArray{ GetExtMetricExtMetricListArgs{...} }
+type GetExtMetricExtMetricListArrayInput interface {
+	pulumi.Input
+
+	ToGetExtMetricExtMetricListArrayOutput() GetExtMetricExtMetricListArrayOutput
+	ToGetExtMetricExtMetricListArrayOutputWithContext(context.Context) GetExtMetricExtMetricListArrayOutput
+}
+
+type GetExtMetricExtMetricListArray []GetExtMetricExtMetricListInput
+
+func (GetExtMetricExtMetricListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetExtMetricExtMetricList)(nil)).Elem()
+}
+
+func (i GetExtMetricExtMetricListArray) ToGetExtMetricExtMetricListArrayOutput() GetExtMetricExtMetricListArrayOutput {
+	return i.ToGetExtMetricExtMetricListArrayOutputWithContext(context.Background())
+}
+
+func (i GetExtMetricExtMetricListArray) ToGetExtMetricExtMetricListArrayOutputWithContext(ctx context.Context) GetExtMetricExtMetricListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetExtMetricExtMetricListArrayOutput)
+}
+
+type GetExtMetricExtMetricListOutput struct{ *pulumi.OutputState }
+
+func (GetExtMetricExtMetricListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetExtMetricExtMetricList)(nil)).Elem()
+}
+
+func (o GetExtMetricExtMetricListOutput) ToGetExtMetricExtMetricListOutput() GetExtMetricExtMetricListOutput {
+	return o
+}
+
+func (o GetExtMetricExtMetricListOutput) ToGetExtMetricExtMetricListOutputWithContext(ctx context.Context) GetExtMetricExtMetricListOutput {
+	return o
+}
+
+// Chinese meaning of the metric. This field may return null, which means no valid value is available.
+func (o GetExtMetricExtMetricListOutput) CnMeaning() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExtMetricExtMetricList) string { return v.CnMeaning }).(pulumi.StringOutput)
+}
+
+// Whether external dimensions are configured.
+func (o GetExtMetricExtMetricListOutput) DimensionFlag() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetExtMetricExtMetricList) bool { return v.DimensionFlag }).(pulumi.BoolOutput)
+}
+
+// English meaning of the metric. This field may return null, which means no valid value is available.
+func (o GetExtMetricExtMetricListOutput) EnMeaning() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExtMetricExtMetricList) string { return v.EnMeaning }).(pulumi.StringOutput)
+}
+
+// Chinese metric name. This field may return null, which means no valid value is available.
+func (o GetExtMetricExtMetricListOutput) MetricCName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExtMetricExtMetricList) string { return v.MetricCName }).(pulumi.StringOutput)
+}
+
+// Metric name. This field may return null, which means no valid value is available.
+func (o GetExtMetricExtMetricListOutput) MetricName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExtMetricExtMetricList) string { return v.MetricName }).(pulumi.StringOutput)
+}
+
+// Metric unit. This field may return null, which means no valid value is available.
+func (o GetExtMetricExtMetricListOutput) Unit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExtMetricExtMetricList) string { return v.Unit }).(pulumi.StringOutput)
+}
+
+type GetExtMetricExtMetricListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetExtMetricExtMetricListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetExtMetricExtMetricList)(nil)).Elem()
+}
+
+func (o GetExtMetricExtMetricListArrayOutput) ToGetExtMetricExtMetricListArrayOutput() GetExtMetricExtMetricListArrayOutput {
+	return o
+}
+
+func (o GetExtMetricExtMetricListArrayOutput) ToGetExtMetricExtMetricListArrayOutputWithContext(ctx context.Context) GetExtMetricExtMetricListArrayOutput {
+	return o
+}
+
+func (o GetExtMetricExtMetricListArrayOutput) Index(i pulumi.IntInput) GetExtMetricExtMetricListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetExtMetricExtMetricList {
+		return vs[0].([]GetExtMetricExtMetricList)[vs[1].(int)]
+	}).(GetExtMetricExtMetricListOutput)
+}
+
 type GetGrafanaPluginOverviewsPluginSet struct {
 	// Grafana plugin ID.
 	PluginId string `pulumi:"pluginId"`
@@ -22943,7 +25037,7 @@ func (o GetStatisticDataDataPointArrayOutput) Index(i pulumi.IntInput) GetStatis
 type GetStatisticDataDataPointDimension struct {
 	// Instance dimension name.
 	Name string `pulumi:"name"`
-	// Instance dimension value.
+	// Monitoring data point valueNote: this field may return null, indicating that no valid values can be obtained.
 	Value string `pulumi:"value"`
 }
 
@@ -22961,7 +25055,7 @@ type GetStatisticDataDataPointDimensionInput interface {
 type GetStatisticDataDataPointDimensionArgs struct {
 	// Instance dimension name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Instance dimension value.
+	// Monitoring data point valueNote: this field may return null, indicating that no valid values can be obtained.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -23021,7 +25115,7 @@ func (o GetStatisticDataDataPointDimensionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatisticDataDataPointDimension) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Instance dimension value.
+// Monitoring data point valueNote: this field may return null, indicating that no valid values can be obtained.
 func (o GetStatisticDataDataPointDimensionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStatisticDataDataPointDimension) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -24145,6 +26239,26 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmPolicyTriggerTaskArrayInput)(nil)).Elem(), AlarmPolicyTriggerTaskArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BindingReceiverReceiversInput)(nil)).Elem(), BindingReceiverReceiversArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BindingReceiverReceiversPtrInput)(nil)).Elem(), BindingReceiverReceiversArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleDispenseConditionsInput)(nil)).Elem(), DispenseExternalRuleDispenseConditionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleDispenseConditionsPtrInput)(nil)).Elem(), DispenseExternalRuleDispenseConditionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleDispenseConditionsDispenseFilterInput)(nil)).Elem(), DispenseExternalRuleDispenseConditionsDispenseFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleDispenseConditionsDispenseFilterArrayInput)(nil)).Elem(), DispenseExternalRuleDispenseConditionsDispenseFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleProducerInput)(nil)).Elem(), DispenseExternalRuleProducerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleProducerPtrInput)(nil)).Elem(), DispenseExternalRuleProducerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleProducerGlobalTagInput)(nil)).Elem(), DispenseExternalRuleProducerGlobalTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleProducerGlobalTagArrayInput)(nil)).Elem(), DispenseExternalRuleProducerGlobalTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleInput)(nil)).Elem(), DispenseExternalRuleRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRulePtrInput)(nil)).Elem(), DispenseExternalRuleRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleDispenseConditionsInput)(nil)).Elem(), DispenseExternalRuleRuleDispenseConditionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleDispenseConditionsPtrInput)(nil)).Elem(), DispenseExternalRuleRuleDispenseConditionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleDispenseConditionsDispenseFilterInput)(nil)).Elem(), DispenseExternalRuleRuleDispenseConditionsDispenseFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayInput)(nil)).Elem(), DispenseExternalRuleRuleDispenseConditionsDispenseFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleExtMetricInput)(nil)).Elem(), DispenseExternalRuleRuleExtMetricArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleExtMetricArrayInput)(nil)).Elem(), DispenseExternalRuleRuleExtMetricArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleProducerInput)(nil)).Elem(), DispenseExternalRuleRuleProducerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleProducerPtrInput)(nil)).Elem(), DispenseExternalRuleRuleProducerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleProducerGlobalTagInput)(nil)).Elem(), DispenseExternalRuleRuleProducerGlobalTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DispenseExternalRuleRuleProducerGlobalTagArrayInput)(nil)).Elem(), DispenseExternalRuleRuleProducerGlobalTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalClusterExternalLabelInput)(nil)).Elem(), ExternalClusterExternalLabelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExternalClusterExternalLabelArrayInput)(nil)).Elem(), ExternalClusterExternalLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GrafanaSsoAccountRoleInput)(nil)).Elem(), GrafanaSsoAccountRoleArgs{})
@@ -24377,6 +26491,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDataDimensionArrayInput)(nil)).Elem(), GetDataDimensionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDataListInput)(nil)).Elem(), GetDataListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDataListArrayInput)(nil)).Elem(), GetDataListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDispenseRegionRegionListInput)(nil)).Elem(), GetDispenseRegionRegionListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDispenseRegionRegionListArrayInput)(nil)).Elem(), GetDispenseRegionRegionListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetExtMetricExtMetricListInput)(nil)).Elem(), GetExtMetricExtMetricListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetExtMetricExtMetricListArrayInput)(nil)).Elem(), GetExtMetricExtMetricListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGrafanaPluginOverviewsPluginSetInput)(nil)).Elem(), GetGrafanaPluginOverviewsPluginSetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGrafanaPluginOverviewsPluginSetArrayInput)(nil)).Elem(), GetGrafanaPluginOverviewsPluginSetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGrafanaVersionsVersionInput)(nil)).Elem(), GetGrafanaVersionsVersionArgs{})
@@ -24457,6 +26575,26 @@ func init() {
 	pulumi.RegisterOutputType(AlarmPolicyTriggerTaskArrayOutput{})
 	pulumi.RegisterOutputType(BindingReceiverReceiversOutput{})
 	pulumi.RegisterOutputType(BindingReceiverReceiversPtrOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleDispenseConditionsOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleDispenseConditionsPtrOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleDispenseConditionsDispenseFilterOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleDispenseConditionsDispenseFilterArrayOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleProducerOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleProducerPtrOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleProducerGlobalTagOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleProducerGlobalTagArrayOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRulePtrOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleDispenseConditionsOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleDispenseConditionsPtrOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleDispenseConditionsDispenseFilterOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleDispenseConditionsDispenseFilterArrayOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleExtMetricOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleExtMetricArrayOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleProducerOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleProducerPtrOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleProducerGlobalTagOutput{})
+	pulumi.RegisterOutputType(DispenseExternalRuleRuleProducerGlobalTagArrayOutput{})
 	pulumi.RegisterOutputType(ExternalClusterExternalLabelOutput{})
 	pulumi.RegisterOutputType(ExternalClusterExternalLabelArrayOutput{})
 	pulumi.RegisterOutputType(GrafanaSsoAccountRoleOutput{})
@@ -24689,6 +26827,10 @@ func init() {
 	pulumi.RegisterOutputType(GetDataDimensionArrayOutput{})
 	pulumi.RegisterOutputType(GetDataListOutput{})
 	pulumi.RegisterOutputType(GetDataListArrayOutput{})
+	pulumi.RegisterOutputType(GetDispenseRegionRegionListOutput{})
+	pulumi.RegisterOutputType(GetDispenseRegionRegionListArrayOutput{})
+	pulumi.RegisterOutputType(GetExtMetricExtMetricListOutput{})
+	pulumi.RegisterOutputType(GetExtMetricExtMetricListArrayOutput{})
 	pulumi.RegisterOutputType(GetGrafanaPluginOverviewsPluginSetOutput{})
 	pulumi.RegisterOutputType(GetGrafanaPluginOverviewsPluginSetArrayOutput{})
 	pulumi.RegisterOutputType(GetGrafanaVersionsVersionOutput{})

@@ -12,6 +12,68 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this resource to create dayu layer 4 rule
+//
+// > **NOTE:** This resource only support resource Anti-DDoS of type `bgpip` and `net`
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dayu"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := dayu.NewL4Rule(ctx, "test_rule", &dayu.L4RuleArgs{
+//				ResourceType:           pulumi.String("bgpip"),
+//				ResourceId:             pulumi.String("bgpip-00000294"),
+//				Name:                   pulumi.String("rule_test"),
+//				Protocol:               pulumi.String("TCP"),
+//				SPort:                  pulumi.Int(80),
+//				DPort:                  pulumi.Int(60),
+//				SourceType:             pulumi.Int(2),
+//				HealthCheckSwitch:      pulumi.Bool(true),
+//				HealthCheckTimeout:     pulumi.Int(30),
+//				HealthCheckInterval:    pulumi.Int(35),
+//				HealthCheckHealthNum:   pulumi.Int(5),
+//				HealthCheckUnhealthNum: pulumi.Int(10),
+//				SessionSwitch:          pulumi.Bool(false),
+//				SessionTime:            pulumi.Int(300),
+//				SourceLists: dayu.L4RuleSourceListArray{
+//					&dayu.L4RuleSourceListArgs{
+//						Source: pulumi.String("1.1.1.1"),
+//						Weight: pulumi.Int(100),
+//					},
+//					&dayu.L4RuleSourceListArgs{
+//						Source: pulumi.String("2.2.2.2"),
+//						Weight: pulumi.Int(50),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateNewL4Rules](https://www.tencentcloud.com/search/?wd=CreateNewL4Rules&type=document&lang=en)
+// * Read: [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&type=document&lang=en)
+// * Delete:
+//   - [DeleteNewL4Rules](https://www.tencentcloud.com/search/?wd=DeleteNewL4Rules&type=document&lang=en)
+//   - [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&type=document&lang=en)
 type L4RuleV2 struct {
 	pulumi.CustomResourceState
 

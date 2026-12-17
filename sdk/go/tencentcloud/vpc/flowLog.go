@@ -12,11 +12,179 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Provides a resource to create a vpc flowLog
+// Provides a resource to create a vpc flow log
 //
 // > **NOTE:** The cloud server instance specifications that support stream log collection include: M6ce, M6p, SA3se, S4m, DA3, ITA3, I6t, I6, S5se, SA2, SK1, S4, S5, SN3ne, S3ne, S2ne, SA2a, S3ne, SW3a, SW3b, SW3ne, ITA3, IT5c, IT5, IT5c, IT3, I3, D3, DA2, D2, M6, MA2, M4, C6, IT3a, IT3b, IT3c, C4ne, CN3ne, C3ne, GI1, PNV4, GNV4v, GNV4, GT4, GI3X, GN7, GN7vw.
 //
 // > **NOTE:** The following models no longer support the collection of new stream logs, and the stock stream logs will no longer be reported for data from July 25, 2022: Standard models: S3, SA1, S2, S1;Memory type: M3, M2, M1;Calculation type: C4, CN3, C3, C2;Batch calculation type: BC1, BS1;HPCC: HCCIC5, HCCG5v.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cls"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eni"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cvm",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			image, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+//				ImageTypes: []string{
+//					"PUBLIC_IMAGE",
+//				},
+//				ImageNameRegex: pulumi.StringRef("Final"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+//				Filters: []instance.GetTypesFilter{
+//					{
+//						Name: "zone",
+//						Values: pulumi.StringArray{
+//							zones.Zones[0].Name,
+//						},
+//					},
+//					{
+//						Name: "instance-family",
+//						Values: []string{
+//							"S5",
+//						},
+//					},
+//				},
+//				CpuCoreCount:   pulumi.IntRef(2),
+//				ExcludeSoldOut: pulumi.BoolRef(true),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			logset, err := cls.NewLogset(ctx, "logset", &cls.LogsetArgs{
+//				LogsetName: pulumi.String("logset"),
+//				Tags: pulumi.StringMap{
+//					"createBy": pulumi.String("Terraform"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			topic, err := cls.NewTopic(ctx, "topic", &cls.TopicArgs{
+//				TopicName:          pulumi.String("topic"),
+//				LogsetId:           logset.ID().ToIDOutput().ToStringOutput(),
+//				AutoSplit:          pulumi.Bool(false),
+//				MaxSplitPartitions: pulumi.Int(20),
+//				PartitionCount:     pulumi.Int(1),
+//				Period:             pulumi.Int(10),
+//				StorageType:        pulumi.String("hot"),
+//				Tags: pulumi.StringMap{
+//					"createBy": pulumi.String("Terraform"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("subnet"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := eni.NewInstance(ctx, "example", &eni.InstanceArgs{
+//				Name:        pulumi.String("tf-example"),
+//				VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:    subnet2.ID().ToIDOutput().ToStringOutput(),
+//				Description: pulumi.String("eni desc"),
+//				Ipv4Count:   pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleInstance, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+//				InstanceName:           pulumi.String("tf-example"),
+//				AvailabilityZone:       pulumi.String(zones.Zones[0].Name),
+//				ImageId:                pulumi.String(image.Images[0].ImageId),
+//				InstanceType:           pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+//				SystemDiskType:         pulumi.String("CLOUD_PREMIUM"),
+//				DisableSecurityService: pulumi.Bool(true),
+//				DisableMonitorService:  pulumi.Bool(true),
+//				VpcId:                  vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               subnet2.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleAttachment, err := eni.NewAttachment(ctx, "example", &eni.AttachmentArgs{
+//				EniId:      example.ID().ToIDOutput().ToStringOutput(),
+//				InstanceId: exampleInstance.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewFlowLog(ctx, "example", &vpc.FlowLogArgs{
+//				FlowLogName:        pulumi.String("tf-example"),
+//				ResourceType:       pulumi.String("NETWORKINTERFACE"),
+//				ResourceId:         exampleAttachment.EniId,
+//				TrafficType:        pulumi.String("ACCEPT"),
+//				VpcId:              vpc2.ID().ToIDOutput().ToStringOutput(),
+//				FlowLogDescription: pulumi.String("this is a testing flow log"),
+//				CloudLogId:         topic.ID().ToIDOutput().ToStringOutput(),
+//				StorageType:        pulumi.String("cls"),
+//				Tags: pulumi.StringMap{
+//					"createBy": pulumi.String("Terraform"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [CreateFlowLog](https://www.tencentcloud.com/document/api/215/36911)
+//   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+//
+// * Read:
+//   - [DescribeFlowLogs](https://www.tencentcloud.com/document/api/215/36908)
+//   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+//
+// * Update:
+//   - [ModifyFlowLogAttribute](https://www.tencentcloud.com/document/api/215/36907)
+//   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+//
+// * Delete: [DeleteFlowLog](https://www.tencentcloud.com/document/api/215/36910)
 //
 // ## Import
 //

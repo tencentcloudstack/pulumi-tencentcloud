@@ -12,6 +12,69 @@ import (
 )
 
 // Use this data source to query TcaplusDB tables.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcaplus"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+//				ClusterId: "19162256624",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+//				ClusterId:    "19162256624",
+//				TablegroupId: pulumi.StringRef("19162256624:3"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+//				ClusterId:    "19162256624",
+//				TablegroupId: pulumi.StringRef("19162256624:3"),
+//				TableName:    pulumi.StringRef("guagua"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+//				ClusterId: "19162256624",
+//				TableId:   pulumi.StringRef("tcaplus-faa65eb7"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+//				ClusterId:    "19162256624",
+//				TablegroupId: pulumi.StringRef("19162256624:3"),
+//				TableId:      pulumi.StringRef("tcaplus-faa65eb7"),
+//				TableName:    pulumi.StringRef("guagua"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeTables](https://www.tencentcloud.com/document/api/1016/35036)
 func GetTables(ctx *pulumi.Context, args *GetTablesArgs, opts ...pulumi.InvokeOption) (*GetTablesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTablesResult

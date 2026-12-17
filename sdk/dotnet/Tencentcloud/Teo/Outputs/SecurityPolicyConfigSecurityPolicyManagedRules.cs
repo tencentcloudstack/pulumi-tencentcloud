@@ -23,7 +23,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// </summary>
         public readonly string DetectionOnly;
         /// <summary>
-        /// Indicates whether the managed rule is enabled. valid values: &lt;li&gt;on: enabled. all managed rules take effect as configured;&lt;/li&gt; &lt;li&gt;off: disabled. all managed rules do not take effect.&lt;/li&gt;.
+        /// Whether the semantic analysis rule is enabled. Valid values: `On`, `Off`.
         /// </summary>
         public readonly string Enabled;
         /// <summary>
@@ -38,6 +38,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: &lt;li&gt;on: enable. perform semantic analysis on requests before processing them;&lt;/li&gt; &lt;li&gt;off: disable. process requests directly without semantic analysis.&lt;/li&gt; &lt;br/&gt;default off.
         /// </summary>
         public readonly string? SemanticAnalysis;
+        /// <summary>
+        /// Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+        /// </summary>
+        public readonly Outputs.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRules? SemanticAnalysisRules;
 
         [OutputConstructor]
         private SecurityPolicyConfigSecurityPolicyManagedRules(
@@ -51,7 +55,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
 
             ImmutableArray<Outputs.SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroup> managedRuleGroups,
 
-            string? semanticAnalysis)
+            string? semanticAnalysis,
+
+            Outputs.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRules? semanticAnalysisRules)
         {
             AutoUpdate = autoUpdate;
             DetectionOnly = detectionOnly;
@@ -59,6 +65,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
             FrequentScanningProtection = frequentScanningProtection;
             ManagedRuleGroups = managedRuleGroups;
             SemanticAnalysis = semanticAnalysis;
+            SemanticAnalysisRules = semanticAnalysisRules;
         }
     }
 }

@@ -47,6 +47,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// </summary>
         public readonly int? MaxRequestThreshold;
         /// <summary>
+        /// Rate limit mode. Valid values: &lt;li&gt;Block: block the access source; &lt;/li&gt;&lt;li&gt;Throttle: only dispose of excess requests. &lt;/li&gt;Defaults to `Block`.
+        /// </summary>
+        public readonly string? Mode;
+        /// <summary>
         /// The name of the precise rate limit.
         /// </summary>
         public readonly string? Name;
@@ -73,6 +77,8 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
 
             int? maxRequestThreshold,
 
+            string? mode,
+
             string? name,
 
             int? priority)
@@ -85,6 +91,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
             Enabled = enabled;
             Id = id;
             MaxRequestThreshold = maxRequestThreshold;
+            Mode = mode;
             Name = name;
             Priority = priority;
         }

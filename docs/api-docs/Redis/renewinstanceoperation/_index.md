@@ -18,6 +18,712 @@ Provides a resource to create a redis renew instance operation
 
 ## Example Usage
 
+### Renew Subscription Instances
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zone = tencentcloud.redis.getZoneConfig({
+    typeId: 7,
+});
+const vpc = tencentcloud.vpc.getInstances({
+    name: "Default-VPC",
+});
+const subnet = Promise.all([vpc, zone]).then(([vpc, zone]) => tencentcloud.vpc.getSubnets({
+    vpcId: vpc.instanceLists?.[0]?.vpcId,
+    availabilityZone: zone.lists?.[1]?.zone,
+}));
+const securityGroup = new tencentcloud.security.Group("security_group", {name: "tf-redis-sg"});
+const example = new tencentcloud.security.GroupRuleSet("example", {
+    securityGroupId: securityGroup.id,
+    ingresses: [
+        {
+            action: "ACCEPT",
+            cidrBlock: "192.168.1.0/24",
+            protocol: "TCP",
+            port: "80",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "8.8.8.8",
+            protocol: "UDP",
+            port: "80,90",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "0.0.0.0/0",
+            protocol: "TCP",
+            port: "80-90",
+        },
+    ],
+    egresses: [
+        {
+            action: "ACCEPT",
+            cidrBlock: "192.168.0.0/16",
+            protocol: "TCP",
+            port: "ALL",
+        },
+        {
+            action: "ACCEPT",
+            cidrBlock: "10.0.0.0/8",
+            protocol: "ICMP",
+            port: "ALL",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "0.0.0.0/0",
+            protocol: "ALL",
+            port: "ALL",
+        },
+    ],
+});
+const exampleInstance = new tencentcloud.redis.Instance("example", {
+    availabilityZone: zone.then(zone => zone.lists?.[0]?.zone),
+    typeId: zone.then(zone => zone.lists?.[0]?.typeId),
+    password: "Password@123",
+    memSize: 8192,
+    redisShardNum: zone.then(zone => zone.lists?.[0]?.redisShardNums?.[0]),
+    redisReplicasNum: zone.then(zone => zone.lists?.[0]?.redisReplicasNums?.[0]),
+    name: "tf_example",
+    port: 6379,
+    vpcId: vpc.then(vpc => vpc.instanceLists?.[0]?.vpcId),
+    subnetId: subnet.then(subnet => subnet.instanceLists?.[0]?.subnetId),
+    securityGroups: [example.id],
+    chargeType: "PREPAID",
+    prepaidPeriod: 1,
+});
+const exampleRenewInstanceOperation = new tencentcloud.redis.RenewInstanceOperation("example", {
+    instanceId: exampleInstance.id,
+    period: 1,
+    modifyPayMode: "prepaid",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zone = tencentcloud.redis.get_zone_config(type_id=7)
+vpc = tencentcloud.vpc.get_instances(name="Default-VPC")
+subnet = tencentcloud.vpc.get_subnets(vpc_id=vpc.instance_lists[0].vpc_id,
+    availability_zone=zone.lists[1].zone)
+security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
+example = tencentcloud.security.GroupRuleSet("example",
+    security_group_id=security_group.id,
+    ingresses=[
+        {
+            "action": "ACCEPT",
+            "cidr_block": "192.168.1.0/24",
+            "protocol": "TCP",
+            "port": "80",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "8.8.8.8",
+            "protocol": "UDP",
+            "port": "80,90",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "0.0.0.0/0",
+            "protocol": "TCP",
+            "port": "80-90",
+        },
+    ],
+    egresses=[
+        {
+            "action": "ACCEPT",
+            "cidr_block": "192.168.0.0/16",
+            "protocol": "TCP",
+            "port": "ALL",
+        },
+        {
+            "action": "ACCEPT",
+            "cidr_block": "10.0.0.0/8",
+            "protocol": "ICMP",
+            "port": "ALL",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "0.0.0.0/0",
+            "protocol": "ALL",
+            "port": "ALL",
+        },
+    ])
+example_instance = tencentcloud.redis.Instance("example",
+    availability_zone=zone.lists[0].zone,
+    type_id=zone.lists[0].type_id,
+    password="Password@123",
+    mem_size=8192,
+    redis_shard_num=zone.lists[0].redis_shard_nums[0],
+    redis_replicas_num=zone.lists[0].redis_replicas_nums[0],
+    name="tf_example",
+    port=6379,
+    vpc_id=vpc.instance_lists[0].vpc_id,
+    subnet_id=subnet.instance_lists[0].subnet_id,
+    security_groups=[example.id],
+    charge_type="PREPAID",
+    prepaid_period=1)
+example_renew_instance_operation = tencentcloud.redis.RenewInstanceOperation("example",
+    instance_id=example_instance.id,
+    period=1,
+    modify_pay_mode="prepaid")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/redis"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zone, err := redis.GetZoneConfig(ctx, &redis.GetZoneConfigArgs{
+			TypeId: pulumi.IntRef(7),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.GetInstances(ctx, &vpc.GetInstancesArgs{
+			Name: pulumi.StringRef("Default-VPC"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		subnet, err := vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+			VpcId:            pulumi.StringRef(vpc2.InstanceLists[0].VpcId),
+			AvailabilityZone: pulumi.StringRef(zone.Lists[1].Zone),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		securityGroup, err := security.NewGroup(ctx, "security_group", &security.GroupArgs{
+			Name: pulumi.String("tf-redis-sg"),
+		})
+		if err != nil {
+			return err
+		}
+		example, err := security.NewGroupRuleSet(ctx, "example", &security.GroupRuleSetArgs{
+			SecurityGroupId: securityGroup.ID().ToIDOutput().ToStringOutput(),
+			Ingresses: security.GroupRuleSetIngressArray{
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("192.168.1.0/24"),
+					Protocol:  pulumi.String("TCP"),
+					Port:      pulumi.String("80"),
+				},
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("8.8.8.8"),
+					Protocol:  pulumi.String("UDP"),
+					Port:      pulumi.String("80,90"),
+				},
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("0.0.0.0/0"),
+					Protocol:  pulumi.String("TCP"),
+					Port:      pulumi.String("80-90"),
+				},
+			},
+			Egresses: security.GroupRuleSetEgressArray{
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("192.168.0.0/16"),
+					Protocol:  pulumi.String("TCP"),
+					Port:      pulumi.String("ALL"),
+				},
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("10.0.0.0/8"),
+					Protocol:  pulumi.String("ICMP"),
+					Port:      pulumi.String("ALL"),
+				},
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("0.0.0.0/0"),
+					Protocol:  pulumi.String("ALL"),
+					Port:      pulumi.String("ALL"),
+				},
+			},
+		})
+		if err != nil {
+			return err
+		}
+		exampleInstance, err := redis.NewInstance(ctx, "example", &redis.InstanceArgs{
+			AvailabilityZone: pulumi.String(zone.Lists[0].Zone),
+			TypeId:           pulumi.Int(zone.Lists[0].TypeId),
+			Password:         pulumi.String("Password@123"),
+			MemSize:          pulumi.Int(8192),
+			RedisShardNum:    pulumi.Int(zone.Lists[0].RedisShardNums[0]),
+			RedisReplicasNum: pulumi.Int(zone.Lists[0].RedisReplicasNums[0]),
+			Name:             pulumi.String("tf_example"),
+			Port:             pulumi.Int(6379),
+			VpcId:            pulumi.String(vpc2.InstanceLists[0].VpcId),
+			SubnetId:         pulumi.String(subnet.InstanceLists[0].SubnetId),
+			SecurityGroups: pulumi.StringArray{
+				example.ID().ToIDOutput().ToStringOutput(),
+			},
+			ChargeType:    pulumi.String("PREPAID"),
+			PrepaidPeriod: pulumi.Int(1),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = redis.NewRenewInstanceOperation(ctx, "example", &redis.RenewInstanceOperationArgs{
+			InstanceId:    exampleInstance.ID().ToIDOutput().ToStringOutput(),
+			Period:        pulumi.Int(1),
+			ModifyPayMode: pulumi.String("prepaid"),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zone = Tencentcloud.Redis.GetZoneConfig.Invoke(new()
+    {
+        TypeId = 7,
+    });
+
+    var vpc = Tencentcloud.Vpc.GetInstances.Invoke(new()
+    {
+        Name = "Default-VPC",
+    });
+
+    var subnet = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+    {
+        VpcId = vpc.Apply(getInstancesResult => getInstancesResult.InstanceLists[0]?.VpcId),
+        AvailabilityZone = zone.Apply(getZoneConfigResult => getZoneConfigResult.Lists[1]?.Zone),
+    });
+
+    var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+    {
+        Name = "tf-redis-sg",
+    });
+
+    var example = new Tencentcloud.Security.GroupRuleSet("example", new()
+    {
+        SecurityGroupId = securityGroup.Id,
+        Ingresses = new[]
+        {
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "192.168.1.0/24",
+                Protocol = "TCP",
+                Port = "80",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "8.8.8.8",
+                Protocol = "UDP",
+                Port = "80,90",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "0.0.0.0/0",
+                Protocol = "TCP",
+                Port = "80-90",
+            },
+        },
+        Egresses = new[]
+        {
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "192.168.0.0/16",
+                Protocol = "TCP",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "10.0.0.0/8",
+                Protocol = "ICMP",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "0.0.0.0/0",
+                Protocol = "ALL",
+                Port = "ALL",
+            },
+        },
+    });
+
+    var exampleInstance = new Tencentcloud.Redis.Instance("example", new()
+    {
+        AvailabilityZone = zone.Apply(getZoneConfigResult => getZoneConfigResult.Lists[0]?.Zone),
+        TypeId = zone.Apply(getZoneConfigResult => getZoneConfigResult.Lists[0]?.TypeId),
+        Password = "Password@123",
+        MemSize = 8192,
+        RedisShardNum = zone.Apply(getZoneConfigResult => getZoneConfigResult.Lists[0]?.RedisShardNums[0]),
+        RedisReplicasNum = zone.Apply(getZoneConfigResult => getZoneConfigResult.Lists[0]?.RedisReplicasNums[0]),
+        Name = "tf_example",
+        Port = 6379,
+        VpcId = vpc.Apply(getInstancesResult => getInstancesResult.InstanceLists[0]?.VpcId),
+        SubnetId = subnet.Apply(getSubnetsResult => getSubnetsResult.InstanceLists[0]?.SubnetId),
+        SecurityGroups = new[]
+        {
+            example.Id,
+        },
+        ChargeType = "PREPAID",
+        PrepaidPeriod = 1,
+    });
+
+    var exampleRenewInstanceOperation = new Tencentcloud.Redis.RenewInstanceOperation("example", new()
+    {
+        InstanceId = exampleInstance.Id,
+        Period = 1,
+        ModifyPayMode = "prepaid",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Redis.RedisFunctions;
+import com.pulumi.tencentcloud.Redis.inputs.GetZoneConfigArgs;
+import com.pulumi.tencentcloud.Vpc.VpcFunctions;
+import com.pulumi.tencentcloud.Vpc.inputs.GetInstancesArgs;
+import com.pulumi.tencentcloud.Vpc.inputs.GetSubnetsArgs;
+import com.pulumi.tencentcloud.Security.Group;
+import com.pulumi.tencentcloud.Security.GroupArgs;
+import com.pulumi.tencentcloud.Security.GroupRuleSet;
+import com.pulumi.tencentcloud.Security.GroupRuleSetArgs;
+import com.pulumi.tencentcloud.Security.inputs.GroupRuleSetIngressArgs;
+import com.pulumi.tencentcloud.Security.inputs.GroupRuleSetEgressArgs;
+import com.pulumi.tencentcloud.Redis.Instance;
+import com.pulumi.tencentcloud.Redis.InstanceArgs;
+import com.pulumi.tencentcloud.Redis.RenewInstanceOperation;
+import com.pulumi.tencentcloud.Redis.RenewInstanceOperationArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zone = RedisFunctions.getZoneConfig(GetZoneConfigArgs.builder()
+            .typeId(7)
+            .build());
+
+        final var vpc = VpcFunctions.getInstances(GetInstancesArgs.builder()
+            .name("Default-VPC")
+            .build());
+
+        final var subnet = VpcFunctions.getSubnets(GetSubnetsArgs.builder()
+            .vpcId(vpc.instanceLists()[0].vpcId())
+            .availabilityZone(zone.lists()[1].zone())
+            .build());
+
+        var securityGroup = new Group("securityGroup", GroupArgs.builder()
+            .name("tf-redis-sg")
+            .build());
+
+        var example = new GroupRuleSet("example", GroupRuleSetArgs.builder()
+            .securityGroupId(securityGroup.id())
+            .ingresses(            
+                GroupRuleSetIngressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("192.168.1.0/24")
+                    .protocol("TCP")
+                    .port("80")
+                    .build(),
+                GroupRuleSetIngressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("8.8.8.8")
+                    .protocol("UDP")
+                    .port("80,90")
+                    .build(),
+                GroupRuleSetIngressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("0.0.0.0/0")
+                    .protocol("TCP")
+                    .port("80-90")
+                    .build())
+            .egresses(            
+                GroupRuleSetEgressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("192.168.0.0/16")
+                    .protocol("TCP")
+                    .port("ALL")
+                    .build(),
+                GroupRuleSetEgressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("10.0.0.0/8")
+                    .protocol("ICMP")
+                    .port("ALL")
+                    .build(),
+                GroupRuleSetEgressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("0.0.0.0/0")
+                    .protocol("ALL")
+                    .port("ALL")
+                    .build())
+            .build());
+
+        var exampleInstance = new Instance("exampleInstance", InstanceArgs.builder()
+            .availabilityZone(zone.lists()[0].zone())
+            .typeId(zone.lists()[0].typeId())
+            .password("Password@123")
+            .memSize(8192)
+            .redisShardNum(zone.lists()[0].redisShardNums()[0])
+            .redisReplicasNum(zone.lists()[0].redisReplicasNums()[0])
+            .name("tf_example")
+            .port(6379)
+            .vpcId(vpc.instanceLists()[0].vpcId())
+            .subnetId(subnet.instanceLists()[0].subnetId())
+            .securityGroups(example.id())
+            .chargeType("PREPAID")
+            .prepaidPeriod(1)
+            .build());
+
+        var exampleRenewInstanceOperation = new RenewInstanceOperation("exampleRenewInstanceOperation", RenewInstanceOperationArgs.builder()
+            .instanceId(exampleInstance.id())
+            .period(1)
+            .modifyPayMode("prepaid")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  securityGroup:
+    type: tencentcloud:Security:Group
+    name: security_group
+    properties:
+      name: tf-redis-sg
+  example:
+    type: tencentcloud:Security:GroupRuleSet
+    properties:
+      securityGroupId: ${securityGroup.id}
+      ingresses:
+        - action: ACCEPT
+          cidrBlock: 192.168.1.0/24
+          protocol: TCP
+          port: '80'
+        - action: DROP
+          cidrBlock: 8.8.8.8
+          protocol: UDP
+          port: 80,90
+        - action: DROP
+          cidrBlock: 0.0.0.0/0
+          protocol: TCP
+          port: 80-90
+      egresses:
+        - action: ACCEPT
+          cidrBlock: 192.168.0.0/16
+          protocol: TCP
+          port: ALL
+        - action: ACCEPT
+          cidrBlock: 10.0.0.0/8
+          protocol: ICMP
+          port: ALL
+        - action: DROP
+          cidrBlock: 0.0.0.0/0
+          protocol: ALL
+          port: ALL
+  exampleInstance:
+    type: tencentcloud:Redis:Instance
+    name: example
+    properties:
+      availabilityZone: ${zone.lists[0].zone}
+      typeId: ${zone.lists[0].typeId}
+      password: Password@123
+      memSize: 8192
+      redisShardNum: ${zone.lists[0].redisShardNums[0]}
+      redisReplicasNum: ${zone.lists[0].redisReplicasNums[0]}
+      name: tf_example
+      port: 6379
+      vpcId: ${vpc.instanceLists[0].vpcId}
+      subnetId: ${subnet.instanceLists[0].subnetId}
+      securityGroups:
+        - ${example.id}
+      chargeType: PREPAID
+      prepaidPeriod: 1
+  exampleRenewInstanceOperation:
+    type: tencentcloud:Redis:RenewInstanceOperation
+    name: example
+    properties:
+      instanceId: ${exampleInstance.id}
+      period: 1
+      modifyPayMode: prepaid
+variables:
+  zone:
+    fn::invoke:
+      function: tencentcloud:Redis:getZoneConfig
+      arguments:
+        typeId: 7
+  vpc:
+    fn::invoke:
+      function: tencentcloud:Vpc:getInstances
+      arguments:
+        name: Default-VPC
+  subnet:
+    fn::invoke:
+      function: tencentcloud:Vpc:getSubnets
+      arguments:
+        vpcId: ${vpc.instanceLists[0].vpcId}
+        availabilityZone: ${zone.lists[1].zone}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_redis_getzoneconfig" "zone" {
+  type_id = 7
+}
+data "tencentcloud_vpc_getinstances" "vpc" {
+  name = "Default-VPC"
+}
+data "tencentcloud_vpc_getsubnets" "subnet" {
+  vpc_id            = data.tencentcloud_vpc_getinstances.vpc.instance_lists[0].vpc_id
+  availability_zone = data.tencentcloud_redis_getzoneconfig.zone.lists[1].zone
+}
+
+resource "tencentcloud_security_group" "security_group" {
+  name = "tf-redis-sg"
+}
+resource "tencentcloud_security_groupruleset" "example" {
+  security_group_id = tencentcloud_security_group.security_group.id
+  ingresses {
+    action     = "ACCEPT"
+    cidr_block = "192.168.1.0/24"
+    protocol   = "TCP"
+    port       = "80"
+  }
+  ingresses {
+    action     = "DROP"
+    cidr_block = "8.8.8.8"
+    protocol   = "UDP"
+    port       = "80,90"
+  }
+  ingresses {
+    action     = "DROP"
+    cidr_block = "0.0.0.0/0"
+    protocol   = "TCP"
+    port       = "80-90"
+  }
+  egresses {
+    action     = "ACCEPT"
+    cidr_block = "192.168.0.0/16"
+    protocol   = "TCP"
+    port       = "ALL"
+  }
+  egresses {
+    action     = "ACCEPT"
+    cidr_block = "10.0.0.0/8"
+    protocol   = "ICMP"
+    port       = "ALL"
+  }
+  egresses {
+    action     = "DROP"
+    cidr_block = "0.0.0.0/0"
+    protocol   = "ALL"
+    port       = "ALL"
+  }
+}
+resource "tencentcloud_redis_instance" "example" {
+  availability_zone  = data.tencentcloud_redis_getzoneconfig.zone.lists[0].zone
+  type_id            = data.tencentcloud_redis_getzoneconfig.zone.lists[0].type_id
+  password           = "Password@123"
+  mem_size           = 8192
+  redis_shard_num    = data.tencentcloud_redis_getzoneconfig.zone.lists[0].redis_shard_nums[0]
+  redis_replicas_num = data.tencentcloud_redis_getzoneconfig.zone.lists[0].redis_replicas_nums[0]
+  name               = "tf_example"
+  port               = 6379
+  vpc_id             = data.tencentcloud_vpc_getinstances.vpc.instance_lists[0].vpc_id
+  subnet_id          = data.tencentcloud_vpc_getsubnets.subnet.instance_lists[0].subnet_id
+  security_groups    = [tencentcloud_security_groupruleset.example.id]
+  charge_type        = "PREPAID"
+  prepaid_period     = 1
+}
+resource "tencentcloud_redis_renewinstanceoperation" "example" {
+  instance_id     = tencentcloud_redis_instance.example.id
+  period          = 1
+  modify_pay_mode = "prepaid"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create:
+  - [DescribeInstances](https://www.tencentcloud.com/document/api/239/32065)
+  - [RenewInstance](https://www.tencentcloud.com/document/api/239/32055)
 
 
 

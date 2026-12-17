@@ -15,6 +15,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls.Outputs
     public sealed class CkafkaConsumerContent
     {
         /// <summary>
+        /// whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `False`.
+        /// </summary>
+        public readonly bool? AutoConvertNumber;
+        /// <summary>
         /// whether to deliver the TAG info.
         /// </summary>
         public readonly bool EnableTag;
@@ -37,6 +41,8 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls.Outputs
 
         [OutputConstructor]
         private CkafkaConsumerContent(
+            bool? autoConvertNumber,
+
             bool enableTag,
 
             int? jsonType,
@@ -47,6 +53,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls.Outputs
 
             int? timestampAccuracy)
         {
+            AutoConvertNumber = autoConvertNumber;
             EnableTag = enableTag;
             JsonType = jsonType;
             MetaFields = metaFields;

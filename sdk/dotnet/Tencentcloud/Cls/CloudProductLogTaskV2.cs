@@ -223,6 +223,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
+        /// Log topic information. When creating a cloud product log task with `TopicName` specified, a log topic with these attributes will be created.
+        /// </summary>
+        [Output("topicConfig")]
+        public Output<Outputs.CloudProductLogTaskV2TopicConfig?> TopicConfig { get; private set; } = null!;
+
+        /// <summary>
         /// Log topic ID. Obtain it via the DescribeTopics API.
         /// </summary>
         [Output("topicId")]
@@ -385,6 +391,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
         }
 
         /// <summary>
+        /// Log topic information. When creating a cloud product log task with `TopicName` specified, a log topic with these attributes will be created.
+        /// </summary>
+        [Input("topicConfig")]
+        public Input<Inputs.CloudProductLogTaskV2TopicConfigArgs>? TopicConfig { get; set; }
+
+        /// <summary>
         /// Log topic ID. Obtain it via the DescribeTopics API.
         /// </summary>
         [Input("topicId")]
@@ -506,6 +518,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
             get => _tags ?? (_tags = new InputMap<string>());
             set => _tags = value;
         }
+
+        /// <summary>
+        /// Log topic information. When creating a cloud product log task with `TopicName` specified, a log topic with these attributes will be created.
+        /// </summary>
+        [Input("topicConfig")]
+        public Input<Inputs.CloudProductLogTaskV2TopicConfigGetArgs>? TopicConfig { get; set; }
 
         /// <summary>
         /// Log topic ID. Obtain it via the DescribeTopics API.

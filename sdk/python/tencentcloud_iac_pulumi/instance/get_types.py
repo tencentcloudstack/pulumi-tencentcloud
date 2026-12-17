@@ -239,7 +239,7 @@ def get_types(availability_zone: Optional[_builtins.str] = None,
 
     local_disk = tencentcloud.instance.get_types(availability_zone="ap-guangzhou-6",
         cpu_core_count=4)
-    pulumi.export("localDiskTypes", [instance.local_disk_type_list for instance in local_disk.instance_types if len(instance.local_disk_type_list) > 0])
+    pulumi.export("localDiskTypes", [instance.local_disk_type_lists for instance in local_disk.instance_types if len(instance.local_disk_type_lists) > 0])
     ```
 
     ### Query Price Information
@@ -253,7 +253,7 @@ def get_types(availability_zone: Optional[_builtins.str] = None,
         memory_size=4)
     pulumi.export("pricingInfo", [{
         "type": instance.instance_type,
-        "price": instance.price[0] if len(instance.price) > 0 else None,
+        "prices": instance.prices[0] if len(instance.prices) > 0 else None,
     } for instance in with_pricing.instance_types])
     ```
 
@@ -389,7 +389,7 @@ def get_types_output(availability_zone: pulumi.Input[Optional[Optional[_builtins
 
     local_disk = tencentcloud.instance.get_types(availability_zone="ap-guangzhou-6",
         cpu_core_count=4)
-    pulumi.export("localDiskTypes", [instance.local_disk_type_list for instance in local_disk.instance_types if len(instance.local_disk_type_list) > 0])
+    pulumi.export("localDiskTypes", [instance.local_disk_type_lists for instance in local_disk.instance_types if len(instance.local_disk_type_lists) > 0])
     ```
 
     ### Query Price Information
@@ -403,7 +403,7 @@ def get_types_output(availability_zone: pulumi.Input[Optional[Optional[_builtins
         memory_size=4)
     pulumi.export("pricingInfo", [{
         "type": instance.instance_type,
-        "price": instance.price[0] if len(instance.price) > 0 else None,
+        "prices": instance.prices[0] if len(instance.prices) > 0 else None,
     } for instance in with_pricing.instance_types])
     ```
 

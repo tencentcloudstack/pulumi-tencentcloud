@@ -15,6 +15,28 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ses
     /// 
     /// ## Example Usage
     /// 
+    /// ### Create a ses text template
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Ses.Template("example", new()
+    ///     {
+    ///         TemplateName = "tf_example_ses_temp",
+    ///         TemplateContent = new Tencentcloud.Ses.Inputs.TemplateTemplateContentArgs
+    ///         {
+    ///             Text = "example for the ses template",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ### Create a ses html template
     /// 
     /// ```csharp
@@ -67,6 +89,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ses
     /// ## Import
     /// 
     /// ses template can be imported using the id, e.g.
+    /// 
     /// ```sh
     /// $ pulumi import tencentcloud:Ses/template:Template example template_id
     /// ```

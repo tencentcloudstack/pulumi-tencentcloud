@@ -274,6 +274,196 @@ class NetDetect(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Create a basic Net Detect
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name)
+        example = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            detect_destination_ips=[
+                "10.0.0.1",
+                "10.0.0.2",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        vpn = tencentcloud.vpn.Gateway("vpn",
+            name="tf-example",
+            bandwidth=100,
+            zone=zones["zones"][0]["name"],
+            type="SSL",
+            vpc_id=vpc["id"],
+            tags={
+                "test": "test",
+            })
+        example = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="VPN",
+            next_hop_destination=vpn.id,
+            detect_destination_ips=[
+                "192.16.10.10",
+                "172.16.10.22",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.dc.Gateway("example",
+            name="ci-cdg-vpc-test",
+            network_instance_id=vpc["id"],
+            network_type="VPC",
+            gateway_type="NAT")
+        example_net_detect = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="DIRECTCONNECT",
+            next_hop_destination=example.id,
+            detect_destination_ips=[
+                "192.16.10.10",
+                "172.16.10.22",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        eip_example1 = tencentcloud.eip.Instance("eip_example1", name="tf_nat_gateway_eip1")
+        eip_example2 = tencentcloud.eip.Instance("eip_example2", name="tf_nat_gateway_eip2")
+        example = tencentcloud.nat.Gateway("example",
+            name="tf_example_nat_gateway",
+            vpc_id=vpc["id"],
+            bandwidth=100,
+            max_concurrent=1000000,
+            assigned_eip_sets=[
+                eip_example1.public_ip,
+                eip_example2.public_ip,
+            ],
+            tags={
+                "tf_tag_key": "tf_tag_value",
+            })
+        example_net_detect = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="NAT",
+            next_hop_destination=example.id,
+            detect_destination_ips=[
+                "192.16.10.10",
+                "172.16.10.22",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="TencentOS Server 3.2 (Final)")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones["zones"][0]["name"]],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        example = tencentcloud.instance.Instance("example",
+            instance_name="tf_example",
+            availability_zone=zones["zones"][0]["name"],
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            system_disk_size=50,
+            hostname="user",
+            project_id=0,
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"])
+        example_net_detect = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="NORMAL_CVM",
+            next_hop_destination=example.private_ip,
+            detect_destination_ips=[
+                "192.16.10.10",
+                "172.16.10.22",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.ccn.Instance("example",
+            name="tf-example",
+            description="desc.",
+            qos="AU",
+            charge_type="POSTPAID",
+            bandwidth_limit_type="OUTER_REGION_LIMIT")
+        example_net_detect = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="CCN",
+            next_hop_destination=example.id,
+            detect_destination_ips=[
+                "172.10.0.1",
+                "172.10.0.2",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="NONEXTHOP",
+            detect_destination_ips=[
+                "10.0.0.1",
+                "10.0.0.2",
+            ])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateNetDetect](https://www.tencentcloud.com/document/api/215/34745)
+        * Read: [DescribeNetDetects](https://www.tencentcloud.com/document/api/215/34742)
+        * Update: [ModifyNetDetect](https://www.tencentcloud.com/document/api/215/34741)
+        * Delete: [DeleteNetDetect](https://www.tencentcloud.com/document/api/215/34744)
+
         ## Import
 
         vpc net_detect can be imported using the id, e.g.
@@ -303,6 +493,196 @@ class NetDetect(pulumi.CustomResource):
         Provides a resource to create a vpc net_detect
 
         ## Example Usage
+
+        ### Create a basic Net Detect
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name)
+        example = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            detect_destination_ips=[
+                "10.0.0.1",
+                "10.0.0.2",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        vpn = tencentcloud.vpn.Gateway("vpn",
+            name="tf-example",
+            bandwidth=100,
+            zone=zones["zones"][0]["name"],
+            type="SSL",
+            vpc_id=vpc["id"],
+            tags={
+                "test": "test",
+            })
+        example = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="VPN",
+            next_hop_destination=vpn.id,
+            detect_destination_ips=[
+                "192.16.10.10",
+                "172.16.10.22",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.dc.Gateway("example",
+            name="ci-cdg-vpc-test",
+            network_instance_id=vpc["id"],
+            network_type="VPC",
+            gateway_type="NAT")
+        example_net_detect = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="DIRECTCONNECT",
+            next_hop_destination=example.id,
+            detect_destination_ips=[
+                "192.16.10.10",
+                "172.16.10.22",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        eip_example1 = tencentcloud.eip.Instance("eip_example1", name="tf_nat_gateway_eip1")
+        eip_example2 = tencentcloud.eip.Instance("eip_example2", name="tf_nat_gateway_eip2")
+        example = tencentcloud.nat.Gateway("example",
+            name="tf_example_nat_gateway",
+            vpc_id=vpc["id"],
+            bandwidth=100,
+            max_concurrent=1000000,
+            assigned_eip_sets=[
+                eip_example1.public_ip,
+                eip_example2.public_ip,
+            ],
+            tags={
+                "tf_tag_key": "tf_tag_value",
+            })
+        example_net_detect = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="NAT",
+            next_hop_destination=example.id,
+            detect_destination_ips=[
+                "192.16.10.10",
+                "172.16.10.22",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            os_name="TencentOS Server 3.2 (Final)")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones["zones"][0]["name"]],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        example = tencentcloud.instance.Instance("example",
+            instance_name="tf_example",
+            availability_zone=zones["zones"][0]["name"],
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            system_disk_size=50,
+            hostname="user",
+            project_id=0,
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"])
+        example_net_detect = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="NORMAL_CVM",
+            next_hop_destination=example.private_ip,
+            detect_destination_ips=[
+                "192.16.10.10",
+                "172.16.10.22",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.ccn.Instance("example",
+            name="tf-example",
+            description="desc.",
+            qos="AU",
+            charge_type="POSTPAID",
+            bandwidth_limit_type="OUTER_REGION_LIMIT")
+        example_net_detect = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="CCN",
+            next_hop_destination=example.id,
+            detect_destination_ips=[
+                "172.10.0.1",
+                "172.10.0.2",
+            ])
+        ```
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.vpc.NetDetect("example",
+            net_detect_name="tf-example",
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            next_hop_type="NONEXTHOP",
+            detect_destination_ips=[
+                "10.0.0.1",
+                "10.0.0.2",
+            ])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateNetDetect](https://www.tencentcloud.com/document/api/215/34745)
+        * Read: [DescribeNetDetects](https://www.tencentcloud.com/document/api/215/34742)
+        * Update: [ModifyNetDetect](https://www.tencentcloud.com/document/api/215/34741)
+        * Delete: [DeleteNetDetect](https://www.tencentcloud.com/document/api/215/34744)
 
         ## Import
 

@@ -12,6 +12,60 @@ import (
 )
 
 // Use this data source to query table groups of the TcaplusDB cluster.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcaplus"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tcaplus.GetTablegroups(ctx, &tcaplus.GetTablegroupsArgs{
+//				ClusterId: "19162256624",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = tcaplus.GetTablegroups(ctx, &tcaplus.GetTablegroupsArgs{
+//				ClusterId:    "19162256624",
+//				TablegroupId: pulumi.StringRef("19162256624:1"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = tcaplus.GetTablegroups(ctx, &tcaplus.GetTablegroupsArgs{
+//				ClusterId:      "19162256624",
+//				TablegroupName: pulumi.StringRef("test"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = tcaplus.GetTablegroups(ctx, &tcaplus.GetTablegroupsArgs{
+//				ClusterId:      "19162256624",
+//				TablegroupId:   pulumi.StringRef("19162256624:1"),
+//				TablegroupName: pulumi.StringRef("test"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeTableGroups](https://www.tencentcloud.com/document/api/1016/35025)
 func GetTablegroups(ctx *pulumi.Context, args *GetTablegroupsArgs, opts ...pulumi.InvokeOption) (*GetTablegroupsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTablegroupsResult

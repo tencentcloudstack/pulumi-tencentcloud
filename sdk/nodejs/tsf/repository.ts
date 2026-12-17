@@ -4,6 +4,42 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a TSF repository
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.tsf.Repository("example", {
+ *     repositoryName: "tf-example",
+ *     repositoryType: "default",
+ *     bucketName: "tf-example-1308919341",
+ *     bucketRegion: "ap-guangzhou",
+ *     directory: "/",
+ *     repositoryDesc: "desc.",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateRepository](https://www.tencentcloud.com/search/?wd=CreateRepository&type=document&lang=en)
+ * * Read: [DescribeRepository](https://www.tencentcloud.com/search/?wd=DescribeRepository&type=document&lang=en)
+ * * Update: [UpdateRepository](https://www.tencentcloud.com/search/?wd=UpdateRepository&type=document&lang=en)
+ * * Delete: [DeleteRepository](https://www.tencentcloud.com/search/?wd=DeleteRepository&type=document&lang=en)
+ *
+ * ## Import
+ *
+ * TSF repository can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Tsf/repository:Repository example repository-xxxxxxxx
+ * ```
+ */
 export class Repository extends pulumi.CustomResource {
     /**
      * Get an existing Repository resource's state with the given name, ID, and optional extra

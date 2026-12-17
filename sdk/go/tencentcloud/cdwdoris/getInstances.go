@@ -38,6 +38,59 @@ import (
 //	}
 //
 // ```
+//
+// ### Query cdwdoris instances by filter
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cdwdoris"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// by instance Id
+//			_, err := cdwdoris.GetInstances(ctx, &cdwdoris.GetInstancesArgs{
+//				SearchInstanceId: pulumi.StringRef("cdwdoris-rhbflamd"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// by instance name
+//			_, err = cdwdoris.GetInstances(ctx, &cdwdoris.GetInstancesArgs{
+//				SearchInstanceName: pulumi.StringRef("tf-example"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// by instance tags
+//			_, err = cdwdoris.GetInstances(ctx, &cdwdoris.GetInstancesArgs{
+//				SearchTags: []cdwdoris.GetInstancesSearchTag{
+//					{
+//						TagKey:   pulumi.StringRef("createBy"),
+//						TagValue: pulumi.StringRef("Terraform"),
+//						AllValue: pulumi.IntRef(0),
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
 func GetInstances(ctx *pulumi.Context, args *GetInstancesArgs, opts ...pulumi.InvokeOption) (*GetInstancesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetInstancesResult

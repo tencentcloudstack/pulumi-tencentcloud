@@ -31,6 +31,32 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ssl
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query SSL certificates by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Ssl.GetCertificates.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///         Type = "CA",
+        ///         Id = "LCYouprI",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeCertificateDetail](https://www.tencentcloud.com/document/api/1007/36587)
         /// </summary>
         public static Task<GetCertificatesResult> InvokeAsync(GetCertificatesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetCertificatesResult>("tencentcloud:Ssl/getCertificates:getCertificates", args ?? new GetCertificatesArgs(), options.WithDefaults());
@@ -54,6 +80,32 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ssl
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query SSL certificates by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Ssl.GetCertificates.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///         Type = "CA",
+        ///         Id = "LCYouprI",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeCertificateDetail](https://www.tencentcloud.com/document/api/1007/36587)
         /// </summary>
         public static Output<GetCertificatesResult> Invoke(GetCertificatesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetCertificatesResult>("tencentcloud:Ssl/getCertificates:getCertificates", args ?? new GetCertificatesInvokeArgs(), options.WithDefaults());
@@ -77,6 +129,32 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ssl
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query SSL certificates by filter
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Ssl.GetCertificates.Invoke(new()
+        ///     {
+        ///         Name = "tf-example",
+        ///         Type = "CA",
+        ///         Id = "LCYouprI",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeCertificateDetail](https://www.tencentcloud.com/document/api/1007/36587)
         /// </summary>
         public static Output<GetCertificatesResult> Invoke(GetCertificatesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetCertificatesResult>("tencentcloud:Ssl/getCertificates:getCertificates", args ?? new GetCertificatesInvokeArgs(), options.WithDefaults());

@@ -14,12 +14,50 @@ import (
 
 // Provides a resource to create a tcmq subscribe
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcmq"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tcmq.NewSubscribe(ctx, "example", &tcmq.SubscribeArgs{
+//				TopicName:        pulumi.String("topic_name"),
+//				SubscriptionName: pulumi.String("subscription_name"),
+//				Protocol:         pulumi.String("http"),
+//				Endpoint:         pulumi.String("http://xxxxxx"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateCmqSubscribe](https://www.tencentcloud.com/search/?wd=CreateCmqSubscribe&type=document&lang=en)
+// * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
+// * Update: [ModifyCmqSubscriptionAttribute](https://www.tencentcloud.com/search/?wd=ModifyCmqSubscriptionAttribute&type=document&lang=en)
+// * Delete: [DeleteCmqSubscribe](https://www.tencentcloud.com/search/?wd=DeleteCmqSubscribe&type=document&lang=en)
+//
 // ## Import
 //
 // tcmq subscribe can be imported using the id, e.g.
 //
 // ```sh
-// $ pulumi import tencentcloud:Tcmq/subscribe:Subscribe subscribe subscribe_id
+// $ pulumi import tencentcloud:Tcmq/subscribe:Subscribe example subscribe_id
 // ```
 type Subscribe struct {
 	pulumi.CustomResourceState

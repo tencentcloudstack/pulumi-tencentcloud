@@ -123,7 +123,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
     ///     });
     /// 
     ///     // Integration Center: CVM Scrape Job
-    ///     var exampleMonitorTmpExporterIntegration = new Tencentcloud.MonitorTmpExporterIntegration("example", new()
+    ///     var exampleTmpExporterIntegrationV2 = new Tencentcloud.Monitor.TmpExporterIntegrationV2("example", new()
     ///     {
     ///         InstanceId = example.Id,
     ///         Kind = "cvm-http-sd-exporter",

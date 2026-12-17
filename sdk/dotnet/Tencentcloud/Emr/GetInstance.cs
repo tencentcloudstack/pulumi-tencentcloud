@@ -27,13 +27,17 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var myEmr = Tencentcloud.Emr.GetInstance.Invoke(new()
+        ///     var example = Tencentcloud.Emr.GetInstance.Invoke(new()
         ///     {
         ///         DisplayStrategy = "clusterList",
         ///         InstanceIds = new[]
         ///         {
         ///             "emr-rnzqrleq",
+        ///             "emr-3dn6ylu0",
         ///         },
+        ///         ProjectId = -1,
+        ///         OrderField = "addTime",
+        ///         Asc = 0,
         ///     });
         /// 
         /// });
@@ -63,13 +67,17 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var myEmr = Tencentcloud.Emr.GetInstance.Invoke(new()
+        ///     var example = Tencentcloud.Emr.GetInstance.Invoke(new()
         ///     {
         ///         DisplayStrategy = "clusterList",
         ///         InstanceIds = new[]
         ///         {
         ///             "emr-rnzqrleq",
+        ///             "emr-3dn6ylu0",
         ///         },
+        ///         ProjectId = -1,
+        ///         OrderField = "addTime",
+        ///         Asc = 0,
         ///     });
         /// 
         /// });
@@ -99,13 +107,17 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
-        ///     var myEmr = Tencentcloud.Emr.GetInstance.Invoke(new()
+        ///     var example = Tencentcloud.Emr.GetInstance.Invoke(new()
         ///     {
         ///         DisplayStrategy = "clusterList",
         ///         InstanceIds = new[]
         ///         {
         ///             "emr-rnzqrleq",
+        ///             "emr-3dn6ylu0",
         ///         },
+        ///         ProjectId = -1,
+        ///         OrderField = "addTime",
+        ///         Asc = 0,
         ///     });
         /// 
         /// });
@@ -125,7 +137,13 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
     public sealed class GetInstanceArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Display strategy(e.g.:clusterList, monitorManage).
+        /// Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.
+        /// </summary>
+        [Input("asc")]
+        public int? Asc { get; set; }
+
+        /// <summary>
+        /// Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).
         /// </summary>
         [Input("displayStrategy", required: true)]
         public string DisplayStrategy { get; set; } = null!;
@@ -134,7 +152,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
         private List<string>? _instanceIds;
 
         /// <summary>
-        /// fetch all instances with same prefix(e.g.:emr-xxxxxx).
+        /// Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.
         /// </summary>
         public List<string> InstanceIds
         {
@@ -143,7 +161,13 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
         }
 
         /// <summary>
-        /// Fetch all instances which owner same project. Default 0 meaning use default project id.
+        /// Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).
+        /// </summary>
+        [Input("orderField")]
+        public string? OrderField { get; set; }
+
+        /// <summary>
+        /// Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
         /// </summary>
         [Input("projectId")]
         public int? ProjectId { get; set; }
@@ -163,7 +187,13 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
     public sealed class GetInstanceInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Display strategy(e.g.:clusterList, monitorManage).
+        /// Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.
+        /// </summary>
+        [Input("asc")]
+        public Input<int>? Asc { get; set; }
+
+        /// <summary>
+        /// Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).
         /// </summary>
         [Input("displayStrategy", required: true)]
         public Input<string> DisplayStrategy { get; set; } = null!;
@@ -172,7 +202,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
         private InputList<string>? _instanceIds;
 
         /// <summary>
-        /// fetch all instances with same prefix(e.g.:emr-xxxxxx).
+        /// Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.
         /// </summary>
         public InputList<string> InstanceIds
         {
@@ -181,7 +211,13 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
         }
 
         /// <summary>
-        /// Fetch all instances which owner same project. Default 0 meaning use default project id.
+        /// Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).
+        /// </summary>
+        [Input("orderField")]
+        public Input<string>? OrderField { get; set; }
+
+        /// <summary>
+        /// Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.
         /// </summary>
         [Input("projectId")]
         public Input<int>? ProjectId { get; set; }
@@ -202,6 +238,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
     [OutputType]
     public sealed class GetInstanceResult
     {
+        public readonly int? Asc;
         /// <summary>
         /// A list of clusters will be exported and its every element contains the following attributes:
         /// </summary>
@@ -212,14 +249,17 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> InstanceIds;
+        public readonly string? OrderField;
         /// <summary>
-        /// Project id of instance.
+        /// Project ID of instance.
         /// </summary>
         public readonly int? ProjectId;
         public readonly string? ResultOutputFile;
 
         [OutputConstructor]
         private GetInstanceResult(
+            int? asc,
+
             ImmutableArray<Outputs.GetInstanceClusterResult> clusters,
 
             string displayStrategy,
@@ -228,14 +268,18 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Emr
 
             ImmutableArray<string> instanceIds,
 
+            string? orderField,
+
             int? projectId,
 
             string? resultOutputFile)
         {
+            Asc = asc;
             Clusters = clusters;
             DisplayStrategy = displayStrategy;
             Id = id;
             InstanceIds = instanceIds;
+            OrderField = orderField;
             ProjectId = projectId;
             ResultOutputFile = resultOutputFile;
         }

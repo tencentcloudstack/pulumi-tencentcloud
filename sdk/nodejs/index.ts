@@ -14,6 +14,7 @@ import * as accept from "./accept";
 import * as address from "./address";
 import * as advisor from "./advisor";
 import * as ags from "./ags";
+import * as alb from "./alb";
 import * as antiddos from "./antiddos";
 import * as apigateway from "./apigateway";
 import * as apm from "./apm";
@@ -37,6 +38,7 @@ import * as cdh from "./cdh";
 import * as cdn from "./cdn";
 import * as cdwdoris from "./cdwdoris";
 import * as cdwpg from "./cdwpg";
+import * as cetcd from "./cetcd";
 import * as cfs from "./cfs";
 import * as cfw from "./cfw";
 import * as chdfs from "./chdfs";
@@ -57,6 +59,7 @@ import * as cvm from "./cvm";
 import * as cwp from "./cwp";
 import * as cynosdb from "./cynosdb";
 import * as dasb from "./dasb";
+import * as databuddy from "./databuddy";
 import * as dayu from "./dayu";
 import * as dbbrain from "./dbbrain";
 import * as dbdc from "./dbdc";
@@ -98,6 +101,7 @@ import * as key from "./key";
 import * as kms from "./kms";
 import * as kubernetes from "./kubernetes";
 import * as lighthouse from "./lighthouse";
+import * as makers from "./makers";
 import * as mariadb from "./mariadb";
 import * as mdl from "./mdl";
 import * as mongodb from "./mongodb";
@@ -154,6 +158,7 @@ import * as tdmysql from "./tdmysql";
 import * as tem from "./tem";
 import * as teo from "./teo";
 import * as thpc from "./thpc";
+import * as tokenhub from "./tokenhub";
 import * as trocket from "./trocket";
 import * as tse from "./tse";
 import * as tsf from "./tsf";
@@ -173,6 +178,7 @@ export {
     address,
     advisor,
     ags,
+    alb,
     antiddos,
     apigateway,
     apm,
@@ -196,6 +202,7 @@ export {
     cdn,
     cdwdoris,
     cdwpg,
+    cetcd,
     cfs,
     cfw,
     chdfs,
@@ -216,6 +223,7 @@ export {
     cwp,
     cynosdb,
     dasb,
+    databuddy,
     dayu,
     dbbrain,
     dbdc,
@@ -257,6 +265,7 @@ export {
     kms,
     kubernetes,
     lighthouse,
+    makers,
     mariadb,
     mdl,
     mongodb,
@@ -313,6 +322,7 @@ export {
     tem,
     teo,
     thpc,
+    tokenhub,
     trocket,
     tse,
     tsf,

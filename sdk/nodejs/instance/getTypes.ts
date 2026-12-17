@@ -98,7 +98,7 @@ import * as utilities from "../utilities";
  *     availabilityZone: "ap-guangzhou-6",
  *     cpuCoreCount: 4,
  * });
- * export const localDiskTypes = localDisk.then(localDisk => .filter(instance => instance.localDiskTypeList.length > 0).map(instance => (instance.localDiskTypeList)));
+ * export const localDiskTypes = localDisk.then(localDisk => .filter(instance => instance.localDiskTypeLists.length > 0).map(instance => (instance.localDiskTypeLists)));
  * ```
  *
  * ### Query Price Information
@@ -114,7 +114,7 @@ import * as utilities from "../utilities";
  * });
  * export const pricingInfo = withPricing.then(withPricing => .map(instance => ({
  *     type: instance.instanceType,
- *     price: instance.price.length > 0 ? instance.price[0] : null,
+ *     prices: instance.prices.length > 0 ? instance.prices?.[0] : null,
  * })));
  * ```
  *
@@ -304,7 +304,7 @@ export interface GetTypesResult {
  *     availabilityZone: "ap-guangzhou-6",
  *     cpuCoreCount: 4,
  * });
- * export const localDiskTypes = localDisk.then(localDisk => .filter(instance => instance.localDiskTypeList.length > 0).map(instance => (instance.localDiskTypeList)));
+ * export const localDiskTypes = localDisk.then(localDisk => .filter(instance => instance.localDiskTypeLists.length > 0).map(instance => (instance.localDiskTypeLists)));
  * ```
  *
  * ### Query Price Information
@@ -320,7 +320,7 @@ export interface GetTypesResult {
  * });
  * export const pricingInfo = withPricing.then(withPricing => .map(instance => ({
  *     type: instance.instanceType,
- *     price: instance.price.length > 0 ? instance.price[0] : null,
+ *     prices: instance.prices.length > 0 ? instance.prices?.[0] : null,
  * })));
  * ```
  *

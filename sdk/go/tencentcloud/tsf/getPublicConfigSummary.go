@@ -11,7 +11,45 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Use this data source to query detailed information of tsf publicConfigSummary
+// Use this data source to query detailed information of tsf public config summary
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tsf"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tsf.GetPublicConfigSummary(ctx, &tsf.GetPublicConfigSummaryArgs{
+//				SearchWord:              pulumi.StringRef("test"),
+//				OrderBy:                 pulumi.StringRef("last_update_time"),
+//				OrderType:               pulumi.IntRef(0),
+//				DisableProgramAuthCheck: pulumi.BoolRef(true),
+//				ConfigIdLists: []string{
+//					"dcfg-p-ygbdw5mv",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribePublicConfigSummary](https://www.tencentcloud.com/search/?wd=DescribePublicConfigSummary&type=document&lang=en)
 func LookupPublicConfigSummary(ctx *pulumi.Context, args *LookupPublicConfigSummaryArgs, opts ...pulumi.InvokeOption) (*LookupPublicConfigSummaryResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupPublicConfigSummaryResult

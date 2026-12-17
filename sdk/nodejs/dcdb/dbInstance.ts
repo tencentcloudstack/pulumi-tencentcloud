@@ -6,6 +6,88 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a dcdb dbInstance
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const dbInstance = new tencentcloud.dcdb.DbInstance("db_instance", {
+ *     instanceName: "test_dcdb_db_instance",
+ *     zones: ["ap-guangzhou-5"],
+ *     period: 1,
+ *     shardMemory: 2,
+ *     shardStorage: 10,
+ *     shardNodeCount: 2,
+ *     shardCount: 2,
+ *     vpcId: vpcId,
+ *     subnetId: subnetId,
+ *     dbVersionId: "8.0",
+ *     resourceTags: [{
+ *         tagKey: "aaa",
+ *         tagValue: "bbb",
+ *     }],
+ *     initParams: [
+ *         {
+ *             param: "character_set_server",
+ *             value: "utf8mb4",
+ *         },
+ *         {
+ *             param: "lower_case_table_names",
+ *             value: "1",
+ *         },
+ *         {
+ *             param: "sync_mode",
+ *             value: "2",
+ *         },
+ *         {
+ *             param: "innodb_page_size",
+ *             value: "16384",
+ *         },
+ *     ],
+ *     securityGroupIds: [sgId],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [CloseDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34451)
+ *   - [CreateDCDBInstance](https://www.tencentcloud.com/document/api/1042/52231)
+ *   - [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
+ *   - [DescribeDcnDetail](https://www.tencentcloud.com/document/api/1042/40671)
+ *   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+ *   - [InitDCDBInstances](https://www.tencentcloud.com/document/api/1042/34436)
+ *   - [ModifyInstanceNetwork](https://www.tencentcloud.com/document/api/1042/51398)
+ *   - [OpenDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34431)
+ * * Read:
+ *   - [DescribeDBSecurityGroups](https://www.tencentcloud.com/document/api/1042/39459)
+ *   - [DescribeDCDBInstanceDetail](https://www.tencentcloud.com/document/api/1042/54586)
+ *   - [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
+ *   - [DescribeDcnDetail](https://www.tencentcloud.com/document/api/1042/40671)
+ * * Update:
+ *   - [CloseDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34451)
+ *   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+ *   - [ModifyDBInstanceName](https://www.tencentcloud.com/document/api/1042/46993)
+ *   - [ModifyDBInstancesProject](https://www.tencentcloud.com/document/api/1042/34434)
+ *   - [ModifyInstanceNetwork](https://www.tencentcloud.com/document/api/1042/51398)
+ *   - [OpenDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34431)
+ *   - [RenewDCDBInstance](https://www.tencentcloud.com/search/?wd=RenewDCDBInstance&type=document&lang=en)
+ * * Delete: [DestroyDCDBInstance](https://www.tencentcloud.com/document/api/1042/40886)
+ *
+ * ## Import
+ *
+ * dcdb dbInstance can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Dcdb/dbInstance:DbInstance db_instance db_instance_id
+ * ```
+ */
 export class DbInstance extends pulumi.CustomResource {
     /**
      * Get an existing DbInstance resource's state with the given name, ID, and optional extra
@@ -59,7 +141,7 @@ export class DbInstance extends pulumi.CustomResource {
      */
     declare public readonly extranetAccess: pulumi.Output<boolean | undefined>;
     /**
-     * parameter list. The optional values of this interface are:  characterSetServer (character set, must be passed),  lowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodbPageSize (innodb data page, default 16K),  syncMode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+     * Parameter list. The optional values of this interface are:  characterSetServer (character set, must be passed),  lowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodbPageSize (innodb data page, default 16K),  syncMode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
      */
     declare public readonly initParams: pulumi.Output<outputs.Dcdb.DbInstanceInitParam[] | undefined>;
     /**
@@ -247,7 +329,7 @@ export interface DbInstanceState {
      */
     extranetAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * parameter list. The optional values of this interface are:  characterSetServer (character set, must be passed),  lowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodbPageSize (innodb data page, default 16K),  syncMode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+     * Parameter list. The optional values of this interface are:  characterSetServer (character set, must be passed),  lowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodbPageSize (innodb data page, default 16K),  syncMode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
      */
     initParams?: pulumi.Input<pulumi.Input<inputs.Dcdb.DbInstanceInitParam>[] | undefined>;
     /**
@@ -349,7 +431,7 @@ export interface DbInstanceArgs {
      */
     extranetAccess?: pulumi.Input<boolean | undefined>;
     /**
-     * parameter list. The optional values of this interface are:  characterSetServer (character set, must be passed),  lowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodbPageSize (innodb data page, default 16K),  syncMode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+     * Parameter list. The optional values of this interface are:  characterSetServer (character set, must be passed),  lowerCaseTableNames (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodbPageSize (innodb data page, default 16K),  syncMode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
      */
     initParams?: pulumi.Input<pulumi.Input<inputs.Dcdb.DbInstanceInitParam>[] | undefined>;
     /**

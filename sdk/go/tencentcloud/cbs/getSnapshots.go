@@ -38,6 +38,69 @@ import (
 //	}
 //
 // ```
+//
+// ### Query snapshots by filters
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cbs"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+//				SnapshotId:       pulumi.StringRef("snap-hibh08s3"),
+//				ResultOutputFile: pulumi.StringRef("my_snapshots"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+//				SnapshotName: pulumi.StringRef("tf-example"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+//				StorageId: pulumi.StringRef("disk-12j0fk1w"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+//				StorageUsage: pulumi.StringRef("SYSTEM_DISK"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+//				ProjectId: pulumi.StringRef("0"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+//				AvailabilityZone: pulumi.StringRef("ap-guangzhou-4"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeSnapshots](https://www.tencentcloud.com/document/api/362/15647)
 func GetSnapshots(ctx *pulumi.Context, args *GetSnapshotsArgs, opts ...pulumi.InvokeOption) (*GetSnapshotsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetSnapshotsResult

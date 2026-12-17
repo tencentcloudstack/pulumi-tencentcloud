@@ -19,6 +19,25 @@ import * as utilities from "../utilities";
  *
  * const example = tencentcloud.ssl.getCertificates({});
  * ```
+ *
+ * ### Query SSL certificates by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.ssl.getCertificates({
+ *     name: "tf-example",
+ *     type: "CA",
+ *     id: "LCYouprI",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeCertificateDetail](https://www.tencentcloud.com/document/api/1007/36587)
  */
 export function getCertificates(args?: GetCertificatesArgs, opts?: pulumi.InvokeOptions): Promise<GetCertificatesResult> {
     args = args || {};
@@ -88,6 +107,25 @@ export interface GetCertificatesResult {
  *
  * const example = tencentcloud.ssl.getCertificates({});
  * ```
+ *
+ * ### Query SSL certificates by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.ssl.getCertificates({
+ *     name: "tf-example",
+ *     type: "CA",
+ *     id: "LCYouprI",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeCertificateDetail](https://www.tencentcloud.com/document/api/1007/36587)
  */
 export function getCertificatesOutput(args?: GetCertificatesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCertificatesResult> {
     args = args || {};

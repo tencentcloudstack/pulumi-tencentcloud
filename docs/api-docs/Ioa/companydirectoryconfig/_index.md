@@ -311,6 +311,228 @@ resource "tencentcloud_ioa_companydirectoryconfig" "example" {
 </div>
 
 
+### Usage notes:
+
+* The script requires jq, xxd and an SM2-capable OpenSSL (1.1.1 or 3.x, non-FIPS build). Set OPENSSL_BIN when the binary is neither on PATH nor at /usr/local/openssl3/bin/openssl.
+* sm2PublicKey accepts 130 hex characters starting with 04, or 128 hex characters (the 04 prefix is added automatically).
+* secretText is the plaintext configuration JSON (see the config argument reference), for example {"azureTenantId":"...","clientId":"...","clientSecret":"...","cloudType":"Global","groupIds":"..."}. Keep it out of version control, e.g. pass it via TF_VAR_secret_text or a git-ignored *.tfvars.
+* outputFormat selects the ciphertext layout: asn1 (default) is the DER-encoded SM2CipherText hex accepted by @tencent/tencentsm 3.x and the Go tjfoc/gmsm/emmansun/gmsm ASN.1 decoders; c1c3c2 is the flat C1||C3||C2 hex layout expected by legacy decoders.
+* add04Prefix only affects the c1c3c2 output: set it to true when the decryptor (for example the tjfoc/gmsm raw Decrypt) expects the 04 prefix.
+* data.external.sm2_encrypt.result["ciphertextHex"] (also exported as sm2_ciphertext_hex) is the value to pass to config:
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.ioa.CompanyDirectoryConfig("example", {
+    type: "MicrosoftEntraID",
+    name: "tf-example-aad",
+    config: sm2Encrypt.result.ciphertext_hex,
+    syncEnable: true,
+    syncPolicy: "daily",
+    syncPolicyParams: JSON.stringify({
+        hour: 2,
+    }),
+    createAuthConfig: true,
+    displayOnLoginPage: true,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import json
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.ioa.CompanyDirectoryConfig("example",
+    type="MicrosoftEntraID",
+    name="tf-example-aad",
+    config=sm2_encrypt["result"]["ciphertext_hex"],
+    sync_enable=True,
+    sync_policy="daily",
+    sync_policy_params=json.dumps({
+        "hour": 2,
+    }),
+    create_auth_config=True,
+    display_on_login_page=True)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"encoding/json"
+
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ioa"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		tmpJSON0, err := json.Marshal(map[string]int{
+			"hour": 2,
+		})
+		if err != nil {
+			return err
+		}
+		json0 := string(tmpJSON0)
+		_, err = ioa.NewCompanyDirectoryConfig(ctx, "example", &ioa.CompanyDirectoryConfigArgs{
+			Type:               pulumi.String("MicrosoftEntraID"),
+			Name:               pulumi.String("tf-example-aad"),
+			Config:             pulumi.Any(sm2Encrypt.Result.Ciphertext_hex),
+			SyncEnable:         pulumi.Bool(true),
+			SyncPolicy:         pulumi.String("daily"),
+			SyncPolicyParams:   pulumi.String(json0),
+			CreateAuthConfig:   pulumi.Bool(true),
+			DisplayOnLoginPage: pulumi.Bool(true),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Ioa.CompanyDirectoryConfig("example", new()
+    {
+        Type = "MicrosoftEntraID",
+        Name = "tf-example-aad",
+        Config = sm2Encrypt.Result.Ciphertext_hex,
+        SyncEnable = true,
+        SyncPolicy = "daily",
+        SyncPolicyParams = JsonSerializer.Serialize(new Dictionary<string, object?>
+        {
+            ["hour"] = 2,
+        }),
+        CreateAuthConfig = true,
+        DisplayOnLoginPage = true,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Ioa.CompanyDirectoryConfig;
+import com.pulumi.tencentcloud.Ioa.CompanyDirectoryConfigArgs;
+import static com.pulumi.codegen.internal.Serialization.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new CompanyDirectoryConfig("example", CompanyDirectoryConfigArgs.builder()
+            .type("MicrosoftEntraID")
+            .name("tf-example-aad")
+            .config(sm2Encrypt.result().ciphertext_hex())
+            .syncEnable(true)
+            .syncPolicy("daily")
+            .syncPolicyParams(serializeJson(
+                jsonObject(
+                    jsonProperty("hour", 2)
+                )))
+            .createAuthConfig(true)
+            .displayOnLoginPage(true)
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Ioa:CompanyDirectoryConfig
+    properties:
+      type: MicrosoftEntraID
+      name: tf-example-aad
+      config: ${sm2Encrypt.result["ciphertext_hex"]}
+      syncEnable: true
+      syncPolicy: daily
+      syncPolicyParams:
+        fn::toJSON:
+          hour: 2
+      createAuthConfig: true
+      displayOnLoginPage: true
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_ioa_companydirectoryconfig" "example" {
+  type        = "MicrosoftEntraID"
+  name        = "tf-example-aad"
+  config      = sm2Encrypt.result["ciphertext_hex"]
+  sync_enable = true
+  sync_policy = "daily"
+  sync_policy_params = jsonencode({
+    "hour" = 2
+  })
+  create_auth_config    = true
+  display_on_login_page = true
+}
+```
+</pulumi-choosable>
+</div>
+
+
 ## API Reference
 
 This resource interacts with the following TencentCloud APIs:
@@ -566,7 +788,7 @@ The CompanyDirectoryConfig resource accepts the following [input](/docs/intro/co
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-required"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-required"
             title="Required">
         <span id="createauthconfig_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#createauthconfig_csharp" style="color: inherit; text-decoration: inherit;">Create<wbr>Auth<wbr>Config</a>
@@ -660,7 +882,7 @@ The CompanyDirectoryConfig resource accepts the following [input](/docs/intro/co
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-required"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-required"
             title="Required">
         <span id="createauthconfig_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#createauthconfig_go" style="color: inherit; text-decoration: inherit;">Create<wbr>Auth<wbr>Config</a>
@@ -754,7 +976,7 @@ The CompanyDirectoryConfig resource accepts the following [input](/docs/intro/co
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-required"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-required"
             title="Required">
         <span id="create_auth_config_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#create_auth_config_hcl" style="color: inherit; text-decoration: inherit;">create_<wbr>auth_<wbr>config</a>
@@ -848,7 +1070,7 @@ The CompanyDirectoryConfig resource accepts the following [input](/docs/intro/co
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-required"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-required"
             title="Required">
         <span id="createauthconfig_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#createauthconfig_java" style="color: inherit; text-decoration: inherit;">create<wbr>Auth<wbr>Config</a>
@@ -942,7 +1164,7 @@ The CompanyDirectoryConfig resource accepts the following [input](/docs/intro/co
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-required"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-required"
             title="Required">
         <span id="createauthconfig_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#createauthconfig_nodejs" style="color: inherit; text-decoration: inherit;">create<wbr>Auth<wbr>Config</a>
@@ -1036,7 +1258,7 @@ The CompanyDirectoryConfig resource accepts the following [input](/docs/intro/co
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-required"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-required"
             title="Required">
         <span id="create_auth_config_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#create_auth_config_python" style="color: inherit; text-decoration: inherit;">create_<wbr>auth_<wbr>config</a>
@@ -1130,7 +1352,7 @@ The CompanyDirectoryConfig resource accepts the following [input](/docs/intro/co
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-required"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-required"
             title="Required">
         <span id="createauthconfig_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#createauthconfig_yaml" style="color: inherit; text-decoration: inherit;">create<wbr>Auth<wbr>Config</a>
@@ -1571,7 +1793,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-optional"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_createauthconfig_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_createauthconfig_csharp" style="color: inherit; text-decoration: inherit;">Create<wbr>Auth<wbr>Config</a>
@@ -1665,7 +1887,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-optional"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_createauthconfig_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_createauthconfig_go" style="color: inherit; text-decoration: inherit;">Create<wbr>Auth<wbr>Config</a>
@@ -1759,7 +1981,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-optional"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_create_auth_config_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_create_auth_config_hcl" style="color: inherit; text-decoration: inherit;">create_<wbr>auth_<wbr>config</a>
@@ -1853,7 +2075,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-optional"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_createauthconfig_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_createauthconfig_java" style="color: inherit; text-decoration: inherit;">create<wbr>Auth<wbr>Config</a>
@@ -1947,7 +2169,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-optional"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_createauthconfig_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_createauthconfig_nodejs" style="color: inherit; text-decoration: inherit;">create<wbr>Auth<wbr>Config</a>
@@ -2041,7 +2263,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-optional"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_create_auth_config_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_create_auth_config_python" style="color: inherit; text-decoration: inherit;">create_<wbr>auth_<wbr>config</a>
@@ -2135,7 +2357,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Configuration data encrypted by SM2 then Hex encoded.</dd><dt class="property-optional"
+    <dd>Configuration data encrypted by SM2 then Hex encoded. Example value: {&quot;azureTenantId&quot;:&quot;Directory (tenant) ID, required&quot;,&quot;clientId&quot;:&quot;Application (client) ID, required&quot;,&quot;clientSecret&quot;:&quot;Client secret value, required&quot;,&quot;cloudType&quot;:&quot;Cloud version type, required; valid values are 'Global' for the international version and '21Vianet' for the China version&quot;,&quot;groupIds&quot;:&quot;Add AAD Group IDs for synchronization&quot;}.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_createauthconfig_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_createauthconfig_yaml" style="color: inherit; text-decoration: inherit;">create<wbr>Auth<wbr>Config</a>

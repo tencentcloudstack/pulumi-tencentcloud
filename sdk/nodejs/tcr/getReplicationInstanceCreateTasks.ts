@@ -7,7 +7,25 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Use this data source to query detailed information of tcr replicationInstanceCreateTasks
+ * Use this data source to query detailed information of tcr replication instance create tasks
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.tcr.getReplicationInstanceCreateTasks({
+ *     replicationRegistryId: "tcr-dg284imq-5-os5gcu",
+ *     replicationRegionId: 5,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeReplicationInstanceCreateTasks](https://www.tencentcloud.com/document/api/1051/42672)
  */
 export function getReplicationInstanceCreateTasks(args: GetReplicationInstanceCreateTasksArgs, opts?: pulumi.InvokeOptions): Promise<GetReplicationInstanceCreateTasksResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -57,7 +75,25 @@ export interface GetReplicationInstanceCreateTasksResult {
     readonly taskDetails: outputs.Tcr.GetReplicationInstanceCreateTasksTaskDetail[];
 }
 /**
- * Use this data source to query detailed information of tcr replicationInstanceCreateTasks
+ * Use this data source to query detailed information of tcr replication instance create tasks
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.tcr.getReplicationInstanceCreateTasks({
+ *     replicationRegistryId: "tcr-dg284imq-5-os5gcu",
+ *     replicationRegionId: 5,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeReplicationInstanceCreateTasks](https://www.tencentcloud.com/document/api/1051/42672)
  */
 export function getReplicationInstanceCreateTasksOutput(args: GetReplicationInstanceCreateTasksOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetReplicationInstanceCreateTasksResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

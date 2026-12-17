@@ -135,6 +135,11 @@ export type FunctionRuntimeEnvironment = import("./functionRuntimeEnvironment").
 export const FunctionRuntimeEnvironment: typeof import("./functionRuntimeEnvironment").FunctionRuntimeEnvironment = null as any;
 utilities.lazyLoad(exports, ["FunctionRuntimeEnvironment"], () => require("./functionRuntimeEnvironment"));
 
+export { GetAvailableOriginAclFamilyArgs, GetAvailableOriginAclFamilyResult, GetAvailableOriginAclFamilyOutputArgs } from "./getAvailableOriginAclFamily";
+export const getAvailableOriginAclFamily: typeof import("./getAvailableOriginAclFamily").getAvailableOriginAclFamily = null as any;
+export const getAvailableOriginAclFamilyOutput: typeof import("./getAvailableOriginAclFamily").getAvailableOriginAclFamilyOutput = null as any;
+utilities.lazyLoad(exports, ["getAvailableOriginAclFamily","getAvailableOriginAclFamilyOutput"], () => require("./getAvailableOriginAclFamily"));
+
 export { GetBillingDataArgs, GetBillingDataResult, GetBillingDataOutputArgs } from "./getBillingData";
 export const getBillingData: typeof import("./getBillingData").getBillingData = null as any;
 export const getBillingDataOutput: typeof import("./getBillingData").getBillingDataOutput = null as any;

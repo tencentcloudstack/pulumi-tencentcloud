@@ -15,6 +15,12 @@ else:
     pass
 
 __all__ = [
+    'GetCheckViewRisksAssetTypeListResult',
+    'GetCheckViewRisksCheckViewRiskListResult',
+    'GetCheckViewRisksCheckViewRiskListStandardTermResult',
+    'GetCheckViewRisksFilterResult',
+    'GetCheckViewRisksProviderListResult',
+    'GetCheckViewRisksStandardNameListResult',
     'RiskCenterAsset',
     'RiskCenterTaskAdvanceCfg',
     'RiskCenterTaskAdvanceCfgCfgRisk',
@@ -420,5 +426,345 @@ class RiskCenterTaskAdvanceCfgWeakPwdRisk(dict):
         Whether to enable, 0- No, 1- Enable.
         """
         return pulumi.get(self, "enable")
+
+
+@pulumi.output_type
+class GetCheckViewRisksAssetTypeListResult(dict):
+    def __init__(__self__, *,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str text: CVM instance type.
+        :param _builtins.str value: CVM instance name.
+        """
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        CVM instance type.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        CVM instance name.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetCheckViewRisksCheckViewRiskListResult(dict):
+    def __init__(__self__, *,
+                 asset_count: _builtins.int,
+                 asset_type: _builtins.str,
+                 asset_type_icon_url: _builtins.str,
+                 check_type: _builtins.str,
+                 classify: _builtins.str,
+                 create_time: _builtins.str,
+                 event_type: _builtins.str,
+                 provider: _builtins.str,
+                 risk_count: _builtins.int,
+                 risk_desc: _builtins.str,
+                 risk_rule_id: _builtins.str,
+                 risk_status: _builtins.int,
+                 risk_title: _builtins.str,
+                 severity: _builtins.str,
+                 standard_terms: Sequence['outputs.GetCheckViewRisksCheckViewRiskListStandardTermResult'],
+                 update_time: _builtins.str):
+        """
+        :param _builtins.int asset_count: Number of affected assets.
+        :param _builtins.str asset_type: Asset type.
+        :param _builtins.str asset_type_icon_url: Asset type icon.
+        :param _builtins.str check_type: Check type.
+        :param _builtins.str classify: Disposition classification.
+        :param _builtins.str create_time: First discovery time.
+        :param _builtins.str event_type: Event type.
+        :param _builtins.str provider: Cloud provider.
+        :param _builtins.int risk_count: Number of risks.
+        :param _builtins.str risk_desc: 1 risk item exists.
+        :param _builtins.str risk_rule_id: Check item rule ID.
+        :param _builtins.int risk_status: Risk status.
+        :param _builtins.str risk_title: Risk name.
+        :param _builtins.str severity: Risk level.
+        :param Sequence['GetCheckViewRisksCheckViewRiskListStandardTermArgs'] standard_terms: CSPM standard terms.
+        :param _builtins.str update_time: Risk update time.
+        """
+        pulumi.set(__self__, "asset_count", asset_count)
+        pulumi.set(__self__, "asset_type", asset_type)
+        pulumi.set(__self__, "asset_type_icon_url", asset_type_icon_url)
+        pulumi.set(__self__, "check_type", check_type)
+        pulumi.set(__self__, "classify", classify)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "event_type", event_type)
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "risk_count", risk_count)
+        pulumi.set(__self__, "risk_desc", risk_desc)
+        pulumi.set(__self__, "risk_rule_id", risk_rule_id)
+        pulumi.set(__self__, "risk_status", risk_status)
+        pulumi.set(__self__, "risk_title", risk_title)
+        pulumi.set(__self__, "severity", severity)
+        pulumi.set(__self__, "standard_terms", standard_terms)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="assetCount")
+    def asset_count(self) -> _builtins.int:
+        """
+        Number of affected assets.
+        """
+        return pulumi.get(self, "asset_count")
+
+    @_builtins.property
+    @pulumi.getter(name="assetType")
+    def asset_type(self) -> _builtins.str:
+        """
+        Asset type.
+        """
+        return pulumi.get(self, "asset_type")
+
+    @_builtins.property
+    @pulumi.getter(name="assetTypeIconUrl")
+    def asset_type_icon_url(self) -> _builtins.str:
+        """
+        Asset type icon.
+        """
+        return pulumi.get(self, "asset_type_icon_url")
+
+    @_builtins.property
+    @pulumi.getter(name="checkType")
+    def check_type(self) -> _builtins.str:
+        """
+        Check type.
+        """
+        return pulumi.get(self, "check_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def classify(self) -> _builtins.str:
+        """
+        Disposition classification.
+        """
+        return pulumi.get(self, "classify")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        First discovery time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="eventType")
+    def event_type(self) -> _builtins.str:
+        """
+        Event type.
+        """
+        return pulumi.get(self, "event_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        """
+        Cloud provider.
+        """
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter(name="riskCount")
+    def risk_count(self) -> _builtins.int:
+        """
+        Number of risks.
+        """
+        return pulumi.get(self, "risk_count")
+
+    @_builtins.property
+    @pulumi.getter(name="riskDesc")
+    def risk_desc(self) -> _builtins.str:
+        """
+        1 risk item exists.
+        """
+        return pulumi.get(self, "risk_desc")
+
+    @_builtins.property
+    @pulumi.getter(name="riskRuleId")
+    def risk_rule_id(self) -> _builtins.str:
+        """
+        Check item rule ID.
+        """
+        return pulumi.get(self, "risk_rule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="riskStatus")
+    def risk_status(self) -> _builtins.int:
+        """
+        Risk status.
+        """
+        return pulumi.get(self, "risk_status")
+
+    @_builtins.property
+    @pulumi.getter(name="riskTitle")
+    def risk_title(self) -> _builtins.str:
+        """
+        Risk name.
+        """
+        return pulumi.get(self, "risk_title")
+
+    @_builtins.property
+    @pulumi.getter
+    def severity(self) -> _builtins.str:
+        """
+        Risk level.
+        """
+        return pulumi.get(self, "severity")
+
+    @_builtins.property
+    @pulumi.getter(name="standardTerms")
+    def standard_terms(self) -> Sequence['outputs.GetCheckViewRisksCheckViewRiskListStandardTermResult']:
+        """
+        CSPM standard terms.
+        """
+        return pulumi.get(self, "standard_terms")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        Risk update time.
+        """
+        return pulumi.get(self, "update_time")
+
+
+@pulumi.output_type
+class GetCheckViewRisksCheckViewRiskListStandardTermResult(dict):
+    def __init__(__self__, *,
+                 tag: _builtins.str,
+                 terms: Sequence[_builtins.str]):
+        """
+        :param _builtins.str tag: Tag.
+        :param Sequence[_builtins.str] terms: Terms.
+        """
+        pulumi.set(__self__, "tag", tag)
+        pulumi.set(__self__, "terms", terms)
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> _builtins.str:
+        """
+        Tag.
+        """
+        return pulumi.get(self, "tag")
+
+    @_builtins.property
+    @pulumi.getter
+    def terms(self) -> Sequence[_builtins.str]:
+        """
+        Terms.
+        """
+        return pulumi.get(self, "terms")
+
+
+@pulumi.output_type
+class GetCheckViewRisksFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 exact_match: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+        :param Sequence[_builtins.str] values: List of filter values.
+        :param _builtins.str exact_match: Whether to match exactly: 1 means exact match; fuzzy match by default.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if exact_match is not None:
+            pulumi.set(__self__, "exact_match", exact_match)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        List of filter values.
+        """
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter(name="exactMatch")
+    def exact_match(self) -> Optional[_builtins.str]:
+        """
+        Whether to match exactly: 1 means exact match; fuzzy match by default.
+        """
+        return pulumi.get(self, "exact_match")
+
+
+@pulumi.output_type
+class GetCheckViewRisksProviderListResult(dict):
+    def __init__(__self__, *,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str text: CVM instance type.
+        :param _builtins.str value: CVM instance name.
+        """
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        CVM instance type.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        CVM instance name.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetCheckViewRisksStandardNameListResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.int,
+                 name: _builtins.str):
+        """
+        :param _builtins.int id: ID of the data source, a random token.
+        :param _builtins.str name: Standard name.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.int:
+        """
+        ID of the data source, a random token.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Standard name.
+        """
+        return pulumi.get(self, "name")
 
 

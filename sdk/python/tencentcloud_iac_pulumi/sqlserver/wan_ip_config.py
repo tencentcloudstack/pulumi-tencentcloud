@@ -194,6 +194,68 @@ class WanIpConfig(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Open wan ip for SQL instance
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.WanIpConfig("example",
+            instance_id="mssql-gy1lc54f",
+            enable_wan_ip=True)
+        ```
+
+        ### Close wan ip for SQL instance
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.WanIpConfig("example",
+            instance_id="mssql-gy1lc54f",
+            enable_wan_ip=False)
+        ```
+
+        ### Open wan ip for SQL read only group
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.WanIpConfig("example",
+            instance_id="mssql-gy1lc54f",
+            ro_group_id="mssqlrg-hyxotm31",
+            enable_wan_ip=True)
+        ```
+
+        ### Close wan ip for SQL read only group
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.WanIpConfig("example",
+            instance_id="mssql-gy1lc54f",
+            ro_group_id="mssqlrg-hyxotm31",
+            enable_wan_ip=False)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+          - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+          - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
+        * Read:
+          - [DescribeDBInstances](https://www.tencentcloud.com/document/api/238/32115)
+          - [DescribeReadOnlyGroupList](https://www.tencentcloud.com/document/api/238/72738)
+        * Update:
+          - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+          - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+          - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -211,6 +273,68 @@ class WanIpConfig(pulumi.CustomResource):
         Provides a resource to create a sqlserver wan ip config
 
         ## Example Usage
+
+        ### Open wan ip for SQL instance
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.WanIpConfig("example",
+            instance_id="mssql-gy1lc54f",
+            enable_wan_ip=True)
+        ```
+
+        ### Close wan ip for SQL instance
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.WanIpConfig("example",
+            instance_id="mssql-gy1lc54f",
+            enable_wan_ip=False)
+        ```
+
+        ### Open wan ip for SQL read only group
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.WanIpConfig("example",
+            instance_id="mssql-gy1lc54f",
+            ro_group_id="mssqlrg-hyxotm31",
+            enable_wan_ip=True)
+        ```
+
+        ### Close wan ip for SQL read only group
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.sqlserver.WanIpConfig("example",
+            instance_id="mssql-gy1lc54f",
+            ro_group_id="mssqlrg-hyxotm31",
+            enable_wan_ip=False)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+          - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+          - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
+        * Read:
+          - [DescribeDBInstances](https://www.tencentcloud.com/document/api/238/32115)
+          - [DescribeReadOnlyGroupList](https://www.tencentcloud.com/document/api/238/72738)
+        * Update:
+          - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+          - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+          - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
 
 
         :param str resource_name: The name of the resource.

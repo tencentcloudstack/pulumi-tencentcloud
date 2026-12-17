@@ -403,7 +403,51 @@ class ImportImage(pulumi.CustomResource):
                  tag_specifications: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ImportImageTagSpecificationArgs', 'ImportImageTagSpecificationArgsDict']]]]] = None,
                  __props__=None):
         """
-        Create a ImportImage resource with the given unique name, props, and options.
+        Provides a resource to create a cvm import_image
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        import_image = tencentcloud.cvm.ImportImage("import_image",
+            architecture="x86_64",
+            os_type="CentOS",
+            os_version="7",
+            image_url="",
+            image_name="sample",
+            image_description="sampleimage",
+            dry_run=False,
+            force=False,
+            tag_specifications=[{
+                "resource_type": "image",
+                "tags": [{
+                    "key": "tagKey",
+                    "value": "tagValue",
+                }],
+            }],
+            license_type="TencentCloud",
+            boot_mode="Legacy BIOS",
+            tags={
+                "createdBy": "terraform",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ImportImage](https://www.tencentcloud.com/document/api/213/33270)
+
+        ## Import
+
+        cvm import_image can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Cvm/importImage:ImportImage import_image import_image_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -426,7 +470,51 @@ class ImportImage(pulumi.CustomResource):
                  args: ImportImageArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ImportImage resource with the given unique name, props, and options.
+        Provides a resource to create a cvm import_image
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        import_image = tencentcloud.cvm.ImportImage("import_image",
+            architecture="x86_64",
+            os_type="CentOS",
+            os_version="7",
+            image_url="",
+            image_name="sample",
+            image_description="sampleimage",
+            dry_run=False,
+            force=False,
+            tag_specifications=[{
+                "resource_type": "image",
+                "tags": [{
+                    "key": "tagKey",
+                    "value": "tagValue",
+                }],
+            }],
+            license_type="TencentCloud",
+            boot_mode="Legacy BIOS",
+            tags={
+                "createdBy": "terraform",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ImportImage](https://www.tencentcloud.com/document/api/213/33270)
+
+        ## Import
+
+        cvm import_image can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Cvm/importImage:ImportImage import_image import_image_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ImportImageArgs args: The arguments to use to populate this resource's properties.

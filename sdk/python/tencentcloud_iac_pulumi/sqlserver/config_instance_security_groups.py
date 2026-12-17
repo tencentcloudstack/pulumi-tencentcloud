@@ -107,7 +107,70 @@ class ConfigInstanceSecurityGroups(pulumi.CustomResource):
                  security_group_id_sets: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Create a ConfigInstanceSecurityGroups resource with the given unique name, props, and options.
+        Provides a resource to create a sqlserver config_instance_security_groups
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="sqlserver")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[4].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        security_group = tencentcloud.security.Group("security_group",
+            name="sg-example",
+            description="desc.")
+        example = tencentcloud.sqlserver.BasicInstance("example",
+            name="tf-example",
+            availability_zone=zones.zones[4].name,
+            charge_type="POSTPAID_BY_HOUR",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            project_id=0,
+            memory=4,
+            storage=100,
+            cpu=2,
+            machine_type="CLOUD_PREMIUM",
+            maintenance_week_sets=[
+                1,
+                2,
+                3,
+            ],
+            maintenance_start_time="09:00",
+            maintenance_time_span=3,
+            tags={
+                "test": "test",
+            })
+        example_config_instance_security_groups = tencentcloud.sqlserver.ConfigInstanceSecurityGroups("example",
+            instance_id=example.id,
+            security_group_id_sets=[security_group.id])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/document/api/238/72727)
+        * Read: [DescribeDBSecurityGroups](https://www.tencentcloud.com/document/api/238/72730)
+        * Update: [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/document/api/238/72727)
+
+        ## Import
+
+        sqlserver config_instance_security_groups can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Sqlserver/configInstanceSecurityGroups:ConfigInstanceSecurityGroups example mssql-i9ma6oy7
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -121,7 +184,70 @@ class ConfigInstanceSecurityGroups(pulumi.CustomResource):
                  args: ConfigInstanceSecurityGroupsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ConfigInstanceSecurityGroups resource with the given unique name, props, and options.
+        Provides a resource to create a sqlserver config_instance_security_groups
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="sqlserver")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[4].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        security_group = tencentcloud.security.Group("security_group",
+            name="sg-example",
+            description="desc.")
+        example = tencentcloud.sqlserver.BasicInstance("example",
+            name="tf-example",
+            availability_zone=zones.zones[4].name,
+            charge_type="POSTPAID_BY_HOUR",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            project_id=0,
+            memory=4,
+            storage=100,
+            cpu=2,
+            machine_type="CLOUD_PREMIUM",
+            maintenance_week_sets=[
+                1,
+                2,
+                3,
+            ],
+            maintenance_start_time="09:00",
+            maintenance_time_span=3,
+            tags={
+                "test": "test",
+            })
+        example_config_instance_security_groups = tencentcloud.sqlserver.ConfigInstanceSecurityGroups("example",
+            instance_id=example.id,
+            security_group_id_sets=[security_group.id])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/document/api/238/72727)
+        * Read: [DescribeDBSecurityGroups](https://www.tencentcloud.com/document/api/238/72730)
+        * Update: [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/document/api/238/72727)
+
+        ## Import
+
+        sqlserver config_instance_security_groups can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Sqlserver/configInstanceSecurityGroups:ConfigInstanceSecurityGroups example mssql-i9ma6oy7
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ConfigInstanceSecurityGroupsArgs args: The arguments to use to populate this resource's properties.

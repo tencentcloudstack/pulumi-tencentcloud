@@ -3,6 +3,7 @@
 
 import builtins as _builtins
 import sys
+from collections.abc import Sequence
 from typing import Optional
 
 import pulumi
@@ -14,13 +15,149 @@ else:
     from typing_extensions import NotRequired, TypedDict
 
 __all__ = [
+    'CloneInstanceResourceTagArgs',
+    'CloneInstanceResourceTagArgsDict',
+    'CloneInstanceTimeoutsArgs',
+    'CloneInstanceTimeoutsArgsDict',
     'DbInstanceAutoScaleConfigArgs',
     'DbInstanceAutoScaleConfigArgsDict',
     'DbInstanceInitParamArgs',
     'DbInstanceInitParamArgsDict',
     'DbInstanceResourceTagArgs',
     'DbInstanceResourceTagArgsDict',
+    'DbsBackupPolicyConfigBackupPolicyArgs',
+    'DbsBackupPolicyConfigBackupPolicyArgsDict',
+    'DbsBackupTimeoutsArgs',
+    'DbsBackupTimeoutsArgsDict',
+    'StandbyDbInstanceResourceTagArgs',
+    'StandbyDbInstanceResourceTagArgsDict',
+    'StandbyDbInstanceTimeoutsArgs',
+    'StandbyDbInstanceTimeoutsArgsDict',
+    'UserPrivilegeConfigDatabasePrivilegeArgs',
+    'UserPrivilegeConfigDatabasePrivilegeArgsDict',
+    'UserPrivilegeConfigTablePrivilegeArgs',
+    'UserPrivilegeConfigTablePrivilegeArgsDict',
+    'UserTimeoutsArgs',
+    'UserTimeoutsArgsDict',
 ]
+
+class CloneInstanceResourceTagArgsDict(TypedDict):
+    tag_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag key.
+    """
+    tag_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag value.
+    """
+
+@pulumi.input_type
+class CloneInstanceResourceTagArgs:
+    def __init__(__self__, *,
+                 tag_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 tag_value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] tag_key: Tag key.
+        :param pulumi.Input[_builtins.str] tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @tag_key.setter
+    def tag_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tag_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+    @tag_value.setter
+    def tag_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tag_value", value)
+
+
+class CloneInstanceTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+    """
+
+@pulumi.input_type
+class CloneInstanceTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+        :param pulumi.Input[_builtins.str] delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+        :param pulumi.Input[_builtins.str] update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
 
 class DbInstanceAutoScaleConfigArgsDict(TypedDict):
     range_max: pulumi.Input[_builtins.float]
@@ -162,5 +299,523 @@ class DbInstanceResourceTagArgs:
     @tag_value.setter
     def tag_value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "tag_value", value)
+
+
+class DbsBackupPolicyConfigBackupPolicyArgsDict(TypedDict):
+    backup_end_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Backup end time.
+    """
+    backup_method: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+    """
+    backup_start_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Backup start time.
+    """
+    enable_full: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Whether to enable full backup.
+    """
+    enable_log: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Whether to enable log backup.
+    """
+    full_retention_period: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Full backup retention period. Currently can only be set to 7 days.
+    """
+    log_retention_period: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Log retention days. Currently can only be set to 7 days.
+    """
+    period_time: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Days of the week to perform backup.
+    """
+    storage_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Storage type. Valid values: `COS`, `SNAPSHOT`.
+    """
+
+@pulumi.input_type
+class DbsBackupPolicyConfigBackupPolicyArgs:
+    def __init__(__self__, *,
+                 backup_end_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 backup_method: pulumi.Input[Optional[_builtins.str]] = None,
+                 backup_start_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable_full: pulumi.Input[Optional[_builtins.int]] = None,
+                 enable_log: pulumi.Input[Optional[_builtins.int]] = None,
+                 full_retention_period: pulumi.Input[Optional[_builtins.int]] = None,
+                 log_retention_period: pulumi.Input[Optional[_builtins.int]] = None,
+                 period_time: pulumi.Input[Optional[_builtins.str]] = None,
+                 storage_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] backup_end_time: Backup end time.
+        :param pulumi.Input[_builtins.str] backup_method: Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+        :param pulumi.Input[_builtins.str] backup_start_time: Backup start time.
+        :param pulumi.Input[_builtins.int] enable_full: Whether to enable full backup.
+        :param pulumi.Input[_builtins.int] enable_log: Whether to enable log backup.
+        :param pulumi.Input[_builtins.int] full_retention_period: Full backup retention period. Currently can only be set to 7 days.
+        :param pulumi.Input[_builtins.int] log_retention_period: Log retention days. Currently can only be set to 7 days.
+        :param pulumi.Input[_builtins.str] period_time: Days of the week to perform backup.
+        :param pulumi.Input[_builtins.str] storage_type: Storage type. Valid values: `COS`, `SNAPSHOT`.
+        """
+        if backup_end_time is not None:
+            pulumi.set(__self__, "backup_end_time", backup_end_time)
+        if backup_method is not None:
+            pulumi.set(__self__, "backup_method", backup_method)
+        if backup_start_time is not None:
+            pulumi.set(__self__, "backup_start_time", backup_start_time)
+        if enable_full is not None:
+            pulumi.set(__self__, "enable_full", enable_full)
+        if enable_log is not None:
+            pulumi.set(__self__, "enable_log", enable_log)
+        if full_retention_period is not None:
+            pulumi.set(__self__, "full_retention_period", full_retention_period)
+        if log_retention_period is not None:
+            pulumi.set(__self__, "log_retention_period", log_retention_period)
+        if period_time is not None:
+            pulumi.set(__self__, "period_time", period_time)
+        if storage_type is not None:
+            pulumi.set(__self__, "storage_type", storage_type)
+
+    @_builtins.property
+    @pulumi.getter(name="backupEndTime")
+    def backup_end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Backup end time.
+        """
+        return pulumi.get(self, "backup_end_time")
+
+    @backup_end_time.setter
+    def backup_end_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_end_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupMethod")
+    def backup_method(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+        """
+        return pulumi.get(self, "backup_method")
+
+    @backup_method.setter
+    def backup_method(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_method", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupStartTime")
+    def backup_start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Backup start time.
+        """
+        return pulumi.get(self, "backup_start_time")
+
+    @backup_start_time.setter
+    def backup_start_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_start_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableFull")
+    def enable_full(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Whether to enable full backup.
+        """
+        return pulumi.get(self, "enable_full")
+
+    @enable_full.setter
+    def enable_full(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "enable_full", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableLog")
+    def enable_log(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Whether to enable log backup.
+        """
+        return pulumi.get(self, "enable_log")
+
+    @enable_log.setter
+    def enable_log(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "enable_log", value)
+
+    @_builtins.property
+    @pulumi.getter(name="fullRetentionPeriod")
+    def full_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Full backup retention period. Currently can only be set to 7 days.
+        """
+        return pulumi.get(self, "full_retention_period")
+
+    @full_retention_period.setter
+    def full_retention_period(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "full_retention_period", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logRetentionPeriod")
+    def log_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Log retention days. Currently can only be set to 7 days.
+        """
+        return pulumi.get(self, "log_retention_period")
+
+    @log_retention_period.setter
+    def log_retention_period(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "log_retention_period", value)
+
+    @_builtins.property
+    @pulumi.getter(name="periodTime")
+    def period_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Days of the week to perform backup.
+        """
+        return pulumi.get(self, "period_time")
+
+    @period_time.setter
+    def period_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "period_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Storage type. Valid values: `COS`, `SNAPSHOT`.
+        """
+        return pulumi.get(self, "storage_type")
+
+    @storage_type.setter
+    def storage_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "storage_type", value)
+
+
+class DbsBackupTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+    """
+
+@pulumi.input_type
+class DbsBackupTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+
+class StandbyDbInstanceResourceTagArgsDict(TypedDict):
+    tag_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag key.
+    """
+    tag_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag value.
+    """
+
+@pulumi.input_type
+class StandbyDbInstanceResourceTagArgs:
+    def __init__(__self__, *,
+                 tag_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 tag_value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] tag_key: Tag key.
+        :param pulumi.Input[_builtins.str] tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @tag_key.setter
+    def tag_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tag_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+    @tag_value.setter
+    def tag_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tag_value", value)
+
+
+class StandbyDbInstanceTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+    """
+
+@pulumi.input_type
+class StandbyDbInstanceTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        :param pulumi.Input[_builtins.str] delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        :param pulumi.Input[_builtins.str] update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class UserPrivilegeConfigDatabasePrivilegeArgsDict(TypedDict):
+    database: pulumi.Input[_builtins.str]
+    """
+    Database name.
+    """
+    privileges: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Privilege list.
+    """
+
+@pulumi.input_type
+class UserPrivilegeConfigDatabasePrivilegeArgs:
+    def __init__(__self__, *,
+                 database: pulumi.Input[_builtins.str],
+                 privileges: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[_builtins.str] database: Database name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] privileges: Privilege list.
+        """
+        pulumi.set(__self__, "database", database)
+        pulumi.set(__self__, "privileges", privileges)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[_builtins.str]:
+        """
+        Database name.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def privileges(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Privilege list.
+        """
+        return pulumi.get(self, "privileges")
+
+    @privileges.setter
+    def privileges(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "privileges", value)
+
+
+class UserPrivilegeConfigTablePrivilegeArgsDict(TypedDict):
+    database: pulumi.Input[_builtins.str]
+    """
+    Database name.
+    """
+    privileges: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Privilege list.
+    """
+    table: pulumi.Input[_builtins.str]
+    """
+    Table name.
+    """
+
+@pulumi.input_type
+class UserPrivilegeConfigTablePrivilegeArgs:
+    def __init__(__self__, *,
+                 database: pulumi.Input[_builtins.str],
+                 privileges: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 table: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] database: Database name.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] privileges: Privilege list.
+        :param pulumi.Input[_builtins.str] table: Table name.
+        """
+        pulumi.set(__self__, "database", database)
+        pulumi.set(__self__, "privileges", privileges)
+        pulumi.set(__self__, "table", table)
+
+    @_builtins.property
+    @pulumi.getter
+    def database(self) -> pulumi.Input[_builtins.str]:
+        """
+        Database name.
+        """
+        return pulumi.get(self, "database")
+
+    @database.setter
+    def database(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "database", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def privileges(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Privilege list.
+        """
+        return pulumi.get(self, "privileges")
+
+    @privileges.setter
+    def privileges(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "privileges", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def table(self) -> pulumi.Input[_builtins.str]:
+        """
+        Table name.
+        """
+        return pulumi.get(self, "table")
+
+    @table.setter
+    def table(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "table", value)
+
+
+class UserTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+    """
+
+@pulumi.input_type
+class UserTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+        :param pulumi.Input[_builtins.str] delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+        :param pulumi.Input[_builtins.str] update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
 
 

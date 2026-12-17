@@ -18,6 +18,37 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Bh
     /// &gt; **NOTE — Read is a no-op:** The BH service does not currently provide a query API for the kubeconfig binding. Read does not call any SDK; state is authoritative. External drift (e.g. credential rotation in the web console) is invisible to Terraform — re-apply will overwrite the backend with the HCL value.
     /// 
     /// &gt; **NOTE — Delete is a no-op:** The BH service does not provide an unbind API. `terraform destroy` removes the resource from local state but does NOT remove the kubeconfig binding on the backend. Manage with care.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Std = Pulumi.Std;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Bh.BindDeviceAccountKubeconfig("example", new()
+    ///     {
+    ///         AccountId = 12345,
+    ///         Kubeconfig = Std.File.Invoke(new()
+    ///         {
+    ///             Input = "kubeconfig.yaml",
+    ///         }).Apply(invoke =&gt; invoke.Result),
+    ///         ManageDimension = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&amp;type=document&amp;lang=en)
+    /// * Update: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&amp;type=document&amp;lang=en)
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Bh/bindDeviceAccountKubeconfig:BindDeviceAccountKubeconfig")]
     public partial class BindDeviceAccountKubeconfig : global::Pulumi.CustomResource

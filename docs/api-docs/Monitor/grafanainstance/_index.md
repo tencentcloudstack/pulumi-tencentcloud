@@ -40,15 +40,15 @@ const subnet = new tencentcloud.subnet.Instance("subnet", {
     name: "tf_monitor_subnet",
     cidrBlock: "10.0.1.0/24",
 });
-const foo = new tencentcloud.monitor.GrafanaInstance("foo", {
-    instanceName: "test-grafana",
+const example = new tencentcloud.monitor.GrafanaInstance("example", {
+    instanceName: "tf-example",
     vpcId: vpc.id,
     subnetIds: [subnet.id],
     grafanaInitPassword: "1234567890",
     enableInternet: false,
     isDestroy: true,
     tags: {
-        createdBy: "test",
+        createdBy: "Terraform",
     },
 });
 ```
@@ -73,15 +73,15 @@ subnet = tencentcloud.subnet.Instance("subnet",
     availability_zone=availability_zone,
     name="tf_monitor_subnet",
     cidr_block="10.0.1.0/24")
-foo = tencentcloud.monitor.GrafanaInstance("foo",
-    instance_name="test-grafana",
+example = tencentcloud.monitor.GrafanaInstance("example",
+    instance_name="tf-example",
     vpc_id=vpc.id,
     subnet_ids=[subnet.id],
     grafana_init_password="1234567890",
     enable_internet=False,
     is_destroy=True,
     tags={
-        "createdBy": "test",
+        "createdBy": "Terraform",
     })
 ```
 </pulumi-choosable>
@@ -123,8 +123,8 @@ func main() {
 		if err != nil {
 			return err
 		}
-		_, err = monitor.NewGrafanaInstance(ctx, "foo", &monitor.GrafanaInstanceArgs{
-			InstanceName: pulumi.String("test-grafana"),
+		_, err = monitor.NewGrafanaInstance(ctx, "example", &monitor.GrafanaInstanceArgs{
+			InstanceName: pulumi.String("tf-example"),
 			VpcId:        vpc2.ID().ToIDOutput().ToStringOutput(),
 			SubnetIds: pulumi.StringArray{
 				subnet2.ID().ToIDOutput().ToStringOutput(),
@@ -133,7 +133,7 @@ func main() {
 			EnableInternet:      pulumi.Bool(false),
 			IsDestroy:           pulumi.Bool(true),
 			Tags: pulumi.StringMap{
-				"createdBy": pulumi.String("test"),
+				"createdBy": pulumi.String("Terraform"),
 			},
 		})
 		if err != nil {
@@ -172,9 +172,9 @@ return await Deployment.RunAsync(() =>
         CidrBlock = "10.0.1.0/24",
     });
 
-    var foo = new Tencentcloud.Monitor.GrafanaInstance("foo", new()
+    var example = new Tencentcloud.Monitor.GrafanaInstance("example", new()
     {
-        InstanceName = "test-grafana",
+        InstanceName = "tf-example",
         VpcId = vpc.Id,
         SubnetIds = new[]
         {
@@ -185,7 +185,7 @@ return await Deployment.RunAsync(() =>
         IsDestroy = true,
         Tags = 
         {
-            { "createdBy", "test" },
+            { "createdBy", "Terraform" },
         },
     });
 
@@ -231,14 +231,14 @@ public class App {
             .cidrBlock("10.0.1.0/24")
             .build());
 
-        var foo = new GrafanaInstance("foo", GrafanaInstanceArgs.builder()
-            .instanceName("test-grafana")
+        var example = new GrafanaInstance("example", GrafanaInstanceArgs.builder()
+            .instanceName("tf-example")
             .vpcId(vpc.id())
             .subnetIds(subnet.id())
             .grafanaInitPassword("1234567890")
             .enableInternet(false)
             .isDestroy(true)
-            .tags(Map.of("createdBy", "test"))
+            .tags(Map.of("createdBy", "Terraform"))
             .build());
 
     }
@@ -267,10 +267,10 @@ resources:
       availabilityZone: ${availabilityZone}
       name: tf_monitor_subnet
       cidrBlock: 10.0.1.0/24
-  foo:
+  example:
     type: tencentcloud:Monitor:GrafanaInstance
     properties:
-      instanceName: test-grafana
+      instanceName: tf-example
       vpcId: ${vpc.id}
       subnetIds:
         - ${subnet.id}
@@ -278,7 +278,7 @@ resources:
       enableInternet: false
       isDestroy: true
       tags:
-        createdBy: test
+        createdBy: Terraform
 ```
 </pulumi-choosable>
 </div>
@@ -304,15 +304,15 @@ resource "tencentcloud_subnet_instance" "subnet" {
   name              = "tf_monitor_subnet"
   cidr_block        = "10.0.1.0/24"
 }
-resource "tencentcloud_monitor_grafanainstance" "foo" {
-  instance_name         = "test-grafana"
+resource "tencentcloud_monitor_grafanainstance" "example" {
+  instance_name         = "tf-example"
   vpc_id                = tencentcloud_vpc_instance.vpc.id
   subnet_ids            = [tencentcloud_subnet_instance.subnet.id]
   grafana_init_password = "1234567890"
   enable_internet       = false
   is_destroy            = true
   tags = {
-    "createdBy" = "test"
+    "createdBy" = "Terraform"
   }
 }
 variable "availabilityZone" {
@@ -373,6 +373,7 @@ Resources are created with functions called constructors. To learn more about de
                     <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
                     <span class="nx">instance_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                     <span class="nx">auto_voucher</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
+                    <span class="nx">docker_image</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                     <span class="nx">enable_internet</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
                     <span class="nx">grafana_init_password</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                     <span class="nx">is_destroy</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
@@ -598,6 +599,14 @@ The GrafanaInstance resource accepts the following [input](/docs/intro/concepts/
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
             title="Optional">
+        <span id="dockerimage_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dockerimage_csharp" style="color: inherit; text-decoration: inherit;">Docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enableinternet_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enableinternet_csharp" style="color: inherit; text-decoration: inherit;">Enable<wbr>Internet</a>
 </span>
@@ -675,6 +684,14 @@ The GrafanaInstance resource accepts the following [input](/docs/intro/concepts/
         <span class="property-type">bool</span>
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="dockerimage_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dockerimage_go" style="color: inherit; text-decoration: inherit;">Docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
             title="Optional">
         <span id="enableinternet_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enableinternet_go" style="color: inherit; text-decoration: inherit;">Enable<wbr>Internet</a>
@@ -754,6 +771,14 @@ The GrafanaInstance resource accepts the following [input](/docs/intro/concepts/
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
             title="Optional">
+        <span id="docker_image_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#docker_image_hcl" style="color: inherit; text-decoration: inherit;">docker_<wbr>image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enable_internet_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enable_internet_hcl" style="color: inherit; text-decoration: inherit;">enable_<wbr>internet</a>
 </span>
@@ -831,6 +856,14 @@ The GrafanaInstance resource accepts the following [input](/docs/intro/concepts/
         <span class="property-type">Boolean</span>
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="dockerimage_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dockerimage_java" style="color: inherit; text-decoration: inherit;">docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
             title="Optional">
         <span id="enableinternet_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enableinternet_java" style="color: inherit; text-decoration: inherit;">enable<wbr>Internet</a>
@@ -910,6 +943,14 @@ The GrafanaInstance resource accepts the following [input](/docs/intro/concepts/
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
             title="Optional">
+        <span id="dockerimage_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dockerimage_nodejs" style="color: inherit; text-decoration: inherit;">docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enableinternet_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enableinternet_nodejs" style="color: inherit; text-decoration: inherit;">enable<wbr>Internet</a>
 </span>
@@ -988,6 +1029,14 @@ The GrafanaInstance resource accepts the following [input](/docs/intro/concepts/
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
             title="Optional">
+        <span id="docker_image_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#docker_image_python" style="color: inherit; text-decoration: inherit;">docker_<wbr>image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enable_internet_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enable_internet_python" style="color: inherit; text-decoration: inherit;">enable_<wbr>internet</a>
 </span>
@@ -1065,6 +1114,14 @@ The GrafanaInstance resource accepts the following [input](/docs/intro/concepts/
         <span class="property-type">Boolean</span>
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="dockerimage_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dockerimage_yaml" style="color: inherit; text-decoration: inherit;">docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
             title="Optional">
         <span id="enableinternet_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enableinternet_yaml" style="color: inherit; text-decoration: inherit;">enable<wbr>Internet</a>
@@ -1531,6 +1588,7 @@ Get an existing GrafanaInstance resource's state with the given name, ID, and op
         <span class="nx">id</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
         <span class="nx">auto_voucher</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
+        <span class="nx">docker_image</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">enable_internet</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
         <span class="nx">grafana_init_password</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">instance_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
@@ -1766,6 +1824,14 @@ The following state arguments are supported:
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dockerimage_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dockerimage_csharp" style="color: inherit; text-decoration: inherit;">Docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enableinternet_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enableinternet_csharp" style="color: inherit; text-decoration: inherit;">Enable<wbr>Internet</a>
 </span>
@@ -1883,6 +1949,14 @@ The following state arguments are supported:
         <span class="property-type">bool</span>
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_dockerimage_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dockerimage_go" style="color: inherit; text-decoration: inherit;">Docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_enableinternet_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enableinternet_go" style="color: inherit; text-decoration: inherit;">Enable<wbr>Internet</a>
@@ -2002,6 +2076,14 @@ The following state arguments are supported:
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_docker_image_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_docker_image_hcl" style="color: inherit; text-decoration: inherit;">docker_<wbr>image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enable_internet_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enable_internet_hcl" style="color: inherit; text-decoration: inherit;">enable_<wbr>internet</a>
 </span>
@@ -2119,6 +2201,14 @@ The following state arguments are supported:
         <span class="property-type">Boolean</span>
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_dockerimage_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dockerimage_java" style="color: inherit; text-decoration: inherit;">docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_enableinternet_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enableinternet_java" style="color: inherit; text-decoration: inherit;">enable<wbr>Internet</a>
@@ -2238,6 +2328,14 @@ The following state arguments are supported:
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dockerimage_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dockerimage_nodejs" style="color: inherit; text-decoration: inherit;">docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enableinternet_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enableinternet_nodejs" style="color: inherit; text-decoration: inherit;">enable<wbr>Internet</a>
 </span>
@@ -2355,6 +2453,14 @@ The following state arguments are supported:
         <span class="property-type">bool</span>
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_docker_image_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_docker_image_python" style="color: inherit; text-decoration: inherit;">docker_<wbr>image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_enable_internet_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enable_internet_python" style="color: inherit; text-decoration: inherit;">enable_<wbr>internet</a>
@@ -2474,6 +2580,14 @@ The following state arguments are supported:
     </dt>
     <dd>Whether to automatically use vouchers.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dockerimage_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dockerimage_yaml" style="color: inherit; text-decoration: inherit;">docker<wbr>Image</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom docker image of the Grafana instance. The value should be obtained from the <code>Version</code> field in the response of the <code>monitor:DescribeGrafanaVersions</code> API.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enableinternet_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enableinternet_yaml" style="color: inherit; text-decoration: inherit;">enable<wbr>Internet</a>
 </span>
@@ -2592,8 +2706,9 @@ The following state arguments are supported:
 
 
 monitor grafanaInstance can be imported using the id, e.g.
+
 ```sh
-$ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance foo grafanaInstance_id
+$ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance example grafana-ab6g4fgh
 ```
 
 

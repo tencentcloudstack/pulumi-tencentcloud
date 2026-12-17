@@ -13,6 +13,287 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type CloneInstanceResourceTag struct {
+	// Tag key.
+	TagKey *string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue *string `pulumi:"tagValue"`
+}
+
+// CloneInstanceResourceTagInput is an input type that accepts CloneInstanceResourceTagArgs and CloneInstanceResourceTagOutput values.
+// You can construct a concrete instance of `CloneInstanceResourceTagInput` via:
+//
+//	CloneInstanceResourceTagArgs{...}
+type CloneInstanceResourceTagInput interface {
+	pulumi.Input
+
+	ToCloneInstanceResourceTagOutput() CloneInstanceResourceTagOutput
+	ToCloneInstanceResourceTagOutputWithContext(context.Context) CloneInstanceResourceTagOutput
+}
+
+type CloneInstanceResourceTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringPtrInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringPtrInput `pulumi:"tagValue"`
+}
+
+func (CloneInstanceResourceTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloneInstanceResourceTag)(nil)).Elem()
+}
+
+func (i CloneInstanceResourceTagArgs) ToCloneInstanceResourceTagOutput() CloneInstanceResourceTagOutput {
+	return i.ToCloneInstanceResourceTagOutputWithContext(context.Background())
+}
+
+func (i CloneInstanceResourceTagArgs) ToCloneInstanceResourceTagOutputWithContext(ctx context.Context) CloneInstanceResourceTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloneInstanceResourceTagOutput)
+}
+
+// CloneInstanceResourceTagArrayInput is an input type that accepts CloneInstanceResourceTagArray and CloneInstanceResourceTagArrayOutput values.
+// You can construct a concrete instance of `CloneInstanceResourceTagArrayInput` via:
+//
+//	CloneInstanceResourceTagArray{ CloneInstanceResourceTagArgs{...} }
+type CloneInstanceResourceTagArrayInput interface {
+	pulumi.Input
+
+	ToCloneInstanceResourceTagArrayOutput() CloneInstanceResourceTagArrayOutput
+	ToCloneInstanceResourceTagArrayOutputWithContext(context.Context) CloneInstanceResourceTagArrayOutput
+}
+
+type CloneInstanceResourceTagArray []CloneInstanceResourceTagInput
+
+func (CloneInstanceResourceTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CloneInstanceResourceTag)(nil)).Elem()
+}
+
+func (i CloneInstanceResourceTagArray) ToCloneInstanceResourceTagArrayOutput() CloneInstanceResourceTagArrayOutput {
+	return i.ToCloneInstanceResourceTagArrayOutputWithContext(context.Background())
+}
+
+func (i CloneInstanceResourceTagArray) ToCloneInstanceResourceTagArrayOutputWithContext(ctx context.Context) CloneInstanceResourceTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloneInstanceResourceTagArrayOutput)
+}
+
+type CloneInstanceResourceTagOutput struct{ *pulumi.OutputState }
+
+func (CloneInstanceResourceTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloneInstanceResourceTag)(nil)).Elem()
+}
+
+func (o CloneInstanceResourceTagOutput) ToCloneInstanceResourceTagOutput() CloneInstanceResourceTagOutput {
+	return o
+}
+
+func (o CloneInstanceResourceTagOutput) ToCloneInstanceResourceTagOutputWithContext(ctx context.Context) CloneInstanceResourceTagOutput {
+	return o
+}
+
+// Tag key.
+func (o CloneInstanceResourceTagOutput) TagKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloneInstanceResourceTag) *string { return v.TagKey }).(pulumi.StringPtrOutput)
+}
+
+// Tag value.
+func (o CloneInstanceResourceTagOutput) TagValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloneInstanceResourceTag) *string { return v.TagValue }).(pulumi.StringPtrOutput)
+}
+
+type CloneInstanceResourceTagArrayOutput struct{ *pulumi.OutputState }
+
+func (CloneInstanceResourceTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CloneInstanceResourceTag)(nil)).Elem()
+}
+
+func (o CloneInstanceResourceTagArrayOutput) ToCloneInstanceResourceTagArrayOutput() CloneInstanceResourceTagArrayOutput {
+	return o
+}
+
+func (o CloneInstanceResourceTagArrayOutput) ToCloneInstanceResourceTagArrayOutputWithContext(ctx context.Context) CloneInstanceResourceTagArrayOutput {
+	return o
+}
+
+func (o CloneInstanceResourceTagArrayOutput) Index(i pulumi.IntInput) CloneInstanceResourceTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CloneInstanceResourceTag {
+		return vs[0].([]CloneInstanceResourceTag)[vs[1].(int)]
+	}).(CloneInstanceResourceTagOutput)
+}
+
+type CloneInstanceTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+	Delete *string `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+	Update *string `pulumi:"update"`
+}
+
+// CloneInstanceTimeoutsInput is an input type that accepts CloneInstanceTimeoutsArgs and CloneInstanceTimeoutsOutput values.
+// You can construct a concrete instance of `CloneInstanceTimeoutsInput` via:
+//
+//	CloneInstanceTimeoutsArgs{...}
+type CloneInstanceTimeoutsInput interface {
+	pulumi.Input
+
+	ToCloneInstanceTimeoutsOutput() CloneInstanceTimeoutsOutput
+	ToCloneInstanceTimeoutsOutputWithContext(context.Context) CloneInstanceTimeoutsOutput
+}
+
+type CloneInstanceTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (CloneInstanceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloneInstanceTimeouts)(nil)).Elem()
+}
+
+func (i CloneInstanceTimeoutsArgs) ToCloneInstanceTimeoutsOutput() CloneInstanceTimeoutsOutput {
+	return i.ToCloneInstanceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i CloneInstanceTimeoutsArgs) ToCloneInstanceTimeoutsOutputWithContext(ctx context.Context) CloneInstanceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloneInstanceTimeoutsOutput)
+}
+
+func (i CloneInstanceTimeoutsArgs) ToCloneInstanceTimeoutsPtrOutput() CloneInstanceTimeoutsPtrOutput {
+	return i.ToCloneInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i CloneInstanceTimeoutsArgs) ToCloneInstanceTimeoutsPtrOutputWithContext(ctx context.Context) CloneInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloneInstanceTimeoutsOutput).ToCloneInstanceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// CloneInstanceTimeoutsPtrInput is an input type that accepts CloneInstanceTimeoutsArgs, CloneInstanceTimeoutsPtr and CloneInstanceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `CloneInstanceTimeoutsPtrInput` via:
+//
+//	        CloneInstanceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CloneInstanceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToCloneInstanceTimeoutsPtrOutput() CloneInstanceTimeoutsPtrOutput
+	ToCloneInstanceTimeoutsPtrOutputWithContext(context.Context) CloneInstanceTimeoutsPtrOutput
+}
+
+type cloneInstanceTimeoutsPtrType CloneInstanceTimeoutsArgs
+
+func CloneInstanceTimeoutsPtr(v *CloneInstanceTimeoutsArgs) CloneInstanceTimeoutsPtrInput {
+	return (*cloneInstanceTimeoutsPtrType)(v)
+}
+
+func (*cloneInstanceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloneInstanceTimeouts)(nil)).Elem()
+}
+
+func (i *cloneInstanceTimeoutsPtrType) ToCloneInstanceTimeoutsPtrOutput() CloneInstanceTimeoutsPtrOutput {
+	return i.ToCloneInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *cloneInstanceTimeoutsPtrType) ToCloneInstanceTimeoutsPtrOutputWithContext(ctx context.Context) CloneInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CloneInstanceTimeoutsPtrOutput)
+}
+
+type CloneInstanceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (CloneInstanceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CloneInstanceTimeouts)(nil)).Elem()
+}
+
+func (o CloneInstanceTimeoutsOutput) ToCloneInstanceTimeoutsOutput() CloneInstanceTimeoutsOutput {
+	return o
+}
+
+func (o CloneInstanceTimeoutsOutput) ToCloneInstanceTimeoutsOutputWithContext(ctx context.Context) CloneInstanceTimeoutsOutput {
+	return o
+}
+
+func (o CloneInstanceTimeoutsOutput) ToCloneInstanceTimeoutsPtrOutput() CloneInstanceTimeoutsPtrOutput {
+	return o.ToCloneInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o CloneInstanceTimeoutsOutput) ToCloneInstanceTimeoutsPtrOutputWithContext(ctx context.Context) CloneInstanceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CloneInstanceTimeouts) *CloneInstanceTimeouts {
+		return &v
+	}).(CloneInstanceTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+func (o CloneInstanceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloneInstanceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+func (o CloneInstanceTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloneInstanceTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+func (o CloneInstanceTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CloneInstanceTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type CloneInstanceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (CloneInstanceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CloneInstanceTimeouts)(nil)).Elem()
+}
+
+func (o CloneInstanceTimeoutsPtrOutput) ToCloneInstanceTimeoutsPtrOutput() CloneInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o CloneInstanceTimeoutsPtrOutput) ToCloneInstanceTimeoutsPtrOutputWithContext(ctx context.Context) CloneInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o CloneInstanceTimeoutsPtrOutput) Elem() CloneInstanceTimeoutsOutput {
+	return o.ApplyT(func(v *CloneInstanceTimeouts) CloneInstanceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret CloneInstanceTimeouts
+		return ret
+	}).(CloneInstanceTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous creation task. Default is `60m`.
+func (o CloneInstanceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloneInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous deletion task. Default is `60m`.
+func (o CloneInstanceTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloneInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous update task. Default is `60m`.
+func (o CloneInstanceTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CloneInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type DbInstanceAutoScaleConfig struct {
 	// CCU max value.
 	RangeMax float64 `pulumi:"rangeMax"`
@@ -331,17 +612,2205 @@ func (o DbInstanceResourceTagArrayOutput) Index(i pulumi.IntInput) DbInstanceRes
 	}).(DbInstanceResourceTagOutput)
 }
 
+type DbsBackupPolicyConfigBackupPolicy struct {
+	// Backup end time.
+	BackupEndTime *string `pulumi:"backupEndTime"`
+	// Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+	BackupMethod *string `pulumi:"backupMethod"`
+	// Backup start time.
+	BackupStartTime *string `pulumi:"backupStartTime"`
+	// Whether to enable full backup.
+	EnableFull *int `pulumi:"enableFull"`
+	// Whether to enable log backup.
+	EnableLog *int `pulumi:"enableLog"`
+	// Full backup retention period. Currently can only be set to 7 days.
+	FullRetentionPeriod *int `pulumi:"fullRetentionPeriod"`
+	// Log retention days. Currently can only be set to 7 days.
+	LogRetentionPeriod *int `pulumi:"logRetentionPeriod"`
+	// Days of the week to perform backup.
+	PeriodTime *string `pulumi:"periodTime"`
+	// Storage type. Valid values: `COS`, `SNAPSHOT`.
+	StorageType *string `pulumi:"storageType"`
+}
+
+// DbsBackupPolicyConfigBackupPolicyInput is an input type that accepts DbsBackupPolicyConfigBackupPolicyArgs and DbsBackupPolicyConfigBackupPolicyOutput values.
+// You can construct a concrete instance of `DbsBackupPolicyConfigBackupPolicyInput` via:
+//
+//	DbsBackupPolicyConfigBackupPolicyArgs{...}
+type DbsBackupPolicyConfigBackupPolicyInput interface {
+	pulumi.Input
+
+	ToDbsBackupPolicyConfigBackupPolicyOutput() DbsBackupPolicyConfigBackupPolicyOutput
+	ToDbsBackupPolicyConfigBackupPolicyOutputWithContext(context.Context) DbsBackupPolicyConfigBackupPolicyOutput
+}
+
+type DbsBackupPolicyConfigBackupPolicyArgs struct {
+	// Backup end time.
+	BackupEndTime pulumi.StringPtrInput `pulumi:"backupEndTime"`
+	// Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+	BackupMethod pulumi.StringPtrInput `pulumi:"backupMethod"`
+	// Backup start time.
+	BackupStartTime pulumi.StringPtrInput `pulumi:"backupStartTime"`
+	// Whether to enable full backup.
+	EnableFull pulumi.IntPtrInput `pulumi:"enableFull"`
+	// Whether to enable log backup.
+	EnableLog pulumi.IntPtrInput `pulumi:"enableLog"`
+	// Full backup retention period. Currently can only be set to 7 days.
+	FullRetentionPeriod pulumi.IntPtrInput `pulumi:"fullRetentionPeriod"`
+	// Log retention days. Currently can only be set to 7 days.
+	LogRetentionPeriod pulumi.IntPtrInput `pulumi:"logRetentionPeriod"`
+	// Days of the week to perform backup.
+	PeriodTime pulumi.StringPtrInput `pulumi:"periodTime"`
+	// Storage type. Valid values: `COS`, `SNAPSHOT`.
+	StorageType pulumi.StringPtrInput `pulumi:"storageType"`
+}
+
+func (DbsBackupPolicyConfigBackupPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbsBackupPolicyConfigBackupPolicy)(nil)).Elem()
+}
+
+func (i DbsBackupPolicyConfigBackupPolicyArgs) ToDbsBackupPolicyConfigBackupPolicyOutput() DbsBackupPolicyConfigBackupPolicyOutput {
+	return i.ToDbsBackupPolicyConfigBackupPolicyOutputWithContext(context.Background())
+}
+
+func (i DbsBackupPolicyConfigBackupPolicyArgs) ToDbsBackupPolicyConfigBackupPolicyOutputWithContext(ctx context.Context) DbsBackupPolicyConfigBackupPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbsBackupPolicyConfigBackupPolicyOutput)
+}
+
+func (i DbsBackupPolicyConfigBackupPolicyArgs) ToDbsBackupPolicyConfigBackupPolicyPtrOutput() DbsBackupPolicyConfigBackupPolicyPtrOutput {
+	return i.ToDbsBackupPolicyConfigBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i DbsBackupPolicyConfigBackupPolicyArgs) ToDbsBackupPolicyConfigBackupPolicyPtrOutputWithContext(ctx context.Context) DbsBackupPolicyConfigBackupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbsBackupPolicyConfigBackupPolicyOutput).ToDbsBackupPolicyConfigBackupPolicyPtrOutputWithContext(ctx)
+}
+
+// DbsBackupPolicyConfigBackupPolicyPtrInput is an input type that accepts DbsBackupPolicyConfigBackupPolicyArgs, DbsBackupPolicyConfigBackupPolicyPtr and DbsBackupPolicyConfigBackupPolicyPtrOutput values.
+// You can construct a concrete instance of `DbsBackupPolicyConfigBackupPolicyPtrInput` via:
+//
+//	        DbsBackupPolicyConfigBackupPolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbsBackupPolicyConfigBackupPolicyPtrInput interface {
+	pulumi.Input
+
+	ToDbsBackupPolicyConfigBackupPolicyPtrOutput() DbsBackupPolicyConfigBackupPolicyPtrOutput
+	ToDbsBackupPolicyConfigBackupPolicyPtrOutputWithContext(context.Context) DbsBackupPolicyConfigBackupPolicyPtrOutput
+}
+
+type dbsBackupPolicyConfigBackupPolicyPtrType DbsBackupPolicyConfigBackupPolicyArgs
+
+func DbsBackupPolicyConfigBackupPolicyPtr(v *DbsBackupPolicyConfigBackupPolicyArgs) DbsBackupPolicyConfigBackupPolicyPtrInput {
+	return (*dbsBackupPolicyConfigBackupPolicyPtrType)(v)
+}
+
+func (*dbsBackupPolicyConfigBackupPolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbsBackupPolicyConfigBackupPolicy)(nil)).Elem()
+}
+
+func (i *dbsBackupPolicyConfigBackupPolicyPtrType) ToDbsBackupPolicyConfigBackupPolicyPtrOutput() DbsBackupPolicyConfigBackupPolicyPtrOutput {
+	return i.ToDbsBackupPolicyConfigBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *dbsBackupPolicyConfigBackupPolicyPtrType) ToDbsBackupPolicyConfigBackupPolicyPtrOutputWithContext(ctx context.Context) DbsBackupPolicyConfigBackupPolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbsBackupPolicyConfigBackupPolicyPtrOutput)
+}
+
+type DbsBackupPolicyConfigBackupPolicyOutput struct{ *pulumi.OutputState }
+
+func (DbsBackupPolicyConfigBackupPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbsBackupPolicyConfigBackupPolicy)(nil)).Elem()
+}
+
+func (o DbsBackupPolicyConfigBackupPolicyOutput) ToDbsBackupPolicyConfigBackupPolicyOutput() DbsBackupPolicyConfigBackupPolicyOutput {
+	return o
+}
+
+func (o DbsBackupPolicyConfigBackupPolicyOutput) ToDbsBackupPolicyConfigBackupPolicyOutputWithContext(ctx context.Context) DbsBackupPolicyConfigBackupPolicyOutput {
+	return o
+}
+
+func (o DbsBackupPolicyConfigBackupPolicyOutput) ToDbsBackupPolicyConfigBackupPolicyPtrOutput() DbsBackupPolicyConfigBackupPolicyPtrOutput {
+	return o.ToDbsBackupPolicyConfigBackupPolicyPtrOutputWithContext(context.Background())
+}
+
+func (o DbsBackupPolicyConfigBackupPolicyOutput) ToDbsBackupPolicyConfigBackupPolicyPtrOutputWithContext(ctx context.Context) DbsBackupPolicyConfigBackupPolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbsBackupPolicyConfigBackupPolicy) *DbsBackupPolicyConfigBackupPolicy {
+		return &v
+	}).(DbsBackupPolicyConfigBackupPolicyPtrOutput)
+}
+
+// Backup end time.
+func (o DbsBackupPolicyConfigBackupPolicyOutput) BackupEndTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbsBackupPolicyConfigBackupPolicy) *string { return v.BackupEndTime }).(pulumi.StringPtrOutput)
+}
+
+// Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+func (o DbsBackupPolicyConfigBackupPolicyOutput) BackupMethod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbsBackupPolicyConfigBackupPolicy) *string { return v.BackupMethod }).(pulumi.StringPtrOutput)
+}
+
+// Backup start time.
+func (o DbsBackupPolicyConfigBackupPolicyOutput) BackupStartTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbsBackupPolicyConfigBackupPolicy) *string { return v.BackupStartTime }).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable full backup.
+func (o DbsBackupPolicyConfigBackupPolicyOutput) EnableFull() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DbsBackupPolicyConfigBackupPolicy) *int { return v.EnableFull }).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable log backup.
+func (o DbsBackupPolicyConfigBackupPolicyOutput) EnableLog() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DbsBackupPolicyConfigBackupPolicy) *int { return v.EnableLog }).(pulumi.IntPtrOutput)
+}
+
+// Full backup retention period. Currently can only be set to 7 days.
+func (o DbsBackupPolicyConfigBackupPolicyOutput) FullRetentionPeriod() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DbsBackupPolicyConfigBackupPolicy) *int { return v.FullRetentionPeriod }).(pulumi.IntPtrOutput)
+}
+
+// Log retention days. Currently can only be set to 7 days.
+func (o DbsBackupPolicyConfigBackupPolicyOutput) LogRetentionPeriod() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v DbsBackupPolicyConfigBackupPolicy) *int { return v.LogRetentionPeriod }).(pulumi.IntPtrOutput)
+}
+
+// Days of the week to perform backup.
+func (o DbsBackupPolicyConfigBackupPolicyOutput) PeriodTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbsBackupPolicyConfigBackupPolicy) *string { return v.PeriodTime }).(pulumi.StringPtrOutput)
+}
+
+// Storage type. Valid values: `COS`, `SNAPSHOT`.
+func (o DbsBackupPolicyConfigBackupPolicyOutput) StorageType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbsBackupPolicyConfigBackupPolicy) *string { return v.StorageType }).(pulumi.StringPtrOutput)
+}
+
+type DbsBackupPolicyConfigBackupPolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (DbsBackupPolicyConfigBackupPolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbsBackupPolicyConfigBackupPolicy)(nil)).Elem()
+}
+
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) ToDbsBackupPolicyConfigBackupPolicyPtrOutput() DbsBackupPolicyConfigBackupPolicyPtrOutput {
+	return o
+}
+
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) ToDbsBackupPolicyConfigBackupPolicyPtrOutputWithContext(ctx context.Context) DbsBackupPolicyConfigBackupPolicyPtrOutput {
+	return o
+}
+
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) Elem() DbsBackupPolicyConfigBackupPolicyOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) DbsBackupPolicyConfigBackupPolicy {
+		if v != nil {
+			return *v
+		}
+		var ret DbsBackupPolicyConfigBackupPolicy
+		return ret
+	}).(DbsBackupPolicyConfigBackupPolicyOutput)
+}
+
+// Backup end time.
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) BackupEndTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BackupEndTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Backup method. Valid values: `physical` (physical backup), `snapshot` (snapshot backup).
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) BackupMethod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BackupMethod
+	}).(pulumi.StringPtrOutput)
+}
+
+// Backup start time.
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) BackupStartTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BackupStartTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable full backup.
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) EnableFull() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.EnableFull
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable log backup.
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) EnableLog() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.EnableLog
+	}).(pulumi.IntPtrOutput)
+}
+
+// Full backup retention period. Currently can only be set to 7 days.
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) FullRetentionPeriod() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.FullRetentionPeriod
+	}).(pulumi.IntPtrOutput)
+}
+
+// Log retention days. Currently can only be set to 7 days.
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) LogRetentionPeriod() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.LogRetentionPeriod
+	}).(pulumi.IntPtrOutput)
+}
+
+// Days of the week to perform backup.
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) PeriodTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PeriodTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Storage type. Valid values: `COS`, `SNAPSHOT`.
+func (o DbsBackupPolicyConfigBackupPolicyPtrOutput) StorageType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbsBackupPolicyConfigBackupPolicy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StorageType
+	}).(pulumi.StringPtrOutput)
+}
+
+type DbsBackupTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+	Create *string `pulumi:"create"`
+}
+
+// DbsBackupTimeoutsInput is an input type that accepts DbsBackupTimeoutsArgs and DbsBackupTimeoutsOutput values.
+// You can construct a concrete instance of `DbsBackupTimeoutsInput` via:
+//
+//	DbsBackupTimeoutsArgs{...}
+type DbsBackupTimeoutsInput interface {
+	pulumi.Input
+
+	ToDbsBackupTimeoutsOutput() DbsBackupTimeoutsOutput
+	ToDbsBackupTimeoutsOutputWithContext(context.Context) DbsBackupTimeoutsOutput
+}
+
+type DbsBackupTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+}
+
+func (DbsBackupTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbsBackupTimeouts)(nil)).Elem()
+}
+
+func (i DbsBackupTimeoutsArgs) ToDbsBackupTimeoutsOutput() DbsBackupTimeoutsOutput {
+	return i.ToDbsBackupTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DbsBackupTimeoutsArgs) ToDbsBackupTimeoutsOutputWithContext(ctx context.Context) DbsBackupTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbsBackupTimeoutsOutput)
+}
+
+func (i DbsBackupTimeoutsArgs) ToDbsBackupTimeoutsPtrOutput() DbsBackupTimeoutsPtrOutput {
+	return i.ToDbsBackupTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DbsBackupTimeoutsArgs) ToDbsBackupTimeoutsPtrOutputWithContext(ctx context.Context) DbsBackupTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbsBackupTimeoutsOutput).ToDbsBackupTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DbsBackupTimeoutsPtrInput is an input type that accepts DbsBackupTimeoutsArgs, DbsBackupTimeoutsPtr and DbsBackupTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DbsBackupTimeoutsPtrInput` via:
+//
+//	        DbsBackupTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbsBackupTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDbsBackupTimeoutsPtrOutput() DbsBackupTimeoutsPtrOutput
+	ToDbsBackupTimeoutsPtrOutputWithContext(context.Context) DbsBackupTimeoutsPtrOutput
+}
+
+type dbsBackupTimeoutsPtrType DbsBackupTimeoutsArgs
+
+func DbsBackupTimeoutsPtr(v *DbsBackupTimeoutsArgs) DbsBackupTimeoutsPtrInput {
+	return (*dbsBackupTimeoutsPtrType)(v)
+}
+
+func (*dbsBackupTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbsBackupTimeouts)(nil)).Elem()
+}
+
+func (i *dbsBackupTimeoutsPtrType) ToDbsBackupTimeoutsPtrOutput() DbsBackupTimeoutsPtrOutput {
+	return i.ToDbsBackupTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *dbsBackupTimeoutsPtrType) ToDbsBackupTimeoutsPtrOutputWithContext(ctx context.Context) DbsBackupTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbsBackupTimeoutsPtrOutput)
+}
+
+type DbsBackupTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DbsBackupTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbsBackupTimeouts)(nil)).Elem()
+}
+
+func (o DbsBackupTimeoutsOutput) ToDbsBackupTimeoutsOutput() DbsBackupTimeoutsOutput {
+	return o
+}
+
+func (o DbsBackupTimeoutsOutput) ToDbsBackupTimeoutsOutputWithContext(ctx context.Context) DbsBackupTimeoutsOutput {
+	return o
+}
+
+func (o DbsBackupTimeoutsOutput) ToDbsBackupTimeoutsPtrOutput() DbsBackupTimeoutsPtrOutput {
+	return o.ToDbsBackupTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DbsBackupTimeoutsOutput) ToDbsBackupTimeoutsPtrOutputWithContext(ctx context.Context) DbsBackupTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbsBackupTimeouts) *DbsBackupTimeouts {
+		return &v
+	}).(DbsBackupTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+func (o DbsBackupTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DbsBackupTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+type DbsBackupTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DbsBackupTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbsBackupTimeouts)(nil)).Elem()
+}
+
+func (o DbsBackupTimeoutsPtrOutput) ToDbsBackupTimeoutsPtrOutput() DbsBackupTimeoutsPtrOutput {
+	return o
+}
+
+func (o DbsBackupTimeoutsPtrOutput) ToDbsBackupTimeoutsPtrOutputWithContext(ctx context.Context) DbsBackupTimeoutsPtrOutput {
+	return o
+}
+
+func (o DbsBackupTimeoutsPtrOutput) Elem() DbsBackupTimeoutsOutput {
+	return o.ApplyT(func(v *DbsBackupTimeouts) DbsBackupTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DbsBackupTimeouts
+		return ret
+	}).(DbsBackupTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `60m`. It limits how long to wait for the asynchronous backup task. Default is `60m`.
+func (o DbsBackupTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DbsBackupTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+type StandbyDbInstanceResourceTag struct {
+	// Tag key.
+	TagKey *string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue *string `pulumi:"tagValue"`
+}
+
+// StandbyDbInstanceResourceTagInput is an input type that accepts StandbyDbInstanceResourceTagArgs and StandbyDbInstanceResourceTagOutput values.
+// You can construct a concrete instance of `StandbyDbInstanceResourceTagInput` via:
+//
+//	StandbyDbInstanceResourceTagArgs{...}
+type StandbyDbInstanceResourceTagInput interface {
+	pulumi.Input
+
+	ToStandbyDbInstanceResourceTagOutput() StandbyDbInstanceResourceTagOutput
+	ToStandbyDbInstanceResourceTagOutputWithContext(context.Context) StandbyDbInstanceResourceTagOutput
+}
+
+type StandbyDbInstanceResourceTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringPtrInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringPtrInput `pulumi:"tagValue"`
+}
+
+func (StandbyDbInstanceResourceTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StandbyDbInstanceResourceTag)(nil)).Elem()
+}
+
+func (i StandbyDbInstanceResourceTagArgs) ToStandbyDbInstanceResourceTagOutput() StandbyDbInstanceResourceTagOutput {
+	return i.ToStandbyDbInstanceResourceTagOutputWithContext(context.Background())
+}
+
+func (i StandbyDbInstanceResourceTagArgs) ToStandbyDbInstanceResourceTagOutputWithContext(ctx context.Context) StandbyDbInstanceResourceTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StandbyDbInstanceResourceTagOutput)
+}
+
+// StandbyDbInstanceResourceTagArrayInput is an input type that accepts StandbyDbInstanceResourceTagArray and StandbyDbInstanceResourceTagArrayOutput values.
+// You can construct a concrete instance of `StandbyDbInstanceResourceTagArrayInput` via:
+//
+//	StandbyDbInstanceResourceTagArray{ StandbyDbInstanceResourceTagArgs{...} }
+type StandbyDbInstanceResourceTagArrayInput interface {
+	pulumi.Input
+
+	ToStandbyDbInstanceResourceTagArrayOutput() StandbyDbInstanceResourceTagArrayOutput
+	ToStandbyDbInstanceResourceTagArrayOutputWithContext(context.Context) StandbyDbInstanceResourceTagArrayOutput
+}
+
+type StandbyDbInstanceResourceTagArray []StandbyDbInstanceResourceTagInput
+
+func (StandbyDbInstanceResourceTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]StandbyDbInstanceResourceTag)(nil)).Elem()
+}
+
+func (i StandbyDbInstanceResourceTagArray) ToStandbyDbInstanceResourceTagArrayOutput() StandbyDbInstanceResourceTagArrayOutput {
+	return i.ToStandbyDbInstanceResourceTagArrayOutputWithContext(context.Background())
+}
+
+func (i StandbyDbInstanceResourceTagArray) ToStandbyDbInstanceResourceTagArrayOutputWithContext(ctx context.Context) StandbyDbInstanceResourceTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StandbyDbInstanceResourceTagArrayOutput)
+}
+
+type StandbyDbInstanceResourceTagOutput struct{ *pulumi.OutputState }
+
+func (StandbyDbInstanceResourceTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StandbyDbInstanceResourceTag)(nil)).Elem()
+}
+
+func (o StandbyDbInstanceResourceTagOutput) ToStandbyDbInstanceResourceTagOutput() StandbyDbInstanceResourceTagOutput {
+	return o
+}
+
+func (o StandbyDbInstanceResourceTagOutput) ToStandbyDbInstanceResourceTagOutputWithContext(ctx context.Context) StandbyDbInstanceResourceTagOutput {
+	return o
+}
+
+// Tag key.
+func (o StandbyDbInstanceResourceTagOutput) TagKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StandbyDbInstanceResourceTag) *string { return v.TagKey }).(pulumi.StringPtrOutput)
+}
+
+// Tag value.
+func (o StandbyDbInstanceResourceTagOutput) TagValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StandbyDbInstanceResourceTag) *string { return v.TagValue }).(pulumi.StringPtrOutput)
+}
+
+type StandbyDbInstanceResourceTagArrayOutput struct{ *pulumi.OutputState }
+
+func (StandbyDbInstanceResourceTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]StandbyDbInstanceResourceTag)(nil)).Elem()
+}
+
+func (o StandbyDbInstanceResourceTagArrayOutput) ToStandbyDbInstanceResourceTagArrayOutput() StandbyDbInstanceResourceTagArrayOutput {
+	return o
+}
+
+func (o StandbyDbInstanceResourceTagArrayOutput) ToStandbyDbInstanceResourceTagArrayOutputWithContext(ctx context.Context) StandbyDbInstanceResourceTagArrayOutput {
+	return o
+}
+
+func (o StandbyDbInstanceResourceTagArrayOutput) Index(i pulumi.IntInput) StandbyDbInstanceResourceTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) StandbyDbInstanceResourceTag {
+		return vs[0].([]StandbyDbInstanceResourceTag)[vs[1].(int)]
+	}).(StandbyDbInstanceResourceTagOutput)
+}
+
+type StandbyDbInstanceTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+	Delete *string `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+	Update *string `pulumi:"update"`
+}
+
+// StandbyDbInstanceTimeoutsInput is an input type that accepts StandbyDbInstanceTimeoutsArgs and StandbyDbInstanceTimeoutsOutput values.
+// You can construct a concrete instance of `StandbyDbInstanceTimeoutsInput` via:
+//
+//	StandbyDbInstanceTimeoutsArgs{...}
+type StandbyDbInstanceTimeoutsInput interface {
+	pulumi.Input
+
+	ToStandbyDbInstanceTimeoutsOutput() StandbyDbInstanceTimeoutsOutput
+	ToStandbyDbInstanceTimeoutsOutputWithContext(context.Context) StandbyDbInstanceTimeoutsOutput
+}
+
+type StandbyDbInstanceTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (StandbyDbInstanceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StandbyDbInstanceTimeouts)(nil)).Elem()
+}
+
+func (i StandbyDbInstanceTimeoutsArgs) ToStandbyDbInstanceTimeoutsOutput() StandbyDbInstanceTimeoutsOutput {
+	return i.ToStandbyDbInstanceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i StandbyDbInstanceTimeoutsArgs) ToStandbyDbInstanceTimeoutsOutputWithContext(ctx context.Context) StandbyDbInstanceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StandbyDbInstanceTimeoutsOutput)
+}
+
+func (i StandbyDbInstanceTimeoutsArgs) ToStandbyDbInstanceTimeoutsPtrOutput() StandbyDbInstanceTimeoutsPtrOutput {
+	return i.ToStandbyDbInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i StandbyDbInstanceTimeoutsArgs) ToStandbyDbInstanceTimeoutsPtrOutputWithContext(ctx context.Context) StandbyDbInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StandbyDbInstanceTimeoutsOutput).ToStandbyDbInstanceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// StandbyDbInstanceTimeoutsPtrInput is an input type that accepts StandbyDbInstanceTimeoutsArgs, StandbyDbInstanceTimeoutsPtr and StandbyDbInstanceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `StandbyDbInstanceTimeoutsPtrInput` via:
+//
+//	        StandbyDbInstanceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type StandbyDbInstanceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToStandbyDbInstanceTimeoutsPtrOutput() StandbyDbInstanceTimeoutsPtrOutput
+	ToStandbyDbInstanceTimeoutsPtrOutputWithContext(context.Context) StandbyDbInstanceTimeoutsPtrOutput
+}
+
+type standbyDbInstanceTimeoutsPtrType StandbyDbInstanceTimeoutsArgs
+
+func StandbyDbInstanceTimeoutsPtr(v *StandbyDbInstanceTimeoutsArgs) StandbyDbInstanceTimeoutsPtrInput {
+	return (*standbyDbInstanceTimeoutsPtrType)(v)
+}
+
+func (*standbyDbInstanceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StandbyDbInstanceTimeouts)(nil)).Elem()
+}
+
+func (i *standbyDbInstanceTimeoutsPtrType) ToStandbyDbInstanceTimeoutsPtrOutput() StandbyDbInstanceTimeoutsPtrOutput {
+	return i.ToStandbyDbInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *standbyDbInstanceTimeoutsPtrType) ToStandbyDbInstanceTimeoutsPtrOutputWithContext(ctx context.Context) StandbyDbInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StandbyDbInstanceTimeoutsPtrOutput)
+}
+
+type StandbyDbInstanceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (StandbyDbInstanceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StandbyDbInstanceTimeouts)(nil)).Elem()
+}
+
+func (o StandbyDbInstanceTimeoutsOutput) ToStandbyDbInstanceTimeoutsOutput() StandbyDbInstanceTimeoutsOutput {
+	return o
+}
+
+func (o StandbyDbInstanceTimeoutsOutput) ToStandbyDbInstanceTimeoutsOutputWithContext(ctx context.Context) StandbyDbInstanceTimeoutsOutput {
+	return o
+}
+
+func (o StandbyDbInstanceTimeoutsOutput) ToStandbyDbInstanceTimeoutsPtrOutput() StandbyDbInstanceTimeoutsPtrOutput {
+	return o.ToStandbyDbInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o StandbyDbInstanceTimeoutsOutput) ToStandbyDbInstanceTimeoutsPtrOutputWithContext(ctx context.Context) StandbyDbInstanceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StandbyDbInstanceTimeouts) *StandbyDbInstanceTimeouts {
+		return &v
+	}).(StandbyDbInstanceTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+func (o StandbyDbInstanceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StandbyDbInstanceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+func (o StandbyDbInstanceTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StandbyDbInstanceTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+func (o StandbyDbInstanceTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StandbyDbInstanceTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type StandbyDbInstanceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (StandbyDbInstanceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StandbyDbInstanceTimeouts)(nil)).Elem()
+}
+
+func (o StandbyDbInstanceTimeoutsPtrOutput) ToStandbyDbInstanceTimeoutsPtrOutput() StandbyDbInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o StandbyDbInstanceTimeoutsPtrOutput) ToStandbyDbInstanceTimeoutsPtrOutputWithContext(ctx context.Context) StandbyDbInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o StandbyDbInstanceTimeoutsPtrOutput) Elem() StandbyDbInstanceTimeoutsOutput {
+	return o.ApplyT(func(v *StandbyDbInstanceTimeouts) StandbyDbInstanceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret StandbyDbInstanceTimeouts
+		return ret
+	}).(StandbyDbInstanceTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+func (o StandbyDbInstanceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StandbyDbInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+func (o StandbyDbInstanceTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StandbyDbInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+func (o StandbyDbInstanceTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StandbyDbInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type UserPrivilegeConfigDatabasePrivilege struct {
+	// Database name.
+	Database string `pulumi:"database"`
+	// Privilege list.
+	Privileges []string `pulumi:"privileges"`
+}
+
+// UserPrivilegeConfigDatabasePrivilegeInput is an input type that accepts UserPrivilegeConfigDatabasePrivilegeArgs and UserPrivilegeConfigDatabasePrivilegeOutput values.
+// You can construct a concrete instance of `UserPrivilegeConfigDatabasePrivilegeInput` via:
+//
+//	UserPrivilegeConfigDatabasePrivilegeArgs{...}
+type UserPrivilegeConfigDatabasePrivilegeInput interface {
+	pulumi.Input
+
+	ToUserPrivilegeConfigDatabasePrivilegeOutput() UserPrivilegeConfigDatabasePrivilegeOutput
+	ToUserPrivilegeConfigDatabasePrivilegeOutputWithContext(context.Context) UserPrivilegeConfigDatabasePrivilegeOutput
+}
+
+type UserPrivilegeConfigDatabasePrivilegeArgs struct {
+	// Database name.
+	Database pulumi.StringInput `pulumi:"database"`
+	// Privilege list.
+	Privileges pulumi.StringArrayInput `pulumi:"privileges"`
+}
+
+func (UserPrivilegeConfigDatabasePrivilegeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPrivilegeConfigDatabasePrivilege)(nil)).Elem()
+}
+
+func (i UserPrivilegeConfigDatabasePrivilegeArgs) ToUserPrivilegeConfigDatabasePrivilegeOutput() UserPrivilegeConfigDatabasePrivilegeOutput {
+	return i.ToUserPrivilegeConfigDatabasePrivilegeOutputWithContext(context.Background())
+}
+
+func (i UserPrivilegeConfigDatabasePrivilegeArgs) ToUserPrivilegeConfigDatabasePrivilegeOutputWithContext(ctx context.Context) UserPrivilegeConfigDatabasePrivilegeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPrivilegeConfigDatabasePrivilegeOutput)
+}
+
+// UserPrivilegeConfigDatabasePrivilegeArrayInput is an input type that accepts UserPrivilegeConfigDatabasePrivilegeArray and UserPrivilegeConfigDatabasePrivilegeArrayOutput values.
+// You can construct a concrete instance of `UserPrivilegeConfigDatabasePrivilegeArrayInput` via:
+//
+//	UserPrivilegeConfigDatabasePrivilegeArray{ UserPrivilegeConfigDatabasePrivilegeArgs{...} }
+type UserPrivilegeConfigDatabasePrivilegeArrayInput interface {
+	pulumi.Input
+
+	ToUserPrivilegeConfigDatabasePrivilegeArrayOutput() UserPrivilegeConfigDatabasePrivilegeArrayOutput
+	ToUserPrivilegeConfigDatabasePrivilegeArrayOutputWithContext(context.Context) UserPrivilegeConfigDatabasePrivilegeArrayOutput
+}
+
+type UserPrivilegeConfigDatabasePrivilegeArray []UserPrivilegeConfigDatabasePrivilegeInput
+
+func (UserPrivilegeConfigDatabasePrivilegeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserPrivilegeConfigDatabasePrivilege)(nil)).Elem()
+}
+
+func (i UserPrivilegeConfigDatabasePrivilegeArray) ToUserPrivilegeConfigDatabasePrivilegeArrayOutput() UserPrivilegeConfigDatabasePrivilegeArrayOutput {
+	return i.ToUserPrivilegeConfigDatabasePrivilegeArrayOutputWithContext(context.Background())
+}
+
+func (i UserPrivilegeConfigDatabasePrivilegeArray) ToUserPrivilegeConfigDatabasePrivilegeArrayOutputWithContext(ctx context.Context) UserPrivilegeConfigDatabasePrivilegeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPrivilegeConfigDatabasePrivilegeArrayOutput)
+}
+
+type UserPrivilegeConfigDatabasePrivilegeOutput struct{ *pulumi.OutputState }
+
+func (UserPrivilegeConfigDatabasePrivilegeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPrivilegeConfigDatabasePrivilege)(nil)).Elem()
+}
+
+func (o UserPrivilegeConfigDatabasePrivilegeOutput) ToUserPrivilegeConfigDatabasePrivilegeOutput() UserPrivilegeConfigDatabasePrivilegeOutput {
+	return o
+}
+
+func (o UserPrivilegeConfigDatabasePrivilegeOutput) ToUserPrivilegeConfigDatabasePrivilegeOutputWithContext(ctx context.Context) UserPrivilegeConfigDatabasePrivilegeOutput {
+	return o
+}
+
+// Database name.
+func (o UserPrivilegeConfigDatabasePrivilegeOutput) Database() pulumi.StringOutput {
+	return o.ApplyT(func(v UserPrivilegeConfigDatabasePrivilege) string { return v.Database }).(pulumi.StringOutput)
+}
+
+// Privilege list.
+func (o UserPrivilegeConfigDatabasePrivilegeOutput) Privileges() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v UserPrivilegeConfigDatabasePrivilege) []string { return v.Privileges }).(pulumi.StringArrayOutput)
+}
+
+type UserPrivilegeConfigDatabasePrivilegeArrayOutput struct{ *pulumi.OutputState }
+
+func (UserPrivilegeConfigDatabasePrivilegeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserPrivilegeConfigDatabasePrivilege)(nil)).Elem()
+}
+
+func (o UserPrivilegeConfigDatabasePrivilegeArrayOutput) ToUserPrivilegeConfigDatabasePrivilegeArrayOutput() UserPrivilegeConfigDatabasePrivilegeArrayOutput {
+	return o
+}
+
+func (o UserPrivilegeConfigDatabasePrivilegeArrayOutput) ToUserPrivilegeConfigDatabasePrivilegeArrayOutputWithContext(ctx context.Context) UserPrivilegeConfigDatabasePrivilegeArrayOutput {
+	return o
+}
+
+func (o UserPrivilegeConfigDatabasePrivilegeArrayOutput) Index(i pulumi.IntInput) UserPrivilegeConfigDatabasePrivilegeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) UserPrivilegeConfigDatabasePrivilege {
+		return vs[0].([]UserPrivilegeConfigDatabasePrivilege)[vs[1].(int)]
+	}).(UserPrivilegeConfigDatabasePrivilegeOutput)
+}
+
+type UserPrivilegeConfigTablePrivilege struct {
+	// Database name.
+	Database string `pulumi:"database"`
+	// Privilege list.
+	Privileges []string `pulumi:"privileges"`
+	// Table name.
+	Table string `pulumi:"table"`
+}
+
+// UserPrivilegeConfigTablePrivilegeInput is an input type that accepts UserPrivilegeConfigTablePrivilegeArgs and UserPrivilegeConfigTablePrivilegeOutput values.
+// You can construct a concrete instance of `UserPrivilegeConfigTablePrivilegeInput` via:
+//
+//	UserPrivilegeConfigTablePrivilegeArgs{...}
+type UserPrivilegeConfigTablePrivilegeInput interface {
+	pulumi.Input
+
+	ToUserPrivilegeConfigTablePrivilegeOutput() UserPrivilegeConfigTablePrivilegeOutput
+	ToUserPrivilegeConfigTablePrivilegeOutputWithContext(context.Context) UserPrivilegeConfigTablePrivilegeOutput
+}
+
+type UserPrivilegeConfigTablePrivilegeArgs struct {
+	// Database name.
+	Database pulumi.StringInput `pulumi:"database"`
+	// Privilege list.
+	Privileges pulumi.StringArrayInput `pulumi:"privileges"`
+	// Table name.
+	Table pulumi.StringInput `pulumi:"table"`
+}
+
+func (UserPrivilegeConfigTablePrivilegeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPrivilegeConfigTablePrivilege)(nil)).Elem()
+}
+
+func (i UserPrivilegeConfigTablePrivilegeArgs) ToUserPrivilegeConfigTablePrivilegeOutput() UserPrivilegeConfigTablePrivilegeOutput {
+	return i.ToUserPrivilegeConfigTablePrivilegeOutputWithContext(context.Background())
+}
+
+func (i UserPrivilegeConfigTablePrivilegeArgs) ToUserPrivilegeConfigTablePrivilegeOutputWithContext(ctx context.Context) UserPrivilegeConfigTablePrivilegeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPrivilegeConfigTablePrivilegeOutput)
+}
+
+// UserPrivilegeConfigTablePrivilegeArrayInput is an input type that accepts UserPrivilegeConfigTablePrivilegeArray and UserPrivilegeConfigTablePrivilegeArrayOutput values.
+// You can construct a concrete instance of `UserPrivilegeConfigTablePrivilegeArrayInput` via:
+//
+//	UserPrivilegeConfigTablePrivilegeArray{ UserPrivilegeConfigTablePrivilegeArgs{...} }
+type UserPrivilegeConfigTablePrivilegeArrayInput interface {
+	pulumi.Input
+
+	ToUserPrivilegeConfigTablePrivilegeArrayOutput() UserPrivilegeConfigTablePrivilegeArrayOutput
+	ToUserPrivilegeConfigTablePrivilegeArrayOutputWithContext(context.Context) UserPrivilegeConfigTablePrivilegeArrayOutput
+}
+
+type UserPrivilegeConfigTablePrivilegeArray []UserPrivilegeConfigTablePrivilegeInput
+
+func (UserPrivilegeConfigTablePrivilegeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserPrivilegeConfigTablePrivilege)(nil)).Elem()
+}
+
+func (i UserPrivilegeConfigTablePrivilegeArray) ToUserPrivilegeConfigTablePrivilegeArrayOutput() UserPrivilegeConfigTablePrivilegeArrayOutput {
+	return i.ToUserPrivilegeConfigTablePrivilegeArrayOutputWithContext(context.Background())
+}
+
+func (i UserPrivilegeConfigTablePrivilegeArray) ToUserPrivilegeConfigTablePrivilegeArrayOutputWithContext(ctx context.Context) UserPrivilegeConfigTablePrivilegeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPrivilegeConfigTablePrivilegeArrayOutput)
+}
+
+type UserPrivilegeConfigTablePrivilegeOutput struct{ *pulumi.OutputState }
+
+func (UserPrivilegeConfigTablePrivilegeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPrivilegeConfigTablePrivilege)(nil)).Elem()
+}
+
+func (o UserPrivilegeConfigTablePrivilegeOutput) ToUserPrivilegeConfigTablePrivilegeOutput() UserPrivilegeConfigTablePrivilegeOutput {
+	return o
+}
+
+func (o UserPrivilegeConfigTablePrivilegeOutput) ToUserPrivilegeConfigTablePrivilegeOutputWithContext(ctx context.Context) UserPrivilegeConfigTablePrivilegeOutput {
+	return o
+}
+
+// Database name.
+func (o UserPrivilegeConfigTablePrivilegeOutput) Database() pulumi.StringOutput {
+	return o.ApplyT(func(v UserPrivilegeConfigTablePrivilege) string { return v.Database }).(pulumi.StringOutput)
+}
+
+// Privilege list.
+func (o UserPrivilegeConfigTablePrivilegeOutput) Privileges() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v UserPrivilegeConfigTablePrivilege) []string { return v.Privileges }).(pulumi.StringArrayOutput)
+}
+
+// Table name.
+func (o UserPrivilegeConfigTablePrivilegeOutput) Table() pulumi.StringOutput {
+	return o.ApplyT(func(v UserPrivilegeConfigTablePrivilege) string { return v.Table }).(pulumi.StringOutput)
+}
+
+type UserPrivilegeConfigTablePrivilegeArrayOutput struct{ *pulumi.OutputState }
+
+func (UserPrivilegeConfigTablePrivilegeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]UserPrivilegeConfigTablePrivilege)(nil)).Elem()
+}
+
+func (o UserPrivilegeConfigTablePrivilegeArrayOutput) ToUserPrivilegeConfigTablePrivilegeArrayOutput() UserPrivilegeConfigTablePrivilegeArrayOutput {
+	return o
+}
+
+func (o UserPrivilegeConfigTablePrivilegeArrayOutput) ToUserPrivilegeConfigTablePrivilegeArrayOutputWithContext(ctx context.Context) UserPrivilegeConfigTablePrivilegeArrayOutput {
+	return o
+}
+
+func (o UserPrivilegeConfigTablePrivilegeArrayOutput) Index(i pulumi.IntInput) UserPrivilegeConfigTablePrivilegeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) UserPrivilegeConfigTablePrivilege {
+		return vs[0].([]UserPrivilegeConfigTablePrivilege)[vs[1].(int)]
+	}).(UserPrivilegeConfigTablePrivilegeOutput)
+}
+
+type UserTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+	Delete *string `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+	Update *string `pulumi:"update"`
+}
+
+// UserTimeoutsInput is an input type that accepts UserTimeoutsArgs and UserTimeoutsOutput values.
+// You can construct a concrete instance of `UserTimeoutsInput` via:
+//
+//	UserTimeoutsArgs{...}
+type UserTimeoutsInput interface {
+	pulumi.Input
+
+	ToUserTimeoutsOutput() UserTimeoutsOutput
+	ToUserTimeoutsOutputWithContext(context.Context) UserTimeoutsOutput
+}
+
+type UserTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (UserTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserTimeouts)(nil)).Elem()
+}
+
+func (i UserTimeoutsArgs) ToUserTimeoutsOutput() UserTimeoutsOutput {
+	return i.ToUserTimeoutsOutputWithContext(context.Background())
+}
+
+func (i UserTimeoutsArgs) ToUserTimeoutsOutputWithContext(ctx context.Context) UserTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserTimeoutsOutput)
+}
+
+func (i UserTimeoutsArgs) ToUserTimeoutsPtrOutput() UserTimeoutsPtrOutput {
+	return i.ToUserTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i UserTimeoutsArgs) ToUserTimeoutsPtrOutputWithContext(ctx context.Context) UserTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserTimeoutsOutput).ToUserTimeoutsPtrOutputWithContext(ctx)
+}
+
+// UserTimeoutsPtrInput is an input type that accepts UserTimeoutsArgs, UserTimeoutsPtr and UserTimeoutsPtrOutput values.
+// You can construct a concrete instance of `UserTimeoutsPtrInput` via:
+//
+//	        UserTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type UserTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToUserTimeoutsPtrOutput() UserTimeoutsPtrOutput
+	ToUserTimeoutsPtrOutputWithContext(context.Context) UserTimeoutsPtrOutput
+}
+
+type userTimeoutsPtrType UserTimeoutsArgs
+
+func UserTimeoutsPtr(v *UserTimeoutsArgs) UserTimeoutsPtrInput {
+	return (*userTimeoutsPtrType)(v)
+}
+
+func (*userTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserTimeouts)(nil)).Elem()
+}
+
+func (i *userTimeoutsPtrType) ToUserTimeoutsPtrOutput() UserTimeoutsPtrOutput {
+	return i.ToUserTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *userTimeoutsPtrType) ToUserTimeoutsPtrOutputWithContext(ctx context.Context) UserTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserTimeoutsPtrOutput)
+}
+
+type UserTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (UserTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserTimeouts)(nil)).Elem()
+}
+
+func (o UserTimeoutsOutput) ToUserTimeoutsOutput() UserTimeoutsOutput {
+	return o
+}
+
+func (o UserTimeoutsOutput) ToUserTimeoutsOutputWithContext(ctx context.Context) UserTimeoutsOutput {
+	return o
+}
+
+func (o UserTimeoutsOutput) ToUserTimeoutsPtrOutput() UserTimeoutsPtrOutput {
+	return o.ToUserTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o UserTimeoutsOutput) ToUserTimeoutsPtrOutputWithContext(ctx context.Context) UserTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserTimeouts) *UserTimeouts {
+		return &v
+	}).(UserTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+func (o UserTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+func (o UserTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+func (o UserTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type UserTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (UserTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserTimeouts)(nil)).Elem()
+}
+
+func (o UserTimeoutsPtrOutput) ToUserTimeoutsPtrOutput() UserTimeoutsPtrOutput {
+	return o
+}
+
+func (o UserTimeoutsPtrOutput) ToUserTimeoutsPtrOutputWithContext(ctx context.Context) UserTimeoutsPtrOutput {
+	return o
+}
+
+func (o UserTimeoutsPtrOutput) Elem() UserTimeoutsOutput {
+	return o.ApplyT(func(v *UserTimeouts) UserTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret UserTimeouts
+		return ret
+	}).(UserTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous creation task. Default is `3m`.
+func (o UserTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UserTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous deletion task. Default is `3m`.
+func (o UserTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UserTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `3m`. It limits how long to wait for the asynchronous update task. Default is `3m`.
+func (o UserTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UserTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetDbEnginesItem struct {
+	// Engine description.
+	Description string `pulumi:"description"`
+	// Whether the parameter template is supported.
+	IsSupportParamTemplate bool `pulumi:"isSupportParamTemplate"`
+	// Whether password complexity is supported.
+	IsSupportPasswordComplexity bool `pulumi:"isSupportPasswordComplexity"`
+	// Whether the Serverless mode is supported.
+	IsSupportServerless bool `pulumi:"isSupportServerless"`
+	// Whether transparent encryption (TDE) is supported.
+	IsSupportTde bool `pulumi:"isSupportTde"`
+	// Engine name. Note: this field may return null, indicating that no valid values can be obtained.
+	Name string `pulumi:"name"`
+	// Whether it is the latest version. Note: this field may return null, indicating that no valid values can be obtained.
+	New bool `pulumi:"new"`
+	// Supported compatibility modes, separated by ,.
+	SqlModes []string `pulumi:"sqlModes"`
+	// Engine type. Note: this field may return null, indicating that no valid values can be obtained.
+	Type string `pulumi:"type"`
+	// Engine version. Note: this field may return null, indicating that no valid values can be obtained.
+	Version string `pulumi:"version"`
+}
+
+// GetDbEnginesItemInput is an input type that accepts GetDbEnginesItemArgs and GetDbEnginesItemOutput values.
+// You can construct a concrete instance of `GetDbEnginesItemInput` via:
+//
+//	GetDbEnginesItemArgs{...}
+type GetDbEnginesItemInput interface {
+	pulumi.Input
+
+	ToGetDbEnginesItemOutput() GetDbEnginesItemOutput
+	ToGetDbEnginesItemOutputWithContext(context.Context) GetDbEnginesItemOutput
+}
+
+type GetDbEnginesItemArgs struct {
+	// Engine description.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Whether the parameter template is supported.
+	IsSupportParamTemplate pulumi.BoolInput `pulumi:"isSupportParamTemplate"`
+	// Whether password complexity is supported.
+	IsSupportPasswordComplexity pulumi.BoolInput `pulumi:"isSupportPasswordComplexity"`
+	// Whether the Serverless mode is supported.
+	IsSupportServerless pulumi.BoolInput `pulumi:"isSupportServerless"`
+	// Whether transparent encryption (TDE) is supported.
+	IsSupportTde pulumi.BoolInput `pulumi:"isSupportTde"`
+	// Engine name. Note: this field may return null, indicating that no valid values can be obtained.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Whether it is the latest version. Note: this field may return null, indicating that no valid values can be obtained.
+	New pulumi.BoolInput `pulumi:"new"`
+	// Supported compatibility modes, separated by ,.
+	SqlModes pulumi.StringArrayInput `pulumi:"sqlModes"`
+	// Engine type. Note: this field may return null, indicating that no valid values can be obtained.
+	Type pulumi.StringInput `pulumi:"type"`
+	// Engine version. Note: this field may return null, indicating that no valid values can be obtained.
+	Version pulumi.StringInput `pulumi:"version"`
+}
+
+func (GetDbEnginesItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbEnginesItem)(nil)).Elem()
+}
+
+func (i GetDbEnginesItemArgs) ToGetDbEnginesItemOutput() GetDbEnginesItemOutput {
+	return i.ToGetDbEnginesItemOutputWithContext(context.Background())
+}
+
+func (i GetDbEnginesItemArgs) ToGetDbEnginesItemOutputWithContext(ctx context.Context) GetDbEnginesItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbEnginesItemOutput)
+}
+
+// GetDbEnginesItemArrayInput is an input type that accepts GetDbEnginesItemArray and GetDbEnginesItemArrayOutput values.
+// You can construct a concrete instance of `GetDbEnginesItemArrayInput` via:
+//
+//	GetDbEnginesItemArray{ GetDbEnginesItemArgs{...} }
+type GetDbEnginesItemArrayInput interface {
+	pulumi.Input
+
+	ToGetDbEnginesItemArrayOutput() GetDbEnginesItemArrayOutput
+	ToGetDbEnginesItemArrayOutputWithContext(context.Context) GetDbEnginesItemArrayOutput
+}
+
+type GetDbEnginesItemArray []GetDbEnginesItemInput
+
+func (GetDbEnginesItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbEnginesItem)(nil)).Elem()
+}
+
+func (i GetDbEnginesItemArray) ToGetDbEnginesItemArrayOutput() GetDbEnginesItemArrayOutput {
+	return i.ToGetDbEnginesItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetDbEnginesItemArray) ToGetDbEnginesItemArrayOutputWithContext(ctx context.Context) GetDbEnginesItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDbEnginesItemArrayOutput)
+}
+
+type GetDbEnginesItemOutput struct{ *pulumi.OutputState }
+
+func (GetDbEnginesItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDbEnginesItem)(nil)).Elem()
+}
+
+func (o GetDbEnginesItemOutput) ToGetDbEnginesItemOutput() GetDbEnginesItemOutput {
+	return o
+}
+
+func (o GetDbEnginesItemOutput) ToGetDbEnginesItemOutputWithContext(ctx context.Context) GetDbEnginesItemOutput {
+	return o
+}
+
+// Engine description.
+func (o GetDbEnginesItemOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Whether the parameter template is supported.
+func (o GetDbEnginesItemOutput) IsSupportParamTemplate() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) bool { return v.IsSupportParamTemplate }).(pulumi.BoolOutput)
+}
+
+// Whether password complexity is supported.
+func (o GetDbEnginesItemOutput) IsSupportPasswordComplexity() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) bool { return v.IsSupportPasswordComplexity }).(pulumi.BoolOutput)
+}
+
+// Whether the Serverless mode is supported.
+func (o GetDbEnginesItemOutput) IsSupportServerless() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) bool { return v.IsSupportServerless }).(pulumi.BoolOutput)
+}
+
+// Whether transparent encryption (TDE) is supported.
+func (o GetDbEnginesItemOutput) IsSupportTde() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) bool { return v.IsSupportTde }).(pulumi.BoolOutput)
+}
+
+// Engine name. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetDbEnginesItemOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Whether it is the latest version. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetDbEnginesItemOutput) New() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) bool { return v.New }).(pulumi.BoolOutput)
+}
+
+// Supported compatibility modes, separated by ,.
+func (o GetDbEnginesItemOutput) SqlModes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) []string { return v.SqlModes }).(pulumi.StringArrayOutput)
+}
+
+// Engine type. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetDbEnginesItemOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Engine version. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetDbEnginesItemOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDbEnginesItem) string { return v.Version }).(pulumi.StringOutput)
+}
+
+type GetDbEnginesItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDbEnginesItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDbEnginesItem)(nil)).Elem()
+}
+
+func (o GetDbEnginesItemArrayOutput) ToGetDbEnginesItemArrayOutput() GetDbEnginesItemArrayOutput {
+	return o
+}
+
+func (o GetDbEnginesItemArrayOutput) ToGetDbEnginesItemArrayOutputWithContext(ctx context.Context) GetDbEnginesItemArrayOutput {
+	return o
+}
+
+func (o GetDbEnginesItemArrayOutput) Index(i pulumi.IntInput) GetDbEnginesItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDbEnginesItem {
+		return vs[0].([]GetDbEnginesItem)[vs[1].(int)]
+	}).(GetDbEnginesItemOutput)
+}
+
+type GetSaleInfoRegionList struct {
+	// Number of optional multi-availability zones. Note: this field may return null, indicating that no valid value is obtained.
+	AvailableZoneNum int `pulumi:"availableZoneNum"`
+	// Whether for sale. 1: for sale; 0: not for sale.
+	Enable int `pulumi:"enable"`
+	// Whether serverless is supported.
+	IsSupportServerless bool `pulumi:"isSupportServerless"`
+	// Whether log replica is allowed. Note: this field may return null, indicating that no valid value is obtained.
+	IsSupportedLogReplica bool `pulumi:"isSupportedLogReplica"`
+	// Region string in English.
+	Region string `pulumi:"region"`
+	// Region string in Chinese.
+	RegionName string `pulumi:"regionName"`
+	// Zone group combinations.
+	ZoneGroups []GetSaleInfoRegionListZoneGroup `pulumi:"zoneGroups"`
+	// Sale zone list.
+	ZoneLists []GetSaleInfoRegionListZoneList `pulumi:"zoneLists"`
+}
+
+// GetSaleInfoRegionListInput is an input type that accepts GetSaleInfoRegionListArgs and GetSaleInfoRegionListOutput values.
+// You can construct a concrete instance of `GetSaleInfoRegionListInput` via:
+//
+//	GetSaleInfoRegionListArgs{...}
+type GetSaleInfoRegionListInput interface {
+	pulumi.Input
+
+	ToGetSaleInfoRegionListOutput() GetSaleInfoRegionListOutput
+	ToGetSaleInfoRegionListOutputWithContext(context.Context) GetSaleInfoRegionListOutput
+}
+
+type GetSaleInfoRegionListArgs struct {
+	// Number of optional multi-availability zones. Note: this field may return null, indicating that no valid value is obtained.
+	AvailableZoneNum pulumi.IntInput `pulumi:"availableZoneNum"`
+	// Whether for sale. 1: for sale; 0: not for sale.
+	Enable pulumi.IntInput `pulumi:"enable"`
+	// Whether serverless is supported.
+	IsSupportServerless pulumi.BoolInput `pulumi:"isSupportServerless"`
+	// Whether log replica is allowed. Note: this field may return null, indicating that no valid value is obtained.
+	IsSupportedLogReplica pulumi.BoolInput `pulumi:"isSupportedLogReplica"`
+	// Region string in English.
+	Region pulumi.StringInput `pulumi:"region"`
+	// Region string in Chinese.
+	RegionName pulumi.StringInput `pulumi:"regionName"`
+	// Zone group combinations.
+	ZoneGroups GetSaleInfoRegionListZoneGroupArrayInput `pulumi:"zoneGroups"`
+	// Sale zone list.
+	ZoneLists GetSaleInfoRegionListZoneListArrayInput `pulumi:"zoneLists"`
+}
+
+func (GetSaleInfoRegionListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSaleInfoRegionList)(nil)).Elem()
+}
+
+func (i GetSaleInfoRegionListArgs) ToGetSaleInfoRegionListOutput() GetSaleInfoRegionListOutput {
+	return i.ToGetSaleInfoRegionListOutputWithContext(context.Background())
+}
+
+func (i GetSaleInfoRegionListArgs) ToGetSaleInfoRegionListOutputWithContext(ctx context.Context) GetSaleInfoRegionListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSaleInfoRegionListOutput)
+}
+
+// GetSaleInfoRegionListArrayInput is an input type that accepts GetSaleInfoRegionListArray and GetSaleInfoRegionListArrayOutput values.
+// You can construct a concrete instance of `GetSaleInfoRegionListArrayInput` via:
+//
+//	GetSaleInfoRegionListArray{ GetSaleInfoRegionListArgs{...} }
+type GetSaleInfoRegionListArrayInput interface {
+	pulumi.Input
+
+	ToGetSaleInfoRegionListArrayOutput() GetSaleInfoRegionListArrayOutput
+	ToGetSaleInfoRegionListArrayOutputWithContext(context.Context) GetSaleInfoRegionListArrayOutput
+}
+
+type GetSaleInfoRegionListArray []GetSaleInfoRegionListInput
+
+func (GetSaleInfoRegionListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSaleInfoRegionList)(nil)).Elem()
+}
+
+func (i GetSaleInfoRegionListArray) ToGetSaleInfoRegionListArrayOutput() GetSaleInfoRegionListArrayOutput {
+	return i.ToGetSaleInfoRegionListArrayOutputWithContext(context.Background())
+}
+
+func (i GetSaleInfoRegionListArray) ToGetSaleInfoRegionListArrayOutputWithContext(ctx context.Context) GetSaleInfoRegionListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSaleInfoRegionListArrayOutput)
+}
+
+type GetSaleInfoRegionListOutput struct{ *pulumi.OutputState }
+
+func (GetSaleInfoRegionListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSaleInfoRegionList)(nil)).Elem()
+}
+
+func (o GetSaleInfoRegionListOutput) ToGetSaleInfoRegionListOutput() GetSaleInfoRegionListOutput {
+	return o
+}
+
+func (o GetSaleInfoRegionListOutput) ToGetSaleInfoRegionListOutputWithContext(ctx context.Context) GetSaleInfoRegionListOutput {
+	return o
+}
+
+// Number of optional multi-availability zones. Note: this field may return null, indicating that no valid value is obtained.
+func (o GetSaleInfoRegionListOutput) AvailableZoneNum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionList) int { return v.AvailableZoneNum }).(pulumi.IntOutput)
+}
+
+// Whether for sale. 1: for sale; 0: not for sale.
+func (o GetSaleInfoRegionListOutput) Enable() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionList) int { return v.Enable }).(pulumi.IntOutput)
+}
+
+// Whether serverless is supported.
+func (o GetSaleInfoRegionListOutput) IsSupportServerless() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionList) bool { return v.IsSupportServerless }).(pulumi.BoolOutput)
+}
+
+// Whether log replica is allowed. Note: this field may return null, indicating that no valid value is obtained.
+func (o GetSaleInfoRegionListOutput) IsSupportedLogReplica() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionList) bool { return v.IsSupportedLogReplica }).(pulumi.BoolOutput)
+}
+
+// Region string in English.
+func (o GetSaleInfoRegionListOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionList) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// Region string in Chinese.
+func (o GetSaleInfoRegionListOutput) RegionName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionList) string { return v.RegionName }).(pulumi.StringOutput)
+}
+
+// Zone group combinations.
+func (o GetSaleInfoRegionListOutput) ZoneGroups() GetSaleInfoRegionListZoneGroupArrayOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionList) []GetSaleInfoRegionListZoneGroup { return v.ZoneGroups }).(GetSaleInfoRegionListZoneGroupArrayOutput)
+}
+
+// Sale zone list.
+func (o GetSaleInfoRegionListOutput) ZoneLists() GetSaleInfoRegionListZoneListArrayOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionList) []GetSaleInfoRegionListZoneList { return v.ZoneLists }).(GetSaleInfoRegionListZoneListArrayOutput)
+}
+
+type GetSaleInfoRegionListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSaleInfoRegionListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSaleInfoRegionList)(nil)).Elem()
+}
+
+func (o GetSaleInfoRegionListArrayOutput) ToGetSaleInfoRegionListArrayOutput() GetSaleInfoRegionListArrayOutput {
+	return o
+}
+
+func (o GetSaleInfoRegionListArrayOutput) ToGetSaleInfoRegionListArrayOutputWithContext(ctx context.Context) GetSaleInfoRegionListArrayOutput {
+	return o
+}
+
+func (o GetSaleInfoRegionListArrayOutput) Index(i pulumi.IntInput) GetSaleInfoRegionListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSaleInfoRegionList {
+		return vs[0].([]GetSaleInfoRegionList)[vs[1].(int)]
+	}).(GetSaleInfoRegionListOutput)
+}
+
+type GetSaleInfoRegionListZoneGroup struct {
+	// Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+	AvailableDiskTypes []string `pulumi:"availableDiskTypes"`
+	// Whether serverless is supported.
+	IsSupportServerless bool `pulumi:"isSupportServerless"`
+	// Whether it is an exclusive zone.
+	SupportTypes []string `pulumi:"supportTypes"`
+	// Number of zones.
+	ZoneNum int `pulumi:"zoneNum"`
+	// Zone combination.
+	Zones []string `pulumi:"zones"`
+}
+
+// GetSaleInfoRegionListZoneGroupInput is an input type that accepts GetSaleInfoRegionListZoneGroupArgs and GetSaleInfoRegionListZoneGroupOutput values.
+// You can construct a concrete instance of `GetSaleInfoRegionListZoneGroupInput` via:
+//
+//	GetSaleInfoRegionListZoneGroupArgs{...}
+type GetSaleInfoRegionListZoneGroupInput interface {
+	pulumi.Input
+
+	ToGetSaleInfoRegionListZoneGroupOutput() GetSaleInfoRegionListZoneGroupOutput
+	ToGetSaleInfoRegionListZoneGroupOutputWithContext(context.Context) GetSaleInfoRegionListZoneGroupOutput
+}
+
+type GetSaleInfoRegionListZoneGroupArgs struct {
+	// Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+	AvailableDiskTypes pulumi.StringArrayInput `pulumi:"availableDiskTypes"`
+	// Whether serverless is supported.
+	IsSupportServerless pulumi.BoolInput `pulumi:"isSupportServerless"`
+	// Whether it is an exclusive zone.
+	SupportTypes pulumi.StringArrayInput `pulumi:"supportTypes"`
+	// Number of zones.
+	ZoneNum pulumi.IntInput `pulumi:"zoneNum"`
+	// Zone combination.
+	Zones pulumi.StringArrayInput `pulumi:"zones"`
+}
+
+func (GetSaleInfoRegionListZoneGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSaleInfoRegionListZoneGroup)(nil)).Elem()
+}
+
+func (i GetSaleInfoRegionListZoneGroupArgs) ToGetSaleInfoRegionListZoneGroupOutput() GetSaleInfoRegionListZoneGroupOutput {
+	return i.ToGetSaleInfoRegionListZoneGroupOutputWithContext(context.Background())
+}
+
+func (i GetSaleInfoRegionListZoneGroupArgs) ToGetSaleInfoRegionListZoneGroupOutputWithContext(ctx context.Context) GetSaleInfoRegionListZoneGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSaleInfoRegionListZoneGroupOutput)
+}
+
+// GetSaleInfoRegionListZoneGroupArrayInput is an input type that accepts GetSaleInfoRegionListZoneGroupArray and GetSaleInfoRegionListZoneGroupArrayOutput values.
+// You can construct a concrete instance of `GetSaleInfoRegionListZoneGroupArrayInput` via:
+//
+//	GetSaleInfoRegionListZoneGroupArray{ GetSaleInfoRegionListZoneGroupArgs{...} }
+type GetSaleInfoRegionListZoneGroupArrayInput interface {
+	pulumi.Input
+
+	ToGetSaleInfoRegionListZoneGroupArrayOutput() GetSaleInfoRegionListZoneGroupArrayOutput
+	ToGetSaleInfoRegionListZoneGroupArrayOutputWithContext(context.Context) GetSaleInfoRegionListZoneGroupArrayOutput
+}
+
+type GetSaleInfoRegionListZoneGroupArray []GetSaleInfoRegionListZoneGroupInput
+
+func (GetSaleInfoRegionListZoneGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSaleInfoRegionListZoneGroup)(nil)).Elem()
+}
+
+func (i GetSaleInfoRegionListZoneGroupArray) ToGetSaleInfoRegionListZoneGroupArrayOutput() GetSaleInfoRegionListZoneGroupArrayOutput {
+	return i.ToGetSaleInfoRegionListZoneGroupArrayOutputWithContext(context.Background())
+}
+
+func (i GetSaleInfoRegionListZoneGroupArray) ToGetSaleInfoRegionListZoneGroupArrayOutputWithContext(ctx context.Context) GetSaleInfoRegionListZoneGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSaleInfoRegionListZoneGroupArrayOutput)
+}
+
+type GetSaleInfoRegionListZoneGroupOutput struct{ *pulumi.OutputState }
+
+func (GetSaleInfoRegionListZoneGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSaleInfoRegionListZoneGroup)(nil)).Elem()
+}
+
+func (o GetSaleInfoRegionListZoneGroupOutput) ToGetSaleInfoRegionListZoneGroupOutput() GetSaleInfoRegionListZoneGroupOutput {
+	return o
+}
+
+func (o GetSaleInfoRegionListZoneGroupOutput) ToGetSaleInfoRegionListZoneGroupOutputWithContext(ctx context.Context) GetSaleInfoRegionListZoneGroupOutput {
+	return o
+}
+
+// Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+func (o GetSaleInfoRegionListZoneGroupOutput) AvailableDiskTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneGroup) []string { return v.AvailableDiskTypes }).(pulumi.StringArrayOutput)
+}
+
+// Whether serverless is supported.
+func (o GetSaleInfoRegionListZoneGroupOutput) IsSupportServerless() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneGroup) bool { return v.IsSupportServerless }).(pulumi.BoolOutput)
+}
+
+// Whether it is an exclusive zone.
+func (o GetSaleInfoRegionListZoneGroupOutput) SupportTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneGroup) []string { return v.SupportTypes }).(pulumi.StringArrayOutput)
+}
+
+// Number of zones.
+func (o GetSaleInfoRegionListZoneGroupOutput) ZoneNum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneGroup) int { return v.ZoneNum }).(pulumi.IntOutput)
+}
+
+// Zone combination.
+func (o GetSaleInfoRegionListZoneGroupOutput) Zones() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneGroup) []string { return v.Zones }).(pulumi.StringArrayOutput)
+}
+
+type GetSaleInfoRegionListZoneGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSaleInfoRegionListZoneGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSaleInfoRegionListZoneGroup)(nil)).Elem()
+}
+
+func (o GetSaleInfoRegionListZoneGroupArrayOutput) ToGetSaleInfoRegionListZoneGroupArrayOutput() GetSaleInfoRegionListZoneGroupArrayOutput {
+	return o
+}
+
+func (o GetSaleInfoRegionListZoneGroupArrayOutput) ToGetSaleInfoRegionListZoneGroupArrayOutputWithContext(ctx context.Context) GetSaleInfoRegionListZoneGroupArrayOutput {
+	return o
+}
+
+func (o GetSaleInfoRegionListZoneGroupArrayOutput) Index(i pulumi.IntInput) GetSaleInfoRegionListZoneGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSaleInfoRegionListZoneGroup {
+		return vs[0].([]GetSaleInfoRegionListZoneGroup)[vs[1].(int)]
+	}).(GetSaleInfoRegionListZoneGroupOutput)
+}
+
+type GetSaleInfoRegionListZoneList struct {
+	// Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+	AvailableDiskTypes []string `pulumi:"availableDiskTypes"`
+	// Whether for sale. 1: for sale; 0: not for sale.
+	Enable int `pulumi:"enable"`
+	// Whether it is the default primary zone. 0: no; 1: yes. Note: this field may return null, indicating that no valid value is obtained.
+	IsDefaultMaster int `pulumi:"isDefaultMaster"`
+	// Whether serverless is supported.
+	IsSupportServerless bool `pulumi:"isSupportServerless"`
+	// Whether it is an exclusive zone.
+	SupportTypes []string `pulumi:"supportTypes"`
+	// Zone string in English.
+	Zone string `pulumi:"zone"`
+	// Zone string in Chinese.
+	ZoneName string `pulumi:"zoneName"`
+}
+
+// GetSaleInfoRegionListZoneListInput is an input type that accepts GetSaleInfoRegionListZoneListArgs and GetSaleInfoRegionListZoneListOutput values.
+// You can construct a concrete instance of `GetSaleInfoRegionListZoneListInput` via:
+//
+//	GetSaleInfoRegionListZoneListArgs{...}
+type GetSaleInfoRegionListZoneListInput interface {
+	pulumi.Input
+
+	ToGetSaleInfoRegionListZoneListOutput() GetSaleInfoRegionListZoneListOutput
+	ToGetSaleInfoRegionListZoneListOutputWithContext(context.Context) GetSaleInfoRegionListZoneListOutput
+}
+
+type GetSaleInfoRegionListZoneListArgs struct {
+	// Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+	AvailableDiskTypes pulumi.StringArrayInput `pulumi:"availableDiskTypes"`
+	// Whether for sale. 1: for sale; 0: not for sale.
+	Enable pulumi.IntInput `pulumi:"enable"`
+	// Whether it is the default primary zone. 0: no; 1: yes. Note: this field may return null, indicating that no valid value is obtained.
+	IsDefaultMaster pulumi.IntInput `pulumi:"isDefaultMaster"`
+	// Whether serverless is supported.
+	IsSupportServerless pulumi.BoolInput `pulumi:"isSupportServerless"`
+	// Whether it is an exclusive zone.
+	SupportTypes pulumi.StringArrayInput `pulumi:"supportTypes"`
+	// Zone string in English.
+	Zone pulumi.StringInput `pulumi:"zone"`
+	// Zone string in Chinese.
+	ZoneName pulumi.StringInput `pulumi:"zoneName"`
+}
+
+func (GetSaleInfoRegionListZoneListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSaleInfoRegionListZoneList)(nil)).Elem()
+}
+
+func (i GetSaleInfoRegionListZoneListArgs) ToGetSaleInfoRegionListZoneListOutput() GetSaleInfoRegionListZoneListOutput {
+	return i.ToGetSaleInfoRegionListZoneListOutputWithContext(context.Background())
+}
+
+func (i GetSaleInfoRegionListZoneListArgs) ToGetSaleInfoRegionListZoneListOutputWithContext(ctx context.Context) GetSaleInfoRegionListZoneListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSaleInfoRegionListZoneListOutput)
+}
+
+// GetSaleInfoRegionListZoneListArrayInput is an input type that accepts GetSaleInfoRegionListZoneListArray and GetSaleInfoRegionListZoneListArrayOutput values.
+// You can construct a concrete instance of `GetSaleInfoRegionListZoneListArrayInput` via:
+//
+//	GetSaleInfoRegionListZoneListArray{ GetSaleInfoRegionListZoneListArgs{...} }
+type GetSaleInfoRegionListZoneListArrayInput interface {
+	pulumi.Input
+
+	ToGetSaleInfoRegionListZoneListArrayOutput() GetSaleInfoRegionListZoneListArrayOutput
+	ToGetSaleInfoRegionListZoneListArrayOutputWithContext(context.Context) GetSaleInfoRegionListZoneListArrayOutput
+}
+
+type GetSaleInfoRegionListZoneListArray []GetSaleInfoRegionListZoneListInput
+
+func (GetSaleInfoRegionListZoneListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSaleInfoRegionListZoneList)(nil)).Elem()
+}
+
+func (i GetSaleInfoRegionListZoneListArray) ToGetSaleInfoRegionListZoneListArrayOutput() GetSaleInfoRegionListZoneListArrayOutput {
+	return i.ToGetSaleInfoRegionListZoneListArrayOutputWithContext(context.Background())
+}
+
+func (i GetSaleInfoRegionListZoneListArray) ToGetSaleInfoRegionListZoneListArrayOutputWithContext(ctx context.Context) GetSaleInfoRegionListZoneListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSaleInfoRegionListZoneListArrayOutput)
+}
+
+type GetSaleInfoRegionListZoneListOutput struct{ *pulumi.OutputState }
+
+func (GetSaleInfoRegionListZoneListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSaleInfoRegionListZoneList)(nil)).Elem()
+}
+
+func (o GetSaleInfoRegionListZoneListOutput) ToGetSaleInfoRegionListZoneListOutput() GetSaleInfoRegionListZoneListOutput {
+	return o
+}
+
+func (o GetSaleInfoRegionListZoneListOutput) ToGetSaleInfoRegionListZoneListOutputWithContext(ctx context.Context) GetSaleInfoRegionListZoneListOutput {
+	return o
+}
+
+// Supported disk types. Enumerated values: CLOUD_TCS: local disk; CLOUD_HSSD: enhanced cloud disk. Note: this field may return null, indicating that no valid value is obtained.
+func (o GetSaleInfoRegionListZoneListOutput) AvailableDiskTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneList) []string { return v.AvailableDiskTypes }).(pulumi.StringArrayOutput)
+}
+
+// Whether for sale. 1: for sale; 0: not for sale.
+func (o GetSaleInfoRegionListZoneListOutput) Enable() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneList) int { return v.Enable }).(pulumi.IntOutput)
+}
+
+// Whether it is the default primary zone. 0: no; 1: yes. Note: this field may return null, indicating that no valid value is obtained.
+func (o GetSaleInfoRegionListZoneListOutput) IsDefaultMaster() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneList) int { return v.IsDefaultMaster }).(pulumi.IntOutput)
+}
+
+// Whether serverless is supported.
+func (o GetSaleInfoRegionListZoneListOutput) IsSupportServerless() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneList) bool { return v.IsSupportServerless }).(pulumi.BoolOutput)
+}
+
+// Whether it is an exclusive zone.
+func (o GetSaleInfoRegionListZoneListOutput) SupportTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneList) []string { return v.SupportTypes }).(pulumi.StringArrayOutput)
+}
+
+// Zone string in English.
+func (o GetSaleInfoRegionListZoneListOutput) Zone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneList) string { return v.Zone }).(pulumi.StringOutput)
+}
+
+// Zone string in Chinese.
+func (o GetSaleInfoRegionListZoneListOutput) ZoneName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSaleInfoRegionListZoneList) string { return v.ZoneName }).(pulumi.StringOutput)
+}
+
+type GetSaleInfoRegionListZoneListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSaleInfoRegionListZoneListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSaleInfoRegionListZoneList)(nil)).Elem()
+}
+
+func (o GetSaleInfoRegionListZoneListArrayOutput) ToGetSaleInfoRegionListZoneListArrayOutput() GetSaleInfoRegionListZoneListArrayOutput {
+	return o
+}
+
+func (o GetSaleInfoRegionListZoneListArrayOutput) ToGetSaleInfoRegionListZoneListArrayOutputWithContext(ctx context.Context) GetSaleInfoRegionListZoneListArrayOutput {
+	return o
+}
+
+func (o GetSaleInfoRegionListZoneListArrayOutput) Index(i pulumi.IntInput) GetSaleInfoRegionListZoneListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSaleInfoRegionListZoneList {
+		return vs[0].([]GetSaleInfoRegionListZoneList)[vs[1].(int)]
+	}).(GetSaleInfoRegionListZoneListOutput)
+}
+
+type GetSpecsHybridNodeSpec struct {
+	// Disk type category: CLOUD_DISK for cloud disk, LOCAL_DISK for local disk.
+	DiskTypeCategory string `pulumi:"diskTypeCategory"`
+	// List of billing modes supported by the spec.
+	InstanceModes []string `pulumi:"instanceModes"`
+	// Spec code.
+	SpecCode string `pulumi:"specCode"`
+	// Number of CPU cores of the storage node.
+	StorageNodeCpu int `pulumi:"storageNodeCpu"`
+	// Default disk size of the storage node, used for frontend display.
+	StorageNodeDefaultDisk int `pulumi:"storageNodeDefaultDisk"`
+	// Upper limit of the storage node disk size.
+	StorageNodeMaxDisk int `pulumi:"storageNodeMaxDisk"`
+	// Maximum number of storage nodes.
+	StorageNodeMaxNum int `pulumi:"storageNodeMaxNum"`
+	// Memory size of the storage node.
+	StorageNodeMem int `pulumi:"storageNodeMem"`
+	// Lower limit of the storage node disk size.
+	StorageNodeMinDisk int `pulumi:"storageNodeMinDisk"`
+	// Minimum number of storage nodes.
+	StorageNodeMinNum int `pulumi:"storageNodeMinNum"`
+	// Disk type, CLOUD_HSSD enhanced SSD, CLOUD_TCS local SSD disk.
+	StorageType string `pulumi:"storageType"`
+}
+
+// GetSpecsHybridNodeSpecInput is an input type that accepts GetSpecsHybridNodeSpecArgs and GetSpecsHybridNodeSpecOutput values.
+// You can construct a concrete instance of `GetSpecsHybridNodeSpecInput` via:
+//
+//	GetSpecsHybridNodeSpecArgs{...}
+type GetSpecsHybridNodeSpecInput interface {
+	pulumi.Input
+
+	ToGetSpecsHybridNodeSpecOutput() GetSpecsHybridNodeSpecOutput
+	ToGetSpecsHybridNodeSpecOutputWithContext(context.Context) GetSpecsHybridNodeSpecOutput
+}
+
+type GetSpecsHybridNodeSpecArgs struct {
+	// Disk type category: CLOUD_DISK for cloud disk, LOCAL_DISK for local disk.
+	DiskTypeCategory pulumi.StringInput `pulumi:"diskTypeCategory"`
+	// List of billing modes supported by the spec.
+	InstanceModes pulumi.StringArrayInput `pulumi:"instanceModes"`
+	// Spec code.
+	SpecCode pulumi.StringInput `pulumi:"specCode"`
+	// Number of CPU cores of the storage node.
+	StorageNodeCpu pulumi.IntInput `pulumi:"storageNodeCpu"`
+	// Default disk size of the storage node, used for frontend display.
+	StorageNodeDefaultDisk pulumi.IntInput `pulumi:"storageNodeDefaultDisk"`
+	// Upper limit of the storage node disk size.
+	StorageNodeMaxDisk pulumi.IntInput `pulumi:"storageNodeMaxDisk"`
+	// Maximum number of storage nodes.
+	StorageNodeMaxNum pulumi.IntInput `pulumi:"storageNodeMaxNum"`
+	// Memory size of the storage node.
+	StorageNodeMem pulumi.IntInput `pulumi:"storageNodeMem"`
+	// Lower limit of the storage node disk size.
+	StorageNodeMinDisk pulumi.IntInput `pulumi:"storageNodeMinDisk"`
+	// Minimum number of storage nodes.
+	StorageNodeMinNum pulumi.IntInput `pulumi:"storageNodeMinNum"`
+	// Disk type, CLOUD_HSSD enhanced SSD, CLOUD_TCS local SSD disk.
+	StorageType pulumi.StringInput `pulumi:"storageType"`
+}
+
+func (GetSpecsHybridNodeSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSpecsHybridNodeSpec)(nil)).Elem()
+}
+
+func (i GetSpecsHybridNodeSpecArgs) ToGetSpecsHybridNodeSpecOutput() GetSpecsHybridNodeSpecOutput {
+	return i.ToGetSpecsHybridNodeSpecOutputWithContext(context.Background())
+}
+
+func (i GetSpecsHybridNodeSpecArgs) ToGetSpecsHybridNodeSpecOutputWithContext(ctx context.Context) GetSpecsHybridNodeSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSpecsHybridNodeSpecOutput)
+}
+
+// GetSpecsHybridNodeSpecArrayInput is an input type that accepts GetSpecsHybridNodeSpecArray and GetSpecsHybridNodeSpecArrayOutput values.
+// You can construct a concrete instance of `GetSpecsHybridNodeSpecArrayInput` via:
+//
+//	GetSpecsHybridNodeSpecArray{ GetSpecsHybridNodeSpecArgs{...} }
+type GetSpecsHybridNodeSpecArrayInput interface {
+	pulumi.Input
+
+	ToGetSpecsHybridNodeSpecArrayOutput() GetSpecsHybridNodeSpecArrayOutput
+	ToGetSpecsHybridNodeSpecArrayOutputWithContext(context.Context) GetSpecsHybridNodeSpecArrayOutput
+}
+
+type GetSpecsHybridNodeSpecArray []GetSpecsHybridNodeSpecInput
+
+func (GetSpecsHybridNodeSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSpecsHybridNodeSpec)(nil)).Elem()
+}
+
+func (i GetSpecsHybridNodeSpecArray) ToGetSpecsHybridNodeSpecArrayOutput() GetSpecsHybridNodeSpecArrayOutput {
+	return i.ToGetSpecsHybridNodeSpecArrayOutputWithContext(context.Background())
+}
+
+func (i GetSpecsHybridNodeSpecArray) ToGetSpecsHybridNodeSpecArrayOutputWithContext(ctx context.Context) GetSpecsHybridNodeSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSpecsHybridNodeSpecArrayOutput)
+}
+
+type GetSpecsHybridNodeSpecOutput struct{ *pulumi.OutputState }
+
+func (GetSpecsHybridNodeSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSpecsHybridNodeSpec)(nil)).Elem()
+}
+
+func (o GetSpecsHybridNodeSpecOutput) ToGetSpecsHybridNodeSpecOutput() GetSpecsHybridNodeSpecOutput {
+	return o
+}
+
+func (o GetSpecsHybridNodeSpecOutput) ToGetSpecsHybridNodeSpecOutputWithContext(ctx context.Context) GetSpecsHybridNodeSpecOutput {
+	return o
+}
+
+// Disk type category: CLOUD_DISK for cloud disk, LOCAL_DISK for local disk.
+func (o GetSpecsHybridNodeSpecOutput) DiskTypeCategory() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) string { return v.DiskTypeCategory }).(pulumi.StringOutput)
+}
+
+// List of billing modes supported by the spec.
+func (o GetSpecsHybridNodeSpecOutput) InstanceModes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) []string { return v.InstanceModes }).(pulumi.StringArrayOutput)
+}
+
+// Spec code.
+func (o GetSpecsHybridNodeSpecOutput) SpecCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) string { return v.SpecCode }).(pulumi.StringOutput)
+}
+
+// Number of CPU cores of the storage node.
+func (o GetSpecsHybridNodeSpecOutput) StorageNodeCpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) int { return v.StorageNodeCpu }).(pulumi.IntOutput)
+}
+
+// Default disk size of the storage node, used for frontend display.
+func (o GetSpecsHybridNodeSpecOutput) StorageNodeDefaultDisk() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) int { return v.StorageNodeDefaultDisk }).(pulumi.IntOutput)
+}
+
+// Upper limit of the storage node disk size.
+func (o GetSpecsHybridNodeSpecOutput) StorageNodeMaxDisk() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) int { return v.StorageNodeMaxDisk }).(pulumi.IntOutput)
+}
+
+// Maximum number of storage nodes.
+func (o GetSpecsHybridNodeSpecOutput) StorageNodeMaxNum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) int { return v.StorageNodeMaxNum }).(pulumi.IntOutput)
+}
+
+// Memory size of the storage node.
+func (o GetSpecsHybridNodeSpecOutput) StorageNodeMem() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) int { return v.StorageNodeMem }).(pulumi.IntOutput)
+}
+
+// Lower limit of the storage node disk size.
+func (o GetSpecsHybridNodeSpecOutput) StorageNodeMinDisk() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) int { return v.StorageNodeMinDisk }).(pulumi.IntOutput)
+}
+
+// Minimum number of storage nodes.
+func (o GetSpecsHybridNodeSpecOutput) StorageNodeMinNum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) int { return v.StorageNodeMinNum }).(pulumi.IntOutput)
+}
+
+// Disk type, CLOUD_HSSD enhanced SSD, CLOUD_TCS local SSD disk.
+func (o GetSpecsHybridNodeSpecOutput) StorageType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSpecsHybridNodeSpec) string { return v.StorageType }).(pulumi.StringOutput)
+}
+
+type GetSpecsHybridNodeSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSpecsHybridNodeSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSpecsHybridNodeSpec)(nil)).Elem()
+}
+
+func (o GetSpecsHybridNodeSpecArrayOutput) ToGetSpecsHybridNodeSpecArrayOutput() GetSpecsHybridNodeSpecArrayOutput {
+	return o
+}
+
+func (o GetSpecsHybridNodeSpecArrayOutput) ToGetSpecsHybridNodeSpecArrayOutputWithContext(ctx context.Context) GetSpecsHybridNodeSpecArrayOutput {
+	return o
+}
+
+func (o GetSpecsHybridNodeSpecArrayOutput) Index(i pulumi.IntInput) GetSpecsHybridNodeSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSpecsHybridNodeSpec {
+		return vs[0].([]GetSpecsHybridNodeSpec)[vs[1].(int)]
+	}).(GetSpecsHybridNodeSpecOutput)
+}
+
+type GetSpecsServerlessCcuSpec struct {
+	// Range of maximum CCU values.
+	MaxCcus []float64 `pulumi:"maxCcus"`
+	// Minimum CCU value.
+	MinCcu float64 `pulumi:"minCcu"`
+}
+
+// GetSpecsServerlessCcuSpecInput is an input type that accepts GetSpecsServerlessCcuSpecArgs and GetSpecsServerlessCcuSpecOutput values.
+// You can construct a concrete instance of `GetSpecsServerlessCcuSpecInput` via:
+//
+//	GetSpecsServerlessCcuSpecArgs{...}
+type GetSpecsServerlessCcuSpecInput interface {
+	pulumi.Input
+
+	ToGetSpecsServerlessCcuSpecOutput() GetSpecsServerlessCcuSpecOutput
+	ToGetSpecsServerlessCcuSpecOutputWithContext(context.Context) GetSpecsServerlessCcuSpecOutput
+}
+
+type GetSpecsServerlessCcuSpecArgs struct {
+	// Range of maximum CCU values.
+	MaxCcus pulumi.Float64ArrayInput `pulumi:"maxCcus"`
+	// Minimum CCU value.
+	MinCcu pulumi.Float64Input `pulumi:"minCcu"`
+}
+
+func (GetSpecsServerlessCcuSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSpecsServerlessCcuSpec)(nil)).Elem()
+}
+
+func (i GetSpecsServerlessCcuSpecArgs) ToGetSpecsServerlessCcuSpecOutput() GetSpecsServerlessCcuSpecOutput {
+	return i.ToGetSpecsServerlessCcuSpecOutputWithContext(context.Background())
+}
+
+func (i GetSpecsServerlessCcuSpecArgs) ToGetSpecsServerlessCcuSpecOutputWithContext(ctx context.Context) GetSpecsServerlessCcuSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSpecsServerlessCcuSpecOutput)
+}
+
+// GetSpecsServerlessCcuSpecArrayInput is an input type that accepts GetSpecsServerlessCcuSpecArray and GetSpecsServerlessCcuSpecArrayOutput values.
+// You can construct a concrete instance of `GetSpecsServerlessCcuSpecArrayInput` via:
+//
+//	GetSpecsServerlessCcuSpecArray{ GetSpecsServerlessCcuSpecArgs{...} }
+type GetSpecsServerlessCcuSpecArrayInput interface {
+	pulumi.Input
+
+	ToGetSpecsServerlessCcuSpecArrayOutput() GetSpecsServerlessCcuSpecArrayOutput
+	ToGetSpecsServerlessCcuSpecArrayOutputWithContext(context.Context) GetSpecsServerlessCcuSpecArrayOutput
+}
+
+type GetSpecsServerlessCcuSpecArray []GetSpecsServerlessCcuSpecInput
+
+func (GetSpecsServerlessCcuSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSpecsServerlessCcuSpec)(nil)).Elem()
+}
+
+func (i GetSpecsServerlessCcuSpecArray) ToGetSpecsServerlessCcuSpecArrayOutput() GetSpecsServerlessCcuSpecArrayOutput {
+	return i.ToGetSpecsServerlessCcuSpecArrayOutputWithContext(context.Background())
+}
+
+func (i GetSpecsServerlessCcuSpecArray) ToGetSpecsServerlessCcuSpecArrayOutputWithContext(ctx context.Context) GetSpecsServerlessCcuSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSpecsServerlessCcuSpecArrayOutput)
+}
+
+type GetSpecsServerlessCcuSpecOutput struct{ *pulumi.OutputState }
+
+func (GetSpecsServerlessCcuSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSpecsServerlessCcuSpec)(nil)).Elem()
+}
+
+func (o GetSpecsServerlessCcuSpecOutput) ToGetSpecsServerlessCcuSpecOutput() GetSpecsServerlessCcuSpecOutput {
+	return o
+}
+
+func (o GetSpecsServerlessCcuSpecOutput) ToGetSpecsServerlessCcuSpecOutputWithContext(ctx context.Context) GetSpecsServerlessCcuSpecOutput {
+	return o
+}
+
+// Range of maximum CCU values.
+func (o GetSpecsServerlessCcuSpecOutput) MaxCcus() pulumi.Float64ArrayOutput {
+	return o.ApplyT(func(v GetSpecsServerlessCcuSpec) []float64 { return v.MaxCcus }).(pulumi.Float64ArrayOutput)
+}
+
+// Minimum CCU value.
+func (o GetSpecsServerlessCcuSpecOutput) MinCcu() pulumi.Float64Output {
+	return o.ApplyT(func(v GetSpecsServerlessCcuSpec) float64 { return v.MinCcu }).(pulumi.Float64Output)
+}
+
+type GetSpecsServerlessCcuSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSpecsServerlessCcuSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSpecsServerlessCcuSpec)(nil)).Elem()
+}
+
+func (o GetSpecsServerlessCcuSpecArrayOutput) ToGetSpecsServerlessCcuSpecArrayOutput() GetSpecsServerlessCcuSpecArrayOutput {
+	return o
+}
+
+func (o GetSpecsServerlessCcuSpecArrayOutput) ToGetSpecsServerlessCcuSpecArrayOutputWithContext(ctx context.Context) GetSpecsServerlessCcuSpecArrayOutput {
+	return o
+}
+
+func (o GetSpecsServerlessCcuSpecArrayOutput) Index(i pulumi.IntInput) GetSpecsServerlessCcuSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSpecsServerlessCcuSpec {
+		return vs[0].([]GetSpecsServerlessCcuSpec)[vs[1].(int)]
+	}).(GetSpecsServerlessCcuSpecOutput)
+}
+
+type GetSpecsServerlessNodeNumSpec struct {
+	// Maximum number of nodes.
+	MaxNodeNum int `pulumi:"maxNodeNum"`
+	// Minimum number of nodes.
+	MinNodeNum int `pulumi:"minNodeNum"`
+}
+
+// GetSpecsServerlessNodeNumSpecInput is an input type that accepts GetSpecsServerlessNodeNumSpecArgs and GetSpecsServerlessNodeNumSpecOutput values.
+// You can construct a concrete instance of `GetSpecsServerlessNodeNumSpecInput` via:
+//
+//	GetSpecsServerlessNodeNumSpecArgs{...}
+type GetSpecsServerlessNodeNumSpecInput interface {
+	pulumi.Input
+
+	ToGetSpecsServerlessNodeNumSpecOutput() GetSpecsServerlessNodeNumSpecOutput
+	ToGetSpecsServerlessNodeNumSpecOutputWithContext(context.Context) GetSpecsServerlessNodeNumSpecOutput
+}
+
+type GetSpecsServerlessNodeNumSpecArgs struct {
+	// Maximum number of nodes.
+	MaxNodeNum pulumi.IntInput `pulumi:"maxNodeNum"`
+	// Minimum number of nodes.
+	MinNodeNum pulumi.IntInput `pulumi:"minNodeNum"`
+}
+
+func (GetSpecsServerlessNodeNumSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSpecsServerlessNodeNumSpec)(nil)).Elem()
+}
+
+func (i GetSpecsServerlessNodeNumSpecArgs) ToGetSpecsServerlessNodeNumSpecOutput() GetSpecsServerlessNodeNumSpecOutput {
+	return i.ToGetSpecsServerlessNodeNumSpecOutputWithContext(context.Background())
+}
+
+func (i GetSpecsServerlessNodeNumSpecArgs) ToGetSpecsServerlessNodeNumSpecOutputWithContext(ctx context.Context) GetSpecsServerlessNodeNumSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSpecsServerlessNodeNumSpecOutput)
+}
+
+// GetSpecsServerlessNodeNumSpecArrayInput is an input type that accepts GetSpecsServerlessNodeNumSpecArray and GetSpecsServerlessNodeNumSpecArrayOutput values.
+// You can construct a concrete instance of `GetSpecsServerlessNodeNumSpecArrayInput` via:
+//
+//	GetSpecsServerlessNodeNumSpecArray{ GetSpecsServerlessNodeNumSpecArgs{...} }
+type GetSpecsServerlessNodeNumSpecArrayInput interface {
+	pulumi.Input
+
+	ToGetSpecsServerlessNodeNumSpecArrayOutput() GetSpecsServerlessNodeNumSpecArrayOutput
+	ToGetSpecsServerlessNodeNumSpecArrayOutputWithContext(context.Context) GetSpecsServerlessNodeNumSpecArrayOutput
+}
+
+type GetSpecsServerlessNodeNumSpecArray []GetSpecsServerlessNodeNumSpecInput
+
+func (GetSpecsServerlessNodeNumSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSpecsServerlessNodeNumSpec)(nil)).Elem()
+}
+
+func (i GetSpecsServerlessNodeNumSpecArray) ToGetSpecsServerlessNodeNumSpecArrayOutput() GetSpecsServerlessNodeNumSpecArrayOutput {
+	return i.ToGetSpecsServerlessNodeNumSpecArrayOutputWithContext(context.Background())
+}
+
+func (i GetSpecsServerlessNodeNumSpecArray) ToGetSpecsServerlessNodeNumSpecArrayOutputWithContext(ctx context.Context) GetSpecsServerlessNodeNumSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSpecsServerlessNodeNumSpecArrayOutput)
+}
+
+type GetSpecsServerlessNodeNumSpecOutput struct{ *pulumi.OutputState }
+
+func (GetSpecsServerlessNodeNumSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSpecsServerlessNodeNumSpec)(nil)).Elem()
+}
+
+func (o GetSpecsServerlessNodeNumSpecOutput) ToGetSpecsServerlessNodeNumSpecOutput() GetSpecsServerlessNodeNumSpecOutput {
+	return o
+}
+
+func (o GetSpecsServerlessNodeNumSpecOutput) ToGetSpecsServerlessNodeNumSpecOutputWithContext(ctx context.Context) GetSpecsServerlessNodeNumSpecOutput {
+	return o
+}
+
+// Maximum number of nodes.
+func (o GetSpecsServerlessNodeNumSpecOutput) MaxNodeNum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSpecsServerlessNodeNumSpec) int { return v.MaxNodeNum }).(pulumi.IntOutput)
+}
+
+// Minimum number of nodes.
+func (o GetSpecsServerlessNodeNumSpecOutput) MinNodeNum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetSpecsServerlessNodeNumSpec) int { return v.MinNodeNum }).(pulumi.IntOutput)
+}
+
+type GetSpecsServerlessNodeNumSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSpecsServerlessNodeNumSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSpecsServerlessNodeNumSpec)(nil)).Elem()
+}
+
+func (o GetSpecsServerlessNodeNumSpecArrayOutput) ToGetSpecsServerlessNodeNumSpecArrayOutput() GetSpecsServerlessNodeNumSpecArrayOutput {
+	return o
+}
+
+func (o GetSpecsServerlessNodeNumSpecArrayOutput) ToGetSpecsServerlessNodeNumSpecArrayOutputWithContext(ctx context.Context) GetSpecsServerlessNodeNumSpecArrayOutput {
+	return o
+}
+
+func (o GetSpecsServerlessNodeNumSpecArrayOutput) Index(i pulumi.IntInput) GetSpecsServerlessNodeNumSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSpecsServerlessNodeNumSpec {
+		return vs[0].([]GetSpecsServerlessNodeNumSpec)[vs[1].(int)]
+	}).(GetSpecsServerlessNodeNumSpecOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*CloneInstanceResourceTagInput)(nil)).Elem(), CloneInstanceResourceTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloneInstanceResourceTagArrayInput)(nil)).Elem(), CloneInstanceResourceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloneInstanceTimeoutsInput)(nil)).Elem(), CloneInstanceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CloneInstanceTimeoutsPtrInput)(nil)).Elem(), CloneInstanceTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceAutoScaleConfigInput)(nil)).Elem(), DbInstanceAutoScaleConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceAutoScaleConfigArrayInput)(nil)).Elem(), DbInstanceAutoScaleConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceInitParamInput)(nil)).Elem(), DbInstanceInitParamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceInitParamArrayInput)(nil)).Elem(), DbInstanceInitParamArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceResourceTagInput)(nil)).Elem(), DbInstanceResourceTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DbInstanceResourceTagArrayInput)(nil)).Elem(), DbInstanceResourceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbsBackupPolicyConfigBackupPolicyInput)(nil)).Elem(), DbsBackupPolicyConfigBackupPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbsBackupPolicyConfigBackupPolicyPtrInput)(nil)).Elem(), DbsBackupPolicyConfigBackupPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbsBackupTimeoutsInput)(nil)).Elem(), DbsBackupTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbsBackupTimeoutsPtrInput)(nil)).Elem(), DbsBackupTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StandbyDbInstanceResourceTagInput)(nil)).Elem(), StandbyDbInstanceResourceTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StandbyDbInstanceResourceTagArrayInput)(nil)).Elem(), StandbyDbInstanceResourceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StandbyDbInstanceTimeoutsInput)(nil)).Elem(), StandbyDbInstanceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StandbyDbInstanceTimeoutsPtrInput)(nil)).Elem(), StandbyDbInstanceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPrivilegeConfigDatabasePrivilegeInput)(nil)).Elem(), UserPrivilegeConfigDatabasePrivilegeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPrivilegeConfigDatabasePrivilegeArrayInput)(nil)).Elem(), UserPrivilegeConfigDatabasePrivilegeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPrivilegeConfigTablePrivilegeInput)(nil)).Elem(), UserPrivilegeConfigTablePrivilegeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPrivilegeConfigTablePrivilegeArrayInput)(nil)).Elem(), UserPrivilegeConfigTablePrivilegeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserTimeoutsInput)(nil)).Elem(), UserTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserTimeoutsPtrInput)(nil)).Elem(), UserTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbEnginesItemInput)(nil)).Elem(), GetDbEnginesItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDbEnginesItemArrayInput)(nil)).Elem(), GetDbEnginesItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSaleInfoRegionListInput)(nil)).Elem(), GetSaleInfoRegionListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSaleInfoRegionListArrayInput)(nil)).Elem(), GetSaleInfoRegionListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSaleInfoRegionListZoneGroupInput)(nil)).Elem(), GetSaleInfoRegionListZoneGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSaleInfoRegionListZoneGroupArrayInput)(nil)).Elem(), GetSaleInfoRegionListZoneGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSaleInfoRegionListZoneListInput)(nil)).Elem(), GetSaleInfoRegionListZoneListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSaleInfoRegionListZoneListArrayInput)(nil)).Elem(), GetSaleInfoRegionListZoneListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSpecsHybridNodeSpecInput)(nil)).Elem(), GetSpecsHybridNodeSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSpecsHybridNodeSpecArrayInput)(nil)).Elem(), GetSpecsHybridNodeSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSpecsServerlessCcuSpecInput)(nil)).Elem(), GetSpecsServerlessCcuSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSpecsServerlessCcuSpecArrayInput)(nil)).Elem(), GetSpecsServerlessCcuSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSpecsServerlessNodeNumSpecInput)(nil)).Elem(), GetSpecsServerlessNodeNumSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSpecsServerlessNodeNumSpecArrayInput)(nil)).Elem(), GetSpecsServerlessNodeNumSpecArray{})
+	pulumi.RegisterOutputType(CloneInstanceResourceTagOutput{})
+	pulumi.RegisterOutputType(CloneInstanceResourceTagArrayOutput{})
+	pulumi.RegisterOutputType(CloneInstanceTimeoutsOutput{})
+	pulumi.RegisterOutputType(CloneInstanceTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(DbInstanceAutoScaleConfigOutput{})
 	pulumi.RegisterOutputType(DbInstanceAutoScaleConfigArrayOutput{})
 	pulumi.RegisterOutputType(DbInstanceInitParamOutput{})
 	pulumi.RegisterOutputType(DbInstanceInitParamArrayOutput{})
 	pulumi.RegisterOutputType(DbInstanceResourceTagOutput{})
 	pulumi.RegisterOutputType(DbInstanceResourceTagArrayOutput{})
+	pulumi.RegisterOutputType(DbsBackupPolicyConfigBackupPolicyOutput{})
+	pulumi.RegisterOutputType(DbsBackupPolicyConfigBackupPolicyPtrOutput{})
+	pulumi.RegisterOutputType(DbsBackupTimeoutsOutput{})
+	pulumi.RegisterOutputType(DbsBackupTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(StandbyDbInstanceResourceTagOutput{})
+	pulumi.RegisterOutputType(StandbyDbInstanceResourceTagArrayOutput{})
+	pulumi.RegisterOutputType(StandbyDbInstanceTimeoutsOutput{})
+	pulumi.RegisterOutputType(StandbyDbInstanceTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(UserPrivilegeConfigDatabasePrivilegeOutput{})
+	pulumi.RegisterOutputType(UserPrivilegeConfigDatabasePrivilegeArrayOutput{})
+	pulumi.RegisterOutputType(UserPrivilegeConfigTablePrivilegeOutput{})
+	pulumi.RegisterOutputType(UserPrivilegeConfigTablePrivilegeArrayOutput{})
+	pulumi.RegisterOutputType(UserTimeoutsOutput{})
+	pulumi.RegisterOutputType(UserTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(GetDbEnginesItemOutput{})
+	pulumi.RegisterOutputType(GetDbEnginesItemArrayOutput{})
+	pulumi.RegisterOutputType(GetSaleInfoRegionListOutput{})
+	pulumi.RegisterOutputType(GetSaleInfoRegionListArrayOutput{})
+	pulumi.RegisterOutputType(GetSaleInfoRegionListZoneGroupOutput{})
+	pulumi.RegisterOutputType(GetSaleInfoRegionListZoneGroupArrayOutput{})
+	pulumi.RegisterOutputType(GetSaleInfoRegionListZoneListOutput{})
+	pulumi.RegisterOutputType(GetSaleInfoRegionListZoneListArrayOutput{})
+	pulumi.RegisterOutputType(GetSpecsHybridNodeSpecOutput{})
+	pulumi.RegisterOutputType(GetSpecsHybridNodeSpecArrayOutput{})
+	pulumi.RegisterOutputType(GetSpecsServerlessCcuSpecOutput{})
+	pulumi.RegisterOutputType(GetSpecsServerlessCcuSpecArrayOutput{})
+	pulumi.RegisterOutputType(GetSpecsServerlessNodeNumSpecOutput{})
+	pulumi.RegisterOutputType(GetSpecsServerlessNodeNumSpecArrayOutput{})
 }

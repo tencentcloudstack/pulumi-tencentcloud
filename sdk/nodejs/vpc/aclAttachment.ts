@@ -7,6 +7,51 @@ import * as utilities from "../utilities";
 /**
  * Provide a resource to attach an existing subnet to Network ACL.
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     vpcId: vpc.id,
+ *     name: "subnet-example",
+ *     cidrBlock: "10.0.0.0/16",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ * });
+ * const example = new tencentcloud.vpc.Acl("example", {
+ *     vpcId: vpc.id,
+ *     name: "tf-example",
+ *     ingresses: [
+ *         "ACCEPT#192.168.1.0/24#800#TCP",
+ *         "ACCEPT#192.168.1.0/24#800-900#TCP",
+ *     ],
+ *     egresses: [
+ *         "ACCEPT#192.168.1.0/24#800#TCP",
+ *         "ACCEPT#192.168.1.0/24#800-900#TCP",
+ *     ],
+ * });
+ * const attachment = new tencentcloud.vpc.AclAttachment("attachment", {
+ *     aclId: example.id,
+ *     subnetId: subnet.id,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [AssociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35623)
+ * * Read: [DescribeNetworkAcls](https://www.tencentcloud.com/document/api/215/35620)
+ * * Delete: [DisassociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35619)
+ *
  * ## Import
  *
  * Acl attachment can be imported using the id, e.g.

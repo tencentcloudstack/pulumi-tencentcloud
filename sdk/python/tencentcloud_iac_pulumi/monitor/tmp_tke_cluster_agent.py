@@ -139,18 +139,38 @@ class TmpTkeClusterAgent(pulumi.CustomResource):
         second_vpc_id = vpc_two.instance_lists[0].vpc_id
         second_subnet_id = vpc_two.instance_lists[0].subnet_id
         sg = tencentcloud.security.Group("sg", name="tf-example-sg")
-        sg_id = sg.id
+        sg_rule = tencentcloud.security.GroupRuleSet("sg_rule",
+            security_group_id=sg.id,
+            ingresses=[
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "10.0.0.0/16",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "172.16.0.0/22",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
+            ],
+            egresses=[{
+                "action": "ACCEPT",
+                "cidr_block": "172.16.0.0/22",
+                "protocol": "ALL",
+                "port": "ALL",
+            }])
+        sg_id = sg_rule.id
         default = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
             image_name_regex="Final")
         image_id = default.image_id
-        sg_rule = tencentcloud.SecurityGroupLiteRule("sg_rule",
-            security_group_id=sg.id,
-            ingresses=[
-                ACCEPT#10.0.0.0/16#ALL#ALL,
-                ACCEPT#172.16.0.0/22#ALL#ALL,
-                DROP#0.0.0.0/0#ALL#ALL,
-            ],
-            egresses=[ACCEPT#172.16.0.0/22#ALL#ALL])
         example = tencentcloud.kubernetes.Cluster("example",
             vpc_id=first_vpc_id,
             cluster_cidr=example_cluster_cidr,
@@ -291,18 +311,38 @@ class TmpTkeClusterAgent(pulumi.CustomResource):
         second_vpc_id = vpc_two.instance_lists[0].vpc_id
         second_subnet_id = vpc_two.instance_lists[0].subnet_id
         sg = tencentcloud.security.Group("sg", name="tf-example-sg")
-        sg_id = sg.id
+        sg_rule = tencentcloud.security.GroupRuleSet("sg_rule",
+            security_group_id=sg.id,
+            ingresses=[
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "10.0.0.0/16",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "172.16.0.0/22",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
+            ],
+            egresses=[{
+                "action": "ACCEPT",
+                "cidr_block": "172.16.0.0/22",
+                "protocol": "ALL",
+                "port": "ALL",
+            }])
+        sg_id = sg_rule.id
         default = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
             image_name_regex="Final")
         image_id = default.image_id
-        sg_rule = tencentcloud.SecurityGroupLiteRule("sg_rule",
-            security_group_id=sg.id,
-            ingresses=[
-                ACCEPT#10.0.0.0/16#ALL#ALL,
-                ACCEPT#172.16.0.0/22#ALL#ALL,
-                DROP#0.0.0.0/0#ALL#ALL,
-            ],
-            egresses=[ACCEPT#172.16.0.0/22#ALL#ALL])
         example = tencentcloud.kubernetes.Cluster("example",
             vpc_id=first_vpc_id,
             cluster_cidr=example_cluster_cidr,

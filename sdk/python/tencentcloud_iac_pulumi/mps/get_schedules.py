@@ -121,6 +121,23 @@ def get_schedules(result_output_file: Optional[_builtins.str] = None,
     schedules = tencentcloud.mps.get_schedules(status="Enabled")
     ```
 
+    ### Query the specified one.
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    schedules = tencentcloud.mps.get_schedules(schedule_ids=[12345],
+        trigger_type="CosFileUpload",
+        status="Enabled")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeSchedules](https://www.tencentcloud.com/document/api/1041/54033)
+
 
     :param _builtins.str result_output_file: Used to save results.
     :param Sequence[_builtins.int] schedule_ids: The IDs of the schemes to query. Array length limit: 100.
@@ -160,6 +177,23 @@ def get_schedules_output(result_output_file: pulumi.Input[Optional[Optional[_bui
 
     schedules = tencentcloud.mps.get_schedules(status="Enabled")
     ```
+
+    ### Query the specified one.
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    schedules = tencentcloud.mps.get_schedules(schedule_ids=[12345],
+        trigger_type="CosFileUpload",
+        status="Enabled")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeSchedules](https://www.tencentcloud.com/document/api/1041/54033)
 
 
     :param _builtins.str result_output_file: Used to save results.

@@ -60,7 +60,7 @@ class DbInstanceArgs:
         :param pulumi.Input[_builtins.str] dcn_instance_id: DCN source instance ID.
         :param pulumi.Input[_builtins.str] dcn_region: DCN source region.
         :param pulumi.Input[_builtins.bool] extranet_access: Whether to open the extranet access.
-        :param pulumi.Input[Sequence[pulumi.Input['DbInstanceInitParamArgs']]] init_params: parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        :param pulumi.Input[Sequence[pulumi.Input['DbInstanceInitParamArgs']]] init_params: Parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         :param pulumi.Input[_builtins.str] instance_name: Instance name, you can set the name of the instance independently through this field.
         :param pulumi.Input[_builtins.int] ipv6_flag: Whether to support IPv6.
         :param pulumi.Input[_builtins.int] project_id: Project ID, which can be obtained by viewing the project list, if not passed, it will be associated with the default project.
@@ -261,7 +261,7 @@ class DbInstanceArgs:
     @pulumi.getter(name="initParams")
     def init_params(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbInstanceInitParamArgs']]]]:
         """
-        parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        Parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         """
         return pulumi.get(self, "init_params")
 
@@ -426,7 +426,7 @@ class _DbInstanceState:
         :param pulumi.Input[_builtins.str] dcn_instance_id: DCN source instance ID.
         :param pulumi.Input[_builtins.str] dcn_region: DCN source region.
         :param pulumi.Input[_builtins.bool] extranet_access: Whether to open the extranet access.
-        :param pulumi.Input[Sequence[pulumi.Input['DbInstanceInitParamArgs']]] init_params: parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        :param pulumi.Input[Sequence[pulumi.Input['DbInstanceInitParamArgs']]] init_params: Parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         :param pulumi.Input[_builtins.str] instance_name: Instance name, you can set the name of the instance independently through this field.
         :param pulumi.Input[_builtins.int] ipv6_flag: Whether to support IPv6.
         :param pulumi.Input[_builtins.int] period: The length of time you want to buy, unit: month.
@@ -570,7 +570,7 @@ class _DbInstanceState:
     @pulumi.getter(name="initParams")
     def init_params(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['DbInstanceInitParamArgs']]]]:
         """
-        parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        Parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         """
         return pulumi.get(self, "init_params")
 
@@ -814,7 +814,86 @@ class DbInstance(pulumi.CustomResource):
                  zones: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
-        Create a DbInstance resource with the given unique name, props, and options.
+        Provides a resource to create a dcdb db_instance
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        db_instance = tencentcloud.dcdb.DbInstance("db_instance",
+            instance_name="test_dcdb_db_instance",
+            zones=["ap-guangzhou-5"],
+            period=1,
+            shard_memory=2,
+            shard_storage=10,
+            shard_node_count=2,
+            shard_count=2,
+            vpc_id=vpc_id,
+            subnet_id=subnet_id,
+            db_version_id="8.0",
+            resource_tags=[{
+                "tag_key": "aaa",
+                "tag_value": "bbb",
+            }],
+            init_params=[
+                {
+                    "param": "character_set_server",
+                    "value": "utf8mb4",
+                },
+                {
+                    "param": "lower_case_table_names",
+                    "value": "1",
+                },
+                {
+                    "param": "sync_mode",
+                    "value": "2",
+                },
+                {
+                    "param": "innodb_page_size",
+                    "value": "16384",
+                },
+            ],
+            security_group_ids=[sg_id])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CloseDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34451)
+          - [CreateDCDBInstance](https://www.tencentcloud.com/document/api/1042/52231)
+          - [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
+          - [DescribeDcnDetail](https://www.tencentcloud.com/document/api/1042/40671)
+          - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+          - [InitDCDBInstances](https://www.tencentcloud.com/document/api/1042/34436)
+          - [ModifyInstanceNetwork](https://www.tencentcloud.com/document/api/1042/51398)
+          - [OpenDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34431)
+        * Read:
+          - [DescribeDBSecurityGroups](https://www.tencentcloud.com/document/api/1042/39459)
+          - [DescribeDCDBInstanceDetail](https://www.tencentcloud.com/document/api/1042/54586)
+          - [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
+          - [DescribeDcnDetail](https://www.tencentcloud.com/document/api/1042/40671)
+        * Update:
+          - [CloseDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34451)
+          - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+          - [ModifyDBInstanceName](https://www.tencentcloud.com/document/api/1042/46993)
+          - [ModifyDBInstancesProject](https://www.tencentcloud.com/document/api/1042/34434)
+          - [ModifyInstanceNetwork](https://www.tencentcloud.com/document/api/1042/51398)
+          - [OpenDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34431)
+          - [RenewDCDBInstance](https://www.tencentcloud.com/search/?wd=RenewDCDBInstance&type=document&lang=en)
+        * Delete: [DestroyDCDBInstance](https://www.tencentcloud.com/document/api/1042/40886)
+
+        ## Import
+
+        dcdb db_instance can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Dcdb/dbInstance:DbInstance db_instance db_instance_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -824,7 +903,7 @@ class DbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] dcn_instance_id: DCN source instance ID.
         :param pulumi.Input[_builtins.str] dcn_region: DCN source region.
         :param pulumi.Input[_builtins.bool] extranet_access: Whether to open the extranet access.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceInitParamArgs', 'DbInstanceInitParamArgsDict']]]] init_params: parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceInitParamArgs', 'DbInstanceInitParamArgsDict']]]] init_params: Parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         :param pulumi.Input[_builtins.str] instance_name: Instance name, you can set the name of the instance independently through this field.
         :param pulumi.Input[_builtins.int] ipv6_flag: Whether to support IPv6.
         :param pulumi.Input[_builtins.int] period: The length of time you want to buy, unit: month.
@@ -849,7 +928,86 @@ class DbInstance(pulumi.CustomResource):
                  args: DbInstanceArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a DbInstance resource with the given unique name, props, and options.
+        Provides a resource to create a dcdb db_instance
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        db_instance = tencentcloud.dcdb.DbInstance("db_instance",
+            instance_name="test_dcdb_db_instance",
+            zones=["ap-guangzhou-5"],
+            period=1,
+            shard_memory=2,
+            shard_storage=10,
+            shard_node_count=2,
+            shard_count=2,
+            vpc_id=vpc_id,
+            subnet_id=subnet_id,
+            db_version_id="8.0",
+            resource_tags=[{
+                "tag_key": "aaa",
+                "tag_value": "bbb",
+            }],
+            init_params=[
+                {
+                    "param": "character_set_server",
+                    "value": "utf8mb4",
+                },
+                {
+                    "param": "lower_case_table_names",
+                    "value": "1",
+                },
+                {
+                    "param": "sync_mode",
+                    "value": "2",
+                },
+                {
+                    "param": "innodb_page_size",
+                    "value": "16384",
+                },
+            ],
+            security_group_ids=[sg_id])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CloseDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34451)
+          - [CreateDCDBInstance](https://www.tencentcloud.com/document/api/1042/52231)
+          - [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
+          - [DescribeDcnDetail](https://www.tencentcloud.com/document/api/1042/40671)
+          - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+          - [InitDCDBInstances](https://www.tencentcloud.com/document/api/1042/34436)
+          - [ModifyInstanceNetwork](https://www.tencentcloud.com/document/api/1042/51398)
+          - [OpenDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34431)
+        * Read:
+          - [DescribeDBSecurityGroups](https://www.tencentcloud.com/document/api/1042/39459)
+          - [DescribeDCDBInstanceDetail](https://www.tencentcloud.com/document/api/1042/54586)
+          - [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
+          - [DescribeDcnDetail](https://www.tencentcloud.com/document/api/1042/40671)
+        * Update:
+          - [CloseDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34451)
+          - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+          - [ModifyDBInstanceName](https://www.tencentcloud.com/document/api/1042/46993)
+          - [ModifyDBInstancesProject](https://www.tencentcloud.com/document/api/1042/34434)
+          - [ModifyInstanceNetwork](https://www.tencentcloud.com/document/api/1042/51398)
+          - [OpenDBExtranetAccess](https://www.tencentcloud.com/document/api/1042/34431)
+          - [RenewDCDBInstance](https://www.tencentcloud.com/search/?wd=RenewDCDBInstance&type=document&lang=en)
+        * Delete: [DestroyDCDBInstance](https://www.tencentcloud.com/document/api/1042/40886)
+
+        ## Import
+
+        dcdb db_instance can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Dcdb/dbInstance:DbInstance db_instance db_instance_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param DbInstanceArgs args: The arguments to use to populate this resource's properties.
@@ -981,7 +1139,7 @@ class DbInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] dcn_instance_id: DCN source instance ID.
         :param pulumi.Input[_builtins.str] dcn_region: DCN source region.
         :param pulumi.Input[_builtins.bool] extranet_access: Whether to open the extranet access.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceInitParamArgs', 'DbInstanceInitParamArgsDict']]]] init_params: parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        :param pulumi.Input[Sequence[pulumi.Input[Union['DbInstanceInitParamArgs', 'DbInstanceInitParamArgsDict']]]] init_params: Parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         :param pulumi.Input[_builtins.str] instance_name: Instance name, you can set the name of the instance independently through this field.
         :param pulumi.Input[_builtins.int] ipv6_flag: Whether to support IPv6.
         :param pulumi.Input[_builtins.int] period: The length of time you want to buy, unit: month.
@@ -1082,7 +1240,7 @@ class DbInstance(pulumi.CustomResource):
     @pulumi.getter(name="initParams")
     def init_params(self) -> pulumi.Output[Optional[Sequence['outputs.DbInstanceInitParam']]]:
         """
-        parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode ( Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate) .
+        Parameter list. The optional values of this interface are:  character_set_server (character set, must be passed),  lower_case_table_names (table name is case sensitive, must be passed, 0 - sensitive; 1 - insensitive),  innodb_page_size (innodb data page, default 16K),  sync_mode (Synchronous mode: 0 - asynchronous; 1 - strong synchronous; 2 - strong synchronous degenerate. The default is strong synchronous degenerate).
         """
         return pulumi.get(self, "init_params")
 

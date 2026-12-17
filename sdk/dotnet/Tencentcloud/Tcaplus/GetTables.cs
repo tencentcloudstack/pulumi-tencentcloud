@@ -14,18 +14,171 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tcaplus
     {
         /// <summary>
         /// Use this data source to query TcaplusDB tables.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var byCluster = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///     });
+        /// 
+        ///     var tablegroup = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:3",
+        ///     });
+        /// 
+        ///     var name = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:3",
+        ///         TableName = "guagua",
+        ///     });
+        /// 
+        ///     var id = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TableId = "tcaplus-faa65eb7",
+        ///     });
+        /// 
+        ///     var all = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:3",
+        ///         TableId = "tcaplus-faa65eb7",
+        ///         TableName = "guagua",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeTables](https://www.tencentcloud.com/document/api/1016/35036)
         /// </summary>
         public static Task<GetTablesResult> InvokeAsync(GetTablesArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTablesResult>("tencentcloud:Tcaplus/getTables:getTables", args ?? new GetTablesArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query TcaplusDB tables.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var byCluster = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///     });
+        /// 
+        ///     var tablegroup = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:3",
+        ///     });
+        /// 
+        ///     var name = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:3",
+        ///         TableName = "guagua",
+        ///     });
+        /// 
+        ///     var id = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TableId = "tcaplus-faa65eb7",
+        ///     });
+        /// 
+        ///     var all = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:3",
+        ///         TableId = "tcaplus-faa65eb7",
+        ///         TableName = "guagua",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeTables](https://www.tencentcloud.com/document/api/1016/35036)
         /// </summary>
         public static Output<GetTablesResult> Invoke(GetTablesInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetTablesResult>("tencentcloud:Tcaplus/getTables:getTables", args ?? new GetTablesInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query TcaplusDB tables.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var byCluster = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///     });
+        /// 
+        ///     var tablegroup = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:3",
+        ///     });
+        /// 
+        ///     var name = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:3",
+        ///         TableName = "guagua",
+        ///     });
+        /// 
+        ///     var id = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TableId = "tcaplus-faa65eb7",
+        ///     });
+        /// 
+        ///     var all = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:3",
+        ///         TableId = "tcaplus-faa65eb7",
+        ///         TableName = "guagua",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeTables](https://www.tencentcloud.com/document/api/1016/35036)
         /// </summary>
         public static Output<GetTablesResult> Invoke(GetTablesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetTablesResult>("tencentcloud:Tcaplus/getTables:getTables", args ?? new GetTablesInvokeArgs(), options.WithDefaults());

@@ -31,6 +31,89 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     // Query by `logsetName`
+        ///     var logsets = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "logsetName",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "cls_service_logging",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     // Query by `logsetId`
+        ///     var logsets2 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "logsetId",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "50d499a8-c4c0-4442-aa04-e8aa8a02437d",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     // Query by `tagKey`
+        ///     var logsets3 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "tagKey",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "createdBy",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     // Query by `tag:tagKey`
+        ///     var logsets4 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "tag:createdBy",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "terraform",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeLogsets](https://www.tencentcloud.com/document/api/614/42778)
         /// </summary>
         public static Task<GetLogsetsResult> InvokeAsync(GetLogsetsArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetLogsetsResult>("tencentcloud:Cls/getLogsets:getLogsets", args ?? new GetLogsetsArgs(), options.WithDefaults());
@@ -54,6 +137,89 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     // Query by `logsetName`
+        ///     var logsets = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "logsetName",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "cls_service_logging",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     // Query by `logsetId`
+        ///     var logsets2 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "logsetId",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "50d499a8-c4c0-4442-aa04-e8aa8a02437d",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     // Query by `tagKey`
+        ///     var logsets3 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "tagKey",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "createdBy",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     // Query by `tag:tagKey`
+        ///     var logsets4 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "tag:createdBy",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "terraform",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeLogsets](https://www.tencentcloud.com/document/api/614/42778)
         /// </summary>
         public static Output<GetLogsetsResult> Invoke(GetLogsetsInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetLogsetsResult>("tencentcloud:Cls/getLogsets:getLogsets", args ?? new GetLogsetsInvokeArgs(), options.WithDefaults());
@@ -77,6 +243,89 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls
         /// 
         /// });
         /// ```
+        /// 
+        /// ### Query by filters
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     // Query by `logsetName`
+        ///     var logsets = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "logsetName",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "cls_service_logging",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     // Query by `logsetId`
+        ///     var logsets2 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "logsetId",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "50d499a8-c4c0-4442-aa04-e8aa8a02437d",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     // Query by `tagKey`
+        ///     var logsets3 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "tagKey",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "createdBy",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        ///     // Query by `tag:tagKey`
+        ///     var logsets4 = Tencentcloud.Cls.GetLogsets.Invoke(new()
+        ///     {
+        ///         Filters = new[]
+        ///         {
+        ///             new Tencentcloud.Cls.Inputs.GetLogsetsFilterInputArgs
+        ///             {
+        ///                 Key = "tag:createdBy",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "terraform",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeLogsets](https://www.tencentcloud.com/document/api/614/42778)
         /// </summary>
         public static Output<GetLogsetsResult> Invoke(GetLogsetsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetLogsetsResult>("tencentcloud:Cls/getLogsets:getLogsets", args ?? new GetLogsetsInvokeArgs(), options.WithDefaults());

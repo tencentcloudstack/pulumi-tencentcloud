@@ -294,7 +294,6 @@ class TmpExporterIntegrationV2(pulumi.CustomResource):
         ```python
         import pulumi
         import json
-        import pulumi_tencentcloud as tencentcloud
         import tencentcloud_iac_pulumi as tencentcloud
 
         vpc = tencentcloud.vpc.Instance("vpc",
@@ -315,13 +314,13 @@ class TmpExporterIntegrationV2(pulumi.CustomResource):
                 "createdBy": "Terraform",
             })
         # Integration Center: CVM Scrape Job
-        example_monitor_tmp_exporter_integration = tencentcloud.MonitorTmpExporterIntegration("example",
+        example_tmp_exporter_integration_v2 = tencentcloud.monitor.TmpExporterIntegrationV2("example",
             instance_id=example.id,
-            kind=cvm-http-sd-exporter,
+            kind="cvm-http-sd-exporter",
             content=json.dumps({
-                kind: cvm-http-sd-exporter,
-                spec: {
-                    job: job_name: example-cvm-job-name
+                "kind": "cvm-http-sd-exporter",
+                "spec": {
+                    "job": \"\"\"job_name: example-cvm-job-name
         metrics_path: /metrics
         cvm_sd_configs:
         - region: ap-guangzhou
@@ -341,7 +340,7 @@ class TmpExporterIntegrationV2(pulumi.CustomResource):
           - source_labels: [__meta_cvm_region]
             target_label: region
             action: replace
-        ,
+        \"\"\",
                 },
             }))
         ```
@@ -466,7 +465,6 @@ class TmpExporterIntegrationV2(pulumi.CustomResource):
         ```python
         import pulumi
         import json
-        import pulumi_tencentcloud as tencentcloud
         import tencentcloud_iac_pulumi as tencentcloud
 
         vpc = tencentcloud.vpc.Instance("vpc",
@@ -487,13 +485,13 @@ class TmpExporterIntegrationV2(pulumi.CustomResource):
                 "createdBy": "Terraform",
             })
         # Integration Center: CVM Scrape Job
-        example_monitor_tmp_exporter_integration = tencentcloud.MonitorTmpExporterIntegration("example",
+        example_tmp_exporter_integration_v2 = tencentcloud.monitor.TmpExporterIntegrationV2("example",
             instance_id=example.id,
-            kind=cvm-http-sd-exporter,
+            kind="cvm-http-sd-exporter",
             content=json.dumps({
-                kind: cvm-http-sd-exporter,
-                spec: {
-                    job: job_name: example-cvm-job-name
+                "kind": "cvm-http-sd-exporter",
+                "spec": {
+                    "job": \"\"\"job_name: example-cvm-job-name
         metrics_path: /metrics
         cvm_sd_configs:
         - region: ap-guangzhou
@@ -513,7 +511,7 @@ class TmpExporterIntegrationV2(pulumi.CustomResource):
           - source_labels: [__meta_cvm_region]
             target_label: region
             action: replace
-        ,
+        \"\"\",
                 },
             }))
         ```

@@ -19,6 +19,27 @@ import * as utilities from "../utilities";
  *     upstreamId: "upstream-4n5bfklc",
  * });
  * ```
+ *
+ * ### Filtered Queries
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.apigateway.getUpstreams({
+ *     upstreamId: "upstream-4n5bfklc",
+ *     filters: [{
+ *         name: "ServiceId",
+ *         values: ["service-hvg0uueg"],
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeUpstreamBindApis](https://www.tencentcloud.com/search/?wd=DescribeUpstreamBindApis&type=document&lang=en)
  */
 export function getUpstreams(args: GetUpstreamsArgs, opts?: pulumi.InvokeOptions): Promise<GetUpstreamsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -76,6 +97,27 @@ export interface GetUpstreamsResult {
  *     upstreamId: "upstream-4n5bfklc",
  * });
  * ```
+ *
+ * ### Filtered Queries
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.apigateway.getUpstreams({
+ *     upstreamId: "upstream-4n5bfklc",
+ *     filters: [{
+ *         name: "ServiceId",
+ *         values: ["service-hvg0uueg"],
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeUpstreamBindApis](https://www.tencentcloud.com/search/?wd=DescribeUpstreamBindApis&type=document&lang=en)
  */
 export function getUpstreamsOutput(args: GetUpstreamsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetUpstreamsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

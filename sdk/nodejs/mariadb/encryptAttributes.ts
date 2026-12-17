@@ -4,6 +4,29 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a mariadb encryptAttributes
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const encryptAttributes = new tencentcloud.mariadb.EncryptAttributes("encrypt_attributes", {
+ *     instanceId: "tdsql-ow728lmc",
+ *     encryptEnabled: 1,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
+ * * Read: [DescribeDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53462)
+ * * Update: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
+ */
 export class EncryptAttributes extends pulumi.CustomResource {
     /**
      * Get an existing EncryptAttributes resource's state with the given name, ID, and optional extra

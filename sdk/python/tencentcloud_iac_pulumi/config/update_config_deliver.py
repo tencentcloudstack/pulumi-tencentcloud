@@ -280,6 +280,14 @@ class UpdateConfigDeliver(pulumi.CustomResource):
         * Read: [DescribeConfigDeliver](https://www.tencentcloud.com/document/api/1164/84992)
         * Update: [UpdateConfigDeliver](https://www.tencentcloud.com/document/api/1164/84990)
 
+        ## Import
+
+        Config delivery settings can be imported using the region, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Config/updateConfigDeliver:UpdateConfigDeliver example ap-guangzhou
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -321,6 +329,14 @@ class UpdateConfigDeliver(pulumi.CustomResource):
         * Create: [UpdateConfigDeliver](https://www.tencentcloud.com/document/api/1164/84990)
         * Read: [DescribeConfigDeliver](https://www.tencentcloud.com/document/api/1164/84992)
         * Update: [UpdateConfigDeliver](https://www.tencentcloud.com/document/api/1164/84990)
+
+        ## Import
+
+        Config delivery settings can be imported using the region, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Config/updateConfigDeliver:UpdateConfigDeliver example ap-guangzhou
+        ```
 
 
         :param str resource_name: The name of the resource.

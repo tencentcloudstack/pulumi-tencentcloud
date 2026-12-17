@@ -38,6 +38,56 @@ import (
 //	}
 //
 // ```
+//
+// ### Query HA vips by filters
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ha"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := ha.GetVips(ctx, &ha.GetVipsArgs{
+//				Name: pulumi.StringRef("tf-example"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = ha.GetVips(ctx, &ha.GetVipsArgs{
+//				Id: pulumi.StringRef("havip-rg9y1k2c"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = ha.GetVips(ctx, &ha.GetVipsArgs{
+//				VpcId: pulumi.StringRef("vpc-q23dnivj"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = ha.GetVips(ctx, &ha.GetVipsArgs{
+//				SubnetId: pulumi.StringRef("subnet-g6c7yi7o"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeHaVips](https://www.tencentcloud.com/document/api/215/34762)
 func GetVips(ctx *pulumi.Context, args *GetVipsArgs, opts ...pulumi.InvokeOption) (*GetVipsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetVipsResult

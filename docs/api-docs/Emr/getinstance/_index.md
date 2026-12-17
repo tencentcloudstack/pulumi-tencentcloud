@@ -30,9 +30,15 @@ The EMR data source fetch proper EMR from user's EMR pool.
 import * as pulumi from "@pulumi/pulumi";
 import * as tencentcloud from "@tencentcloud_iac/pulumi";
 
-const myEmr = tencentcloud.emr.getInstance({
+const example = tencentcloud.emr.getInstance({
     displayStrategy: "clusterList",
-    instanceIds: ["emr-rnzqrleq"],
+    instanceIds: [
+        "emr-rnzqrleq",
+        "emr-3dn6ylu0",
+    ],
+    projectId: -1,
+    orderField: "addTime",
+    asc: 0,
 });
 ```
 </pulumi-choosable>
@@ -44,8 +50,14 @@ const myEmr = tencentcloud.emr.getInstance({
 import pulumi
 import pulumi_tencentcloud as tencentcloud
 
-my_emr = tencentcloud.emr.get_instance(display_strategy="clusterList",
-    instance_ids=["emr-rnzqrleq"])
+example = tencentcloud.emr.get_instance(display_strategy="clusterList",
+    instance_ids=[
+        "emr-rnzqrleq",
+        "emr-3dn6ylu0",
+    ],
+    project_id=-1,
+    order_field="addTime",
+    asc=0)
 ```
 </pulumi-choosable>
 </div>
@@ -66,7 +78,11 @@ func main() {
 			DisplayStrategy: "clusterList",
 			InstanceIds: []string{
 				"emr-rnzqrleq",
+				"emr-3dn6ylu0",
 			},
+			ProjectId:  pulumi.IntRef(-1),
+			OrderField: pulumi.StringRef("addTime"),
+			Asc:        pulumi.IntRef(0),
 		}, nil)
 		if err != nil {
 			return err
@@ -88,13 +104,17 @@ using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
 
 return await Deployment.RunAsync(() => 
 {
-    var myEmr = Tencentcloud.Emr.GetInstance.Invoke(new()
+    var example = Tencentcloud.Emr.GetInstance.Invoke(new()
     {
         DisplayStrategy = "clusterList",
         InstanceIds = new[]
         {
             "emr-rnzqrleq",
+            "emr-3dn6ylu0",
         },
+        ProjectId = -1,
+        OrderField = "addTime",
+        Asc = 0,
     });
 
 });
@@ -125,9 +145,14 @@ public class App {
     }
 
     public static void stack(Context ctx) {
-        final var myEmr = EmrFunctions.getInstance(GetInstanceArgs.builder()
+        final var example = EmrFunctions.getInstance(GetInstanceArgs.builder()
             .displayStrategy("clusterList")
-            .instanceIds("emr-rnzqrleq")
+            .instanceIds(            
+                "emr-rnzqrleq",
+                "emr-3dn6ylu0")
+            .projectId(-1)
+            .orderField("addTime")
+            .asc(0)
             .build());
 
     }
@@ -140,13 +165,17 @@ public class App {
 
 ```yaml
 variables:
-  myEmr:
+  example:
     fn::invoke:
       function: tencentcloud:Emr:getInstance
       arguments:
         displayStrategy: clusterList
         instanceIds:
           - emr-rnzqrleq
+          - emr-3dn6ylu0
+        projectId: -1
+        orderField: addTime
+        asc: 0
 ```
 </pulumi-choosable>
 </div>
@@ -162,9 +191,12 @@ pulumi {
   }
 }
 
-data "tencentcloud_emr_getinstance" "myEmr" {
+data "tencentcloud_emr_getinstance" "example" {
   display_strategy = "clusterList"
-  instance_ids     = ["emr-rnzqrleq"]
+  instance_ids     = ["emr-rnzqrleq", "emr-3dn6ylu0"]
+  project_id       = -1
+  order_field      = "addTime"
+  asc              = 0
 }
 ```
 </pulumi-choosable>
@@ -206,14 +238,18 @@ function </span>getInstanceOutput<span class="p">(</span><span class="nx">args</
 <div>
 <pulumi-choosable type="language" values="python">
 <div class="highlight"><pre class="chroma"><code class="language-python" data-lang="python"
-><span class="k">def </span>get_instance<span class="p">(</span><span class="nx">display_strategy</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+><span class="k">def </span>get_instance<span class="p">(</span><span class="nx">asc</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+                 <span class="nx">display_strategy</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                  <span class="nx">instance_ids</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
+                 <span class="nx">order_field</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                  <span class="nx">project_id</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
                  <span class="nx">result_output_file</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                  <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.InvokeOptions">Optional[InvokeOptions]</a></span> = None<span class="p">) -&gt;</span> <span>GetInstanceResult</span
 ><span class="k">
-def </span>get_instance_output<span class="p">(</span><span class="nx">display_strategy</span><span class="p">:</span> <span class="nx">pulumi.Input[Optional[str]]</span> = None<span class="p">,</span>
+def </span>get_instance_output<span class="p">(</span><span class="nx">asc</span><span class="p">:</span> <span class="nx">pulumi.Input[Optional[int]]</span> = None<span class="p">,</span>
+                 <span class="nx">display_strategy</span><span class="p">:</span> <span class="nx">pulumi.Input[Optional[str]]</span> = None<span class="p">,</span>
                  <span class="nx">instance_ids</span><span class="p">:</span> <span class="nx">pulumi.Input[Optional[Sequence[pulumi.Input[str]]]]</span> = None<span class="p">,</span>
+                 <span class="nx">order_field</span><span class="p">:</span> <span class="nx">pulumi.Input[Optional[str]]</span> = None<span class="p">,</span>
                  <span class="nx">project_id</span><span class="p">:</span> <span class="nx">pulumi.Input[Optional[int]]</span> = None<span class="p">,</span>
                  <span class="nx">result_output_file</span><span class="p">:</span> <span class="nx">pulumi.Input[Optional[str]]</span> = None<span class="p">,</span>
                  <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.InvokeOutputOptions">Optional[InvokeOutputOptions]</a></span> = None<span class="p">) -&gt;</span> <span>Output[GetInstanceResult]</span
@@ -291,7 +327,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Display strategy(e.g.:clusterList, monitorManage).</dd><dt class="property-optional"
+    <dd>Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="asc_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_csharp" style="color: inherit; text-decoration: inherit;">Asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="instanceids_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Ids</a>
@@ -299,7 +343,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;string&gt;</span>
     </dt>
-    <dd>fetch all instances with same prefix(e.g.:emr-xxxxxx).</dd><dt class="property-optional"
+    <dd>Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="orderfield_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_csharp" style="color: inherit; text-decoration: inherit;">Order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).</dd><dt class="property-optional"
             title="Optional">
         <span id="projectid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_csharp" style="color: inherit; text-decoration: inherit;">Project<wbr>Id</a>
@@ -307,7 +359,7 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-optional"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-optional"
             title="Optional">
         <span id="resultoutputfile_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_csharp" style="color: inherit; text-decoration: inherit;">Result<wbr>Output<wbr>File</a>
@@ -329,7 +381,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Display strategy(e.g.:clusterList, monitorManage).</dd><dt class="property-optional"
+    <dd>Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="asc_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_go" style="color: inherit; text-decoration: inherit;">Asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="instanceids_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Ids</a>
@@ -337,7 +397,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">[]string</span>
     </dt>
-    <dd>fetch all instances with same prefix(e.g.:emr-xxxxxx).</dd><dt class="property-optional"
+    <dd>Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="orderfield_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_go" style="color: inherit; text-decoration: inherit;">Order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).</dd><dt class="property-optional"
             title="Optional">
         <span id="projectid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_go" style="color: inherit; text-decoration: inherit;">Project<wbr>Id</a>
@@ -345,7 +413,7 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-optional"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-optional"
             title="Optional">
         <span id="resultoutputfile_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_go" style="color: inherit; text-decoration: inherit;">Result<wbr>Output<wbr>File</a>
@@ -367,7 +435,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Display strategy(e.g.:clusterList, monitorManage).</dd><dt class="property-optional"
+    <dd>Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="asc_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_hcl" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="instance_ids_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_ids_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>ids</a>
@@ -375,7 +451,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">list(string)</span>
     </dt>
-    <dd>fetch all instances with same prefix(e.g.:emr-xxxxxx).</dd><dt class="property-optional"
+    <dd>Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="order_field_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#order_field_hcl" style="color: inherit; text-decoration: inherit;">order_<wbr>field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).</dd><dt class="property-optional"
             title="Optional">
         <span id="project_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#project_id_hcl" style="color: inherit; text-decoration: inherit;">project_<wbr>id</a>
@@ -383,7 +467,7 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-optional"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-optional"
             title="Optional">
         <span id="result_output_file_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#result_output_file_hcl" style="color: inherit; text-decoration: inherit;">result_<wbr>output_<wbr>file</a>
@@ -405,7 +489,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Display strategy(e.g.:clusterList, monitorManage).</dd><dt class="property-optional"
+    <dd>Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="asc_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_java" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="instanceids_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Ids</a>
@@ -413,7 +505,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
-    <dd>fetch all instances with same prefix(e.g.:emr-xxxxxx).</dd><dt class="property-optional"
+    <dd>Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="orderfield_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_java" style="color: inherit; text-decoration: inherit;">order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).</dd><dt class="property-optional"
             title="Optional">
         <span id="projectid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_java" style="color: inherit; text-decoration: inherit;">project<wbr>Id</a>
@@ -421,7 +521,7 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-optional"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-optional"
             title="Optional">
         <span id="resultoutputfile_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_java" style="color: inherit; text-decoration: inherit;">result<wbr>Output<wbr>File</a>
@@ -443,7 +543,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Display strategy(e.g.:clusterList, monitorManage).</dd><dt class="property-optional"
+    <dd>Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="asc_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_nodejs" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="instanceids_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Ids</a>
@@ -451,7 +559,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string[]</span>
     </dt>
-    <dd>fetch all instances with same prefix(e.g.:emr-xxxxxx).</dd><dt class="property-optional"
+    <dd>Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="orderfield_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_nodejs" style="color: inherit; text-decoration: inherit;">order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).</dd><dt class="property-optional"
             title="Optional">
         <span id="projectid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_nodejs" style="color: inherit; text-decoration: inherit;">project<wbr>Id</a>
@@ -459,7 +575,7 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-optional"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-optional"
             title="Optional">
         <span id="resultoutputfile_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_nodejs" style="color: inherit; text-decoration: inherit;">result<wbr>Output<wbr>File</a>
@@ -481,7 +597,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Display strategy(e.g.:clusterList, monitorManage).</dd><dt class="property-optional"
+    <dd>Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="asc_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_python" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="instance_ids_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_ids_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>ids</a>
@@ -489,7 +613,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">Sequence[str]</span>
     </dt>
-    <dd>fetch all instances with same prefix(e.g.:emr-xxxxxx).</dd><dt class="property-optional"
+    <dd>Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="order_field_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#order_field_python" style="color: inherit; text-decoration: inherit;">order_<wbr>field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).</dd><dt class="property-optional"
             title="Optional">
         <span id="project_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#project_id_python" style="color: inherit; text-decoration: inherit;">project_<wbr>id</a>
@@ -497,7 +629,7 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-optional"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-optional"
             title="Optional">
         <span id="result_output_file_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#result_output_file_python" style="color: inherit; text-decoration: inherit;">result_<wbr>output_<wbr>file</a>
@@ -519,7 +651,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Display strategy(e.g.:clusterList, monitorManage).</dd><dt class="property-optional"
+    <dd>Cluster filter strategy. Valid values: clusterList (clusters other than destroyed), monitorManage (clusters other than destroyed, creating and creation failed), cloudHardwareManage/componentManage (reserved values, same as monitorManage).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="asc_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_yaml" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Sort order. Valid values: 0 (descending), 1 (ascending). Default value is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="instanceids_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Ids</a>
@@ -527,7 +667,15 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
-    <dd>fetch all instances with same prefix(e.g.:emr-xxxxxx).</dd><dt class="property-optional"
+    <dd>Query by one or more instance IDs. Instance ID format: emr-xxxxxxxx.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="orderfield_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_yaml" style="color: inherit; text-decoration: inherit;">order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Sort field. Valid values: clusterId (sort by instance ID), addTime (sort by instance creation time), status (sort by instance status code).</dd><dt class="property-optional"
             title="Optional">
         <span id="projectid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_yaml" style="color: inherit; text-decoration: inherit;">project<wbr>Id</a>
@@ -535,7 +683,7 @@ The following arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-optional"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-optional"
             title="Optional">
         <span id="resultoutputfile_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_yaml" style="color: inherit; text-decoration: inherit;">result<wbr>Output<wbr>File</a>
@@ -584,11 +732,27 @@ The following output properties are available:
     </dt>
     <dd>The provider-assigned unique ID for this managed resource.</dd><dt class="property-"
             title="">
+        <span id="asc_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_csharp" style="color: inherit; text-decoration: inherit;">Asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
         <span id="instanceids_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Ids</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
+        <span id="orderfield_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_csharp" style="color: inherit; text-decoration: inherit;">Order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
     </dt>
     <dd></dd><dt class="property-"
             title="">
@@ -598,7 +762,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Project id of instance.</dd><dt class="property-"
+    <dd>Project ID of instance.</dd><dt class="property-"
             title="">
         <span id="resultoutputfile_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_csharp" style="color: inherit; text-decoration: inherit;">Result<wbr>Output<wbr>File</a>
@@ -638,11 +802,27 @@ The following output properties are available:
     </dt>
     <dd>The provider-assigned unique ID for this managed resource.</dd><dt class="property-"
             title="">
+        <span id="asc_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_go" style="color: inherit; text-decoration: inherit;">Asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
         <span id="instanceids_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Ids</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">[]string</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
+        <span id="orderfield_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_go" style="color: inherit; text-decoration: inherit;">Order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
     </dt>
     <dd></dd><dt class="property-"
             title="">
@@ -652,7 +832,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Project id of instance.</dd><dt class="property-"
+    <dd>Project ID of instance.</dd><dt class="property-"
             title="">
         <span id="resultoutputfile_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_go" style="color: inherit; text-decoration: inherit;">Result<wbr>Output<wbr>File</a>
@@ -692,11 +872,27 @@ The following output properties are available:
     </dt>
     <dd>The provider-assigned unique ID for this managed resource.</dd><dt class="property-"
             title="">
+        <span id="asc_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_hcl" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
         <span id="instance_ids_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_ids_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>ids</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">list(string)</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
+        <span id="order_field_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#order_field_hcl" style="color: inherit; text-decoration: inherit;">order_<wbr>field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
     </dt>
     <dd></dd><dt class="property-"
             title="">
@@ -706,7 +902,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Project id of instance.</dd><dt class="property-"
+    <dd>Project ID of instance.</dd><dt class="property-"
             title="">
         <span id="result_output_file_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#result_output_file_hcl" style="color: inherit; text-decoration: inherit;">result_<wbr>output_<wbr>file</a>
@@ -746,11 +942,27 @@ The following output properties are available:
     </dt>
     <dd>The provider-assigned unique ID for this managed resource.</dd><dt class="property-"
             title="">
+        <span id="asc_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_java" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
         <span id="instanceids_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Ids</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
+        <span id="orderfield_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_java" style="color: inherit; text-decoration: inherit;">order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
     </dt>
     <dd></dd><dt class="property-"
             title="">
@@ -760,7 +972,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Project id of instance.</dd><dt class="property-"
+    <dd>Project ID of instance.</dd><dt class="property-"
             title="">
         <span id="resultoutputfile_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_java" style="color: inherit; text-decoration: inherit;">result<wbr>Output<wbr>File</a>
@@ -800,11 +1012,27 @@ The following output properties are available:
     </dt>
     <dd>The provider-assigned unique ID for this managed resource.</dd><dt class="property-"
             title="">
+        <span id="asc_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_nodejs" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
         <span id="instanceids_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Ids</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string[]</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
+        <span id="orderfield_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_nodejs" style="color: inherit; text-decoration: inherit;">order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
     </dt>
     <dd></dd><dt class="property-"
             title="">
@@ -814,7 +1042,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Project id of instance.</dd><dt class="property-"
+    <dd>Project ID of instance.</dd><dt class="property-"
             title="">
         <span id="resultoutputfile_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_nodejs" style="color: inherit; text-decoration: inherit;">result<wbr>Output<wbr>File</a>
@@ -854,11 +1082,27 @@ The following output properties are available:
     </dt>
     <dd>The provider-assigned unique ID for this managed resource.</dd><dt class="property-"
             title="">
+        <span id="asc_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_python" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
         <span id="instance_ids_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_ids_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>ids</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
+        <span id="order_field_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#order_field_python" style="color: inherit; text-decoration: inherit;">order_<wbr>field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
     </dt>
     <dd></dd><dt class="property-"
             title="">
@@ -868,7 +1112,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Project id of instance.</dd><dt class="property-"
+    <dd>Project ID of instance.</dd><dt class="property-"
             title="">
         <span id="result_output_file_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#result_output_file_python" style="color: inherit; text-decoration: inherit;">result_<wbr>output_<wbr>file</a>
@@ -908,11 +1152,27 @@ The following output properties are available:
     </dt>
     <dd>The provider-assigned unique ID for this managed resource.</dd><dt class="property-"
             title="">
+        <span id="asc_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#asc_yaml" style="color: inherit; text-decoration: inherit;">asc</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
         <span id="instanceids_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceids_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Ids</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd></dd><dt class="property-"
+            title="">
+        <span id="orderfield_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#orderfield_yaml" style="color: inherit; text-decoration: inherit;">order<wbr>Field</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
     </dt>
     <dd></dd><dt class="property-"
             title="">
@@ -922,7 +1182,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Project id of instance.</dd><dt class="property-"
+    <dd>Project ID of instance.</dd><dt class="property-"
             title="">
         <span id="resultoutputfile_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resultoutputfile_yaml" style="color: inherit; text-decoration: inherit;">result<wbr>Output<wbr>File</a>
@@ -956,13 +1216,53 @@ The following output properties are available:
     </dt>
     <dd>Add time of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="alarminfo_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#alarminfo_csharp" style="color: inherit; text-decoration: inherit;">Alarm<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster error status alarm information.</dd><dt class="property-required"
+            title="Required">
+        <span id="aliasinfo_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#aliasinfo_csharp" style="color: inherit; text-decoration: inherit;">Alias<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Serialized aliases of all cluster nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="appid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#appid_csharp" style="color: inherit; text-decoration: inherit;">App<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>User APPID.</dd><dt class="property-required"
+            title="Required">
+        <span id="bindfilesystemnum_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bindfilesystemnum_csharp" style="color: inherit; text-decoration: inherit;">Bind<wbr>File<wbr>System<wbr>Num</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of file systems bound to the cluster.</dd><dt class="property-required"
+            title="Required">
         <span id="chargetype_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_csharp" style="color: inherit; text-decoration: inherit;">Charge<wbr>Type</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Charge type of instance.</dd><dt class="property-required"
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterexternalserviceinfos_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterexternalserviceinfos_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>External<wbr>Service<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterexternalserviceinfo">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>External<wbr>Service<wbr>Info&gt;</a></span>
+    </dt>
+    <dd>Cluster dependency information.</dd><dt class="property-required"
             title="Required">
         <span id="clusterid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Id</a>
@@ -970,7 +1270,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Cluster id of instance.</dd><dt class="property-required"
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
             title="Required">
         <span id="clustername_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustername_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Name</a>
@@ -980,6 +1280,54 @@ The following output properties are available:
     </dt>
     <dd>Cluster name of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="clusterrelationinfolists_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterrelationinfolists_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Relation<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterrelationinfolist">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>Relation<wbr>Info<wbr>List&gt;</a></span>
+    </dt>
+    <dd>RSS cluster binding list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertitle_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertitle_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Title</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster title.</dd><dt class="property-required"
+            title="Required">
+        <span id="configdetails_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configdetails_csharp" style="color: inherit; text-decoration: inherit;">Config<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetail">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail&gt;</a></span>
+    </dt>
+    <dd>Cluster product configuration detail.</dd><dt class="property-required"
+            title="Required">
+        <span id="configs_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configs_csharp" style="color: inherit; text-decoration: inherit;">Configs</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfig">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config&gt;</a></span>
+    </dt>
+    <dd>Cluster product configuration information. It is deprecated, use <code>configDetail</code> instead.</dd><dt class="property-required"
+            title="Required">
+        <span id="displayname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#displayname_csharp" style="color: inherit; text-decoration: inherit;">Display<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene display name.</dd><dt class="property-required"
+            title="Required">
+        <span id="emrversion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#emrversion_csharp" style="color: inherit; text-decoration: inherit;">Emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>EMR version.</dd><dt class="property-required"
+            title="Required">
         <span id="ftitle_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ftitle_csharp" style="color: inherit; text-decoration: inherit;">Ftitle</a>
 </span>
@@ -988,13 +1336,61 @@ The following output properties are available:
     </dt>
     <dd>Title of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="hivemetadb_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hivemetadb_csharp" style="color: inherit; text-decoration: inherit;">Hive<wbr>Meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Hive metadata information.</dd><dt class="property-required"
+            title="Required">
         <span id="id_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_csharp" style="color: inherit; text-decoration: inherit;">Id</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Id of instance.</dd><dt class="property-required"
+    <dd>ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="iscvmreplace_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iscvmreplace_csharp" style="color: inherit; text-decoration: inherit;">Is<wbr>Cvm<wbr>Replace</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether automatic compensation for abnormal nodes is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="isiohungselfrecovery_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#isiohungselfrecovery_csharp" style="color: inherit; text-decoration: inherit;">Is<wbr>Io<wbr>Hung<wbr>Self<wbr>Recovery</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether IO hang self-recovery is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="ismultizonecluster_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ismultizonecluster_csharp" style="color: inherit; text-decoration: inherit;">Is<wbr>Multi<wbr>Zone<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether it is a multi-AZ cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="istradecluster_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#istradecluster_csharp" style="color: inherit; text-decoration: inherit;">Is<wbr>Trade<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether it is a billed cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="iswoodpeckercluster_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswoodpeckercluster_csharp" style="color: inherit; text-decoration: inherit;">Is<wbr>Woodpecker<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether the new architecture is used.</dd><dt class="property-required"
             title="Required">
         <span id="masterip_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterip_csharp" style="color: inherit; text-decoration: inherit;">Master<wbr>Ip</a>
@@ -1002,7 +1398,31 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Master ip of instance.</dd><dt class="property-required"
+    <dd>Master node public IP of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadb_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadb_csharp" style="color: inherit; text-decoration: inherit;">Meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata database information.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadbgroupinfos_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadbgroupinfos_csharp" style="color: inherit; text-decoration: inherit;">Meta<wbr>Db<wbr>Group<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustermetadbgroupinfo">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Meta<wbr>Db<wbr>Group<wbr>Info&gt;</a></span>
+    </dt>
+    <dd>Metadata database group information.</dd><dt class="property-required"
+            title="Required">
+        <span id="productid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#productid_csharp" style="color: inherit; text-decoration: inherit;">Product<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Cluster version ID.</dd><dt class="property-required"
             title="Required">
         <span id="projectid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_csharp" style="color: inherit; text-decoration: inherit;">Project<wbr>Id</a>
@@ -1010,7 +1430,15 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-required"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-required"
+            title="Required">
+        <span id="redisid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redisid_csharp" style="color: inherit; text-decoration: inherit;">Redis<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Redis information.</dd><dt class="property-required"
             title="Required">
         <span id="regionid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#regionid_csharp" style="color: inherit; text-decoration: inherit;">Region<wbr>Id</a>
@@ -1018,7 +1446,55 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Region id of instance.</dd><dt class="property-required"
+    <dd>Region ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="resourceorderid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceorderid_csharp" style="color: inherit; text-decoration: inherit;">Resource<wbr>Order<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Resource order ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="runtime_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#runtime_csharp" style="color: inherit; text-decoration: inherit;">Run<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Running time of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneemrversion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneemrversion_csharp" style="color: inherit; text-decoration: inherit;">Scene<wbr>Emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene EMR version.</dd><dt class="property-required"
+            title="Required">
+        <span id="scenename_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenename_csharp" style="color: inherit; text-decoration: inherit;">Scene<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene name.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneserviceclass_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneserviceclass_csharp" style="color: inherit; text-decoration: inherit;">Scene<wbr>Service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene cluster type.</dd><dt class="property-required"
+            title="Required">
+        <span id="serviceclass_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#serviceclass_csharp" style="color: inherit; text-decoration: inherit;">Service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster type: EMR, CLICKHOUSE, DRUID.</dd><dt class="property-required"
             title="Required">
         <span id="status_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#status_csharp" style="color: inherit; text-decoration: inherit;">Status</a>
@@ -1026,7 +1502,87 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Status of instance.</dd><dt class="property-required"
+    <dd>Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_csharp" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_csharp" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet name.</dd><dt class="property-required"
+            title="Required">
+        <span id="tags_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_csharp" style="color: inherit; text-decoration: inherit;">Tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertag">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Tag&gt;</a></span>
+    </dt>
+    <dd>Tag information.</dd><dt class="property-required"
+            title="Required">
+        <span id="topologyinfolists_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topologyinfolists_csharp" style="color: inherit; text-decoration: inherit;">Topology<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolist">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List&gt;</a></span>
+    </dt>
+    <dd>Node topology information.</dd><dt class="property-required"
+            title="Required">
+        <span id="tradeversion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tradeversion_csharp" style="color: inherit; text-decoration: inherit;">Trade<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Trade version.</dd><dt class="property-required"
+            title="Required">
+        <span id="uin_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uin_csharp" style="color: inherit; text-decoration: inherit;">Uin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>User UIN.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqsubnetid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqsubnetid_csharp" style="color: inherit; text-decoration: inherit;">Uniq<wbr>Subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqvpcid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqvpcid_csharp" style="color: inherit; text-decoration: inherit;">Uniq<wbr>Vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster VPC ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_csharp" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Cluster VPC ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcname_csharp" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>VPC name.</dd><dt class="property-required"
             title="Required">
         <span id="zone_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_csharp" style="color: inherit; text-decoration: inherit;">Zone</a>
@@ -1042,7 +1598,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Zone id of instance.</dd></dl>
+    <dd>Zone ID of instance.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1058,13 +1614,53 @@ The following output properties are available:
     </dt>
     <dd>Add time of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="alarminfo_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#alarminfo_go" style="color: inherit; text-decoration: inherit;">Alarm<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster error status alarm information.</dd><dt class="property-required"
+            title="Required">
+        <span id="aliasinfo_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#aliasinfo_go" style="color: inherit; text-decoration: inherit;">Alias<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Serialized aliases of all cluster nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="appid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#appid_go" style="color: inherit; text-decoration: inherit;">App<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>User APPID.</dd><dt class="property-required"
+            title="Required">
+        <span id="bindfilesystemnum_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bindfilesystemnum_go" style="color: inherit; text-decoration: inherit;">Bind<wbr>File<wbr>System<wbr>Num</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of file systems bound to the cluster.</dd><dt class="property-required"
+            title="Required">
         <span id="chargetype_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_go" style="color: inherit; text-decoration: inherit;">Charge<wbr>Type</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Charge type of instance.</dd><dt class="property-required"
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterexternalserviceinfos_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterexternalserviceinfos_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>External<wbr>Service<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterexternalserviceinfo">[]Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>External<wbr>Service<wbr>Info</a></span>
+    </dt>
+    <dd>Cluster dependency information.</dd><dt class="property-required"
             title="Required">
         <span id="clusterid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Id</a>
@@ -1072,7 +1668,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Cluster id of instance.</dd><dt class="property-required"
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
             title="Required">
         <span id="clustername_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustername_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Name</a>
@@ -1082,6 +1678,54 @@ The following output properties are available:
     </dt>
     <dd>Cluster name of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="clusterrelationinfolists_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterrelationinfolists_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Relation<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterrelationinfolist">[]Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>Relation<wbr>Info<wbr>List</a></span>
+    </dt>
+    <dd>RSS cluster binding list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertitle_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertitle_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Title</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster title.</dd><dt class="property-required"
+            title="Required">
+        <span id="configdetails_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configdetails_go" style="color: inherit; text-decoration: inherit;">Config<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetail">[]Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail</a></span>
+    </dt>
+    <dd>Cluster product configuration detail.</dd><dt class="property-required"
+            title="Required">
+        <span id="configs_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configs_go" style="color: inherit; text-decoration: inherit;">Configs</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfig">[]Get<wbr>Instance<wbr>Cluster<wbr>Config</a></span>
+    </dt>
+    <dd>Cluster product configuration information. It is deprecated, use <code>configDetail</code> instead.</dd><dt class="property-required"
+            title="Required">
+        <span id="displayname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#displayname_go" style="color: inherit; text-decoration: inherit;">Display<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene display name.</dd><dt class="property-required"
+            title="Required">
+        <span id="emrversion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#emrversion_go" style="color: inherit; text-decoration: inherit;">Emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>EMR version.</dd><dt class="property-required"
+            title="Required">
         <span id="ftitle_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ftitle_go" style="color: inherit; text-decoration: inherit;">Ftitle</a>
 </span>
@@ -1090,13 +1734,61 @@ The following output properties are available:
     </dt>
     <dd>Title of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="hivemetadb_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hivemetadb_go" style="color: inherit; text-decoration: inherit;">Hive<wbr>Meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Hive metadata information.</dd><dt class="property-required"
+            title="Required">
         <span id="id_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_go" style="color: inherit; text-decoration: inherit;">Id</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Id of instance.</dd><dt class="property-required"
+    <dd>ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="iscvmreplace_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iscvmreplace_go" style="color: inherit; text-decoration: inherit;">Is<wbr>Cvm<wbr>Replace</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether automatic compensation for abnormal nodes is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="isiohungselfrecovery_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#isiohungselfrecovery_go" style="color: inherit; text-decoration: inherit;">Is<wbr>Io<wbr>Hung<wbr>Self<wbr>Recovery</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether IO hang self-recovery is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="ismultizonecluster_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ismultizonecluster_go" style="color: inherit; text-decoration: inherit;">Is<wbr>Multi<wbr>Zone<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether it is a multi-AZ cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="istradecluster_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#istradecluster_go" style="color: inherit; text-decoration: inherit;">Is<wbr>Trade<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether it is a billed cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="iswoodpeckercluster_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswoodpeckercluster_go" style="color: inherit; text-decoration: inherit;">Is<wbr>Woodpecker<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether the new architecture is used.</dd><dt class="property-required"
             title="Required">
         <span id="masterip_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterip_go" style="color: inherit; text-decoration: inherit;">Master<wbr>Ip</a>
@@ -1104,7 +1796,31 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Master ip of instance.</dd><dt class="property-required"
+    <dd>Master node public IP of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadb_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadb_go" style="color: inherit; text-decoration: inherit;">Meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata database information.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadbgroupinfos_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadbgroupinfos_go" style="color: inherit; text-decoration: inherit;">Meta<wbr>Db<wbr>Group<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustermetadbgroupinfo">[]Get<wbr>Instance<wbr>Cluster<wbr>Meta<wbr>Db<wbr>Group<wbr>Info</a></span>
+    </dt>
+    <dd>Metadata database group information.</dd><dt class="property-required"
+            title="Required">
+        <span id="productid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#productid_go" style="color: inherit; text-decoration: inherit;">Product<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Cluster version ID.</dd><dt class="property-required"
             title="Required">
         <span id="projectid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_go" style="color: inherit; text-decoration: inherit;">Project<wbr>Id</a>
@@ -1112,7 +1828,15 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-required"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-required"
+            title="Required">
+        <span id="redisid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redisid_go" style="color: inherit; text-decoration: inherit;">Redis<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Redis information.</dd><dt class="property-required"
             title="Required">
         <span id="regionid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#regionid_go" style="color: inherit; text-decoration: inherit;">Region<wbr>Id</a>
@@ -1120,7 +1844,55 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Region id of instance.</dd><dt class="property-required"
+    <dd>Region ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="resourceorderid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceorderid_go" style="color: inherit; text-decoration: inherit;">Resource<wbr>Order<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Resource order ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="runtime_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#runtime_go" style="color: inherit; text-decoration: inherit;">Run<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Running time of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneemrversion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneemrversion_go" style="color: inherit; text-decoration: inherit;">Scene<wbr>Emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene EMR version.</dd><dt class="property-required"
+            title="Required">
+        <span id="scenename_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenename_go" style="color: inherit; text-decoration: inherit;">Scene<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene name.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneserviceclass_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneserviceclass_go" style="color: inherit; text-decoration: inherit;">Scene<wbr>Service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene cluster type.</dd><dt class="property-required"
+            title="Required">
+        <span id="serviceclass_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#serviceclass_go" style="color: inherit; text-decoration: inherit;">Service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster type: EMR, CLICKHOUSE, DRUID.</dd><dt class="property-required"
             title="Required">
         <span id="status_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#status_go" style="color: inherit; text-decoration: inherit;">Status</a>
@@ -1128,7 +1900,87 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Status of instance.</dd><dt class="property-required"
+    <dd>Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_go" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_go" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet name.</dd><dt class="property-required"
+            title="Required">
+        <span id="tags_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_go" style="color: inherit; text-decoration: inherit;">Tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertag">[]Get<wbr>Instance<wbr>Cluster<wbr>Tag</a></span>
+    </dt>
+    <dd>Tag information.</dd><dt class="property-required"
+            title="Required">
+        <span id="topologyinfolists_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topologyinfolists_go" style="color: inherit; text-decoration: inherit;">Topology<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolist">[]Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List</a></span>
+    </dt>
+    <dd>Node topology information.</dd><dt class="property-required"
+            title="Required">
+        <span id="tradeversion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tradeversion_go" style="color: inherit; text-decoration: inherit;">Trade<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Trade version.</dd><dt class="property-required"
+            title="Required">
+        <span id="uin_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uin_go" style="color: inherit; text-decoration: inherit;">Uin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>User UIN.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqsubnetid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqsubnetid_go" style="color: inherit; text-decoration: inherit;">Uniq<wbr>Subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqvpcid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqvpcid_go" style="color: inherit; text-decoration: inherit;">Uniq<wbr>Vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster VPC ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_go" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Cluster VPC ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcname_go" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>VPC name.</dd><dt class="property-required"
             title="Required">
         <span id="zone_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_go" style="color: inherit; text-decoration: inherit;">Zone</a>
@@ -1144,7 +1996,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Zone id of instance.</dd></dl>
+    <dd>Zone ID of instance.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1160,13 +2012,53 @@ The following output properties are available:
     </dt>
     <dd>Add time of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="alarm_info_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#alarm_info_hcl" style="color: inherit; text-decoration: inherit;">alarm_<wbr>info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster error status alarm information.</dd><dt class="property-required"
+            title="Required">
+        <span id="alias_info_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#alias_info_hcl" style="color: inherit; text-decoration: inherit;">alias_<wbr>info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Serialized aliases of all cluster nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="app_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#app_id_hcl" style="color: inherit; text-decoration: inherit;">app_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>User APPID.</dd><dt class="property-required"
+            title="Required">
+        <span id="bind_file_system_num_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bind_file_system_num_hcl" style="color: inherit; text-decoration: inherit;">bind_<wbr>file_<wbr>system_<wbr>num</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of file systems bound to the cluster.</dd><dt class="property-required"
+            title="Required">
         <span id="charge_type_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_type_hcl" style="color: inherit; text-decoration: inherit;">charge_<wbr>type</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Charge type of instance.</dd><dt class="property-required"
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="cluster_external_service_infos_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_external_service_infos_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>external_<wbr>service_<wbr>infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterexternalserviceinfo">list(object)</a></span>
+    </dt>
+    <dd>Cluster dependency information.</dd><dt class="property-required"
             title="Required">
         <span id="cluster_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_id_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>id</a>
@@ -1174,7 +2066,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Cluster id of instance.</dd><dt class="property-required"
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
             title="Required">
         <span id="cluster_name_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_name_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>name</a>
@@ -1184,6 +2076,54 @@ The following output properties are available:
     </dt>
     <dd>Cluster name of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="cluster_relation_info_lists_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_relation_info_lists_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>relation_<wbr>info_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterrelationinfolist">list(object)</a></span>
+    </dt>
+    <dd>RSS cluster binding list.</dd><dt class="property-required"
+            title="Required">
+        <span id="cluster_title_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_title_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>title</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster title.</dd><dt class="property-required"
+            title="Required">
+        <span id="config_details_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#config_details_hcl" style="color: inherit; text-decoration: inherit;">config_<wbr>details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetail">list(object)</a></span>
+    </dt>
+    <dd>Cluster product configuration detail.</dd><dt class="property-required"
+            title="Required">
+        <span id="configs_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configs_hcl" style="color: inherit; text-decoration: inherit;">configs</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfig">list(object)</a></span>
+    </dt>
+    <dd>Cluster product configuration information. It is deprecated, use <code>configDetail</code> instead.</dd><dt class="property-required"
+            title="Required">
+        <span id="display_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#display_name_hcl" style="color: inherit; text-decoration: inherit;">display_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene display name.</dd><dt class="property-required"
+            title="Required">
+        <span id="emr_version_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#emr_version_hcl" style="color: inherit; text-decoration: inherit;">emr_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>EMR version.</dd><dt class="property-required"
+            title="Required">
         <span id="ftitle_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ftitle_hcl" style="color: inherit; text-decoration: inherit;">ftitle</a>
 </span>
@@ -1192,13 +2132,61 @@ The following output properties are available:
     </dt>
     <dd>Title of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="hive_meta_db_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hive_meta_db_hcl" style="color: inherit; text-decoration: inherit;">hive_<wbr>meta_<wbr>db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Hive metadata information.</dd><dt class="property-required"
+            title="Required">
         <span id="id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_hcl" style="color: inherit; text-decoration: inherit;">id</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Id of instance.</dd><dt class="property-required"
+    <dd>ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_cvm_replace_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_cvm_replace_hcl" style="color: inherit; text-decoration: inherit;">is_<wbr>cvm_<wbr>replace</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether automatic compensation for abnormal nodes is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_io_hung_self_recovery_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_io_hung_self_recovery_hcl" style="color: inherit; text-decoration: inherit;">is_<wbr>io_<wbr>hung_<wbr>self_<wbr>recovery</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether IO hang self-recovery is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_multi_zone_cluster_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_multi_zone_cluster_hcl" style="color: inherit; text-decoration: inherit;">is_<wbr>multi_<wbr>zone_<wbr>cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether it is a multi-AZ cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_trade_cluster_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_trade_cluster_hcl" style="color: inherit; text-decoration: inherit;">is_<wbr>trade_<wbr>cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether it is a billed cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_woodpecker_cluster_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_woodpecker_cluster_hcl" style="color: inherit; text-decoration: inherit;">is_<wbr>woodpecker_<wbr>cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether the new architecture is used.</dd><dt class="property-required"
             title="Required">
         <span id="master_ip_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_ip_hcl" style="color: inherit; text-decoration: inherit;">master_<wbr>ip</a>
@@ -1206,7 +2194,31 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Master ip of instance.</dd><dt class="property-required"
+    <dd>Master node public IP of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_db_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_db_hcl" style="color: inherit; text-decoration: inherit;">meta_<wbr>db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata database information.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_db_group_infos_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_db_group_infos_hcl" style="color: inherit; text-decoration: inherit;">meta_<wbr>db_<wbr>group_<wbr>infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustermetadbgroupinfo">list(object)</a></span>
+    </dt>
+    <dd>Metadata database group information.</dd><dt class="property-required"
+            title="Required">
+        <span id="product_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#product_id_hcl" style="color: inherit; text-decoration: inherit;">product_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Cluster version ID.</dd><dt class="property-required"
             title="Required">
         <span id="project_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#project_id_hcl" style="color: inherit; text-decoration: inherit;">project_<wbr>id</a>
@@ -1214,7 +2226,15 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-required"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-required"
+            title="Required">
+        <span id="redis_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redis_id_hcl" style="color: inherit; text-decoration: inherit;">redis_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Redis information.</dd><dt class="property-required"
             title="Required">
         <span id="region_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#region_id_hcl" style="color: inherit; text-decoration: inherit;">region_<wbr>id</a>
@@ -1222,7 +2242,55 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Region id of instance.</dd><dt class="property-required"
+    <dd>Region ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="resource_order_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resource_order_id_hcl" style="color: inherit; text-decoration: inherit;">resource_<wbr>order_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Resource order ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="run_time_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#run_time_hcl" style="color: inherit; text-decoration: inherit;">run_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Running time of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="scene_emr_version_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scene_emr_version_hcl" style="color: inherit; text-decoration: inherit;">scene_<wbr>emr_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene EMR version.</dd><dt class="property-required"
+            title="Required">
+        <span id="scene_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scene_name_hcl" style="color: inherit; text-decoration: inherit;">scene_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene name.</dd><dt class="property-required"
+            title="Required">
+        <span id="scene_service_class_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scene_service_class_hcl" style="color: inherit; text-decoration: inherit;">scene_<wbr>service_<wbr>class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene cluster type.</dd><dt class="property-required"
+            title="Required">
+        <span id="service_class_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#service_class_hcl" style="color: inherit; text-decoration: inherit;">service_<wbr>class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster type: EMR, CLICKHOUSE, DRUID.</dd><dt class="property-required"
             title="Required">
         <span id="status_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#status_hcl" style="color: inherit; text-decoration: inherit;">status</a>
@@ -1230,7 +2298,87 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Status of instance.</dd><dt class="property-required"
+    <dd>Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnet_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_id_hcl" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnet_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_name_hcl" style="color: inherit; text-decoration: inherit;">subnet_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet name.</dd><dt class="property-required"
+            title="Required">
+        <span id="tags_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_hcl" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertag">list(object)</a></span>
+    </dt>
+    <dd>Tag information.</dd><dt class="property-required"
+            title="Required">
+        <span id="topology_info_lists_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topology_info_lists_hcl" style="color: inherit; text-decoration: inherit;">topology_<wbr>info_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolist">list(object)</a></span>
+    </dt>
+    <dd>Node topology information.</dd><dt class="property-required"
+            title="Required">
+        <span id="trade_version_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#trade_version_hcl" style="color: inherit; text-decoration: inherit;">trade_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Trade version.</dd><dt class="property-required"
+            title="Required">
+        <span id="uin_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uin_hcl" style="color: inherit; text-decoration: inherit;">uin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>User UIN.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniq_subnet_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniq_subnet_id_hcl" style="color: inherit; text-decoration: inherit;">uniq_<wbr>subnet_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniq_vpc_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniq_vpc_id_hcl" style="color: inherit; text-decoration: inherit;">uniq_<wbr>vpc_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster VPC ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpc_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpc_id_hcl" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Cluster VPC ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpc_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpc_name_hcl" style="color: inherit; text-decoration: inherit;">vpc_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>VPC name.</dd><dt class="property-required"
             title="Required">
         <span id="zone_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_hcl" style="color: inherit; text-decoration: inherit;">zone</a>
@@ -1246,7 +2394,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Zone id of instance.</dd></dl>
+    <dd>Zone ID of instance.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1262,13 +2410,53 @@ The following output properties are available:
     </dt>
     <dd>Add time of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="alarminfo_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#alarminfo_java" style="color: inherit; text-decoration: inherit;">alarm<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster error status alarm information.</dd><dt class="property-required"
+            title="Required">
+        <span id="aliasinfo_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#aliasinfo_java" style="color: inherit; text-decoration: inherit;">alias<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Serialized aliases of all cluster nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="appid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#appid_java" style="color: inherit; text-decoration: inherit;">app<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>User APPID.</dd><dt class="property-required"
+            title="Required">
+        <span id="bindfilesystemnum_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bindfilesystemnum_java" style="color: inherit; text-decoration: inherit;">bind<wbr>File<wbr>System<wbr>Num</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of file systems bound to the cluster.</dd><dt class="property-required"
+            title="Required">
         <span id="chargetype_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_java" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Charge type of instance.</dd><dt class="property-required"
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterexternalserviceinfos_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterexternalserviceinfos_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>External<wbr>Service<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterexternalserviceinfo">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>External<wbr>Service<wbr>Info&gt;</a></span>
+    </dt>
+    <dd>Cluster dependency information.</dd><dt class="property-required"
             title="Required">
         <span id="clusterid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id</a>
@@ -1276,7 +2464,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Cluster id of instance.</dd><dt class="property-required"
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
             title="Required">
         <span id="clustername_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustername_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>Name</a>
@@ -1286,6 +2474,54 @@ The following output properties are available:
     </dt>
     <dd>Cluster name of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="clusterrelationinfolists_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterrelationinfolists_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>Relation<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterrelationinfolist">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>Relation<wbr>Info<wbr>List&gt;</a></span>
+    </dt>
+    <dd>RSS cluster binding list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertitle_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertitle_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>Title</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster title.</dd><dt class="property-required"
+            title="Required">
+        <span id="configdetails_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configdetails_java" style="color: inherit; text-decoration: inherit;">config<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetail">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail&gt;</a></span>
+    </dt>
+    <dd>Cluster product configuration detail.</dd><dt class="property-required"
+            title="Required">
+        <span id="configs_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configs_java" style="color: inherit; text-decoration: inherit;">configs</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfig">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config&gt;</a></span>
+    </dt>
+    <dd>Cluster product configuration information. It is deprecated, use <code>configDetail</code> instead.</dd><dt class="property-required"
+            title="Required">
+        <span id="displayname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#displayname_java" style="color: inherit; text-decoration: inherit;">display<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Scene display name.</dd><dt class="property-required"
+            title="Required">
+        <span id="emrversion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#emrversion_java" style="color: inherit; text-decoration: inherit;">emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>EMR version.</dd><dt class="property-required"
+            title="Required">
         <span id="ftitle_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ftitle_java" style="color: inherit; text-decoration: inherit;">ftitle</a>
 </span>
@@ -1294,13 +2530,61 @@ The following output properties are available:
     </dt>
     <dd>Title of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="hivemetadb_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hivemetadb_java" style="color: inherit; text-decoration: inherit;">hive<wbr>Meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Hive metadata information.</dd><dt class="property-required"
+            title="Required">
         <span id="id_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_java" style="color: inherit; text-decoration: inherit;">id</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Id of instance.</dd><dt class="property-required"
+    <dd>ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="iscvmreplace_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iscvmreplace_java" style="color: inherit; text-decoration: inherit;">is<wbr>Cvm<wbr>Replace</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether automatic compensation for abnormal nodes is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="isiohungselfrecovery_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#isiohungselfrecovery_java" style="color: inherit; text-decoration: inherit;">is<wbr>Io<wbr>Hung<wbr>Self<wbr>Recovery</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether IO hang self-recovery is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="ismultizonecluster_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ismultizonecluster_java" style="color: inherit; text-decoration: inherit;">is<wbr>Multi<wbr>Zone<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether it is a multi-AZ cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="istradecluster_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#istradecluster_java" style="color: inherit; text-decoration: inherit;">is<wbr>Trade<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Whether it is a billed cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="iswoodpeckercluster_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswoodpeckercluster_java" style="color: inherit; text-decoration: inherit;">is<wbr>Woodpecker<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Whether the new architecture is used.</dd><dt class="property-required"
             title="Required">
         <span id="masterip_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterip_java" style="color: inherit; text-decoration: inherit;">master<wbr>Ip</a>
@@ -1308,7 +2592,31 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Master ip of instance.</dd><dt class="property-required"
+    <dd>Master node public IP of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadb_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadb_java" style="color: inherit; text-decoration: inherit;">meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Metadata database information.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadbgroupinfos_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadbgroupinfos_java" style="color: inherit; text-decoration: inherit;">meta<wbr>Db<wbr>Group<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustermetadbgroupinfo">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Meta<wbr>Db<wbr>Group<wbr>Info&gt;</a></span>
+    </dt>
+    <dd>Metadata database group information.</dd><dt class="property-required"
+            title="Required">
+        <span id="productid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#productid_java" style="color: inherit; text-decoration: inherit;">product<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Cluster version ID.</dd><dt class="property-required"
             title="Required">
         <span id="projectid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_java" style="color: inherit; text-decoration: inherit;">project<wbr>Id</a>
@@ -1316,7 +2624,15 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-required"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-required"
+            title="Required">
+        <span id="redisid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redisid_java" style="color: inherit; text-decoration: inherit;">redis<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Redis information.</dd><dt class="property-required"
             title="Required">
         <span id="regionid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#regionid_java" style="color: inherit; text-decoration: inherit;">region<wbr>Id</a>
@@ -1324,7 +2640,55 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Region id of instance.</dd><dt class="property-required"
+    <dd>Region ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="resourceorderid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceorderid_java" style="color: inherit; text-decoration: inherit;">resource<wbr>Order<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Resource order ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="runtime_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#runtime_java" style="color: inherit; text-decoration: inherit;">run<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Running time of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneemrversion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneemrversion_java" style="color: inherit; text-decoration: inherit;">scene<wbr>Emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Scene EMR version.</dd><dt class="property-required"
+            title="Required">
+        <span id="scenename_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenename_java" style="color: inherit; text-decoration: inherit;">scene<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Scene name.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneserviceclass_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneserviceclass_java" style="color: inherit; text-decoration: inherit;">scene<wbr>Service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Scene cluster type.</dd><dt class="property-required"
+            title="Required">
+        <span id="serviceclass_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#serviceclass_java" style="color: inherit; text-decoration: inherit;">service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster type: EMR, CLICKHOUSE, DRUID.</dd><dt class="property-required"
             title="Required">
         <span id="status_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#status_java" style="color: inherit; text-decoration: inherit;">status</a>
@@ -1332,7 +2696,87 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Status of instance.</dd><dt class="property-required"
+    <dd>Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_java" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_java" style="color: inherit; text-decoration: inherit;">subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Subnet name.</dd><dt class="property-required"
+            title="Required">
+        <span id="tags_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_java" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertag">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Tag&gt;</a></span>
+    </dt>
+    <dd>Tag information.</dd><dt class="property-required"
+            title="Required">
+        <span id="topologyinfolists_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topologyinfolists_java" style="color: inherit; text-decoration: inherit;">topology<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolist">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List&gt;</a></span>
+    </dt>
+    <dd>Node topology information.</dd><dt class="property-required"
+            title="Required">
+        <span id="tradeversion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tradeversion_java" style="color: inherit; text-decoration: inherit;">trade<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Trade version.</dd><dt class="property-required"
+            title="Required">
+        <span id="uin_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uin_java" style="color: inherit; text-decoration: inherit;">uin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>User UIN.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqsubnetid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqsubnetid_java" style="color: inherit; text-decoration: inherit;">uniq<wbr>Subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Subnet ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqvpcid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqvpcid_java" style="color: inherit; text-decoration: inherit;">uniq<wbr>Vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster VPC ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_java" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Cluster VPC ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcname_java" style="color: inherit; text-decoration: inherit;">vpc<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>VPC name.</dd><dt class="property-required"
             title="Required">
         <span id="zone_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_java" style="color: inherit; text-decoration: inherit;">zone</a>
@@ -1348,7 +2792,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Zone id of instance.</dd></dl>
+    <dd>Zone ID of instance.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1364,13 +2808,53 @@ The following output properties are available:
     </dt>
     <dd>Add time of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="alarminfo_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#alarminfo_nodejs" style="color: inherit; text-decoration: inherit;">alarm<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster error status alarm information.</dd><dt class="property-required"
+            title="Required">
+        <span id="aliasinfo_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#aliasinfo_nodejs" style="color: inherit; text-decoration: inherit;">alias<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Serialized aliases of all cluster nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="appid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#appid_nodejs" style="color: inherit; text-decoration: inherit;">app<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>User APPID.</dd><dt class="property-required"
+            title="Required">
+        <span id="bindfilesystemnum_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bindfilesystemnum_nodejs" style="color: inherit; text-decoration: inherit;">bind<wbr>File<wbr>System<wbr>Num</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of file systems bound to the cluster.</dd><dt class="property-required"
+            title="Required">
         <span id="chargetype_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_nodejs" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Charge type of instance.</dd><dt class="property-required"
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterexternalserviceinfos_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterexternalserviceinfos_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>External<wbr>Service<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterexternalserviceinfo">Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>External<wbr>Service<wbr>Info[]</a></span>
+    </dt>
+    <dd>Cluster dependency information.</dd><dt class="property-required"
             title="Required">
         <span id="clusterid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id</a>
@@ -1378,7 +2862,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Cluster id of instance.</dd><dt class="property-required"
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
             title="Required">
         <span id="clustername_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustername_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>Name</a>
@@ -1388,6 +2872,54 @@ The following output properties are available:
     </dt>
     <dd>Cluster name of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="clusterrelationinfolists_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterrelationinfolists_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>Relation<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterrelationinfolist">Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>Relation<wbr>Info<wbr>List[]</a></span>
+    </dt>
+    <dd>RSS cluster binding list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertitle_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertitle_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>Title</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster title.</dd><dt class="property-required"
+            title="Required">
+        <span id="configdetails_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configdetails_nodejs" style="color: inherit; text-decoration: inherit;">config<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetail">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail[]</a></span>
+    </dt>
+    <dd>Cluster product configuration detail.</dd><dt class="property-required"
+            title="Required">
+        <span id="configs_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configs_nodejs" style="color: inherit; text-decoration: inherit;">configs</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfig">Get<wbr>Instance<wbr>Cluster<wbr>Config[]</a></span>
+    </dt>
+    <dd>Cluster product configuration information. It is deprecated, use <code>configDetail</code> instead.</dd><dt class="property-required"
+            title="Required">
+        <span id="displayname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#displayname_nodejs" style="color: inherit; text-decoration: inherit;">display<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene display name.</dd><dt class="property-required"
+            title="Required">
+        <span id="emrversion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#emrversion_nodejs" style="color: inherit; text-decoration: inherit;">emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>EMR version.</dd><dt class="property-required"
+            title="Required">
         <span id="ftitle_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ftitle_nodejs" style="color: inherit; text-decoration: inherit;">ftitle</a>
 </span>
@@ -1396,13 +2928,61 @@ The following output properties are available:
     </dt>
     <dd>Title of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="hivemetadb_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hivemetadb_nodejs" style="color: inherit; text-decoration: inherit;">hive<wbr>Meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Hive metadata information.</dd><dt class="property-required"
+            title="Required">
         <span id="id_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_nodejs" style="color: inherit; text-decoration: inherit;">id</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Id of instance.</dd><dt class="property-required"
+    <dd>ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="iscvmreplace_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iscvmreplace_nodejs" style="color: inherit; text-decoration: inherit;">is<wbr>Cvm<wbr>Replace</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether automatic compensation for abnormal nodes is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="isiohungselfrecovery_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#isiohungselfrecovery_nodejs" style="color: inherit; text-decoration: inherit;">is<wbr>Io<wbr>Hung<wbr>Self<wbr>Recovery</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether IO hang self-recovery is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="ismultizonecluster_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ismultizonecluster_nodejs" style="color: inherit; text-decoration: inherit;">is<wbr>Multi<wbr>Zone<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether it is a multi-AZ cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="istradecluster_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#istradecluster_nodejs" style="color: inherit; text-decoration: inherit;">is<wbr>Trade<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether it is a billed cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="iswoodpeckercluster_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswoodpeckercluster_nodejs" style="color: inherit; text-decoration: inherit;">is<wbr>Woodpecker<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether the new architecture is used.</dd><dt class="property-required"
             title="Required">
         <span id="masterip_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterip_nodejs" style="color: inherit; text-decoration: inherit;">master<wbr>Ip</a>
@@ -1410,7 +2990,31 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Master ip of instance.</dd><dt class="property-required"
+    <dd>Master node public IP of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadb_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadb_nodejs" style="color: inherit; text-decoration: inherit;">meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Metadata database information.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadbgroupinfos_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadbgroupinfos_nodejs" style="color: inherit; text-decoration: inherit;">meta<wbr>Db<wbr>Group<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustermetadbgroupinfo">Get<wbr>Instance<wbr>Cluster<wbr>Meta<wbr>Db<wbr>Group<wbr>Info[]</a></span>
+    </dt>
+    <dd>Metadata database group information.</dd><dt class="property-required"
+            title="Required">
+        <span id="productid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#productid_nodejs" style="color: inherit; text-decoration: inherit;">product<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Cluster version ID.</dd><dt class="property-required"
             title="Required">
         <span id="projectid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_nodejs" style="color: inherit; text-decoration: inherit;">project<wbr>Id</a>
@@ -1418,7 +3022,15 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-required"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-required"
+            title="Required">
+        <span id="redisid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redisid_nodejs" style="color: inherit; text-decoration: inherit;">redis<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Redis information.</dd><dt class="property-required"
             title="Required">
         <span id="regionid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#regionid_nodejs" style="color: inherit; text-decoration: inherit;">region<wbr>Id</a>
@@ -1426,7 +3038,55 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Region id of instance.</dd><dt class="property-required"
+    <dd>Region ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="resourceorderid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceorderid_nodejs" style="color: inherit; text-decoration: inherit;">resource<wbr>Order<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Resource order ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="runtime_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#runtime_nodejs" style="color: inherit; text-decoration: inherit;">run<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Running time of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneemrversion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneemrversion_nodejs" style="color: inherit; text-decoration: inherit;">scene<wbr>Emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene EMR version.</dd><dt class="property-required"
+            title="Required">
+        <span id="scenename_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenename_nodejs" style="color: inherit; text-decoration: inherit;">scene<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene name.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneserviceclass_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneserviceclass_nodejs" style="color: inherit; text-decoration: inherit;">scene<wbr>Service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Scene cluster type.</dd><dt class="property-required"
+            title="Required">
+        <span id="serviceclass_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#serviceclass_nodejs" style="color: inherit; text-decoration: inherit;">service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster type: EMR, CLICKHOUSE, DRUID.</dd><dt class="property-required"
             title="Required">
         <span id="status_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#status_nodejs" style="color: inherit; text-decoration: inherit;">status</a>
@@ -1434,7 +3094,87 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Status of instance.</dd><dt class="property-required"
+    <dd>Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_nodejs" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_nodejs" style="color: inherit; text-decoration: inherit;">subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet name.</dd><dt class="property-required"
+            title="Required">
+        <span id="tags_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_nodejs" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertag">Get<wbr>Instance<wbr>Cluster<wbr>Tag[]</a></span>
+    </dt>
+    <dd>Tag information.</dd><dt class="property-required"
+            title="Required">
+        <span id="topologyinfolists_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topologyinfolists_nodejs" style="color: inherit; text-decoration: inherit;">topology<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolist">Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List[]</a></span>
+    </dt>
+    <dd>Node topology information.</dd><dt class="property-required"
+            title="Required">
+        <span id="tradeversion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tradeversion_nodejs" style="color: inherit; text-decoration: inherit;">trade<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Trade version.</dd><dt class="property-required"
+            title="Required">
+        <span id="uin_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uin_nodejs" style="color: inherit; text-decoration: inherit;">uin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>User UIN.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqsubnetid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqsubnetid_nodejs" style="color: inherit; text-decoration: inherit;">uniq<wbr>Subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqvpcid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqvpcid_nodejs" style="color: inherit; text-decoration: inherit;">uniq<wbr>Vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster VPC ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_nodejs" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Cluster VPC ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcname_nodejs" style="color: inherit; text-decoration: inherit;">vpc<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>VPC name.</dd><dt class="property-required"
             title="Required">
         <span id="zone_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_nodejs" style="color: inherit; text-decoration: inherit;">zone</a>
@@ -1450,7 +3190,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Zone id of instance.</dd></dl>
+    <dd>Zone ID of instance.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1466,13 +3206,53 @@ The following output properties are available:
     </dt>
     <dd>Add time of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="alarm_info_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#alarm_info_python" style="color: inherit; text-decoration: inherit;">alarm_<wbr>info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Cluster error status alarm information.</dd><dt class="property-required"
+            title="Required">
+        <span id="alias_info_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#alias_info_python" style="color: inherit; text-decoration: inherit;">alias_<wbr>info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Serialized aliases of all cluster nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="app_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#app_id_python" style="color: inherit; text-decoration: inherit;">app_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>User APPID.</dd><dt class="property-required"
+            title="Required">
+        <span id="bind_file_system_num_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bind_file_system_num_python" style="color: inherit; text-decoration: inherit;">bind_<wbr>file_<wbr>system_<wbr>num</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of file systems bound to the cluster.</dd><dt class="property-required"
+            title="Required">
         <span id="charge_type_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_type_python" style="color: inherit; text-decoration: inherit;">charge_<wbr>type</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Charge type of instance.</dd><dt class="property-required"
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="cluster_external_service_infos_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_external_service_infos_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>external_<wbr>service_<wbr>infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterexternalserviceinfo">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>External<wbr>Service<wbr>Info]</a></span>
+    </dt>
+    <dd>Cluster dependency information.</dd><dt class="property-required"
             title="Required">
         <span id="cluster_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_id_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>id</a>
@@ -1480,7 +3260,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Cluster id of instance.</dd><dt class="property-required"
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
             title="Required">
         <span id="cluster_name_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_name_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>name</a>
@@ -1490,6 +3270,54 @@ The following output properties are available:
     </dt>
     <dd>Cluster name of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="cluster_relation_info_lists_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_relation_info_lists_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>relation_<wbr>info_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterrelationinfolist">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>Relation<wbr>Info<wbr>List]</a></span>
+    </dt>
+    <dd>RSS cluster binding list.</dd><dt class="property-required"
+            title="Required">
+        <span id="cluster_title_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_title_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>title</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Cluster title.</dd><dt class="property-required"
+            title="Required">
+        <span id="config_details_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#config_details_python" style="color: inherit; text-decoration: inherit;">config_<wbr>details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetail">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail]</a></span>
+    </dt>
+    <dd>Cluster product configuration detail.</dd><dt class="property-required"
+            title="Required">
+        <span id="configs_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configs_python" style="color: inherit; text-decoration: inherit;">configs</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfig">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config]</a></span>
+    </dt>
+    <dd>Cluster product configuration information. It is deprecated, use <code>configDetail</code> instead.</dd><dt class="property-required"
+            title="Required">
+        <span id="display_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#display_name_python" style="color: inherit; text-decoration: inherit;">display_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Scene display name.</dd><dt class="property-required"
+            title="Required">
+        <span id="emr_version_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#emr_version_python" style="color: inherit; text-decoration: inherit;">emr_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>EMR version.</dd><dt class="property-required"
+            title="Required">
         <span id="ftitle_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ftitle_python" style="color: inherit; text-decoration: inherit;">ftitle</a>
 </span>
@@ -1498,13 +3326,61 @@ The following output properties are available:
     </dt>
     <dd>Title of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="hive_meta_db_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hive_meta_db_python" style="color: inherit; text-decoration: inherit;">hive_<wbr>meta_<wbr>db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Hive metadata information.</dd><dt class="property-required"
+            title="Required">
         <span id="id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_python" style="color: inherit; text-decoration: inherit;">id</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Id of instance.</dd><dt class="property-required"
+    <dd>ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_cvm_replace_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_cvm_replace_python" style="color: inherit; text-decoration: inherit;">is_<wbr>cvm_<wbr>replace</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether automatic compensation for abnormal nodes is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_io_hung_self_recovery_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_io_hung_self_recovery_python" style="color: inherit; text-decoration: inherit;">is_<wbr>io_<wbr>hung_<wbr>self_<wbr>recovery</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether IO hang self-recovery is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_multi_zone_cluster_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_multi_zone_cluster_python" style="color: inherit; text-decoration: inherit;">is_<wbr>multi_<wbr>zone_<wbr>cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether it is a multi-AZ cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_trade_cluster_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_trade_cluster_python" style="color: inherit; text-decoration: inherit;">is_<wbr>trade_<wbr>cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether it is a billed cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="is_woodpecker_cluster_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_woodpecker_cluster_python" style="color: inherit; text-decoration: inherit;">is_<wbr>woodpecker_<wbr>cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether the new architecture is used.</dd><dt class="property-required"
             title="Required">
         <span id="master_ip_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_ip_python" style="color: inherit; text-decoration: inherit;">master_<wbr>ip</a>
@@ -1512,7 +3388,31 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Master ip of instance.</dd><dt class="property-required"
+    <dd>Master node public IP of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_db_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_db_python" style="color: inherit; text-decoration: inherit;">meta_<wbr>db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Metadata database information.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_db_group_infos_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_db_group_infos_python" style="color: inherit; text-decoration: inherit;">meta_<wbr>db_<wbr>group_<wbr>infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustermetadbgroupinfo">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Meta<wbr>Db<wbr>Group<wbr>Info]</a></span>
+    </dt>
+    <dd>Metadata database group information.</dd><dt class="property-required"
+            title="Required">
+        <span id="product_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#product_id_python" style="color: inherit; text-decoration: inherit;">product_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Cluster version ID.</dd><dt class="property-required"
             title="Required">
         <span id="project_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#project_id_python" style="color: inherit; text-decoration: inherit;">project_<wbr>id</a>
@@ -1520,7 +3420,15 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-required"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-required"
+            title="Required">
+        <span id="redis_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redis_id_python" style="color: inherit; text-decoration: inherit;">redis_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Redis information.</dd><dt class="property-required"
             title="Required">
         <span id="region_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#region_id_python" style="color: inherit; text-decoration: inherit;">region_<wbr>id</a>
@@ -1528,7 +3436,55 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Region id of instance.</dd><dt class="property-required"
+    <dd>Region ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="resource_order_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resource_order_id_python" style="color: inherit; text-decoration: inherit;">resource_<wbr>order_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Resource order ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="run_time_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#run_time_python" style="color: inherit; text-decoration: inherit;">run_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Running time of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="scene_emr_version_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scene_emr_version_python" style="color: inherit; text-decoration: inherit;">scene_<wbr>emr_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Scene EMR version.</dd><dt class="property-required"
+            title="Required">
+        <span id="scene_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scene_name_python" style="color: inherit; text-decoration: inherit;">scene_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Scene name.</dd><dt class="property-required"
+            title="Required">
+        <span id="scene_service_class_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scene_service_class_python" style="color: inherit; text-decoration: inherit;">scene_<wbr>service_<wbr>class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Scene cluster type.</dd><dt class="property-required"
+            title="Required">
+        <span id="service_class_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#service_class_python" style="color: inherit; text-decoration: inherit;">service_<wbr>class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Cluster type: EMR, CLICKHOUSE, DRUID.</dd><dt class="property-required"
             title="Required">
         <span id="status_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#status_python" style="color: inherit; text-decoration: inherit;">status</a>
@@ -1536,7 +3492,87 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Status of instance.</dd><dt class="property-required"
+    <dd>Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnet_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_id_python" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnet_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_name_python" style="color: inherit; text-decoration: inherit;">subnet_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Subnet name.</dd><dt class="property-required"
+            title="Required">
+        <span id="tags_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_python" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertag">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Tag]</a></span>
+    </dt>
+    <dd>Tag information.</dd><dt class="property-required"
+            title="Required">
+        <span id="topology_info_lists_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topology_info_lists_python" style="color: inherit; text-decoration: inherit;">topology_<wbr>info_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolist">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List]</a></span>
+    </dt>
+    <dd>Node topology information.</dd><dt class="property-required"
+            title="Required">
+        <span id="trade_version_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#trade_version_python" style="color: inherit; text-decoration: inherit;">trade_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Trade version.</dd><dt class="property-required"
+            title="Required">
+        <span id="uin_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uin_python" style="color: inherit; text-decoration: inherit;">uin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>User UIN.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniq_subnet_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniq_subnet_id_python" style="color: inherit; text-decoration: inherit;">uniq_<wbr>subnet_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Subnet ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniq_vpc_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniq_vpc_id_python" style="color: inherit; text-decoration: inherit;">uniq_<wbr>vpc_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Cluster VPC ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpc_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpc_id_python" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Cluster VPC ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpc_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpc_name_python" style="color: inherit; text-decoration: inherit;">vpc_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>VPC name.</dd><dt class="property-required"
             title="Required">
         <span id="zone_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_python" style="color: inherit; text-decoration: inherit;">zone</a>
@@ -1552,7 +3588,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Zone id of instance.</dd></dl>
+    <dd>Zone ID of instance.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1568,13 +3604,53 @@ The following output properties are available:
     </dt>
     <dd>Add time of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="alarminfo_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#alarminfo_yaml" style="color: inherit; text-decoration: inherit;">alarm<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster error status alarm information.</dd><dt class="property-required"
+            title="Required">
+        <span id="aliasinfo_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#aliasinfo_yaml" style="color: inherit; text-decoration: inherit;">alias<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Serialized aliases of all cluster nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="appid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#appid_yaml" style="color: inherit; text-decoration: inherit;">app<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>User APPID.</dd><dt class="property-required"
+            title="Required">
+        <span id="bindfilesystemnum_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bindfilesystemnum_yaml" style="color: inherit; text-decoration: inherit;">bind<wbr>File<wbr>System<wbr>Num</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of file systems bound to the cluster.</dd><dt class="property-required"
+            title="Required">
         <span id="chargetype_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_yaml" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Charge type of instance.</dd><dt class="property-required"
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterexternalserviceinfos_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterexternalserviceinfos_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>External<wbr>Service<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterexternalserviceinfo">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Cluster dependency information.</dd><dt class="property-required"
             title="Required">
         <span id="clusterid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id</a>
@@ -1582,7 +3658,7 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Cluster id of instance.</dd><dt class="property-required"
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
             title="Required">
         <span id="clustername_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustername_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>Name</a>
@@ -1592,6 +3668,54 @@ The following output properties are available:
     </dt>
     <dd>Cluster name of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="clusterrelationinfolists_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterrelationinfolists_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>Relation<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterclusterrelationinfolist">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>RSS cluster binding list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertitle_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertitle_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>Title</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster title.</dd><dt class="property-required"
+            title="Required">
+        <span id="configdetails_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configdetails_yaml" style="color: inherit; text-decoration: inherit;">config<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetail">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Cluster product configuration detail.</dd><dt class="property-required"
+            title="Required">
+        <span id="configs_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#configs_yaml" style="color: inherit; text-decoration: inherit;">configs</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfig">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Cluster product configuration information. It is deprecated, use <code>configDetail</code> instead.</dd><dt class="property-required"
+            title="Required">
+        <span id="displayname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#displayname_yaml" style="color: inherit; text-decoration: inherit;">display<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Scene display name.</dd><dt class="property-required"
+            title="Required">
+        <span id="emrversion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#emrversion_yaml" style="color: inherit; text-decoration: inherit;">emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>EMR version.</dd><dt class="property-required"
+            title="Required">
         <span id="ftitle_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ftitle_yaml" style="color: inherit; text-decoration: inherit;">ftitle</a>
 </span>
@@ -1600,13 +3724,61 @@ The following output properties are available:
     </dt>
     <dd>Title of instance.</dd><dt class="property-required"
             title="Required">
+        <span id="hivemetadb_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hivemetadb_yaml" style="color: inherit; text-decoration: inherit;">hive<wbr>Meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Hive metadata information.</dd><dt class="property-required"
+            title="Required">
         <span id="id_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_yaml" style="color: inherit; text-decoration: inherit;">id</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Id of instance.</dd><dt class="property-required"
+    <dd>ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="iscvmreplace_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iscvmreplace_yaml" style="color: inherit; text-decoration: inherit;">is<wbr>Cvm<wbr>Replace</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether automatic compensation for abnormal nodes is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="isiohungselfrecovery_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#isiohungselfrecovery_yaml" style="color: inherit; text-decoration: inherit;">is<wbr>Io<wbr>Hung<wbr>Self<wbr>Recovery</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether IO hang self-recovery is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="ismultizonecluster_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ismultizonecluster_yaml" style="color: inherit; text-decoration: inherit;">is<wbr>Multi<wbr>Zone<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether it is a multi-AZ cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="istradecluster_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#istradecluster_yaml" style="color: inherit; text-decoration: inherit;">is<wbr>Trade<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Whether it is a billed cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="iswoodpeckercluster_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswoodpeckercluster_yaml" style="color: inherit; text-decoration: inherit;">is<wbr>Woodpecker<wbr>Cluster</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Whether the new architecture is used.</dd><dt class="property-required"
             title="Required">
         <span id="masterip_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterip_yaml" style="color: inherit; text-decoration: inherit;">master<wbr>Ip</a>
@@ -1614,7 +3786,31 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Master ip of instance.</dd><dt class="property-required"
+    <dd>Master node public IP of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadb_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadb_yaml" style="color: inherit; text-decoration: inherit;">meta<wbr>Db</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Metadata database information.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadbgroupinfos_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadbgroupinfos_yaml" style="color: inherit; text-decoration: inherit;">meta<wbr>Db<wbr>Group<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustermetadbgroupinfo">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Metadata database group information.</dd><dt class="property-required"
+            title="Required">
+        <span id="productid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#productid_yaml" style="color: inherit; text-decoration: inherit;">product<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Cluster version ID.</dd><dt class="property-required"
             title="Required">
         <span id="projectid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#projectid_yaml" style="color: inherit; text-decoration: inherit;">project<wbr>Id</a>
@@ -1622,7 +3818,15 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Fetch all instances which owner same project. Default 0 meaning use default project id.</dd><dt class="property-required"
+    <dd>Project ID. Default value is 0, representing the default project. Set to -1 to query clusters under all projects.</dd><dt class="property-required"
+            title="Required">
+        <span id="redisid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redisid_yaml" style="color: inherit; text-decoration: inherit;">redis<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Redis information.</dd><dt class="property-required"
             title="Required">
         <span id="regionid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#regionid_yaml" style="color: inherit; text-decoration: inherit;">region<wbr>Id</a>
@@ -1630,7 +3834,55 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Region id of instance.</dd><dt class="property-required"
+    <dd>Region ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="resourceorderid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceorderid_yaml" style="color: inherit; text-decoration: inherit;">resource<wbr>Order<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Resource order ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="runtime_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#runtime_yaml" style="color: inherit; text-decoration: inherit;">run<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Running time of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneemrversion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneemrversion_yaml" style="color: inherit; text-decoration: inherit;">scene<wbr>Emr<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Scene EMR version.</dd><dt class="property-required"
+            title="Required">
+        <span id="scenename_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#scenename_yaml" style="color: inherit; text-decoration: inherit;">scene<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Scene name.</dd><dt class="property-required"
+            title="Required">
+        <span id="sceneserviceclass_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sceneserviceclass_yaml" style="color: inherit; text-decoration: inherit;">scene<wbr>Service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Scene cluster type.</dd><dt class="property-required"
+            title="Required">
+        <span id="serviceclass_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#serviceclass_yaml" style="color: inherit; text-decoration: inherit;">service<wbr>Class</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster type: EMR, CLICKHOUSE, DRUID.</dd><dt class="property-required"
             title="Required">
         <span id="status_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#status_yaml" style="color: inherit; text-decoration: inherit;">status</a>
@@ -1638,7 +3890,87 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Status of instance.</dd><dt class="property-required"
+    <dd>Status code of instance. 2: running; 3: creating; 4: scaling out; 5: adding router nodes; 6: installing components; 7: executing commands; 8: restarting services; 9: entering maintenance; 10: service suspended; 11: exiting maintenance; 12: exiting suspension; 13: distributing configurations; 14: destroying cluster; 15: destroying core nodes; 16: destroying task nodes; 17: destroying router nodes; 18: changing webproxy password; 19: isolating cluster; 20: cluster flushing; 21: cluster recycling; 22: waiting for configuration change; 23: cluster isolated; 24: scaling in nodes; 33: waiting for refund; 34: refunded; 301: creation failed; 302: scaling out failed.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_yaml" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_yaml" style="color: inherit; text-decoration: inherit;">subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Subnet name.</dd><dt class="property-required"
+            title="Required">
+        <span id="tags_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_yaml" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertag">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Tag information.</dd><dt class="property-required"
+            title="Required">
+        <span id="topologyinfolists_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topologyinfolists_yaml" style="color: inherit; text-decoration: inherit;">topology<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolist">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Node topology information.</dd><dt class="property-required"
+            title="Required">
+        <span id="tradeversion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tradeversion_yaml" style="color: inherit; text-decoration: inherit;">trade<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Trade version.</dd><dt class="property-required"
+            title="Required">
+        <span id="uin_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uin_yaml" style="color: inherit; text-decoration: inherit;">uin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>User UIN.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqsubnetid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqsubnetid_yaml" style="color: inherit; text-decoration: inherit;">uniq<wbr>Subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Subnet ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="uniqvpcid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#uniqvpcid_yaml" style="color: inherit; text-decoration: inherit;">uniq<wbr>Vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster VPC ID in string format.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_yaml" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Cluster VPC ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="vpcname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcname_yaml" style="color: inherit; text-decoration: inherit;">vpc<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>VPC name.</dd><dt class="property-required"
             title="Required">
         <span id="zone_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_yaml" style="color: inherit; text-decoration: inherit;">zone</a>
@@ -1654,7 +3986,8293 @@ The following output properties are available:
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Zone id of instance.</dd></dl>
+    <dd>Zone ID of instance.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterclusterexternalserviceinfo">Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>External<wbr>Service<wbr>Info</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusterid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterstatus_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterstatus_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Shared cluster status.</dd><dt class="property-required"
+            title="Required">
+        <span id="dependtype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dependtype_csharp" style="color: inherit; text-decoration: inherit;">Depend<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Dependency type. 0: depended on by other clusters; 1: depends on other clusters.</dd><dt class="property-required"
+            title="Required">
+        <span id="service_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#service_csharp" style="color: inherit; text-decoration: inherit;">Service</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Shared service.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusterid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterstatus_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterstatus_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Shared cluster status.</dd><dt class="property-required"
+            title="Required">
+        <span id="dependtype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dependtype_go" style="color: inherit; text-decoration: inherit;">Depend<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Dependency type. 0: depended on by other clusters; 1: depends on other clusters.</dd><dt class="property-required"
+            title="Required">
+        <span id="service_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#service_go" style="color: inherit; text-decoration: inherit;">Service</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Shared service.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cluster_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_id_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="cluster_status_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_status_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Shared cluster status.</dd><dt class="property-required"
+            title="Required">
+        <span id="depend_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#depend_type_hcl" style="color: inherit; text-decoration: inherit;">depend_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Dependency type. 0: depended on by other clusters; 1: depends on other clusters.</dd><dt class="property-required"
+            title="Required">
+        <span id="service_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#service_hcl" style="color: inherit; text-decoration: inherit;">service</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Shared service.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusterid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterstatus_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterstatus_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Shared cluster status.</dd><dt class="property-required"
+            title="Required">
+        <span id="dependtype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dependtype_java" style="color: inherit; text-decoration: inherit;">depend<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Dependency type. 0: depended on by other clusters; 1: depends on other clusters.</dd><dt class="property-required"
+            title="Required">
+        <span id="service_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#service_java" style="color: inherit; text-decoration: inherit;">service</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Shared service.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusterid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterstatus_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterstatus_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Shared cluster status.</dd><dt class="property-required"
+            title="Required">
+        <span id="dependtype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dependtype_nodejs" style="color: inherit; text-decoration: inherit;">depend<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Dependency type. 0: depended on by other clusters; 1: depends on other clusters.</dd><dt class="property-required"
+            title="Required">
+        <span id="service_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#service_nodejs" style="color: inherit; text-decoration: inherit;">service</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Shared service.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cluster_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_id_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="cluster_status_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_status_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Shared cluster status.</dd><dt class="property-required"
+            title="Required">
+        <span id="depend_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#depend_type_python" style="color: inherit; text-decoration: inherit;">depend_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Dependency type. 0: depended on by other clusters; 1: depends on other clusters.</dd><dt class="property-required"
+            title="Required">
+        <span id="service_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#service_python" style="color: inherit; text-decoration: inherit;">service</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Shared service.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusterid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterid_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster ID of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="clusterstatus_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusterstatus_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Shared cluster status.</dd><dt class="property-required"
+            title="Required">
+        <span id="dependtype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dependtype_yaml" style="color: inherit; text-decoration: inherit;">depend<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Dependency type. 0: depended on by other clusters; 1: depends on other clusters.</dd><dt class="property-required"
+            title="Required">
+        <span id="service_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#service_yaml" style="color: inherit; text-decoration: inherit;">service</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Shared service.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterclusterrelationinfolist">Get<wbr>Instance<wbr>Cluster<wbr>Cluster<wbr>Relation<wbr>Info<wbr>List</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusteridlists_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusteridlists_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Id<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Cluster ID list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertype_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusteridlists_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusteridlists_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Id<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Cluster ID list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertype_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cluster_id_lists_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_id_lists_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>id_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Cluster ID list.</dd><dt class="property-required"
+            title="Required">
+        <span id="cluster_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_type_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusteridlists_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusteridlists_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Cluster ID list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertype_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusteridlists_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusteridlists_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Cluster ID list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertype_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Cluster type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cluster_id_lists_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_id_lists_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>id_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Cluster ID list.</dd><dt class="property-required"
+            title="Required">
+        <span id="cluster_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cluster_type_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Cluster type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="clusteridlists_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clusteridlists_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Cluster ID list.</dd><dt class="property-required"
+            title="Required">
+        <span id="clustertype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clustertype_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Cluster type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfig">Get<wbr>Instance<wbr>Cluster<wbr>Config</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_csharp" style="color: inherit; text-decoration: inherit;">Application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_csharp" style="color: inherit; text-decoration: inherit;">Cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_csharp" style="color: inherit; text-decoration: inherit;">Charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_csharp" style="color: inherit; text-decoration: inherit;">Com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_csharp" style="color: inherit; text-decoration: inherit;">Com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcomresource">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Com<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_csharp" style="color: inherit; text-decoration: inherit;">Core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_csharp" style="color: inherit; text-decoration: inherit;">Core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcoreresource">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Core<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_csharp" style="color: inherit; text-decoration: inherit;">Master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_csharp" style="color: inherit; text-decoration: inherit;">Master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigmasterresource">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Master<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_csharp" style="color: inherit; text-decoration: inherit;">On<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_csharp" style="color: inherit; text-decoration: inherit;">Public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_csharp" style="color: inherit; text-decoration: inherit;">Router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_csharp" style="color: inherit; text-decoration: inherit;">Security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_csharp" style="color: inherit; text-decoration: inherit;">Security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_csharp" style="color: inherit; text-decoration: inherit;">Security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_csharp" style="color: inherit; text-decoration: inherit;">Soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_csharp" style="color: inherit; text-decoration: inherit;">Support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_csharp" style="color: inherit; text-decoration: inherit;">Task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_csharp" style="color: inherit; text-decoration: inherit;">Task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigtaskresource">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Task<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_go" style="color: inherit; text-decoration: inherit;">Application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_go" style="color: inherit; text-decoration: inherit;">Cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_go" style="color: inherit; text-decoration: inherit;">Charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_go" style="color: inherit; text-decoration: inherit;">Com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_go" style="color: inherit; text-decoration: inherit;">Com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcomresource">[]Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Com<wbr>Resource</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_go" style="color: inherit; text-decoration: inherit;">Core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_go" style="color: inherit; text-decoration: inherit;">Core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcoreresource">[]Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Core<wbr>Resource</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_go" style="color: inherit; text-decoration: inherit;">Master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_go" style="color: inherit; text-decoration: inherit;">Master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigmasterresource">[]Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Master<wbr>Resource</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_go" style="color: inherit; text-decoration: inherit;">On<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_go" style="color: inherit; text-decoration: inherit;">Public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_go" style="color: inherit; text-decoration: inherit;">Router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_go" style="color: inherit; text-decoration: inherit;">Security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_go" style="color: inherit; text-decoration: inherit;">Security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_go" style="color: inherit; text-decoration: inherit;">Security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_go" style="color: inherit; text-decoration: inherit;">Soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_go" style="color: inherit; text-decoration: inherit;">Support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_go" style="color: inherit; text-decoration: inherit;">Task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_go" style="color: inherit; text-decoration: inherit;">Task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigtaskresource">[]Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Task<wbr>Resource</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="application_role_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#application_role_hcl" style="color: inherit; text-decoration: inherit;">application_<wbr>role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbs_encrypt_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbs_encrypt_hcl" style="color: inherit; text-decoration: inherit;">cbs_<wbr>encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="charge_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_type_hcl" style="color: inherit; text-decoration: inherit;">charge_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="com_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#com_node_size_hcl" style="color: inherit; text-decoration: inherit;">com_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="com_resources_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#com_resources_hcl" style="color: inherit; text-decoration: inherit;">com_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcomresource">list(object)</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="core_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#core_node_size_hcl" style="color: inherit; text-decoration: inherit;">core_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="core_resources_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#core_resources_hcl" style="color: inherit; text-decoration: inherit;">core_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcoreresource">list(object)</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="master_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_node_size_hcl" style="color: inherit; text-decoration: inherit;">master_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="master_resources_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_resources_hcl" style="color: inherit; text-decoration: inherit;">master_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigmasterresource">list(object)</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="on_cos_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#on_cos_hcl" style="color: inherit; text-decoration: inherit;">on_<wbr>cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="public_key_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#public_key_id_hcl" style="color: inherit; text-decoration: inherit;">public_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="router_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#router_node_size_hcl" style="color: inherit; text-decoration: inherit;">router_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_group_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_group_hcl" style="color: inherit; text-decoration: inherit;">security_<wbr>group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_groups_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_groups_hcl" style="color: inherit; text-decoration: inherit;">security_<wbr>groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_on_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_on_hcl" style="color: inherit; text-decoration: inherit;">security_<wbr>on</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="soft_infos_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#soft_infos_hcl" style="color: inherit; text-decoration: inherit;">soft_<wbr>infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="support_ha_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#support_ha_hcl" style="color: inherit; text-decoration: inherit;">support_<wbr>ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="task_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#task_node_size_hcl" style="color: inherit; text-decoration: inherit;">task_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="task_resources_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#task_resources_hcl" style="color: inherit; text-decoration: inherit;">task_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigtaskresource">list(object)</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_java" style="color: inherit; text-decoration: inherit;">application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_java" style="color: inherit; text-decoration: inherit;">cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_java" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_java" style="color: inherit; text-decoration: inherit;">com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_java" style="color: inherit; text-decoration: inherit;">com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcomresource">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Com<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_java" style="color: inherit; text-decoration: inherit;">core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_java" style="color: inherit; text-decoration: inherit;">core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcoreresource">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Core<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_java" style="color: inherit; text-decoration: inherit;">master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_java" style="color: inherit; text-decoration: inherit;">master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigmasterresource">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Master<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_java" style="color: inherit; text-decoration: inherit;">on<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_java" style="color: inherit; text-decoration: inherit;">public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_java" style="color: inherit; text-decoration: inherit;">router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_java" style="color: inherit; text-decoration: inherit;">security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_java" style="color: inherit; text-decoration: inherit;">security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_java" style="color: inherit; text-decoration: inherit;">security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_java" style="color: inherit; text-decoration: inherit;">soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_java" style="color: inherit; text-decoration: inherit;">support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_java" style="color: inherit; text-decoration: inherit;">task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_java" style="color: inherit; text-decoration: inherit;">task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigtaskresource">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Task<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_nodejs" style="color: inherit; text-decoration: inherit;">application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_nodejs" style="color: inherit; text-decoration: inherit;">cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_nodejs" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_nodejs" style="color: inherit; text-decoration: inherit;">com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_nodejs" style="color: inherit; text-decoration: inherit;">com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcomresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Com<wbr>Resource[]</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_nodejs" style="color: inherit; text-decoration: inherit;">core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_nodejs" style="color: inherit; text-decoration: inherit;">core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcoreresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Core<wbr>Resource[]</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_nodejs" style="color: inherit; text-decoration: inherit;">master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_nodejs" style="color: inherit; text-decoration: inherit;">master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigmasterresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Master<wbr>Resource[]</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_nodejs" style="color: inherit; text-decoration: inherit;">on<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_nodejs" style="color: inherit; text-decoration: inherit;">public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_nodejs" style="color: inherit; text-decoration: inherit;">router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_nodejs" style="color: inherit; text-decoration: inherit;">security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_nodejs" style="color: inherit; text-decoration: inherit;">security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_nodejs" style="color: inherit; text-decoration: inherit;">security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_nodejs" style="color: inherit; text-decoration: inherit;">soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_nodejs" style="color: inherit; text-decoration: inherit;">support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_nodejs" style="color: inherit; text-decoration: inherit;">task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_nodejs" style="color: inherit; text-decoration: inherit;">task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigtaskresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Task<wbr>Resource[]</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="application_role_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#application_role_python" style="color: inherit; text-decoration: inherit;">application_<wbr>role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbs_encrypt_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbs_encrypt_python" style="color: inherit; text-decoration: inherit;">cbs_<wbr>encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="charge_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_type_python" style="color: inherit; text-decoration: inherit;">charge_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="com_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#com_node_size_python" style="color: inherit; text-decoration: inherit;">com_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="com_resources_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#com_resources_python" style="color: inherit; text-decoration: inherit;">com_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcomresource">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Com<wbr>Resource]</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="core_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#core_node_size_python" style="color: inherit; text-decoration: inherit;">core_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="core_resources_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#core_resources_python" style="color: inherit; text-decoration: inherit;">core_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcoreresource">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Core<wbr>Resource]</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="master_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_node_size_python" style="color: inherit; text-decoration: inherit;">master_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="master_resources_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_resources_python" style="color: inherit; text-decoration: inherit;">master_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigmasterresource">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Master<wbr>Resource]</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="on_cos_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#on_cos_python" style="color: inherit; text-decoration: inherit;">on_<wbr>cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="public_key_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#public_key_id_python" style="color: inherit; text-decoration: inherit;">public_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="router_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#router_node_size_python" style="color: inherit; text-decoration: inherit;">router_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_group_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_group_python" style="color: inherit; text-decoration: inherit;">security_<wbr>group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_groups_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_groups_python" style="color: inherit; text-decoration: inherit;">security_<wbr>groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_on_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_on_python" style="color: inherit; text-decoration: inherit;">security_<wbr>on</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="soft_infos_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#soft_infos_python" style="color: inherit; text-decoration: inherit;">soft_<wbr>infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="support_ha_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#support_ha_python" style="color: inherit; text-decoration: inherit;">support_<wbr>ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="task_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#task_node_size_python" style="color: inherit; text-decoration: inherit;">task_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="task_resources_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#task_resources_python" style="color: inherit; text-decoration: inherit;">task_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigtaskresource">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Task<wbr>Resource]</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_yaml" style="color: inherit; text-decoration: inherit;">application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_yaml" style="color: inherit; text-decoration: inherit;">cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_yaml" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_yaml" style="color: inherit; text-decoration: inherit;">com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_yaml" style="color: inherit; text-decoration: inherit;">com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcomresource">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_yaml" style="color: inherit; text-decoration: inherit;">core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_yaml" style="color: inherit; text-decoration: inherit;">core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigcoreresource">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_yaml" style="color: inherit; text-decoration: inherit;">master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_yaml" style="color: inherit; text-decoration: inherit;">master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigmasterresource">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_yaml" style="color: inherit; text-decoration: inherit;">on<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_yaml" style="color: inherit; text-decoration: inherit;">public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_yaml" style="color: inherit; text-decoration: inherit;">router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_yaml" style="color: inherit; text-decoration: inherit;">security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_yaml" style="color: inherit; text-decoration: inherit;">security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_yaml" style="color: inherit; text-decoration: inherit;">security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_yaml" style="color: inherit; text-decoration: inherit;">soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_yaml" style="color: inherit; text-decoration: inherit;">support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_yaml" style="color: inherit; text-decoration: inherit;">task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_yaml" style="color: inherit; text-decoration: inherit;">task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigtaskresource">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfigcomresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Com<wbr>Resource</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_csharp" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_csharp" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_csharp" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_csharp" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_csharp" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_go" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_go" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_go" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_go" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_go" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_hcl" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_hcl" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_hcl" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_hcl" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_hcl" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_java" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_java" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_java" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_java" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_java" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_nodejs" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_nodejs" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_nodejs" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_nodejs" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_nodejs" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_python" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_python" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_python" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_python" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_python" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_yaml" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_yaml" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_yaml" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_yaml" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_yaml" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfigcoreresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Core<wbr>Resource</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_csharp" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_csharp" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_csharp" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_csharp" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_csharp" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_go" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_go" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_go" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_go" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_go" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_hcl" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_hcl" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_hcl" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_hcl" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_hcl" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_java" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_java" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_java" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_java" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_java" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_nodejs" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_nodejs" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_nodejs" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_nodejs" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_nodejs" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_python" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_python" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_python" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_python" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_python" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_yaml" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_yaml" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_yaml" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_yaml" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_yaml" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfigdetail">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_csharp" style="color: inherit; text-decoration: inherit;">Application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_csharp" style="color: inherit; text-decoration: inherit;">Cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_csharp" style="color: inherit; text-decoration: inherit;">Charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_csharp" style="color: inherit; text-decoration: inherit;">Com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_csharp" style="color: inherit; text-decoration: inherit;">Com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcomresource">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Com<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_csharp" style="color: inherit; text-decoration: inherit;">Core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_csharp" style="color: inherit; text-decoration: inherit;">Core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcoreresource">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Core<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_csharp" style="color: inherit; text-decoration: inherit;">Master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_csharp" style="color: inherit; text-decoration: inherit;">Master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailmasterresource">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Master<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_csharp" style="color: inherit; text-decoration: inherit;">On<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_csharp" style="color: inherit; text-decoration: inherit;">Public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_csharp" style="color: inherit; text-decoration: inherit;">Router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_csharp" style="color: inherit; text-decoration: inherit;">Security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_csharp" style="color: inherit; text-decoration: inherit;">Security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_csharp" style="color: inherit; text-decoration: inherit;">Security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_csharp" style="color: inherit; text-decoration: inherit;">Soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_csharp" style="color: inherit; text-decoration: inherit;">Support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_csharp" style="color: inherit; text-decoration: inherit;">Task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_csharp" style="color: inherit; text-decoration: inherit;">Task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailtaskresource">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Task<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_go" style="color: inherit; text-decoration: inherit;">Application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_go" style="color: inherit; text-decoration: inherit;">Cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_go" style="color: inherit; text-decoration: inherit;">Charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_go" style="color: inherit; text-decoration: inherit;">Com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_go" style="color: inherit; text-decoration: inherit;">Com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcomresource">[]Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Com<wbr>Resource</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_go" style="color: inherit; text-decoration: inherit;">Core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_go" style="color: inherit; text-decoration: inherit;">Core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcoreresource">[]Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Core<wbr>Resource</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_go" style="color: inherit; text-decoration: inherit;">Master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_go" style="color: inherit; text-decoration: inherit;">Master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailmasterresource">[]Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Master<wbr>Resource</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_go" style="color: inherit; text-decoration: inherit;">On<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_go" style="color: inherit; text-decoration: inherit;">Public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_go" style="color: inherit; text-decoration: inherit;">Router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_go" style="color: inherit; text-decoration: inherit;">Security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_go" style="color: inherit; text-decoration: inherit;">Security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_go" style="color: inherit; text-decoration: inherit;">Security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_go" style="color: inherit; text-decoration: inherit;">Soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_go" style="color: inherit; text-decoration: inherit;">Support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_go" style="color: inherit; text-decoration: inherit;">Task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_go" style="color: inherit; text-decoration: inherit;">Task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailtaskresource">[]Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Task<wbr>Resource</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="application_role_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#application_role_hcl" style="color: inherit; text-decoration: inherit;">application_<wbr>role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbs_encrypt_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbs_encrypt_hcl" style="color: inherit; text-decoration: inherit;">cbs_<wbr>encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="charge_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_type_hcl" style="color: inherit; text-decoration: inherit;">charge_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="com_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#com_node_size_hcl" style="color: inherit; text-decoration: inherit;">com_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="com_resources_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#com_resources_hcl" style="color: inherit; text-decoration: inherit;">com_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcomresource">list(object)</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="core_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#core_node_size_hcl" style="color: inherit; text-decoration: inherit;">core_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="core_resources_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#core_resources_hcl" style="color: inherit; text-decoration: inherit;">core_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcoreresource">list(object)</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="master_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_node_size_hcl" style="color: inherit; text-decoration: inherit;">master_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="master_resources_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_resources_hcl" style="color: inherit; text-decoration: inherit;">master_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailmasterresource">list(object)</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="on_cos_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#on_cos_hcl" style="color: inherit; text-decoration: inherit;">on_<wbr>cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="public_key_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#public_key_id_hcl" style="color: inherit; text-decoration: inherit;">public_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="router_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#router_node_size_hcl" style="color: inherit; text-decoration: inherit;">router_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_group_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_group_hcl" style="color: inherit; text-decoration: inherit;">security_<wbr>group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_groups_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_groups_hcl" style="color: inherit; text-decoration: inherit;">security_<wbr>groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_on_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_on_hcl" style="color: inherit; text-decoration: inherit;">security_<wbr>on</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="soft_infos_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#soft_infos_hcl" style="color: inherit; text-decoration: inherit;">soft_<wbr>infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="support_ha_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#support_ha_hcl" style="color: inherit; text-decoration: inherit;">support_<wbr>ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="task_node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#task_node_size_hcl" style="color: inherit; text-decoration: inherit;">task_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="task_resources_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#task_resources_hcl" style="color: inherit; text-decoration: inherit;">task_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailtaskresource">list(object)</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_java" style="color: inherit; text-decoration: inherit;">application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_java" style="color: inherit; text-decoration: inherit;">cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_java" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_java" style="color: inherit; text-decoration: inherit;">com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_java" style="color: inherit; text-decoration: inherit;">com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcomresource">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Com<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_java" style="color: inherit; text-decoration: inherit;">core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_java" style="color: inherit; text-decoration: inherit;">core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcoreresource">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Core<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_java" style="color: inherit; text-decoration: inherit;">master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_java" style="color: inherit; text-decoration: inherit;">master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailmasterresource">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Master<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_java" style="color: inherit; text-decoration: inherit;">on<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_java" style="color: inherit; text-decoration: inherit;">public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_java" style="color: inherit; text-decoration: inherit;">router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_java" style="color: inherit; text-decoration: inherit;">security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_java" style="color: inherit; text-decoration: inherit;">security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_java" style="color: inherit; text-decoration: inherit;">security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_java" style="color: inherit; text-decoration: inherit;">soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_java" style="color: inherit; text-decoration: inherit;">support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_java" style="color: inherit; text-decoration: inherit;">task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_java" style="color: inherit; text-decoration: inherit;">task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailtaskresource">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Task<wbr>Resource&gt;</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_nodejs" style="color: inherit; text-decoration: inherit;">application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_nodejs" style="color: inherit; text-decoration: inherit;">cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_nodejs" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_nodejs" style="color: inherit; text-decoration: inherit;">com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_nodejs" style="color: inherit; text-decoration: inherit;">com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcomresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Com<wbr>Resource[]</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_nodejs" style="color: inherit; text-decoration: inherit;">core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_nodejs" style="color: inherit; text-decoration: inherit;">core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcoreresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Core<wbr>Resource[]</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_nodejs" style="color: inherit; text-decoration: inherit;">master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_nodejs" style="color: inherit; text-decoration: inherit;">master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailmasterresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Master<wbr>Resource[]</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_nodejs" style="color: inherit; text-decoration: inherit;">on<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_nodejs" style="color: inherit; text-decoration: inherit;">public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_nodejs" style="color: inherit; text-decoration: inherit;">router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_nodejs" style="color: inherit; text-decoration: inherit;">security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_nodejs" style="color: inherit; text-decoration: inherit;">security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_nodejs" style="color: inherit; text-decoration: inherit;">security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_nodejs" style="color: inherit; text-decoration: inherit;">soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_nodejs" style="color: inherit; text-decoration: inherit;">support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_nodejs" style="color: inherit; text-decoration: inherit;">task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_nodejs" style="color: inherit; text-decoration: inherit;">task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailtaskresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Task<wbr>Resource[]</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="application_role_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#application_role_python" style="color: inherit; text-decoration: inherit;">application_<wbr>role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbs_encrypt_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbs_encrypt_python" style="color: inherit; text-decoration: inherit;">cbs_<wbr>encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="charge_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_type_python" style="color: inherit; text-decoration: inherit;">charge_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="com_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#com_node_size_python" style="color: inherit; text-decoration: inherit;">com_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="com_resources_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#com_resources_python" style="color: inherit; text-decoration: inherit;">com_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcomresource">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Com<wbr>Resource]</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="core_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#core_node_size_python" style="color: inherit; text-decoration: inherit;">core_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="core_resources_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#core_resources_python" style="color: inherit; text-decoration: inherit;">core_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcoreresource">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Core<wbr>Resource]</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="master_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_node_size_python" style="color: inherit; text-decoration: inherit;">master_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="master_resources_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#master_resources_python" style="color: inherit; text-decoration: inherit;">master_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailmasterresource">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Master<wbr>Resource]</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="on_cos_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#on_cos_python" style="color: inherit; text-decoration: inherit;">on_<wbr>cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="public_key_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#public_key_id_python" style="color: inherit; text-decoration: inherit;">public_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="router_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#router_node_size_python" style="color: inherit; text-decoration: inherit;">router_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_group_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_group_python" style="color: inherit; text-decoration: inherit;">security_<wbr>group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_groups_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_groups_python" style="color: inherit; text-decoration: inherit;">security_<wbr>groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="security_on_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_on_python" style="color: inherit; text-decoration: inherit;">security_<wbr>on</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="soft_infos_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#soft_infos_python" style="color: inherit; text-decoration: inherit;">soft_<wbr>infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="support_ha_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#support_ha_python" style="color: inherit; text-decoration: inherit;">support_<wbr>ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="task_node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#task_node_size_python" style="color: inherit; text-decoration: inherit;">task_<wbr>node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="task_resources_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#task_resources_python" style="color: inherit; text-decoration: inherit;">task_<wbr>resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailtaskresource">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Task<wbr>Resource]</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="applicationrole_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#applicationrole_yaml" style="color: inherit; text-decoration: inherit;">application<wbr>Role</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom application role.</dd><dt class="property-required"
+            title="Required">
+        <span id="cbsencrypt_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cbsencrypt_yaml" style="color: inherit; text-decoration: inherit;">cbs<wbr>Encrypt</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Whether CBS encryption is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="chargetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_yaml" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Charge type.</dd><dt class="property-required"
+            title="Required">
+        <span id="comnodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comnodesize_yaml" style="color: inherit; text-decoration: inherit;">com<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of common nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="comresources_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#comresources_yaml" style="color: inherit; text-decoration: inherit;">com<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcomresource">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Common node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="corenodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#corenodesize_yaml" style="color: inherit; text-decoration: inherit;">core<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of core nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="coreresources_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#coreresources_yaml" style="color: inherit; text-decoration: inherit;">core<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailcoreresource">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Core node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="masternodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masternodesize_yaml" style="color: inherit; text-decoration: inherit;">master<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of master nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="masterresources_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#masterresources_yaml" style="color: inherit; text-decoration: inherit;">master<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailmasterresource">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Master node resource.</dd><dt class="property-required"
+            title="Required">
+        <span id="oncos_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#oncos_yaml" style="color: inherit; text-decoration: inherit;">on<wbr>Cos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether COS is used.</dd><dt class="property-required"
+            title="Required">
+        <span id="publickeyid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#publickeyid_yaml" style="color: inherit; text-decoration: inherit;">public<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>SSH key ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="routernodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#routernodesize_yaml" style="color: inherit; text-decoration: inherit;">router<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of router nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroup_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroup_yaml" style="color: inherit; text-decoration: inherit;">security<wbr>Group</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Initial security group ID of the cluster.</dd><dt class="property-required"
+            title="Required">
+        <span id="securitygroups_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securitygroups_yaml" style="color: inherit; text-decoration: inherit;">security<wbr>Groups</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Security group IDs.</dd><dt class="property-required"
+            title="Required">
+        <span id="securityon_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityon_yaml" style="color: inherit; text-decoration: inherit;">security<wbr>On</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether security mode is enabled.</dd><dt class="property-required"
+            title="Required">
+        <span id="softinfos_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#softinfos_yaml" style="color: inherit; text-decoration: inherit;">soft<wbr>Infos</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Software information.</dd><dt class="property-required"
+            title="Required">
+        <span id="supportha_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#supportha_yaml" style="color: inherit; text-decoration: inherit;">support<wbr>Ha</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether HA is supported.</dd><dt class="property-required"
+            title="Required">
+        <span id="tasknodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tasknodesize_yaml" style="color: inherit; text-decoration: inherit;">task<wbr>Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of task nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="taskresources_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#taskresources_yaml" style="color: inherit; text-decoration: inherit;">task<wbr>Resources</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclusterconfigdetailtaskresource">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Task node resource.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfigdetailcomresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Com<wbr>Resource</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_csharp" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_csharp" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_csharp" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_csharp" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_csharp" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_go" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_go" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_go" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_go" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_go" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_hcl" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_hcl" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_hcl" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_hcl" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_hcl" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_java" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_java" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_java" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_java" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_java" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_nodejs" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_nodejs" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_nodejs" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_nodejs" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_nodejs" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_python" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_python" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_python" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_python" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_python" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_yaml" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_yaml" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_yaml" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_yaml" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_yaml" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfigdetailcoreresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Core<wbr>Resource</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_csharp" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_csharp" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_csharp" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_csharp" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_csharp" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_go" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_go" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_go" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_go" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_go" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_hcl" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_hcl" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_hcl" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_hcl" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_hcl" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_java" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_java" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_java" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_java" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_java" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_nodejs" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_nodejs" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_nodejs" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_nodejs" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_nodejs" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_python" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_python" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_python" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_python" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_python" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_yaml" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_yaml" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_yaml" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_yaml" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_yaml" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfigdetailmasterresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Master<wbr>Resource</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_csharp" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_csharp" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_csharp" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_csharp" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_csharp" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_go" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_go" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_go" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_go" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_go" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_hcl" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_hcl" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_hcl" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_hcl" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_hcl" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_java" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_java" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_java" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_java" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_java" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_nodejs" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_nodejs" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_nodejs" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_nodejs" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_nodejs" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_python" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_python" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_python" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_python" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_python" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_yaml" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_yaml" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_yaml" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_yaml" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_yaml" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfigdetailtaskresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Detail<wbr>Task<wbr>Resource</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_csharp" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_csharp" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_csharp" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_csharp" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_csharp" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_go" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_go" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_go" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_go" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_go" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_hcl" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_hcl" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_hcl" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_hcl" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_hcl" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_java" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_java" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_java" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_java" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_java" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_nodejs" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_nodejs" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_nodejs" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_nodejs" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_nodejs" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_python" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_python" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_python" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_python" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_python" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_yaml" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_yaml" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_yaml" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_yaml" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_yaml" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfigmasterresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Master<wbr>Resource</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_csharp" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_csharp" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_csharp" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_csharp" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_csharp" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_go" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_go" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_go" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_go" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_go" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_hcl" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_hcl" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_hcl" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_hcl" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_hcl" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_java" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_java" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_java" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_java" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_java" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_nodejs" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_nodejs" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_nodejs" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_nodejs" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_nodejs" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_python" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_python" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_python" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_python" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_python" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_yaml" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_yaml" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_yaml" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_yaml" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_yaml" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclusterconfigtaskresource">Get<wbr>Instance<wbr>Cluster<wbr>Config<wbr>Task<wbr>Resource</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_csharp" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_csharp" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_csharp" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_csharp" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_csharp" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_go" style="color: inherit; text-decoration: inherit;">Cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_go" style="color: inherit; text-decoration: inherit;">Mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_go" style="color: inherit; text-decoration: inherit;">Root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_go" style="color: inherit; text-decoration: inherit;">Spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_go" style="color: inherit; text-decoration: inherit;">Spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_hcl" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_hcl" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_hcl" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_hcl" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_hcl" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_java" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_java" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_java" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_java" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_java" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_nodejs" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_nodejs" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_nodejs" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_nodejs" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_nodejs" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_python" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disk_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_type_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instance_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_type_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="mem_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mem_size_python" style="color: inherit; text-decoration: inherit;">mem_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="root_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#root_size_python" style="color: inherit; text-decoration: inherit;">root_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_python" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_name_python" style="color: inherit; text-decoration: inherit;">spec_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storage_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="cpu_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cpu_yaml" style="color: inherit; text-decoration: inherit;">cpu</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of CPU cores.</dd><dt class="property-required"
+            title="Required">
+        <span id="disksize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="disktype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disktype_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Disk type.</dd><dt class="property-required"
+            title="Required">
+        <span id="instancetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancetype_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Instance type.</dd><dt class="property-required"
+            title="Required">
+        <span id="memsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#memsize_yaml" style="color: inherit; text-decoration: inherit;">mem<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Memory size.</dd><dt class="property-required"
+            title="Required">
+        <span id="rootsize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rootsize_yaml" style="color: inherit; text-decoration: inherit;">root<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>System disk size.</dd><dt class="property-required"
+            title="Required">
+        <span id="spec_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#spec_yaml" style="color: inherit; text-decoration: inherit;">spec</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification.</dd><dt class="property-required"
+            title="Required">
+        <span id="specname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#specname_yaml" style="color: inherit; text-decoration: inherit;">spec<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specification name.</dd><dt class="property-required"
+            title="Required">
+        <span id="storagetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Disk type.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclustermetadbgroupinfo">Get<wbr>Instance<wbr>Cluster<wbr>Meta<wbr>Db<wbr>Group<wbr>Info</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="components_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#components_csharp" style="color: inherit; text-decoration: inherit;">Components</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Components using the MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="defaultmetaversion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#defaultmetaversion_csharp" style="color: inherit; text-decoration: inherit;">Default<wbr>Meta<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>MetaDB version.</dd><dt class="property-required"
+            title="Required">
+        <span id="linkinstanceid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#linkinstanceid_csharp" style="color: inherit; text-decoration: inherit;">Link<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>CDB instance ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatajdbcurl_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatajdbcurl_csharp" style="color: inherit; text-decoration: inherit;">Meta<wbr>Data<wbr>Jdbc<wbr>Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>JDBC connection of the custom MetaDB.</dd><dt class="property-required property-secret"
+            title="Required">
+        <span id="metadatapass_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatapass_csharp" style="color: inherit; text-decoration: inherit;">Meta<wbr>Data<wbr>Pass</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Password of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatauser_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatauser_csharp" style="color: inherit; text-decoration: inherit;">Meta<wbr>Data<wbr>User</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Username of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metatype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_csharp" style="color: inherit; text-decoration: inherit;">Meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="unifymetainstanceid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#unifymetainstanceid_csharp" style="color: inherit; text-decoration: inherit;">Unify<wbr>Meta<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>EMR-MetaDB instance ID.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="components_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#components_go" style="color: inherit; text-decoration: inherit;">Components</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Components using the MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="defaultmetaversion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#defaultmetaversion_go" style="color: inherit; text-decoration: inherit;">Default<wbr>Meta<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>MetaDB version.</dd><dt class="property-required"
+            title="Required">
+        <span id="linkinstanceid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#linkinstanceid_go" style="color: inherit; text-decoration: inherit;">Link<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>CDB instance ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatajdbcurl_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatajdbcurl_go" style="color: inherit; text-decoration: inherit;">Meta<wbr>Data<wbr>Jdbc<wbr>Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>JDBC connection of the custom MetaDB.</dd><dt class="property-required property-secret"
+            title="Required">
+        <span id="metadatapass_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatapass_go" style="color: inherit; text-decoration: inherit;">Meta<wbr>Data<wbr>Pass</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Password of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatauser_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatauser_go" style="color: inherit; text-decoration: inherit;">Meta<wbr>Data<wbr>User</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Username of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metatype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_go" style="color: inherit; text-decoration: inherit;">Meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="unifymetainstanceid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#unifymetainstanceid_go" style="color: inherit; text-decoration: inherit;">Unify<wbr>Meta<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>EMR-MetaDB instance ID.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="components_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#components_hcl" style="color: inherit; text-decoration: inherit;">components</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Components using the MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="default_meta_version_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#default_meta_version_hcl" style="color: inherit; text-decoration: inherit;">default_<wbr>meta_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>MetaDB version.</dd><dt class="property-required"
+            title="Required">
+        <span id="link_instance_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#link_instance_id_hcl" style="color: inherit; text-decoration: inherit;">link_<wbr>instance_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>CDB instance ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_data_jdbc_url_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_data_jdbc_url_hcl" style="color: inherit; text-decoration: inherit;">meta_<wbr>data_<wbr>jdbc_<wbr>url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>JDBC connection of the custom MetaDB.</dd><dt class="property-required property-secret"
+            title="Required">
+        <span id="meta_data_pass_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_data_pass_hcl" style="color: inherit; text-decoration: inherit;">meta_<wbr>data_<wbr>pass</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Password of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_data_user_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_data_user_hcl" style="color: inherit; text-decoration: inherit;">meta_<wbr>data_<wbr>user</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Username of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_type_hcl" style="color: inherit; text-decoration: inherit;">meta_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="unify_meta_instance_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#unify_meta_instance_id_hcl" style="color: inherit; text-decoration: inherit;">unify_<wbr>meta_<wbr>instance_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>EMR-MetaDB instance ID.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="components_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#components_java" style="color: inherit; text-decoration: inherit;">components</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Components using the MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="defaultmetaversion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#defaultmetaversion_java" style="color: inherit; text-decoration: inherit;">default<wbr>Meta<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>MetaDB version.</dd><dt class="property-required"
+            title="Required">
+        <span id="linkinstanceid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#linkinstanceid_java" style="color: inherit; text-decoration: inherit;">link<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>CDB instance ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatajdbcurl_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatajdbcurl_java" style="color: inherit; text-decoration: inherit;">meta<wbr>Data<wbr>Jdbc<wbr>Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>JDBC connection of the custom MetaDB.</dd><dt class="property-required property-secret"
+            title="Required">
+        <span id="metadatapass_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatapass_java" style="color: inherit; text-decoration: inherit;">meta<wbr>Data<wbr>Pass</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Password of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatauser_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatauser_java" style="color: inherit; text-decoration: inherit;">meta<wbr>Data<wbr>User</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Username of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metatype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_java" style="color: inherit; text-decoration: inherit;">meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="unifymetainstanceid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#unifymetainstanceid_java" style="color: inherit; text-decoration: inherit;">unify<wbr>Meta<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>EMR-MetaDB instance ID.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="components_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#components_nodejs" style="color: inherit; text-decoration: inherit;">components</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Components using the MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="defaultmetaversion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#defaultmetaversion_nodejs" style="color: inherit; text-decoration: inherit;">default<wbr>Meta<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>MetaDB version.</dd><dt class="property-required"
+            title="Required">
+        <span id="linkinstanceid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#linkinstanceid_nodejs" style="color: inherit; text-decoration: inherit;">link<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>CDB instance ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatajdbcurl_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatajdbcurl_nodejs" style="color: inherit; text-decoration: inherit;">meta<wbr>Data<wbr>Jdbc<wbr>Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>JDBC connection of the custom MetaDB.</dd><dt class="property-required property-secret"
+            title="Required">
+        <span id="metadatapass_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatapass_nodejs" style="color: inherit; text-decoration: inherit;">meta<wbr>Data<wbr>Pass</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Password of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatauser_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatauser_nodejs" style="color: inherit; text-decoration: inherit;">meta<wbr>Data<wbr>User</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Username of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metatype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_nodejs" style="color: inherit; text-decoration: inherit;">meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="unifymetainstanceid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#unifymetainstanceid_nodejs" style="color: inherit; text-decoration: inherit;">unify<wbr>Meta<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>EMR-MetaDB instance ID.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="components_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#components_python" style="color: inherit; text-decoration: inherit;">components</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Components using the MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="default_meta_version_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#default_meta_version_python" style="color: inherit; text-decoration: inherit;">default_<wbr>meta_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>MetaDB version.</dd><dt class="property-required"
+            title="Required">
+        <span id="link_instance_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#link_instance_id_python" style="color: inherit; text-decoration: inherit;">link_<wbr>instance_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>CDB instance ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_data_jdbc_url_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_data_jdbc_url_python" style="color: inherit; text-decoration: inherit;">meta_<wbr>data_<wbr>jdbc_<wbr>url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>JDBC connection of the custom MetaDB.</dd><dt class="property-required property-secret"
+            title="Required">
+        <span id="meta_data_pass_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_data_pass_python" style="color: inherit; text-decoration: inherit;">meta_<wbr>data_<wbr>pass</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Password of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_data_user_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_data_user_python" style="color: inherit; text-decoration: inherit;">meta_<wbr>data_<wbr>user</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Username of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="meta_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_type_python" style="color: inherit; text-decoration: inherit;">meta_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="unify_meta_instance_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#unify_meta_instance_id_python" style="color: inherit; text-decoration: inherit;">unify_<wbr>meta_<wbr>instance_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>EMR-MetaDB instance ID.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="components_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#components_yaml" style="color: inherit; text-decoration: inherit;">components</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Components using the MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="defaultmetaversion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#defaultmetaversion_yaml" style="color: inherit; text-decoration: inherit;">default<wbr>Meta<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>MetaDB version.</dd><dt class="property-required"
+            title="Required">
+        <span id="linkinstanceid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#linkinstanceid_yaml" style="color: inherit; text-decoration: inherit;">link<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>CDB instance ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatajdbcurl_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatajdbcurl_yaml" style="color: inherit; text-decoration: inherit;">meta<wbr>Data<wbr>Jdbc<wbr>Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>JDBC connection of the custom MetaDB.</dd><dt class="property-required property-secret"
+            title="Required">
+        <span id="metadatapass_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatapass_yaml" style="color: inherit; text-decoration: inherit;">meta<wbr>Data<wbr>Pass</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Password of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metadatauser_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatauser_yaml" style="color: inherit; text-decoration: inherit;">meta<wbr>Data<wbr>User</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Username of the custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="metatype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metatype_yaml" style="color: inherit; text-decoration: inherit;">meta<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Hive shared meta DB type. EMR_DEFAULT_META: created by the cluster by default; EMR_EXIST_META: use the specified EMR-MetaDB; USER_CUSTOM_META: use a custom MetaDB.</dd><dt class="property-required"
+            title="Required">
+        <span id="unifymetainstanceid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#unifymetainstanceid_yaml" style="color: inherit; text-decoration: inherit;">unify<wbr>Meta<wbr>Instance<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>EMR-MetaDB instance ID.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclustertag">Get<wbr>Instance<wbr>Cluster<wbr>Tag</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="tagkey_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagkey_csharp" style="color: inherit; text-decoration: inherit;">Tag<wbr>Key</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Tag key.</dd><dt class="property-required"
+            title="Required">
+        <span id="tagvalue_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagvalue_csharp" style="color: inherit; text-decoration: inherit;">Tag<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Tag value.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="tagkey_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagkey_go" style="color: inherit; text-decoration: inherit;">Tag<wbr>Key</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Tag key.</dd><dt class="property-required"
+            title="Required">
+        <span id="tagvalue_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagvalue_go" style="color: inherit; text-decoration: inherit;">Tag<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Tag value.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="tag_key_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tag_key_hcl" style="color: inherit; text-decoration: inherit;">tag_<wbr>key</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Tag key.</dd><dt class="property-required"
+            title="Required">
+        <span id="tag_value_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tag_value_hcl" style="color: inherit; text-decoration: inherit;">tag_<wbr>value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Tag value.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="tagkey_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagkey_java" style="color: inherit; text-decoration: inherit;">tag<wbr>Key</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Tag key.</dd><dt class="property-required"
+            title="Required">
+        <span id="tagvalue_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagvalue_java" style="color: inherit; text-decoration: inherit;">tag<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Tag value.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="tagkey_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagkey_nodejs" style="color: inherit; text-decoration: inherit;">tag<wbr>Key</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Tag key.</dd><dt class="property-required"
+            title="Required">
+        <span id="tagvalue_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagvalue_nodejs" style="color: inherit; text-decoration: inherit;">tag<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Tag value.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="tag_key_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tag_key_python" style="color: inherit; text-decoration: inherit;">tag_<wbr>key</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Tag key.</dd><dt class="property-required"
+            title="Required">
+        <span id="tag_value_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tag_value_python" style="color: inherit; text-decoration: inherit;">tag_<wbr>value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Tag value.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="tagkey_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagkey_yaml" style="color: inherit; text-decoration: inherit;">tag<wbr>Key</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Tag key.</dd><dt class="property-required"
+            title="Required">
+        <span id="tagvalue_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tagvalue_yaml" style="color: inherit; text-decoration: inherit;">tag<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Tag value.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclustertopologyinfolist">Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodeinfolists_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodeinfolists_csharp" style="color: inherit; text-decoration: inherit;">Node<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistnodeinfolist">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Node<wbr>Info<wbr>List&gt;</a></span>
+    </dt>
+    <dd>Node information.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetinfolists_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetinfolists_csharp" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistsubnetinfolist">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Emr.<wbr>Inputs.<wbr>Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Subnet<wbr>Info<wbr>List&gt;</a></span>
+    </dt>
+    <dd>Subnet information.</dd><dt class="property-required"
+            title="Required">
+        <span id="zone_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_csharp" style="color: inherit; text-decoration: inherit;">Zone</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Zone of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="zoneid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zoneid_csharp" style="color: inherit; text-decoration: inherit;">Zone<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zone ID of instance.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodeinfolists_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodeinfolists_go" style="color: inherit; text-decoration: inherit;">Node<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistnodeinfolist">[]Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Node<wbr>Info<wbr>List</a></span>
+    </dt>
+    <dd>Node information.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetinfolists_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetinfolists_go" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistsubnetinfolist">[]Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Subnet<wbr>Info<wbr>List</a></span>
+    </dt>
+    <dd>Subnet information.</dd><dt class="property-required"
+            title="Required">
+        <span id="zone_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_go" style="color: inherit; text-decoration: inherit;">Zone</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Zone of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="zoneid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zoneid_go" style="color: inherit; text-decoration: inherit;">Zone<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zone ID of instance.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="node_info_lists_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#node_info_lists_hcl" style="color: inherit; text-decoration: inherit;">node_<wbr>info_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistnodeinfolist">list(object)</a></span>
+    </dt>
+    <dd>Node information.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnet_info_lists_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_info_lists_hcl" style="color: inherit; text-decoration: inherit;">subnet_<wbr>info_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistsubnetinfolist">list(object)</a></span>
+    </dt>
+    <dd>Subnet information.</dd><dt class="property-required"
+            title="Required">
+        <span id="zone_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_hcl" style="color: inherit; text-decoration: inherit;">zone</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Zone of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="zone_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_id_hcl" style="color: inherit; text-decoration: inherit;">zone_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zone ID of instance.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodeinfolists_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodeinfolists_java" style="color: inherit; text-decoration: inherit;">node<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistnodeinfolist">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Node<wbr>Info<wbr>List&gt;</a></span>
+    </dt>
+    <dd>Node information.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetinfolists_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetinfolists_java" style="color: inherit; text-decoration: inherit;">subnet<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistsubnetinfolist">List&lt;Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Subnet<wbr>Info<wbr>List&gt;</a></span>
+    </dt>
+    <dd>Subnet information.</dd><dt class="property-required"
+            title="Required">
+        <span id="zone_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_java" style="color: inherit; text-decoration: inherit;">zone</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Zone of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="zoneid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zoneid_java" style="color: inherit; text-decoration: inherit;">zone<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Zone ID of instance.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodeinfolists_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodeinfolists_nodejs" style="color: inherit; text-decoration: inherit;">node<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistnodeinfolist">Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Node<wbr>Info<wbr>List[]</a></span>
+    </dt>
+    <dd>Node information.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetinfolists_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetinfolists_nodejs" style="color: inherit; text-decoration: inherit;">subnet<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistsubnetinfolist">Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Subnet<wbr>Info<wbr>List[]</a></span>
+    </dt>
+    <dd>Subnet information.</dd><dt class="property-required"
+            title="Required">
+        <span id="zone_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_nodejs" style="color: inherit; text-decoration: inherit;">zone</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Zone of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="zoneid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zoneid_nodejs" style="color: inherit; text-decoration: inherit;">zone<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zone ID of instance.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="node_info_lists_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#node_info_lists_python" style="color: inherit; text-decoration: inherit;">node_<wbr>info_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistnodeinfolist">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Node<wbr>Info<wbr>List]</a></span>
+    </dt>
+    <dd>Node information.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnet_info_lists_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_info_lists_python" style="color: inherit; text-decoration: inherit;">subnet_<wbr>info_<wbr>lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistsubnetinfolist">Sequence[Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Subnet<wbr>Info<wbr>List]</a></span>
+    </dt>
+    <dd>Subnet information.</dd><dt class="property-required"
+            title="Required">
+        <span id="zone_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_python" style="color: inherit; text-decoration: inherit;">zone</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Zone of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="zone_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_id_python" style="color: inherit; text-decoration: inherit;">zone_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zone ID of instance.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodeinfolists_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodeinfolists_yaml" style="color: inherit; text-decoration: inherit;">node<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistnodeinfolist">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Node information.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetinfolists_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetinfolists_yaml" style="color: inherit; text-decoration: inherit;">subnet<wbr>Info<wbr>Lists</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#getinstanceclustertopologyinfolistsubnetinfolist">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Subnet information.</dd><dt class="property-required"
+            title="Required">
+        <span id="zone_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zone_yaml" style="color: inherit; text-decoration: inherit;">zone</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Zone of instance.</dd><dt class="property-required"
+            title="Required">
+        <span id="zoneid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#zoneid_yaml" style="color: inherit; text-decoration: inherit;">zone<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Zone ID of instance.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclustertopologyinfolistnodeinfolist">Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Node<wbr>Info<wbr>List</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodesize_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodesize_csharp" style="color: inherit; text-decoration: inherit;">Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="nodetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodetype_csharp" style="color: inherit; text-decoration: inherit;">Node<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Node type: Master, Core, Task, Router, Common.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodesize_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodesize_go" style="color: inherit; text-decoration: inherit;">Node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="nodetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodetype_go" style="color: inherit; text-decoration: inherit;">Node<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Node type: Master, Core, Task, Router, Common.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="node_size_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#node_size_hcl" style="color: inherit; text-decoration: inherit;">node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="node_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#node_type_hcl" style="color: inherit; text-decoration: inherit;">node_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Node type: Master, Core, Task, Router, Common.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodesize_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodesize_java" style="color: inherit; text-decoration: inherit;">node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="nodetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodetype_java" style="color: inherit; text-decoration: inherit;">node<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Node type: Master, Core, Task, Router, Common.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodesize_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodesize_nodejs" style="color: inherit; text-decoration: inherit;">node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="nodetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodetype_nodejs" style="color: inherit; text-decoration: inherit;">node<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Node type: Master, Core, Task, Router, Common.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="node_size_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#node_size_python" style="color: inherit; text-decoration: inherit;">node_<wbr>size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="node_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#node_type_python" style="color: inherit; text-decoration: inherit;">node_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Node type: Master, Core, Task, Router, Common.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="nodesize_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodesize_yaml" style="color: inherit; text-decoration: inherit;">node<wbr>Size</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of nodes.</dd><dt class="property-required"
+            title="Required">
+        <span id="nodetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#nodetype_yaml" style="color: inherit; text-decoration: inherit;">node<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Node type: Master, Core, Task, Router, Common.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="getinstanceclustertopologyinfolistsubnetinfolist">Get<wbr>Instance<wbr>Cluster<wbr>Topology<wbr>Info<wbr>List<wbr>Subnet<wbr>Info<wbr>List</h4>
+
+
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="subnetid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_csharp" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_csharp" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet name.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="subnetid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_go" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_go" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet name.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="subnet_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_id_hcl" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnet_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_name_hcl" style="color: inherit; text-decoration: inherit;">subnet_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet name.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="subnetid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_java" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_java" style="color: inherit; text-decoration: inherit;">subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Subnet name.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="subnetid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_nodejs" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_nodejs" style="color: inherit; text-decoration: inherit;">subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Subnet name.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="subnet_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_id_python" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnet_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_name_python" style="color: inherit; text-decoration: inherit;">subnet_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Subnet name.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="subnetid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_yaml" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Subnet ID.</dd><dt class="property-required"
+            title="Required">
+        <span id="subnetname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetname_yaml" style="color: inherit; text-decoration: inherit;">subnet<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Subnet name.</dd></dl>
 </pulumi-choosable>
 </div>
 

@@ -41,6 +41,12 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &PacketFilterConfig{}
 	case "tencentcloud:Antiddos/portAclConfig:PortAclConfig":
 		r = &PortAclConfig{}
+	case "tencentcloud:Antiddos/protection:Protection":
+		r = &Protection{}
+	case "tencentcloud:Antiddos/protectionPolicy:ProtectionPolicy":
+		r = &ProtectionPolicy{}
+	case "tencentcloud:Antiddos/protectionResource:ProtectionResource":
+		r = &ProtectionResource{}
 	case "tencentcloud:Antiddos/schedulingDomainUserName:SchedulingDomainUserName":
 		r = &SchedulingDomainUserName{}
 	default:
@@ -104,6 +110,21 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Antiddos/portAclConfig",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Antiddos/protection",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Antiddos/protectionPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Antiddos/protectionResource",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

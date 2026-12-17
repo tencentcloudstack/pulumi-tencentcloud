@@ -54,6 +54,9 @@ class GetDescHaLogResult:
     @_builtins.property
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
+        """
+        Switch end time Note: This field may return null, indicating that no valid value can be obtained.
+        """
         return pulumi.get(self, "end_time")
 
     @_builtins.property
@@ -77,16 +80,25 @@ class GetDescHaLogResult:
     @_builtins.property
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
+        """
+        Switch start time Note: This field may return null, indicating that no valid value can be obtained.
+        """
         return pulumi.get(self, "start_time")
 
     @_builtins.property
     @pulumi.getter(name="switchLogs")
     def switch_logs(self) -> Sequence['outputs.GetDescHaLogSwitchLogResult']:
+        """
+        Master/Slave switching log.
+        """
         return pulumi.get(self, "switch_logs")
 
     @_builtins.property
     @pulumi.getter(name="switchType")
     def switch_type(self) -> Optional[_builtins.int]:
+        """
+        Switching mode 0-system automatic switching, 1-manual switching Note: This field may return null, indicating that no valid value can be obtained.
+        """
         return pulumi.get(self, "switch_type")
 
 
@@ -112,7 +124,32 @@ def get_desc_ha_log(end_time: Optional[_builtins.str] = None,
                     switch_type: Optional[_builtins.int] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDescHaLogResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of sqlserver desc_ha_log
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    desc_ha_log = tencentcloud.sqlserver.get_desc_ha_log(instance_id="mssql-jdk2pwld",
+        start_time="2023-12-01 00:00:00",
+        end_time="2023-12-15 00:00:00",
+        switch_type=1)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeHASwitchLog](https://www.tencentcloud.com/document/api/238/72752)
+
+
+    :param _builtins.str end_time: End time (yyyy-MM-dd HH:mm:ss).
+    :param _builtins.str instance_id: Instance ID.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.str start_time: Start time (yyyy-MM-dd HH:mm:ss).
+    :param _builtins.int switch_type: Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
     """
     __args__ = {}
     __args__['endTime'] = end_time
@@ -138,7 +175,32 @@ def get_desc_ha_log_output(end_time: pulumi.Input[Optional[_builtins.str]] = Non
                            switch_type: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDescHaLogResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of sqlserver desc_ha_log
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    desc_ha_log = tencentcloud.sqlserver.get_desc_ha_log(instance_id="mssql-jdk2pwld",
+        start_time="2023-12-01 00:00:00",
+        end_time="2023-12-15 00:00:00",
+        switch_type=1)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeHASwitchLog](https://www.tencentcloud.com/document/api/238/72752)
+
+
+    :param _builtins.str end_time: End time (yyyy-MM-dd HH:mm:ss).
+    :param _builtins.str instance_id: Instance ID.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.str start_time: Start time (yyyy-MM-dd HH:mm:ss).
+    :param _builtins.int switch_type: Switching mode 0-system automatically switches, 1-manual switch, if not filled in, all will be checked by default.
     """
     __args__ = {}
     __args__['endTime'] = end_time

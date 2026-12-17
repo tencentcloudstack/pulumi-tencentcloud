@@ -11,7 +11,7 @@ using Pulumi;
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmysql
 {
     /// <summary>
-    /// Provides a resource to create a TDSQL-C for MySQL (tdmysql) database instance.
+    /// Provides a resource to create a TDSQL Boundless(tdmysql) database instance.
     /// 
     /// ## Example Usage
     /// 
@@ -97,38 +97,38 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmysql
     /// This resource interacts with the following TencentCloud APIs:
     /// 
     /// * Create:
-    ///   - [CreateDBInstances](https://www.tencentcloud.com/search/?wd=CreateDBInstances&amp;type=document&amp;lang=en)
-    ///   - [DescribeFlow](https://www.tencentcloud.com/search/?wd=DescribeFlow&amp;type=document&amp;lang=en)
-    ///   - [ModifyAutoRenewFlag](https://www.tencentcloud.com/search/?wd=ModifyAutoRenewFlag&amp;type=document&amp;lang=en)
-    ///   - [ModifyInstanceDataReservedSpace](https://www.tencentcloud.com/search/?wd=ModifyInstanceDataReservedSpace&amp;type=document&amp;lang=en)
-    ///   - [ModifyInstanceSSLStatus](https://www.tencentcloud.com/search/?wd=ModifyInstanceSSLStatus&amp;type=document&amp;lang=en)
+    ///   - [CreateDBInstances](https://www.tencentcloud.com/document/api/1292/80112)
+    ///   - [DescribeFlow](https://www.tencentcloud.com/document/api/1292/78260)
+    ///   - [ModifyAutoRenewFlag](https://www.tencentcloud.com/document/api/1292/78253)
+    ///   - [ModifyInstanceDataReservedSpace](https://www.tencentcloud.com/document/api/1292/83607)
+    ///   - [ModifyInstanceSSLStatus](https://www.tencentcloud.com/document/api/1292/80897)
     /// * Read:
-    ///   - [DescribeDBInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeDBInstanceDetail&amp;type=document&amp;lang=en)
-    ///   - [DescribeDBSecurityGroups](https://www.tencentcloud.com/search/?wd=DescribeDBSecurityGroups&amp;type=document&amp;lang=en)
-    ///   - [DescribeInstanceDataReservedSpace](https://www.tencentcloud.com/search/?wd=DescribeInstanceDataReservedSpace&amp;type=document&amp;lang=en)
-    ///   - [DescribeInstanceSSLStatus](https://www.tencentcloud.com/search/?wd=DescribeInstanceSSLStatus&amp;type=document&amp;lang=en)
+    ///   - [DescribeDBInstanceDetail](https://www.tencentcloud.com/document/api/1292/80111)
+    ///   - [DescribeDBSecurityGroups](https://www.tencentcloud.com/document/api/1292/78263)
+    ///   - [DescribeInstanceDataReservedSpace](https://www.tencentcloud.com/document/api/1292/83608)
+    ///   - [DescribeInstanceSSLStatus](https://www.tencentcloud.com/document/api/1292/80898)
     /// * Update:
-    ///   - [DescribeDBInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeDBInstanceDetail&amp;type=document&amp;lang=en)
-    ///   - [DescribeFlow](https://www.tencentcloud.com/search/?wd=DescribeFlow&amp;type=document&amp;lang=en)
-    ///   - [ExpandInstance](https://www.tencentcloud.com/search/?wd=ExpandInstance&amp;type=document&amp;lang=en)
-    ///   - [ModifyAutoRenewFlag](https://www.tencentcloud.com/search/?wd=ModifyAutoRenewFlag&amp;type=document&amp;lang=en)
-    ///   - [ModifyDBInstance](https://www.tencentcloud.com/search/?wd=ModifyDBInstance&amp;type=document&amp;lang=en)
-    ///   - [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/search/?wd=ModifyDBInstanceSecurityGroups&amp;type=document&amp;lang=en)
-    ///   - [ModifyDBInstanceVPort](https://www.tencentcloud.com/search/?wd=ModifyDBInstanceVPort&amp;type=document&amp;lang=en)
-    ///   - [ModifyDBParameters](https://www.tencentcloud.com/search/?wd=ModifyDBParameters&amp;type=document&amp;lang=en)
-    ///   - [ModifyInstanceDataReservedSpace](https://www.tencentcloud.com/search/?wd=ModifyInstanceDataReservedSpace&amp;type=document&amp;lang=en)
-    ///   - [ModifyInstanceName](https://www.tencentcloud.com/search/?wd=ModifyInstanceName&amp;type=document&amp;lang=en)
-    ///   - [ModifyInstanceNetwork](https://www.tencentcloud.com/search/?wd=ModifyInstanceNetwork&amp;type=document&amp;lang=en)
-    ///   - [ModifyInstanceSSLStatus](https://www.tencentcloud.com/search/?wd=ModifyInstanceSSLStatus&amp;type=document&amp;lang=en)
-    ///   - [ResetUsersPassword](https://www.tencentcloud.com/search/?wd=ResetUsersPassword&amp;type=document&amp;lang=en)
+    ///   - [DescribeDBInstanceDetail](https://www.tencentcloud.com/document/api/1292/80111)
+    ///   - [DescribeFlow](https://www.tencentcloud.com/document/api/1292/78260)
+    ///   - [ExpandInstance](https://www.tencentcloud.com/document/api/1292/80109)
+    ///   - [ModifyAutoRenewFlag](https://www.tencentcloud.com/document/api/1292/78253)
+    ///   - [ModifyDBInstance](https://www.tencentcloud.com/document/api/1292/85845)
+    ///   - [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/document/api/1292/78262)
+    ///   - [ModifyDBInstanceVPort](https://www.tencentcloud.com/document/api/1292/80894)
+    ///   - [ModifyDBParameters](https://www.tencentcloud.com/document/api/1292/78268)
+    ///   - [ModifyInstanceDataReservedSpace](https://www.tencentcloud.com/document/api/1292/83607)
+    ///   - [ModifyInstanceName](https://www.tencentcloud.com/document/api/1292/78270)
+    ///   - [ModifyInstanceNetwork](https://www.tencentcloud.com/document/api/1292/80893)
+    ///   - [ModifyInstanceSSLStatus](https://www.tencentcloud.com/document/api/1292/80897)
+    ///   - [ResetUsersPassword](https://www.tencentcloud.com/document/api/1292/81004)
     /// * Delete:
-    ///   - [DescribeDBInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeDBInstanceDetail&amp;type=document&amp;lang=en)
-    ///   - [DestroyInstances](https://www.tencentcloud.com/search/?wd=DestroyInstances&amp;type=document&amp;lang=en)
-    ///   - [IsolateDBInstance](https://www.tencentcloud.com/search/?wd=IsolateDBInstance&amp;type=document&amp;lang=en)
+    ///   - [DescribeDBInstanceDetail](https://www.tencentcloud.com/document/api/1292/80111)
+    ///   - [DestroyInstances](https://www.tencentcloud.com/document/api/1292/78272)
+    ///   - [IsolateDBInstance](https://www.tencentcloud.com/document/api/1292/78271)
     /// 
     /// ## Import
     /// 
-    /// TDSQL-C for MySQL database instance can be imported using the id, e.g.
+    /// TDSQL Boundless(tdmysql) database instance can be imported using the id, e.g.
     /// 
     /// ```sh
     /// $ pulumi import tencentcloud:Tdmysql/dbInstance:DbInstance example tdsql3-gpyfw59om6

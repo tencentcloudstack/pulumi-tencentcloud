@@ -135,7 +135,26 @@ def get_public_config_summary(config_id_lists: Optional[Sequence[_builtins.str]]
                               search_word: Optional[_builtins.str] = None,
                               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetPublicConfigSummaryResult:
     """
-    Use this data source to query detailed information of tsf public_config_summary
+    Use this data source to query detailed information of tsf public config summary
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.tsf.get_public_config_summary(search_word="test",
+        order_by="last_update_time",
+        order_type=0,
+        disable_program_auth_check=True,
+        config_id_lists=["dcfg-p-ygbdw5mv"])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribePublicConfigSummary](https://www.tencentcloud.com/search/?wd=DescribePublicConfigSummary&type=document&lang=en)
 
 
     :param Sequence[_builtins.str] config_id_lists: Config Id List.
@@ -176,7 +195,26 @@ def get_public_config_summary_output(config_id_lists: pulumi.Input[Optional[Opti
                                      search_word: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetPublicConfigSummaryResult]:
     """
-    Use this data source to query detailed information of tsf public_config_summary
+    Use this data source to query detailed information of tsf public config summary
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.tsf.get_public_config_summary(search_word="test",
+        order_by="last_update_time",
+        order_type=0,
+        disable_program_auth_check=True,
+        config_id_lists=["dcfg-p-ygbdw5mv"])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribePublicConfigSummary](https://www.tencentcloud.com/search/?wd=DescribePublicConfigSummary&type=document&lang=en)
 
 
     :param Sequence[_builtins.str] config_id_lists: Config Id List.

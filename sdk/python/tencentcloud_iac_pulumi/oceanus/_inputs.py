@@ -15,6 +15,12 @@ else:
     from typing_extensions import NotRequired, TypedDict
 
 __all__ = [
+    'ClusterSlaveVpcDescriptionArgs',
+    'ClusterSlaveVpcDescriptionArgsDict',
+    'ClusterTimeoutsArgs',
+    'ClusterTimeoutsArgsDict',
+    'ClusterVpcDescriptionArgs',
+    'ClusterVpcDescriptionArgsDict',
     'GetClustersFilterArgs',
     'GetClustersFilterArgsDict',
     'GetSystemResourceFilterArgs',
@@ -58,6 +64,149 @@ __all__ = [
     'StopJobStopJobDescriptionArgs',
     'StopJobStopJobDescriptionArgsDict',
 ]
+
+class ClusterSlaveVpcDescriptionArgsDict(TypedDict):
+    subnet_id: pulumi.Input[_builtins.str]
+    """
+    Subnet ID.
+    """
+    vpc_id: pulumi.Input[_builtins.str]
+    """
+    VPC ID.
+    """
+
+@pulumi.input_type
+class ClusterSlaveVpcDescriptionArgs:
+    def __init__(__self__, *,
+                 subnet_id: pulumi.Input[_builtins.str],
+                 vpc_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] subnet_id: Subnet ID.
+        :param pulumi.Input[_builtins.str] vpc_id: VPC ID.
+        """
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Subnet ID.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @subnet_id.setter
+    def subnet_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subnet_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        VPC ID.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "vpc_id", value)
+
+
+class ClusterTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to reach the running state after creation. Default is `30m`.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to converge after a CU resize or a renewal. Default is `30m`.
+    """
+
+@pulumi.input_type
+class ClusterTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to reach the running state after creation. Default is `30m`.
+        :param pulumi.Input[_builtins.str] update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to converge after a CU resize or a renewal. Default is `30m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to reach the running state after creation. Default is `30m`.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the cluster to converge after a CU resize or a renewal. Default is `30m`.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class ClusterVpcDescriptionArgsDict(TypedDict):
+    subnet_id: pulumi.Input[_builtins.str]
+    """
+    Subnet ID.
+    """
+    vpc_id: pulumi.Input[_builtins.str]
+    """
+    VPC ID.
+    """
+
+@pulumi.input_type
+class ClusterVpcDescriptionArgs:
+    def __init__(__self__, *,
+                 subnet_id: pulumi.Input[_builtins.str],
+                 vpc_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] subnet_id: Subnet ID.
+        :param pulumi.Input[_builtins.str] vpc_id: VPC ID.
+        """
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Subnet ID.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @subnet_id.setter
+    def subnet_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subnet_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        VPC ID.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "vpc_id", value)
+
 
 class JobConfigClazzLevelArgsDict(TypedDict):
     clazz: pulumi.Input[_builtins.str]

@@ -16,6 +16,175 @@ outputs:
 
 Provides a resource to create a tcmq subscribe
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.tcmq.Subscribe("example", {
+    topicName: "topic_name",
+    subscriptionName: "subscription_name",
+    protocol: "http",
+    endpoint: "http://xxxxxx",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.tcmq.Subscribe("example",
+    topic_name="topic_name",
+    subscription_name="subscription_name",
+    protocol="http",
+    endpoint="http://xxxxxx")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcmq"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := tcmq.NewSubscribe(ctx, "example", &tcmq.SubscribeArgs{
+			TopicName:        pulumi.String("topic_name"),
+			SubscriptionName: pulumi.String("subscription_name"),
+			Protocol:         pulumi.String("http"),
+			Endpoint:         pulumi.String("http://xxxxxx"),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Tcmq.Subscribe("example", new()
+    {
+        TopicName = "topic_name",
+        SubscriptionName = "subscription_name",
+        Protocol = "http",
+        Endpoint = "http://xxxxxx",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Tcmq.Subscribe;
+import com.pulumi.tencentcloud.Tcmq.SubscribeArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new Subscribe("example", SubscribeArgs.builder()
+            .topicName("topic_name")
+            .subscriptionName("subscription_name")
+            .protocol("http")
+            .endpoint("http://xxxxxx")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Tcmq:Subscribe
+    properties:
+      topicName: topic_name
+      subscriptionName: subscription_name
+      protocol: http
+      endpoint: http://xxxxxx
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_tcmq_subscribe" "example" {
+  topic_name        = "topic_name"
+  subscription_name = "subscription_name"
+  protocol          = "http"
+  endpoint          = "http://xxxxxx"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create: [CreateCmqSubscribe](https://www.tencentcloud.com/search/?wd=CreateCmqSubscribe&type=document&lang=en)
+* Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
+* Update: [ModifyCmqSubscriptionAttribute](https://www.tencentcloud.com/search/?wd=ModifyCmqSubscriptionAttribute&type=document&lang=en)
+* Delete: [DeleteCmqSubscribe](https://www.tencentcloud.com/search/?wd=DeleteCmqSubscribe&type=document&lang=en)
 
 
 ## Create Subscribe Resource {#create}
@@ -1702,8 +1871,9 @@ The following state arguments are supported:
 tcmq subscribe can be imported using the id, e.g.
 
 ```sh
-$ pulumi import tencentcloud:Tcmq/subscribe:Subscribe subscribe subscribe_id
+$ pulumi import tencentcloud:Tcmq/subscribe:Subscribe example subscribe_id
 ```
+
 
 
 To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).

@@ -10,6 +10,115 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.ConfigService
 {
+    /// <summary>
+    /// Provides a resource to create a Config rule.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ### System preset rule with scheduled trigger
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.ConfigService.Rule("example", new()
+    ///     {
+    ///         Identifier = "cam-user-group-bound",
+    ///         IdentifierType = "SYSTEM",
+    ///         RuleName = "CAM访问管理子用户必须关联用户组",
+    ///         ResourceTypes = new[]
+    ///         {
+    ///             "QCS::CAM::User",
+    ///         },
+    ///         RiskLevel = 3,
+    ///         Description = "帐号访问管理中用户至少关联一个用户组，则符合规则。",
+    ///         TriggerTypes = new[]
+    ///         {
+    ///             new Tencentcloud.ConfigService.Inputs.RuleTriggerTypeArgs
+    ///             {
+    ///                 MessageType = "ScheduledNotification",
+    ///                 MaximumExecutionFrequency = "TwentyFour_Hours",
+    ///             },
+    ///         },
+    ///         Status = "ACTIVE",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Rule with input parameters
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var exampleWithParams = new Tencentcloud.ConfigService.Rule("example_with_params", new()
+    ///     {
+    ///         Identifier = "cam-user-mfa-check",
+    ///         IdentifierType = "SYSTEM",
+    ///         RuleName = "CAM子用户开启MFA",
+    ///         ResourceTypes = new[]
+    ///         {
+    ///             "QCS::CAM::User",
+    ///         },
+    ///         RiskLevel = 2,
+    ///         TriggerTypes = new[]
+    ///         {
+    ///             new Tencentcloud.ConfigService.Inputs.RuleTriggerTypeArgs
+    ///             {
+    ///                 MessageType = "ScheduledNotification",
+    ///                 MaximumExecutionFrequency = "TwentyFour_Hours",
+    ///             },
+    ///         },
+    ///         InputParameters = new[]
+    ///         {
+    ///             new Tencentcloud.ConfigService.Inputs.RuleInputParameterArgs
+    ///             {
+    ///                 ParameterKey = "maxMemorySize",
+    ///                 Type = "Require",
+    ///                 Value = "512",
+    ///             },
+    ///         },
+    ///         Status = "ACTIVE",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [AddConfigRule](https://www.tencentcloud.com/document/api/1164/84976)
+    ///   - [CloseConfigRule](https://www.tencentcloud.com/document/api/1164/84974)
+    ///   - [OpenConfigRule](https://www.tencentcloud.com/document/api/1164/84960)
+    /// * Read: [DescribeConfigRule](https://www.tencentcloud.com/document/api/1164/84968)
+    /// * Update:
+    ///   - [CloseConfigRule](https://www.tencentcloud.com/document/api/1164/84974)
+    ///   - [OpenConfigRule](https://www.tencentcloud.com/document/api/1164/84960)
+    ///   - [UpdateConfigRule](https://www.tencentcloud.com/document/api/1164/84955)
+    /// * Delete:
+    ///   - [CloseConfigRule](https://www.tencentcloud.com/document/api/1164/84974)
+    ///   - [DeleteConfigRule](https://www.tencentcloud.com/document/api/1164/84971)
+    ///   - [OpenConfigRule](https://www.tencentcloud.com/document/api/1164/84960)
+    /// 
+    /// ## Import
+    /// 
+    /// Config rule can be imported using the ruleId, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Config/rule:Rule example cr-3xhsd76j603v0a8ma0i73
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Config/rule:Rule")]
     public partial class Rule : global::Pulumi.CustomResource
     {

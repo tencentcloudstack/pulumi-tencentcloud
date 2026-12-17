@@ -24,40 +24,112 @@ Use this data source to query detailed information of TCR repositories.
 <div>
 <pulumi-choosable type="language" values="javascript,typescript">
 
-```
-Example coming soon!
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = tencentcloud.tcr.getRepositories({
+    instanceId: "tcr-12345678",
+    namespaceName: "tf_test_ns",
+    repositoryName: "test",
+});
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="python">
 
-```
-Example coming soon!
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+example = tencentcloud.tcr.get_repositories(instance_id="tcr-12345678",
+    namespace_name="tf_test_ns",
+    repository_name="test")
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="go">
 
-```
-Example coming soon!
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcr"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := tcr.GetRepositories(ctx, &tcr.GetRepositoriesArgs{
+			InstanceId:     "tcr-12345678",
+			NamespaceName:  "tf_test_ns",
+			RepositoryName: pulumi.StringRef("test"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="csharp">
 
-```
-Example coming soon!
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = Tencentcloud.Tcr.GetRepositories.Invoke(new()
+    {
+        InstanceId = "tcr-12345678",
+        NamespaceName = "tf_test_ns",
+        RepositoryName = "test",
+    });
+
+});
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="java">
 
-```
-Example coming soon!
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Tcr.TcrFunctions;
+import com.pulumi.tencentcloud.Tcr.inputs.GetRepositoriesArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var example = TcrFunctions.getRepositories(GetRepositoriesArgs.builder()
+            .instanceId("tcr-12345678")
+            .namespaceName("tf_test_ns")
+            .repositoryName("test")
+            .build());
+
+    }
+}
 ```
 </pulumi-choosable>
 </div>
@@ -66,11 +138,13 @@ Example coming soon!
 
 ```yaml
 variables:
-  name:
+  example:
     fn::invoke:
       function: tencentcloud:Tcr:getRepositories
       arguments:
-        name: test
+        instanceId: tcr-12345678
+        namespaceName: tf_test_ns
+        repositoryName: test
 ```
 </pulumi-choosable>
 </div>
@@ -86,8 +160,10 @@ pulumi {
   }
 }
 
-data "tencentcloud_tcr_getrepositories" "name" {
-  name = "test"
+data "tencentcloud_tcr_getrepositories" "example" {
+  instance_id     = "tcr-12345678"
+  namespace_name  = "tf_test_ns"
+  repository_name = "test"
 }
 ```
 </pulumi-choosable>

@@ -15,6 +15,134 @@ import (
 // Provides a resource to create a sqlserver wan ip config
 //
 // ## Example Usage
+//
+// ### Open wan ip for SQL instance
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := sqlserver.NewWanIpConfig(ctx, "example", &sqlserver.WanIpConfigArgs{
+//				InstanceId:  pulumi.String("mssql-gy1lc54f"),
+//				EnableWanIp: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Close wan ip for SQL instance
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := sqlserver.NewWanIpConfig(ctx, "example", &sqlserver.WanIpConfigArgs{
+//				InstanceId:  pulumi.String("mssql-gy1lc54f"),
+//				EnableWanIp: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Open wan ip for SQL read only group
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := sqlserver.NewWanIpConfig(ctx, "example", &sqlserver.WanIpConfigArgs{
+//				InstanceId:  pulumi.String("mssql-gy1lc54f"),
+//				RoGroupId:   pulumi.String("mssqlrg-hyxotm31"),
+//				EnableWanIp: pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Close wan ip for SQL read only group
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := sqlserver.NewWanIpConfig(ctx, "example", &sqlserver.WanIpConfigArgs{
+//				InstanceId:  pulumi.String("mssql-gy1lc54f"),
+//				RoGroupId:   pulumi.String("mssqlrg-hyxotm31"),
+//				EnableWanIp: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+//   - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+//   - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
+//
+// * Read:
+//   - [DescribeDBInstances](https://www.tencentcloud.com/document/api/238/32115)
+//   - [DescribeReadOnlyGroupList](https://www.tencentcloud.com/document/api/238/72738)
+//
+// * Update:
+//   - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+//   - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+//   - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
 type WanIpConfig struct {
 	pulumi.CustomResourceState
 

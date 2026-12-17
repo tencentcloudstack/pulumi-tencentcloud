@@ -134,6 +134,8 @@ __all__ = [
     'NativeNodePoolNativeInternetAccessible',
     'NativeNodePoolNativeLifecycle',
     'NativeNodePoolNativeManagement',
+    'NativeNodePoolNativeRegistry',
+    'NativeNodePoolNativeRegistryMirror',
     'NativeNodePoolNativeScaling',
     'NativeNodePoolNativeSystemDisk',
     'NativeNodePoolTag',
@@ -4745,6 +4747,7 @@ class NativeNodePoolNative(dict):
                  lifecycle: Optional['outputs.NativeNodePoolNativeLifecycle'] = None,
                  machine_type: Optional[_builtins.str] = None,
                  management: Optional['outputs.NativeNodePoolNativeManagement'] = None,
+                 registry: Optional['outputs.NativeNodePoolNativeRegistry'] = None,
                  replicas: Optional[_builtins.int] = None,
                  runtime_root_dir: Optional[_builtins.str] = None,
                  scaling: Optional['outputs.NativeNodePoolNativeScaling'] = None):
@@ -4767,6 +4770,7 @@ class NativeNodePoolNative(dict):
         :param 'NativeNodePoolNativeLifecycleArgs' lifecycle: Predefined scripts.
         :param _builtins.str machine_type: Node pool type. Example value: `NativeCVM` or `Native`. Default is `Native`.
         :param 'NativeNodePoolNativeManagementArgs' management: Node pool management parameter settings.
+        :param 'NativeNodePoolNativeRegistryArgs' registry: Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
         :param _builtins.int replicas: Desired number of nodes.
         :param _builtins.str runtime_root_dir: Runtime root directory.
         :param 'NativeNodePoolNativeScalingArgs' scaling: Node pool scaling configuration.
@@ -4802,6 +4806,8 @@ class NativeNodePoolNative(dict):
             pulumi.set(__self__, "machine_type", machine_type)
         if management is not None:
             pulumi.set(__self__, "management", management)
+        if registry is not None:
+            pulumi.set(__self__, "registry", registry)
         if replicas is not None:
             pulumi.set(__self__, "replicas", replicas)
         if runtime_root_dir is not None:
@@ -4952,6 +4958,14 @@ class NativeNodePoolNative(dict):
         Node pool management parameter settings.
         """
         return pulumi.get(self, "management")
+
+    @_builtins.property
+    @pulumi.getter
+    def registry(self) -> Optional['outputs.NativeNodePoolNativeRegistry']:
+        """
+        Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
+        """
+        return pulumi.get(self, "registry")
 
     @_builtins.property
     @pulumi.getter
@@ -5358,6 +5372,112 @@ class NativeNodePoolNativeManagement(dict):
         Dns configuration.
         """
         return pulumi.get(self, "nameservers")
+
+
+@pulumi.output_type
+class NativeNodePoolNativeRegistry(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "insecureRegistries":
+            suggest = "insecure_registries"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NativeNodePoolNativeRegistry. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NativeNodePoolNativeRegistry.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NativeNodePoolNativeRegistry.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 insecure_registries: Optional[Sequence[_builtins.str]] = None,
+                 mirrors: Optional[Sequence['outputs.NativeNodePoolNativeRegistryMirror']] = None):
+        """
+        :param Sequence[_builtins.str] insecure_registries: Insecure image registries (skip certificate verification).
+        :param Sequence['NativeNodePoolNativeRegistryMirrorArgs'] mirrors: List of image mirror sites, rendering an independent hosts.toml for each registry.
+        """
+        if insecure_registries is not None:
+            pulumi.set(__self__, "insecure_registries", insecure_registries)
+        if mirrors is not None:
+            pulumi.set(__self__, "mirrors", mirrors)
+
+    @_builtins.property
+    @pulumi.getter(name="insecureRegistries")
+    def insecure_registries(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Insecure image registries (skip certificate verification).
+        """
+        return pulumi.get(self, "insecure_registries")
+
+    @_builtins.property
+    @pulumi.getter
+    def mirrors(self) -> Optional[Sequence['outputs.NativeNodePoolNativeRegistryMirror']]:
+        """
+        List of image mirror sites, rendering an independent hosts.toml for each registry.
+        """
+        return pulumi.get(self, "mirrors")
+
+
+@pulumi.output_type
+class NativeNodePoolNativeRegistryMirror(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "overridePath":
+            suggest = "override_path"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in NativeNodePoolNativeRegistryMirror. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        NativeNodePoolNativeRegistryMirror.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        NativeNodePoolNativeRegistryMirror.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 endpoints: Sequence[_builtins.str],
+                 registry: _builtins.str,
+                 override_path: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] endpoints: List of image mirror endpoints, written to hosts.toml in order.
+        :param _builtins.str registry: Source registry, such as `docker.io` or `registry.k8s.io`.
+        :param _builtins.bool override_path: Whether to write override_path in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.
+        """
+        pulumi.set(__self__, "endpoints", endpoints)
+        pulumi.set(__self__, "registry", registry)
+        if override_path is not None:
+            pulumi.set(__self__, "override_path", override_path)
+
+    @_builtins.property
+    @pulumi.getter
+    def endpoints(self) -> Sequence[_builtins.str]:
+        """
+        List of image mirror endpoints, written to hosts.toml in order.
+        """
+        return pulumi.get(self, "endpoints")
+
+    @_builtins.property
+    @pulumi.getter
+    def registry(self) -> _builtins.str:
+        """
+        Source registry, such as `docker.io` or `registry.k8s.io`.
+        """
+        return pulumi.get(self, "registry")
+
+    @_builtins.property
+    @pulumi.getter(name="overridePath")
+    def override_path(self) -> Optional[_builtins.bool]:
+        """
+        Whether to write override_path in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.
+        """
+        return pulumi.get(self, "override_path")
 
 
 @pulumi.output_type

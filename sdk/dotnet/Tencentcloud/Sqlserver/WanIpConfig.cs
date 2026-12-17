@@ -14,6 +14,100 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
     /// Provides a resource to create a sqlserver wan ip config
     /// 
     /// ## Example Usage
+    /// 
+    /// ### Open wan ip for SQL instance
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Sqlserver.WanIpConfig("example", new()
+    ///     {
+    ///         InstanceId = "mssql-gy1lc54f",
+    ///         EnableWanIp = true,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Close wan ip for SQL instance
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Sqlserver.WanIpConfig("example", new()
+    ///     {
+    ///         InstanceId = "mssql-gy1lc54f",
+    ///         EnableWanIp = false,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Open wan ip for SQL read only group
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Sqlserver.WanIpConfig("example", new()
+    ///     {
+    ///         InstanceId = "mssql-gy1lc54f",
+    ///         RoGroupId = "mssqlrg-hyxotm31",
+    ///         EnableWanIp = true,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Close wan ip for SQL read only group
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Sqlserver.WanIpConfig("example", new()
+    ///     {
+    ///         InstanceId = "mssql-gy1lc54f",
+    ///         RoGroupId = "mssqlrg-hyxotm31",
+    ///         EnableWanIp = false,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+    ///   - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+    ///   - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
+    /// * Read:
+    ///   - [DescribeDBInstances](https://www.tencentcloud.com/document/api/238/32115)
+    ///   - [DescribeReadOnlyGroupList](https://www.tencentcloud.com/document/api/238/72738)
+    /// * Update:
+    ///   - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+    ///   - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+    ///   - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Sqlserver/wanIpConfig:WanIpConfig")]
     public partial class WanIpConfig : global::Pulumi.CustomResource

@@ -8,6 +8,36 @@ import * as utilities from "../utilities";
 
 /**
  * Use this data source to query table groups of the TcaplusDB cluster.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const byCluster = tencentcloud.tcaplus.getTablegroups({
+ *     clusterId: "19162256624",
+ * });
+ * const id = tencentcloud.tcaplus.getTablegroups({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:1",
+ * });
+ * const name = tencentcloud.tcaplus.getTablegroups({
+ *     clusterId: "19162256624",
+ *     tablegroupName: "test",
+ * });
+ * const all = tencentcloud.tcaplus.getTablegroups({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:1",
+ *     tablegroupName: "test",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeTableGroups](https://www.tencentcloud.com/document/api/1016/35025)
  */
 export function getTablegroups(args: GetTablegroupsArgs, opts?: pulumi.InvokeOptions): Promise<GetTablegroupsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -66,6 +96,36 @@ export interface GetTablegroupsResult {
 }
 /**
  * Use this data source to query table groups of the TcaplusDB cluster.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const byCluster = tencentcloud.tcaplus.getTablegroups({
+ *     clusterId: "19162256624",
+ * });
+ * const id = tencentcloud.tcaplus.getTablegroups({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:1",
+ * });
+ * const name = tencentcloud.tcaplus.getTablegroups({
+ *     clusterId: "19162256624",
+ *     tablegroupName: "test",
+ * });
+ * const all = tencentcloud.tcaplus.getTablegroups({
+ *     clusterId: "19162256624",
+ *     tablegroupId: "19162256624:1",
+ *     tablegroupName: "test",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeTableGroups](https://www.tencentcloud.com/document/api/1016/35025)
  */
 export function getTablegroupsOutput(args: GetTablegroupsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTablegroupsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

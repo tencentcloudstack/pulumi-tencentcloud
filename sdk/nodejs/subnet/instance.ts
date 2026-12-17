@@ -11,6 +11,73 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### Create a normal VPC subnet
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     vpcId: vpc.id,
+ *     name: "subnet-example",
+ *     cidrBlock: "10.0.0.0/16",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     isMulticast: false,
+ * });
+ * ```
+ *
+ * ### Create a CDC instance VPC subnet
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "vpc",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     vpcId: vpc.id,
+ *     name: "subnet-example",
+ *     cidrBlock: "10.0.0.0/16",
+ *     cdcId: "cluster-lchwgxhs",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     isMulticast: false,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [CreateSubnet](https://www.tencentcloud.com/document/api/215/15782)
+ *   - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+ *   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+ *   - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+ *   - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+ * * Read:
+ *   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+ *   - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+ * * Update:
+ *   - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+ *   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+ *   - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+ *   - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+ * * Delete: [DeleteSubnet](https://www.tencentcloud.com/document/api/215/15783)
+ *
  * ## Import
  *
  * Vpc subnet instance can be imported, e.g.

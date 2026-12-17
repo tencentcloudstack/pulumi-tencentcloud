@@ -99,6 +99,40 @@ def get_logsets(filters: Optional[Sequence[Union['GetLogsetsFilterArgs', 'GetLog
     logsets = tencentcloud.cls.get_logsets()
     ```
 
+    ### Query by filters
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    # Query by `logsetName`
+    logsets = tencentcloud.cls.get_logsets(filters=[{
+        "key": "logsetName",
+        "values": ["cls_service_logging"],
+    }])
+    # Query by `logsetId`
+    logsets2 = tencentcloud.cls.get_logsets(filters=[{
+        "key": "logsetId",
+        "values": ["50d499a8-c4c0-4442-aa04-e8aa8a02437d"],
+    }])
+    # Query by `tagKey`
+    logsets3 = tencentcloud.cls.get_logsets(filters=[{
+        "key": "tagKey",
+        "values": ["createdBy"],
+    }])
+    # Query by `tag:tagKey`
+    logsets4 = tencentcloud.cls.get_logsets(filters=[{
+        "key": "tag:createdBy",
+        "values": ["terraform"],
+    }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeLogsets](https://www.tencentcloud.com/document/api/614/42778)
+
 
     :param Sequence[Union['GetLogsetsFilterArgs', 'GetLogsetsFilterArgsDict']] filters: Query by filter.
     :param _builtins.str result_output_file: Used to save results.
@@ -130,6 +164,40 @@ def get_logsets_output(filters: pulumi.Input[Optional[Optional[Sequence[Union['G
 
     logsets = tencentcloud.cls.get_logsets()
     ```
+
+    ### Query by filters
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    # Query by `logsetName`
+    logsets = tencentcloud.cls.get_logsets(filters=[{
+        "key": "logsetName",
+        "values": ["cls_service_logging"],
+    }])
+    # Query by `logsetId`
+    logsets2 = tencentcloud.cls.get_logsets(filters=[{
+        "key": "logsetId",
+        "values": ["50d499a8-c4c0-4442-aa04-e8aa8a02437d"],
+    }])
+    # Query by `tagKey`
+    logsets3 = tencentcloud.cls.get_logsets(filters=[{
+        "key": "tagKey",
+        "values": ["createdBy"],
+    }])
+    # Query by `tag:tagKey`
+    logsets4 = tencentcloud.cls.get_logsets(filters=[{
+        "key": "tag:createdBy",
+        "values": ["terraform"],
+    }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeLogsets](https://www.tencentcloud.com/document/api/614/42778)
 
 
     :param Sequence[Union['GetLogsetsFilterArgs', 'GetLogsetsFilterArgsDict']] filters: Query by filter.

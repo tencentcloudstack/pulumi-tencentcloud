@@ -138,6 +138,37 @@ def get_dedicated_clusters(dedicated_cluster_ids: Optional[Sequence[_builtins.st
     example = tencentcloud.cdc.get_dedicated_clusters()
     ```
 
+    ### Query dedicated clusters by filters
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.cdc.get_dedicated_clusters(name="tf-example")
+    example2 = tencentcloud.cdc.get_dedicated_clusters(dedicated_cluster_ids=[
+        "cluster-aiaui7ei",
+        "cluster-262n63e8",
+    ])
+    example3 = tencentcloud.cdc.get_dedicated_clusters(zones=[
+        "ap-guangzhou-2",
+        "ap-guangzhou-6",
+    ])
+    example4 = tencentcloud.cdc.get_dedicated_clusters(site_ids=[
+        "site-2qu42ele",
+        "site-fp8gp962",
+    ])
+    example5 = tencentcloud.cdc.get_dedicated_clusters(lifecycle_statuses=[
+        "PENDING",
+        "RUNNING",
+    ])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDedicatedClusters](https://www.tencentcloud.com/document/api/1226/66388)
+
 
     :param Sequence[_builtins.str] dedicated_cluster_ids: Query by one or more instance IDs. Example of instance ID: cluster-xxxxxxxx.
     :param Sequence[_builtins.str] lifecycle_statuses: Filter by CDC life cycle.
@@ -185,6 +216,37 @@ def get_dedicated_clusters_output(dedicated_cluster_ids: pulumi.Input[Optional[O
 
     example = tencentcloud.cdc.get_dedicated_clusters()
     ```
+
+    ### Query dedicated clusters by filters
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.cdc.get_dedicated_clusters(name="tf-example")
+    example2 = tencentcloud.cdc.get_dedicated_clusters(dedicated_cluster_ids=[
+        "cluster-aiaui7ei",
+        "cluster-262n63e8",
+    ])
+    example3 = tencentcloud.cdc.get_dedicated_clusters(zones=[
+        "ap-guangzhou-2",
+        "ap-guangzhou-6",
+    ])
+    example4 = tencentcloud.cdc.get_dedicated_clusters(site_ids=[
+        "site-2qu42ele",
+        "site-fp8gp962",
+    ])
+    example5 = tencentcloud.cdc.get_dedicated_clusters(lifecycle_statuses=[
+        "PENDING",
+        "RUNNING",
+    ])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDedicatedClusters](https://www.tencentcloud.com/document/api/1226/66388)
 
 
     :param Sequence[_builtins.str] dedicated_cluster_ids: Query by one or more instance IDs. Example of instance ID: cluster-xxxxxxxx.

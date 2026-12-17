@@ -10,6 +10,69 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cvm
 {
+    /// <summary>
+    /// Provides a resource to create a cvm ImportImage
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var importImage = new Tencentcloud.Cvm.ImportImage("import_image", new()
+    ///     {
+    ///         Architecture = "x86_64",
+    ///         OsType = "CentOS",
+    ///         OsVersion = "7",
+    ///         ImageUrl = "",
+    ///         ImageName = "sample",
+    ///         ImageDescription = "sampleimage",
+    ///         DryRun = false,
+    ///         Force = false,
+    ///         TagSpecifications = new[]
+    ///         {
+    ///             new Tencentcloud.Cvm.Inputs.ImportImageTagSpecificationArgs
+    ///             {
+    ///                 ResourceType = "image",
+    ///                 Tags = new[]
+    ///                 {
+    ///                     new Tencentcloud.Cvm.Inputs.ImportImageTagSpecificationTagArgs
+    ///                     {
+    ///                         Key = "tagKey",
+    ///                         Value = "tagValue",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///         LicenseType = "TencentCloud",
+    ///         BootMode = "Legacy BIOS",
+    ///         Tags = 
+    ///         {
+    ///             { "createdBy", "terraform" },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [ImportImage](https://www.tencentcloud.com/document/api/213/33270)
+    /// 
+    /// ## Import
+    /// 
+    /// cvm ImportImage can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Cvm/importImage:ImportImage import_image import_image_id
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Cvm/importImage:ImportImage")]
     public partial class ImportImage : global::Pulumi.CustomResource
     {

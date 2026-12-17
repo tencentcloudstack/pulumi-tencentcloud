@@ -618,7 +618,7 @@ func (o GetDomainAnalyticsInfoArrayOutput) Index(i pulumi.IntInput) GetDomainAna
 type GetDomainInstancesInstanceList struct {
 	// Create time of the domain.
 	CreateTime string `pulumi:"createTime"`
-	// The Domain.
+	// Domain.
 	Domain string `pulumi:"domain"`
 	// ID of the domain.
 	DomainId int `pulumi:"domainId"`
@@ -656,7 +656,7 @@ type GetDomainInstancesInstanceListInput interface {
 type GetDomainInstancesInstanceListArgs struct {
 	// Create time of the domain.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The Domain.
+	// Domain.
 	Domain pulumi.StringInput `pulumi:"domain"`
 	// ID of the domain.
 	DomainId pulumi.IntInput `pulumi:"domainId"`
@@ -736,7 +736,7 @@ func (o GetDomainInstancesInstanceListOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainInstancesInstanceList) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The Domain.
+// Domain.
 func (o GetDomainInstancesInstanceListOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainInstancesInstanceList) string { return v.Domain }).(pulumi.StringOutput)
 }

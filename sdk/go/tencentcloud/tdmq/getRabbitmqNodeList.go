@@ -11,6 +11,51 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of tdmq rabbitmqNodeList
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tdmq"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := tdmq.GetRabbitmqNodeList(ctx, &tdmq.GetRabbitmqNodeListArgs{
+//				InstanceId: "amqp-testtesttest",
+//				NodeName:   pulumi.StringRef("keep-node"),
+//				Filters: []tdmq.GetRabbitmqNodeListFilter{
+//					{
+//						Name: pulumi.StringRef("nodeStatus"),
+//						Values: []string{
+//							"running",
+//							"down",
+//						},
+//					},
+//				},
+//				SortElement: pulumi.StringRef("cpuUsage"),
+//				SortOrder:   pulumi.StringRef("descend"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeRabbitMQNodeList](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQNodeList&type=document&lang=en)
 func GetRabbitmqNodeList(ctx *pulumi.Context, args *GetRabbitmqNodeListArgs, opts ...pulumi.InvokeOption) (*GetRabbitmqNodeListResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetRabbitmqNodeListResult
@@ -23,25 +68,33 @@ func GetRabbitmqNodeList(ctx *pulumi.Context, args *GetRabbitmqNodeListArgs, opt
 
 // A collection of arguments for invoking getRabbitmqNodeList.
 type GetRabbitmqNodeListArgs struct {
-	Filters          []GetRabbitmqNodeListFilter `pulumi:"filters"`
-	InstanceId       string                      `pulumi:"instanceId"`
-	NodeName         *string                     `pulumi:"nodeName"`
-	ResultOutputFile *string                     `pulumi:"resultOutputFile"`
-	SortElement      *string                     `pulumi:"sortElement"`
-	SortOrder        *string                     `pulumi:"sortOrder"`
+	// filter parameter name and valueNow there is only one nodeStatusrunning/downArray type, compatible with adding filter parameters later.
+	Filters []GetRabbitmqNodeListFilter `pulumi:"filters"`
+	// rabbitmq cluster ID.
+	InstanceId string `pulumi:"instanceId"`
+	// Fuzzy search node name.
+	NodeName *string `pulumi:"nodeName"`
+	// Used to save results.
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
+	// Sort by the specified element, now there are only 2cpuUsage/diskUsage.
+	SortElement *string `pulumi:"sortElement"`
+	// ascend/descend.
+	SortOrder *string `pulumi:"sortOrder"`
 }
 
 // A collection of values returned by getRabbitmqNodeList.
 type GetRabbitmqNodeListResult struct {
 	Filters []GetRabbitmqNodeListFilter `pulumi:"filters"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string                        `pulumi:"id"`
-	InstanceId       string                        `pulumi:"instanceId"`
-	NodeLists        []GetRabbitmqNodeListNodeList `pulumi:"nodeLists"`
-	NodeName         *string                       `pulumi:"nodeName"`
-	ResultOutputFile *string                       `pulumi:"resultOutputFile"`
-	SortElement      *string                       `pulumi:"sortElement"`
-	SortOrder        *string                       `pulumi:"sortOrder"`
+	Id         string `pulumi:"id"`
+	InstanceId string `pulumi:"instanceId"`
+	// cluster listNote: This field may return null, indicating that no valid value can be obtained.
+	NodeLists []GetRabbitmqNodeListNodeList `pulumi:"nodeLists"`
+	// node nameNote: This field may return null, indicating that no valid value can be obtained.
+	NodeName         *string `pulumi:"nodeName"`
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
+	SortElement      *string `pulumi:"sortElement"`
+	SortOrder        *string `pulumi:"sortOrder"`
 }
 
 func GetRabbitmqNodeListOutput(ctx *pulumi.Context, args GetRabbitmqNodeListOutputArgs, opts ...pulumi.InvokeOption) GetRabbitmqNodeListResultOutput {
@@ -51,12 +104,18 @@ func GetRabbitmqNodeListOutput(ctx *pulumi.Context, args GetRabbitmqNodeListOutp
 
 // A collection of arguments for invoking getRabbitmqNodeList.
 type GetRabbitmqNodeListOutputArgs struct {
-	Filters          GetRabbitmqNodeListFilterArrayInput `pulumi:"filters"`
-	InstanceId       pulumi.StringInput                  `pulumi:"instanceId"`
-	NodeName         pulumi.StringPtrInput               `pulumi:"nodeName"`
-	ResultOutputFile pulumi.StringPtrInput               `pulumi:"resultOutputFile"`
-	SortElement      pulumi.StringPtrInput               `pulumi:"sortElement"`
-	SortOrder        pulumi.StringPtrInput               `pulumi:"sortOrder"`
+	// filter parameter name and valueNow there is only one nodeStatusrunning/downArray type, compatible with adding filter parameters later.
+	Filters GetRabbitmqNodeListFilterArrayInput `pulumi:"filters"`
+	// rabbitmq cluster ID.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Fuzzy search node name.
+	NodeName pulumi.StringPtrInput `pulumi:"nodeName"`
+	// Used to save results.
+	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
+	// Sort by the specified element, now there are only 2cpuUsage/diskUsage.
+	SortElement pulumi.StringPtrInput `pulumi:"sortElement"`
+	// ascend/descend.
+	SortOrder pulumi.StringPtrInput `pulumi:"sortOrder"`
 }
 
 func (GetRabbitmqNodeListOutputArgs) ElementType() reflect.Type {
@@ -91,10 +150,12 @@ func (o GetRabbitmqNodeListResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRabbitmqNodeListResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// cluster listNote: This field may return null, indicating that no valid value can be obtained.
 func (o GetRabbitmqNodeListResultOutput) NodeLists() GetRabbitmqNodeListNodeListArrayOutput {
 	return o.ApplyT(func(v GetRabbitmqNodeListResult) []GetRabbitmqNodeListNodeList { return v.NodeLists }).(GetRabbitmqNodeListNodeListArrayOutput)
 }
 
+// node nameNote: This field may return null, indicating that no valid value can be obtained.
 func (o GetRabbitmqNodeListResultOutput) NodeName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRabbitmqNodeListResult) *string { return v.NodeName }).(pulumi.StringPtrOutput)
 }

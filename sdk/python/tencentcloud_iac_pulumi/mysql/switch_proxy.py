@@ -106,7 +106,80 @@ class SwitchProxy(pulumi.CustomResource):
                  proxy_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a SwitchProxy resource with the given unique name, props, and options.
+        Provides a resource to create a mysql switch_proxy
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cdb")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-mysql",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-mysql",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        security_group = tencentcloud.security.Group("security_group",
+            name="sg-mysql",
+            description="mysql test")
+        example = tencentcloud.mysql.Instance("example",
+            internet_service=1,
+            engine_version="5.7",
+            charge_type="POSTPAID",
+            root_password="PassWord123",
+            slave_deploy_mode=1,
+            availability_zone=zones.zones[0].name,
+            first_slave_zone=zones.zones[1].name,
+            slave_sync_mode=1,
+            instance_name="tf-example-mysql",
+            mem_size=4000,
+            volume_size=200,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            intranet_port=3306,
+            security_groups=[security_group.id],
+            tags={
+                "name": "test",
+            },
+            parameters={
+                "character_set_server": "utf8",
+                "max_connections": "1000",
+            })
+        example_proxy = tencentcloud.mysql.Proxy("example",
+            instance_id=example.id,
+            uniq_vpc_id=vpc.id,
+            uniq_subnet_id=subnet.id,
+            proxy_node_customs=[{
+                "node_count": 2,
+                "cpu": 2,
+                "mem": 4000,
+                "region": "ap-guangzhou",
+                "zone": "ap-guangzhou-3",
+            }],
+            security_groups=[security_group.id],
+            desc="desc.",
+            connection_pool_limit=2,
+            vip="10.0.0.120",
+            vport=3306)
+        switch_proxy = tencentcloud.mysql.SwitchProxy("switch_proxy",
+            instance_id=example.id,
+            proxy_group_id=example_proxy.proxy_group_id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [DescribeCdbProxyInfo](https://www.tencentcloud.com/document/api/236/55487)
+          - [SwitchCDBProxy](https://www.tencentcloud.com/document/api/236/45188)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -120,7 +193,80 @@ class SwitchProxy(pulumi.CustomResource):
                  args: SwitchProxyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a SwitchProxy resource with the given unique name, props, and options.
+        Provides a resource to create a mysql switch_proxy
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cdb")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-mysql",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="subnet-mysql",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        security_group = tencentcloud.security.Group("security_group",
+            name="sg-mysql",
+            description="mysql test")
+        example = tencentcloud.mysql.Instance("example",
+            internet_service=1,
+            engine_version="5.7",
+            charge_type="POSTPAID",
+            root_password="PassWord123",
+            slave_deploy_mode=1,
+            availability_zone=zones.zones[0].name,
+            first_slave_zone=zones.zones[1].name,
+            slave_sync_mode=1,
+            instance_name="tf-example-mysql",
+            mem_size=4000,
+            volume_size=200,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            intranet_port=3306,
+            security_groups=[security_group.id],
+            tags={
+                "name": "test",
+            },
+            parameters={
+                "character_set_server": "utf8",
+                "max_connections": "1000",
+            })
+        example_proxy = tencentcloud.mysql.Proxy("example",
+            instance_id=example.id,
+            uniq_vpc_id=vpc.id,
+            uniq_subnet_id=subnet.id,
+            proxy_node_customs=[{
+                "node_count": 2,
+                "cpu": 2,
+                "mem": 4000,
+                "region": "ap-guangzhou",
+                "zone": "ap-guangzhou-3",
+            }],
+            security_groups=[security_group.id],
+            desc="desc.",
+            connection_pool_limit=2,
+            vip="10.0.0.120",
+            vport=3306)
+        switch_proxy = tencentcloud.mysql.SwitchProxy("switch_proxy",
+            instance_id=example.id,
+            proxy_group_id=example_proxy.proxy_group_id)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [DescribeCdbProxyInfo](https://www.tencentcloud.com/document/api/236/55487)
+          - [SwitchCDBProxy](https://www.tencentcloud.com/document/api/236/45188)
+
 
         :param str resource_name: The name of the resource.
         :param SwitchProxyArgs args: The arguments to use to populate this resource's properties.

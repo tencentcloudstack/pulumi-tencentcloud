@@ -16,6 +16,271 @@ outputs:
 
 Provides a resource to create a antiddos packet filter config
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const packetFilterConfig = new tencentcloud.antiddos.PacketFilterConfig("packet_filter_config", {
+    instanceId: "bgp-00000ry7",
+    packetFilterConfig: {
+        action: "drop",
+        depth: 1,
+        dportStart: 80,
+        dportEnd: 80,
+        isNot: 0,
+        matchBegin: "begin_l5",
+        matchType: "pcre",
+        offset: 1,
+        pktlenMin: 1400,
+        pktlenMax: 1400,
+        protocol: "all",
+        sportStart: 8080,
+        sportEnd: 8080,
+        str: "a",
+    },
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+packet_filter_config = tencentcloud.antiddos.PacketFilterConfig("packet_filter_config",
+    instance_id="bgp-00000ry7",
+    packet_filter_config={
+        "action": "drop",
+        "depth": 1,
+        "dport_start": 80,
+        "dport_end": 80,
+        "is_not": 0,
+        "match_begin": "begin_l5",
+        "match_type": "pcre",
+        "offset": 1,
+        "pktlen_min": 1400,
+        "pktlen_max": 1400,
+        "protocol": "all",
+        "sport_start": 8080,
+        "sport_end": 8080,
+        "str": "a",
+    })
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/antiddos"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := antiddos.NewPacketFilterConfig(ctx, "packet_filter_config", &antiddos.PacketFilterConfigArgs{
+			InstanceId: pulumi.String("bgp-00000ry7"),
+			PacketFilterConfig: &antiddos.PacketFilterConfigPacketFilterConfigArgs{
+				Action:     pulumi.String("drop"),
+				Depth:      pulumi.Int(1),
+				DportStart: pulumi.Int(80),
+				DportEnd:   pulumi.Int(80),
+				IsNot:      pulumi.Int(0),
+				MatchBegin: pulumi.String("begin_l5"),
+				MatchType:  pulumi.String("pcre"),
+				Offset:     pulumi.Int(1),
+				PktlenMin:  pulumi.Int(1400),
+				PktlenMax:  pulumi.Int(1400),
+				Protocol:   pulumi.String("all"),
+				SportStart: pulumi.Int(8080),
+				SportEnd:   pulumi.Int(8080),
+				Str:        pulumi.String("a"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var packetFilterConfig = new Tencentcloud.Antiddos.PacketFilterConfig("packet_filter_config", new()
+    {
+        InstanceId = "bgp-00000ry7",
+        AntiddosPacketFilterConfig = new Tencentcloud.Antiddos.Inputs.PacketFilterConfigPacketFilterConfigArgs
+        {
+            Action = "drop",
+            Depth = 1,
+            DportStart = 80,
+            DportEnd = 80,
+            IsNot = 0,
+            MatchBegin = "begin_l5",
+            MatchType = "pcre",
+            Offset = 1,
+            PktlenMin = 1400,
+            PktlenMax = 1400,
+            Protocol = "all",
+            SportStart = 8080,
+            SportEnd = 8080,
+            Str = "a",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Antiddos.PacketFilterConfig;
+import com.pulumi.tencentcloud.Antiddos.PacketFilterConfigArgs;
+import com.pulumi.tencentcloud.Antiddos.inputs.PacketFilterConfigPacketFilterConfigArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var packetFilterConfig = new PacketFilterConfig("packetFilterConfig", PacketFilterConfigArgs.builder()
+            .instanceId("bgp-00000ry7")
+            .packetFilterConfig(PacketFilterConfigPacketFilterConfigArgs.builder()
+                .action("drop")
+                .depth(1)
+                .dportStart(80)
+                .dportEnd(80)
+                .isNot(0)
+                .matchBegin("begin_l5")
+                .matchType("pcre")
+                .offset(1)
+                .pktlenMin(1400)
+                .pktlenMax(1400)
+                .protocol("all")
+                .sportStart(8080)
+                .sportEnd(8080)
+                .str("a")
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  packetFilterConfig:
+    type: tencentcloud:Antiddos:PacketFilterConfig
+    name: packet_filter_config
+    properties:
+      instanceId: bgp-00000ry7
+      packetFilterConfig:
+        action: drop
+        depth: 1
+        dportStart: 80
+        dportEnd: 80
+        isNot: 0
+        matchBegin: begin_l5
+        matchType: pcre
+        offset: 1
+        pktlenMin: 1400
+        pktlenMax: 1400
+        protocol: all
+        sportStart: 8080
+        sportEnd: 8080
+        str: a
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_antiddos_packetfilterconfig" "packet_filter_config" {
+  instance_id = "bgp-00000ry7"
+  packet_filter_config = {
+    action      = "drop"
+    depth       = 1
+    dport_start = 80
+    dport_end   = 80
+    is_not      = 0
+    match_begin = "begin_l5"
+    match_type  = "pcre"
+    offset      = 1
+    pktlen_min  = 1400
+    pktlen_max  = 1400
+    protocol    = "all"
+    sport_start = 8080
+    sport_end   = 8080
+    str         = "a"
+  }
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create:
+  - [CreatePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61378)
+  - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+* Read: [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+* Delete:
+  - [DeletePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61370)
+  - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
 
 
 ## Create PacketFilterConfig Resource {#create}
@@ -2188,6 +2453,7 @@ antiddos packetFilterConfig can be imported using the id, e.g.
 ```sh
 $ pulumi import tencentcloud:Antiddos/packetFilterConfig:PacketFilterConfig packet_filter_config packet_filter_config_id
 ```
+
 
 
 To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).

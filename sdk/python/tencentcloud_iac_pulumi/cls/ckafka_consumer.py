@@ -22,28 +22,44 @@ __all__ = ['CkafkaConsumer', 'CkafkaConsumerArgs']
 class CkafkaConsumerArgs:
     def __init__(__self__, *,
                  topic_id: pulumi.Input[_builtins.str],
+                 advanced_config: pulumi.Input[Optional['CkafkaConsumerAdvancedConfigArgs']] = None,
                  ckafka: pulumi.Input[Optional['CkafkaConsumerCkafkaArgs']] = None,
                  compression: pulumi.Input[Optional[_builtins.int]] = None,
                  content: pulumi.Input[Optional['CkafkaConsumerContentArgs']] = None,
-                 need_content: pulumi.Input[Optional[_builtins.bool]] = None):
+                 dsl_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 need_content: pulumi.Input[Optional[_builtins.bool]] = None,
+                 role_arn: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a CkafkaConsumer resource.
 
         :param pulumi.Input[_builtins.str] topic_id: topic id.
+        :param pulumi.Input['CkafkaConsumerAdvancedConfigArgs'] advanced_config: advanced configuration.
         :param pulumi.Input['CkafkaConsumerCkafkaArgs'] ckafka: ckafka info.
         :param pulumi.Input[_builtins.int] compression: compression method. 0 for NONE, 2 for SNAPPY, 3 for LZ4.
         :param pulumi.Input['CkafkaConsumerContentArgs'] content: metadata information.
+        :param pulumi.Input[_builtins.str] dsl_filter: log pre-filtering - pre-filter the raw data written to ckafka.
+        :param pulumi.Input[_builtins.str] external_id: external id for cross-account delivery.
         :param pulumi.Input[_builtins.bool] need_content: whether to deliver the metadata information of the log.
+        :param pulumi.Input[_builtins.str] role_arn: role access description name for cross-account delivery.
         """
         pulumi.set(__self__, "topic_id", topic_id)
+        if advanced_config is not None:
+            pulumi.set(__self__, "advanced_config", advanced_config)
         if ckafka is not None:
             pulumi.set(__self__, "ckafka", ckafka)
         if compression is not None:
             pulumi.set(__self__, "compression", compression)
         if content is not None:
             pulumi.set(__self__, "content", content)
+        if dsl_filter is not None:
+            pulumi.set(__self__, "dsl_filter", dsl_filter)
+        if external_id is not None:
+            pulumi.set(__self__, "external_id", external_id)
         if need_content is not None:
             pulumi.set(__self__, "need_content", need_content)
+        if role_arn is not None:
+            pulumi.set(__self__, "role_arn", role_arn)
 
     @_builtins.property
     @pulumi.getter(name="topicId")
@@ -58,6 +74,18 @@ class CkafkaConsumerArgs:
         pulumi.set(self, "topic_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="advancedConfig")
+    def advanced_config(self) -> pulumi.Input[Optional['CkafkaConsumerAdvancedConfigArgs']]:
+        """
+        advanced configuration.
+        """
+        return pulumi.get(self, "advanced_config")
+
+    @advanced_config.setter
+    def advanced_config(self, value: pulumi.Input[Optional['CkafkaConsumerAdvancedConfigArgs']]):
+        pulumi.set(self, "advanced_config", value)
+
+    @_builtins.property
     @pulumi.getter
     def ckafka(self) -> pulumi.Input[Optional['CkafkaConsumerCkafkaArgs']]:
         """
@@ -94,6 +122,30 @@ class CkafkaConsumerArgs:
         pulumi.set(self, "content", value)
 
     @_builtins.property
+    @pulumi.getter(name="dslFilter")
+    def dsl_filter(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        log pre-filtering - pre-filter the raw data written to ckafka.
+        """
+        return pulumi.get(self, "dsl_filter")
+
+    @dsl_filter.setter
+    def dsl_filter(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dsl_filter", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        external id for cross-account delivery.
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="needContent")
     def need_content(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -105,34 +157,74 @@ class CkafkaConsumerArgs:
     def need_content(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "need_content", value)
 
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        role access description name for cross-account delivery.
+        """
+        return pulumi.get(self, "role_arn")
+
+    @role_arn.setter
+    def role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role_arn", value)
+
 
 @pulumi.input_type
 class _CkafkaConsumerState:
     def __init__(__self__, *,
+                 advanced_config: pulumi.Input[Optional['CkafkaConsumerAdvancedConfigArgs']] = None,
                  ckafka: pulumi.Input[Optional['CkafkaConsumerCkafkaArgs']] = None,
                  compression: pulumi.Input[Optional[_builtins.int]] = None,
                  content: pulumi.Input[Optional['CkafkaConsumerContentArgs']] = None,
+                 dsl_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  need_content: pulumi.Input[Optional[_builtins.bool]] = None,
+                 role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  topic_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering CkafkaConsumer resources.
 
+        :param pulumi.Input['CkafkaConsumerAdvancedConfigArgs'] advanced_config: advanced configuration.
         :param pulumi.Input['CkafkaConsumerCkafkaArgs'] ckafka: ckafka info.
         :param pulumi.Input[_builtins.int] compression: compression method. 0 for NONE, 2 for SNAPPY, 3 for LZ4.
         :param pulumi.Input['CkafkaConsumerContentArgs'] content: metadata information.
+        :param pulumi.Input[_builtins.str] dsl_filter: log pre-filtering - pre-filter the raw data written to ckafka.
+        :param pulumi.Input[_builtins.str] external_id: external id for cross-account delivery.
         :param pulumi.Input[_builtins.bool] need_content: whether to deliver the metadata information of the log.
+        :param pulumi.Input[_builtins.str] role_arn: role access description name for cross-account delivery.
         :param pulumi.Input[_builtins.str] topic_id: topic id.
         """
+        if advanced_config is not None:
+            pulumi.set(__self__, "advanced_config", advanced_config)
         if ckafka is not None:
             pulumi.set(__self__, "ckafka", ckafka)
         if compression is not None:
             pulumi.set(__self__, "compression", compression)
         if content is not None:
             pulumi.set(__self__, "content", content)
+        if dsl_filter is not None:
+            pulumi.set(__self__, "dsl_filter", dsl_filter)
+        if external_id is not None:
+            pulumi.set(__self__, "external_id", external_id)
         if need_content is not None:
             pulumi.set(__self__, "need_content", need_content)
+        if role_arn is not None:
+            pulumi.set(__self__, "role_arn", role_arn)
         if topic_id is not None:
             pulumi.set(__self__, "topic_id", topic_id)
+
+    @_builtins.property
+    @pulumi.getter(name="advancedConfig")
+    def advanced_config(self) -> pulumi.Input[Optional['CkafkaConsumerAdvancedConfigArgs']]:
+        """
+        advanced configuration.
+        """
+        return pulumi.get(self, "advanced_config")
+
+    @advanced_config.setter
+    def advanced_config(self, value: pulumi.Input[Optional['CkafkaConsumerAdvancedConfigArgs']]):
+        pulumi.set(self, "advanced_config", value)
 
     @_builtins.property
     @pulumi.getter
@@ -171,6 +263,30 @@ class _CkafkaConsumerState:
         pulumi.set(self, "content", value)
 
     @_builtins.property
+    @pulumi.getter(name="dslFilter")
+    def dsl_filter(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        log pre-filtering - pre-filter the raw data written to ckafka.
+        """
+        return pulumi.get(self, "dsl_filter")
+
+    @dsl_filter.setter
+    def dsl_filter(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "dsl_filter", value)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        external id for cross-account delivery.
+        """
+        return pulumi.get(self, "external_id")
+
+    @external_id.setter
+    def external_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "external_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="needContent")
     def need_content(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -181,6 +297,18 @@ class _CkafkaConsumerState:
     @need_content.setter
     def need_content(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "need_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        role access description name for cross-account delivery.
+        """
+        return pulumi.get(self, "role_arn")
+
+    @role_arn.setter
+    def role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "role_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="topicId")
@@ -201,16 +329,22 @@ class CkafkaConsumer(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 advanced_config: pulumi.Input[Optional[Union['CkafkaConsumerAdvancedConfigArgs', 'CkafkaConsumerAdvancedConfigArgsDict']]] = None,
                  ckafka: pulumi.Input[Optional[Union['CkafkaConsumerCkafkaArgs', 'CkafkaConsumerCkafkaArgsDict']]] = None,
                  compression: pulumi.Input[Optional[_builtins.int]] = None,
                  content: pulumi.Input[Optional[Union['CkafkaConsumerContentArgs', 'CkafkaConsumerContentArgsDict']]] = None,
+                 dsl_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  need_content: pulumi.Input[Optional[_builtins.bool]] = None,
+                 role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  topic_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a resource to create a CLS ckafka consumer
 
         ## Example Usage
+
+        ### Create a Ckafka delivery task
 
         ```python
         import pulumi
@@ -243,6 +377,42 @@ class CkafkaConsumer(pulumi.CustomResource):
             })
         ```
 
+        ### Create a cross-account Ckafka delivery task
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.cls.CkafkaConsumer("example",
+            compression=2,
+            dsl_filter="log_keep(op_str_eq(v(\\"type\\"), \\"kibana_stats\\"))",
+            external_id="hello123",
+            need_content=True,
+            role_arn="qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka",
+            topic_id="0c68cdff-cb95-4deb-876a-46d805a7a1fc",
+            advanced_config={
+                "partition_fields": ["test"],
+                "partition_hash_status": True,
+            },
+            ckafka={
+                "instance_id": "ckafka-5k7vmdzo",
+                "topic_name": "tf-test",
+            },
+            content={
+                "auto_convert_number": True,
+                "enable_tag": True,
+                "json_type": 0,
+                "meta_fields": [
+                    "__FILENAME__",
+                    "__HOSTNAME__",
+                    "__SOURCE__",
+                    "__TIMESTAMP__",
+                ],
+                "tag_json_not_tiled": True,
+                "timestamp_accuracy": 2,
+            })
+        ```
+
         ## API Reference
 
         This resource interacts with the following TencentCloud APIs:
@@ -263,10 +433,14 @@ class CkafkaConsumer(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['CkafkaConsumerAdvancedConfigArgs', 'CkafkaConsumerAdvancedConfigArgsDict']] advanced_config: advanced configuration.
         :param pulumi.Input[Union['CkafkaConsumerCkafkaArgs', 'CkafkaConsumerCkafkaArgsDict']] ckafka: ckafka info.
         :param pulumi.Input[_builtins.int] compression: compression method. 0 for NONE, 2 for SNAPPY, 3 for LZ4.
         :param pulumi.Input[Union['CkafkaConsumerContentArgs', 'CkafkaConsumerContentArgsDict']] content: metadata information.
+        :param pulumi.Input[_builtins.str] dsl_filter: log pre-filtering - pre-filter the raw data written to ckafka.
+        :param pulumi.Input[_builtins.str] external_id: external id for cross-account delivery.
         :param pulumi.Input[_builtins.bool] need_content: whether to deliver the metadata information of the log.
+        :param pulumi.Input[_builtins.str] role_arn: role access description name for cross-account delivery.
         :param pulumi.Input[_builtins.str] topic_id: topic id.
         """
         ...
@@ -279,6 +453,8 @@ class CkafkaConsumer(pulumi.CustomResource):
         Provides a resource to create a CLS ckafka consumer
 
         ## Example Usage
+
+        ### Create a Ckafka delivery task
 
         ```python
         import pulumi
@@ -308,6 +484,42 @@ class CkafkaConsumer(pulumi.CustomResource):
                 "tag_json_not_tiled": True,
                 "timestamp_accuracy": 2,
                 "json_type": 1,
+            })
+        ```
+
+        ### Create a cross-account Ckafka delivery task
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.cls.CkafkaConsumer("example",
+            compression=2,
+            dsl_filter="log_keep(op_str_eq(v(\\"type\\"), \\"kibana_stats\\"))",
+            external_id="hello123",
+            need_content=True,
+            role_arn="qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka",
+            topic_id="0c68cdff-cb95-4deb-876a-46d805a7a1fc",
+            advanced_config={
+                "partition_fields": ["test"],
+                "partition_hash_status": True,
+            },
+            ckafka={
+                "instance_id": "ckafka-5k7vmdzo",
+                "topic_name": "tf-test",
+            },
+            content={
+                "auto_convert_number": True,
+                "enable_tag": True,
+                "json_type": 0,
+                "meta_fields": [
+                    "__FILENAME__",
+                    "__HOSTNAME__",
+                    "__SOURCE__",
+                    "__TIMESTAMP__",
+                ],
+                "tag_json_not_tiled": True,
+                "timestamp_accuracy": 2,
             })
         ```
 
@@ -344,10 +556,14 @@ class CkafkaConsumer(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 advanced_config: pulumi.Input[Optional[Union['CkafkaConsumerAdvancedConfigArgs', 'CkafkaConsumerAdvancedConfigArgsDict']]] = None,
                  ckafka: pulumi.Input[Optional[Union['CkafkaConsumerCkafkaArgs', 'CkafkaConsumerCkafkaArgsDict']]] = None,
                  compression: pulumi.Input[Optional[_builtins.int]] = None,
                  content: pulumi.Input[Optional[Union['CkafkaConsumerContentArgs', 'CkafkaConsumerContentArgsDict']]] = None,
+                 dsl_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 external_id: pulumi.Input[Optional[_builtins.str]] = None,
                  need_content: pulumi.Input[Optional[_builtins.bool]] = None,
+                 role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  topic_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -358,10 +574,14 @@ class CkafkaConsumer(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = CkafkaConsumerArgs.__new__(CkafkaConsumerArgs)
 
+            __props__.__dict__["advanced_config"] = advanced_config
             __props__.__dict__["ckafka"] = ckafka
             __props__.__dict__["compression"] = compression
             __props__.__dict__["content"] = content
+            __props__.__dict__["dsl_filter"] = dsl_filter
+            __props__.__dict__["external_id"] = external_id
             __props__.__dict__["need_content"] = need_content
+            __props__.__dict__["role_arn"] = role_arn
             if topic_id is None and not opts.urn:
                 raise TypeError("Missing required property 'topic_id'")
             __props__.__dict__["topic_id"] = topic_id
@@ -375,10 +595,14 @@ class CkafkaConsumer(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            advanced_config: pulumi.Input[Optional[Union['CkafkaConsumerAdvancedConfigArgs', 'CkafkaConsumerAdvancedConfigArgsDict']]] = None,
             ckafka: pulumi.Input[Optional[Union['CkafkaConsumerCkafkaArgs', 'CkafkaConsumerCkafkaArgsDict']]] = None,
             compression: pulumi.Input[Optional[_builtins.int]] = None,
             content: pulumi.Input[Optional[Union['CkafkaConsumerContentArgs', 'CkafkaConsumerContentArgsDict']]] = None,
+            dsl_filter: pulumi.Input[Optional[_builtins.str]] = None,
+            external_id: pulumi.Input[Optional[_builtins.str]] = None,
             need_content: pulumi.Input[Optional[_builtins.bool]] = None,
+            role_arn: pulumi.Input[Optional[_builtins.str]] = None,
             topic_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'CkafkaConsumer':
         """
         Get an existing CkafkaConsumer resource's state with the given name, id, and optional extra
@@ -387,22 +611,38 @@ class CkafkaConsumer(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['CkafkaConsumerAdvancedConfigArgs', 'CkafkaConsumerAdvancedConfigArgsDict']] advanced_config: advanced configuration.
         :param pulumi.Input[Union['CkafkaConsumerCkafkaArgs', 'CkafkaConsumerCkafkaArgsDict']] ckafka: ckafka info.
         :param pulumi.Input[_builtins.int] compression: compression method. 0 for NONE, 2 for SNAPPY, 3 for LZ4.
         :param pulumi.Input[Union['CkafkaConsumerContentArgs', 'CkafkaConsumerContentArgsDict']] content: metadata information.
+        :param pulumi.Input[_builtins.str] dsl_filter: log pre-filtering - pre-filter the raw data written to ckafka.
+        :param pulumi.Input[_builtins.str] external_id: external id for cross-account delivery.
         :param pulumi.Input[_builtins.bool] need_content: whether to deliver the metadata information of the log.
+        :param pulumi.Input[_builtins.str] role_arn: role access description name for cross-account delivery.
         :param pulumi.Input[_builtins.str] topic_id: topic id.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _CkafkaConsumerState.__new__(_CkafkaConsumerState)
 
+        __props__.__dict__["advanced_config"] = advanced_config
         __props__.__dict__["ckafka"] = ckafka
         __props__.__dict__["compression"] = compression
         __props__.__dict__["content"] = content
+        __props__.__dict__["dsl_filter"] = dsl_filter
+        __props__.__dict__["external_id"] = external_id
         __props__.__dict__["need_content"] = need_content
+        __props__.__dict__["role_arn"] = role_arn
         __props__.__dict__["topic_id"] = topic_id
         return CkafkaConsumer(resource_name, opts=opts, __props__=__props__)
+
+    @_builtins.property
+    @pulumi.getter(name="advancedConfig")
+    def advanced_config(self) -> pulumi.Output[Optional['outputs.CkafkaConsumerAdvancedConfig']]:
+        """
+        advanced configuration.
+        """
+        return pulumi.get(self, "advanced_config")
 
     @_builtins.property
     @pulumi.getter
@@ -429,12 +669,36 @@ class CkafkaConsumer(pulumi.CustomResource):
         return pulumi.get(self, "content")
 
     @_builtins.property
+    @pulumi.getter(name="dslFilter")
+    def dsl_filter(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        log pre-filtering - pre-filter the raw data written to ckafka.
+        """
+        return pulumi.get(self, "dsl_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        external id for cross-account delivery.
+        """
+        return pulumi.get(self, "external_id")
+
+    @_builtins.property
     @pulumi.getter(name="needContent")
     def need_content(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         whether to deliver the metadata information of the log.
         """
         return pulumi.get(self, "need_content")
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        role access description name for cross-account delivery.
+        """
+        return pulumi.get(self, "role_arn")
 
     @_builtins.property
     @pulumi.getter(name="topicId")

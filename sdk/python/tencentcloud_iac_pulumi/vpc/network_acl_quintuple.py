@@ -108,7 +108,82 @@ class NetworkAclQuintuple(pulumi.CustomResource):
                  network_acl_quintuple_set: pulumi.Input[Optional[Union['NetworkAclQuintupleNetworkAclQuintupleSetArgs', 'NetworkAclQuintupleNetworkAclQuintupleSetArgsDict']]] = None,
                  __props__=None):
         """
-        Create a NetworkAclQuintuple resource with the given unique name, props, and options.
+        Provides a resource to create a vpc network acl quintuple
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name)
+        example = tencentcloud.vpc.Acl("example",
+            vpc_id=vpc.id,
+            name="tf-example",
+            ingresses=[
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP",
+            ],
+            egresses=[
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP",
+            ])
+        network_acl_quintuple = tencentcloud.vpc.NetworkAclQuintuple("network_acl_quintuple",
+            network_acl_id=example.id,
+            network_acl_quintuple_set={
+                "ingresses": [{
+                    "protocol": "TCP",
+                    "description": "ingress desc.",
+                    "source_port": "80",
+                    "source_cidr": "192.168.0.0/24",
+                    "destination_port": "8080",
+                    "destination_cidr": "192.168.0.0/24",
+                    "action": "DROP",
+                    "network_acl_quintuple_entry_id": "acli45-q1phngkz",
+                    "priority": 1,
+                    "network_acl_direction": "INGRESS",
+                }],
+                "egresses": [{
+                    "protocol": "TCP",
+                    "description": "egress desc.",
+                    "source_port": "80",
+                    "source_cidr": "192.168.0.0/24",
+                    "destination_port": "8080",
+                    "destination_cidr": "192.168.0.0/24",
+                    "action": "DROP",
+                    "network_acl_quintuple_entry_id": "acli45-q1phngkz",
+                    "priority": 1,
+                    "network_acl_direction": "EGRESS",
+                }],
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49661)
+        * Read: [DescribeNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49659)
+        * Update: [ModifyNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49658)
+        * Delete: [DeleteNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49660)
+
+        ## Import
+
+        vpc network_acl_quintuple can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Vpc/networkAclQuintuple:NetworkAclQuintuple network_acl_quintuple network_acl_quintuple_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -122,7 +197,82 @@ class NetworkAclQuintuple(pulumi.CustomResource):
                  args: NetworkAclQuintupleArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a NetworkAclQuintuple resource with the given unique name, props, and options.
+        Provides a resource to create a vpc network acl quintuple
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name)
+        example = tencentcloud.vpc.Acl("example",
+            vpc_id=vpc.id,
+            name="tf-example",
+            ingresses=[
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP",
+            ],
+            egresses=[
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP",
+            ])
+        network_acl_quintuple = tencentcloud.vpc.NetworkAclQuintuple("network_acl_quintuple",
+            network_acl_id=example.id,
+            network_acl_quintuple_set={
+                "ingresses": [{
+                    "protocol": "TCP",
+                    "description": "ingress desc.",
+                    "source_port": "80",
+                    "source_cidr": "192.168.0.0/24",
+                    "destination_port": "8080",
+                    "destination_cidr": "192.168.0.0/24",
+                    "action": "DROP",
+                    "network_acl_quintuple_entry_id": "acli45-q1phngkz",
+                    "priority": 1,
+                    "network_acl_direction": "INGRESS",
+                }],
+                "egresses": [{
+                    "protocol": "TCP",
+                    "description": "egress desc.",
+                    "source_port": "80",
+                    "source_cidr": "192.168.0.0/24",
+                    "destination_port": "8080",
+                    "destination_cidr": "192.168.0.0/24",
+                    "action": "DROP",
+                    "network_acl_quintuple_entry_id": "acli45-q1phngkz",
+                    "priority": 1,
+                    "network_acl_direction": "EGRESS",
+                }],
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49661)
+        * Read: [DescribeNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49659)
+        * Update: [ModifyNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49658)
+        * Delete: [DeleteNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49660)
+
+        ## Import
+
+        vpc network_acl_quintuple can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Vpc/networkAclQuintuple:NetworkAclQuintuple network_acl_quintuple network_acl_quintuple_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param NetworkAclQuintupleArgs args: The arguments to use to populate this resource's properties.

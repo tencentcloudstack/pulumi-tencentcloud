@@ -12,6 +12,70 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a cvm importImage
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cvm"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cvm.NewImportImage(ctx, "import_image", &cvm.ImportImageArgs{
+//				Architecture:     pulumi.String("x86_64"),
+//				OsType:           pulumi.String("CentOS"),
+//				OsVersion:        pulumi.String("7"),
+//				ImageUrl:         pulumi.String(""),
+//				ImageName:        pulumi.String("sample"),
+//				ImageDescription: pulumi.String("sampleimage"),
+//				DryRun:           pulumi.Bool(false),
+//				Force:            pulumi.Bool(false),
+//				TagSpecifications: cvm.ImportImageTagSpecificationArray{
+//					&cvm.ImportImageTagSpecificationArgs{
+//						ResourceType: pulumi.String("image"),
+//						Tags: cvm.ImportImageTagSpecificationTagArray{
+//							&cvm.ImportImageTagSpecificationTagArgs{
+//								Key:   pulumi.String("tagKey"),
+//								Value: pulumi.String("tagValue"),
+//							},
+//						},
+//					},
+//				},
+//				LicenseType: pulumi.String("TencentCloud"),
+//				BootMode:    pulumi.String("Legacy BIOS"),
+//				Tags: map[string]string{
+//					"createdBy": "terraform",
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [ImportImage](https://www.tencentcloud.com/document/api/213/33270)
+//
+// ## Import
+//
+// cvm importImage can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Cvm/importImage:ImportImage import_image import_image_id
+// ```
 type ImportImage struct {
 	pulumi.CustomResourceState
 

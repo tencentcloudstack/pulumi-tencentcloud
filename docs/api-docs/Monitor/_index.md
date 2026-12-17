@@ -20,6 +20,7 @@ Explore the resources and functions of the tencentcloud.Monitor module.
     <li><a href="alarmpolicy/" title="AlarmPolicy">AlarmPolicy</a></li>
     <li><a href="alarmpolicysetdefault/" title="AlarmPolicySetDefault">AlarmPolicySetDefault</a></li>
     <li><a href="bindingreceiver/" title="BindingReceiver">BindingReceiver</a></li>
+    <li><a href="dispenseexternalrule/" title="DispenseExternalRule">DispenseExternalRule</a></li>
     <li><a href="externalcluster/" title="ExternalCluster">ExternalCluster</a></li>
     <li><a href="grafanadnsconfig/" title="GrafanaDnsConfig">GrafanaDnsConfig</a></li>
     <li><a href="grafanaenvconfig/" title="GrafanaEnvConfig">GrafanaEnvConfig</a></li>
@@ -67,6 +68,9 @@ Explore the resources and functions of the tencentcloud.Monitor module.
     <li><a href="getalarmpolicy/" title="GetAlarmPolicy">GetAlarmPolicy</a></li>
     <li><a href="getbindingobjects/" title="GetBindingObjects">GetBindingObjects</a></li>
     <li><a href="getdata/" title="GetData">GetData</a></li>
+    <li><a href="getdispenseregion/" title="GetDispenseRegion">GetDispenseRegion</a></li>
+    <li><a href="getextmetric/" title="GetExtMetric">GetExtMetric</a></li>
+    <li><a href="getextnamespace/" title="GetExtNamespace">GetExtNamespace</a></li>
     <li><a href="getexternalclusterregistercommand/" title="GetExternalClusterRegisterCommand">GetExternalClusterRegisterCommand</a></li>
     <li><a href="getgrafanapluginoverviews/" title="GetGrafanaPluginOverviews">GetGrafanaPluginOverviews</a></li>
     <li><a href="getgrafanaversions/" title="GetGrafanaVersions">GetGrafanaVersions</a></li>
@@ -89,6 +93,6 @@ Explore the resources and functions of the tencentcloud.Monitor module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.0</dd>
+	<dd>0.3.1</dd>
 </dl>
 

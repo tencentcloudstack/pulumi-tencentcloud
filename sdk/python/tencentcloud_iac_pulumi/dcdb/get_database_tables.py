@@ -105,7 +105,24 @@ def get_database_tables(db_name: Optional[_builtins.str] = None,
                         table: Optional[_builtins.str] = None,
                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDatabaseTablesResult:
     """
-    Use this data source to query detailed information of dcdb database_tables
+    Use this data source to query detailed information of dcdb database tables
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.dcdb.get_database_tables(instance_id="dcdbt-ow7t8lmc",
+        db_name="tf_test_db",
+        table="tf_test_table")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDatabaseTable](https://www.tencentcloud.com/document/api/1042/34439)
 
 
     :param _builtins.str db_name: Database name, obtained through the DescribeDatabases api.
@@ -134,7 +151,24 @@ def get_database_tables_output(db_name: pulumi.Input[Optional[_builtins.str]] = 
                                table: pulumi.Input[Optional[_builtins.str]] = None,
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDatabaseTablesResult]:
     """
-    Use this data source to query detailed information of dcdb database_tables
+    Use this data source to query detailed information of dcdb database tables
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.dcdb.get_database_tables(instance_id="dcdbt-ow7t8lmc",
+        db_name="tf_test_db",
+        table="tf_test_table")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDatabaseTable](https://www.tencentcloud.com/document/api/1042/34439)
 
 
     :param _builtins.str db_name: Database name, obtained through the DescribeDatabases api.

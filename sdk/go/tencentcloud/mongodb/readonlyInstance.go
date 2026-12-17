@@ -167,7 +167,9 @@ import (
 //
 // * Update:
 //   - [AssignProject](https://www.tencentcloud.com/document/api/240/34705)
+//   - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
 //   - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
+//   - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
 //   - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
 //   - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
 //   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
@@ -213,6 +215,7 @@ type ReadonlyInstance struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
 	// Indicates the main instance ID of readonly instances.
 	FatherInstanceId pulumi.StringOutput `pulumi:"fatherInstanceId"`
@@ -348,6 +351,7 @@ type readonlyInstanceState struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// Indicates the main instance ID of readonly instances.
 	FatherInstanceId *string `pulumi:"fatherInstanceId"`
@@ -427,6 +431,7 @@ type ReadonlyInstanceState struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion pulumi.StringPtrInput
 	// Indicates the main instance ID of readonly instances.
 	FatherInstanceId pulumi.StringPtrInput
@@ -508,6 +513,7 @@ type readonlyInstanceArgs struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion string `pulumi:"engineVersion"`
 	// Indicates the main instance ID of readonly instances.
 	FatherInstanceId string `pulumi:"fatherInstanceId"`
@@ -580,6 +586,7 @@ type ReadonlyInstanceArgs struct {
 	// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 	// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 	// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+	// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 	EngineVersion pulumi.StringInput
 	// Indicates the main instance ID of readonly instances.
 	FatherInstanceId pulumi.StringInput
@@ -763,6 +770,7 @@ func (o ReadonlyInstanceOutput) EncryptionKeySource() pulumi.StringPtrOutput {
 // - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
 // - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
 // - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
 func (o ReadonlyInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReadonlyInstance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }

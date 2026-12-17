@@ -12,12 +12,126 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
 {
     public static class GetTawArea
     {
+        /// <summary>
+        /// Use this data source to query detailed information of rum taw area
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Rum.GetTawArea.Invoke(new()
+        ///     {
+        ///         AreaIds = new[]
+        ///         {
+        ///             1,
+        ///         },
+        ///         AreaKeys = new[]
+        ///         {
+        ///             "ap-guangzhou",
+        ///         },
+        ///         AreaStatuses = new[]
+        ///         {
+        ///             1,
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeTawAreas](https://www.tencentcloud.com/document/api/1131/45303)
+        /// </summary>
         public static Task<GetTawAreaResult> InvokeAsync(GetTawAreaArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTawAreaResult>("tencentcloud:Rum/getTawArea:getTawArea", args ?? new GetTawAreaArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of rum taw area
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Rum.GetTawArea.Invoke(new()
+        ///     {
+        ///         AreaIds = new[]
+        ///         {
+        ///             1,
+        ///         },
+        ///         AreaKeys = new[]
+        ///         {
+        ///             "ap-guangzhou",
+        ///         },
+        ///         AreaStatuses = new[]
+        ///         {
+        ///             1,
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeTawAreas](https://www.tencentcloud.com/document/api/1131/45303)
+        /// </summary>
         public static Output<GetTawAreaResult> Invoke(GetTawAreaInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetTawAreaResult>("tencentcloud:Rum/getTawArea:getTawArea", args ?? new GetTawAreaInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of rum taw area
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Rum.GetTawArea.Invoke(new()
+        ///     {
+        ///         AreaIds = new[]
+        ///         {
+        ///             1,
+        ///         },
+        ///         AreaKeys = new[]
+        ///         {
+        ///             "ap-guangzhou",
+        ///         },
+        ///         AreaStatuses = new[]
+        ///         {
+        ///             1,
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeTawAreas](https://www.tencentcloud.com/document/api/1131/45303)
+        /// </summary>
         public static Output<GetTawAreaResult> Invoke(GetTawAreaInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetTawAreaResult>("tencentcloud:Rum/getTawArea:getTawArea", args ?? new GetTawAreaInvokeArgs(), options.WithDefaults());
     }
@@ -27,6 +141,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
     {
         [Input("areaIds")]
         private List<int>? _areaIds;
+
+        /// <summary>
+        /// Area id.
+        /// </summary>
         public List<int> AreaIds
         {
             get => _areaIds ?? (_areaIds = new List<int>());
@@ -35,6 +153,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
 
         [Input("areaKeys")]
         private List<string>? _areaKeys;
+
+        /// <summary>
+        /// Area key.
+        /// </summary>
         public List<string> AreaKeys
         {
             get => _areaKeys ?? (_areaKeys = new List<string>());
@@ -43,12 +165,19 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
 
         [Input("areaStatuses")]
         private List<int>? _areaStatuses;
+
+        /// <summary>
+        /// Area status `1`:valid; `2`:invalid.
+        /// </summary>
         public List<int> AreaStatuses
         {
             get => _areaStatuses ?? (_areaStatuses = new List<int>());
             set => _areaStatuses = value;
         }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -62,6 +191,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
     {
         [Input("areaIds")]
         private InputList<int>? _areaIds;
+
+        /// <summary>
+        /// Area id.
+        /// </summary>
         public InputList<int> AreaIds
         {
             get => _areaIds ?? (_areaIds = new InputList<int>());
@@ -70,6 +203,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
 
         [Input("areaKeys")]
         private InputList<string>? _areaKeys;
+
+        /// <summary>
+        /// Area key.
+        /// </summary>
         public InputList<string> AreaKeys
         {
             get => _areaKeys ?? (_areaKeys = new InputList<string>());
@@ -78,12 +215,19 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
 
         [Input("areaStatuses")]
         private InputList<int>? _areaStatuses;
+
+        /// <summary>
+        /// Area status `1`:valid; `2`:invalid.
+        /// </summary>
         public InputList<int> AreaStatuses
         {
             get => _areaStatuses ?? (_areaStatuses = new InputList<int>());
             set => _areaStatuses = value;
         }
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -99,6 +243,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
     {
         public readonly ImmutableArray<int> AreaIds;
         public readonly ImmutableArray<string> AreaKeys;
+        /// <summary>
+        /// Area list.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetTawAreaAreaSetResult> AreaSets;
         public readonly ImmutableArray<int> AreaStatuses;
         /// <summary>

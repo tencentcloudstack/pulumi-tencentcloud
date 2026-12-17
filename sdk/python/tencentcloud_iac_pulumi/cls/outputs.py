@@ -33,8 +33,14 @@ __all__ = [
     'AlarmNoticeNoticeRuleNoticeReceiver',
     'AlarmNoticeNoticeRuleWebCallback',
     'AlarmNoticeWebCallback',
+    'CkafkaConsumerAdvancedConfig',
     'CkafkaConsumerCkafka',
     'CkafkaConsumerContent',
+    'CloudProductLogTaskV2TopicConfig',
+    'CloudProductLogTaskV2TopicConfigCustomKmsInfo',
+    'CloudProductLogTaskV2TopicConfigExtends',
+    'CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess',
+    'CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition',
     'ConfigExcludePath',
     'ConfigExtraContainerFile',
     'ConfigExtraContainerFileWorkload',
@@ -1650,18 +1656,68 @@ class AlarmNoticeWebCallback(dict):
 
 
 @pulumi.output_type
+class CkafkaConsumerAdvancedConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "partitionFields":
+            suggest = "partition_fields"
+        elif key == "partitionHashStatus":
+            suggest = "partition_hash_status"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CkafkaConsumerAdvancedConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CkafkaConsumerAdvancedConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CkafkaConsumerAdvancedConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 partition_fields: Optional[Sequence[_builtins.str]] = None,
+                 partition_hash_status: Optional[_builtins.bool] = None):
+        """
+        :param Sequence[_builtins.str] partition_fields: list of fields used to calculate hash. Supports up to 5 fields.
+        :param _builtins.bool partition_hash_status: whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: `false`.
+        """
+        if partition_fields is not None:
+            pulumi.set(__self__, "partition_fields", partition_fields)
+        if partition_hash_status is not None:
+            pulumi.set(__self__, "partition_hash_status", partition_hash_status)
+
+    @_builtins.property
+    @pulumi.getter(name="partitionFields")
+    def partition_fields(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        list of fields used to calculate hash. Supports up to 5 fields.
+        """
+        return pulumi.get(self, "partition_fields")
+
+    @_builtins.property
+    @pulumi.getter(name="partitionHashStatus")
+    def partition_hash_status(self) -> Optional[_builtins.bool]:
+        """
+        whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: `false`.
+        """
+        return pulumi.get(self, "partition_hash_status")
+
+
+@pulumi.output_type
 class CkafkaConsumerCkafka(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
         if key == "instanceId":
             suggest = "instance_id"
+        elif key == "topicName":
+            suggest = "topic_name"
         elif key == "instanceName":
             suggest = "instance_name"
         elif key == "topicId":
             suggest = "topic_id"
-        elif key == "topicName":
-            suggest = "topic_name"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in CkafkaConsumerCkafka. Access the value via the '{suggest}' property getter instead.")
@@ -1676,25 +1732,29 @@ class CkafkaConsumerCkafka(dict):
 
     def __init__(__self__, *,
                  instance_id: _builtins.str,
-                 instance_name: _builtins.str,
-                 topic_id: _builtins.str,
                  topic_name: _builtins.str,
-                 vip: _builtins.str,
-                 vport: _builtins.str):
+                 instance_name: Optional[_builtins.str] = None,
+                 topic_id: Optional[_builtins.str] = None,
+                 vip: Optional[_builtins.str] = None,
+                 vport: Optional[_builtins.str] = None):
         """
         :param _builtins.str instance_id: instance id.
-        :param _builtins.str instance_name: instance name.
-        :param _builtins.str topic_id: topic id of ckafka.
         :param _builtins.str topic_name: topic name of ckafka.
-        :param _builtins.str vip: vip.
-        :param _builtins.str vport: vport.
+        :param _builtins.str instance_name: instance name.If the delivery task is created using a Role ARN, this field can be left empty.
+        :param _builtins.str topic_id: topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
+        :param _builtins.str vip: vip.If the delivery task is created using a Role ARN, this field can be left empty.
+        :param _builtins.str vport: vport.If the delivery task is created using a Role ARN, this field can be left empty.
         """
         pulumi.set(__self__, "instance_id", instance_id)
-        pulumi.set(__self__, "instance_name", instance_name)
-        pulumi.set(__self__, "topic_id", topic_id)
         pulumi.set(__self__, "topic_name", topic_name)
-        pulumi.set(__self__, "vip", vip)
-        pulumi.set(__self__, "vport", vport)
+        if instance_name is not None:
+            pulumi.set(__self__, "instance_name", instance_name)
+        if topic_id is not None:
+            pulumi.set(__self__, "topic_id", topic_id)
+        if vip is not None:
+            pulumi.set(__self__, "vip", vip)
+        if vport is not None:
+            pulumi.set(__self__, "vport", vport)
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
@@ -1705,22 +1765,6 @@ class CkafkaConsumerCkafka(dict):
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
-    @pulumi.getter(name="instanceName")
-    def instance_name(self) -> _builtins.str:
-        """
-        instance name.
-        """
-        return pulumi.get(self, "instance_name")
-
-    @_builtins.property
-    @pulumi.getter(name="topicId")
-    def topic_id(self) -> _builtins.str:
-        """
-        topic id of ckafka.
-        """
-        return pulumi.get(self, "topic_id")
-
-    @_builtins.property
     @pulumi.getter(name="topicName")
     def topic_name(self) -> _builtins.str:
         """
@@ -1729,18 +1773,34 @@ class CkafkaConsumerCkafka(dict):
         return pulumi.get(self, "topic_name")
 
     @_builtins.property
-    @pulumi.getter
-    def vip(self) -> _builtins.str:
+    @pulumi.getter(name="instanceName")
+    def instance_name(self) -> Optional[_builtins.str]:
         """
-        vip.
+        instance name.If the delivery task is created using a Role ARN, this field can be left empty.
+        """
+        return pulumi.get(self, "instance_name")
+
+    @_builtins.property
+    @pulumi.getter(name="topicId")
+    def topic_id(self) -> Optional[_builtins.str]:
+        """
+        topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.
+        """
+        return pulumi.get(self, "topic_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def vip(self) -> Optional[_builtins.str]:
+        """
+        vip.If the delivery task is created using a Role ARN, this field can be left empty.
         """
         return pulumi.get(self, "vip")
 
     @_builtins.property
     @pulumi.getter
-    def vport(self) -> _builtins.str:
+    def vport(self) -> Optional[_builtins.str]:
         """
-        vport.
+        vport.If the delivery task is created using a Role ARN, this field can be left empty.
         """
         return pulumi.get(self, "vport")
 
@@ -1754,6 +1814,8 @@ class CkafkaConsumerContent(dict):
             suggest = "enable_tag"
         elif key == "metaFields":
             suggest = "meta_fields"
+        elif key == "autoConvertNumber":
+            suggest = "auto_convert_number"
         elif key == "jsonType":
             suggest = "json_type"
         elif key == "tagJsonNotTiled":
@@ -1775,18 +1837,22 @@ class CkafkaConsumerContent(dict):
     def __init__(__self__, *,
                  enable_tag: _builtins.bool,
                  meta_fields: Sequence[_builtins.str],
+                 auto_convert_number: Optional[_builtins.bool] = None,
                  json_type: Optional[_builtins.int] = None,
                  tag_json_not_tiled: Optional[_builtins.bool] = None,
                  timestamp_accuracy: Optional[_builtins.int] = None):
         """
         :param _builtins.bool enable_tag: whether to deliver the TAG info.
         :param Sequence[_builtins.str] meta_fields: metadata info list.
+        :param _builtins.bool auto_convert_number: whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `false`.
         :param _builtins.int json_type: JSON format for delivery. Valid values:
         :param _builtins.bool tag_json_not_tiled: whether to tiling tag json.
         :param _builtins.int timestamp_accuracy: delivery timestamp precision,1 for second, 2 for millisecond.
         """
         pulumi.set(__self__, "enable_tag", enable_tag)
         pulumi.set(__self__, "meta_fields", meta_fields)
+        if auto_convert_number is not None:
+            pulumi.set(__self__, "auto_convert_number", auto_convert_number)
         if json_type is not None:
             pulumi.set(__self__, "json_type", json_type)
         if tag_json_not_tiled is not None:
@@ -1811,6 +1877,14 @@ class CkafkaConsumerContent(dict):
         return pulumi.get(self, "meta_fields")
 
     @_builtins.property
+    @pulumi.getter(name="autoConvertNumber")
+    def auto_convert_number(self) -> Optional[_builtins.bool]:
+        """
+        whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `false`.
+        """
+        return pulumi.get(self, "auto_convert_number")
+
+    @_builtins.property
     @pulumi.getter(name="jsonType")
     def json_type(self) -> Optional[_builtins.int]:
         """
@@ -1833,6 +1907,393 @@ class CkafkaConsumerContent(dict):
         delivery timestamp precision,1 for second, 2 for millisecond.
         """
         return pulumi.get(self, "timestamp_accuracy")
+
+
+@pulumi.output_type
+class CloudProductLogTaskV2TopicConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoSplit":
+            suggest = "auto_split"
+        elif key == "billingMode":
+            suggest = "billing_mode"
+        elif key == "customKmsInfo":
+            suggest = "custom_kms_info"
+        elif key == "hotPeriod":
+            suggest = "hot_period"
+        elif key == "isSourceFrom":
+            suggest = "is_source_from"
+        elif key == "isWebTracking":
+            suggest = "is_web_tracking"
+        elif key == "maxSplitPartitions":
+            suggest = "max_split_partitions"
+        elif key == "partitionCount":
+            suggest = "partition_count"
+        elif key == "storageType":
+            suggest = "storage_type"
+        elif key == "topicId":
+            suggest = "topic_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CloudProductLogTaskV2TopicConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CloudProductLogTaskV2TopicConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CloudProductLogTaskV2TopicConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auto_split: Optional[_builtins.bool] = None,
+                 billing_mode: Optional[_builtins.int] = None,
+                 custom_kms_info: Optional['outputs.CloudProductLogTaskV2TopicConfigCustomKmsInfo'] = None,
+                 describes: Optional[_builtins.str] = None,
+                 encryption: Optional[_builtins.int] = None,
+                 extends: Optional['outputs.CloudProductLogTaskV2TopicConfigExtends'] = None,
+                 hot_period: Optional[_builtins.int] = None,
+                 is_source_from: Optional[_builtins.bool] = None,
+                 is_web_tracking: Optional[_builtins.bool] = None,
+                 max_split_partitions: Optional[_builtins.int] = None,
+                 partition_count: Optional[_builtins.int] = None,
+                 period: Optional[_builtins.int] = None,
+                 storage_type: Optional[_builtins.str] = None,
+                 topic_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool auto_split: Whether to enable automatic split. Default value: `true`.
+        :param _builtins.int billing_mode: Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+        :param 'CloudProductLogTaskV2TopicConfigCustomKmsInfoArgs' custom_kms_info: User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+        :param _builtins.str describes: Log topic description.
+        :param _builtins.int encryption: Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+        :param 'CloudProductLogTaskV2TopicConfigExtendsArgs' extends: Topic extension information.
+        :param _builtins.int hot_period: `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hot_period` must be greater than or equal to 7 and less than `period`. Only effective when `storage_type` is `hot`. Not supported for metric topics.
+        :param _builtins.bool is_source_from: Whether to record the public network source IP and the server receiving time.
+        :param _builtins.bool is_web_tracking: Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+        :param _builtins.int max_split_partitions: Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+        :param _builtins.int partition_count: Number of log topic partitions. Default: 1, maximum: 10.
+        :param _builtins.int period: Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+        :param _builtins.str storage_type: Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+        :param _builtins.str topic_id: Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+        """
+        if auto_split is not None:
+            pulumi.set(__self__, "auto_split", auto_split)
+        if billing_mode is not None:
+            pulumi.set(__self__, "billing_mode", billing_mode)
+        if custom_kms_info is not None:
+            pulumi.set(__self__, "custom_kms_info", custom_kms_info)
+        if describes is not None:
+            pulumi.set(__self__, "describes", describes)
+        if encryption is not None:
+            pulumi.set(__self__, "encryption", encryption)
+        if extends is not None:
+            pulumi.set(__self__, "extends", extends)
+        if hot_period is not None:
+            pulumi.set(__self__, "hot_period", hot_period)
+        if is_source_from is not None:
+            pulumi.set(__self__, "is_source_from", is_source_from)
+        if is_web_tracking is not None:
+            pulumi.set(__self__, "is_web_tracking", is_web_tracking)
+        if max_split_partitions is not None:
+            pulumi.set(__self__, "max_split_partitions", max_split_partitions)
+        if partition_count is not None:
+            pulumi.set(__self__, "partition_count", partition_count)
+        if period is not None:
+            pulumi.set(__self__, "period", period)
+        if storage_type is not None:
+            pulumi.set(__self__, "storage_type", storage_type)
+        if topic_id is not None:
+            pulumi.set(__self__, "topic_id", topic_id)
+
+    @_builtins.property
+    @pulumi.getter(name="autoSplit")
+    def auto_split(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable automatic split. Default value: `true`.
+        """
+        return pulumi.get(self, "auto_split")
+
+    @_builtins.property
+    @pulumi.getter(name="billingMode")
+    def billing_mode(self) -> Optional[_builtins.int]:
+        """
+        Billing mode. Valid values: `0` (pay by usage), `1` (pay by original log volume, currently only available for a small number of customers).
+        """
+        return pulumi.get(self, "billing_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="customKmsInfo")
+    def custom_kms_info(self) -> Optional['outputs.CloudProductLogTaskV2TopicConfigCustomKmsInfo']:
+        """
+        User-defined KMS key information. If empty, the default key (alias `KMS-CLS`) is used. Only valid when `encryption` is `1`.
+        """
+        return pulumi.get(self, "custom_kms_info")
+
+    @_builtins.property
+    @pulumi.getter
+    def describes(self) -> Optional[_builtins.str]:
+        """
+        Log topic description.
+        """
+        return pulumi.get(self, "describes")
+
+    @_builtins.property
+    @pulumi.getter
+    def encryption(self) -> Optional[_builtins.int]:
+        """
+        Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: `0` (no encryption), `1` (kms-cls cloud product key encryption). Default value: `0`.
+        """
+        return pulumi.get(self, "encryption")
+
+    @_builtins.property
+    @pulumi.getter
+    def extends(self) -> Optional['outputs.CloudProductLogTaskV2TopicConfigExtends']:
+        """
+        Topic extension information.
+        """
+        return pulumi.get(self, "extends")
+
+    @_builtins.property
+    @pulumi.getter(name="hotPeriod")
+    def hot_period(self) -> Optional[_builtins.int]:
+        """
+        `0`: turn off log settling. Non-`0`: the number of days of standard storage after enabling log settling. `hot_period` must be greater than or equal to 7 and less than `period`. Only effective when `storage_type` is `hot`. Not supported for metric topics.
+        """
+        return pulumi.get(self, "hot_period")
+
+    @_builtins.property
+    @pulumi.getter(name="isSourceFrom")
+    def is_source_from(self) -> Optional[_builtins.bool]:
+        """
+        Whether to record the public network source IP and the server receiving time.
+        """
+        return pulumi.get(self, "is_source_from")
+
+    @_builtins.property
+    @pulumi.getter(name="isWebTracking")
+    def is_web_tracking(self) -> Optional[_builtins.bool]:
+        """
+        Free authentication switch. `false`: closed; `true`: enabled. Default value: `false`. When enabled, anonymous access to the log topic will be supported for specified operations.
+        """
+        return pulumi.get(self, "is_web_tracking")
+
+    @_builtins.property
+    @pulumi.getter(name="maxSplitPartitions")
+    def max_split_partitions(self) -> Optional[_builtins.int]:
+        """
+        Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: `50`.
+        """
+        return pulumi.get(self, "max_split_partitions")
+
+    @_builtins.property
+    @pulumi.getter(name="partitionCount")
+    def partition_count(self) -> Optional[_builtins.int]:
+        """
+        Number of log topic partitions. Default: 1, maximum: 10.
+        """
+        return pulumi.get(self, "partition_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def period(self) -> Optional[_builtins.int]:
+        """
+        Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value `3640` means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value `3640` means permanent retention. Metric topic: 1 to 3600 days, value `3640` means permanent retention.
+        """
+        return pulumi.get(self, "period")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> Optional[_builtins.str]:
+        """
+        Log topic storage type. Valid values: `hot` (standard storage), `cold` (infrequent storage). Default value: `hot`. Not supported for metric topics.
+        """
+        return pulumi.get(self, "storage_type")
+
+    @_builtins.property
+    @pulumi.getter(name="topicId")
+    def topic_id(self) -> Optional[_builtins.str]:
+        """
+        Custom topic ID, format: `custom-part-appid`. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and `-`, must not start or end with `-`, and is 3 to 40 characters long. The user APPID should be appended at the end with `-`, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.
+        """
+        return pulumi.get(self, "topic_id")
+
+
+@pulumi.output_type
+class CloudProductLogTaskV2TopicConfigCustomKmsInfo(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "kmsKeyId":
+            suggest = "kms_key_id"
+        elif key == "kmsRegion":
+            suggest = "kms_region"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CloudProductLogTaskV2TopicConfigCustomKmsInfo. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CloudProductLogTaskV2TopicConfigCustomKmsInfo.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CloudProductLogTaskV2TopicConfigCustomKmsInfo.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 kms_key_id: Optional[_builtins.str] = None,
+                 kms_region: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str kms_key_id: KMS key ID.
+        :param _builtins.str kms_region: KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+        """
+        if kms_key_id is not None:
+            pulumi.set(__self__, "kms_key_id", kms_key_id)
+        if kms_region is not None:
+            pulumi.set(__self__, "kms_region", kms_region)
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> Optional[_builtins.str]:
+        """
+        KMS key ID.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="kmsRegion")
+    def kms_region(self) -> Optional[_builtins.str]:
+        """
+        KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: `ap-guangzhou`.
+        """
+        return pulumi.get(self, "kms_region")
+
+
+@pulumi.output_type
+class CloudProductLogTaskV2TopicConfigExtends(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "anonymousAccess":
+            suggest = "anonymous_access"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CloudProductLogTaskV2TopicConfigExtends. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CloudProductLogTaskV2TopicConfigExtends.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CloudProductLogTaskV2TopicConfigExtends.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 anonymous_access: Optional['outputs.CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess'] = None):
+        """
+        :param 'CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessArgs' anonymous_access: Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+        """
+        if anonymous_access is not None:
+            pulumi.set(__self__, "anonymous_access", anonymous_access)
+
+    @_builtins.property
+    @pulumi.getter(name="anonymousAccess")
+    def anonymous_access(self) -> Optional['outputs.CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess']:
+        """
+        Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.
+        """
+        return pulumi.get(self, "anonymous_access")
+
+
+@pulumi.output_type
+class CloudProductLogTaskV2TopicConfigExtendsAnonymousAccess(dict):
+    def __init__(__self__, *,
+                 conditions: Optional[Sequence['outputs.CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition']] = None,
+                 operations: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence['CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessConditionArgs'] conditions: Condition list.
+        :param Sequence[_builtins.str] operations: Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+        """
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if operations is not None:
+            pulumi.set(__self__, "operations", operations)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> Optional[Sequence['outputs.CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition']]:
+        """
+        Condition list.
+        """
+        return pulumi.get(self, "conditions")
+
+    @_builtins.property
+    @pulumi.getter
+    def operations(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).
+        """
+        return pulumi.get(self, "operations")
+
+
+@pulumi.output_type
+class CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "conditionValue":
+            suggest = "condition_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CloudProductLogTaskV2TopicConfigExtendsAnonymousAccessCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 attributes: Optional[_builtins.str] = None,
+                 condition_value: Optional[_builtins.str] = None,
+                 rule: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str attributes: Condition attribute, currently only VpcID is supported.
+        :param _builtins.str condition_value: The value of the corresponding conditional attribute.
+        :param _builtins.int rule: Conditional rule, `1`: equal, `2`: not equal.
+        """
+        if attributes is not None:
+            pulumi.set(__self__, "attributes", attributes)
+        if condition_value is not None:
+            pulumi.set(__self__, "condition_value", condition_value)
+        if rule is not None:
+            pulumi.set(__self__, "rule", rule)
+
+    @_builtins.property
+    @pulumi.getter
+    def attributes(self) -> Optional[_builtins.str]:
+        """
+        Condition attribute, currently only VpcID is supported.
+        """
+        return pulumi.get(self, "attributes")
+
+    @_builtins.property
+    @pulumi.getter(name="conditionValue")
+    def condition_value(self) -> Optional[_builtins.str]:
+        """
+        The value of the corresponding conditional attribute.
+        """
+        return pulumi.get(self, "condition_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def rule(self) -> Optional[_builtins.int]:
+        """
+        Conditional rule, `1`: equal, `2`: not equal.
+        """
+        return pulumi.get(self, "rule")
 
 
 @pulumi.output_type

@@ -51,6 +51,7 @@ __all__ = [
     'DomainMaxAgeMaxAgeRule',
     'DomainOrigin',
     'DomainOriginCombine',
+    'DomainOriginPathBasedOrigin',
     'DomainOriginPathRule',
     'DomainOriginPullOptimization',
     'DomainOriginPullTimeout',
@@ -2749,6 +2750,8 @@ class DomainOrigin(dict):
             suggest = "origin_company"
         elif key == "originPullProtocol":
             suggest = "origin_pull_protocol"
+        elif key == "pathBasedOrigins":
+            suggest = "path_based_origins"
         elif key == "pathRules":
             suggest = "path_rules"
         elif key == "serverName":
@@ -2774,6 +2777,7 @@ class DomainOrigin(dict):
                  cos_private_access: Optional[_builtins.str] = None,
                  origin_company: Optional[_builtins.str] = None,
                  origin_pull_protocol: Optional[_builtins.str] = None,
+                 path_based_origins: Optional[Sequence['outputs.DomainOriginPathBasedOrigin']] = None,
                  path_rules: Optional[Sequence['outputs.DomainOriginPathRule']] = None,
                  server_name: Optional[_builtins.str] = None):
         """
@@ -2785,6 +2789,7 @@ class DomainOrigin(dict):
         :param _builtins.str cos_private_access: When OriginType is COS, you can specify if access to private buckets is allowed. Valid values are `on` and `off`. and default value is `off`.
         :param _builtins.str origin_company: Object storage back to the source vendor. Required when the source station type is a third-party storage source station (third_party). Optional values include the following: `aws_s3`: AWS S3; `ali_oss`: Alibaba Cloud OSS; `hw_obs`: Huawei OBS; `qiniu_kodo`: Qiniu Cloud kodo; `others`: other vendors' object storage, only supports object storage compatible with AWS signature algorithm, such as Tencent Cloud Financial Zone COS. Example value: `hw_obs`.
         :param _builtins.str origin_pull_protocol: Origin-pull protocol configuration. `http`: forced HTTP origin-pull, `follow`: protocol follow origin-pull, `https`: forced HTTPS origin-pull. This only supports origin server port 443 for origin-pull.
+        :param Sequence['DomainOriginPathBasedOriginArgs'] path_based_origins: Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
         :param Sequence['DomainOriginPathRuleArgs'] path_rules: Origin path rewrite rules. Each element configures a path-based origin routing rule.
         :param _builtins.str server_name: Host header used when accessing the origin server on path match. If left empty, the default ServerName is used.
         """
@@ -2802,6 +2807,8 @@ class DomainOrigin(dict):
             pulumi.set(__self__, "origin_company", origin_company)
         if origin_pull_protocol is not None:
             pulumi.set(__self__, "origin_pull_protocol", origin_pull_protocol)
+        if path_based_origins is not None:
+            pulumi.set(__self__, "path_based_origins", path_based_origins)
         if path_rules is not None:
             pulumi.set(__self__, "path_rules", path_rules)
         if server_name is not None:
@@ -2872,6 +2879,14 @@ class DomainOrigin(dict):
         return pulumi.get(self, "origin_pull_protocol")
 
     @_builtins.property
+    @pulumi.getter(name="pathBasedOrigins")
+    def path_based_origins(self) -> Optional[Sequence['outputs.DomainOriginPathBasedOrigin']]:
+        """
+        Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.
+        """
+        return pulumi.get(self, "path_based_origins")
+
+    @_builtins.property
     @pulumi.getter(name="pathRules")
     def path_rules(self) -> Optional[Sequence['outputs.DomainOriginPathRule']]:
         """
@@ -2904,6 +2919,68 @@ class DomainOriginCombine(dict):
         Configuration switch, valid values are `on` and `off`.
         """
         return pulumi.get(self, "switch")
+
+
+@pulumi.output_type
+class DomainOriginPathBasedOrigin(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "rulePaths":
+            suggest = "rule_paths"
+        elif key == "ruleType":
+            suggest = "rule_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DomainOriginPathBasedOrigin. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DomainOriginPathBasedOrigin.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DomainOriginPathBasedOrigin.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 origins: Optional[Sequence[_builtins.str]] = None,
+                 rule_paths: Optional[Sequence[_builtins.str]] = None,
+                 rule_type: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] origins: Origin server list, supports domain names or IPv4 addresses.
+        :param Sequence[_builtins.str] rule_paths: Matching content under the corresponding type of `rule_type`: `file`: fill in the suffix name, such as jpg, txt, `directory`: fill in the path, such as /xxx/test/, `path`: fill in the absolute path, such as /xxx/test.html, `index`: fill /.
+        :param _builtins.str rule_type: Rule type. The following types are supported: `file`: the specified file suffix takes effect, `directory`: the specified path takes effect, `path`: specify the absolute path to take effect, `index`: home page.
+        """
+        if origins is not None:
+            pulumi.set(__self__, "origins", origins)
+        if rule_paths is not None:
+            pulumi.set(__self__, "rule_paths", rule_paths)
+        if rule_type is not None:
+            pulumi.set(__self__, "rule_type", rule_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def origins(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Origin server list, supports domain names or IPv4 addresses.
+        """
+        return pulumi.get(self, "origins")
+
+    @_builtins.property
+    @pulumi.getter(name="rulePaths")
+    def rule_paths(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Matching content under the corresponding type of `rule_type`: `file`: fill in the suffix name, such as jpg, txt, `directory`: fill in the path, such as /xxx/test/, `path`: fill in the absolute path, such as /xxx/test.html, `index`: fill /.
+        """
+        return pulumi.get(self, "rule_paths")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleType")
+    def rule_type(self) -> Optional[_builtins.str]:
+        """
+        Rule type. The following types are supported: `file`: the specified file suffix takes effect, `directory`: the specified path takes effect, `path`: specify the absolute path to take effect, `index`: home page.
+        """
+        return pulumi.get(self, "rule_type")
 
 
 @pulumi.output_type

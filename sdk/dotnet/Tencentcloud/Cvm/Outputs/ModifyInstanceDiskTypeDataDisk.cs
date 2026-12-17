@@ -56,7 +56,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cvm.Outputs
         /// </summary>
         public readonly bool? Encrypt;
         /// <summary>
-        /// ID of the custom CMK in the format of UUID or “kms-abcd1234”. This parameter is used to encrypt cloud disks.
+        /// ID of the custom CMK in the format of UUID or `kms-abcd1234`. This parameter is used to encrypt cloud disks.
         /// </summary>
         public readonly string? KmsKeyId;
         /// <summary>

@@ -15,6 +15,8 @@ else:
     from typing_extensions import NotRequired, TypedDict
 
 __all__ = [
+    'GetCheckViewRisksFilterArgs',
+    'GetCheckViewRisksFilterArgsDict',
     'RiskCenterAssetArgs',
     'RiskCenterAssetArgsDict',
     'RiskCenterTaskAdvanceCfgArgs',
@@ -490,5 +492,72 @@ class RiskCenterTaskAdvanceCfgWeakPwdRiskArgs:
     @enable.setter
     def enable(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "enable", value)
+
+
+class GetCheckViewRisksFilterArgsDict(TypedDict):
+    name: _builtins.str
+    """
+    Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+    """
+    values: Sequence[_builtins.str]
+    """
+    List of filter values.
+    """
+    exact_match: NotRequired[_builtins.str]
+    """
+    Whether to match exactly: 1 means exact match; fuzzy match by default.
+    """
+
+@pulumi.input_type
+class GetCheckViewRisksFilterArgs:
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 exact_match: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+        :param Sequence[_builtins.str] values: List of filter values.
+        :param _builtins.str exact_match: Whether to match exactly: 1 means exact match; fuzzy match by default.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if exact_match is not None:
+            pulumi.set(__self__, "exact_match", exact_match)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: _builtins.str):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        List of filter values.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: Sequence[_builtins.str]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exactMatch")
+    def exact_match(self) -> Optional[_builtins.str]:
+        """
+        Whether to match exactly: 1 means exact match; fuzzy match by default.
+        """
+        return pulumi.get(self, "exact_match")
+
+    @exact_match.setter
+    def exact_match(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "exact_match", value)
 
 

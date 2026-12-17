@@ -7,14 +7,70 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Provides a resource to create a dcdb accountPrivileges
+ * Provides a resource to create a dcdb account privileges
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.dcdb.AccountPrivileges("example", {
+ *     instanceId: "tdsqlshard-xxxxxxxx",
+ *     account: {
+ *         user: "tf_test",
+ *         host: "127.0.0.1",
+ *     },
+ *     globalPrivileges: [
+ *         "SHOW DATABASES",
+ *         "SHOW VIEW",
+ *     ],
+ *     databasePrivileges: {
+ *         privileges: [
+ *             "SELECT",
+ *             "INSERT",
+ *             "UPDATE",
+ *             "DELETE",
+ *             "CREATE",
+ *         ],
+ *         database: "tf_test_db",
+ *     },
+ *     tablePrivileges: {
+ *         database: "tf_test_db",
+ *         table: "tf_test_table",
+ *         privileges: [
+ *             "SELECT",
+ *             "INSERT",
+ *             "UPDATE",
+ *             "DELETE",
+ *             "CREATE",
+ *         ],
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+ *   - [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/1042/52376)
+ * * Read:
+ *   - [DescribeAccountPrivileges](https://www.tencentcloud.com/document/api/1042/34447)
+ *   - [DescribeDatabaseObjects](https://www.tencentcloud.com/document/api/1042/34440)
+ *   - [DescribeDatabaseTable](https://www.tencentcloud.com/document/api/1042/34439)
+ *   - [DescribeDatabases](https://www.tencentcloud.com/document/api/1042/34438)
+ * * Update:
+ *   - [DescribeFlow](https://www.tencentcloud.com/document/api/1042/40887)
+ *   - [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/1042/52376)
  *
  * ## Import
  *
  * dcdb accountPrivileges can be imported using the id, e.g.
  *
  * ```sh
- * $ pulumi import tencentcloud:Dcdb/accountPrivileges:AccountPrivileges account_privileges instanceId#userName#host#dbName#tabName#viewName#colName
+ * $ pulumi import tencentcloud:Dcdb/accountPrivileges:AccountPrivileges example instanceId#userName#host#dbName#tabName#viewName#colName
  * ```
  */
 export class AccountPrivileges extends pulumi.CustomResource {

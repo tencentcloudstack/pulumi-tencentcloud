@@ -13,6 +13,62 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
     /// <summary>
     /// Provides a resource to create a vpc Ipv6SubnetCidrBlock
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "subnet-example",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Vpc.Ipv6CidrBlock("example", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///     });
+    /// 
+    ///     var exampleIpv6SubnetCidrBlock = new Tencentcloud.Vpc.Ipv6SubnetCidrBlock("example", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         Ipv6SubnetCidrBlocks = new Tencentcloud.Vpc.Inputs.Ipv6SubnetCidrBlockIpv6SubnetCidrBlocksArgs
+    ///         {
+    ///             SubnetId = subnet.Id,
+    ///             Ipv6CidrBlock = "xxxxxxxxx",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [AssignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34800)
+    /// * Read: [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+    /// * Delete: [UnassignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34798)
+    /// 
     /// ## Import
     /// 
     /// vpc Ipv6SubnetCidrBlock can be imported using the id, e.g.

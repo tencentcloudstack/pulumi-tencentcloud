@@ -11,6 +11,13 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of css deliverLogDownList
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeDeliverLogDownList](https://www.tencentcloud.com/search/?wd=DescribeDeliverLogDownList&type=document&lang=en)
 func GetDeliverLogDownList(ctx *pulumi.Context, args *GetDeliverLogDownListArgs, opts ...pulumi.InvokeOption) (*GetDeliverLogDownListResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetDeliverLogDownListResult
@@ -23,13 +30,15 @@ func GetDeliverLogDownList(ctx *pulumi.Context, args *GetDeliverLogDownListArgs,
 
 // A collection of arguments for invoking getDeliverLogDownList.
 type GetDeliverLogDownListArgs struct {
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getDeliverLogDownList.
 type GetDeliverLogDownListResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id               string                             `pulumi:"id"`
+	Id string `pulumi:"id"`
+	// List of log information.
 	LogInfoLists     []GetDeliverLogDownListLogInfoList `pulumi:"logInfoLists"`
 	ResultOutputFile *string                            `pulumi:"resultOutputFile"`
 }
@@ -41,6 +50,7 @@ func GetDeliverLogDownListOutput(ctx *pulumi.Context, args GetDeliverLogDownList
 
 // A collection of arguments for invoking getDeliverLogDownList.
 type GetDeliverLogDownListOutputArgs struct {
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
@@ -68,6 +78,7 @@ func (o GetDeliverLogDownListResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliverLogDownListResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// List of log information.
 func (o GetDeliverLogDownListResultOutput) LogInfoLists() GetDeliverLogDownListLogInfoListArrayOutput {
 	return o.ApplyT(func(v GetDeliverLogDownListResult) []GetDeliverLogDownListLogInfoList { return v.LogInfoLists }).(GetDeliverLogDownListLogInfoListArrayOutput)
 }

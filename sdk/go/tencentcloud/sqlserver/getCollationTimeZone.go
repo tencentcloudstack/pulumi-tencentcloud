@@ -11,6 +11,39 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of sqlserver datasourceCollationTimeZone
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := sqlserver.GetCollationTimeZone(ctx, &sqlserver.GetCollationTimeZoneArgs{
+//				MachineType: pulumi.StringRef("CLOUD_PREMIUM"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeCollationTimeZone](https://www.tencentcloud.com/document/api/238/72700)
 func GetCollationTimeZone(ctx *pulumi.Context, args *GetCollationTimeZoneArgs, opts ...pulumi.InvokeOption) (*GetCollationTimeZoneResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetCollationTimeZoneResult
@@ -23,20 +56,25 @@ func GetCollationTimeZone(ctx *pulumi.Context, args *GetCollationTimeZoneArgs, o
 
 // A collection of arguments for invoking getCollationTimeZone.
 type GetCollationTimeZoneArgs struct {
-	DbVersion        *string `pulumi:"dbVersion"`
-	MachineType      *string `pulumi:"machineType"`
+	// Purchase instance version number.
+	DbVersion *string `pulumi:"dbVersion"`
+	// The host type of the purchased instance, PM-physical machine, CLOUD_PREMIUM-cloud server high-performance cloud disk, CLOUD_SSD-cloud server SSD cloud disk, CLOUD_HSSD-cloud server enhanced SSD cloud disk, CLOUD_TSSD-cloud server ultra-fast SSD cloud disk, CLOUD_BSSD-cloud server general SSD cloud disk, CLOUD_BASIC-cloud server cloud hard disk, the default value is PM.
+	MachineType *string `pulumi:"machineType"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getCollationTimeZone.
 type GetCollationTimeZoneResult struct {
+	// List of system character set collations.
 	Collations []string `pulumi:"collations"`
 	DbVersion  *string  `pulumi:"dbVersion"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string   `pulumi:"id"`
-	MachineType      *string  `pulumi:"machineType"`
-	ResultOutputFile *string  `pulumi:"resultOutputFile"`
-	TimeZones        []string `pulumi:"timeZones"`
+	Id               string  `pulumi:"id"`
+	MachineType      *string `pulumi:"machineType"`
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
+	// System time zone list.
+	TimeZones []string `pulumi:"timeZones"`
 }
 
 func GetCollationTimeZoneOutput(ctx *pulumi.Context, args GetCollationTimeZoneOutputArgs, opts ...pulumi.InvokeOption) GetCollationTimeZoneResultOutput {
@@ -46,8 +84,11 @@ func GetCollationTimeZoneOutput(ctx *pulumi.Context, args GetCollationTimeZoneOu
 
 // A collection of arguments for invoking getCollationTimeZone.
 type GetCollationTimeZoneOutputArgs struct {
-	DbVersion        pulumi.StringPtrInput `pulumi:"dbVersion"`
-	MachineType      pulumi.StringPtrInput `pulumi:"machineType"`
+	// Purchase instance version number.
+	DbVersion pulumi.StringPtrInput `pulumi:"dbVersion"`
+	// The host type of the purchased instance, PM-physical machine, CLOUD_PREMIUM-cloud server high-performance cloud disk, CLOUD_SSD-cloud server SSD cloud disk, CLOUD_HSSD-cloud server enhanced SSD cloud disk, CLOUD_TSSD-cloud server ultra-fast SSD cloud disk, CLOUD_BSSD-cloud server general SSD cloud disk, CLOUD_BASIC-cloud server cloud hard disk, the default value is PM.
+	MachineType pulumi.StringPtrInput `pulumi:"machineType"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
@@ -70,6 +111,7 @@ func (o GetCollationTimeZoneResultOutput) ToGetCollationTimeZoneResultOutputWith
 	return o
 }
 
+// List of system character set collations.
 func (o GetCollationTimeZoneResultOutput) Collations() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCollationTimeZoneResult) []string { return v.Collations }).(pulumi.StringArrayOutput)
 }
@@ -91,6 +133,7 @@ func (o GetCollationTimeZoneResultOutput) ResultOutputFile() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetCollationTimeZoneResult) *string { return v.ResultOutputFile }).(pulumi.StringPtrOutput)
 }
 
+// System time zone list.
 func (o GetCollationTimeZoneResultOutput) TimeZones() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCollationTimeZoneResult) []string { return v.TimeZones }).(pulumi.StringArrayOutput)
 }

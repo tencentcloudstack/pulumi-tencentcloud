@@ -204,7 +204,53 @@ class L4RuleV2(pulumi.CustomResource):
                  vpn: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a L4RuleV2 resource with the given unique name, props, and options.
+        Use this resource to create dayu layer 4 rule
+
+        > **NOTE:** This resource only support resource Anti-DDoS of type `bgpip` and `net`
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        test_rule = tencentcloud.dayu.L4Rule("test_rule",
+            resource_type="bgpip",
+            resource_id="bgpip-00000294",
+            name="rule_test",
+            protocol="TCP",
+            s_port=80,
+            d_port=60,
+            source_type=2,
+            health_check_switch=True,
+            health_check_timeout=30,
+            health_check_interval=35,
+            health_check_health_num=5,
+            health_check_unhealth_num=10,
+            session_switch=False,
+            session_time=300,
+            source_lists=[
+                {
+                    "source": "1.1.1.1",
+                    "weight": 100,
+                },
+                {
+                    "source": "2.2.2.2",
+                    "weight": 50,
+                },
+            ])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateNewL4Rules](https://www.tencentcloud.com/search/?wd=CreateNewL4Rules&type=document&lang=en)
+        * Read: [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&type=document&lang=en)
+        * Delete:
+          - [DeleteNewL4Rules](https://www.tencentcloud.com/search/?wd=DeleteNewL4Rules&type=document&lang=en)
+          - [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&type=document&lang=en)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -221,7 +267,53 @@ class L4RuleV2(pulumi.CustomResource):
                  args: L4RuleV2Args,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a L4RuleV2 resource with the given unique name, props, and options.
+        Use this resource to create dayu layer 4 rule
+
+        > **NOTE:** This resource only support resource Anti-DDoS of type `bgpip` and `net`
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        test_rule = tencentcloud.dayu.L4Rule("test_rule",
+            resource_type="bgpip",
+            resource_id="bgpip-00000294",
+            name="rule_test",
+            protocol="TCP",
+            s_port=80,
+            d_port=60,
+            source_type=2,
+            health_check_switch=True,
+            health_check_timeout=30,
+            health_check_interval=35,
+            health_check_health_num=5,
+            health_check_unhealth_num=10,
+            session_switch=False,
+            session_time=300,
+            source_lists=[
+                {
+                    "source": "1.1.1.1",
+                    "weight": 100,
+                },
+                {
+                    "source": "2.2.2.2",
+                    "weight": 50,
+                },
+            ])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateNewL4Rules](https://www.tencentcloud.com/search/?wd=CreateNewL4Rules&type=document&lang=en)
+        * Read: [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&type=document&lang=en)
+        * Delete:
+          - [DeleteNewL4Rules](https://www.tencentcloud.com/search/?wd=DeleteNewL4Rules&type=document&lang=en)
+          - [DescribeNewL4Rules](https://www.tencentcloud.com/search/?wd=DescribeNewL4Rules&type=document&lang=en)
+
 
         :param str resource_name: The name of the resource.
         :param L4RuleV2Args args: The arguments to use to populate this resource's properties.

@@ -109,7 +109,47 @@ class CodePermissions(pulumi.CustomResource):
                  project_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a CodePermissions resource with the given unique name, props, and options.
+        Provides a resource to create a WeData code permissions
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.wedata.CodePermissions("example",
+            project_id="3108707295180644352",
+            authorize_permission_objects=[{
+                "resource": {
+                    "resource_type": "",
+                    "resource_id": "",
+                    "resource_id_for_path": "",
+                    "resource_cfs_path": "",
+                },
+                "authorize_subjects": [{
+                    "subject_type": "",
+                    "subject_values": [],
+                    "privileges": [],
+                }],
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateCodePermissions](https://www.tencentcloud.com/document/api/1174/77907)
+        * Read: [ListCodePermissions](https://www.tencentcloud.com/document/api/1174/77902)
+        * Delete: [DeleteCodePermissions](https://www.tencentcloud.com/document/api/1174/77906)
+
+        ## Import
+
+        WeData code permissions can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Wedata/codePermissions:CodePermissions example wedata_code_permissions_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -123,7 +163,47 @@ class CodePermissions(pulumi.CustomResource):
                  args: CodePermissionsArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a CodePermissions resource with the given unique name, props, and options.
+        Provides a resource to create a WeData code permissions
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.wedata.CodePermissions("example",
+            project_id="3108707295180644352",
+            authorize_permission_objects=[{
+                "resource": {
+                    "resource_type": "",
+                    "resource_id": "",
+                    "resource_id_for_path": "",
+                    "resource_cfs_path": "",
+                },
+                "authorize_subjects": [{
+                    "subject_type": "",
+                    "subject_values": [],
+                    "privileges": [],
+                }],
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateCodePermissions](https://www.tencentcloud.com/document/api/1174/77907)
+        * Read: [ListCodePermissions](https://www.tencentcloud.com/document/api/1174/77902)
+        * Delete: [DeleteCodePermissions](https://www.tencentcloud.com/document/api/1174/77906)
+
+        ## Import
+
+        WeData code permissions can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Wedata/codePermissions:CodePermissions example wedata_code_permissions_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param CodePermissionsArgs args: The arguments to use to populate this resource's properties.

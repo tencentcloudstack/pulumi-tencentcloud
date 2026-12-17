@@ -10,6 +10,50 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
 {
+    /// <summary>
+    /// Provides a resource to create a mongodb InstanceBackupDownloadTask
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var instanceBackupDownloadTask = new Tencentcloud.Mongodb.InstanceBackupDownloadTask("instance_backup_download_task", new()
+    ///     {
+    ///         InstanceId = "cmgo-b43i3wkj",
+    ///         BackupName = "cmgo-b43i3wkj_2023-05-09 14:54",
+    ///         BackupSets = new[]
+    ///         {
+    ///             new Tencentcloud.Mongodb.Inputs.InstanceBackupDownloadTaskBackupSetArgs
+    ///             {
+    ///                 ReplicaSetId = "cmgo-b43i3wkj_0",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40343)
+    /// * Read: [DescribeBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40342)
+    /// 
+    /// ## Import
+    /// 
+    /// mongodb InstanceBackupDownloadTask can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Mongodb/instanceBackupDownloadTask:InstanceBackupDownloadTask instance_backup_download_task instanceId#backupName
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Mongodb/instanceBackupDownloadTask:InstanceBackupDownloadTask")]
     public partial class InstanceBackupDownloadTask : global::Pulumi.CustomResource
     {

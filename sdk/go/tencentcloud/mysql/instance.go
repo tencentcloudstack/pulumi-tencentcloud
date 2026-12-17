@@ -152,6 +152,56 @@ import (
 //
 // ```
 //
+// ### Create a three node instance
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/mysql"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := mysql.NewInstance(ctx, "example", &mysql.InstanceArgs{
+//				InternetService:  pulumi.Int(1),
+//				EngineVersion:    pulumi.String("5.7"),
+//				ChargeType:       pulumi.String("POSTPAID"),
+//				RootPassword:     pulumi.String("PassWord123"),
+//				SlaveDeployMode:  pulumi.Int(1),
+//				AvailabilityZone: pulumi.Any(zones.Zones[0].Name),
+//				FirstSlaveZone:   pulumi.Any(zones.Zones[1].Name),
+//				SecondSlaveZone:  pulumi.Any(zones.Zones[1].Name),
+//				SlaveSyncMode:    pulumi.Int(1),
+//				InstanceName:     pulumi.String("tf-example-mysql"),
+//				MemSize:          pulumi.Int(4000),
+//				VolumeSize:       pulumi.Int(200),
+//				VpcId:            pulumi.Any(vpc.Id),
+//				SubnetId:         pulumi.Any(subnet.Id),
+//				IntranetPort:     pulumi.Int(3306),
+//				SecurityGroups: pulumi.StringArray{
+//					securityGroup.Id,
+//				},
+//				Tags: pulumi.StringMap{
+//					"name": pulumi.String("test"),
+//				},
+//				Parameters: pulumi.StringMap{
+//					"character_set_server": pulumi.String("utf8"),
+//					"max_connections":      pulumi.String("1000"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ### Create instance by custom clusterTopology
 //
 // ```go

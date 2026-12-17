@@ -113,6 +113,28 @@ def get_tablegroups(cluster_id: Optional[_builtins.str] = None,
     """
     Use this data source to query table groups of the TcaplusDB cluster.
 
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    by_cluster = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624")
+    id = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624",
+        tablegroup_id="19162256624:1")
+    name = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624",
+        tablegroup_name="test")
+    all = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624",
+        tablegroup_id="19162256624:1",
+        tablegroup_name="test")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeTableGroups](https://www.tencentcloud.com/document/api/1016/35025)
+
 
     :param _builtins.str cluster_id: Id of the TcaplusDB cluster to be query.
     :param _builtins.str result_output_file: File for saving results.
@@ -141,6 +163,28 @@ def get_tablegroups_output(cluster_id: pulumi.Input[Optional[_builtins.str]] = N
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTablegroupsResult]:
     """
     Use this data source to query table groups of the TcaplusDB cluster.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    by_cluster = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624")
+    id = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624",
+        tablegroup_id="19162256624:1")
+    name = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624",
+        tablegroup_name="test")
+    all = tencentcloud.tcaplus.get_tablegroups(cluster_id="19162256624",
+        tablegroup_id="19162256624:1",
+        tablegroup_name="test")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeTableGroups](https://www.tencentcloud.com/document/api/1016/35025)
 
 
     :param _builtins.str cluster_id: Id of the TcaplusDB cluster to be query.

@@ -14,6 +14,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cls.Inputs
     public sealed class CkafkaConsumerContentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// whether to automatically convert numeric strings (such as `123`) in the first-level values of the JSON structure to numeric types (int / float). Default value: `False`.
+        /// </summary>
+        [Input("autoConvertNumber")]
+        public Input<bool>? AutoConvertNumber { get; set; }
+
+        /// <summary>
         /// whether to deliver the TAG info.
         /// </summary>
         [Input("enableTag", required: true)]

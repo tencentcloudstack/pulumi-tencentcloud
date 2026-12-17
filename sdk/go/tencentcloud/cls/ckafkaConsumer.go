@@ -16,6 +16,8 @@ import (
 //
 // ## Example Usage
 //
+// ### Create a Ckafka delivery task
+//
 // ```go
 // package main
 //
@@ -63,6 +65,60 @@ import (
 //
 // ```
 //
+// ### Create a cross-account Ckafka delivery task
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cls"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cls.NewCkafkaConsumer(ctx, "example", &cls.CkafkaConsumerArgs{
+//				Compression: pulumi.Int(2),
+//				DslFilter:   pulumi.String("log_keep(op_str_eq(v(\"type\"), \"kibana_stats\"))"),
+//				ExternalId:  pulumi.String("hello123"),
+//				NeedContent: pulumi.Bool(true),
+//				RoleArn:     pulumi.String("qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka"),
+//				TopicId:     pulumi.String("0c68cdff-cb95-4deb-876a-46d805a7a1fc"),
+//				AdvancedConfig: &cls.CkafkaConsumerAdvancedConfigArgs{
+//					PartitionFields: pulumi.StringArray{
+//						pulumi.String("test"),
+//					},
+//					PartitionHashStatus: pulumi.Bool(true),
+//				},
+//				Ckafka: &cls.CkafkaConsumerCkafkaArgs{
+//					InstanceId: pulumi.String("ckafka-5k7vmdzo"),
+//					TopicName:  pulumi.String("tf-test"),
+//				},
+//				Content: &cls.CkafkaConsumerContentArgs{
+//					AutoConvertNumber: pulumi.Bool(true),
+//					EnableTag:         pulumi.Bool(true),
+//					JsonType:          pulumi.Int(0),
+//					MetaFields: pulumi.StringArray{
+//						pulumi.String("__FILENAME__"),
+//						pulumi.String("__HOSTNAME__"),
+//						pulumi.String("__SOURCE__"),
+//						pulumi.String("__TIMESTAMP__"),
+//					},
+//					TagJsonNotTiled:   pulumi.Bool(true),
+//					TimestampAccuracy: pulumi.Int(2),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## API Reference
 //
 // This resource interacts with the following TencentCloud APIs:
@@ -82,14 +138,22 @@ import (
 type CkafkaConsumer struct {
 	pulumi.CustomResourceState
 
+	// advanced configuration.
+	AdvancedConfig CkafkaConsumerAdvancedConfigPtrOutput `pulumi:"advancedConfig"`
 	// ckafka info.
 	Ckafka CkafkaConsumerCkafkaPtrOutput `pulumi:"ckafka"`
 	// compression method. 0 for NONE, 2 for SNAPPY, 3 for LZ4.
 	Compression pulumi.IntPtrOutput `pulumi:"compression"`
 	// metadata information.
 	Content CkafkaConsumerContentPtrOutput `pulumi:"content"`
+	// log pre-filtering - pre-filter the raw data written to ckafka.
+	DslFilter pulumi.StringPtrOutput `pulumi:"dslFilter"`
+	// external id for cross-account delivery.
+	ExternalId pulumi.StringPtrOutput `pulumi:"externalId"`
 	// whether to deliver the metadata information of the log.
 	NeedContent pulumi.BoolPtrOutput `pulumi:"needContent"`
+	// role access description name for cross-account delivery.
+	RoleArn pulumi.StringPtrOutput `pulumi:"roleArn"`
 	// topic id.
 	TopicId pulumi.StringOutput `pulumi:"topicId"`
 }
@@ -127,27 +191,43 @@ func GetCkafkaConsumer(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CkafkaConsumer resources.
 type ckafkaConsumerState struct {
+	// advanced configuration.
+	AdvancedConfig *CkafkaConsumerAdvancedConfig `pulumi:"advancedConfig"`
 	// ckafka info.
 	Ckafka *CkafkaConsumerCkafka `pulumi:"ckafka"`
 	// compression method. 0 for NONE, 2 for SNAPPY, 3 for LZ4.
 	Compression *int `pulumi:"compression"`
 	// metadata information.
 	Content *CkafkaConsumerContent `pulumi:"content"`
+	// log pre-filtering - pre-filter the raw data written to ckafka.
+	DslFilter *string `pulumi:"dslFilter"`
+	// external id for cross-account delivery.
+	ExternalId *string `pulumi:"externalId"`
 	// whether to deliver the metadata information of the log.
 	NeedContent *bool `pulumi:"needContent"`
+	// role access description name for cross-account delivery.
+	RoleArn *string `pulumi:"roleArn"`
 	// topic id.
 	TopicId *string `pulumi:"topicId"`
 }
 
 type CkafkaConsumerState struct {
+	// advanced configuration.
+	AdvancedConfig CkafkaConsumerAdvancedConfigPtrInput
 	// ckafka info.
 	Ckafka CkafkaConsumerCkafkaPtrInput
 	// compression method. 0 for NONE, 2 for SNAPPY, 3 for LZ4.
 	Compression pulumi.IntPtrInput
 	// metadata information.
 	Content CkafkaConsumerContentPtrInput
+	// log pre-filtering - pre-filter the raw data written to ckafka.
+	DslFilter pulumi.StringPtrInput
+	// external id for cross-account delivery.
+	ExternalId pulumi.StringPtrInput
 	// whether to deliver the metadata information of the log.
 	NeedContent pulumi.BoolPtrInput
+	// role access description name for cross-account delivery.
+	RoleArn pulumi.StringPtrInput
 	// topic id.
 	TopicId pulumi.StringPtrInput
 }
@@ -157,28 +237,44 @@ func (CkafkaConsumerState) ElementType() reflect.Type {
 }
 
 type ckafkaConsumerArgs struct {
+	// advanced configuration.
+	AdvancedConfig *CkafkaConsumerAdvancedConfig `pulumi:"advancedConfig"`
 	// ckafka info.
 	Ckafka *CkafkaConsumerCkafka `pulumi:"ckafka"`
 	// compression method. 0 for NONE, 2 for SNAPPY, 3 for LZ4.
 	Compression *int `pulumi:"compression"`
 	// metadata information.
 	Content *CkafkaConsumerContent `pulumi:"content"`
+	// log pre-filtering - pre-filter the raw data written to ckafka.
+	DslFilter *string `pulumi:"dslFilter"`
+	// external id for cross-account delivery.
+	ExternalId *string `pulumi:"externalId"`
 	// whether to deliver the metadata information of the log.
 	NeedContent *bool `pulumi:"needContent"`
+	// role access description name for cross-account delivery.
+	RoleArn *string `pulumi:"roleArn"`
 	// topic id.
 	TopicId string `pulumi:"topicId"`
 }
 
 // The set of arguments for constructing a CkafkaConsumer resource.
 type CkafkaConsumerArgs struct {
+	// advanced configuration.
+	AdvancedConfig CkafkaConsumerAdvancedConfigPtrInput
 	// ckafka info.
 	Ckafka CkafkaConsumerCkafkaPtrInput
 	// compression method. 0 for NONE, 2 for SNAPPY, 3 for LZ4.
 	Compression pulumi.IntPtrInput
 	// metadata information.
 	Content CkafkaConsumerContentPtrInput
+	// log pre-filtering - pre-filter the raw data written to ckafka.
+	DslFilter pulumi.StringPtrInput
+	// external id for cross-account delivery.
+	ExternalId pulumi.StringPtrInput
 	// whether to deliver the metadata information of the log.
 	NeedContent pulumi.BoolPtrInput
+	// role access description name for cross-account delivery.
+	RoleArn pulumi.StringPtrInput
 	// topic id.
 	TopicId pulumi.StringInput
 }
@@ -270,6 +366,11 @@ func (o CkafkaConsumerOutput) ToCkafkaConsumerOutputWithContext(ctx context.Cont
 	return o
 }
 
+// advanced configuration.
+func (o CkafkaConsumerOutput) AdvancedConfig() CkafkaConsumerAdvancedConfigPtrOutput {
+	return o.ApplyT(func(v *CkafkaConsumer) CkafkaConsumerAdvancedConfigPtrOutput { return v.AdvancedConfig }).(CkafkaConsumerAdvancedConfigPtrOutput)
+}
+
 // ckafka info.
 func (o CkafkaConsumerOutput) Ckafka() CkafkaConsumerCkafkaPtrOutput {
 	return o.ApplyT(func(v *CkafkaConsumer) CkafkaConsumerCkafkaPtrOutput { return v.Ckafka }).(CkafkaConsumerCkafkaPtrOutput)
@@ -285,9 +386,24 @@ func (o CkafkaConsumerOutput) Content() CkafkaConsumerContentPtrOutput {
 	return o.ApplyT(func(v *CkafkaConsumer) CkafkaConsumerContentPtrOutput { return v.Content }).(CkafkaConsumerContentPtrOutput)
 }
 
+// log pre-filtering - pre-filter the raw data written to ckafka.
+func (o CkafkaConsumerOutput) DslFilter() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CkafkaConsumer) pulumi.StringPtrOutput { return v.DslFilter }).(pulumi.StringPtrOutput)
+}
+
+// external id for cross-account delivery.
+func (o CkafkaConsumerOutput) ExternalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CkafkaConsumer) pulumi.StringPtrOutput { return v.ExternalId }).(pulumi.StringPtrOutput)
+}
+
 // whether to deliver the metadata information of the log.
 func (o CkafkaConsumerOutput) NeedContent() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *CkafkaConsumer) pulumi.BoolPtrOutput { return v.NeedContent }).(pulumi.BoolPtrOutput)
+}
+
+// role access description name for cross-account delivery.
+func (o CkafkaConsumerOutput) RoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CkafkaConsumer) pulumi.StringPtrOutput { return v.RoleArn }).(pulumi.StringPtrOutput)
 }
 
 // topic id.

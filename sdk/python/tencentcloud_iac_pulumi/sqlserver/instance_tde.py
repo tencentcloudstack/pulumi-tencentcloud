@@ -21,16 +21,24 @@ class InstanceTdeArgs:
     def __init__(__self__, *,
                  certificate_attribution: pulumi.Input[_builtins.str],
                  instance_id: pulumi.Input[_builtins.str],
+                 key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_region: pulumi.Input[Optional[_builtins.str]] = None,
                  quote_uin: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a InstanceTde resource.
 
         :param pulumi.Input[_builtins.str] certificate_attribution: Certificate attribution. self- means to use the account's own certificate, others- means to refer to the certificate of other accounts, and the default is self.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
+        :param pulumi.Input[_builtins.str] key_id: Required when CertificateAttribution is kms.
+        :param pulumi.Input[_builtins.str] key_region: Required when CertificateAttribution is kms.
         :param pulumi.Input[_builtins.str] quote_uin: Other referenced main account IDs, required when CertificateAttribute is others.
         """
         pulumi.set(__self__, "certificate_attribution", certificate_attribution)
         pulumi.set(__self__, "instance_id", instance_id)
+        if key_id is not None:
+            pulumi.set(__self__, "key_id", key_id)
+        if key_region is not None:
+            pulumi.set(__self__, "key_region", key_region)
         if quote_uin is not None:
             pulumi.set(__self__, "quote_uin", quote_uin)
 
@@ -59,6 +67,30 @@ class InstanceTdeArgs:
         pulumi.set(self, "instance_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyId")
+    def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Required when CertificateAttribution is kms.
+        """
+        return pulumi.get(self, "key_id")
+
+    @key_id.setter
+    def key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyRegion")
+    def key_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Required when CertificateAttribution is kms.
+        """
+        return pulumi.get(self, "key_region")
+
+    @key_region.setter
+    def key_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_region", value)
+
+    @_builtins.property
     @pulumi.getter(name="quoteUin")
     def quote_uin(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -76,18 +108,26 @@ class _InstanceTdeState:
     def __init__(__self__, *,
                  certificate_attribution: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_region: pulumi.Input[Optional[_builtins.str]] = None,
                  quote_uin: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering InstanceTde resources.
 
         :param pulumi.Input[_builtins.str] certificate_attribution: Certificate attribution. self- means to use the account's own certificate, others- means to refer to the certificate of other accounts, and the default is self.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
+        :param pulumi.Input[_builtins.str] key_id: Required when CertificateAttribution is kms.
+        :param pulumi.Input[_builtins.str] key_region: Required when CertificateAttribution is kms.
         :param pulumi.Input[_builtins.str] quote_uin: Other referenced main account IDs, required when CertificateAttribute is others.
         """
         if certificate_attribution is not None:
             pulumi.set(__self__, "certificate_attribution", certificate_attribution)
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
+        if key_id is not None:
+            pulumi.set(__self__, "key_id", key_id)
+        if key_region is not None:
+            pulumi.set(__self__, "key_region", key_region)
         if quote_uin is not None:
             pulumi.set(__self__, "quote_uin", quote_uin)
 
@@ -116,6 +156,30 @@ class _InstanceTdeState:
         pulumi.set(self, "instance_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="keyId")
+    def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Required when CertificateAttribution is kms.
+        """
+        return pulumi.get(self, "key_id")
+
+    @key_id.setter
+    def key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyRegion")
+    def key_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Required when CertificateAttribution is kms.
+        """
+        return pulumi.get(self, "key_region")
+
+    @key_region.setter
+    def key_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_region", value)
+
+    @_builtins.property
     @pulumi.getter(name="quoteUin")
     def quote_uin(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -136,10 +200,14 @@ class InstanceTde(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  certificate_attribution: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_region: pulumi.Input[Optional[_builtins.str]] = None,
                  quote_uin: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a resource to create a sqlserver instance_tde
+        Provides a resource to create a sqlserver instance tde
+
+        > **NOTE:** All instances under the same account (uin) can only choose the same key source, and cannot be changed when other instances are opened, Once TDE is activated, it cannot be deactivated
 
         ## Example Usage
 
@@ -202,7 +270,7 @@ class InstanceTde(pulumi.CustomResource):
 
         ## Import
 
-        sqlserver instance_tde can be imported using the id, e.g.
+        sqlserver instance tde can be imported using the id, e.g.
 
         ```sh
         $ pulumi import tencentcloud:Sqlserver/instanceTde:InstanceTde example mssql-farjz9tz
@@ -213,6 +281,8 @@ class InstanceTde(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] certificate_attribution: Certificate attribution. self- means to use the account's own certificate, others- means to refer to the certificate of other accounts, and the default is self.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
+        :param pulumi.Input[_builtins.str] key_id: Required when CertificateAttribution is kms.
+        :param pulumi.Input[_builtins.str] key_region: Required when CertificateAttribution is kms.
         :param pulumi.Input[_builtins.str] quote_uin: Other referenced main account IDs, required when CertificateAttribute is others.
         """
         ...
@@ -222,7 +292,9 @@ class InstanceTde(pulumi.CustomResource):
                  args: InstanceTdeArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a resource to create a sqlserver instance_tde
+        Provides a resource to create a sqlserver instance tde
+
+        > **NOTE:** All instances under the same account (uin) can only choose the same key source, and cannot be changed when other instances are opened, Once TDE is activated, it cannot be deactivated
 
         ## Example Usage
 
@@ -285,7 +357,7 @@ class InstanceTde(pulumi.CustomResource):
 
         ## Import
 
-        sqlserver instance_tde can be imported using the id, e.g.
+        sqlserver instance tde can be imported using the id, e.g.
 
         ```sh
         $ pulumi import tencentcloud:Sqlserver/instanceTde:InstanceTde example mssql-farjz9tz
@@ -309,6 +381,8 @@ class InstanceTde(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  certificate_attribution: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 key_region: pulumi.Input[Optional[_builtins.str]] = None,
                  quote_uin: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -325,6 +399,8 @@ class InstanceTde(pulumi.CustomResource):
             if instance_id is None and not opts.urn:
                 raise TypeError("Missing required property 'instance_id'")
             __props__.__dict__["instance_id"] = instance_id
+            __props__.__dict__["key_id"] = key_id
+            __props__.__dict__["key_region"] = key_region
             __props__.__dict__["quote_uin"] = quote_uin
         super(InstanceTde, __self__).__init__(
             'tencentcloud:Sqlserver/instanceTde:InstanceTde',
@@ -338,6 +414,8 @@ class InstanceTde(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             certificate_attribution: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+            key_id: pulumi.Input[Optional[_builtins.str]] = None,
+            key_region: pulumi.Input[Optional[_builtins.str]] = None,
             quote_uin: pulumi.Input[Optional[_builtins.str]] = None) -> 'InstanceTde':
         """
         Get an existing InstanceTde resource's state with the given name, id, and optional extra
@@ -348,6 +426,8 @@ class InstanceTde(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] certificate_attribution: Certificate attribution. self- means to use the account's own certificate, others- means to refer to the certificate of other accounts, and the default is self.
         :param pulumi.Input[_builtins.str] instance_id: Instance ID.
+        :param pulumi.Input[_builtins.str] key_id: Required when CertificateAttribution is kms.
+        :param pulumi.Input[_builtins.str] key_region: Required when CertificateAttribution is kms.
         :param pulumi.Input[_builtins.str] quote_uin: Other referenced main account IDs, required when CertificateAttribute is others.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -356,6 +436,8 @@ class InstanceTde(pulumi.CustomResource):
 
         __props__.__dict__["certificate_attribution"] = certificate_attribution
         __props__.__dict__["instance_id"] = instance_id
+        __props__.__dict__["key_id"] = key_id
+        __props__.__dict__["key_region"] = key_region
         __props__.__dict__["quote_uin"] = quote_uin
         return InstanceTde(resource_name, opts=opts, __props__=__props__)
 
@@ -374,6 +456,22 @@ class InstanceTde(pulumi.CustomResource):
         Instance ID.
         """
         return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="keyId")
+    def key_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        Required when CertificateAttribution is kms.
+        """
+        return pulumi.get(self, "key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="keyRegion")
+    def key_region(self) -> pulumi.Output[_builtins.str]:
+        """
+        Required when CertificateAttribution is kms.
+        """
+        return pulumi.get(self, "key_region")
 
     @_builtins.property
     @pulumi.getter(name="quoteUin")

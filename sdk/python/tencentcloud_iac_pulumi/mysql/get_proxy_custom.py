@@ -48,6 +48,9 @@ class GetProxyCustomResult:
     @_builtins.property
     @pulumi.getter(name="customConfs")
     def custom_confs(self) -> Sequence['outputs.GetProxyCustomCustomConfResult']:
+        """
+        proxy configuration.
+        """
         return pulumi.get(self, "custom_confs")
 
     @_builtins.property
@@ -71,6 +74,9 @@ class GetProxyCustomResult:
     @_builtins.property
     @pulumi.getter(name="weightRules")
     def weight_rules(self) -> Sequence['outputs.GetProxyCustomWeightRuleResult']:
+        """
+        weight limit.
+        """
         return pulumi.get(self, "weight_rules")
 
 
@@ -91,7 +97,26 @@ def get_proxy_custom(instance_id: Optional[_builtins.str] = None,
                      result_output_file: Optional[_builtins.str] = None,
                      opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetProxyCustomResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of mysql proxy_custom
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    proxy_custom = tencentcloud.mysql.get_proxy_custom(instance_id="cdb-fitq5t9h")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeProxyCustomConf](https://www.tencentcloud.com/document/api/236/45195)
+
+
+    :param _builtins.str instance_id: instanced id.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['instanceId'] = instance_id
@@ -109,7 +134,26 @@ def get_proxy_custom_output(instance_id: pulumi.Input[Optional[_builtins.str]] =
                             result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetProxyCustomResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of mysql proxy_custom
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    proxy_custom = tencentcloud.mysql.get_proxy_custom(instance_id="cdb-fitq5t9h")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeProxyCustomConf](https://www.tencentcloud.com/document/api/236/45195)
+
+
+    :param _builtins.str instance_id: instanced id.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['instanceId'] = instance_id

@@ -23,6 +23,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// </summary>
         public readonly string Enabled;
         /// <summary>
+        /// Rule ID of adaptive frequency control, output only.
+        /// </summary>
+        public readonly string? Id;
+        /// <summary>
         /// The restriction level of adaptive frequency control. When Enabled is on, this field is required. The values are: &lt;li&gt;Loose: loose; &lt;/li&gt;&lt;li&gt;Moderate: moderate; &lt;/li&gt;&lt;li&gt;Strict: strict. &lt;/li&gt;.
         /// </summary>
         public readonly string? Sensitivity;
@@ -33,10 +37,13 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
 
             string enabled,
 
+            string? id,
+
             string? sensitivity)
         {
             Action = action;
             Enabled = enabled;
+            Id = id;
             Sensitivity = sensitivity;
         }
     }

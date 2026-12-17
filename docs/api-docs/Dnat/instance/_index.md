@@ -16,6 +16,691 @@ outputs:
 
 Provides a resource to create a NAT forwarding.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "cvm",
+});
+const example = tencentcloud.images.getInstance({
+    imageTypes: ["PUBLIC_IMAGE"],
+    osName: "TencentOS Server 3.2 (Final)",
+});
+const instanceTypes = zones.then(zones => tencentcloud.instance.getTypes({
+    filters: [
+        {
+            name: "zone",
+            values: [zones.zones?.[0]?.name],
+        },
+        {
+            name: "instance-family",
+            values: ["S5"],
+        },
+    ],
+    cpuCoreCount: 2,
+    excludeSoldOut: true,
+}));
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "vpc-example",
+    cidrBlock: "10.0.0.0/16",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+    name: "example-vpc",
+    vpcId: vpc.id,
+    cidrBlock: "10.0.0.0/16",
+    isMulticast: false,
+});
+const eipExample = new tencentcloud.eip.Instance("eip_example", {name: "tf_nat_gateway_eip"});
+const exampleGateway = new tencentcloud.nat.Gateway("example", {
+    name: "tf_example_nat_gateway",
+    vpcId: vpc.id,
+    bandwidth: 100,
+    maxConcurrent: 1000000,
+    assignedEipSets: [eipExample.publicIp],
+    tags: {
+        tf_tag_key: "tf_tag_value",
+    },
+});
+const exampleInstance = new tencentcloud.instance.Instance("example", {
+    instanceName: "tf_example_instance",
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+    imageId: example.then(example => example.images?.[0]?.imageId),
+    instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+    systemDiskType: "CLOUD_PREMIUM",
+    systemDiskSize: 50,
+    allocatePublicIp: true,
+    internetMaxBandwidthOut: 10,
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+});
+const exampleInstance2 = new tencentcloud.dnat.Instance("example", {
+    vpcId: vpc.id,
+    natId: exampleGateway.id,
+    protocol: "TCP",
+    elasticIp: eipExample.publicIp,
+    elasticPort: "80",
+    privateIp: exampleInstance.privateIp,
+    privatePort: "9090",
+    description: "desc.",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+example = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+    os_name="TencentOS Server 3.2 (Final)")
+instance_types = tencentcloud.instance.get_types(filters=[
+        {
+            "name": "zone",
+            "values": [zones.zones[0].name],
+        },
+        {
+            "name": "instance-family",
+            "values": ["S5"],
+        },
+    ],
+    cpu_core_count=2,
+    exclude_sold_out=True)
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="vpc-example",
+    cidr_block="10.0.0.0/16")
+subnet = tencentcloud.subnet.Instance("subnet",
+    availability_zone=zones.zones[0].name,
+    name="example-vpc",
+    vpc_id=vpc.id,
+    cidr_block="10.0.0.0/16",
+    is_multicast=False)
+eip_example = tencentcloud.eip.Instance("eip_example", name="tf_nat_gateway_eip")
+example_gateway = tencentcloud.nat.Gateway("example",
+    name="tf_example_nat_gateway",
+    vpc_id=vpc.id,
+    bandwidth=100,
+    max_concurrent=1000000,
+    assigned_eip_sets=[eip_example.public_ip],
+    tags={
+        "tf_tag_key": "tf_tag_value",
+    })
+example_instance = tencentcloud.instance.Instance("example",
+    instance_name="tf_example_instance",
+    availability_zone=zones.zones[0].name,
+    image_id=example.images[0].image_id,
+    instance_type=instance_types.instance_types[0].instance_type,
+    system_disk_type="CLOUD_PREMIUM",
+    system_disk_size=50,
+    allocate_public_ip=True,
+    internet_max_bandwidth_out=10,
+    vpc_id=vpc.id,
+    subnet_id=subnet.id)
+example_instance2 = tencentcloud.dnat.Instance("example",
+    vpc_id=vpc.id,
+    nat_id=example_gateway.id,
+    protocol="TCP",
+    elastic_ip=eip_example.public_ip,
+    elastic_port="80",
+    private_ip=example_instance.private_ip,
+    private_port="9090",
+    description="desc.")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dnat"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eip"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/nat"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "cvm",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		example, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+			ImageTypes: []string{
+				"PUBLIC_IMAGE",
+			},
+			OsName: pulumi.StringRef("TencentOS Server 3.2 (Final)"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+			Filters: []instance.GetTypesFilter{
+				{
+					Name: "zone",
+					Values: pulumi.StringArray{
+						zones.Zones[0].Name,
+					},
+				},
+				{
+					Name: "instance-family",
+					Values: []string{
+						"S5",
+					},
+				},
+			},
+			CpuCoreCount:   pulumi.IntRef(2),
+			ExcludeSoldOut: pulumi.BoolRef(true),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("vpc-example"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+			Name:             pulumi.String("example-vpc"),
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			IsMulticast:      pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		eipExample, err := eip.NewInstance(ctx, "eip_example", &eip.InstanceArgs{
+			Name: pulumi.String("tf_nat_gateway_eip"),
+		})
+		if err != nil {
+			return err
+		}
+		exampleGateway, err := nat.NewGateway(ctx, "example", &nat.GatewayArgs{
+			Name:          pulumi.String("tf_example_nat_gateway"),
+			VpcId:         vpc2.ID().ToIDOutput().ToStringOutput(),
+			Bandwidth:     pulumi.Int(100),
+			MaxConcurrent: pulumi.Int(1000000),
+			AssignedEipSets: pulumi.StringArray{
+				eipExample.PublicIp,
+			},
+			Tags: pulumi.StringMap{
+				"tf_tag_key": pulumi.String("tf_tag_value"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		exampleInstance, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+			InstanceName:            pulumi.String("tf_example_instance"),
+			AvailabilityZone:        pulumi.String(zones.Zones[0].Name),
+			ImageId:                 pulumi.String(example.Images[0].ImageId),
+			InstanceType:            pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+			SystemDiskType:          pulumi.String("CLOUD_PREMIUM"),
+			SystemDiskSize:          pulumi.Int(50),
+			AllocatePublicIp:        pulumi.Bool(true),
+			InternetMaxBandwidthOut: pulumi.Int(10),
+			VpcId:                   vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:                subnet2.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = dnat.NewInstance(ctx, "example", &dnat.InstanceArgs{
+			VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+			NatId:       exampleGateway.ID().ToIDOutput().ToStringOutput(),
+			Protocol:    pulumi.String("TCP"),
+			ElasticIp:   eipExample.PublicIp,
+			ElasticPort: pulumi.String("80"),
+			PrivateIp:   exampleInstance.PrivateIp,
+			PrivatePort: pulumi.String("9090"),
+			Description: pulumi.String("desc."),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "cvm",
+    });
+
+    var example = Tencentcloud.Images.GetInstance.Invoke(new()
+    {
+        ImageTypes = new[]
+        {
+            "PUBLIC_IMAGE",
+        },
+        OsName = "TencentOS Server 3.2 (Final)",
+    });
+
+    var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    {
+        Filters = new[]
+        {
+            new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+            {
+                Name = "zone",
+                Values = new[]
+                {
+                    zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+                },
+            },
+            new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+            {
+                Name = "instance-family",
+                Values = new[]
+                {
+                    "S5",
+                },
+            },
+        },
+        CpuCoreCount = 2,
+        ExcludeSoldOut = true,
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "vpc-example",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        Name = "example-vpc",
+        VpcId = vpc.Id,
+        CidrBlock = "10.0.0.0/16",
+        IsMulticast = false,
+    });
+
+    var eipExample = new Tencentcloud.Eip.Instance("eip_example", new()
+    {
+        Name = "tf_nat_gateway_eip",
+    });
+
+    var exampleGateway = new Tencentcloud.Nat.Gateway("example", new()
+    {
+        Name = "tf_example_nat_gateway",
+        VpcId = vpc.Id,
+        Bandwidth = 100,
+        MaxConcurrent = 1000000,
+        AssignedEipSets = new[]
+        {
+            eipExample.PublicIp,
+        },
+        Tags = 
+        {
+            { "tf_tag_key", "tf_tag_value" },
+        },
+    });
+
+    var exampleInstance = new Tencentcloud.Instance.Instance("example", new()
+    {
+        InstanceName = "tf_example_instance",
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        ImageId = example.Apply(getInstanceResult => getInstanceResult.Images[0]?.ImageId),
+        InstanceType = instanceTypes.Apply(getTypesResult => getTypesResult.InstanceTypes[0]?.InstanceType),
+        SystemDiskType = "CLOUD_PREMIUM",
+        SystemDiskSize = 50,
+        AllocatePublicIp = true,
+        InternetMaxBandwidthOut = 10,
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+    });
+
+    var exampleInstance2 = new Tencentcloud.Dnat.Instance("example", new()
+    {
+        VpcId = vpc.Id,
+        NatId = exampleGateway.Id,
+        Protocol = "TCP",
+        ElasticIp = eipExample.PublicIp,
+        ElasticPort = "80",
+        PrivateIp = exampleInstance.PrivateIp,
+        PrivatePort = "9090",
+        Description = "desc.",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Images.ImagesFunctions;
+import com.pulumi.tencentcloud.Images.inputs.GetInstanceArgs;
+import com.pulumi.tencentcloud.Instance.InstanceFunctions;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesArgs;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesFilterArgs;
+import com.pulumi.tencentcloud.Nat.Gateway;
+import com.pulumi.tencentcloud.Nat.GatewayArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("cvm")
+            .build());
+
+        final var example = ImagesFunctions.getInstance(GetInstanceArgs.builder()
+            .imageTypes("PUBLIC_IMAGE")
+            .osName("TencentOS Server 3.2 (Final)")
+            .build());
+
+        final var instanceTypes = InstanceFunctions.getTypes(GetTypesArgs.builder()
+            .filters(            
+                GetTypesFilterArgs.builder()
+                    .name("zone")
+                    .values(zones.zones()[0].name())
+                    .build(),
+                GetTypesFilterArgs.builder()
+                    .name("instance-family")
+                    .values("S5")
+                    .build())
+            .cpuCoreCount(2)
+            .excludeSoldOut(true)
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("vpc-example")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .availabilityZone(zones.zones()[0].name())
+            .name("example-vpc")
+            .vpcId(vpc.id())
+            .cidrBlock("10.0.0.0/16")
+            .isMulticast(false)
+            .build());
+
+        var eipExample = new com.pulumi.tencentcloud.Eip.Instance("eipExample", com.pulumi.tencentcloud.Eip.InstanceArgs.builder()
+            .name("tf_nat_gateway_eip")
+            .build());
+
+        var exampleGateway = new Gateway("exampleGateway", GatewayArgs.builder()
+            .name("tf_example_nat_gateway")
+            .vpcId(vpc.id())
+            .bandwidth(100)
+            .maxConcurrent(1000000)
+            .assignedEipSets(eipExample.publicIp())
+            .tags(Map.of("tf_tag_key", "tf_tag_value"))
+            .build());
+
+        var exampleInstance = new com.pulumi.tencentcloud.Instance.Instance("exampleInstance", com.pulumi.tencentcloud.Instance.InstanceArgs.builder()
+            .instanceName("tf_example_instance")
+            .availabilityZone(zones.zones()[0].name())
+            .imageId(example.images()[0].imageId())
+            .instanceType(instanceTypes.instanceTypes()[0].instanceType())
+            .systemDiskType("CLOUD_PREMIUM")
+            .systemDiskSize(50)
+            .allocatePublicIp(true)
+            .internetMaxBandwidthOut(10)
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .build());
+
+        var exampleInstance2 = new com.pulumi.tencentcloud.Dnat.Instance("exampleInstance2", com.pulumi.tencentcloud.Dnat.InstanceArgs.builder()
+            .vpcId(vpc.id())
+            .natId(exampleGateway.id())
+            .protocol("TCP")
+            .elasticIp(eipExample.publicIp())
+            .elasticPort("80")
+            .privateIp(exampleInstance.privateIp())
+            .privatePort("9090")
+            .description("desc.")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: vpc-example
+      cidrBlock: 10.0.0.0/16
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      availabilityZone: ${zones.zones[0].name}
+      name: example-vpc
+      vpcId: ${vpc.id}
+      cidrBlock: 10.0.0.0/16
+      isMulticast: false
+  eipExample:
+    type: tencentcloud:Eip:Instance
+    name: eip_example
+    properties:
+      name: tf_nat_gateway_eip
+  exampleGateway:
+    type: tencentcloud:Nat:Gateway
+    name: example
+    properties:
+      name: tf_example_nat_gateway
+      vpcId: ${vpc.id}
+      bandwidth: 100
+      maxConcurrent: 1e+06
+      assignedEipSets:
+        - ${eipExample.publicIp}
+      tags:
+        tf_tag_key: tf_tag_value
+  exampleInstance:
+    type: tencentcloud:Instance:Instance
+    name: example
+    properties:
+      instanceName: tf_example_instance
+      availabilityZone: ${zones.zones[0].name}
+      imageId: ${example.images[0].imageId}
+      instanceType: ${instanceTypes.instanceTypes[0].instanceType}
+      systemDiskType: CLOUD_PREMIUM
+      systemDiskSize: 50
+      allocatePublicIp: true
+      internetMaxBandwidthOut: 10
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+  exampleInstance2:
+    type: tencentcloud:Dnat:Instance
+    name: example
+    properties:
+      vpcId: ${vpc.id}
+      natId: ${exampleGateway.id}
+      protocol: TCP
+      elasticIp: ${eipExample.publicIp}
+      elasticPort: 80
+      privateIp: ${exampleInstance.privateIp}
+      privatePort: 9090
+      description: desc.
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: cvm
+  example:
+    fn::invoke:
+      function: tencentcloud:Images:getInstance
+      arguments:
+        imageTypes:
+          - PUBLIC_IMAGE
+        osName: TencentOS Server 3.2 (Final)
+  instanceTypes:
+    fn::invoke:
+      function: tencentcloud:Instance:getTypes
+      arguments:
+        filters:
+          - name: zone
+            values:
+              - ${zones.zones[0].name}
+          - name: instance-family
+            values:
+              - S5
+        cpuCoreCount: 2
+        excludeSoldOut: true
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "cvm"
+}
+data "tencentcloud_images_getinstance" "example" {
+  image_types = ["PUBLIC_IMAGE"]
+  os_name     = "TencentOS Server 3.2 (Final)"
+}
+data "tencentcloud_instance_gettypes" "instanceTypes" {
+  filters {
+    name   = "zone"
+    values = [data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name]
+  }
+  filters {
+    name   = "instance-family"
+    values = ["S5"]
+  }
+  cpu_core_count   = 2
+  exclude_sold_out = true
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "vpc-example"
+  cidr_block = "10.0.0.0/16"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+  name              = "example-vpc"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  cidr_block        = "10.0.0.0/16"
+  is_multicast      = false
+}
+resource "tencentcloud_eip_instance" "eip_example" {
+  name = "tf_nat_gateway_eip"
+}
+resource "tencentcloud_nat_gateway" "example" {
+  name              = "tf_example_nat_gateway"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  bandwidth         = 100
+  max_concurrent    = 1000000
+  assigned_eip_sets = [tencentcloud_eip_instance.eip_example.public_ip]
+  tags = {
+    "tf_tag_key" = "tf_tag_value"
+  }
+}
+resource "tencentcloud_instance_instance" "example" {
+  instance_name              = "tf_example_instance"
+  availability_zone          = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+  image_id                   = data.tencentcloud_images_getinstance.example.images[0].image_id
+  instance_type              = data.tencentcloud_instance_gettypes.instanceTypes.instance_types[0].instance_type
+  system_disk_type           = "CLOUD_PREMIUM"
+  system_disk_size           = 50
+  allocate_public_ip         = true
+  internet_max_bandwidth_out = 10
+  vpc_id                     = tencentcloud_vpc_instance.vpc.id
+  subnet_id                  = tencentcloud_subnet_instance.subnet.id
+}
+resource "tencentcloud_dnat_instance" "example" {
+  vpc_id       = tencentcloud_vpc_instance.vpc.id
+  nat_id       = tencentcloud_nat_gateway.example.id
+  protocol     = "TCP"
+  elastic_ip   = tencentcloud_eip_instance.eip_example.public_ip
+  elastic_port = 80
+  private_ip   = tencentcloud_instance_instance.example.private_ip
+  private_port = 9090
+  description  = "desc."
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create:
+  - [CreateNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34756)
+  - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+* Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+* Update:
+  - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+  - [ModifyNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34749)
+* Delete:
+  - [DeleteNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34754)
+  - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
 
 
 ## Create Instance Resource {#create}
@@ -1590,6 +2275,7 @@ NAT forwarding can be imported using the id, e.g.
 ```sh
 $ pulumi import tencentcloud:Dnat/instance:Instance foo tcp://vpc-asg3sfa3:nat-1asg3t63@127.15.2.3:8080
 ```
+
 
 
 To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).

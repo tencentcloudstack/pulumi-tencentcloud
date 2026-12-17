@@ -67,6 +67,9 @@ class GetSearchResult:
     @_builtins.property
     @pulumi.getter(name="dimensionValues")
     def dimension_values(self) -> Sequence[_builtins.str]:
+        """
+        Index retrieves dimension values.
+        """
         return pulumi.get(self, "dimension_values")
 
     @_builtins.property
@@ -115,6 +118,9 @@ class GetSearchResult:
     @_builtins.property
     @pulumi.getter
     def results(self) -> Sequence['outputs.GetSearchResultResult']:
+        """
+        Log search results, note: this field may return null, indicating that no valid value can be obtained.
+        """
         return pulumi.get(self, "results")
 
     @_builtins.property
@@ -152,7 +158,81 @@ def get_search(end_time: Optional[_builtins.int] = None,
                start_time: Optional[_builtins.int] = None,
                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSearchResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of eb eb_search
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_tencentcloud as tencentcloud
+    import tencentcloud_iac_pulumi as tencentcloud
+
+    foo = tencentcloud.eb.EventBus("foo",
+        event_bus_name="tf-event_bus",
+        description="event bus desc",
+        enable_store=False,
+        save_days=1,
+        tags={
+            "createdBy": "terraform",
+        })
+    put_events = tencentcloud.eb.PutEvents("put_events",
+        event_lists=[{
+            "source": "ckafka.cloud.tencent",
+            "data": json.dumps({
+                "topic": "test-topic",
+                "Partition": 1,
+                "offset": 37,
+                "msgKey": "test",
+                "msgBody": "Hello from Ckafka again!",
+            }),
+            "type": "connector:ckafka",
+            "subject": "qcs::ckafka:ap-guangzhou:uin/1250000000:ckafkaId/uin/1250000000/ckafka-123456",
+            "time": int(1691572461939),
+        }],
+        event_bus_id=foo.id)
+    eb_search = tencentcloud.eb.get_search(start_time=int(1691637288422),
+        end_time=int(1691648088422),
+        event_bus_id="eb-jzytzr4e",
+        group_field="RuleIds",
+        filters=[
+            {
+                "type": "OR",
+                "filters": [{
+                    "key": "status",
+                    "operator": "eq",
+                    "value": "1",
+                }],
+            },
+            {
+                "type": "OR",
+                "filters": [{
+                    "key": "type",
+                    "operator": "eq",
+                    "value": "connector:ckafka",
+                }],
+            },
+        ],
+        order_by="desc")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read:
+      - [DescribeLogTagValue](https://www.tencentcloud.com/document/api/1108/57987)
+      - [SearchLog](https://www.tencentcloud.com/document/api/1108/57986)
+
+
+    :param _builtins.int end_time: end time.
+    :param _builtins.str event_bus_id: event bus Id.
+    :param Sequence[Union['GetSearchFilterArgs', 'GetSearchFilterArgsDict']] filters: filter criteria.
+    :param _builtins.str group_field: aggregate field, When querying the log index dimension value, you must enter.
+    :param _builtins.str order_by: Sort by, asc from old to new, desc from new to old, take effect when the log is retrieved.
+    :param Sequence[_builtins.str] order_fields: sort array, take effect when the log is retrieved.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.int start_time: start time.
     """
     __args__ = {}
     __args__['endTime'] = end_time
@@ -188,7 +268,81 @@ def get_search_output(end_time: pulumi.Input[Optional[_builtins.int]] = None,
                       start_time: pulumi.Input[Optional[_builtins.int]] = None,
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSearchResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of eb eb_search
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import json
+    import pulumi_tencentcloud as tencentcloud
+    import tencentcloud_iac_pulumi as tencentcloud
+
+    foo = tencentcloud.eb.EventBus("foo",
+        event_bus_name="tf-event_bus",
+        description="event bus desc",
+        enable_store=False,
+        save_days=1,
+        tags={
+            "createdBy": "terraform",
+        })
+    put_events = tencentcloud.eb.PutEvents("put_events",
+        event_lists=[{
+            "source": "ckafka.cloud.tencent",
+            "data": json.dumps({
+                "topic": "test-topic",
+                "Partition": 1,
+                "offset": 37,
+                "msgKey": "test",
+                "msgBody": "Hello from Ckafka again!",
+            }),
+            "type": "connector:ckafka",
+            "subject": "qcs::ckafka:ap-guangzhou:uin/1250000000:ckafkaId/uin/1250000000/ckafka-123456",
+            "time": int(1691572461939),
+        }],
+        event_bus_id=foo.id)
+    eb_search = tencentcloud.eb.get_search(start_time=int(1691637288422),
+        end_time=int(1691648088422),
+        event_bus_id="eb-jzytzr4e",
+        group_field="RuleIds",
+        filters=[
+            {
+                "type": "OR",
+                "filters": [{
+                    "key": "status",
+                    "operator": "eq",
+                    "value": "1",
+                }],
+            },
+            {
+                "type": "OR",
+                "filters": [{
+                    "key": "type",
+                    "operator": "eq",
+                    "value": "connector:ckafka",
+                }],
+            },
+        ],
+        order_by="desc")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read:
+      - [DescribeLogTagValue](https://www.tencentcloud.com/document/api/1108/57987)
+      - [SearchLog](https://www.tencentcloud.com/document/api/1108/57986)
+
+
+    :param _builtins.int end_time: end time.
+    :param _builtins.str event_bus_id: event bus Id.
+    :param Sequence[Union['GetSearchFilterArgs', 'GetSearchFilterArgsDict']] filters: filter criteria.
+    :param _builtins.str group_field: aggregate field, When querying the log index dimension value, you must enter.
+    :param _builtins.str order_by: Sort by, asc from old to new, desc from new to old, take effect when the log is retrieved.
+    :param Sequence[_builtins.str] order_fields: sort array, take effect when the log is retrieved.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.int start_time: start time.
     """
     __args__ = {}
     __args__['endTime'] = end_time

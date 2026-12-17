@@ -147,6 +147,26 @@ class BindDeviceAccountKubeconfig(pulumi.CustomResource):
 
         > **NOTE — Delete is a no-op:** The BH service does not provide an unbind API. `terraform destroy` removes the resource from local state but does NOT remove the kubeconfig binding on the backend. Manage with care.
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_std as std
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.bh.BindDeviceAccountKubeconfig("example",
+            account_id=12345,
+            kubeconfig=std.file(input="kubeconfig.yaml").result,
+            manage_dimension=1)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&type=document&lang=en)
+        * Update: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&type=document&lang=en)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -168,6 +188,26 @@ class BindDeviceAccountKubeconfig(pulumi.CustomResource):
         > **NOTE — Read is a no-op:** The BH service does not currently provide a query API for the kubeconfig binding. Read does not call any SDK; state is authoritative. External drift (e.g. credential rotation in the web console) is invisible to Terraform — re-apply will overwrite the backend with the HCL value.
 
         > **NOTE — Delete is a no-op:** The BH service does not provide an unbind API. `terraform destroy` removes the resource from local state but does NOT remove the kubeconfig binding on the backend. Manage with care.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_std as std
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.bh.BindDeviceAccountKubeconfig("example",
+            account_id=12345,
+            kubeconfig=std.file(input="kubeconfig.yaml").result,
+            manage_dimension=1)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&type=document&lang=en)
+        * Update: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&type=document&lang=en)
 
 
         :param str resource_name: The name of the resource.

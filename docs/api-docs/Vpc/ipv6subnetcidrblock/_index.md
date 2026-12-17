@@ -16,6 +16,332 @@ outputs:
 
 Provides a resource to create a vpc ipv6SubnetCidrBlock
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "vpc",
+});
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "vpc-example",
+    cidrBlock: "10.0.0.0/16",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+    name: "subnet-example",
+    vpcId: vpc.id,
+    cidrBlock: "10.0.0.0/16",
+    isMulticast: false,
+});
+const example = new tencentcloud.vpc.Ipv6CidrBlock("example", {vpcId: vpc.id});
+const exampleIpv6SubnetCidrBlock = new tencentcloud.vpc.Ipv6SubnetCidrBlock("example", {
+    vpcId: vpc.id,
+    ipv6SubnetCidrBlocks: {
+        subnetId: subnet.id,
+        ipv6CidrBlock: "xxxxxxxxx",
+    },
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="vpc-example",
+    cidr_block="10.0.0.0/16")
+subnet = tencentcloud.subnet.Instance("subnet",
+    availability_zone=zones.zones[0].name,
+    name="subnet-example",
+    vpc_id=vpc.id,
+    cidr_block="10.0.0.0/16",
+    is_multicast=False)
+example = tencentcloud.vpc.Ipv6CidrBlock("example", vpc_id=vpc.id)
+example_ipv6_subnet_cidr_block = tencentcloud.vpc.Ipv6SubnetCidrBlock("example",
+    vpc_id=vpc.id,
+    ipv6_subnet_cidr_blocks={
+        "subnet_id": subnet.id,
+        "ipv6_cidr_block": "xxxxxxxxx",
+    })
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "vpc",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("vpc-example"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+			Name:             pulumi.String("subnet-example"),
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			IsMulticast:      pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewIpv6CidrBlock(ctx, "example", &vpc.Ipv6CidrBlockArgs{
+			VpcId: vpc2.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewIpv6SubnetCidrBlock(ctx, "example", &vpc.Ipv6SubnetCidrBlockArgs{
+			VpcId: vpc2.ID().ToIDOutput().ToStringOutput(),
+			Ipv6SubnetCidrBlocks: &vpc.Ipv6SubnetCidrBlockIpv6SubnetCidrBlocksArgs{
+				SubnetId:      subnet2.ID().ToIDOutput().ToStringOutput(),
+				Ipv6CidrBlock: pulumi.String("xxxxxxxxx"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "vpc",
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "vpc-example",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        Name = "subnet-example",
+        VpcId = vpc.Id,
+        CidrBlock = "10.0.0.0/16",
+        IsMulticast = false,
+    });
+
+    var example = new Tencentcloud.Vpc.Ipv6CidrBlock("example", new()
+    {
+        VpcId = vpc.Id,
+    });
+
+    var exampleIpv6SubnetCidrBlock = new Tencentcloud.Vpc.Ipv6SubnetCidrBlock("example", new()
+    {
+        VpcId = vpc.Id,
+        Ipv6SubnetCidrBlocks = new Tencentcloud.Vpc.Inputs.Ipv6SubnetCidrBlockIpv6SubnetCidrBlocksArgs
+        {
+            SubnetId = subnet.Id,
+            Ipv6CidrBlock = "xxxxxxxxx",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Vpc.Ipv6CidrBlock;
+import com.pulumi.tencentcloud.Vpc.Ipv6CidrBlockArgs;
+import com.pulumi.tencentcloud.Vpc.Ipv6SubnetCidrBlock;
+import com.pulumi.tencentcloud.Vpc.Ipv6SubnetCidrBlockArgs;
+import com.pulumi.tencentcloud.Vpc.inputs.Ipv6SubnetCidrBlockIpv6SubnetCidrBlocksArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("vpc")
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("vpc-example")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .availabilityZone(zones.zones()[0].name())
+            .name("subnet-example")
+            .vpcId(vpc.id())
+            .cidrBlock("10.0.0.0/16")
+            .isMulticast(false)
+            .build());
+
+        var example = new Ipv6CidrBlock("example", Ipv6CidrBlockArgs.builder()
+            .vpcId(vpc.id())
+            .build());
+
+        var exampleIpv6SubnetCidrBlock = new Ipv6SubnetCidrBlock("exampleIpv6SubnetCidrBlock", Ipv6SubnetCidrBlockArgs.builder()
+            .vpcId(vpc.id())
+            .ipv6SubnetCidrBlocks(Ipv6SubnetCidrBlockIpv6SubnetCidrBlocksArgs.builder()
+                .subnetId(subnet.id())
+                .ipv6CidrBlock("xxxxxxxxx")
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: vpc-example
+      cidrBlock: 10.0.0.0/16
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      availabilityZone: ${zones.zones[0].name}
+      name: subnet-example
+      vpcId: ${vpc.id}
+      cidrBlock: 10.0.0.0/16
+      isMulticast: false
+  example:
+    type: tencentcloud:Vpc:Ipv6CidrBlock
+    properties:
+      vpcId: ${vpc.id}
+  exampleIpv6SubnetCidrBlock:
+    type: tencentcloud:Vpc:Ipv6SubnetCidrBlock
+    name: example
+    properties:
+      vpcId: ${vpc.id}
+      ipv6SubnetCidrBlocks:
+        subnetId: ${subnet.id}
+        ipv6CidrBlock: xxxxxxxxx
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: vpc
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "vpc"
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "vpc-example"
+  cidr_block = "10.0.0.0/16"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+  name              = "subnet-example"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  cidr_block        = "10.0.0.0/16"
+  is_multicast      = false
+}
+resource "tencentcloud_vpc_ipv6cidrblock" "example" {
+  vpc_id = tencentcloud_vpc_instance.vpc.id
+}
+resource "tencentcloud_vpc_ipv6subnetcidrblock" "example" {
+  vpc_id = tencentcloud_vpc_instance.vpc.id
+  ipv6_subnet_cidr_blocks = {
+    subnet_id       = tencentcloud_subnet_instance.subnet.id
+    ipv6_cidr_block = "xxxxxxxxx"
+  }
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create: [AssignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34800)
+* Read: [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+* Delete: [UnassignIpv6SubnetCidrBlock](https://www.tencentcloud.com/document/api/215/34798)
 
 
 ## Create Ipv6SubnetCidrBlock Resource {#create}
@@ -1068,6 +1394,7 @@ vpc ipv6SubnetCidrBlock can be imported using the id, e.g.
 ```sh
 $ pulumi import tencentcloud:Vpc/ipv6SubnetCidrBlock:Ipv6SubnetCidrBlock ipv6_subnet_cidr_block ipv6_subnet_cidr_block_id
 ```
+
 
 
 To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).

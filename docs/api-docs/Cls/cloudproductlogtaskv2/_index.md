@@ -665,6 +665,7 @@ Resources are created with functions called constructors. To learn more about de
                           <span class="nx">logset_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                           <span class="nx">logset_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                           <span class="nx">tags</span><span class="p">:</span> <span class="nx">Optional[Mapping[str, str]]</span> = None<span class="p">,</span>
+                          <span class="nx">topic_config</span><span class="p">:</span> <span class="nx">Optional[CloudProductLogTaskV2TopicConfigArgs]</span> = None<span class="p">,</span>
                           <span class="nx">topic_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                           <span class="nx">topic_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">)</span></code></pre></div>
 </div></pulumi-choosable>
@@ -994,6 +995,14 @@ The CloudProductLogTaskV2 resource accepts the following [input](/docs/intro/con
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="topicconfig_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicconfig_csharp" style="color: inherit; text-decoration: inherit;">Topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cls.<wbr>Inputs.<wbr>Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="topicid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_csharp" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
 </span>
@@ -1140,6 +1149,14 @@ The CloudProductLogTaskV2 resource accepts the following [input](/docs/intro/con
         <span class="property-type">map[string]string</span>
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="topicconfig_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicconfig_go" style="color: inherit; text-decoration: inherit;">Topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Args</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="topicid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_go" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
@@ -1288,6 +1305,14 @@ The CloudProductLogTaskV2 resource accepts the following [input](/docs/intro/con
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="topic_config_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_config_hcl" style="color: inherit; text-decoration: inherit;">topic_<wbr>config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">object</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="topic_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_id_hcl" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
 </span>
@@ -1434,6 +1459,14 @@ The CloudProductLogTaskV2 resource accepts the following [input](/docs/intro/con
         <span class="property-type">Map&lt;String,String&gt;</span>
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="topicconfig_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicconfig_java" style="color: inherit; text-decoration: inherit;">topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="topicid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_java" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
@@ -1582,6 +1615,14 @@ The CloudProductLogTaskV2 resource accepts the following [input](/docs/intro/con
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="topicconfig_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicconfig_nodejs" style="color: inherit; text-decoration: inherit;">topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="topicid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_nodejs" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
 </span>
@@ -1729,6 +1770,14 @@ The CloudProductLogTaskV2 resource accepts the following [input](/docs/intro/con
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="topic_config_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_config_python" style="color: inherit; text-decoration: inherit;">topic_<wbr>config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Args</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="topic_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_id_python" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
 </span>
@@ -1875,6 +1924,14 @@ The CloudProductLogTaskV2 resource accepts the following [input](/docs/intro/con
         <span class="property-type">Map&lt;String&gt;</span>
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="topicconfig_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicconfig_yaml" style="color: inherit; text-decoration: inherit;">topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Property Map</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="topicid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_yaml" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
@@ -2032,6 +2089,7 @@ Get an existing CloudProductLogTaskV2 resource's state with the given name, ID, 
         <span class="nx">logset_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">logset_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">tags</span><span class="p">:</span> <span class="nx">Optional[Mapping[str, str]]</span> = None<span class="p">,</span>
+        <span class="nx">topic_config</span><span class="p">:</span> <span class="nx">Optional[CloudProductLogTaskV2TopicConfigArgs]</span> = None<span class="p">,</span>
         <span class="nx">topic_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">topic_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">) -&gt;</span> CloudProductLogTaskV2</code></pre></div>
 </div></pulumi-choosable>
@@ -2373,6 +2431,14 @@ The following state arguments are supported:
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_topicconfig_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicconfig_csharp" style="color: inherit; text-decoration: inherit;">Topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cls.<wbr>Inputs.<wbr>Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_topicid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_csharp" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
 </span>
@@ -2519,6 +2585,14 @@ The following state arguments are supported:
         <span class="property-type">map[string]string</span>
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_topicconfig_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicconfig_go" style="color: inherit; text-decoration: inherit;">Topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Args</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topicid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_go" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
@@ -2667,6 +2741,14 @@ The following state arguments are supported:
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_topic_config_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topic_config_hcl" style="color: inherit; text-decoration: inherit;">topic_<wbr>config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">object</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_topic_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topic_id_hcl" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
 </span>
@@ -2813,6 +2895,14 @@ The following state arguments are supported:
         <span class="property-type">Map&lt;String,String&gt;</span>
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_topicconfig_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicconfig_java" style="color: inherit; text-decoration: inherit;">topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topicid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_java" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
@@ -2961,6 +3051,14 @@ The following state arguments are supported:
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_topicconfig_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicconfig_nodejs" style="color: inherit; text-decoration: inherit;">topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_topicid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_nodejs" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
 </span>
@@ -3107,6 +3205,14 @@ The following state arguments are supported:
         <span class="property-type">Mapping[str, str]</span>
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
+            title="Optional">
+        <span id="state_topic_config_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topic_config_python" style="color: inherit; text-decoration: inherit;">topic_<wbr>config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Args</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topic_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topic_id_python" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
@@ -3255,6 +3361,14 @@ The following state arguments are supported:
     </dt>
     <dd>Tag description list. Up to 10 tag key-value pairs are supported, and each tag key can only be bound to the same resource once. Tags are bound to the associated log topic.</dd><dt class="property-optional property-replacement"
             title="Optional">
+        <span id="state_topicconfig_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicconfig_yaml" style="color: inherit; text-decoration: inherit;">topic<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfig">Property Map</a></span>
+    </dt>
+    <dd>Log topic information. When creating a cloud product log task with <code>topicName</code> specified, a log topic with these attributes will be created.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_topicid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_yaml" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
 </span>
@@ -3279,6 +3393,1472 @@ The following state arguments are supported:
 
 
 
+
+## Supporting Types
+
+
+
+<h4 id="cloudproductlogtaskv2topicconfig">
+Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<pulumi-choosable type="language" values="python,go" class="inline">, Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="autosplit_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autosplit_csharp" style="color: inherit; text-decoration: inherit;">Auto<wbr>Split</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to enable automatic split. Default value: <code>true</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="billingmode_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#billingmode_csharp" style="color: inherit; text-decoration: inherit;">Billing<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Billing mode. Valid values: <code>0</code> (pay by usage), <code>1</code> (pay by original log volume, currently only available for a small number of customers).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="customkmsinfo_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#customkmsinfo_csharp" style="color: inherit; text-decoration: inherit;">Custom<wbr>Kms<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigcustomkmsinfo">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cls.<wbr>Inputs.<wbr>Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Custom<wbr>Kms<wbr>Info</a></span>
+    </dt>
+    <dd>User-defined KMS key information. If empty, the default key (alias <code>KMS-CLS</code>) is used. Only valid when <code>encryption</code> is <code>1</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="describes_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#describes_csharp" style="color: inherit; text-decoration: inherit;">Describes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Log topic description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryption_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryption_csharp" style="color: inherit; text-decoration: inherit;">Encryption</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: <code>0</code> (no encryption), <code>1</code> (kms-cls cloud product key encryption). Default value: <code>0</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="extends_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#extends_csharp" style="color: inherit; text-decoration: inherit;">Extends</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextends">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cls.<wbr>Inputs.<wbr>Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends</a></span>
+    </dt>
+    <dd>Topic extension information.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="hotperiod_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hotperiod_csharp" style="color: inherit; text-decoration: inherit;">Hot<wbr>Period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd><code>0</code>: turn off log settling. Non-<code>0</code>: the number of days of standard storage after enabling log settling. <code>hotPeriod</code> must be greater than or equal to 7 and less than <code>period</code>. Only effective when <code>storageType</code> is <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="issourcefrom_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#issourcefrom_csharp" style="color: inherit; text-decoration: inherit;">Is<wbr>Source<wbr>From</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to record the public network source IP and the server receiving time.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="iswebtracking_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswebtracking_csharp" style="color: inherit; text-decoration: inherit;">Is<wbr>Web<wbr>Tracking</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Free authentication switch. <code>false</code>: closed; <code>true</code>: enabled. Default value: <code>false</code>. When enabled, anonymous access to the log topic will be supported for specified operations.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="maxsplitpartitions_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxsplitpartitions_csharp" style="color: inherit; text-decoration: inherit;">Max<wbr>Split<wbr>Partitions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: <code>50</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitioncount_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitioncount_csharp" style="color: inherit; text-decoration: inherit;">Partition<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of log topic partitions. Default: 1, maximum: 10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="period_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#period_csharp" style="color: inherit; text-decoration: inherit;">Period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value <code>3640</code> means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value <code>3640</code> means permanent retention. Metric topic: 1 to 3600 days, value <code>3640</code> means permanent retention.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="storagetype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_csharp" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Log topic storage type. Valid values: <code>hot</code> (standard storage), <code>cold</code> (infrequent storage). Default value: <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_csharp" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom topic ID, format: <code>custom-part-appid</code>. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and <code>-</code>, must not start or end with <code>-</code>, and is 3 to 40 characters long. The user APPID should be appended at the end with <code>-</code>, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="autosplit_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autosplit_go" style="color: inherit; text-decoration: inherit;">Auto<wbr>Split</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to enable automatic split. Default value: <code>true</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="billingmode_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#billingmode_go" style="color: inherit; text-decoration: inherit;">Billing<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Billing mode. Valid values: <code>0</code> (pay by usage), <code>1</code> (pay by original log volume, currently only available for a small number of customers).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="customkmsinfo_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#customkmsinfo_go" style="color: inherit; text-decoration: inherit;">Custom<wbr>Kms<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigcustomkmsinfo">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Custom<wbr>Kms<wbr>Info</a></span>
+    </dt>
+    <dd>User-defined KMS key information. If empty, the default key (alias <code>KMS-CLS</code>) is used. Only valid when <code>encryption</code> is <code>1</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="describes_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#describes_go" style="color: inherit; text-decoration: inherit;">Describes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Log topic description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryption_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryption_go" style="color: inherit; text-decoration: inherit;">Encryption</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: <code>0</code> (no encryption), <code>1</code> (kms-cls cloud product key encryption). Default value: <code>0</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="extends_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#extends_go" style="color: inherit; text-decoration: inherit;">Extends</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextends">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends</a></span>
+    </dt>
+    <dd>Topic extension information.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="hotperiod_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hotperiod_go" style="color: inherit; text-decoration: inherit;">Hot<wbr>Period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd><code>0</code>: turn off log settling. Non-<code>0</code>: the number of days of standard storage after enabling log settling. <code>hotPeriod</code> must be greater than or equal to 7 and less than <code>period</code>. Only effective when <code>storageType</code> is <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="issourcefrom_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#issourcefrom_go" style="color: inherit; text-decoration: inherit;">Is<wbr>Source<wbr>From</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to record the public network source IP and the server receiving time.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="iswebtracking_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswebtracking_go" style="color: inherit; text-decoration: inherit;">Is<wbr>Web<wbr>Tracking</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Free authentication switch. <code>false</code>: closed; <code>true</code>: enabled. Default value: <code>false</code>. When enabled, anonymous access to the log topic will be supported for specified operations.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="maxsplitpartitions_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxsplitpartitions_go" style="color: inherit; text-decoration: inherit;">Max<wbr>Split<wbr>Partitions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: <code>50</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitioncount_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitioncount_go" style="color: inherit; text-decoration: inherit;">Partition<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of log topic partitions. Default: 1, maximum: 10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="period_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#period_go" style="color: inherit; text-decoration: inherit;">Period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value <code>3640</code> means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value <code>3640</code> means permanent retention. Metric topic: 1 to 3600 days, value <code>3640</code> means permanent retention.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="storagetype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_go" style="color: inherit; text-decoration: inherit;">Storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Log topic storage type. Valid values: <code>hot</code> (standard storage), <code>cold</code> (infrequent storage). Default value: <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_go" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom topic ID, format: <code>custom-part-appid</code>. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and <code>-</code>, must not start or end with <code>-</code>, and is 3 to 40 characters long. The user APPID should be appended at the end with <code>-</code>, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="auto_split_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_split_hcl" style="color: inherit; text-decoration: inherit;">auto_<wbr>split</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to enable automatic split. Default value: <code>true</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="billing_mode_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#billing_mode_hcl" style="color: inherit; text-decoration: inherit;">billing_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Billing mode. Valid values: <code>0</code> (pay by usage), <code>1</code> (pay by original log volume, currently only available for a small number of customers).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="custom_kms_info_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#custom_kms_info_hcl" style="color: inherit; text-decoration: inherit;">custom_<wbr>kms_<wbr>info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigcustomkmsinfo">object</a></span>
+    </dt>
+    <dd>User-defined KMS key information. If empty, the default key (alias <code>KMS-CLS</code>) is used. Only valid when <code>encryption</code> is <code>1</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="describes_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#describes_hcl" style="color: inherit; text-decoration: inherit;">describes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Log topic description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryption_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryption_hcl" style="color: inherit; text-decoration: inherit;">encryption</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: <code>0</code> (no encryption), <code>1</code> (kms-cls cloud product key encryption). Default value: <code>0</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="extends_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#extends_hcl" style="color: inherit; text-decoration: inherit;">extends</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextends">object</a></span>
+    </dt>
+    <dd>Topic extension information.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="hot_period_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hot_period_hcl" style="color: inherit; text-decoration: inherit;">hot_<wbr>period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd><code>0</code>: turn off log settling. Non-<code>0</code>: the number of days of standard storage after enabling log settling. <code>hotPeriod</code> must be greater than or equal to 7 and less than <code>period</code>. Only effective when <code>storageType</code> is <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="is_source_from_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_source_from_hcl" style="color: inherit; text-decoration: inherit;">is_<wbr>source_<wbr>from</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to record the public network source IP and the server receiving time.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="is_web_tracking_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_web_tracking_hcl" style="color: inherit; text-decoration: inherit;">is_<wbr>web_<wbr>tracking</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Free authentication switch. <code>false</code>: closed; <code>true</code>: enabled. Default value: <code>false</code>. When enabled, anonymous access to the log topic will be supported for specified operations.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="max_split_partitions_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#max_split_partitions_hcl" style="color: inherit; text-decoration: inherit;">max_<wbr>split_<wbr>partitions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: <code>50</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partition_count_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partition_count_hcl" style="color: inherit; text-decoration: inherit;">partition_<wbr>count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of log topic partitions. Default: 1, maximum: 10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="period_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#period_hcl" style="color: inherit; text-decoration: inherit;">period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value <code>3640</code> means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value <code>3640</code> means permanent retention. Metric topic: 1 to 3600 days, value <code>3640</code> means permanent retention.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="storage_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_hcl" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Log topic storage type. Valid values: <code>hot</code> (standard storage), <code>cold</code> (infrequent storage). Default value: <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topic_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_id_hcl" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom topic ID, format: <code>custom-part-appid</code>. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and <code>-</code>, must not start or end with <code>-</code>, and is 3 to 40 characters long. The user APPID should be appended at the end with <code>-</code>, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="autosplit_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autosplit_java" style="color: inherit; text-decoration: inherit;">auto<wbr>Split</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether to enable automatic split. Default value: <code>true</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="billingmode_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#billingmode_java" style="color: inherit; text-decoration: inherit;">billing<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Billing mode. Valid values: <code>0</code> (pay by usage), <code>1</code> (pay by original log volume, currently only available for a small number of customers).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="customkmsinfo_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#customkmsinfo_java" style="color: inherit; text-decoration: inherit;">custom<wbr>Kms<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigcustomkmsinfo">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Custom<wbr>Kms<wbr>Info</a></span>
+    </dt>
+    <dd>User-defined KMS key information. If empty, the default key (alias <code>KMS-CLS</code>) is used. Only valid when <code>encryption</code> is <code>1</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="describes_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#describes_java" style="color: inherit; text-decoration: inherit;">describes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Log topic description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryption_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryption_java" style="color: inherit; text-decoration: inherit;">encryption</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: <code>0</code> (no encryption), <code>1</code> (kms-cls cloud product key encryption). Default value: <code>0</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="extends__java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#extends__java" style="color: inherit; text-decoration: inherit;">extends_</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextends">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends</a></span>
+    </dt>
+    <dd>Topic extension information.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="hotperiod_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hotperiod_java" style="color: inherit; text-decoration: inherit;">hot<wbr>Period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd><code>0</code>: turn off log settling. Non-<code>0</code>: the number of days of standard storage after enabling log settling. <code>hotPeriod</code> must be greater than or equal to 7 and less than <code>period</code>. Only effective when <code>storageType</code> is <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="issourcefrom_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#issourcefrom_java" style="color: inherit; text-decoration: inherit;">is<wbr>Source<wbr>From</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether to record the public network source IP and the server receiving time.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="iswebtracking_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswebtracking_java" style="color: inherit; text-decoration: inherit;">is<wbr>Web<wbr>Tracking</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Free authentication switch. <code>false</code>: closed; <code>true</code>: enabled. Default value: <code>false</code>. When enabled, anonymous access to the log topic will be supported for specified operations.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="maxsplitpartitions_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxsplitpartitions_java" style="color: inherit; text-decoration: inherit;">max<wbr>Split<wbr>Partitions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: <code>50</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitioncount_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitioncount_java" style="color: inherit; text-decoration: inherit;">partition<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Number of log topic partitions. Default: 1, maximum: 10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="period_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#period_java" style="color: inherit; text-decoration: inherit;">period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value <code>3640</code> means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value <code>3640</code> means permanent retention. Metric topic: 1 to 3600 days, value <code>3640</code> means permanent retention.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="storagetype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_java" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Log topic storage type. Valid values: <code>hot</code> (standard storage), <code>cold</code> (infrequent storage). Default value: <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_java" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom topic ID, format: <code>custom-part-appid</code>. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and <code>-</code>, must not start or end with <code>-</code>, and is 3 to 40 characters long. The user APPID should be appended at the end with <code>-</code>, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="autosplit_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autosplit_nodejs" style="color: inherit; text-decoration: inherit;">auto<wbr>Split</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether to enable automatic split. Default value: <code>true</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="billingmode_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#billingmode_nodejs" style="color: inherit; text-decoration: inherit;">billing<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Billing mode. Valid values: <code>0</code> (pay by usage), <code>1</code> (pay by original log volume, currently only available for a small number of customers).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="customkmsinfo_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#customkmsinfo_nodejs" style="color: inherit; text-decoration: inherit;">custom<wbr>Kms<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigcustomkmsinfo">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Custom<wbr>Kms<wbr>Info</a></span>
+    </dt>
+    <dd>User-defined KMS key information. If empty, the default key (alias <code>KMS-CLS</code>) is used. Only valid when <code>encryption</code> is <code>1</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="describes_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#describes_nodejs" style="color: inherit; text-decoration: inherit;">describes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Log topic description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryption_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryption_nodejs" style="color: inherit; text-decoration: inherit;">encryption</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: <code>0</code> (no encryption), <code>1</code> (kms-cls cloud product key encryption). Default value: <code>0</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="extends_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#extends_nodejs" style="color: inherit; text-decoration: inherit;">extends</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextends">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends</a></span>
+    </dt>
+    <dd>Topic extension information.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="hotperiod_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hotperiod_nodejs" style="color: inherit; text-decoration: inherit;">hot<wbr>Period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd><code>0</code>: turn off log settling. Non-<code>0</code>: the number of days of standard storage after enabling log settling. <code>hotPeriod</code> must be greater than or equal to 7 and less than <code>period</code>. Only effective when <code>storageType</code> is <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="issourcefrom_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#issourcefrom_nodejs" style="color: inherit; text-decoration: inherit;">is<wbr>Source<wbr>From</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether to record the public network source IP and the server receiving time.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="iswebtracking_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswebtracking_nodejs" style="color: inherit; text-decoration: inherit;">is<wbr>Web<wbr>Tracking</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Free authentication switch. <code>false</code>: closed; <code>true</code>: enabled. Default value: <code>false</code>. When enabled, anonymous access to the log topic will be supported for specified operations.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="maxsplitpartitions_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxsplitpartitions_nodejs" style="color: inherit; text-decoration: inherit;">max<wbr>Split<wbr>Partitions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: <code>50</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitioncount_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitioncount_nodejs" style="color: inherit; text-decoration: inherit;">partition<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Number of log topic partitions. Default: 1, maximum: 10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="period_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#period_nodejs" style="color: inherit; text-decoration: inherit;">period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value <code>3640</code> means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value <code>3640</code> means permanent retention. Metric topic: 1 to 3600 days, value <code>3640</code> means permanent retention.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="storagetype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_nodejs" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Log topic storage type. Valid values: <code>hot</code> (standard storage), <code>cold</code> (infrequent storage). Default value: <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_nodejs" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Custom topic ID, format: <code>custom-part-appid</code>. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and <code>-</code>, must not start or end with <code>-</code>, and is 3 to 40 characters long. The user APPID should be appended at the end with <code>-</code>, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="auto_split_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_split_python" style="color: inherit; text-decoration: inherit;">auto_<wbr>split</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to enable automatic split. Default value: <code>true</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="billing_mode_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#billing_mode_python" style="color: inherit; text-decoration: inherit;">billing_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Billing mode. Valid values: <code>0</code> (pay by usage), <code>1</code> (pay by original log volume, currently only available for a small number of customers).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="custom_kms_info_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#custom_kms_info_python" style="color: inherit; text-decoration: inherit;">custom_<wbr>kms_<wbr>info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigcustomkmsinfo">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Custom<wbr>Kms<wbr>Info</a></span>
+    </dt>
+    <dd>User-defined KMS key information. If empty, the default key (alias <code>KMS-CLS</code>) is used. Only valid when <code>encryption</code> is <code>1</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="describes_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#describes_python" style="color: inherit; text-decoration: inherit;">describes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Log topic description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryption_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryption_python" style="color: inherit; text-decoration: inherit;">encryption</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: <code>0</code> (no encryption), <code>1</code> (kms-cls cloud product key encryption). Default value: <code>0</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="extends_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#extends_python" style="color: inherit; text-decoration: inherit;">extends</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextends">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends</a></span>
+    </dt>
+    <dd>Topic extension information.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="hot_period_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hot_period_python" style="color: inherit; text-decoration: inherit;">hot_<wbr>period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd><code>0</code>: turn off log settling. Non-<code>0</code>: the number of days of standard storage after enabling log settling. <code>hotPeriod</code> must be greater than or equal to 7 and less than <code>period</code>. Only effective when <code>storageType</code> is <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="is_source_from_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_source_from_python" style="color: inherit; text-decoration: inherit;">is_<wbr>source_<wbr>from</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to record the public network source IP and the server receiving time.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="is_web_tracking_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#is_web_tracking_python" style="color: inherit; text-decoration: inherit;">is_<wbr>web_<wbr>tracking</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Free authentication switch. <code>false</code>: closed; <code>true</code>: enabled. Default value: <code>false</code>. When enabled, anonymous access to the log topic will be supported for specified operations.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="max_split_partitions_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#max_split_partitions_python" style="color: inherit; text-decoration: inherit;">max_<wbr>split_<wbr>partitions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: <code>50</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partition_count_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partition_count_python" style="color: inherit; text-decoration: inherit;">partition_<wbr>count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Number of log topic partitions. Default: 1, maximum: 10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="period_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#period_python" style="color: inherit; text-decoration: inherit;">period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value <code>3640</code> means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value <code>3640</code> means permanent retention. Metric topic: 1 to 3600 days, value <code>3640</code> means permanent retention.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="storage_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storage_type_python" style="color: inherit; text-decoration: inherit;">storage_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Log topic storage type. Valid values: <code>hot</code> (standard storage), <code>cold</code> (infrequent storage). Default value: <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topic_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_id_python" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Custom topic ID, format: <code>custom-part-appid</code>. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and <code>-</code>, must not start or end with <code>-</code>, and is 3 to 40 characters long. The user APPID should be appended at the end with <code>-</code>, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="autosplit_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autosplit_yaml" style="color: inherit; text-decoration: inherit;">auto<wbr>Split</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether to enable automatic split. Default value: <code>true</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="billingmode_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#billingmode_yaml" style="color: inherit; text-decoration: inherit;">billing<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Billing mode. Valid values: <code>0</code> (pay by usage), <code>1</code> (pay by original log volume, currently only available for a small number of customers).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="customkmsinfo_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#customkmsinfo_yaml" style="color: inherit; text-decoration: inherit;">custom<wbr>Kms<wbr>Info</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigcustomkmsinfo">Property Map</a></span>
+    </dt>
+    <dd>User-defined KMS key information. If empty, the default key (alias <code>KMS-CLS</code>) is used. Only valid when <code>encryption</code> is <code>1</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="describes_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#describes_yaml" style="color: inherit; text-decoration: inherit;">describes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Log topic description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryption_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryption_yaml" style="color: inherit; text-decoration: inherit;">encryption</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Encryption-related parameters. Supported for encryption-enabled regions and allowlisted users; cannot be passed in other scenarios. Valid values: <code>0</code> (no encryption), <code>1</code> (kms-cls cloud product key encryption). Default value: <code>0</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="extends_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#extends_yaml" style="color: inherit; text-decoration: inherit;">extends</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextends">Property Map</a></span>
+    </dt>
+    <dd>Topic extension information.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="hotperiod_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#hotperiod_yaml" style="color: inherit; text-decoration: inherit;">hot<wbr>Period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd><code>0</code>: turn off log settling. Non-<code>0</code>: the number of days of standard storage after enabling log settling. <code>hotPeriod</code> must be greater than or equal to 7 and less than <code>period</code>. Only effective when <code>storageType</code> is <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="issourcefrom_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#issourcefrom_yaml" style="color: inherit; text-decoration: inherit;">is<wbr>Source<wbr>From</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether to record the public network source IP and the server receiving time.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="iswebtracking_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#iswebtracking_yaml" style="color: inherit; text-decoration: inherit;">is<wbr>Web<wbr>Tracking</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Free authentication switch. <code>false</code>: closed; <code>true</code>: enabled. Default value: <code>false</code>. When enabled, anonymous access to the log topic will be supported for specified operations.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="maxsplitpartitions_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxsplitpartitions_yaml" style="color: inherit; text-decoration: inherit;">max<wbr>Split<wbr>Partitions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Maximum number of partitions allowed for the topic if automatic split is enabled. Default value: <code>50</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitioncount_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitioncount_yaml" style="color: inherit; text-decoration: inherit;">partition<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Number of log topic partitions. Default: 1, maximum: 10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="period_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#period_yaml" style="color: inherit; text-decoration: inherit;">period</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Retention period, unit: days. Log topic (standard storage): 1 to 3600 days, value <code>3640</code> means permanent retention. Log topic (infrequent storage): 7 to 3600 days, value <code>3640</code> means permanent retention. Metric topic: 1 to 3600 days, value <code>3640</code> means permanent retention.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="storagetype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#storagetype_yaml" style="color: inherit; text-decoration: inherit;">storage<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Log topic storage type. Valid values: <code>hot</code> (standard storage), <code>cold</code> (infrequent storage). Default value: <code>hot</code>. Not supported for metric topics.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_yaml" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Custom topic ID, format: <code>custom-part-appid</code>. If not specified, an ID will be generated automatically. The custom part supports lowercase letters, digits and <code>-</code>, must not start or end with <code>-</code>, and is 3 to 40 characters long. The user APPID should be appended at the end with <code>-</code>, which can be queried at https://console.cloud.tencent.com/developer. If specified, it must be unique across all regions.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="cloudproductlogtaskv2topicconfigcustomkmsinfo">
+Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Custom<wbr>Kms<wbr>Info<pulumi-choosable type="language" values="python,go" class="inline">, Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Custom<wbr>Kms<wbr>Info<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="kmskeyid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_csharp" style="color: inherit; text-decoration: inherit;">Kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>KMS key ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="kmsregion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmsregion_csharp" style="color: inherit; text-decoration: inherit;">Kms<wbr>Region</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: <code>ap-guangzhou</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="kmskeyid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_go" style="color: inherit; text-decoration: inherit;">Kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>KMS key ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="kmsregion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmsregion_go" style="color: inherit; text-decoration: inherit;">Kms<wbr>Region</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: <code>ap-guangzhou</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="kms_key_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kms_key_id_hcl" style="color: inherit; text-decoration: inherit;">kms_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>KMS key ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="kms_region_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kms_region_hcl" style="color: inherit; text-decoration: inherit;">kms_<wbr>region</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: <code>ap-guangzhou</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="kmskeyid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_java" style="color: inherit; text-decoration: inherit;">kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>KMS key ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="kmsregion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmsregion_java" style="color: inherit; text-decoration: inherit;">kms<wbr>Region</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: <code>ap-guangzhou</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="kmskeyid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_nodejs" style="color: inherit; text-decoration: inherit;">kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>KMS key ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="kmsregion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmsregion_nodejs" style="color: inherit; text-decoration: inherit;">kms<wbr>Region</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: <code>ap-guangzhou</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="kms_key_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kms_key_id_python" style="color: inherit; text-decoration: inherit;">kms_<wbr>key_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>KMS key ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="kms_region_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kms_region_python" style="color: inherit; text-decoration: inherit;">kms_<wbr>region</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: <code>ap-guangzhou</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="kmskeyid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmskeyid_yaml" style="color: inherit; text-decoration: inherit;">kms<wbr>Key<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>KMS key ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="kmsregion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#kmsregion_yaml" style="color: inherit; text-decoration: inherit;">kms<wbr>Region</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>KMS region. Refer to Tencent Cloud KMS documentation for supported regions. Format: <code>ap-guangzhou</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="cloudproductlogtaskv2topicconfigextends">
+Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<pulumi-choosable type="language" values="python,go" class="inline">, Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="anonymousaccess_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#anonymousaccess_csharp" style="color: inherit; text-decoration: inherit;">Anonymous<wbr>Access</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccess">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cls.<wbr>Inputs.<wbr>Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access</a></span>
+    </dt>
+    <dd>Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="anonymousaccess_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#anonymousaccess_go" style="color: inherit; text-decoration: inherit;">Anonymous<wbr>Access</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccess">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access</a></span>
+    </dt>
+    <dd>Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="anonymous_access_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#anonymous_access_hcl" style="color: inherit; text-decoration: inherit;">anonymous_<wbr>access</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccess">object</a></span>
+    </dt>
+    <dd>Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="anonymousaccess_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#anonymousaccess_java" style="color: inherit; text-decoration: inherit;">anonymous<wbr>Access</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccess">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access</a></span>
+    </dt>
+    <dd>Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="anonymousaccess_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#anonymousaccess_nodejs" style="color: inherit; text-decoration: inherit;">anonymous<wbr>Access</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccess">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access</a></span>
+    </dt>
+    <dd>Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="anonymous_access_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#anonymous_access_python" style="color: inherit; text-decoration: inherit;">anonymous_<wbr>access</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccess">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access</a></span>
+    </dt>
+    <dd>Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="anonymousaccess_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#anonymousaccess_yaml" style="color: inherit; text-decoration: inherit;">anonymous<wbr>Access</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccess">Property Map</a></span>
+    </dt>
+    <dd>Log topic authentication free configuration information. Note: this field may return null, indicating that no valid value can be obtained.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="cloudproductlogtaskv2topicconfigextendsanonymousaccess">
+Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access<pulumi-choosable type="language" values="python,go" class="inline">, Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="conditions_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditions_csharp" style="color: inherit; text-decoration: inherit;">Conditions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccesscondition">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cls.<wbr>Inputs.<wbr>Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access<wbr>Condition&gt;</a></span>
+    </dt>
+    <dd>Condition list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="operations_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#operations_csharp" style="color: inherit; text-decoration: inherit;">Operations</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="conditions_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditions_go" style="color: inherit; text-decoration: inherit;">Conditions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccesscondition">[]Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access<wbr>Condition</a></span>
+    </dt>
+    <dd>Condition list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="operations_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#operations_go" style="color: inherit; text-decoration: inherit;">Operations</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="conditions_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditions_hcl" style="color: inherit; text-decoration: inherit;">conditions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccesscondition">list(object)</a></span>
+    </dt>
+    <dd>Condition list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="operations_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#operations_hcl" style="color: inherit; text-decoration: inherit;">operations</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="conditions_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditions_java" style="color: inherit; text-decoration: inherit;">conditions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccesscondition">List&lt;Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access<wbr>Condition&gt;</a></span>
+    </dt>
+    <dd>Condition list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="operations_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#operations_java" style="color: inherit; text-decoration: inherit;">operations</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="conditions_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditions_nodejs" style="color: inherit; text-decoration: inherit;">conditions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccesscondition">Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access<wbr>Condition[]</a></span>
+    </dt>
+    <dd>Condition list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="operations_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#operations_nodejs" style="color: inherit; text-decoration: inherit;">operations</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="conditions_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditions_python" style="color: inherit; text-decoration: inherit;">conditions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccesscondition">Sequence[Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access<wbr>Condition]</a></span>
+    </dt>
+    <dd>Condition list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="operations_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#operations_python" style="color: inherit; text-decoration: inherit;">operations</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="conditions_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditions_yaml" style="color: inherit; text-decoration: inherit;">conditions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#cloudproductlogtaskv2topicconfigextendsanonymousaccesscondition">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Condition list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="operations_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#operations_yaml" style="color: inherit; text-decoration: inherit;">operations</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Operation list, supporting trackLog (JS/HTTP upload log) and realtimeProducer (kafka protocol upload log).</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="cloudproductlogtaskv2topicconfigextendsanonymousaccesscondition">
+Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access<wbr>Condition<pulumi-choosable type="language" values="python,go" class="inline">, Cloud<wbr>Product<wbr>Log<wbr>Task<wbr>V2Topic<wbr>Config<wbr>Extends<wbr>Anonymous<wbr>Access<wbr>Condition<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="attributes_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attributes_csharp" style="color: inherit; text-decoration: inherit;">Attributes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Condition attribute, currently only VpcID is supported.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="conditionvalue_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditionvalue_csharp" style="color: inherit; text-decoration: inherit;">Condition<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The value of the corresponding conditional attribute.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_csharp" style="color: inherit; text-decoration: inherit;">Rule</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Conditional rule, <code>1</code>: equal, <code>2</code>: not equal.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="attributes_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attributes_go" style="color: inherit; text-decoration: inherit;">Attributes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Condition attribute, currently only VpcID is supported.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="conditionvalue_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditionvalue_go" style="color: inherit; text-decoration: inherit;">Condition<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The value of the corresponding conditional attribute.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_go" style="color: inherit; text-decoration: inherit;">Rule</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Conditional rule, <code>1</code>: equal, <code>2</code>: not equal.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="attributes_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attributes_hcl" style="color: inherit; text-decoration: inherit;">attributes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Condition attribute, currently only VpcID is supported.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="condition_value_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#condition_value_hcl" style="color: inherit; text-decoration: inherit;">condition_<wbr>value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The value of the corresponding conditional attribute.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_hcl" style="color: inherit; text-decoration: inherit;">rule</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Conditional rule, <code>1</code>: equal, <code>2</code>: not equal.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="attributes_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attributes_java" style="color: inherit; text-decoration: inherit;">attributes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Condition attribute, currently only VpcID is supported.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="conditionvalue_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditionvalue_java" style="color: inherit; text-decoration: inherit;">condition<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The value of the corresponding conditional attribute.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_java" style="color: inherit; text-decoration: inherit;">rule</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Conditional rule, <code>1</code>: equal, <code>2</code>: not equal.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="attributes_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attributes_nodejs" style="color: inherit; text-decoration: inherit;">attributes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Condition attribute, currently only VpcID is supported.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="conditionvalue_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditionvalue_nodejs" style="color: inherit; text-decoration: inherit;">condition<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The value of the corresponding conditional attribute.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_nodejs" style="color: inherit; text-decoration: inherit;">rule</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Conditional rule, <code>1</code>: equal, <code>2</code>: not equal.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="attributes_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attributes_python" style="color: inherit; text-decoration: inherit;">attributes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Condition attribute, currently only VpcID is supported.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="condition_value_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#condition_value_python" style="color: inherit; text-decoration: inherit;">condition_<wbr>value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The value of the corresponding conditional attribute.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_python" style="color: inherit; text-decoration: inherit;">rule</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Conditional rule, <code>1</code>: equal, <code>2</code>: not equal.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="attributes_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attributes_yaml" style="color: inherit; text-decoration: inherit;">attributes</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Condition attribute, currently only VpcID is supported.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="conditionvalue_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#conditionvalue_yaml" style="color: inherit; text-decoration: inherit;">condition<wbr>Value</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The value of the corresponding conditional attribute.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_yaml" style="color: inherit; text-decoration: inherit;">rule</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Conditional rule, <code>1</code>: equal, <code>2</code>: not equal.</dd></dl>
+</pulumi-choosable>
+</div>
 
 ## Import
 

@@ -119,6 +119,30 @@ def get_instances(result_output_file: Optional[_builtins.str] = None,
     example = tencentcloud.cdwdoris.get_instances()
     ```
 
+    ### Query cdwdoris instances by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    # by instance Id
+    example = tencentcloud.cdwdoris.get_instances(search_instance_id="cdwdoris-rhbflamd")
+    # by instance name
+    example2 = tencentcloud.cdwdoris.get_instances(search_instance_name="tf-example")
+    # by instance tags
+    example3 = tencentcloud.cdwdoris.get_instances(search_tags=[{
+        "tag_key": "createBy",
+        "tag_value": "Terraform",
+        "all_value": 0,
+    }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
+
 
     :param _builtins.str result_output_file: Used to save results.
     :param _builtins.str search_instance_id: The name of the cluster ID for the search.
@@ -158,6 +182,30 @@ def get_instances_output(result_output_file: pulumi.Input[Optional[Optional[_bui
 
     example = tencentcloud.cdwdoris.get_instances()
     ```
+
+    ### Query cdwdoris instances by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    # by instance Id
+    example = tencentcloud.cdwdoris.get_instances(search_instance_id="cdwdoris-rhbflamd")
+    # by instance name
+    example2 = tencentcloud.cdwdoris.get_instances(search_instance_name="tf-example")
+    # by instance tags
+    example3 = tencentcloud.cdwdoris.get_instances(search_tags=[{
+        "tag_key": "createBy",
+        "tag_value": "Terraform",
+        "all_value": 0,
+    }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
 
 
     :param _builtins.str result_output_file: Used to save results.

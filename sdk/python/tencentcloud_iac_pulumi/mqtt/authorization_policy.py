@@ -3,6 +3,7 @@
 
 import builtins as _builtins
 import sys
+from collections.abc import Sequence
 from typing import Optional, overload
 
 import pulumi
@@ -30,6 +31,7 @@ class AuthorizationPolicyArgs:
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ip: pulumi.Input[Optional[_builtins.str]] = None,
                  remark: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_items: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resources: pulumi.Input[Optional[_builtins.str]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -46,6 +48,7 @@ class AuthorizationPolicyArgs:
         :param pulumi.Input[_builtins.str] client_id: Condition - Client ID, supports regular expressions.
         :param pulumi.Input[_builtins.str] ip: Condition - Client IP address, supports IP or CIDR.
         :param pulumi.Input[_builtins.str] remark: Remarks, up to 128 characters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_items: Authorization resources, supports function expressions.
         :param pulumi.Input[_builtins.str] resources: Resources, requiring matching subscriptions.
         :param pulumi.Input[_builtins.str] username: Condition - Username.
         """
@@ -63,6 +66,8 @@ class AuthorizationPolicyArgs:
             pulumi.set(__self__, "ip", ip)
         if remark is not None:
             pulumi.set(__self__, "remark", remark)
+        if resource_items is not None:
+            pulumi.set(__self__, "resource_items", resource_items)
         if resources is not None:
             pulumi.set(__self__, "resources", resources)
         if username is not None:
@@ -201,6 +206,18 @@ class AuthorizationPolicyArgs:
         pulumi.set(self, "remark", value)
 
     @_builtins.property
+    @pulumi.getter(name="resourceItems")
+    def resource_items(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Authorization resources, supports function expressions.
+        """
+        return pulumi.get(self, "resource_items")
+
+    @resource_items.setter
+    def resource_items(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "resource_items", value)
+
+    @_builtins.property
     @pulumi.getter
     def resources(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -239,6 +256,7 @@ class _AuthorizationPolicyState:
                  priority: pulumi.Input[Optional[_builtins.int]] = None,
                  qos: pulumi.Input[Optional[_builtins.str]] = None,
                  remark: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_items: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resources: pulumi.Input[Optional[_builtins.str]] = None,
                  retain: pulumi.Input[Optional[_builtins.int]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None):
@@ -256,6 +274,7 @@ class _AuthorizationPolicyState:
         :param pulumi.Input[_builtins.int] priority: The strategy priority, the smaller the higher the priority, cannot be repeated.
         :param pulumi.Input[_builtins.str] qos: Condition: Quality of Service 0: At most once 1: At least once 2: Exactly once.
         :param pulumi.Input[_builtins.str] remark: Remarks, up to 128 characters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_items: Authorization resources, supports function expressions.
         :param pulumi.Input[_builtins.str] resources: Resources, requiring matching subscriptions.
         :param pulumi.Input[_builtins.int] retain: Condition - Reserved message 1, match reserved message; 2, match unreserved message, 3. match reserved and unreserved message.
         :param pulumi.Input[_builtins.str] username: Condition - Username.
@@ -282,6 +301,8 @@ class _AuthorizationPolicyState:
             pulumi.set(__self__, "qos", qos)
         if remark is not None:
             pulumi.set(__self__, "remark", remark)
+        if resource_items is not None:
+            pulumi.set(__self__, "resource_items", resource_items)
         if resources is not None:
             pulumi.set(__self__, "resources", resources)
         if retain is not None:
@@ -422,6 +443,18 @@ class _AuthorizationPolicyState:
         pulumi.set(self, "remark", value)
 
     @_builtins.property
+    @pulumi.getter(name="resourceItems")
+    def resource_items(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Authorization resources, supports function expressions.
+        """
+        return pulumi.get(self, "resource_items")
+
+    @resource_items.setter
+    def resource_items(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "resource_items", value)
+
+    @_builtins.property
     @pulumi.getter
     def resources(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -474,6 +507,7 @@ class AuthorizationPolicy(pulumi.CustomResource):
                  priority: pulumi.Input[Optional[_builtins.int]] = None,
                  qos: pulumi.Input[Optional[_builtins.str]] = None,
                  remark: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_items: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resources: pulumi.Input[Optional[_builtins.str]] = None,
                  retain: pulumi.Input[Optional[_builtins.int]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None,
@@ -500,7 +534,11 @@ class AuthorizationPolicy(pulumi.CustomResource):
             username="*root*",
             client_id="client",
             ip="192.168.1.1",
-            remark="policy remark.")
+            remark="policy remark.",
+            resource_items=[
+                "home/#",
+                "path/#",
+            ])
         ```
 
         ### Or
@@ -555,6 +593,7 @@ class AuthorizationPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] priority: The strategy priority, the smaller the higher the priority, cannot be repeated.
         :param pulumi.Input[_builtins.str] qos: Condition: Quality of Service 0: At most once 1: At least once 2: Exactly once.
         :param pulumi.Input[_builtins.str] remark: Remarks, up to 128 characters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_items: Authorization resources, supports function expressions.
         :param pulumi.Input[_builtins.str] resources: Resources, requiring matching subscriptions.
         :param pulumi.Input[_builtins.int] retain: Condition - Reserved message 1, match reserved message; 2, match unreserved message, 3. match reserved and unreserved message.
         :param pulumi.Input[_builtins.str] username: Condition - Username.
@@ -587,7 +626,11 @@ class AuthorizationPolicy(pulumi.CustomResource):
             username="*root*",
             client_id="client",
             ip="192.168.1.1",
-            remark="policy remark.")
+            remark="policy remark.",
+            resource_items=[
+                "home/#",
+                "path/#",
+            ])
         ```
 
         ### Or
@@ -655,6 +698,7 @@ class AuthorizationPolicy(pulumi.CustomResource):
                  priority: pulumi.Input[Optional[_builtins.int]] = None,
                  qos: pulumi.Input[Optional[_builtins.str]] = None,
                  remark: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_items: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resources: pulumi.Input[Optional[_builtins.str]] = None,
                  retain: pulumi.Input[Optional[_builtins.int]] = None,
                  username: pulumi.Input[Optional[_builtins.str]] = None,
@@ -691,6 +735,7 @@ class AuthorizationPolicy(pulumi.CustomResource):
                 raise TypeError("Missing required property 'qos'")
             __props__.__dict__["qos"] = qos
             __props__.__dict__["remark"] = remark
+            __props__.__dict__["resource_items"] = resource_items
             __props__.__dict__["resources"] = resources
             if retain is None and not opts.urn:
                 raise TypeError("Missing required property 'retain'")
@@ -718,6 +763,7 @@ class AuthorizationPolicy(pulumi.CustomResource):
             priority: pulumi.Input[Optional[_builtins.int]] = None,
             qos: pulumi.Input[Optional[_builtins.str]] = None,
             remark: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_items: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             resources: pulumi.Input[Optional[_builtins.str]] = None,
             retain: pulumi.Input[Optional[_builtins.int]] = None,
             username: pulumi.Input[Optional[_builtins.str]] = None) -> 'AuthorizationPolicy':
@@ -739,6 +785,7 @@ class AuthorizationPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] priority: The strategy priority, the smaller the higher the priority, cannot be repeated.
         :param pulumi.Input[_builtins.str] qos: Condition: Quality of Service 0: At most once 1: At least once 2: Exactly once.
         :param pulumi.Input[_builtins.str] remark: Remarks, up to 128 characters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_items: Authorization resources, supports function expressions.
         :param pulumi.Input[_builtins.str] resources: Resources, requiring matching subscriptions.
         :param pulumi.Input[_builtins.int] retain: Condition - Reserved message 1, match reserved message; 2, match unreserved message, 3. match reserved and unreserved message.
         :param pulumi.Input[_builtins.str] username: Condition - Username.
@@ -758,6 +805,7 @@ class AuthorizationPolicy(pulumi.CustomResource):
         __props__.__dict__["priority"] = priority
         __props__.__dict__["qos"] = qos
         __props__.__dict__["remark"] = remark
+        __props__.__dict__["resource_items"] = resource_items
         __props__.__dict__["resources"] = resources
         __props__.__dict__["retain"] = retain
         __props__.__dict__["username"] = username
@@ -850,6 +898,14 @@ class AuthorizationPolicy(pulumi.CustomResource):
         Remarks, up to 128 characters.
         """
         return pulumi.get(self, "remark")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceItems")
+    def resource_items(self) -> pulumi.Output[Sequence[_builtins.str]]:
+        """
+        Authorization resources, supports function expressions.
+        """
+        return pulumi.get(self, "resource_items")
 
     @_builtins.property
     @pulumi.getter

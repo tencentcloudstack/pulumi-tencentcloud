@@ -14,18 +14,180 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dcdb
     {
         /// <summary>
         /// Use this data source to query detailed information of dcdb instances
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instances1 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+        ///     {
+        ///         InstanceIds = new[]
+        ///         {
+        ///             "your_dcdb_instance1_id",
+        ///         },
+        ///         SearchName = "instancename",
+        ///         SearchKey = "search_key",
+        ///         ProjectIds = new[]
+        ///         {
+        ///             0,
+        ///         },
+        ///         ExclusterType = 0,
+        ///         IsFilterExcluster = true,
+        ///         IsFilterVpc = true,
+        ///         VpcId = "your_vpc_id",
+        ///         SubnetId = "your_subnet_id",
+        ///     });
+        /// 
+        ///     var instances2 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+        ///     {
+        ///         InstanceIds = new[]
+        ///         {
+        ///             "your_dcdb_instance2_id",
+        ///         },
+        ///     });
+        /// 
+        ///     var instances3 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchName = "instancename",
+        ///         SearchKey = "instances3",
+        ///         IsFilterExcluster = false,
+        ///         ExclusterType = 2,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
         /// </summary>
         public static Task<GetInstancesResult> InvokeAsync(GetInstancesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetInstancesResult>("tencentcloud:Dcdb/getInstances:getInstances", args ?? new GetInstancesArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of dcdb instances
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instances1 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+        ///     {
+        ///         InstanceIds = new[]
+        ///         {
+        ///             "your_dcdb_instance1_id",
+        ///         },
+        ///         SearchName = "instancename",
+        ///         SearchKey = "search_key",
+        ///         ProjectIds = new[]
+        ///         {
+        ///             0,
+        ///         },
+        ///         ExclusterType = 0,
+        ///         IsFilterExcluster = true,
+        ///         IsFilterVpc = true,
+        ///         VpcId = "your_vpc_id",
+        ///         SubnetId = "your_subnet_id",
+        ///     });
+        /// 
+        ///     var instances2 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+        ///     {
+        ///         InstanceIds = new[]
+        ///         {
+        ///             "your_dcdb_instance2_id",
+        ///         },
+        ///     });
+        /// 
+        ///     var instances3 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchName = "instancename",
+        ///         SearchKey = "instances3",
+        ///         IsFilterExcluster = false,
+        ///         ExclusterType = 2,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
         /// </summary>
         public static Output<GetInstancesResult> Invoke(GetInstancesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstancesResult>("tencentcloud:Dcdb/getInstances:getInstances", args ?? new GetInstancesInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of dcdb instances
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var instances1 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+        ///     {
+        ///         InstanceIds = new[]
+        ///         {
+        ///             "your_dcdb_instance1_id",
+        ///         },
+        ///         SearchName = "instancename",
+        ///         SearchKey = "search_key",
+        ///         ProjectIds = new[]
+        ///         {
+        ///             0,
+        ///         },
+        ///         ExclusterType = 0,
+        ///         IsFilterExcluster = true,
+        ///         IsFilterVpc = true,
+        ///         VpcId = "your_vpc_id",
+        ///         SubnetId = "your_subnet_id",
+        ///     });
+        /// 
+        ///     var instances2 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+        ///     {
+        ///         InstanceIds = new[]
+        ///         {
+        ///             "your_dcdb_instance2_id",
+        ///         },
+        ///     });
+        /// 
+        ///     var instances3 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+        ///     {
+        ///         SearchName = "instancename",
+        ///         SearchKey = "instances3",
+        ///         IsFilterExcluster = false,
+        ///         ExclusterType = 2,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
         /// </summary>
         public static Output<GetInstancesResult> Invoke(GetInstancesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetInstancesResult>("tencentcloud:Dcdb/getInstances:getInstances", args ?? new GetInstancesInvokeArgs(), options.WithDefaults());

@@ -106,9 +106,92 @@ class FlowLogConfig(pulumi.CustomResource):
                  flow_log_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a resource to create a vpc flow_log_config
+        Provides a resource to create a vpc flow log config
 
         ## Example Usage
+
+        ### If disable FlowLogs
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            image_name_regex="Final")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        logset = tencentcloud.cls.Logset("logset",
+            logset_name="delogsetmo",
+            tags={
+                "test": "test",
+            })
+        topic = tencentcloud.cls.Topic("topic",
+            topic_name="topic",
+            logset_id=logset.id,
+            auto_split=False,
+            max_split_partitions=20,
+            partition_count=1,
+            period=10,
+            storage_type="hot",
+            tags={
+                "test": "test",
+            })
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-flow-log-vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="vpc-flow-log-subnet",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.eni.Instance("example",
+            name="vpc-flow-log-eni",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            description="eni desc",
+            ipv4_count=1)
+        example_instance = tencentcloud.instance.Instance("example",
+            instance_name="ci-test-eni-attach",
+            availability_zone=zones.zones[0].name,
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_attachment = tencentcloud.eni.Attachment("example",
+            eni_id=example.id,
+            instance_id=example_instance.id)
+        example_flow_log = tencentcloud.vpc.FlowLog("example",
+            flow_log_name="tf-example-vpc-flow-log",
+            resource_type="NETWORKINTERFACE",
+            resource_id=example_attachment.eni_id,
+            traffic_type="ACCEPT",
+            vpc_id=vpc.id,
+            flow_log_description="this is a testing flow log",
+            cloud_log_id=topic.id,
+            storage_type="cls",
+            tags={
+                "testKey": "testValue",
+            })
+        config = tencentcloud.vpc.FlowLogConfig("config",
+            flow_log_id=example_flow_log.id,
+            enable=False)
+        ```
 
         ### If enable FlowLogs
 
@@ -154,9 +237,92 @@ class FlowLogConfig(pulumi.CustomResource):
                  args: FlowLogConfigArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a resource to create a vpc flow_log_config
+        Provides a resource to create a vpc flow log config
 
         ## Example Usage
+
+        ### If disable FlowLogs
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            image_name_regex="Final")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        logset = tencentcloud.cls.Logset("logset",
+            logset_name="delogsetmo",
+            tags={
+                "test": "test",
+            })
+        topic = tencentcloud.cls.Topic("topic",
+            topic_name="topic",
+            logset_id=logset.id,
+            auto_split=False,
+            max_split_partitions=20,
+            partition_count=1,
+            period=10,
+            storage_type="hot",
+            tags={
+                "test": "test",
+            })
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-flow-log-vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="vpc-flow-log-subnet",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        example = tencentcloud.eni.Instance("example",
+            name="vpc-flow-log-eni",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            description="eni desc",
+            ipv4_count=1)
+        example_instance = tencentcloud.instance.Instance("example",
+            instance_name="ci-test-eni-attach",
+            availability_zone=zones.zones[0].name,
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_attachment = tencentcloud.eni.Attachment("example",
+            eni_id=example.id,
+            instance_id=example_instance.id)
+        example_flow_log = tencentcloud.vpc.FlowLog("example",
+            flow_log_name="tf-example-vpc-flow-log",
+            resource_type="NETWORKINTERFACE",
+            resource_id=example_attachment.eni_id,
+            traffic_type="ACCEPT",
+            vpc_id=vpc.id,
+            flow_log_description="this is a testing flow log",
+            cloud_log_id=topic.id,
+            storage_type="cls",
+            tags={
+                "testKey": "testValue",
+            })
+        config = tencentcloud.vpc.FlowLogConfig("config",
+            flow_log_id=example_flow_log.id,
+            enable=False)
+        ```
 
         ### If enable FlowLogs
 

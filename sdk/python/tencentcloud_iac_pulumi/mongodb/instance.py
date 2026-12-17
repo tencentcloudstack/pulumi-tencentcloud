@@ -62,6 +62,7 @@ class InstanceArgs:
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] instance_name: Name of the Mongodb instance.
         :param pulumi.Input[_builtins.str] machine_type: Type of Mongodb instance, and available values include `HIO`(or `GIO` which will be deprecated, represents high IO) and `HIO10G`(or `TGIO` which will be deprecated, represents 10-gigabit high IO).
         :param pulumi.Input[_builtins.int] memory: Memory size. The minimum value is 2, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.
@@ -172,6 +173,7 @@ class InstanceArgs:
         - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         """
         return pulumi.get(self, "engine_version")
 
@@ -559,6 +561,7 @@ class _InstanceState:
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] hidden_zone: The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
         :param pulumi.Input[_builtins.int] in_maintenance: Switch time for instance configuration changes.
                - 0: When the adjustment is completed, perform the configuration task immediately. Default is 0.
@@ -778,6 +781,7 @@ class _InstanceState:
         - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1127,7 +1131,11 @@ class Instance(pulumi.CustomResource):
             vpc_id="vpc-i5yyodl9",
             subnet_id="subnet-hhi88a58",
             project_id=0,
-            password="Password@2026")
+            password="Password@2026",
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ### Update the CPU specification of the MongoDB instance.
@@ -1147,7 +1155,11 @@ class Instance(pulumi.CustomResource):
             subnet_id="subnet-hhi88a58",
             project_id=0,
             password="Password@2026",
-            cpu=2)
+            cpu=2,
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ### Or
@@ -1172,7 +1184,11 @@ class Instance(pulumi.CustomResource):
             vpc_id="vpc-i5yyodl9",
             subnet_id="subnet-hhi88a58",
             project_id=0,
-            password="Password@2026")
+            password="Password@2026",
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ### Create instance with auto encryption
@@ -1194,7 +1210,11 @@ class Instance(pulumi.CustomResource):
             project_id=0,
             password="Password@2026",
             data_encryption="TDE",
-            encryption_key_source="auto")
+            encryption_key_source="auto",
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ### Create instance with custom encryption
@@ -1218,7 +1238,11 @@ class Instance(pulumi.CustomResource):
             data_encryption="TDE",
             encryption_key_source="manual",
             key_id="kms-alias",
-            kms_region="ap-guangzhou")
+            kms_region="ap-guangzhou",
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ## API Reference
@@ -1288,6 +1312,7 @@ class Instance(pulumi.CustomResource):
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] hidden_zone: The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
         :param pulumi.Input[_builtins.int] in_maintenance: Switch time for instance configuration changes.
                - 0: When the adjustment is completed, perform the configuration task immediately. Default is 0.
@@ -1344,7 +1369,11 @@ class Instance(pulumi.CustomResource):
             vpc_id="vpc-i5yyodl9",
             subnet_id="subnet-hhi88a58",
             project_id=0,
-            password="Password@2026")
+            password="Password@2026",
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ### Update the CPU specification of the MongoDB instance.
@@ -1364,7 +1393,11 @@ class Instance(pulumi.CustomResource):
             subnet_id="subnet-hhi88a58",
             project_id=0,
             password="Password@2026",
-            cpu=2)
+            cpu=2,
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ### Or
@@ -1389,7 +1422,11 @@ class Instance(pulumi.CustomResource):
             vpc_id="vpc-i5yyodl9",
             subnet_id="subnet-hhi88a58",
             project_id=0,
-            password="Password@2026")
+            password="Password@2026",
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ### Create instance with auto encryption
@@ -1411,7 +1448,11 @@ class Instance(pulumi.CustomResource):
             project_id=0,
             password="Password@2026",
             data_encryption="TDE",
-            encryption_key_source="auto")
+            encryption_key_source="auto",
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ### Create instance with custom encryption
@@ -1435,7 +1476,11 @@ class Instance(pulumi.CustomResource):
             data_encryption="TDE",
             encryption_key_source="manual",
             key_id="kms-alias",
-            kms_region="ap-guangzhou")
+            kms_region="ap-guangzhou",
+            security_groups=[
+                "sg-8gbd3tj9",
+                "sg-2g6p85pr",
+            ])
         ```
 
         ## API Reference
@@ -1653,6 +1698,7 @@ class Instance(pulumi.CustomResource):
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] hidden_zone: The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
         :param pulumi.Input[_builtins.int] in_maintenance: Switch time for instance configuration changes.
                - 0: When the adjustment is completed, perform the configuration task immediately. Default is 0.
@@ -1808,6 +1854,7 @@ class Instance(pulumi.CustomResource):
         - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         """
         return pulumi.get(self, "engine_version")
 

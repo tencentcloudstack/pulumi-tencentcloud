@@ -3,4 +3,13 @@
 
 # Export this package's modules as members:
 from ._inputs import *
+from .clone_instance import *
 from .db_instance import *
+from .dbs_backup import *
+from .dbs_backup_policy_config import *
+from .get_db_engines import *
+from .get_sale_info import *
+from .get_specs import *
+from .standby_db_instance import *
+from .user import *
+from .user_privilege_config import *

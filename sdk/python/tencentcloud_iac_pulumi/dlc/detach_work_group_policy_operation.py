@@ -110,7 +110,33 @@ class DetachWorkGroupPolicyOperation(pulumi.CustomResource):
                  work_group_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Create a DetachWorkGroupPolicyOperation resource with the given unique name, props, and options.
+        Provides a resource to create a DLC detach work group policy operation
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.dlc.DetachWorkGroupPolicyOperation("example",
+            work_group_id=23184,
+            policy_sets=[{
+                "database": "tf_example_db",
+                "catalog": "DataLakeCatalog",
+                "table": "tf_example_table",
+                "operation": "ASSAYER",
+                "policy_type": "DATABASE",
+                "source": "USER",
+                "mode": "COMMON",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [DetachWorkGroupPolicy](https://www.tencentcloud.com/document/api/1155/62664)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -124,7 +150,33 @@ class DetachWorkGroupPolicyOperation(pulumi.CustomResource):
                  args: DetachWorkGroupPolicyOperationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a DetachWorkGroupPolicyOperation resource with the given unique name, props, and options.
+        Provides a resource to create a DLC detach work group policy operation
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.dlc.DetachWorkGroupPolicyOperation("example",
+            work_group_id=23184,
+            policy_sets=[{
+                "database": "tf_example_db",
+                "catalog": "DataLakeCatalog",
+                "table": "tf_example_table",
+                "operation": "ASSAYER",
+                "policy_type": "DATABASE",
+                "source": "USER",
+                "mode": "COMMON",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [DetachWorkGroupPolicy](https://www.tencentcloud.com/document/api/1155/62664)
+
 
         :param str resource_name: The name of the resource.
         :param DetachWorkGroupPolicyOperationArgs args: The arguments to use to populate this resource's properties.

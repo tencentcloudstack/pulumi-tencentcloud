@@ -10,6 +10,56 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Postgresql
 {
+    /// <summary>
+    /// Provides a resource to modify the privileges of a PostgreSQL account (one-time operation)
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Postgresql.AccountPrivilegesOperation("example", new()
+    ///     {
+    ///         DbInstanceId = "postgres-4wdeb0zv",
+    ///         UserName = "tf_example",
+    ///         ModifyPrivilegeSets = new[]
+    ///         {
+    ///             new Tencentcloud.Postgresql.Inputs.AccountPrivilegesOperationModifyPrivilegeSetArgs
+    ///             {
+    ///                 ModifyType = "grantObject",
+    ///                 DatabasePrivilege = new Tencentcloud.Postgresql.Inputs.AccountPrivilegesOperationModifyPrivilegeSetDatabasePrivilegeArgs
+    ///                 {
+    ///                     Object = new Tencentcloud.Postgresql.Inputs.AccountPrivilegesOperationModifyPrivilegeSetDatabasePrivilegeObjectArgs
+    ///                     {
+    ///                         ObjectType = "table",
+    ///                         ObjectName = "tf_table",
+    ///                         DatabaseName = "tf_db",
+    ///                         SchemaName = "public",
+    ///                     },
+    ///                     PrivilegeSets = new[]
+    ///                     {
+    ///                         "SELECT",
+    ///                         "INSERT",
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/409/78816)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Postgresql/accountPrivilegesOperation:AccountPrivilegesOperation")]
     public partial class AccountPrivilegesOperation : global::Pulumi.CustomResource
     {

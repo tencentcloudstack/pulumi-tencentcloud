@@ -308,6 +308,66 @@ class RocketmqVipInstance(pulumi.CustomResource):
         > **NOTE:** The instance cannot be downgraded, Include parameters `node_count`, `spec`, `storage_size`.
         **NOTE:** If `spec` is `rocket-vip-basic-2`, configuration changes are not supported.
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        # query availability zones
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        # create vpc
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        # create subnet
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[1].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        # create rocketmq vip instance
+        example = tencentcloud.tdmq.RocketmqVipInstance("example",
+            name="tx-example",
+            spec="rocket-vip-basic-2",
+            node_count=2,
+            storage_size=200,
+            zone_ids=[
+                zones.zones[0].id,
+                zones.zones[1].id,
+            ],
+            vpc_info={
+                "vpc_id": vpc.id,
+                "subnet_id": subnet.id,
+            },
+            time_span=1,
+            ip_rules=[{
+                "ip_rule": "0.0.0.0/0",
+                "allow": True,
+                "remark": "remark.",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=CreateRocketMQVipInstance&type=document&lang=en)
+          - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+        * Read:
+          - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+          - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+        * Update:
+          - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+          - [ModifyRocketMQCluster](https://www.tencentcloud.com/search/?wd=ModifyRocketMQCluster&type=document&lang=en)
+          - [ModifyRocketMQInstanceSpec](https://www.tencentcloud.com/search/?wd=ModifyRocketMQInstanceSpec&type=document&lang=en)
+        * Delete:
+          - [DeleteRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=DeleteRocketMQVipInstance&type=document&lang=en)
+          - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -331,6 +391,66 @@ class RocketmqVipInstance(pulumi.CustomResource):
 
         > **NOTE:** The instance cannot be downgraded, Include parameters `node_count`, `spec`, `storage_size`.
         **NOTE:** If `spec` is `rocket-vip-basic-2`, configuration changes are not supported.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        # query availability zones
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        # create vpc
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        # create subnet
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[1].name,
+            name="subnet-example",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        # create rocketmq vip instance
+        example = tencentcloud.tdmq.RocketmqVipInstance("example",
+            name="tx-example",
+            spec="rocket-vip-basic-2",
+            node_count=2,
+            storage_size=200,
+            zone_ids=[
+                zones.zones[0].id,
+                zones.zones[1].id,
+            ],
+            vpc_info={
+                "vpc_id": vpc.id,
+                "subnet_id": subnet.id,
+            },
+            time_span=1,
+            ip_rules=[{
+                "ip_rule": "0.0.0.0/0",
+                "allow": True,
+                "remark": "remark.",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create:
+          - [CreateRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=CreateRocketMQVipInstance&type=document&lang=en)
+          - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+        * Read:
+          - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+          - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+        * Update:
+          - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+          - [ModifyRocketMQCluster](https://www.tencentcloud.com/search/?wd=ModifyRocketMQCluster&type=document&lang=en)
+          - [ModifyRocketMQInstanceSpec](https://www.tencentcloud.com/search/?wd=ModifyRocketMQInstanceSpec&type=document&lang=en)
+        * Delete:
+          - [DeleteRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=DeleteRocketMQVipInstance&type=document&lang=en)
+          - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
 
 
         :param str resource_name: The name of the resource.

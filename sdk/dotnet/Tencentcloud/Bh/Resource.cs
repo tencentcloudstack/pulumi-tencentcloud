@@ -154,6 +154,24 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Bh
         public Output<int> IntranetAccess { get; private set; } = null!;
 
         /// <summary>
+        /// Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        /// </summary>
+        [Output("ioaResource")]
+        public Output<int> IoaResource { get; private set; } = null!;
+
+        /// <summary>
+        /// Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        /// </summary>
+        [Output("packageIoaBandwidth")]
+        public Output<int> PackageIoaBandwidth { get; private set; } = null!;
+
+        /// <summary>
+        /// Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+        /// </summary>
+        [Output("packageIoaUserCount")]
+        public Output<int> PackageIoaUserCount { get; private set; } = null!;
+
+        /// <summary>
         /// Billing mode, 1 for prepaid.
         /// </summary>
         [Output("payMode")]
@@ -327,6 +345,24 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Bh
         public Input<int>? IntranetAccess { get; set; }
 
         /// <summary>
+        /// Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        /// </summary>
+        [Input("ioaResource")]
+        public Input<int>? IoaResource { get; set; }
+
+        /// <summary>
+        /// Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        /// </summary>
+        [Input("packageIoaBandwidth")]
+        public Input<int>? PackageIoaBandwidth { get; set; }
+
+        /// <summary>
+        /// Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+        /// </summary>
+        [Input("packageIoaUserCount")]
+        public Input<int>? PackageIoaUserCount { get; set; }
+
+        /// <summary>
         /// Billing mode, 1 for prepaid.
         /// </summary>
         [Input("payMode", required: true)]
@@ -441,6 +477,24 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Bh
         /// </summary>
         [Input("intranetAccess")]
         public Input<int>? IntranetAccess { get; set; }
+
+        /// <summary>
+        /// Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).
+        /// </summary>
+        [Input("ioaResource")]
+        public Input<int>? IoaResource { get; set; }
+
+        /// <summary>
+        /// Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].
+        /// </summary>
+        [Input("packageIoaBandwidth")]
+        public Input<int>? PackageIoaBandwidth { get; set; }
+
+        /// <summary>
+        /// Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].
+        /// </summary>
+        [Input("packageIoaUserCount")]
+        public Input<int>? PackageIoaUserCount { get; set; }
 
         /// <summary>
         /// Billing mode, 1 for prepaid.

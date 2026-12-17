@@ -4,6 +4,77 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a sqlserver configInstanceSecurityGroups
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "sqlserver",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-example",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[4]?.name),
+ *     name: "subnet-example",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const securityGroup = new tencentcloud.security.Group("security_group", {
+ *     name: "sg-example",
+ *     description: "desc.",
+ * });
+ * const example = new tencentcloud.sqlserver.BasicInstance("example", {
+ *     name: "tf-example",
+ *     availabilityZone: zones.then(zones => zones.zones?.[4]?.name),
+ *     chargeType: "POSTPAID_BY_HOUR",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     projectId: 0,
+ *     memory: 4,
+ *     storage: 100,
+ *     cpu: 2,
+ *     machineType: "CLOUD_PREMIUM",
+ *     maintenanceWeekSets: [
+ *         1,
+ *         2,
+ *         3,
+ *     ],
+ *     maintenanceStartTime: "09:00",
+ *     maintenanceTimeSpan: 3,
+ *     tags: {
+ *         test: "test",
+ *     },
+ * });
+ * const exampleConfigInstanceSecurityGroups = new tencentcloud.sqlserver.ConfigInstanceSecurityGroups("example", {
+ *     instanceId: example.id,
+ *     securityGroupIdSets: [securityGroup.id],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/document/api/238/72727)
+ * * Read: [DescribeDBSecurityGroups](https://www.tencentcloud.com/document/api/238/72730)
+ * * Update: [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/document/api/238/72727)
+ *
+ * ## Import
+ *
+ * sqlserver configInstanceSecurityGroups can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Sqlserver/configInstanceSecurityGroups:ConfigInstanceSecurityGroups example mssql-i9ma6oy7
+ * ```
+ */
 export class ConfigInstanceSecurityGroups extends pulumi.CustomResource {
     /**
      * Get an existing ConfigInstanceSecurityGroups resource's state with the given name, ID, and optional extra

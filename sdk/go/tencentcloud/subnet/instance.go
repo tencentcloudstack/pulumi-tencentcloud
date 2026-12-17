@@ -18,6 +18,122 @@ import (
 //
 // ## Example Usage
 //
+// ### Create a normal VPC subnet
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:        pulumi.String("vpc-example"),
+//				CidrBlock:   pulumi.String("10.0.0.0/16"),
+//				IsMulticast: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				Name:             pulumi.String("subnet-example"),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### Create a CDC instance VPC subnet
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:        pulumi.String("vpc-example"),
+//				CidrBlock:   pulumi.String("10.0.0.0/16"),
+//				IsMulticast: pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				Name:             pulumi.String("subnet-example"),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				CdcId:            pulumi.String("cluster-lchwgxhs"),
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [CreateSubnet](https://www.tencentcloud.com/document/api/215/15782)
+//   - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+//   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+//   - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+//   - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+//
+// * Read:
+//   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+//   - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
+//
+// * Update:
+//   - [DescribeRouteTables](https://www.tencentcloud.com/document/api/215/15763)
+//   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
+//   - [ModifySubnetAttribute](https://www.tencentcloud.com/document/api/215/15781)
+//   - [ReplaceRouteTableAssociation](https://www.tencentcloud.com/document/api/215/15767)
+//
+// * Delete: [DeleteSubnet](https://www.tencentcloud.com/document/api/215/15783)
+//
 // ## Import
 //
 // Vpc subnet instance can be imported, e.g.

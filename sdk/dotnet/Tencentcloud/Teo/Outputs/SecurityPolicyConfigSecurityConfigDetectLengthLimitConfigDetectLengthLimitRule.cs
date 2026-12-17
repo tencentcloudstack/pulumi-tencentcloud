@@ -23,7 +23,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.SecurityPolicyConfigSecurityConfigDetectLengthLimitConfigDetectLengthLimitRuleCondition> Conditions;
         /// <summary>
-        /// Rule description. Output-only.
+        /// Rule description.
         /// </summary>
         public readonly string? Description;
         /// <summary>

@@ -6,6 +6,15 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of css deliverLogDownList
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDeliverLogDownList](https://www.tencentcloud.com/search/?wd=DescribeDeliverLogDownList&type=document&lang=en)
+ */
 export function getDeliverLogDownList(args?: GetDeliverLogDownListArgs, opts?: pulumi.InvokeOptions): Promise<GetDeliverLogDownListResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -18,6 +27,9 @@ export function getDeliverLogDownList(args?: GetDeliverLogDownListArgs, opts?: p
  * A collection of arguments for invoking getDeliverLogDownList.
  */
 export interface GetDeliverLogDownListArgs {
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -29,9 +41,21 @@ export interface GetDeliverLogDownListResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * List of log information.
+     */
     readonly logInfoLists: outputs.Css.GetDeliverLogDownListLogInfoList[];
     readonly resultOutputFile?: string;
 }
+/**
+ * Use this data source to query detailed information of css deliverLogDownList
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeDeliverLogDownList](https://www.tencentcloud.com/search/?wd=DescribeDeliverLogDownList&type=document&lang=en)
+ */
 export function getDeliverLogDownListOutput(args?: GetDeliverLogDownListOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDeliverLogDownListResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -44,5 +68,8 @@ export function getDeliverLogDownListOutput(args?: GetDeliverLogDownListOutputAr
  * A collection of arguments for invoking getDeliverLogDownList.
  */
 export interface GetDeliverLogDownListOutputArgs {
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

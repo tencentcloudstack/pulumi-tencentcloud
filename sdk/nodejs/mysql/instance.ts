@@ -97,6 +97,39 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
+ * ### Create a three node instance
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.mysql.Instance("example", {
+ *     internetService: 1,
+ *     engineVersion: "5.7",
+ *     chargeType: "POSTPAID",
+ *     rootPassword: "PassWord123",
+ *     slaveDeployMode: 1,
+ *     availabilityZone: zones.zones[0].name,
+ *     firstSlaveZone: zones.zones[1].name,
+ *     secondSlaveZone: zones.zones[1].name,
+ *     slaveSyncMode: 1,
+ *     instanceName: "tf-example-mysql",
+ *     memSize: 4000,
+ *     volumeSize: 200,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     intranetPort: 3306,
+ *     securityGroups: [securityGroup.id],
+ *     tags: {
+ *         name: "test",
+ *     },
+ *     parameters: {
+ *         character_set_server: "utf8",
+ *         max_connections: "1000",
+ *     },
+ * });
+ * ```
+ *
  * ### Create instance by custom clusterTopology
  *
  * ```typescript

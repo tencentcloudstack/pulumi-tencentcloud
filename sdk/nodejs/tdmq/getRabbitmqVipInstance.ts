@@ -6,6 +6,29 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of tdmq rabbitmqVipInstance
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const rabbitmqVipInstance = tencentcloud.tdmq.getRabbitmqVipInstance({
+ *     filters: [{
+ *         name: "",
+ *         values: [],
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRabbitMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVipInstances&type=document&lang=en)
+ */
 export function getRabbitmqVipInstance(args?: GetRabbitmqVipInstanceArgs, opts?: pulumi.InvokeOptions): Promise<GetRabbitmqVipInstanceResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -19,7 +42,13 @@ export function getRabbitmqVipInstance(args?: GetRabbitmqVipInstanceArgs, opts?:
  * A collection of arguments for invoking getRabbitmqVipInstance.
  */
 export interface GetRabbitmqVipInstanceArgs {
+    /**
+     * query condition filter.
+     */
     filters?: inputs.Tdmq.GetRabbitmqVipInstanceFilter[];
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -32,9 +61,35 @@ export interface GetRabbitmqVipInstanceResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * Instance information list.
+     */
     readonly instances: outputs.Tdmq.GetRabbitmqVipInstanceInstance[];
     readonly resultOutputFile?: string;
 }
+/**
+ * Use this data source to query detailed information of tdmq rabbitmqVipInstance
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const rabbitmqVipInstance = tencentcloud.tdmq.getRabbitmqVipInstance({
+ *     filters: [{
+ *         name: "",
+ *         values: [],
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRabbitMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVipInstances&type=document&lang=en)
+ */
 export function getRabbitmqVipInstanceOutput(args?: GetRabbitmqVipInstanceOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetRabbitmqVipInstanceResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -48,6 +103,12 @@ export function getRabbitmqVipInstanceOutput(args?: GetRabbitmqVipInstanceOutput
  * A collection of arguments for invoking getRabbitmqVipInstance.
  */
 export interface GetRabbitmqVipInstanceOutputArgs {
+    /**
+     * query condition filter.
+     */
     filters?: pulumi.Input<pulumi.Input<inputs.Tdmq.GetRabbitmqVipInstanceFilterArgs>[] | undefined>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

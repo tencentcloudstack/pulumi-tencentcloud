@@ -207,6 +207,53 @@ class BandwidthPackageAttachment(pulumi.CustomResource):
         """
         Provides a resource to create a vpc bandwidth_package_attachment
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name)
+        example = tencentcloud.vpc.BandwidthPackage("example",
+            network_type="BGP",
+            charge_type="TOP5_POSTPAID_BY_MONTH",
+            bandwidth_package_name="tf-example",
+            tags={
+                "createdBy": "terraform",
+            })
+        example_instance = tencentcloud.clb.Instance("example",
+            network_type="INTERNAL",
+            clb_name="tf-example",
+            project_id=0,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            tags={
+                "createdBy": "terraform",
+            })
+        attachment = tencentcloud.vpc.BandwidthPackageAttachment("attachment",
+            resource_id=example_instance.id,
+            bandwidth_package_id=example.id,
+            network_type="BGP",
+            resource_type="LoadBalance")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AddBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36923)
+        * Read: [DescribeBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/38516)
+        * Delete: [RemoveBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36917)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -224,6 +271,53 @@ class BandwidthPackageAttachment(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a vpc bandwidth_package_attachment
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="vpc-example",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            vpc_id=vpc.id,
+            name="subnet-example",
+            cidr_block="10.0.0.0/16",
+            availability_zone=zones.zones[0].name)
+        example = tencentcloud.vpc.BandwidthPackage("example",
+            network_type="BGP",
+            charge_type="TOP5_POSTPAID_BY_MONTH",
+            bandwidth_package_name="tf-example",
+            tags={
+                "createdBy": "terraform",
+            })
+        example_instance = tencentcloud.clb.Instance("example",
+            network_type="INTERNAL",
+            clb_name="tf-example",
+            project_id=0,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            tags={
+                "createdBy": "terraform",
+            })
+        attachment = tencentcloud.vpc.BandwidthPackageAttachment("attachment",
+            resource_id=example_instance.id,
+            bandwidth_package_id=example.id,
+            network_type="BGP",
+            resource_type="LoadBalance")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AddBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36923)
+        * Read: [DescribeBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/38516)
+        * Delete: [RemoveBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36917)
 
 
         :param str resource_name: The name of the resource.

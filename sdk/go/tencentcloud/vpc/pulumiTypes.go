@@ -806,7 +806,7 @@ type NetworkAclQuintupleNetworkAclQuintupleSetIngress struct {
 	Priority *int `pulumi:"priority"`
 	// Protocol, value: TCP,UDP, ICMP, ALL.
 	Protocol *string `pulumi:"protocol"`
-	// 源CIDR。.
+	// Source CIDR.
 	SourceCidr *string `pulumi:"sourceCidr"`
 	// source port (all, single port, range). When the protocol is ALL or ICMP, the port cannot be specified.
 	SourcePort *string `pulumi:"sourcePort"`
@@ -842,7 +842,7 @@ type NetworkAclQuintupleNetworkAclQuintupleSetIngressArgs struct {
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
 	// Protocol, value: TCP,UDP, ICMP, ALL.
 	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
-	// 源CIDR。.
+	// Source CIDR.
 	SourceCidr pulumi.StringPtrInput `pulumi:"sourceCidr"`
 	// source port (all, single port, range). When the protocol is ALL or ICMP, the port cannot be specified.
 	SourcePort pulumi.StringPtrInput `pulumi:"sourcePort"`
@@ -944,7 +944,7 @@ func (o NetworkAclQuintupleNetworkAclQuintupleSetIngressOutput) Protocol() pulum
 	return o.ApplyT(func(v NetworkAclQuintupleNetworkAclQuintupleSetIngress) *string { return v.Protocol }).(pulumi.StringPtrOutput)
 }
 
-// 源CIDR。.
+// Source CIDR.
 func (o NetworkAclQuintupleNetworkAclQuintupleSetIngressOutput) SourceCidr() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclQuintupleNetworkAclQuintupleSetIngress) *string { return v.SourceCidr }).(pulumi.StringPtrOutput)
 }

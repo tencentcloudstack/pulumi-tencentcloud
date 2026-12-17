@@ -173,6 +173,34 @@ def get_instances(excluster_type: Optional[_builtins.int] = None,
     """
     Use this data source to query detailed information of dcdb instances
 
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    instances1 = tencentcloud.dcdb.get_instances(instance_ids=["your_dcdb_instance1_id"],
+        search_name="instancename",
+        search_key="search_key",
+        project_ids=[0],
+        excluster_type=0,
+        is_filter_excluster=True,
+        is_filter_vpc=True,
+        vpc_id="your_vpc_id",
+        subnet_id="your_subnet_id")
+    instances2 = tencentcloud.dcdb.get_instances(instance_ids=["your_dcdb_instance2_id"])
+    instances3 = tencentcloud.dcdb.get_instances(search_name="instancename",
+        search_key="instances3",
+        is_filter_excluster=False,
+        excluster_type=2)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
+
 
     :param _builtins.int excluster_type: cluster excluster type.
     :param Sequence[_builtins.str] instance_ids: instance ids.
@@ -225,6 +253,34 @@ def get_instances_output(excluster_type: pulumi.Input[Optional[Optional[_builtin
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancesResult]:
     """
     Use this data source to query detailed information of dcdb instances
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    instances1 = tencentcloud.dcdb.get_instances(instance_ids=["your_dcdb_instance1_id"],
+        search_name="instancename",
+        search_key="search_key",
+        project_ids=[0],
+        excluster_type=0,
+        is_filter_excluster=True,
+        is_filter_vpc=True,
+        vpc_id="your_vpc_id",
+        subnet_id="your_subnet_id")
+    instances2 = tencentcloud.dcdb.get_instances(instance_ids=["your_dcdb_instance2_id"])
+    instances3 = tencentcloud.dcdb.get_instances(search_name="instancename",
+        search_key="instances3",
+        is_filter_excluster=False,
+        excluster_type=2)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
 
 
     :param _builtins.int excluster_type: cluster excluster type.

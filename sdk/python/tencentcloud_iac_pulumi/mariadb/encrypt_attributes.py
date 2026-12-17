@@ -106,7 +106,27 @@ class EncryptAttributes(pulumi.CustomResource):
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a EncryptAttributes resource with the given unique name, props, and options.
+        Provides a resource to create a mariadb encrypt_attributes
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        encrypt_attributes = tencentcloud.mariadb.EncryptAttributes("encrypt_attributes",
+            instance_id="tdsql-ow728lmc",
+            encrypt_enabled=1)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
+        * Read: [DescribeDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53462)
+        * Update: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -120,7 +140,27 @@ class EncryptAttributes(pulumi.CustomResource):
                  args: EncryptAttributesArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a EncryptAttributes resource with the given unique name, props, and options.
+        Provides a resource to create a mariadb encrypt_attributes
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        encrypt_attributes = tencentcloud.mariadb.EncryptAttributes("encrypt_attributes",
+            instance_id="tdsql-ow728lmc",
+            encrypt_enabled=1)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
+        * Read: [DescribeDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53462)
+        * Update: [ModifyDBEncryptAttributes](https://www.tencentcloud.com/document/api/237/53947)
+
 
         :param str resource_name: The name of the resource.
         :param EncryptAttributesArgs args: The arguments to use to populate this resource's properties.

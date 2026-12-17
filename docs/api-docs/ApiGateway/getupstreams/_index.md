@@ -156,6 +156,191 @@ data "tencentcloud_apigateway_getupstreams" "example" {
 </div>
 
 
+### Filtered Queries
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = tencentcloud.apigateway.getUpstreams({
+    upstreamId: "upstream-4n5bfklc",
+    filters: [{
+        name: "ServiceId",
+        values: ["service-hvg0uueg"],
+    }],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+example = tencentcloud.apigateway.get_upstreams(upstream_id="upstream-4n5bfklc",
+    filters=[{
+        "name": "ServiceId",
+        "values": ["service-hvg0uueg"],
+    }])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/apigateway"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := apigateway.GetUpstreams(ctx, &apigateway.GetUpstreamsArgs{
+			UpstreamId: "upstream-4n5bfklc",
+			Filters: []apigateway.GetUpstreamsFilter{
+				{
+					Name: "ServiceId",
+					Values: []string{
+						"service-hvg0uueg",
+					},
+				},
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = Tencentcloud.ApiGateway.GetUpstreams.Invoke(new()
+    {
+        UpstreamId = "upstream-4n5bfklc",
+        Filters = new[]
+        {
+            new Tencentcloud.ApiGateway.Inputs.GetUpstreamsFilterInputArgs
+            {
+                Name = "ServiceId",
+                Values = new[]
+                {
+                    "service-hvg0uueg",
+                },
+            },
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.ApiGateway.ApiGatewayFunctions;
+import com.pulumi.tencentcloud.ApiGateway.inputs.GetUpstreamsArgs;
+import com.pulumi.tencentcloud.ApiGateway.inputs.GetUpstreamsFilterArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var example = ApiGatewayFunctions.getUpstreams(GetUpstreamsArgs.builder()
+            .upstreamId("upstream-4n5bfklc")
+            .filters(GetUpstreamsFilterArgs.builder()
+                .name("ServiceId")
+                .values("service-hvg0uueg")
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  example:
+    fn::invoke:
+      function: tencentcloud:ApiGateway:getUpstreams
+      arguments:
+        upstreamId: upstream-4n5bfklc
+        filters:
+          - name: ServiceId
+            values:
+              - service-hvg0uueg
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_apigateway_getupstreams" "example" {
+  upstream_id = "upstream-4n5bfklc"
+  filters {
+    name   = "ServiceId"
+    values = ["service-hvg0uueg"]
+  }
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeUpstreamBindApis](https://www.tencentcloud.com/search/?wd=DescribeUpstreamBindApis&type=document&lang=en)
 
 
 

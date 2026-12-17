@@ -10,6 +10,72 @@ import * as utilities from "../utilities";
  * Provides a resource to create a sqlserver wan ip config
  *
  * ## Example Usage
+ *
+ * ### Open wan ip for SQL instance
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.sqlserver.WanIpConfig("example", {
+ *     instanceId: "mssql-gy1lc54f",
+ *     enableWanIp: true,
+ * });
+ * ```
+ *
+ * ### Close wan ip for SQL instance
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.sqlserver.WanIpConfig("example", {
+ *     instanceId: "mssql-gy1lc54f",
+ *     enableWanIp: false,
+ * });
+ * ```
+ *
+ * ### Open wan ip for SQL read only group
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.sqlserver.WanIpConfig("example", {
+ *     instanceId: "mssql-gy1lc54f",
+ *     roGroupId: "mssqlrg-hyxotm31",
+ *     enableWanIp: true,
+ * });
+ * ```
+ *
+ * ### Close wan ip for SQL read only group
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.sqlserver.WanIpConfig("example", {
+ *     instanceId: "mssql-gy1lc54f",
+ *     roGroupId: "mssqlrg-hyxotm31",
+ *     enableWanIp: false,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+ *   - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+ *   - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
+ * * Read:
+ *   - [DescribeDBInstances](https://www.tencentcloud.com/document/api/238/32115)
+ *   - [DescribeReadOnlyGroupList](https://www.tencentcloud.com/document/api/238/72738)
+ * * Update:
+ *   - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+ *   - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+ *   - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
  */
 export class WanIpConfig extends pulumi.CustomResource {
     /**

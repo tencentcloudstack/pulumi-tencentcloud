@@ -46,6 +46,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// Rate limiting rule configuration.
         /// </summary>
         public readonly Outputs.SecurityPolicyConfigSecurityPolicyRateLimitingRules? RateLimitingRules;
+        /// <summary>
+        /// Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+        /// </summary>
+        public readonly Outputs.SecurityPolicyConfigSecurityPolicySecurityHeadersToOrigin? SecurityHeadersToOrigin;
 
         [OutputConstructor]
         private SecurityPolicyConfigSecurityPolicy(
@@ -63,7 +67,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
 
             Outputs.SecurityPolicyConfigSecurityPolicyManagedRules? managedRules,
 
-            Outputs.SecurityPolicyConfigSecurityPolicyRateLimitingRules? rateLimitingRules)
+            Outputs.SecurityPolicyConfigSecurityPolicyRateLimitingRules? rateLimitingRules,
+
+            Outputs.SecurityPolicyConfigSecurityPolicySecurityHeadersToOrigin? securityHeadersToOrigin)
         {
             BotManagement = botManagement;
             BotManagementLite = botManagementLite;
@@ -73,6 +79,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
             HttpDdosProtection = httpDdosProtection;
             ManagedRules = managedRules;
             RateLimitingRules = rateLimitingRules;
+            SecurityHeadersToOrigin = securityHeadersToOrigin;
         }
     }
 }

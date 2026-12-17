@@ -173,7 +173,34 @@ class ProgramFpgaImage(pulumi.CustomResource):
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a ProgramFpgaImage resource with the given unique name, props, and options.
+        Provides a resource to create a cvm program_fpga_image
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        program_fpga_image = tencentcloud.cvm.ProgramFpgaImage("program_fpga_image",
+            instance_id="ins-xxxxxx",
+            fpga_url="",
+            dbd_fs="")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ProgramFpgaImage](https://www.tencentcloud.com/search/?wd=ProgramFpgaImage&type=document&lang=en)
+
+        ## Import
+
+        cvm program_fpga_image can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Cvm/programFpgaImage:ProgramFpgaImage program_fpga_image program_fpga_image_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -189,7 +216,34 @@ class ProgramFpgaImage(pulumi.CustomResource):
                  args: ProgramFpgaImageArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ProgramFpgaImage resource with the given unique name, props, and options.
+        Provides a resource to create a cvm program_fpga_image
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        program_fpga_image = tencentcloud.cvm.ProgramFpgaImage("program_fpga_image",
+            instance_id="ins-xxxxxx",
+            fpga_url="",
+            dbd_fs="")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [ProgramFpgaImage](https://www.tencentcloud.com/search/?wd=ProgramFpgaImage&type=document&lang=en)
+
+        ## Import
+
+        cvm program_fpga_image can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Cvm/programFpgaImage:ProgramFpgaImage program_fpga_image program_fpga_image_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ProgramFpgaImageArgs args: The arguments to use to populate this resource's properties.

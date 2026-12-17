@@ -349,7 +349,52 @@ class AlarmPolicy(pulumi.CustomResource):
                  type: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
-        Create a AlarmPolicy resource with the given unique name, props, and options.
+        Provides a resource to create a Config alarm policy.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.config.AlarmPolicy("example",
+            name="tf-example",
+            type=1,
+            event_scopes=[1],
+            risk_levels=[
+                1,
+                2,
+            ],
+            notice_time="09:30:00~23:30:00",
+            notification_mechanism="Send in real time",
+            status=1,
+            notice_periods=[
+                1,
+                2,
+                3,
+                4,
+                5,
+            ],
+            description="tf example alarm policy")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AddAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85014)
+        * Read: [ListAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85013)
+        * Update: [UpdateAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85012)
+        * Delete: [DeleteAlarmPolicy](https://www.tencentcloud.com/document/api/1164/84988)
+
+        ## Import
+
+        Config alarm policy can be imported using the alarmPolicyId, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Config/alarmPolicy:AlarmPolicy example 65
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -370,7 +415,52 @@ class AlarmPolicy(pulumi.CustomResource):
                  args: AlarmPolicyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a AlarmPolicy resource with the given unique name, props, and options.
+        Provides a resource to create a Config alarm policy.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.config.AlarmPolicy("example",
+            name="tf-example",
+            type=1,
+            event_scopes=[1],
+            risk_levels=[
+                1,
+                2,
+            ],
+            notice_time="09:30:00~23:30:00",
+            notification_mechanism="Send in real time",
+            status=1,
+            notice_periods=[
+                1,
+                2,
+                3,
+                4,
+                5,
+            ],
+            description="tf example alarm policy")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [AddAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85014)
+        * Read: [ListAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85013)
+        * Update: [UpdateAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85012)
+        * Delete: [DeleteAlarmPolicy](https://www.tencentcloud.com/document/api/1164/84988)
+
+        ## Import
+
+        Config alarm policy can be imported using the alarmPolicyId, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Config/alarmPolicy:AlarmPolicy example 65
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param AlarmPolicyArgs args: The arguments to use to populate this resource's properties.

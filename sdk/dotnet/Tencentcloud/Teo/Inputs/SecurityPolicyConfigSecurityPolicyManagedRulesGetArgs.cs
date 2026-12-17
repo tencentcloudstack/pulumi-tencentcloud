@@ -26,7 +26,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
         public Input<string> DetectionOnly { get; set; } = null!;
 
         /// <summary>
-        /// Indicates whether the managed rule is enabled. valid values: &lt;li&gt;on: enabled. all managed rules take effect as configured;&lt;/li&gt; &lt;li&gt;off: disabled. all managed rules do not take effect.&lt;/li&gt;.
+        /// Whether the semantic analysis rule is enabled. Valid values: `On`, `Off`.
         /// </summary>
         [Input("enabled", required: true)]
         public Input<string> Enabled { get; set; } = null!;
@@ -54,6 +54,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
         /// </summary>
         [Input("semanticAnalysis")]
         public Input<string>? SemanticAnalysis { get; set; }
+
+        /// <summary>
+        /// Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.
+        /// </summary>
+        [Input("semanticAnalysisRules")]
+        public Input<Inputs.SecurityPolicyConfigSecurityPolicyManagedRulesSemanticAnalysisRulesGetArgs>? SemanticAnalysisRules { get; set; }
 
         public SecurityPolicyConfigSecurityPolicyManagedRulesGetArgs()
         {

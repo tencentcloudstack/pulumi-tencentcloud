@@ -12,6 +12,51 @@ import (
 )
 
 // Use this data source to query detailed information of cynosdb proxyNode
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cynosdb"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cynosdb.GetProxyNode(ctx, &cynosdb.GetProxyNodeArgs{
+//				OrderBy:     pulumi.StringRef("CREATETIME"),
+//				OrderByType: pulumi.StringRef("DESC"),
+//				Filters: []cynosdb.GetProxyNodeFilter{
+//					{
+//						Names: []string{
+//							"ClusterId",
+//						},
+//						Values: []string{
+//							"cynosdbmysql-cgd2gpwr",
+//						},
+//						ExactMatch: pulumi.BoolRef(false),
+//						Name:       pulumi.StringRef("ClusterId"),
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeProxyNodes](https://www.tencentcloud.com/document/api/1098/56557)
 func GetProxyNode(ctx *pulumi.Context, args *GetProxyNodeArgs, opts ...pulumi.InvokeOption) (*GetProxyNodeResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetProxyNodeResult

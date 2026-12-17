@@ -203,6 +203,89 @@ class Association(pulumi.CustomResource):
 
         ## Example Usage
 
+        ### Bind elastic public IP By Instance ID
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            image_name_regex="Final")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="example-vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="example-vpc",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        eip = tencentcloud.eip.Instance("eip",
+            name="example-eip",
+            internet_charge_type="TRAFFIC_POSTPAID_BY_HOUR",
+            type="EIP")
+        example = tencentcloud.instance.Instance("example",
+            instance_name="example-cvm",
+            availability_zone=zones.zones[0].name,
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_association = tencentcloud.eip.Association("example",
+            eip_id=eip.id,
+            instance_id=example.id)
+        ```
+
+        ### Bind elastic public IP By elastic network card
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="example-vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="example-vpc",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        eni = tencentcloud.eni.Instance("eni",
+            name="example-eni",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            description="eni desc",
+            ipv4_count=1)
+        eip = tencentcloud.eip.Instance("eip",
+            name="example-eip",
+            internet_charge_type="TRAFFIC_POSTPAID_BY_HOUR",
+            type="EIP")
+        example = tencentcloud.eip.Association("example",
+            eip_id=eip.id,
+            network_interface_id=eni.id,
+            private_ip=eni.ipv4_infos[0].ip)
+        ```
+
         ### Bind elastic public IP By WAF(SaaS)
 
         ```python
@@ -259,6 +342,89 @@ class Association(pulumi.CustomResource):
         > **NOTE:** Please DO NOT define `allocate_public_ip` in `Instance.Instance` resource when using `Eip.Association`.
 
         ## Example Usage
+
+        ### Bind elastic public IP By Instance ID
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+            image_name_regex="Final")
+        instance_types = tencentcloud.instance.get_types(filters=[
+                {
+                    "name": "zone",
+                    "values": [zones.zones[0].name],
+                },
+                {
+                    "name": "instance-family",
+                    "values": ["S5"],
+                },
+            ],
+            cpu_core_count=2,
+            exclude_sold_out=True)
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="example-vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="example-vpc",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        eip = tencentcloud.eip.Instance("eip",
+            name="example-eip",
+            internet_charge_type="TRAFFIC_POSTPAID_BY_HOUR",
+            type="EIP")
+        example = tencentcloud.instance.Instance("example",
+            instance_name="example-cvm",
+            availability_zone=zones.zones[0].name,
+            image_id=image.images[0].image_id,
+            instance_type=instance_types.instance_types[0].instance_type,
+            system_disk_type="CLOUD_PREMIUM",
+            disable_security_service=True,
+            disable_monitor_service=True,
+            vpc_id=vpc.id,
+            subnet_id=subnet.id)
+        example_association = tencentcloud.eip.Association("example",
+            eip_id=eip.id,
+            instance_id=example.id)
+        ```
+
+        ### Bind elastic public IP By elastic network card
+
+        ```python
+        import pulumi
+        import pulumi_tencentcloud as tencentcloud
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+        vpc = tencentcloud.vpc.Instance("vpc",
+            name="example-vpc",
+            cidr_block="10.0.0.0/16")
+        subnet = tencentcloud.subnet.Instance("subnet",
+            availability_zone=zones.zones[0].name,
+            name="example-vpc",
+            vpc_id=vpc.id,
+            cidr_block="10.0.0.0/16",
+            is_multicast=False)
+        eni = tencentcloud.eni.Instance("eni",
+            name="example-eni",
+            vpc_id=vpc.id,
+            subnet_id=subnet.id,
+            description="eni desc",
+            ipv4_count=1)
+        eip = tencentcloud.eip.Instance("eip",
+            name="example-eip",
+            internet_charge_type="TRAFFIC_POSTPAID_BY_HOUR",
+            type="EIP")
+        example = tencentcloud.eip.Association("example",
+            eip_id=eip.id,
+            network_interface_id=eni.id,
+            private_ip=eni.ipv4_infos[0].ip)
+        ```
 
         ### Bind elastic public IP By WAF(SaaS)
 

@@ -25,6 +25,11 @@ export type EdgeAclRule = import("./edgeAclRule").EdgeAclRule;
 export const EdgeAclRule: typeof import("./edgeAclRule").EdgeAclRule = null as any;
 utilities.lazyLoad(exports, ["EdgeAclRule"], () => require("./edgeAclRule"));
 
+export { EdgeAclRuleOrderConfigArgs, EdgeAclRuleOrderConfigState } from "./edgeAclRuleOrderConfig";
+export type EdgeAclRuleOrderConfig = import("./edgeAclRuleOrderConfig").EdgeAclRuleOrderConfig;
+export const EdgeAclRuleOrderConfig: typeof import("./edgeAclRuleOrderConfig").EdgeAclRuleOrderConfig = null as any;
+utilities.lazyLoad(exports, ["EdgeAclRuleOrderConfig"], () => require("./edgeAclRuleOrderConfig"));
+
 export { MemberGroupConfigArgs, MemberGroupConfigState } from "./memberGroupConfig";
 export type MemberGroupConfig = import("./memberGroupConfig").MemberGroupConfig;
 export const MemberGroupConfig: typeof import("./memberGroupConfig").MemberGroupConfig = null as any;
@@ -34,6 +39,11 @@ export { NatAclRuleArgs, NatAclRuleState } from "./natAclRule";
 export type NatAclRule = import("./natAclRule").NatAclRule;
 export const NatAclRule: typeof import("./natAclRule").NatAclRule = null as any;
 utilities.lazyLoad(exports, ["NatAclRule"], () => require("./natAclRule"));
+
+export { NatAclRuleOrderConfigArgs, NatAclRuleOrderConfigState } from "./natAclRuleOrderConfig";
+export type NatAclRuleOrderConfig = import("./natAclRuleOrderConfig").NatAclRuleOrderConfig;
+export const NatAclRuleOrderConfig: typeof import("./natAclRuleOrderConfig").NatAclRuleOrderConfig = null as any;
+utilities.lazyLoad(exports, ["NatAclRuleOrderConfig"], () => require("./natAclRuleOrderConfig"));
 
 export { RuleGroupArgs, RuleGroupState } from "./ruleGroup";
 export type RuleGroup = import("./ruleGroup").RuleGroup;
@@ -45,15 +55,30 @@ export type SecurityGroupRule = import("./securityGroupRule").SecurityGroupRule;
 export const SecurityGroupRule: typeof import("./securityGroupRule").SecurityGroupRule = null as any;
 utilities.lazyLoad(exports, ["SecurityGroupRule"], () => require("./securityGroupRule"));
 
+export { SecurityGroupRuleOrderConfigArgs, SecurityGroupRuleOrderConfigState } from "./securityGroupRuleOrderConfig";
+export type SecurityGroupRuleOrderConfig = import("./securityGroupRuleOrderConfig").SecurityGroupRuleOrderConfig;
+export const SecurityGroupRuleOrderConfig: typeof import("./securityGroupRuleOrderConfig").SecurityGroupRuleOrderConfig = null as any;
+utilities.lazyLoad(exports, ["SecurityGroupRuleOrderConfig"], () => require("./securityGroupRuleOrderConfig"));
+
 export { StrategyArgs, StrategyState } from "./strategy";
 export type Strategy = import("./strategy").Strategy;
 export const Strategy: typeof import("./strategy").Strategy = null as any;
 utilities.lazyLoad(exports, ["Strategy"], () => require("./strategy"));
 
+export { StrategyOrderConfigArgs, StrategyOrderConfigState } from "./strategyOrderConfig";
+export type StrategyOrderConfig = import("./strategyOrderConfig").StrategyOrderConfig;
+export const StrategyOrderConfig: typeof import("./strategyOrderConfig").StrategyOrderConfig = null as any;
+utilities.lazyLoad(exports, ["StrategyOrderConfig"], () => require("./strategyOrderConfig"));
+
 export { VpcAclRuleArgs, VpcAclRuleState } from "./vpcAclRule";
 export type VpcAclRule = import("./vpcAclRule").VpcAclRule;
 export const VpcAclRule: typeof import("./vpcAclRule").VpcAclRule = null as any;
 utilities.lazyLoad(exports, ["VpcAclRule"], () => require("./vpcAclRule"));
+
+export { VpcAclRuleOrderConfigArgs, VpcAclRuleOrderConfigState } from "./vpcAclRuleOrderConfig";
+export type VpcAclRuleOrderConfig = import("./vpcAclRuleOrderConfig").VpcAclRuleOrderConfig;
+export const VpcAclRuleOrderConfig: typeof import("./vpcAclRuleOrderConfig").VpcAclRuleOrderConfig = null as any;
+utilities.lazyLoad(exports, ["VpcAclRuleOrderConfig"], () => require("./vpcAclRuleOrderConfig"));
 
 
 const _module = {
@@ -68,18 +93,28 @@ const _module = {
                 return new CfwShareRoleConfig(name, <any>undefined, { urn })
             case "tencentcloud:Fwm/edgeAclRule:EdgeAclRule":
                 return new EdgeAclRule(name, <any>undefined, { urn })
+            case "tencentcloud:Fwm/edgeAclRuleOrderConfig:EdgeAclRuleOrderConfig":
+                return new EdgeAclRuleOrderConfig(name, <any>undefined, { urn })
             case "tencentcloud:Fwm/memberGroupConfig:MemberGroupConfig":
                 return new MemberGroupConfig(name, <any>undefined, { urn })
             case "tencentcloud:Fwm/natAclRule:NatAclRule":
                 return new NatAclRule(name, <any>undefined, { urn })
+            case "tencentcloud:Fwm/natAclRuleOrderConfig:NatAclRuleOrderConfig":
+                return new NatAclRuleOrderConfig(name, <any>undefined, { urn })
             case "tencentcloud:Fwm/ruleGroup:RuleGroup":
                 return new RuleGroup(name, <any>undefined, { urn })
             case "tencentcloud:Fwm/securityGroupRule:SecurityGroupRule":
                 return new SecurityGroupRule(name, <any>undefined, { urn })
+            case "tencentcloud:Fwm/securityGroupRuleOrderConfig:SecurityGroupRuleOrderConfig":
+                return new SecurityGroupRuleOrderConfig(name, <any>undefined, { urn })
             case "tencentcloud:Fwm/strategy:Strategy":
                 return new Strategy(name, <any>undefined, { urn })
+            case "tencentcloud:Fwm/strategyOrderConfig:StrategyOrderConfig":
+                return new StrategyOrderConfig(name, <any>undefined, { urn })
             case "tencentcloud:Fwm/vpcAclRule:VpcAclRule":
                 return new VpcAclRule(name, <any>undefined, { urn })
+            case "tencentcloud:Fwm/vpcAclRuleOrderConfig:VpcAclRuleOrderConfig":
+                return new VpcAclRuleOrderConfig(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -89,9 +124,14 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/accountGroup", _modul
 pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/cfwManagedConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/cfwShareRoleConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/edgeAclRule", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/edgeAclRuleOrderConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/memberGroupConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/natAclRule", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/natAclRuleOrderConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/ruleGroup", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/securityGroupRule", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/securityGroupRuleOrderConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/strategy", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/strategyOrderConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/vpcAclRule", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Fwm/vpcAclRuleOrderConfig", _module)

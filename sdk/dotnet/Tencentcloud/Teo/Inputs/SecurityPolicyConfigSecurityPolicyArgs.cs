@@ -61,6 +61,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
         [Input("rateLimitingRules")]
         public Input<Inputs.SecurityPolicyConfigSecurityPolicyRateLimitingRulesArgs>? RateLimitingRules { get; set; }
 
+        /// <summary>
+        /// Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.
+        /// </summary>
+        [Input("securityHeadersToOrigin")]
+        public Input<Inputs.SecurityPolicyConfigSecurityPolicySecurityHeadersToOriginArgs>? SecurityHeadersToOrigin { get; set; }
+
         public SecurityPolicyConfigSecurityPolicyArgs()
         {
         }

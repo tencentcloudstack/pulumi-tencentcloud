@@ -11,6 +11,20 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### Create a ses text template
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.ses.Template("example", {
+ *     templateName: "tf_example_ses_temp",
+ *     templateContent: {
+ *         text: "example for the ses template",
+ *     },
+ * });
+ * ```
+ *
  * ### Create a ses html template
  *
  * ```typescript
@@ -55,6 +69,7 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * ses template can be imported using the id, e.g.
+ *
  * ```sh
  * $ pulumi import tencentcloud:Ses/template:Template example template_id
  * ```

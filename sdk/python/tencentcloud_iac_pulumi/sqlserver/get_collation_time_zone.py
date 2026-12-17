@@ -50,6 +50,9 @@ class GetCollationTimeZoneResult:
     @_builtins.property
     @pulumi.getter
     def collations(self) -> Sequence[_builtins.str]:
+        """
+        List of system character set collations.
+        """
         return pulumi.get(self, "collations")
 
     @_builtins.property
@@ -78,6 +81,9 @@ class GetCollationTimeZoneResult:
     @_builtins.property
     @pulumi.getter(name="timeZones")
     def time_zones(self) -> Sequence[_builtins.str]:
+        """
+        System time zone list.
+        """
         return pulumi.get(self, "time_zones")
 
 
@@ -100,7 +106,27 @@ def get_collation_time_zone(db_version: Optional[_builtins.str] = None,
                             result_output_file: Optional[_builtins.str] = None,
                             opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetCollationTimeZoneResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of sqlserver datasource_collation_time_zone
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    sqlserver_collation_time_zone = tencentcloud.sqlserver.get_collation_time_zone(machine_type="CLOUD_PREMIUM")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeCollationTimeZone](https://www.tencentcloud.com/document/api/238/72700)
+
+
+    :param _builtins.str db_version: Purchase instance version number.
+    :param _builtins.str machine_type: The host type of the purchased instance, PM-physical machine, CLOUD_PREMIUM-cloud server high-performance cloud disk, CLOUD_SSD-cloud server SSD cloud disk, CLOUD_HSSD-cloud server enhanced SSD cloud disk, CLOUD_TSSD-cloud server ultra-fast SSD cloud disk, CLOUD_BSSD-cloud server general SSD cloud disk, CLOUD_BASIC-cloud server cloud hard disk, the default value is PM.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['dbVersion'] = db_version
@@ -121,7 +147,27 @@ def get_collation_time_zone_output(db_version: pulumi.Input[Optional[Optional[_b
                                    result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                    opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCollationTimeZoneResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of sqlserver datasource_collation_time_zone
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    sqlserver_collation_time_zone = tencentcloud.sqlserver.get_collation_time_zone(machine_type="CLOUD_PREMIUM")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeCollationTimeZone](https://www.tencentcloud.com/document/api/238/72700)
+
+
+    :param _builtins.str db_version: Purchase instance version number.
+    :param _builtins.str machine_type: The host type of the purchased instance, PM-physical machine, CLOUD_PREMIUM-cloud server high-performance cloud disk, CLOUD_SSD-cloud server SSD cloud disk, CLOUD_HSSD-cloud server enhanced SSD cloud disk, CLOUD_TSSD-cloud server ultra-fast SSD cloud disk, CLOUD_BSSD-cloud server general SSD cloud disk, CLOUD_BASIC-cloud server cloud hard disk, the default value is PM.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['dbVersion'] = db_version

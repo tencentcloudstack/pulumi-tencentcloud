@@ -19,7 +19,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Instance dimension value.
+        /// Monitoring data point valueNote: this field may return null, indicating that no valid values can be obtained.
         /// </summary>
         public readonly string Value;
 

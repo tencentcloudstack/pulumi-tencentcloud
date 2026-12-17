@@ -6,6 +6,26 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of tdmq vipInstance
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const vipInstance = tencentcloud.tdmq.getVipInstance({
+ *     clusterId: "rocketmq-rd3545bkkj49",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+ */
 export function getVipInstance(args: GetVipInstanceArgs, opts?: pulumi.InvokeOptions): Promise<GetVipInstanceResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Tdmq/getVipInstance:getVipInstance", {
@@ -18,7 +38,13 @@ export function getVipInstance(args: GetVipInstanceArgs, opts?: pulumi.InvokeOpt
  * A collection of arguments for invoking getVipInstance.
  */
 export interface GetVipInstanceArgs {
+    /**
+     * Cluster ID.
+     */
     clusterId: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -26,15 +52,44 @@ export interface GetVipInstanceArgs {
  * A collection of values returned by getVipInstance.
  */
 export interface GetVipInstanceResult {
+    /**
+     * Cluster ID.
+     */
     readonly clusterId: string;
+    /**
+     * Cluster information.
+     */
     readonly clusterInfos: outputs.Tdmq.GetVipInstanceClusterInfo[];
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * Cluster configuration.
+     */
     readonly instanceConfigs: outputs.Tdmq.GetVipInstanceInstanceConfig[];
     readonly resultOutputFile?: string;
 }
+/**
+ * Use this data source to query detailed information of tdmq vipInstance
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const vipInstance = tencentcloud.tdmq.getVipInstance({
+ *     clusterId: "rocketmq-rd3545bkkj49",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+ */
 export function getVipInstanceOutput(args: GetVipInstanceOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetVipInstanceResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Tdmq/getVipInstance:getVipInstance", {
@@ -47,6 +102,12 @@ export function getVipInstanceOutput(args: GetVipInstanceOutputArgs, opts?: pulu
  * A collection of arguments for invoking getVipInstance.
  */
 export interface GetVipInstanceOutputArgs {
+    /**
+     * Cluster ID.
+     */
     clusterId: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

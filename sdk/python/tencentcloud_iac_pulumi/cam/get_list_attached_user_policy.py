@@ -72,6 +72,9 @@ class GetListAttachedUserPolicyResult:
     @_builtins.property
     @pulumi.getter(name="policyLists")
     def policy_lists(self) -> Sequence['outputs.GetListAttachedUserPolicyPolicyListResult']:
+        """
+        Policy List Data.
+        """
         return pulumi.get(self, "policy_lists")
 
     @_builtins.property
@@ -82,6 +85,9 @@ class GetListAttachedUserPolicyResult:
     @_builtins.property
     @pulumi.getter(name="strategyType")
     def strategy_type(self) -> Optional[_builtins.int]:
+        """
+        Policy type (1 represents custom policy, 2 represents preset policy).
+        """
         return pulumi.get(self, "strategy_type")
 
     @_builtins.property
@@ -112,7 +118,30 @@ def get_list_attached_user_policy(attach_type: Optional[_builtins.int] = None,
                                   target_uin: Optional[_builtins.int] = None,
                                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetListAttachedUserPolicyResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of cam list_attached_user_policy
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    list_attached_user_policy = tencentcloud.cam.get_list_attached_user_policy(target_uin=int(100032767426),
+        attach_type=0)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [ListAttachedUserAllPolicies](https://www.tencentcloud.com/document/api/598/44834)
+
+
+    :param _builtins.int attach_type: 0: Return direct association and group association policies, 1: Only return direct association policies, 2: Only return group association policies.
+    :param _builtins.str keyword: Search Keywords.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.int strategy_type: Policy type.
+    :param _builtins.int target_uin: Target User ID.
     """
     __args__ = {}
     __args__['attachType'] = attach_type
@@ -138,7 +167,30 @@ def get_list_attached_user_policy_output(attach_type: pulumi.Input[Optional[_bui
                                          target_uin: pulumi.Input[Optional[_builtins.int]] = None,
                                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetListAttachedUserPolicyResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of cam list_attached_user_policy
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    list_attached_user_policy = tencentcloud.cam.get_list_attached_user_policy(target_uin=int(100032767426),
+        attach_type=0)
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [ListAttachedUserAllPolicies](https://www.tencentcloud.com/document/api/598/44834)
+
+
+    :param _builtins.int attach_type: 0: Return direct association and group association policies, 1: Only return direct association policies, 2: Only return group association policies.
+    :param _builtins.str keyword: Search Keywords.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.int strategy_type: Policy type.
+    :param _builtins.int target_uin: Target User ID.
     """
     __args__ = {}
     __args__['attachType'] = attach_type

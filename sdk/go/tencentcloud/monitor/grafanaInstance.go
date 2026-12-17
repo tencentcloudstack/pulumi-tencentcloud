@@ -52,8 +52,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			_, err = monitor.NewGrafanaInstance(ctx, "foo", &monitor.GrafanaInstanceArgs{
-//				InstanceName: pulumi.String("test-grafana"),
+//			_, err = monitor.NewGrafanaInstance(ctx, "example", &monitor.GrafanaInstanceArgs{
+//				InstanceName: pulumi.String("tf-example"),
 //				VpcId:        vpc2.ID().ToIDOutput().ToStringOutput(),
 //				SubnetIds: pulumi.StringArray{
 //					subnet2.ID().ToIDOutput().ToStringOutput(),
@@ -62,7 +62,7 @@ import (
 //				EnableInternet:      pulumi.Bool(false),
 //				IsDestroy:           pulumi.Bool(true),
 //				Tags: pulumi.StringMap{
-//					"createdBy": pulumi.String("test"),
+//					"createdBy": pulumi.String("Terraform"),
 //				},
 //			})
 //			if err != nil {
@@ -100,14 +100,17 @@ import (
 // ## Import
 //
 // monitor grafanaInstance can be imported using the id, e.g.
+//
 // ```sh
-// $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance foo grafanaInstance_id
+// $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance example grafana-ab6g4fgh
 // ```
 type GrafanaInstance struct {
 	pulumi.CustomResourceState
 
 	// Whether to automatically use vouchers.
 	AutoVoucher pulumi.BoolPtrOutput `pulumi:"autoVoucher"`
+	// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+	DockerImage pulumi.StringOutput `pulumi:"dockerImage"`
 	// Control whether grafana could be accessed by internet.
 	EnableInternet pulumi.BoolOutput `pulumi:"enableInternet"`
 	// Grafana server admin password.
@@ -173,6 +176,8 @@ func GetGrafanaInstance(ctx *pulumi.Context,
 type grafanaInstanceState struct {
 	// Whether to automatically use vouchers.
 	AutoVoucher *bool `pulumi:"autoVoucher"`
+	// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+	DockerImage *string `pulumi:"dockerImage"`
 	// Control whether grafana could be accessed by internet.
 	EnableInternet *bool `pulumi:"enableInternet"`
 	// Grafana server admin password.
@@ -206,6 +211,8 @@ type grafanaInstanceState struct {
 type GrafanaInstanceState struct {
 	// Whether to automatically use vouchers.
 	AutoVoucher pulumi.BoolPtrInput
+	// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+	DockerImage pulumi.StringPtrInput
 	// Control whether grafana could be accessed by internet.
 	EnableInternet pulumi.BoolPtrInput
 	// Grafana server admin password.
@@ -243,6 +250,8 @@ func (GrafanaInstanceState) ElementType() reflect.Type {
 type grafanaInstanceArgs struct {
 	// Whether to automatically use vouchers.
 	AutoVoucher *bool `pulumi:"autoVoucher"`
+	// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+	DockerImage *string `pulumi:"dockerImage"`
 	// Control whether grafana could be accessed by internet.
 	EnableInternet *bool `pulumi:"enableInternet"`
 	// Grafana server admin password.
@@ -267,6 +276,8 @@ type grafanaInstanceArgs struct {
 type GrafanaInstanceArgs struct {
 	// Whether to automatically use vouchers.
 	AutoVoucher pulumi.BoolPtrInput
+	// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+	DockerImage pulumi.StringPtrInput
 	// Control whether grafana could be accessed by internet.
 	EnableInternet pulumi.BoolPtrInput
 	// Grafana server admin password.
@@ -377,6 +388,11 @@ func (o GrafanaInstanceOutput) ToGrafanaInstanceOutputWithContext(ctx context.Co
 // Whether to automatically use vouchers.
 func (o GrafanaInstanceOutput) AutoVoucher() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *GrafanaInstance) pulumi.BoolPtrOutput { return v.AutoVoucher }).(pulumi.BoolPtrOutput)
+}
+
+// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+func (o GrafanaInstanceOutput) DockerImage() pulumi.StringOutput {
+	return o.ApplyT(func(v *GrafanaInstance) pulumi.StringOutput { return v.DockerImage }).(pulumi.StringOutput)
 }
 
 // Control whether grafana could be accessed by internet.

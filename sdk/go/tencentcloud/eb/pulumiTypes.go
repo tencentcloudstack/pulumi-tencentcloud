@@ -3703,11 +3703,11 @@ type GetSearchFilter struct {
 	Filters []GetSearchFilterFilter `pulumi:"filters"`
 	// filter field name.
 	Key *string `pulumi:"key"`
-	// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+	// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
 	Operator *string `pulumi:"operator"`
 	// The logical relationship of the level filters, the value AND or OR.
 	Type *string `pulumi:"type"`
-	// Filter value, range operation needs to enter two values at the same time, separated by commas.
+	// Filter values, range operations need to enter two values at the same time, separated by commas.
 	Value *string `pulumi:"value"`
 }
 
@@ -3727,11 +3727,11 @@ type GetSearchFilterArgs struct {
 	Filters GetSearchFilterFilterArrayInput `pulumi:"filters"`
 	// filter field name.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+	// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
 	Operator pulumi.StringPtrInput `pulumi:"operator"`
 	// The logical relationship of the level filters, the value AND or OR.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// Filter value, range operation needs to enter two values at the same time, separated by commas.
+	// Filter values, range operations need to enter two values at the same time, separated by commas.
 	Value pulumi.StringPtrInput `pulumi:"value"`
 }
 
@@ -3796,7 +3796,7 @@ func (o GetSearchFilterOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSearchFilter) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, in range range, not in range norange.
+// operator, congruent eq, not equal neq, similar like, exclude similar not like, less than lt, less than and equal to lte, greater than gt, greater than and equal to gte, within range range, not within range norange.
 func (o GetSearchFilterOutput) Operator() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSearchFilter) *string { return v.Operator }).(pulumi.StringPtrOutput)
 }
@@ -3806,7 +3806,7 @@ func (o GetSearchFilterOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSearchFilter) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// Filter value, range operation needs to enter two values at the same time, separated by commas.
+// Filter values, range operations need to enter two values at the same time, separated by commas.
 func (o GetSearchFilterOutput) Value() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSearchFilter) *string { return v.Value }).(pulumi.StringPtrOutput)
 }

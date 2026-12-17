@@ -25,6 +25,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
         [Input("enabled", required: true)]
         public Input<string> Enabled { get; set; } = null!;
 
+        /// <summary>
+        /// Rule ID of intelligent client filtering, output only.
+        /// </summary>
+        [Input("id")]
+        public Input<string>? Id { get; set; }
+
         public SecurityPolicyConfigSecurityPolicyHttpDdosProtectionClientFilteringArgs()
         {
         }

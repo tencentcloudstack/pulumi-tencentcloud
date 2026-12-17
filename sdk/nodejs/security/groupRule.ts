@@ -6,6 +6,42 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create security group rule.
+ *
+ * > **NOTE:** It is recommended to use `tencentcloud.Security.GroupRuleSet` to manage multiple security group rules, because the index number of a single rule changes dynamically as other rules change.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.security.Group("example", {
+ *     name: "tf-example",
+ *     description: "security group example.",
+ * });
+ * const exampleGroupRule = new tencentcloud.security.GroupRule("example", {
+ *     securityGroupId: example.id,
+ *     type: "ingress",
+ *     cidrIp: "10.0.0.0/16",
+ *     ipProtocol: "TCP",
+ *     portRange: "80,8080",
+ *     policy: "ACCEPT",
+ *     description: "allow access to the web service.",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15807)
+ * * Read: [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+ * * Delete:
+ *   - [DeleteSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15809)
+ *   - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+ */
 export class GroupRule extends pulumi.CustomResource {
     /**
      * Get an existing GroupRule resource's state with the given name, ID, and optional extra

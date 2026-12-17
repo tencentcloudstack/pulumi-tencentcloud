@@ -29,7 +29,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Inputs
         private InputList<Inputs.SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataArgs>? _metaDatas;
 
         /// <summary>
-        /// Managed rule group information, for output only.
+        /// Semantic analysis configuration information, for output only.
         /// </summary>
         public InputList<Inputs.SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataArgs> MetaDatas
         {

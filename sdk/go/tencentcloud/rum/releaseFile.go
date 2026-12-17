@@ -12,6 +12,54 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a rum release file
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/rum"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := rum.NewReleaseFile(ctx, "example", &rum.ReleaseFileArgs{
+//				ProjectId:     pulumi.Int(123),
+//				Version:       pulumi.String("1.0"),
+//				FileKey:       pulumi.String("120000-last-1632921299138-index.js.map"),
+//				FileName:      pulumi.String("index.js.map"),
+//				FileHash:      pulumi.String("b148c43fd81d845ba7cc6907928ce430"),
+//				ReleaseFileId: pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateReleaseFile](https://www.tencentcloud.com/document/api/1131/45345)
+// * Read: [DescribeReleaseFiles](https://www.tencentcloud.com/document/api/1131/45305)
+// * Delete: [DeleteReleaseFile](https://www.tencentcloud.com/document/api/1131/45336)
+//
+// ## Import
+//
+// rum releaseFile can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Rum/releaseFile:ReleaseFile example projectId#releaseFileId
+// ```
 type ReleaseFile struct {
 	pulumi.CustomResourceState
 

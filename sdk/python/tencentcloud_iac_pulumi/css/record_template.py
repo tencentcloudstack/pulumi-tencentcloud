@@ -406,7 +406,94 @@ class RecordTemplate(pulumi.CustomResource):
                  template_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a RecordTemplate resource with the given unique name, props, and options.
+        Provides a resource to create a css record_template
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        record_template = tencentcloud.css.RecordTemplate("record_template",
+            template_name="demo",
+            description="this is demo",
+            flv_param={
+                "record_interval": 30,
+                "storage_time": 2,
+                "enable": 0,
+                "vod_sub_app_id": 123,
+                "vod_file_name": "demo",
+                "procedure": "",
+                "storage_mode": "Normal",
+                "class_id": 123,
+            },
+            hls_param={
+                "record_interval": 40,
+                "storage_time": 2,
+                "enable": 1,
+                "vod_sub_app_id": 123,
+                "vod_file_name": "test",
+                "procedure": "",
+                "storage_mode": "Cold",
+                "class_id": 123,
+            },
+            mp4_param={
+                "record_interval": 45,
+                "storage_time": 56,
+                "enable": 0,
+                "vod_sub_app_id": 234,
+                "vod_file_name": "test",
+                "procedure": "",
+                "storage_mode": "Cold",
+                "class_id": 123,
+            },
+            aac_param={
+                "record_interval": 5678,
+                "storage_time": 1234,
+                "enable": 1,
+                "vod_sub_app_id": 123,
+                "vod_file_name": "test",
+                "procedure": "",
+                "storage_mode": "Normal",
+                "class_id": 123,
+            },
+            is_delay_live=1,
+            hls_special_param={
+                "flow_continue_duration": 1200,
+            },
+            mp3_param={
+                "record_interval": 100,
+                "storage_time": 100,
+                "enable": 1,
+                "vod_sub_app_id": 123,
+                "vod_file_name": "test",
+                "procedure": "",
+                "storage_mode": "Normal",
+                "class_id": 123,
+            },
+            remove_watermark=True,
+            flv_special_param={
+                "upload_in_recording": True,
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30845)
+        * Read: [DescribeLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30840)
+        * Update: [ModifyLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30838)
+        * Delete: [DeleteLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30842)
+
+        ## Import
+
+        css record_template can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Css/recordTemplate:RecordTemplate record_template templateId
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -429,7 +516,94 @@ class RecordTemplate(pulumi.CustomResource):
                  args: RecordTemplateArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a RecordTemplate resource with the given unique name, props, and options.
+        Provides a resource to create a css record_template
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        record_template = tencentcloud.css.RecordTemplate("record_template",
+            template_name="demo",
+            description="this is demo",
+            flv_param={
+                "record_interval": 30,
+                "storage_time": 2,
+                "enable": 0,
+                "vod_sub_app_id": 123,
+                "vod_file_name": "demo",
+                "procedure": "",
+                "storage_mode": "Normal",
+                "class_id": 123,
+            },
+            hls_param={
+                "record_interval": 40,
+                "storage_time": 2,
+                "enable": 1,
+                "vod_sub_app_id": 123,
+                "vod_file_name": "test",
+                "procedure": "",
+                "storage_mode": "Cold",
+                "class_id": 123,
+            },
+            mp4_param={
+                "record_interval": 45,
+                "storage_time": 56,
+                "enable": 0,
+                "vod_sub_app_id": 234,
+                "vod_file_name": "test",
+                "procedure": "",
+                "storage_mode": "Cold",
+                "class_id": 123,
+            },
+            aac_param={
+                "record_interval": 5678,
+                "storage_time": 1234,
+                "enable": 1,
+                "vod_sub_app_id": 123,
+                "vod_file_name": "test",
+                "procedure": "",
+                "storage_mode": "Normal",
+                "class_id": 123,
+            },
+            is_delay_live=1,
+            hls_special_param={
+                "flow_continue_duration": 1200,
+            },
+            mp3_param={
+                "record_interval": 100,
+                "storage_time": 100,
+                "enable": 1,
+                "vod_sub_app_id": 123,
+                "vod_file_name": "test",
+                "procedure": "",
+                "storage_mode": "Normal",
+                "class_id": 123,
+            },
+            remove_watermark=True,
+            flv_special_param={
+                "upload_in_recording": True,
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30845)
+        * Read: [DescribeLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30840)
+        * Update: [ModifyLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30838)
+        * Delete: [DeleteLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30842)
+
+        ## Import
+
+        css record_template can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Css/recordTemplate:RecordTemplate record_template templateId
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param RecordTemplateArgs args: The arguments to use to populate this resource's properties.

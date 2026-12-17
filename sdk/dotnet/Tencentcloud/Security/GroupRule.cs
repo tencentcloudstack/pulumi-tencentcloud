@@ -10,6 +10,51 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Security
 {
+    /// <summary>
+    /// Provides a resource to create security group rule.
+    /// 
+    /// &gt; **NOTE:** It is recommended to use `tencentcloud.Security.GroupRuleSet` to manage multiple security group rules, because the index number of a single rule changes dynamically as other rules change.
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Security.Group("example", new()
+    ///     {
+    ///         Name = "tf-example",
+    ///         Description = "security group example.",
+    ///     });
+    /// 
+    ///     var exampleGroupRule = new Tencentcloud.Security.GroupRule("example", new()
+    ///     {
+    ///         SecurityGroupId = example.Id,
+    ///         Type = "ingress",
+    ///         CidrIp = "10.0.0.0/16",
+    ///         IpProtocol = "TCP",
+    ///         PortRange = "80,8080",
+    ///         Policy = "ACCEPT",
+    ///         Description = "allow access to the web service.",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15807)
+    /// * Read: [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+    /// * Delete:
+    ///   - [DeleteSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15809)
+    ///   - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Security/groupRule:GroupRule")]
     public partial class GroupRule : global::Pulumi.CustomResource
     {

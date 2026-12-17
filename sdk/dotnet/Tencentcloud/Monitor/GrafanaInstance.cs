@@ -39,9 +39,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
     ///         CidrBlock = "10.0.1.0/24",
     ///     });
     /// 
-    ///     var foo = new Tencentcloud.Monitor.GrafanaInstance("foo", new()
+    ///     var example = new Tencentcloud.Monitor.GrafanaInstance("example", new()
     ///     {
-    ///         InstanceName = "test-grafana",
+    ///         InstanceName = "tf-example",
     ///         VpcId = vpc.Id,
     ///         SubnetIds = new[]
     ///         {
@@ -52,7 +52,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
     ///         IsDestroy = true,
     ///         Tags = 
     ///         {
-    ///             { "createdBy", "test" },
+    ///             { "createdBy", "Terraform" },
     ///         },
     ///     });
     /// 
@@ -82,8 +82,9 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
     /// ## Import
     /// 
     /// monitor grafanaInstance can be imported using the id, e.g.
+    /// 
     /// ```sh
-    /// $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance foo grafanaInstance_id
+    /// $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance example grafana-ab6g4fgh
     /// ```
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Monitor/grafanaInstance:GrafanaInstance")]
@@ -94,6 +95,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
         /// </summary>
         [Output("autoVoucher")]
         public Output<bool?> AutoVoucher { get; private set; } = null!;
+
+        /// <summary>
+        /// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+        /// </summary>
+        [Output("dockerImage")]
+        public Output<string> DockerImage { get; private set; } = null!;
 
         /// <summary>
         /// Control whether grafana could be accessed by internet.
@@ -227,6 +234,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
         public Input<bool>? AutoVoucher { get; set; }
 
         /// <summary>
+        /// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+        /// </summary>
+        [Input("dockerImage")]
+        public Input<string>? DockerImage { get; set; }
+
+        /// <summary>
         /// Control whether grafana could be accessed by internet.
         /// </summary>
         [Input("enableInternet")]
@@ -299,6 +312,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
         /// </summary>
         [Input("autoVoucher")]
         public Input<bool>? AutoVoucher { get; set; }
+
+        /// <summary>
+        /// Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+        /// </summary>
+        [Input("dockerImage")]
+        public Input<string>? DockerImage { get; set; }
 
         /// <summary>
         /// Control whether grafana could be accessed by internet.

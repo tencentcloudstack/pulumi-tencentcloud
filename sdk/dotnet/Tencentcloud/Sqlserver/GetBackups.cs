@@ -12,12 +12,375 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 {
     public static class GetBackups
     {
+        /// <summary>
+        /// Use this data source to query the list of SQL Server backups.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+        ///     {
+        ///         Product = "sqlserver",
+        ///     });
+        /// 
+        ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+        ///     {
+        ///         Name = "vpc-example",
+        ///         CidrBlock = "10.0.0.0/16",
+        ///     });
+        /// 
+        ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+        ///     {
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[4]?.Name),
+        ///         Name = "subnet-example",
+        ///         VpcId = vpc.Id,
+        ///         CidrBlock = "10.0.0.0/16",
+        ///         IsMulticast = false,
+        ///     });
+        /// 
+        ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+        ///     {
+        ///         Name = "sg-example",
+        ///         Description = "desc.",
+        ///     });
+        /// 
+        ///     var exampleBasicInstance = new Tencentcloud.Sqlserver.BasicInstance("example", new()
+        ///     {
+        ///         Name = "tf-example",
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[4]?.Name),
+        ///         ChargeType = "POSTPAID_BY_HOUR",
+        ///         VpcId = vpc.Id,
+        ///         SubnetId = subnet.Id,
+        ///         ProjectId = 0,
+        ///         Memory = 4,
+        ///         Storage = 100,
+        ///         Cpu = 2,
+        ///         MachineType = "CLOUD_PREMIUM",
+        ///         MaintenanceWeekSets = new[]
+        ///         {
+        ///             1,
+        ///             2,
+        ///             3,
+        ///         },
+        ///         MaintenanceStartTime = "09:00",
+        ///         MaintenanceTimeSpan = 3,
+        ///         SecurityGroups = new[]
+        ///         {
+        ///             securityGroup.Id,
+        ///         },
+        ///         Tags = 
+        ///         {
+        ///             { "test", "test" },
+        ///         },
+        ///     });
+        /// 
+        ///     var exampleDb = new Tencentcloud.Sqlserver.Db("example", new()
+        ///     {
+        ///         InstanceId = exampleBasicInstance.Id,
+        ///         Name = "tf_example_db",
+        ///         Charset = "Chinese_PRC_BIN",
+        ///         Remark = "test-remark",
+        ///     });
+        /// 
+        ///     var exampleGeneralBackup = new Tencentcloud.Sqlserver.GeneralBackup("example", new()
+        ///     {
+        ///         InstanceId = exampleDb.InstanceId,
+        ///         BackupName = "tf_example_backup",
+        ///         Strategy = 0,
+        ///     });
+        /// 
+        ///     var example = Tencentcloud.Sqlserver.GetBackups.Invoke(new()
+        ///     {
+        ///         InstanceId = exampleGeneralBackup.InstanceId,
+        ///         StartTime = "2023-08-01 00:00:00",
+        ///         EndTime = "2023-08-07 00:00:00",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ### Filter by backup name
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Sqlserver.GetBackups.Invoke(new()
+        ///     {
+        ///         InstanceId = exampleTencentcloudSqlserverGeneralBackup.InstanceId,
+        ///         StartTime = "2023-08-01 00:00:00",
+        ///         EndTime = "2023-08-07 00:00:00",
+        ///         BackupName = "tf-example-backup",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeBackups](https://www.tencentcloud.com/document/api/238/32127)
+        /// </summary>
         public static Task<GetBackupsResult> InvokeAsync(GetBackupsArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetBackupsResult>("tencentcloud:Sqlserver/getBackups:getBackups", args ?? new GetBackupsArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query the list of SQL Server backups.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+        ///     {
+        ///         Product = "sqlserver",
+        ///     });
+        /// 
+        ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+        ///     {
+        ///         Name = "vpc-example",
+        ///         CidrBlock = "10.0.0.0/16",
+        ///     });
+        /// 
+        ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+        ///     {
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[4]?.Name),
+        ///         Name = "subnet-example",
+        ///         VpcId = vpc.Id,
+        ///         CidrBlock = "10.0.0.0/16",
+        ///         IsMulticast = false,
+        ///     });
+        /// 
+        ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+        ///     {
+        ///         Name = "sg-example",
+        ///         Description = "desc.",
+        ///     });
+        /// 
+        ///     var exampleBasicInstance = new Tencentcloud.Sqlserver.BasicInstance("example", new()
+        ///     {
+        ///         Name = "tf-example",
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[4]?.Name),
+        ///         ChargeType = "POSTPAID_BY_HOUR",
+        ///         VpcId = vpc.Id,
+        ///         SubnetId = subnet.Id,
+        ///         ProjectId = 0,
+        ///         Memory = 4,
+        ///         Storage = 100,
+        ///         Cpu = 2,
+        ///         MachineType = "CLOUD_PREMIUM",
+        ///         MaintenanceWeekSets = new[]
+        ///         {
+        ///             1,
+        ///             2,
+        ///             3,
+        ///         },
+        ///         MaintenanceStartTime = "09:00",
+        ///         MaintenanceTimeSpan = 3,
+        ///         SecurityGroups = new[]
+        ///         {
+        ///             securityGroup.Id,
+        ///         },
+        ///         Tags = 
+        ///         {
+        ///             { "test", "test" },
+        ///         },
+        ///     });
+        /// 
+        ///     var exampleDb = new Tencentcloud.Sqlserver.Db("example", new()
+        ///     {
+        ///         InstanceId = exampleBasicInstance.Id,
+        ///         Name = "tf_example_db",
+        ///         Charset = "Chinese_PRC_BIN",
+        ///         Remark = "test-remark",
+        ///     });
+        /// 
+        ///     var exampleGeneralBackup = new Tencentcloud.Sqlserver.GeneralBackup("example", new()
+        ///     {
+        ///         InstanceId = exampleDb.InstanceId,
+        ///         BackupName = "tf_example_backup",
+        ///         Strategy = 0,
+        ///     });
+        /// 
+        ///     var example = Tencentcloud.Sqlserver.GetBackups.Invoke(new()
+        ///     {
+        ///         InstanceId = exampleGeneralBackup.InstanceId,
+        ///         StartTime = "2023-08-01 00:00:00",
+        ///         EndTime = "2023-08-07 00:00:00",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ### Filter by backup name
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Sqlserver.GetBackups.Invoke(new()
+        ///     {
+        ///         InstanceId = exampleTencentcloudSqlserverGeneralBackup.InstanceId,
+        ///         StartTime = "2023-08-01 00:00:00",
+        ///         EndTime = "2023-08-07 00:00:00",
+        ///         BackupName = "tf-example-backup",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeBackups](https://www.tencentcloud.com/document/api/238/32127)
+        /// </summary>
         public static Output<GetBackupsResult> Invoke(GetBackupsInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetBackupsResult>("tencentcloud:Sqlserver/getBackups:getBackups", args ?? new GetBackupsInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query the list of SQL Server backups.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+        ///     {
+        ///         Product = "sqlserver",
+        ///     });
+        /// 
+        ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+        ///     {
+        ///         Name = "vpc-example",
+        ///         CidrBlock = "10.0.0.0/16",
+        ///     });
+        /// 
+        ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+        ///     {
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[4]?.Name),
+        ///         Name = "subnet-example",
+        ///         VpcId = vpc.Id,
+        ///         CidrBlock = "10.0.0.0/16",
+        ///         IsMulticast = false,
+        ///     });
+        /// 
+        ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+        ///     {
+        ///         Name = "sg-example",
+        ///         Description = "desc.",
+        ///     });
+        /// 
+        ///     var exampleBasicInstance = new Tencentcloud.Sqlserver.BasicInstance("example", new()
+        ///     {
+        ///         Name = "tf-example",
+        ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[4]?.Name),
+        ///         ChargeType = "POSTPAID_BY_HOUR",
+        ///         VpcId = vpc.Id,
+        ///         SubnetId = subnet.Id,
+        ///         ProjectId = 0,
+        ///         Memory = 4,
+        ///         Storage = 100,
+        ///         Cpu = 2,
+        ///         MachineType = "CLOUD_PREMIUM",
+        ///         MaintenanceWeekSets = new[]
+        ///         {
+        ///             1,
+        ///             2,
+        ///             3,
+        ///         },
+        ///         MaintenanceStartTime = "09:00",
+        ///         MaintenanceTimeSpan = 3,
+        ///         SecurityGroups = new[]
+        ///         {
+        ///             securityGroup.Id,
+        ///         },
+        ///         Tags = 
+        ///         {
+        ///             { "test", "test" },
+        ///         },
+        ///     });
+        /// 
+        ///     var exampleDb = new Tencentcloud.Sqlserver.Db("example", new()
+        ///     {
+        ///         InstanceId = exampleBasicInstance.Id,
+        ///         Name = "tf_example_db",
+        ///         Charset = "Chinese_PRC_BIN",
+        ///         Remark = "test-remark",
+        ///     });
+        /// 
+        ///     var exampleGeneralBackup = new Tencentcloud.Sqlserver.GeneralBackup("example", new()
+        ///     {
+        ///         InstanceId = exampleDb.InstanceId,
+        ///         BackupName = "tf_example_backup",
+        ///         Strategy = 0,
+        ///     });
+        /// 
+        ///     var example = Tencentcloud.Sqlserver.GetBackups.Invoke(new()
+        ///     {
+        ///         InstanceId = exampleGeneralBackup.InstanceId,
+        ///         StartTime = "2023-08-01 00:00:00",
+        ///         EndTime = "2023-08-07 00:00:00",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ### Filter by backup name
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Sqlserver.GetBackups.Invoke(new()
+        ///     {
+        ///         InstanceId = exampleTencentcloudSqlserverGeneralBackup.InstanceId,
+        ///         StartTime = "2023-08-01 00:00:00",
+        ///         EndTime = "2023-08-07 00:00:00",
+        ///         BackupName = "tf-example-backup",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeBackups](https://www.tencentcloud.com/document/api/238/32127)
+        /// </summary>
         public static Output<GetBackupsResult> Invoke(GetBackupsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetBackupsResult>("tencentcloud:Sqlserver/getBackups:getBackups", args ?? new GetBackupsInvokeArgs(), options.WithDefaults());
     }
@@ -25,18 +388,33 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 
     public sealed class GetBackupsArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Filter by backup name, do not filter if left blank.
+        /// </summary>
         [Input("backupName")]
         public string? BackupName { get; set; }
 
+        /// <summary>
+        /// End time of the instance list, like yyyy-MM-dd HH:mm:ss.
+        /// </summary>
         [Input("endTime", required: true)]
         public string EndTime { get; set; } = null!;
 
+        /// <summary>
+        /// Instance ID.
+        /// </summary>
         [Input("instanceId", required: true)]
         public string InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to store results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
+        /// </summary>
         [Input("startTime", required: true)]
         public string StartTime { get; set; } = null!;
 
@@ -48,18 +426,33 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 
     public sealed class GetBackupsInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Filter by backup name, do not filter if left blank.
+        /// </summary>
         [Input("backupName")]
         public Input<string>? BackupName { get; set; }
 
+        /// <summary>
+        /// End time of the instance list, like yyyy-MM-dd HH:mm:ss.
+        /// </summary>
         [Input("endTime", required: true)]
         public Input<string> EndTime { get; set; } = null!;
 
+        /// <summary>
+        /// Instance ID.
+        /// </summary>
         [Input("instanceId", required: true)]
         public Input<string> InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// Used to store results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
+        /// <summary>
+        /// Start time of the instance list, like yyyy-MM-dd HH:mm:ss.
+        /// </summary>
         [Input("startTime", required: true)]
         public Input<string> StartTime { get; set; } = null!;
 
@@ -74,14 +467,26 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
     public sealed class GetBackupsResult
     {
         public readonly string? BackupName;
+        /// <summary>
+        /// End time of the backup.
+        /// </summary>
         public readonly string EndTime;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// Instance ID.
+        /// </summary>
         public readonly string InstanceId;
+        /// <summary>
+        /// A list of SQL Server backup. Each element contains the following attributes:
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetBackupsListResult> Lists;
         public readonly string? ResultOutputFile;
+        /// <summary>
+        /// Start time of the backup.
+        /// </summary>
         public readonly string StartTime;
 
         [OutputConstructor]

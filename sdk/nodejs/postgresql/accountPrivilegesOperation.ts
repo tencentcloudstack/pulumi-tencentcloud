@@ -6,6 +6,42 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to modify the privileges of a PostgreSQL account (one-time operation)
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.postgresql.AccountPrivilegesOperation("example", {
+ *     dbInstanceId: "postgres-4wdeb0zv",
+ *     userName: "tf_example",
+ *     modifyPrivilegeSets: [{
+ *         modifyType: "grantObject",
+ *         databasePrivilege: {
+ *             object: {
+ *                 objectType: "table",
+ *                 objectName: "tf_table",
+ *                 databaseName: "tf_db",
+ *                 schemaName: "public",
+ *             },
+ *             privilegeSets: [
+ *                 "SELECT",
+ *                 "INSERT",
+ *             ],
+ *         },
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [ModifyAccountPrivileges](https://www.tencentcloud.com/document/api/409/78816)
+ */
 export class AccountPrivilegesOperation extends pulumi.CustomResource {
     /**
      * Get an existing AccountPrivilegesOperation resource's state with the given name, ID, and optional extra

@@ -16,6 +16,308 @@ outputs:
 
 Use this data source to query TcaplusDB tables.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const byCluster = tencentcloud.tcaplus.getTables({
+    clusterId: "19162256624",
+});
+const tablegroup = tencentcloud.tcaplus.getTables({
+    clusterId: "19162256624",
+    tablegroupId: "19162256624:3",
+});
+const name = tencentcloud.tcaplus.getTables({
+    clusterId: "19162256624",
+    tablegroupId: "19162256624:3",
+    tableName: "guagua",
+});
+const id = tencentcloud.tcaplus.getTables({
+    clusterId: "19162256624",
+    tableId: "tcaplus-faa65eb7",
+});
+const all = tencentcloud.tcaplus.getTables({
+    clusterId: "19162256624",
+    tablegroupId: "19162256624:3",
+    tableId: "tcaplus-faa65eb7",
+    tableName: "guagua",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+by_cluster = tencentcloud.tcaplus.get_tables(cluster_id="19162256624")
+tablegroup = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+    tablegroup_id="19162256624:3")
+name = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+    tablegroup_id="19162256624:3",
+    table_name="guagua")
+id = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+    table_id="tcaplus-faa65eb7")
+all = tencentcloud.tcaplus.get_tables(cluster_id="19162256624",
+    tablegroup_id="19162256624:3",
+    table_id="tcaplus-faa65eb7",
+    table_name="guagua")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tcaplus"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+			ClusterId: "19162256624",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+			ClusterId:    "19162256624",
+			TablegroupId: pulumi.StringRef("19162256624:3"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+			ClusterId:    "19162256624",
+			TablegroupId: pulumi.StringRef("19162256624:3"),
+			TableName:    pulumi.StringRef("guagua"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+			ClusterId: "19162256624",
+			TableId:   pulumi.StringRef("tcaplus-faa65eb7"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = tcaplus.GetTables(ctx, &tcaplus.GetTablesArgs{
+			ClusterId:    "19162256624",
+			TablegroupId: pulumi.StringRef("19162256624:3"),
+			TableId:      pulumi.StringRef("tcaplus-faa65eb7"),
+			TableName:    pulumi.StringRef("guagua"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var byCluster = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+    {
+        ClusterId = "19162256624",
+    });
+
+    var tablegroup = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+    {
+        ClusterId = "19162256624",
+        TablegroupId = "19162256624:3",
+    });
+
+    var name = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+    {
+        ClusterId = "19162256624",
+        TablegroupId = "19162256624:3",
+        TableName = "guagua",
+    });
+
+    var id = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+    {
+        ClusterId = "19162256624",
+        TableId = "tcaplus-faa65eb7",
+    });
+
+    var all = Tencentcloud.Tcaplus.GetTables.Invoke(new()
+    {
+        ClusterId = "19162256624",
+        TablegroupId = "19162256624:3",
+        TableId = "tcaplus-faa65eb7",
+        TableName = "guagua",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Tcaplus.TcaplusFunctions;
+import com.pulumi.tencentcloud.Tcaplus.inputs.GetTablesArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var byCluster = TcaplusFunctions.getTables(GetTablesArgs.builder()
+            .clusterId("19162256624")
+            .build());
+
+        final var tablegroup = TcaplusFunctions.getTables(GetTablesArgs.builder()
+            .clusterId("19162256624")
+            .tablegroupId("19162256624:3")
+            .build());
+
+        final var name = TcaplusFunctions.getTables(GetTablesArgs.builder()
+            .clusterId("19162256624")
+            .tablegroupId("19162256624:3")
+            .tableName("guagua")
+            .build());
+
+        final var id = TcaplusFunctions.getTables(GetTablesArgs.builder()
+            .clusterId("19162256624")
+            .tableId("tcaplus-faa65eb7")
+            .build());
+
+        final var all = TcaplusFunctions.getTables(GetTablesArgs.builder()
+            .clusterId("19162256624")
+            .tablegroupId("19162256624:3")
+            .tableId("tcaplus-faa65eb7")
+            .tableName("guagua")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  byCluster:
+    fn::invoke:
+      function: tencentcloud:Tcaplus:getTables
+      arguments:
+        clusterId: '19162256624'
+  tablegroup:
+    fn::invoke:
+      function: tencentcloud:Tcaplus:getTables
+      arguments:
+        clusterId: '19162256624'
+        tablegroupId: 19162256624:3
+  name:
+    fn::invoke:
+      function: tencentcloud:Tcaplus:getTables
+      arguments:
+        clusterId: '19162256624'
+        tablegroupId: 19162256624:3
+        tableName: guagua
+  id:
+    fn::invoke:
+      function: tencentcloud:Tcaplus:getTables
+      arguments:
+        clusterId: '19162256624'
+        tableId: tcaplus-faa65eb7
+  all:
+    fn::invoke:
+      function: tencentcloud:Tcaplus:getTables
+      arguments:
+        clusterId: '19162256624'
+        tablegroupId: 19162256624:3
+        tableId: tcaplus-faa65eb7
+        tableName: guagua
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_tcaplus_gettables" "byCluster" {
+  cluster_id = "19162256624"
+}
+data "tencentcloud_tcaplus_gettables" "tablegroup" {
+  cluster_id    = "19162256624"
+  tablegroup_id = "19162256624:3"
+}
+data "tencentcloud_tcaplus_gettables" "name" {
+  cluster_id    = "19162256624"
+  tablegroup_id = "19162256624:3"
+  table_name    = "guagua"
+}
+data "tencentcloud_tcaplus_gettables" "id" {
+  cluster_id = "19162256624"
+  table_id   = "tcaplus-faa65eb7"
+}
+data "tencentcloud_tcaplus_gettables" "all" {
+  cluster_id    = "19162256624"
+  tablegroup_id = "19162256624:3"
+  table_id      = "tcaplus-faa65eb7"
+  table_name    = "guagua"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeTables](https://www.tencentcloud.com/document/api/1016/35036)
 
 
 

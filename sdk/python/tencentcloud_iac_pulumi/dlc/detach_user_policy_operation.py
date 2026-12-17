@@ -110,7 +110,33 @@ class DetachUserPolicyOperation(pulumi.CustomResource):
                  user_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a DetachUserPolicyOperation resource with the given unique name, props, and options.
+        Provides a resource to create a DLC detach user policy operation
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.dlc.DetachUserPolicyOperation("example",
+            user_id="100032676511",
+            policy_sets=[{
+                "database": "tf_example_db",
+                "catalog": "DataLakeCatalog",
+                "table": "tf_example_table",
+                "operation": "ASSAYER",
+                "policy_type": "DATABASE",
+                "source": "USER",
+                "mode": "COMMON",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [DetachUserPolicy](https://www.tencentcloud.com/document/api/1155/62665)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -124,7 +150,33 @@ class DetachUserPolicyOperation(pulumi.CustomResource):
                  args: DetachUserPolicyOperationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a DetachUserPolicyOperation resource with the given unique name, props, and options.
+        Provides a resource to create a DLC detach user policy operation
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.dlc.DetachUserPolicyOperation("example",
+            user_id="100032676511",
+            policy_sets=[{
+                "database": "tf_example_db",
+                "catalog": "DataLakeCatalog",
+                "table": "tf_example_table",
+                "operation": "ASSAYER",
+                "policy_type": "DATABASE",
+                "source": "USER",
+                "mode": "COMMON",
+            }])
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [DetachUserPolicy](https://www.tencentcloud.com/document/api/1155/62665)
+
 
         :param str resource_name: The name of the resource.
         :param DetachUserPolicyOperationArgs args: The arguments to use to populate this resource's properties.

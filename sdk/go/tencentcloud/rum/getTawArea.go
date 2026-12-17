@@ -11,6 +11,47 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of rum taw area
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/rum"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := rum.GetTawArea(ctx, &rum.GetTawAreaArgs{
+//				AreaIds: []int{
+//					1,
+//				},
+//				AreaKeys: []string{
+//					"ap-guangzhou",
+//				},
+//				AreaStatuses: []int{
+//					1,
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeTawAreas](https://www.tencentcloud.com/document/api/1131/45303)
 func GetTawArea(ctx *pulumi.Context, args *GetTawAreaArgs, opts ...pulumi.InvokeOption) (*GetTawAreaResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetTawAreaResult
@@ -23,16 +64,21 @@ func GetTawArea(ctx *pulumi.Context, args *GetTawAreaArgs, opts ...pulumi.Invoke
 
 // A collection of arguments for invoking getTawArea.
 type GetTawAreaArgs struct {
-	AreaIds          []int    `pulumi:"areaIds"`
-	AreaKeys         []string `pulumi:"areaKeys"`
-	AreaStatuses     []int    `pulumi:"areaStatuses"`
-	ResultOutputFile *string  `pulumi:"resultOutputFile"`
+	// Area id.
+	AreaIds []int `pulumi:"areaIds"`
+	// Area key.
+	AreaKeys []string `pulumi:"areaKeys"`
+	// Area status `1`:valid; `2`:invalid.
+	AreaStatuses []int `pulumi:"areaStatuses"`
+	// Used to save results.
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getTawArea.
 type GetTawAreaResult struct {
-	AreaIds      []int               `pulumi:"areaIds"`
-	AreaKeys     []string            `pulumi:"areaKeys"`
+	AreaIds  []int    `pulumi:"areaIds"`
+	AreaKeys []string `pulumi:"areaKeys"`
+	// Area list.
 	AreaSets     []GetTawAreaAreaSet `pulumi:"areaSets"`
 	AreaStatuses []int               `pulumi:"areaStatuses"`
 	// The provider-assigned unique ID for this managed resource.
@@ -47,10 +93,14 @@ func GetTawAreaOutput(ctx *pulumi.Context, args GetTawAreaOutputArgs, opts ...pu
 
 // A collection of arguments for invoking getTawArea.
 type GetTawAreaOutputArgs struct {
-	AreaIds          pulumi.IntArrayInput    `pulumi:"areaIds"`
-	AreaKeys         pulumi.StringArrayInput `pulumi:"areaKeys"`
-	AreaStatuses     pulumi.IntArrayInput    `pulumi:"areaStatuses"`
-	ResultOutputFile pulumi.StringPtrInput   `pulumi:"resultOutputFile"`
+	// Area id.
+	AreaIds pulumi.IntArrayInput `pulumi:"areaIds"`
+	// Area key.
+	AreaKeys pulumi.StringArrayInput `pulumi:"areaKeys"`
+	// Area status `1`:valid; `2`:invalid.
+	AreaStatuses pulumi.IntArrayInput `pulumi:"areaStatuses"`
+	// Used to save results.
+	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
 func (GetTawAreaOutputArgs) ElementType() reflect.Type {
@@ -80,6 +130,7 @@ func (o GetTawAreaResultOutput) AreaKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTawAreaResult) []string { return v.AreaKeys }).(pulumi.StringArrayOutput)
 }
 
+// Area list.
 func (o GetTawAreaResultOutput) AreaSets() GetTawAreaAreaSetArrayOutput {
 	return o.ApplyT(func(v GetTawAreaResult) []GetTawAreaAreaSet { return v.AreaSets }).(GetTawAreaAreaSetArrayOutput)
 }

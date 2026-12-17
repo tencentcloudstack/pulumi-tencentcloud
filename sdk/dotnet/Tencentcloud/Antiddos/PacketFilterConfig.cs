@@ -13,6 +13,53 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Antiddos
     /// <summary>
     /// Provides a resource to create a antiddos packet filter config
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var packetFilterConfig = new Tencentcloud.Antiddos.PacketFilterConfig("packet_filter_config", new()
+    ///     {
+    ///         InstanceId = "bgp-00000ry7",
+    ///         AntiddosPacketFilterConfig = new Tencentcloud.Antiddos.Inputs.PacketFilterConfigPacketFilterConfigArgs
+    ///         {
+    ///             Action = "drop",
+    ///             Depth = 1,
+    ///             DportStart = 80,
+    ///             DportEnd = 80,
+    ///             IsNot = 0,
+    ///             MatchBegin = "begin_l5",
+    ///             MatchType = "pcre",
+    ///             Offset = 1,
+    ///             PktlenMin = 1400,
+    ///             PktlenMax = 1400,
+    ///             Protocol = "all",
+    ///             SportStart = 8080,
+    ///             SportEnd = 8080,
+    ///             Str = "a",
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [CreatePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61378)
+    ///   - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+    /// * Read: [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+    /// * Delete:
+    ///   - [DeletePacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61370)
+    ///   - [DescribeListPacketFilterConfig](https://www.tencentcloud.com/document/api/1213/61360)
+    /// 
     /// ## Import
     /// 
     /// antiddos PacketFilterConfig can be imported using the id, e.g.

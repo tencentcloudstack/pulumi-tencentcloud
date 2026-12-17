@@ -12,6 +12,49 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a cvm programFpgaImage
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cvm"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := cvm.NewProgramFpgaImage(ctx, "program_fpga_image", &cvm.ProgramFpgaImageArgs{
+//				InstanceId: pulumi.String("ins-xxxxxx"),
+//				FpgaUrl:    pulumi.String(""),
+//				DbdFs:      pulumi.StringArray(""),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [ProgramFpgaImage](https://www.tencentcloud.com/search/?wd=ProgramFpgaImage&type=document&lang=en)
+//
+// ## Import
+//
+// cvm programFpgaImage can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Cvm/programFpgaImage:ProgramFpgaImage program_fpga_image program_fpga_image_id
+// ```
 type ProgramFpgaImage struct {
 	pulumi.CustomResourceState
 

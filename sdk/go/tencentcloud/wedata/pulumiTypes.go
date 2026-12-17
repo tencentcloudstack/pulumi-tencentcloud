@@ -30300,7 +30300,7 @@ func (o GetOpsAlarmRulesDataItemAlarmRuleDetailTimeOutExtInfoArrayOutput) Index(
 }
 
 type GetOpsAsyncJobData struct {
-	// Operation ID.
+	// Asynchronous operation ID.
 	AsyncId *string `pulumi:"asyncId"`
 	// Asynchronous operation type.
 	AsyncType *string `pulumi:"asyncType"`
@@ -30336,7 +30336,7 @@ type GetOpsAsyncJobDataInput interface {
 }
 
 type GetOpsAsyncJobDataArgs struct {
-	// Operation ID.
+	// Asynchronous operation ID.
 	AsyncId pulumi.StringPtrInput `pulumi:"asyncId"`
 	// Asynchronous operation type.
 	AsyncType pulumi.StringPtrInput `pulumi:"asyncType"`
@@ -30411,7 +30411,7 @@ func (o GetOpsAsyncJobDataOutput) ToGetOpsAsyncJobDataOutputWithContext(ctx cont
 	return o
 }
 
-// Operation ID.
+// Asynchronous operation ID.
 func (o GetOpsAsyncJobDataOutput) AsyncId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetOpsAsyncJobData) *string { return v.AsyncId }).(pulumi.StringPtrOutput)
 }

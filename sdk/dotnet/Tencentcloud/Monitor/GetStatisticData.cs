@@ -12,12 +12,144 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
 {
     public static class GetStatisticData
     {
+        /// <summary>
+        /// Use this data source to query detailed information of monitor StatisticData
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var statisticData = Tencentcloud.Monitor.GetStatisticData.Invoke(new()
+        ///     {
+        ///         Module = "monitor",
+        ///         Namespace = "QCE/TKE2",
+        ///         MetricNames = new[]
+        ///         {
+        ///             "cpu_usage",
+        ///         },
+        ///         Conditions = new[]
+        ///         {
+        ///             new Tencentcloud.Monitor.Inputs.GetStatisticDataConditionInputArgs
+        ///             {
+        ///                 Key = "tke_cluster_instance_id",
+        ///                 Operator = "=",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "cls-mw2w40s7",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeStatisticData](https://www.tencentcloud.com/document/api/248/39481)
+        /// </summary>
         public static Task<GetStatisticDataResult> InvokeAsync(GetStatisticDataArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetStatisticDataResult>("tencentcloud:Monitor/getStatisticData:getStatisticData", args ?? new GetStatisticDataArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of monitor StatisticData
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var statisticData = Tencentcloud.Monitor.GetStatisticData.Invoke(new()
+        ///     {
+        ///         Module = "monitor",
+        ///         Namespace = "QCE/TKE2",
+        ///         MetricNames = new[]
+        ///         {
+        ///             "cpu_usage",
+        ///         },
+        ///         Conditions = new[]
+        ///         {
+        ///             new Tencentcloud.Monitor.Inputs.GetStatisticDataConditionInputArgs
+        ///             {
+        ///                 Key = "tke_cluster_instance_id",
+        ///                 Operator = "=",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "cls-mw2w40s7",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeStatisticData](https://www.tencentcloud.com/document/api/248/39481)
+        /// </summary>
         public static Output<GetStatisticDataResult> Invoke(GetStatisticDataInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetStatisticDataResult>("tencentcloud:Monitor/getStatisticData:getStatisticData", args ?? new GetStatisticDataInvokeArgs(), options.WithDefaults());
 
+        /// <summary>
+        /// Use this data source to query detailed information of monitor StatisticData
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var statisticData = Tencentcloud.Monitor.GetStatisticData.Invoke(new()
+        ///     {
+        ///         Module = "monitor",
+        ///         Namespace = "QCE/TKE2",
+        ///         MetricNames = new[]
+        ///         {
+        ///             "cpu_usage",
+        ///         },
+        ///         Conditions = new[]
+        ///         {
+        ///             new Tencentcloud.Monitor.Inputs.GetStatisticDataConditionInputArgs
+        ///             {
+        ///                 Key = "tke_cluster_instance_id",
+        ///                 Operator = "=",
+        ///                 Values = new[]
+        ///                 {
+        ///                     "cls-mw2w40s7",
+        ///                 },
+        ///             },
+        ///         },
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeStatisticData](https://www.tencentcloud.com/document/api/248/39481)
+        /// </summary>
         public static Output<GetStatisticDataResult> Invoke(GetStatisticDataInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetStatisticDataResult>("tencentcloud:Monitor/getStatisticData:getStatisticData", args ?? new GetStatisticDataInvokeArgs(), options.WithDefaults());
     }
@@ -27,6 +159,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
     {
         [Input("conditions")]
         private List<Inputs.GetStatisticDataConditionArgs>? _conditions;
+
+        /// <summary>
+        /// Dimension condition. The = and in operators are supported.
+        /// </summary>
         public List<Inputs.GetStatisticDataConditionArgs> Conditions
         {
             get => _conditions ?? (_conditions = new List<Inputs.GetStatisticDataConditionArgs>());
@@ -35,6 +171,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
 
         [Input("groupBys")]
         private List<string>? _groupBys;
+
+        /// <summary>
+        /// GroupBy by the specified dimension.
+        /// </summary>
         public List<string> GroupBys
         {
             get => _groupBys ?? (_groupBys = new List<string>());
@@ -43,18 +183,31 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
 
         [Input("metricNames", required: true)]
         private List<string>? _metricNames;
+
+        /// <summary>
+        /// Metric name list.
+        /// </summary>
         public List<string> MetricNames
         {
             get => _metricNames ?? (_metricNames = new List<string>());
             set => _metricNames = value;
         }
 
+        /// <summary>
+        /// Module, whose value is fixed at monitor.
+        /// </summary>
         [Input("module", required: true)]
         public string Module { get; set; } = null!;
 
+        /// <summary>
+        /// Namespace. Valid values: QCE, TKE2.
+        /// </summary>
         [Input("namespace", required: true)]
         public string Namespace { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public string? ResultOutputFile { get; set; }
 
@@ -68,6 +221,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
     {
         [Input("conditions")]
         private InputList<Inputs.GetStatisticDataConditionInputArgs>? _conditions;
+
+        /// <summary>
+        /// Dimension condition. The = and in operators are supported.
+        /// </summary>
         public InputList<Inputs.GetStatisticDataConditionInputArgs> Conditions
         {
             get => _conditions ?? (_conditions = new InputList<Inputs.GetStatisticDataConditionInputArgs>());
@@ -76,6 +233,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
 
         [Input("groupBys")]
         private InputList<string>? _groupBys;
+
+        /// <summary>
+        /// GroupBy by the specified dimension.
+        /// </summary>
         public InputList<string> GroupBys
         {
             get => _groupBys ?? (_groupBys = new InputList<string>());
@@ -84,18 +245,31 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
 
         [Input("metricNames", required: true)]
         private InputList<string>? _metricNames;
+
+        /// <summary>
+        /// Metric name list.
+        /// </summary>
         public InputList<string> MetricNames
         {
             get => _metricNames ?? (_metricNames = new InputList<string>());
             set => _metricNames = value;
         }
 
+        /// <summary>
+        /// Module, whose value is fixed at monitor.
+        /// </summary>
         [Input("module", required: true)]
         public Input<string> Module { get; set; } = null!;
 
+        /// <summary>
+        /// Namespace. Valid values: QCE, TKE2.
+        /// </summary>
         [Input("namespace", required: true)]
         public Input<string> Namespace { get; set; } = null!;
 
+        /// <summary>
+        /// Used to save results.
+        /// </summary>
         [Input("resultOutputFile")]
         public Input<string>? ResultOutputFile { get; set; }
 
@@ -110,7 +284,13 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
     public sealed class GetStatisticDataResult
     {
         public readonly ImmutableArray<Outputs.GetStatisticDataConditionResult> Conditions;
+        /// <summary>
+        /// Monitoring data.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetStatisticDataDataResult> Datas;
+        /// <summary>
+        /// End time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
+        /// </summary>
         public readonly string EndTime;
         public readonly ImmutableArray<string> GroupBys;
         /// <summary>
@@ -120,8 +300,14 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Monitor
         public readonly ImmutableArray<string> MetricNames;
         public readonly string Module;
         public readonly string Namespace;
+        /// <summary>
+        /// Statistical period in seconds. Default value: 300. Optional values: 60, 300, 3,600, and 86,400.Due to the storage period limit, the statistical period is subject to the time range of statistics:60s: The time range is less than 12 hours, and the timespan between StartTime and the current time cannot exceed 15 days.300s: The time range is less than three days, and the timespan between StartTime and the current time cannot exceed 31 days.3,600s: The time range is less than 30 days, and the timespan between StartTime and the current time cannot exceed 93 days.86,400s: The time range is less than 186 days, and the timespan between StartTime and the current time cannot exceed 186 days.
+        /// </summary>
         public readonly int Period;
         public readonly string? ResultOutputFile;
+        /// <summary>
+        /// Start time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
+        /// </summary>
         public readonly string StartTime;
 
         [OutputConstructor]

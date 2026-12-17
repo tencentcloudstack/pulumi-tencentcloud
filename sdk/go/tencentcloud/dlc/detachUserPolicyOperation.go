@@ -12,6 +12,50 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a DLC detach user policy operation
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dlc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := dlc.NewDetachUserPolicyOperation(ctx, "example", &dlc.DetachUserPolicyOperationArgs{
+//				UserId: pulumi.String("100032676511"),
+//				PolicySets: dlc.DetachUserPolicyOperationPolicySetArray{
+//					&dlc.DetachUserPolicyOperationPolicySetArgs{
+//						Database:   pulumi.String("tf_example_db"),
+//						Catalog:    pulumi.String("DataLakeCatalog"),
+//						Table:      pulumi.String("tf_example_table"),
+//						Operation:  pulumi.String("ASSAYER"),
+//						PolicyType: pulumi.String("DATABASE"),
+//						Source:     pulumi.String("USER"),
+//						Mode:       pulumi.String("COMMON"),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [DetachUserPolicy](https://www.tencentcloud.com/document/api/1155/62665)
 type DetachUserPolicyOperation struct {
 	pulumi.CustomResourceState
 

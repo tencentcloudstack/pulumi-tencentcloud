@@ -13,19 +13,97 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dcdb
     public static class GetDatabaseTables
     {
         /// <summary>
-        /// Use this data source to query detailed information of dcdb DatabaseTables
+        /// Use this data source to query detailed information of dcdb database tables
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Dcdb.GetDatabaseTables.Invoke(new()
+        ///     {
+        ///         InstanceId = "dcdbt-ow7t8lmc",
+        ///         DbName = "tf_test_db",
+        ///         Table = "tf_test_table",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDatabaseTable](https://www.tencentcloud.com/document/api/1042/34439)
         /// </summary>
         public static Task<GetDatabaseTablesResult> InvokeAsync(GetDatabaseTablesArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetDatabaseTablesResult>("tencentcloud:Dcdb/getDatabaseTables:getDatabaseTables", args ?? new GetDatabaseTablesArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of dcdb DatabaseTables
+        /// Use this data source to query detailed information of dcdb database tables
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Dcdb.GetDatabaseTables.Invoke(new()
+        ///     {
+        ///         InstanceId = "dcdbt-ow7t8lmc",
+        ///         DbName = "tf_test_db",
+        ///         Table = "tf_test_table",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDatabaseTable](https://www.tencentcloud.com/document/api/1042/34439)
         /// </summary>
         public static Output<GetDatabaseTablesResult> Invoke(GetDatabaseTablesInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetDatabaseTablesResult>("tencentcloud:Dcdb/getDatabaseTables:getDatabaseTables", args ?? new GetDatabaseTablesInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Use this data source to query detailed information of dcdb DatabaseTables
+        /// Use this data source to query detailed information of dcdb database tables
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = Tencentcloud.Dcdb.GetDatabaseTables.Invoke(new()
+        ///     {
+        ///         InstanceId = "dcdbt-ow7t8lmc",
+        ///         DbName = "tf_test_db",
+        ///         Table = "tf_test_table",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeDatabaseTable](https://www.tencentcloud.com/document/api/1042/34439)
         /// </summary>
         public static Output<GetDatabaseTablesResult> Invoke(GetDatabaseTablesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetDatabaseTablesResult>("tencentcloud:Dcdb/getDatabaseTables:getDatabaseTables", args ?? new GetDatabaseTablesInvokeArgs(), options.WithDefaults());

@@ -4,6 +4,88 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a mysql switchProxy
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cdb",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-mysql",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "subnet-mysql",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const securityGroup = new tencentcloud.security.Group("security_group", {
+ *     name: "sg-mysql",
+ *     description: "mysql test",
+ * });
+ * const example = new tencentcloud.mysql.Instance("example", {
+ *     internetService: 1,
+ *     engineVersion: "5.7",
+ *     chargeType: "POSTPAID",
+ *     rootPassword: "PassWord123",
+ *     slaveDeployMode: 1,
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     firstSlaveZone: zones.then(zones => zones.zones?.[1]?.name),
+ *     slaveSyncMode: 1,
+ *     instanceName: "tf-example-mysql",
+ *     memSize: 4000,
+ *     volumeSize: 200,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     intranetPort: 3306,
+ *     securityGroups: [securityGroup.id],
+ *     tags: {
+ *         name: "test",
+ *     },
+ *     parameters: {
+ *         character_set_server: "utf8",
+ *         max_connections: "1000",
+ *     },
+ * });
+ * const exampleProxy = new tencentcloud.mysql.Proxy("example", {
+ *     instanceId: example.id,
+ *     uniqVpcId: vpc.id,
+ *     uniqSubnetId: subnet.id,
+ *     proxyNodeCustoms: [{
+ *         nodeCount: 2,
+ *         cpu: 2,
+ *         mem: 4000,
+ *         region: "ap-guangzhou",
+ *         zone: "ap-guangzhou-3",
+ *     }],
+ *     securityGroups: [securityGroup.id],
+ *     desc: "desc.",
+ *     connectionPoolLimit: 2,
+ *     vip: "10.0.0.120",
+ *     vport: 3306,
+ * });
+ * const switchProxy = new tencentcloud.mysql.SwitchProxy("switch_proxy", {
+ *     instanceId: example.id,
+ *     proxyGroupId: exampleProxy.proxyGroupId,
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [DescribeCdbProxyInfo](https://www.tencentcloud.com/document/api/236/55487)
+ *   - [SwitchCDBProxy](https://www.tencentcloud.com/document/api/236/45188)
+ */
 export class SwitchProxy extends pulumi.CustomResource {
     /**
      * Get an existing SwitchProxy resource's state with the given name, ID, and optional extra

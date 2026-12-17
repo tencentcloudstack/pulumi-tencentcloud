@@ -11,6 +11,40 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of wedata ops workflow
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/wedata"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := wedata.GetOpsAsyncJob(ctx, &wedata.GetOpsAsyncJobArgs{
+//				ProjectId: "1859317240494305280",
+//				AsyncId:   "9ba294ff-46d9-4a77-ae4a-acd0b4bdca3c",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [GetOpsAsyncJob](https://www.tencentcloud.com/document/api/1174/73832)
 func GetOpsAsyncJob(ctx *pulumi.Context, args *GetOpsAsyncJobArgs, opts ...pulumi.InvokeOption) (*GetOpsAsyncJobResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetOpsAsyncJobResult
@@ -23,15 +57,19 @@ func GetOpsAsyncJob(ctx *pulumi.Context, args *GetOpsAsyncJobArgs, opts ...pulum
 
 // A collection of arguments for invoking getOpsAsyncJob.
 type GetOpsAsyncJobArgs struct {
-	AsyncId          string  `pulumi:"asyncId"`
-	ProjectId        string  `pulumi:"projectId"`
+	// Asynchronous operation ID.
+	AsyncId string `pulumi:"asyncId"`
+	// Project ID.
+	ProjectId string `pulumi:"projectId"`
+	// Used to save results.
 	ResultOutputFile *string `pulumi:"resultOutputFile"`
 }
 
 // A collection of values returned by getOpsAsyncJob.
 type GetOpsAsyncJobResult struct {
-	AsyncId string               `pulumi:"asyncId"`
-	Datas   []GetOpsAsyncJobData `pulumi:"datas"`
+	AsyncId string `pulumi:"asyncId"`
+	// Asynchronous operation detail result.
+	Datas []GetOpsAsyncJobData `pulumi:"datas"`
 	// The provider-assigned unique ID for this managed resource.
 	Id               string  `pulumi:"id"`
 	ProjectId        string  `pulumi:"projectId"`
@@ -45,8 +83,11 @@ func GetOpsAsyncJobOutput(ctx *pulumi.Context, args GetOpsAsyncJobOutputArgs, op
 
 // A collection of arguments for invoking getOpsAsyncJob.
 type GetOpsAsyncJobOutputArgs struct {
-	AsyncId          pulumi.StringInput    `pulumi:"asyncId"`
-	ProjectId        pulumi.StringInput    `pulumi:"projectId"`
+	// Asynchronous operation ID.
+	AsyncId pulumi.StringInput `pulumi:"asyncId"`
+	// Project ID.
+	ProjectId pulumi.StringInput `pulumi:"projectId"`
+	// Used to save results.
 	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
 }
 
@@ -73,6 +114,7 @@ func (o GetOpsAsyncJobResultOutput) AsyncId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpsAsyncJobResult) string { return v.AsyncId }).(pulumi.StringOutput)
 }
 
+// Asynchronous operation detail result.
 func (o GetOpsAsyncJobResultOutput) Datas() GetOpsAsyncJobDataArrayOutput {
 	return o.ApplyT(func(v GetOpsAsyncJobResult) []GetOpsAsyncJobData { return v.Datas }).(GetOpsAsyncJobDataArrayOutput)
 }

@@ -6,6 +6,53 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a teo application proxy
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.teo.ApplicationProxy("example", {
+ *     accelerateType: 0,
+ *     platType: "domain",
+ *     proxyName: "test",
+ *     proxyType: "instance",
+ *     securityType: 1,
+ *     sessionPersistTime: 0,
+ *     status: "online",
+ *     zoneId: "zone-2o0l8g7zisgt",
+ *     ipv6: {
+ *         "switch": "off",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [CreateApplicationProxy](https://www.tencentcloud.com/document/api/1145/50985)
+ *   - [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+ *   - [DescribeZones](https://www.tencentcloud.com/document/api/1145/50481)
+ * * Read: [DescribeApplicationProxies](https://www.tencentcloud.com/document/api/1145/50981)
+ * * Update:
+ *   - [ModifyApplicationProxy](https://www.tencentcloud.com/document/api/1145/50980)
+ *   - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+ * * Delete:
+ *   - [DeleteApplicationProxy](https://www.tencentcloud.com/document/api/1145/50983)
+ *   - [ModifyApplicationProxyStatus](https://www.tencentcloud.com/document/api/1145/50977)
+ *
+ * ## Import
+ *
+ * teo applicationProxy can be imported using the zoneId#proxyId, e.g.
+ * ```sh
+ * $ pulumi import tencentcloud:Teo/applicationProxy:ApplicationProxy example zone-2983wizgxqvm#proxy-6972528a-373a-11ed-afca-52540044a456
+ * ```
+ */
 export class ApplicationProxy extends pulumi.CustomResource {
     /**
      * Get an existing ApplicationProxy resource's state with the given name, ID, and optional extra
@@ -35,7 +82,7 @@ export class ApplicationProxy extends pulumi.CustomResource {
     }
 
     /**
-     * - `0`: Disable acceleration.- `1`: Enable acceleration.
+     * `0`: Disable acceleration.- `1`: Enable acceleration.
      */
     declare public readonly accelerateType: pulumi.Output<number>;
     /**
@@ -75,7 +122,7 @@ export class ApplicationProxy extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly scheduleValues: pulumi.Output<string[]>;
     /**
-     * - `0`: Disable security protection.- `1`: Enable security protection.
+     * `0`: Disable security protection.- `1`: Enable security protection.
      */
     declare public readonly securityType: pulumi.Output<number>;
     /**
@@ -166,7 +213,7 @@ export class ApplicationProxy extends pulumi.CustomResource {
  */
 export interface ApplicationProxyState {
     /**
-     * - `0`: Disable acceleration.- `1`: Enable acceleration.
+     * `0`: Disable acceleration.- `1`: Enable acceleration.
      */
     accelerateType?: pulumi.Input<number | undefined>;
     /**
@@ -206,7 +253,7 @@ export interface ApplicationProxyState {
      */
     scheduleValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * - `0`: Disable security protection.- `1`: Enable security protection.
+     * `0`: Disable security protection.- `1`: Enable security protection.
      */
     securityType?: pulumi.Input<number | undefined>;
     /**
@@ -232,7 +279,7 @@ export interface ApplicationProxyState {
  */
 export interface ApplicationProxyArgs {
     /**
-     * - `0`: Disable acceleration.- `1`: Enable acceleration.
+     * `0`: Disable acceleration.- `1`: Enable acceleration.
      */
     accelerateType: pulumi.Input<number>;
     /**
@@ -252,7 +299,7 @@ export interface ApplicationProxyArgs {
      */
     proxyType?: pulumi.Input<string | undefined>;
     /**
-     * - `0`: Disable security protection.- `1`: Enable security protection.
+     * `0`: Disable security protection.- `1`: Enable security protection.
      */
     securityType: pulumi.Input<number>;
     /**

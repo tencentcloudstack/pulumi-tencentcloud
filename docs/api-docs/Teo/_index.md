@@ -77,6 +77,7 @@ Explore the resources and functions of the tencentcloud.Teo module.
 
 <h2 id="functions">Functions</h2>
 <ul class="api">
+    <li><a href="getavailableoriginaclfamily/" title="GetAvailableOriginAclFamily">GetAvailableOriginAclFamily</a></li>
     <li><a href="getbillingdata/" title="GetBillingData">GetBillingData</a></li>
     <li><a href="getconfiggroupversiondetail/" title="GetConfigGroupVersionDetail">GetConfigGroupVersionDetail</a></li>
     <li><a href="getconfiggroupversions/" title="GetConfigGroupVersions">GetConfigGroupVersions</a></li>
@@ -109,6 +110,6 @@ Explore the resources and functions of the tencentcloud.Teo module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.0</dd>
+	<dd>0.3.1</dd>
 </dl>
 

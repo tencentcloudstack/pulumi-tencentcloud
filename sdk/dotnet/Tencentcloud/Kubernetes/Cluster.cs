@@ -66,7 +66,46 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes
     ///         Name = "tf-example-sg",
     ///     });
     /// 
-    ///     var sgId = sg.Id;
+    ///     var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
+    ///     {
+    ///         SecurityGroupId = sg.Id,
+    ///         Ingresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "10.0.0.0/16",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "172.16.0.0/22",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///         },
+    ///         Egresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "172.16.0.0/22",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var sgId = sgRule.Id;
     /// 
     ///     var @default = Tencentcloud.Images.GetInstance.Invoke(new()
     ///     {
@@ -78,21 +117,6 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes
     ///     });
     /// 
     ///     var imageId = @default.Apply(@default =&gt; @default.Apply(getInstanceResult =&gt; getInstanceResult.ImageId));
-    /// 
-    ///     var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
-    ///     {
-    ///         SecurityGroupId = sg.Id,
-    ///         Ingresses = new[]
-    ///         {
-    ///             "ACCEPT#10.0.0.0/16#ALL#ALL",
-    ///             "ACCEPT#172.16.0.0/22#ALL#ALL",
-    ///             "DROP#0.0.0.0/0#ALL#ALL",
-    ///         },
-    ///         Egresses = new[]
-    ///         {
-    ///             "ACCEPT#172.16.0.0/22#ALL#ALL",
-    ///         },
-    ///     });
     /// 
     ///     var example = new Tencentcloud.Kubernetes.Cluster("example", new()
     ///     {
@@ -148,27 +172,51 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes
     ///         Name = "tf-example-np-sg",
     ///     });
     /// 
-    ///     var sgId = sg.Id;
+    ///     var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
+    ///     {
+    ///         SecurityGroupId = sg.Id,
+    ///         Ingresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "10.0.0.0/16",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "172.16.0.0/22",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///         },
+    ///         Egresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "172.16.0.0/22",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var sgId = sgRule.Id;
     /// 
     ///     var vpcTwo = Tencentcloud.Vpc.GetSubnets.Invoke(new()
     ///     {
     ///         IsDefault = true,
     ///         AvailabilityZone = availabilityZoneSecond,
-    ///     });
-    /// 
-    ///     var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
-    ///     {
-    ///         SecurityGroupId = sg.Id,
-    ///         Ingresses = new[]
-    ///         {
-    ///             "ACCEPT#10.0.0.0/16#ALL#ALL",
-    ///             "ACCEPT#172.16.0.0/22#ALL#ALL",
-    ///             "DROP#0.0.0.0/0#ALL#ALL",
-    ///         },
-    ///         Egresses = new[]
-    ///         {
-    ///             "ACCEPT#172.16.0.0/22#ALL#ALL",
-    ///         },
     ///     });
     /// 
     ///     var example = new Tencentcloud.Kubernetes.Cluster("example", new()
@@ -288,27 +336,51 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes
     ///         Name = "tf-example-np-ep-sg",
     ///     });
     /// 
-    ///     var sgId = sg.Id;
+    ///     var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
+    ///     {
+    ///         SecurityGroupId = sg.Id,
+    ///         Ingresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "10.0.0.0/16",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "172.16.0.0/22",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///         },
+    ///         Egresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "172.16.0.0/22",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var sgId = sgRule.Id;
     /// 
     ///     var vpcTwo = Tencentcloud.Vpc.GetSubnets.Invoke(new()
     ///     {
     ///         IsDefault = true,
     ///         AvailabilityZone = availabilityZoneSecond,
-    ///     });
-    /// 
-    ///     var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
-    ///     {
-    ///         SecurityGroupId = sg.Id,
-    ///         Ingresses = new[]
-    ///         {
-    ///             "ACCEPT#10.0.0.0/16#ALL#ALL",
-    ///             "ACCEPT#172.16.0.0/22#ALL#ALL",
-    ///             "DROP#0.0.0.0/0#ALL#ALL",
-    ///         },
-    ///         Egresses = new[]
-    ///         {
-    ///             "ACCEPT#172.16.0.0/22#ALL#ALL",
-    ///         },
     ///     });
     /// 
     ///     var example = new Tencentcloud.Kubernetes.Cluster("example", new()
@@ -452,7 +524,46 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes
     ///         Name = "tf-example-sg",
     ///     });
     /// 
-    ///     var sgId = sg.Id;
+    ///     var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
+    ///     {
+    ///         SecurityGroupId = sg.Id,
+    ///         Ingresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "10.0.0.0/16",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "172.16.0.0/22",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///         },
+    ///         Egresses = new[]
+    ///         {
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "172.16.0.0/22",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var sgId = sgRule.Id;
     /// 
     ///     var @default = Tencentcloud.Images.GetInstance.Invoke(new()
     ///     {
@@ -464,21 +575,6 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes
     ///     });
     /// 
     ///     var imageId = @default.Apply(@default =&gt; @default.Apply(getInstanceResult =&gt; getInstanceResult.ImageId));
-    /// 
-    ///     var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
-    ///     {
-    ///         SecurityGroupId = sg.Id,
-    ///         Ingresses = new[]
-    ///         {
-    ///             "ACCEPT#10.0.0.0/16#ALL#ALL",
-    ///             "ACCEPT#172.16.0.0/22#ALL#ALL",
-    ///             "DROP#0.0.0.0/0#ALL#ALL",
-    ///         },
-    ///         Egresses = new[]
-    ///         {
-    ///             "ACCEPT#172.16.0.0/22#ALL#ALL",
-    ///         },
-    ///     });
     /// 
     ///     var example = new Tencentcloud.Kubernetes.Cluster("example", new()
     ///     {

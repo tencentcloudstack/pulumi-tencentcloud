@@ -6,6 +6,43 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a cvm modifyInstanceDiskType
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const modifyInstanceDiskType = new tencentcloud.cvm.ModifyInstanceDiskType("modify_instance_disk_type", {
+ *     instanceId: "ins-r8hr2upy",
+ *     dataDisks: [{
+ *         diskSize: 50,
+ *         diskType: "CLOUD_BASIC",
+ *         diskId: "disk-hrsd0u81",
+ *         deleteWithInstance: true,
+ *         snapshotId: "snap-r9unnd89",
+ *         encrypt: false,
+ *         kmsKeyId: "kms-abcd1234",
+ *         throughputPerformance: 2,
+ *         cdcId: "cdc-b9pbd3px",
+ *     }],
+ *     systemDisk: {
+ *         diskType: "CLOUD_PREMIUM",
+ *         diskId: "disk-1drr53sd",
+ *         diskSize: 50,
+ *         cdcId: "cdc-b9pbd3px",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [ModifyInstanceDiskType](https://www.tencentcloud.com/search/?wd=ModifyInstanceDiskType&type=document&lang=en)
+ */
 export class ModifyInstanceDiskType extends pulumi.CustomResource {
     /**
      * Get an existing ModifyInstanceDiskType resource's state with the given name, ID, and optional extra

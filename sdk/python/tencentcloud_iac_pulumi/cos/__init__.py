@@ -17,7 +17,12 @@ from .get_bucket_inventorys import *
 from .get_bucket_multipart_uploads import *
 from .get_bucket_object import *
 from .get_buckets import *
+from .get_vector_buckets import *
+from .get_vector_indexes import *
 from .object_abort_multipart_upload_operation import *
 from .object_copy_operation import *
 from .object_download_operation import *
 from .object_restore_operation import *
+from .vector_bucket import *
+from .vector_bucket_policy import *
+from .vector_index import *

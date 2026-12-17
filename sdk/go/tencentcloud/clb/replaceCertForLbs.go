@@ -112,6 +112,12 @@ import (
 //	}
 //
 // ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [ReplaceCertForLoadBalancers](https://www.tencentcloud.com/document/api/214/33799)
 type ReplaceCertForLbs struct {
 	pulumi.CustomResourceState
 

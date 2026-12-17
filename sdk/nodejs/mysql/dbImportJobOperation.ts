@@ -4,6 +4,82 @@
 import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a mysql dbImportJobOperation
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cdb",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "vpc-mysql",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "subnet-mysql",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const securityGroup = new tencentcloud.security.Group("security_group", {
+ *     name: "sg-mysql",
+ *     description: "mysql test",
+ * });
+ * const example = new tencentcloud.mysql.Instance("example", {
+ *     internetService: 1,
+ *     engineVersion: "5.7",
+ *     chargeType: "POSTPAID",
+ *     rootPassword: "PassWord123",
+ *     slaveDeployMode: 0,
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     slaveSyncMode: 1,
+ *     instanceName: "tf-example-mysql",
+ *     memSize: 4000,
+ *     volumeSize: 200,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     intranetPort: 3306,
+ *     securityGroups: [securityGroup.id],
+ *     tags: {
+ *         name: "test",
+ *     },
+ *     parameters: {
+ *         character_set_server: "utf8",
+ *         max_connections: "1000",
+ *     },
+ * });
+ * const exampleAccount = new tencentcloud.mysql.Account("example", {
+ *     mysqlId: example.id,
+ *     name: "tf_example",
+ *     password: "Qwer@234",
+ *     description: "desc.",
+ *     maxUserConnections: 10,
+ * });
+ * const exampleDbImportJobOperation = new tencentcloud.mysql.DbImportJobOperation("example", {
+ *     instanceId: example.id,
+ *     user: exampleAccount.name,
+ *     password: exampleAccount.password,
+ *     dbName: "tf_example_db",
+ *     fileName: "tf_mysql.sql",
+ *     cosUrl: "https://terraform-ci-1308919341.cos.ap-guangzhou.myqcloud.com/mysql/mysql.sql?q-sign-algorithm=sha1&q-ak=AKIDRnMWiUNr14F29GvCwOSHu9l_FdCdORqAxblrE10nDaO6mVI701oXTe-gL1QpClgW&q-sign-time=1684921483;1684925083&q-key-time=1684921483;1684925083&q-header-list=host&q-url-param-list=&q-signature=7410be4ef93075aebca459af4e617f8bcaa36f48&x-cos-security-token=EzDm9S6aRDwBLQcaxUNfb0TA30PqhOTa7d82a06a36e94b66bdbc6d09064a397bZypr0mD3oVkbJR9bRYix6BSDVYncX3Y2VCGYK6V2jFWZqIuEHoWJCe-2pDvJDNbMjF3ttWfLMqEouOkxNk28ay9NPHtMXrJgEEMb95BMAhGwi38oA2LjYfQRkk7AHesg2toSf11hiTAjVv-alf5uEidWGnFKe_6BgmnADYvtPptgXHNtsUZCxc33PF6tGBqX",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [CreateDBImportJob](https://www.tencentcloud.com/document/api/236/15858)
+ *   - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/236/34462)
+ * * Read: [DescribeDBImportRecords](https://www.tencentcloud.com/document/api/236/15856)
+ */
 export class DbImportJobOperation extends pulumi.CustomResource {
     /**
      * Get an existing DbImportJobOperation resource's state with the given name, ID, and optional extra
@@ -45,7 +121,7 @@ export class DbImportJobOperation extends pulumi.CustomResource {
      */
     declare public readonly dbName: pulumi.Output<string | undefined>;
     /**
-     * file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+     * file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
      */
     declare public readonly fileName: pulumi.Output<string | undefined>;
     /**
@@ -119,7 +195,7 @@ export interface DbImportJobOperationState {
      */
     dbName?: pulumi.Input<string | undefined>;
     /**
-     * file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+     * file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
      */
     fileName?: pulumi.Input<string | undefined>;
     /**
@@ -149,7 +225,7 @@ export interface DbImportJobOperationArgs {
      */
     dbName?: pulumi.Input<string | undefined>;
     /**
-     * file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+     * file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
      */
     fileName?: pulumi.Input<string | undefined>;
     /**

@@ -76,11 +76,17 @@ class GetRabbitmqNodeListResult:
     @_builtins.property
     @pulumi.getter(name="nodeLists")
     def node_lists(self) -> Sequence['outputs.GetRabbitmqNodeListNodeListResult']:
+        """
+        cluster listNote: This field may return null, indicating that no valid value can be obtained.
+        """
         return pulumi.get(self, "node_lists")
 
     @_builtins.property
     @pulumi.getter(name="nodeName")
     def node_name(self) -> Optional[_builtins.str]:
+        """
+        node nameNote: This field may return null, indicating that no valid value can be obtained.
+        """
         return pulumi.get(self, "node_name")
 
     @_builtins.property
@@ -123,7 +129,40 @@ def get_rabbitmq_node_list(filters: Optional[Sequence[Union['GetRabbitmqNodeList
                            sort_order: Optional[_builtins.str] = None,
                            opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRabbitmqNodeListResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of tdmq rabbitmq_node_list
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    rabbitmq_node_list = tencentcloud.tdmq.get_rabbitmq_node_list(instance_id="amqp-testtesttest",
+        node_name="keep-node",
+        filters=[{
+            "name": "nodeStatus",
+            "values": [
+                "running",
+                "down",
+            ],
+        }],
+        sort_element="cpuUsage",
+        sort_order="descend")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRabbitMQNodeList](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQNodeList&type=document&lang=en)
+
+
+    :param Sequence[Union['GetRabbitmqNodeListFilterArgs', 'GetRabbitmqNodeListFilterArgsDict']] filters: filter parameter name and valueNow there is only one nodeStatusrunning/downArray type, compatible with adding filter parameters later.
+    :param _builtins.str instance_id: rabbitmq cluster ID.
+    :param _builtins.str node_name: Fuzzy search node name.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.str sort_element: Sort by the specified element, now there are only 2cpuUsage/diskUsage.
+    :param _builtins.str sort_order: ascend/descend.
     """
     __args__ = {}
     __args__['filters'] = filters
@@ -152,7 +191,40 @@ def get_rabbitmq_node_list_output(filters: pulumi.Input[Optional[Optional[Sequen
                                   sort_order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                   opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRabbitmqNodeListResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of tdmq rabbitmq_node_list
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    rabbitmq_node_list = tencentcloud.tdmq.get_rabbitmq_node_list(instance_id="amqp-testtesttest",
+        node_name="keep-node",
+        filters=[{
+            "name": "nodeStatus",
+            "values": [
+                "running",
+                "down",
+            ],
+        }],
+        sort_element="cpuUsage",
+        sort_order="descend")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRabbitMQNodeList](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQNodeList&type=document&lang=en)
+
+
+    :param Sequence[Union['GetRabbitmqNodeListFilterArgs', 'GetRabbitmqNodeListFilterArgsDict']] filters: filter parameter name and valueNow there is only one nodeStatusrunning/downArray type, compatible with adding filter parameters later.
+    :param _builtins.str instance_id: rabbitmq cluster ID.
+    :param _builtins.str node_name: Fuzzy search node name.
+    :param _builtins.str result_output_file: Used to save results.
+    :param _builtins.str sort_element: Sort by the specified element, now there are only 2cpuUsage/diskUsage.
+    :param _builtins.str sort_order: ascend/descend.
     """
     __args__ = {}
     __args__['filters'] = filters

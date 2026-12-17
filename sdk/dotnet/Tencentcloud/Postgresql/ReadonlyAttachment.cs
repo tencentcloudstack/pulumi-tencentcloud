@@ -23,10 +23,10 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Postgresql
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var attach = new Tencentcloud.Postgresql.ReadonlyAttachment("attach", new()
+    ///     var example = new Tencentcloud.Postgresql.ReadonlyAttachment("example", new()
     ///     {
-    ///         DbInstanceId = foo.Id,
-    ///         ReadOnlyGroupId = @group.Id,
+    ///         DbInstanceId = "pgro-k95qzetn",
+    ///         ReadOnlyGroupId = "pgrogrp-test",
     ///     });
     /// 
     /// });

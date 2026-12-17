@@ -51,6 +51,33 @@ __all__ = [
     'GetOverviewDdosEventListEventListResult',
     'PacketFilterConfigPacketFilterConfig',
     'PortAclConfigAclConfig',
+    'ProtectionPolicyProtectionPolicy',
+    'ProtectionPolicyProtectionPolicyConnectionProtection',
+    'ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit',
+    'ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition',
+    'ProtectionPolicyProtectionPolicyDefaultProtection',
+    'ProtectionPolicyProtectionPolicyGeoBlocking',
+    'ProtectionPolicyProtectionPolicyIpAclRules',
+    'ProtectionPolicyProtectionPolicyIpAclRulesRule',
+    'ProtectionPolicyProtectionPolicyPacketFilterRules',
+    'ProtectionPolicyProtectionPolicyPacketFilterRulesRule',
+    'ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange',
+    'ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition',
+    'ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent',
+    'ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange',
+    'ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange',
+    'ProtectionPolicyProtectionPolicyPortAclRules',
+    'ProtectionPolicyProtectionPolicyPortAclRulesRule',
+    'ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange',
+    'ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange',
+    'ProtectionPolicyProtectionPolicyProtocolBlocking',
+    'ProtectionPolicyProtectionPolicySpeedLimitRules',
+    'ProtectionPolicyProtectionPolicySpeedLimitRulesRule',
+    'ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange',
+    'ProtectionPolicyProtectionPolicyTrafficSignature',
+    'ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange',
+    'ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange',
+    'ProtectionTag',
 ]
 
 @pulumi.output_type
@@ -1192,6 +1219,1533 @@ class PortAclConfigAclConfig(dict):
         The policy priority, the smaller the number, the higher the level, and the higher the matching of the rule, with values ranging from 1 to 1000. Note: This field may return null, indicating that a valid value cannot be obtained.
         """
         return pulumi.get(self, "priority")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionProtection":
+            suggest = "connection_protection"
+        elif key == "defaultProtection":
+            suggest = "default_protection"
+        elif key == "geoBlocking":
+            suggest = "geo_blocking"
+        elif key == "ipAclRules":
+            suggest = "ip_acl_rules"
+        elif key == "packetFilterRules":
+            suggest = "packet_filter_rules"
+        elif key == "portAclRules":
+            suggest = "port_acl_rules"
+        elif key == "protocolBlocking":
+            suggest = "protocol_blocking"
+        elif key == "speedLimitRules":
+            suggest = "speed_limit_rules"
+        elif key == "trafficSignature":
+            suggest = "traffic_signature"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_protection: Optional['outputs.ProtectionPolicyProtectionPolicyConnectionProtection'] = None,
+                 default_protection: Optional['outputs.ProtectionPolicyProtectionPolicyDefaultProtection'] = None,
+                 geo_blocking: Optional['outputs.ProtectionPolicyProtectionPolicyGeoBlocking'] = None,
+                 ip_acl_rules: Optional['outputs.ProtectionPolicyProtectionPolicyIpAclRules'] = None,
+                 packet_filter_rules: Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRules'] = None,
+                 port_acl_rules: Optional['outputs.ProtectionPolicyProtectionPolicyPortAclRules'] = None,
+                 protocol_blocking: Optional['outputs.ProtectionPolicyProtectionPolicyProtocolBlocking'] = None,
+                 speed_limit_rules: Optional['outputs.ProtectionPolicyProtectionPolicySpeedLimitRules'] = None,
+                 traffic_signature: Optional['outputs.ProtectionPolicyProtectionPolicyTrafficSignature'] = None):
+        """
+        :param 'ProtectionPolicyProtectionPolicyConnectionProtectionArgs' connection_protection: Connection attack protection configuration.
+        :param 'ProtectionPolicyProtectionPolicyDefaultProtectionArgs' default_protection: Default protection configuration.
+        :param 'ProtectionPolicyProtectionPolicyGeoBlockingArgs' geo_blocking: Region blocking configuration.
+        :param 'ProtectionPolicyProtectionPolicyIpAclRulesArgs' ip_acl_rules: IP allowlist/blocklist rule list.
+        :param 'ProtectionPolicyProtectionPolicyPacketFilterRulesArgs' packet_filter_rules: Packet feature filtering rule list.
+        :param 'ProtectionPolicyProtectionPolicyPortAclRulesArgs' port_acl_rules: Port filtering rule list.
+        :param 'ProtectionPolicyProtectionPolicyProtocolBlockingArgs' protocol_blocking: Protocol blocking configuration.
+        :param 'ProtectionPolicyProtectionPolicySpeedLimitRulesArgs' speed_limit_rules: Rate limiting rule list.
+        :param 'ProtectionPolicyProtectionPolicyTrafficSignatureArgs' traffic_signature: Traffic signature configuration.
+        """
+        if connection_protection is not None:
+            pulumi.set(__self__, "connection_protection", connection_protection)
+        if default_protection is not None:
+            pulumi.set(__self__, "default_protection", default_protection)
+        if geo_blocking is not None:
+            pulumi.set(__self__, "geo_blocking", geo_blocking)
+        if ip_acl_rules is not None:
+            pulumi.set(__self__, "ip_acl_rules", ip_acl_rules)
+        if packet_filter_rules is not None:
+            pulumi.set(__self__, "packet_filter_rules", packet_filter_rules)
+        if port_acl_rules is not None:
+            pulumi.set(__self__, "port_acl_rules", port_acl_rules)
+        if protocol_blocking is not None:
+            pulumi.set(__self__, "protocol_blocking", protocol_blocking)
+        if speed_limit_rules is not None:
+            pulumi.set(__self__, "speed_limit_rules", speed_limit_rules)
+        if traffic_signature is not None:
+            pulumi.set(__self__, "traffic_signature", traffic_signature)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionProtection")
+    def connection_protection(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyConnectionProtection']:
+        """
+        Connection attack protection configuration.
+        """
+        return pulumi.get(self, "connection_protection")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultProtection")
+    def default_protection(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyDefaultProtection']:
+        """
+        Default protection configuration.
+        """
+        return pulumi.get(self, "default_protection")
+
+    @_builtins.property
+    @pulumi.getter(name="geoBlocking")
+    def geo_blocking(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyGeoBlocking']:
+        """
+        Region blocking configuration.
+        """
+        return pulumi.get(self, "geo_blocking")
+
+    @_builtins.property
+    @pulumi.getter(name="ipAclRules")
+    def ip_acl_rules(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyIpAclRules']:
+        """
+        IP allowlist/blocklist rule list.
+        """
+        return pulumi.get(self, "ip_acl_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="packetFilterRules")
+    def packet_filter_rules(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRules']:
+        """
+        Packet feature filtering rule list.
+        """
+        return pulumi.get(self, "packet_filter_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="portAclRules")
+    def port_acl_rules(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyPortAclRules']:
+        """
+        Port filtering rule list.
+        """
+        return pulumi.get(self, "port_acl_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="protocolBlocking")
+    def protocol_blocking(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyProtocolBlocking']:
+        """
+        Protocol blocking configuration.
+        """
+        return pulumi.get(self, "protocol_blocking")
+
+    @_builtins.property
+    @pulumi.getter(name="speedLimitRules")
+    def speed_limit_rules(self) -> Optional['outputs.ProtectionPolicyProtectionPolicySpeedLimitRules']:
+        """
+        Rate limiting rule list.
+        """
+        return pulumi.get(self, "speed_limit_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="trafficSignature")
+    def traffic_signature(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyTrafficSignature']:
+        """
+        Traffic signature configuration.
+        """
+        return pulumi.get(self, "traffic_signature")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyConnectionProtection(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "abnormalConnectionLimit":
+            suggest = "abnormal_connection_limit"
+        elif key == "destinationIpConcurrentConnectionLimit":
+            suggest = "destination_ip_concurrent_connection_limit"
+        elif key == "destinationIpNewConnectionLimit":
+            suggest = "destination_ip_new_connection_limit"
+        elif key == "sourceIpConcurrentConnectionLimit":
+            suggest = "source_ip_concurrent_connection_limit"
+        elif key == "sourceIpNewConnectionLimit":
+            suggest = "source_ip_new_connection_limit"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyConnectionProtection. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyConnectionProtection.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyConnectionProtection.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 abnormal_connection_limit: Optional['outputs.ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit'] = None,
+                 destination_ip_concurrent_connection_limit: Optional[_builtins.int] = None,
+                 destination_ip_new_connection_limit: Optional[_builtins.int] = None,
+                 source_ip_concurrent_connection_limit: Optional[_builtins.int] = None,
+                 source_ip_new_connection_limit: Optional[_builtins.int] = None):
+        """
+        :param 'ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitArgs' abnormal_connection_limit: Source IP abnormal connection limit.
+        :param _builtins.int destination_ip_concurrent_connection_limit: Destination IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+        :param _builtins.int destination_ip_new_connection_limit: Destination IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+        :param _builtins.int source_ip_concurrent_connection_limit: Source IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+        :param _builtins.int source_ip_new_connection_limit: Source IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+        """
+        if abnormal_connection_limit is not None:
+            pulumi.set(__self__, "abnormal_connection_limit", abnormal_connection_limit)
+        if destination_ip_concurrent_connection_limit is not None:
+            pulumi.set(__self__, "destination_ip_concurrent_connection_limit", destination_ip_concurrent_connection_limit)
+        if destination_ip_new_connection_limit is not None:
+            pulumi.set(__self__, "destination_ip_new_connection_limit", destination_ip_new_connection_limit)
+        if source_ip_concurrent_connection_limit is not None:
+            pulumi.set(__self__, "source_ip_concurrent_connection_limit", source_ip_concurrent_connection_limit)
+        if source_ip_new_connection_limit is not None:
+            pulumi.set(__self__, "source_ip_new_connection_limit", source_ip_new_connection_limit)
+
+    @_builtins.property
+    @pulumi.getter(name="abnormalConnectionLimit")
+    def abnormal_connection_limit(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit']:
+        """
+        Source IP abnormal connection limit.
+        """
+        return pulumi.get(self, "abnormal_connection_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationIpConcurrentConnectionLimit")
+    def destination_ip_concurrent_connection_limit(self) -> Optional[_builtins.int]:
+        """
+        Destination IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+        """
+        return pulumi.get(self, "destination_ip_concurrent_connection_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationIpNewConnectionLimit")
+    def destination_ip_new_connection_limit(self) -> Optional[_builtins.int]:
+        """
+        Destination IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+        """
+        return pulumi.get(self, "destination_ip_new_connection_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceIpConcurrentConnectionLimit")
+    def source_ip_concurrent_connection_limit(self) -> Optional[_builtins.int]:
+        """
+        Source IP concurrent connection limit. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+        """
+        return pulumi.get(self, "source_ip_concurrent_connection_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceIpNewConnectionLimit")
+    def source_ip_new_connection_limit(self) -> Optional[_builtins.int]:
+        """
+        Source IP new connection limit per second. 0 means no limit (disabled), and a value greater than 0 enables the limit. New connections are limited once the limit is hit. Value range: [0, 4294967295].
+        """
+        return pulumi.get(self, "source_ip_new_connection_limit")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "abnormalConnectCondition":
+            suggest = "abnormal_connect_condition"
+        elif key == "abnormalConnectThreshold":
+            suggest = "abnormal_connect_threshold"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimit.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 abnormal_connect_condition: Optional['outputs.ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition'] = None,
+                 abnormal_connect_threshold: Optional[_builtins.int] = None):
+        """
+        :param 'ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectConditionArgs' abnormal_connect_condition: Abnormal connection determination conditions. A connection is counted as one abnormal statistic when any condition is met.
+        :param _builtins.int abnormal_connect_threshold: Abnormal connection limit, which limits the number of abnormal connections of a single source IP at the same time. 0 means not enabled. Value range: [0, 4294967295].
+        """
+        if abnormal_connect_condition is not None:
+            pulumi.set(__self__, "abnormal_connect_condition", abnormal_connect_condition)
+        if abnormal_connect_threshold is not None:
+            pulumi.set(__self__, "abnormal_connect_threshold", abnormal_connect_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="abnormalConnectCondition")
+    def abnormal_connect_condition(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition']:
+        """
+        Abnormal connection determination conditions. A connection is counted as one abnormal statistic when any condition is met.
+        """
+        return pulumi.get(self, "abnormal_connect_condition")
+
+    @_builtins.property
+    @pulumi.getter(name="abnormalConnectThreshold")
+    def abnormal_connect_threshold(self) -> Optional[_builtins.int]:
+        """
+        Abnormal connection limit, which limits the number of abnormal connections of a single source IP at the same time. 0 means not enabled. Value range: [0, 4294967295].
+        """
+        return pulumi.get(self, "abnormal_connect_threshold")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectTimeout":
+            suggest = "connect_timeout"
+        elif key == "emptyConnection":
+            suggest = "empty_connection"
+        elif key == "synCountThreshold":
+            suggest = "syn_count_threshold"
+        elif key == "synRatioThreshold":
+            suggest = "syn_ratio_threshold"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyConnectionProtectionAbnormalConnectionLimitAbnormalConnectCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connect_timeout: Optional[_builtins.int] = None,
+                 empty_connection: Optional[_builtins.str] = None,
+                 syn_count_threshold: Optional[_builtins.int] = None,
+                 syn_ratio_threshold: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int connect_timeout: Connection timeout (seconds). 0 means no check. A connection that receives no data within the configured time is handled as an abnormal connection. Value range: [0, 65535].
+        :param _builtins.str empty_connection: Whether to enable empty connection protection. A client that holds a relatively large number of empty connections is handled as an abnormal connection. Valid values: `on` (enable), `off` (disable).
+        :param _builtins.int syn_count_threshold: SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 65535].
+        :param _builtins.int syn_ratio_threshold: SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 100].
+        """
+        if connect_timeout is not None:
+            pulumi.set(__self__, "connect_timeout", connect_timeout)
+        if empty_connection is not None:
+            pulumi.set(__self__, "empty_connection", empty_connection)
+        if syn_count_threshold is not None:
+            pulumi.set(__self__, "syn_count_threshold", syn_count_threshold)
+        if syn_ratio_threshold is not None:
+            pulumi.set(__self__, "syn_ratio_threshold", syn_ratio_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="connectTimeout")
+    def connect_timeout(self) -> Optional[_builtins.int]:
+        """
+        Connection timeout (seconds). 0 means no check. A connection that receives no data within the configured time is handled as an abnormal connection. Value range: [0, 65535].
+        """
+        return pulumi.get(self, "connect_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="emptyConnection")
+    def empty_connection(self) -> Optional[_builtins.str]:
+        """
+        Whether to enable empty connection protection. A client that holds a relatively large number of empty connections is handled as an abnormal connection. Valid values: `on` (enable), `off` (disable).
+        """
+        return pulumi.get(self, "empty_connection")
+
+    @_builtins.property
+    @pulumi.getter(name="synCountThreshold")
+    def syn_count_threshold(self) -> Optional[_builtins.int]:
+        """
+        SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 65535].
+        """
+        return pulumi.get(self, "syn_count_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="synRatioThreshold")
+    def syn_ratio_threshold(self) -> Optional[_builtins.int]:
+        """
+        SYN ratio threshold (percentage). 0 means no check. A connection whose SYN packet ratio exceeds the configured ratio is handled as an abnormal connection. Value range: [0, 100].
+        """
+        return pulumi.get(self, "syn_ratio_threshold")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyDefaultProtection(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sensitivityLevel":
+            suggest = "sensitivity_level"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyDefaultProtection. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyDefaultProtection.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyDefaultProtection.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 sensitivity_level: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str sensitivity_level: DDoS protection level configuration, which determines the sensitivity of the scrubbing policy. Valid values: `high` (high sensitivity, the scrubbing policy is relatively strict and is recommended when attack traffic is passed through in normal mode), `medium` (medium sensitivity, the default value; the scrubbing policy fits most businesses and protects against common attacks), `low` (loose sensitivity, the scrubbing policy is relatively loose and only protects against attack packets with clear attack characteristics).
+        """
+        if sensitivity_level is not None:
+            pulumi.set(__self__, "sensitivity_level", sensitivity_level)
+
+    @_builtins.property
+    @pulumi.getter(name="sensitivityLevel")
+    def sensitivity_level(self) -> Optional[_builtins.str]:
+        """
+        DDoS protection level configuration, which determines the sensitivity of the scrubbing policy. Valid values: `high` (high sensitivity, the scrubbing policy is relatively strict and is recommended when attack traffic is passed through in normal mode), `medium` (medium sensitivity, the default value; the scrubbing policy fits most businesses and protects against common attacks), `low` (loose sensitivity, the scrubbing policy is relatively loose and only protects against attack packets with clear attack characteristics).
+        """
+        return pulumi.get(self, "sensitivity_level")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyGeoBlocking(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "geoCodes":
+            suggest = "geo_codes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyGeoBlocking. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyGeoBlocking.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyGeoBlocking.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 geo_codes: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] geo_codes: Blocked region list. Two-letter codes of the ISO 3166-1 alpha-2 standard are used.
+        """
+        if geo_codes is not None:
+            pulumi.set(__self__, "geo_codes", geo_codes)
+
+    @_builtins.property
+    @pulumi.getter(name="geoCodes")
+    def geo_codes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Blocked region list. Two-letter codes of the ISO 3166-1 alpha-2 standard are used.
+        """
+        return pulumi.get(self, "geo_codes")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyIpAclRules(dict):
+    def __init__(__self__, *,
+                 rules: Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyIpAclRulesRule']] = None):
+        """
+        :param Sequence['ProtectionPolicyProtectionPolicyIpAclRulesRuleArgs'] rules: IP allowlist/blocklist rule list.
+        """
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyIpAclRulesRule']]:
+        """
+        IP allowlist/blocklist rule list.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyIpAclRulesRule(dict):
+    def __init__(__self__, *,
+                 action: Optional[_builtins.str] = None,
+                 ips: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str action: Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+        :param Sequence[_builtins.str] ips: IP list. Supported formats: IPv4, IPv6 and CIDR.
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if ips is not None:
+            pulumi.set(__self__, "ips", ips)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional[_builtins.str]:
+        """
+        Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter
+    def ips(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        IP list. Supported formats: IPv4, IPv6 and CIDR.
+        """
+        return pulumi.get(self, "ips")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPacketFilterRules(dict):
+    def __init__(__self__, *,
+                 rules: Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRule']] = None):
+        """
+        :param Sequence['ProtectionPolicyProtectionPolicyPacketFilterRulesRuleArgs'] rules: Feature filtering rule list.
+        """
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRule']]:
+        """
+        Feature filtering rule list.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPacketFilterRulesRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "destinationPortRange":
+            suggest = "destination_port_range"
+        elif key == "packetFilterConditions":
+            suggest = "packet_filter_conditions"
+        elif key == "packetSizeRange":
+            suggest = "packet_size_range"
+        elif key == "sourcePortRange":
+            suggest = "source_port_range"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyPacketFilterRulesRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyPacketFilterRulesRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyPacketFilterRulesRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action: Optional[_builtins.str] = None,
+                 destination_port_range: Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange'] = None,
+                 packet_filter_conditions: Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition']] = None,
+                 packet_size_range: Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange'] = None,
+                 protocol: Optional[_builtins.str] = None,
+                 source_port_range: Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange'] = None):
+        """
+        :param _builtins.str action: Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+        :param 'ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRangeArgs' destination_port_range: Destination port range.
+        :param Sequence['ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionArgs'] packet_filter_conditions: Packet matching condition list.
+        :param 'ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRangeArgs' packet_size_range: Packet length range.
+        :param _builtins.str protocol: Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+        :param 'ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRangeArgs' source_port_range: Source port range.
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if destination_port_range is not None:
+            pulumi.set(__self__, "destination_port_range", destination_port_range)
+        if packet_filter_conditions is not None:
+            pulumi.set(__self__, "packet_filter_conditions", packet_filter_conditions)
+        if packet_size_range is not None:
+            pulumi.set(__self__, "packet_size_range", packet_size_range)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if source_port_range is not None:
+            pulumi.set(__self__, "source_port_range", source_port_range)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional[_builtins.str]:
+        """
+        Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationPortRange")
+    def destination_port_range(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange']:
+        """
+        Destination port range.
+        """
+        return pulumi.get(self, "destination_port_range")
+
+    @_builtins.property
+    @pulumi.getter(name="packetFilterConditions")
+    def packet_filter_conditions(self) -> Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition']]:
+        """
+        Packet matching condition list.
+        """
+        return pulumi.get(self, "packet_filter_conditions")
+
+    @_builtins.property
+    @pulumi.getter(name="packetSizeRange")
+    def packet_size_range(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange']:
+        """
+        Packet length range.
+        """
+        return pulumi.get(self, "packet_size_range")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+        """
+        return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="sourcePortRange")
+    def source_port_range(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange']:
+        """
+        Source port range.
+        """
+        return pulumi.get(self, "source_port_range")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fromPort":
+            suggest = "from_port"
+        elif key == "toPort":
+            suggest = "to_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyPacketFilterRulesRuleDestinationPortRange.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 from_port: Optional[_builtins.int] = None,
+                 to_port: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int from_port: Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        :param _builtins.int to_port: End port. Value range: [1, 65535].
+        """
+        if from_port is not None:
+            pulumi.set(__self__, "from_port", from_port)
+        if to_port is not None:
+            pulumi.set(__self__, "to_port", to_port)
+
+    @_builtins.property
+    @pulumi.getter(name="fromPort")
+    def from_port(self) -> Optional[_builtins.int]:
+        """
+        Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        """
+        return pulumi.get(self, "from_port")
+
+    @_builtins.property
+    @pulumi.getter(name="toPort")
+    def to_port(self) -> Optional[_builtins.int]:
+        """
+        End port. Value range: [1, 65535].
+        """
+        return pulumi.get(self, "to_port")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "matchBegin":
+            suggest = "match_begin"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 content: Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent'] = None,
+                 match_begin: Optional[_builtins.str] = None):
+        """
+        :param 'ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContentArgs' content: Packet matching content.
+        :param _builtins.str match_begin: Start position of packet matching. Valid values: `ip_header` (match from the IP header), `transport_header` (match from the TCP/UDP header), `payload` (match from the application layer payload).
+        """
+        if content is not None:
+            pulumi.set(__self__, "content", content)
+        if match_begin is not None:
+            pulumi.set(__self__, "match_begin", match_begin)
+
+    @_builtins.property
+    @pulumi.getter
+    def content(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent']:
+        """
+        Packet matching content.
+        """
+        return pulumi.get(self, "content")
+
+    @_builtins.property
+    @pulumi.getter(name="matchBegin")
+    def match_begin(self) -> Optional[_builtins.str]:
+        """
+        Start position of packet matching. Valid values: `ip_header` (match from the IP header), `transport_header` (match from the TCP/UDP header), `payload` (match from the application layer payload).
+        """
+        return pulumi.get(self, "match_begin")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketFilterConditionContent(dict):
+    def __init__(__self__, *,
+                 depth: Optional[_builtins.int] = None,
+                 offset: Optional[_builtins.int] = None,
+                 type: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int depth: Check depth, namely the maximum number of bytes to check from `offset`. Value range: [0, 1500]. Unit: byte.
+        :param _builtins.int offset: Start offset of matching, calculated from the matching start position (`match_begin`). Value range: [0, 1500]. Unit: byte.
+        :param _builtins.str type: Format type of the matching value. Valid values: `string` (plain string), `hex` (hexadecimal string).
+        :param _builtins.str value: Matching value. When `type` is `string` it is a plain string, for example `GET /index`; when `type` is `hex` it is a hexadecimal string, for example `0x7e2f68656c6c6f`.
+        """
+        if depth is not None:
+            pulumi.set(__self__, "depth", depth)
+        if offset is not None:
+            pulumi.set(__self__, "offset", offset)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def depth(self) -> Optional[_builtins.int]:
+        """
+        Check depth, namely the maximum number of bytes to check from `offset`. Value range: [0, 1500]. Unit: byte.
+        """
+        return pulumi.get(self, "depth")
+
+    @_builtins.property
+    @pulumi.getter
+    def offset(self) -> Optional[_builtins.int]:
+        """
+        Start offset of matching, calculated from the matching start position (`match_begin`). Value range: [0, 1500]. Unit: byte.
+        """
+        return pulumi.get(self, "offset")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Format type of the matching value. Valid values: `string` (plain string), `hex` (hexadecimal string).
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Matching value. When `type` is `string` it is a plain string, for example `GET /index`; when `type` is `hex` it is a hexadecimal string, for example `0x7e2f68656c6c6f`.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPacketFilterRulesRulePacketSizeRange(dict):
+    def __init__(__self__, *,
+                 max: Optional[_builtins.int] = None,
+                 min: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int max: Maximum value.
+        :param _builtins.int min: Minimum value. It means a single value when it is the same as `max`.
+        """
+        if max is not None:
+            pulumi.set(__self__, "max", max)
+        if min is not None:
+            pulumi.set(__self__, "min", min)
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> Optional[_builtins.int]:
+        """
+        Maximum value.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> Optional[_builtins.int]:
+        """
+        Minimum value. It means a single value when it is the same as `max`.
+        """
+        return pulumi.get(self, "min")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fromPort":
+            suggest = "from_port"
+        elif key == "toPort":
+            suggest = "to_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyPacketFilterRulesRuleSourcePortRange.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 from_port: Optional[_builtins.int] = None,
+                 to_port: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int from_port: Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        :param _builtins.int to_port: End port. Value range: [1, 65535].
+        """
+        if from_port is not None:
+            pulumi.set(__self__, "from_port", from_port)
+        if to_port is not None:
+            pulumi.set(__self__, "to_port", to_port)
+
+    @_builtins.property
+    @pulumi.getter(name="fromPort")
+    def from_port(self) -> Optional[_builtins.int]:
+        """
+        Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        """
+        return pulumi.get(self, "from_port")
+
+    @_builtins.property
+    @pulumi.getter(name="toPort")
+    def to_port(self) -> Optional[_builtins.int]:
+        """
+        End port. Value range: [1, 65535].
+        """
+        return pulumi.get(self, "to_port")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPortAclRules(dict):
+    def __init__(__self__, *,
+                 rules: Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyPortAclRulesRule']] = None):
+        """
+        :param Sequence['ProtectionPolicyProtectionPolicyPortAclRulesRuleArgs'] rules: Port filtering rule list.
+        """
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyPortAclRulesRule']]:
+        """
+        Port filtering rule list.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPortAclRulesRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "destinationPortRange":
+            suggest = "destination_port_range"
+        elif key == "sourcePortRange":
+            suggest = "source_port_range"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyPortAclRulesRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyPortAclRulesRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyPortAclRulesRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action: Optional[_builtins.str] = None,
+                 destination_port_range: Optional['outputs.ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange'] = None,
+                 protocol: Optional[_builtins.str] = None,
+                 source_port_range: Optional['outputs.ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange'] = None):
+        """
+        :param _builtins.str action: Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+        :param 'ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRangeArgs' destination_port_range: Destination port range.
+        :param _builtins.str protocol: Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+        :param 'ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRangeArgs' source_port_range: Source port range.
+        """
+        if action is not None:
+            pulumi.set(__self__, "action", action)
+        if destination_port_range is not None:
+            pulumi.set(__self__, "destination_port_range", destination_port_range)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if source_port_range is not None:
+            pulumi.set(__self__, "source_port_range", source_port_range)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> Optional[_builtins.str]:
+        """
+        Action. Valid values: `drop` (drop), `allow` (allow), `forward` (continue protection, namely continue with the next protection sub-policy module instead of the other rules of port filtering).
+        """
+        return pulumi.get(self, "action")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationPortRange")
+    def destination_port_range(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange']:
+        """
+        Destination port range.
+        """
+        return pulumi.get(self, "destination_port_range")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        Protocol type. Valid values: `all` (all protocols), `tcp` (TCP protocol), `udp` (UDP protocol).
+        """
+        return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="sourcePortRange")
+    def source_port_range(self) -> Optional['outputs.ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange']:
+        """
+        Source port range.
+        """
+        return pulumi.get(self, "source_port_range")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fromPort":
+            suggest = "from_port"
+        elif key == "toPort":
+            suggest = "to_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyPortAclRulesRuleDestinationPortRange.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 from_port: Optional[_builtins.int] = None,
+                 to_port: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int from_port: Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        :param _builtins.int to_port: End port. Value range: [1, 65535].
+        """
+        if from_port is not None:
+            pulumi.set(__self__, "from_port", from_port)
+        if to_port is not None:
+            pulumi.set(__self__, "to_port", to_port)
+
+    @_builtins.property
+    @pulumi.getter(name="fromPort")
+    def from_port(self) -> Optional[_builtins.int]:
+        """
+        Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        """
+        return pulumi.get(self, "from_port")
+
+    @_builtins.property
+    @pulumi.getter(name="toPort")
+    def to_port(self) -> Optional[_builtins.int]:
+        """
+        End port. Value range: [1, 65535].
+        """
+        return pulumi.get(self, "to_port")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fromPort":
+            suggest = "from_port"
+        elif key == "toPort":
+            suggest = "to_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyPortAclRulesRuleSourcePortRange.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 from_port: Optional[_builtins.int] = None,
+                 to_port: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int from_port: Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        :param _builtins.int to_port: End port. Value range: [1, 65535].
+        """
+        if from_port is not None:
+            pulumi.set(__self__, "from_port", from_port)
+        if to_port is not None:
+            pulumi.set(__self__, "to_port", to_port)
+
+    @_builtins.property
+    @pulumi.getter(name="fromPort")
+    def from_port(self) -> Optional[_builtins.int]:
+        """
+        Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        """
+        return pulumi.get(self, "from_port")
+
+    @_builtins.property
+    @pulumi.getter(name="toPort")
+    def to_port(self) -> Optional[_builtins.int]:
+        """
+        End port. Value range: [1, 65535].
+        """
+        return pulumi.get(self, "to_port")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyProtocolBlocking(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "icmpProtocol":
+            suggest = "icmp_protocol"
+        elif key == "otherProtocol":
+            suggest = "other_protocol"
+        elif key == "tcpProtocol":
+            suggest = "tcp_protocol"
+        elif key == "udpProtocol":
+            suggest = "udp_protocol"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyProtocolBlocking. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyProtocolBlocking.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyProtocolBlocking.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 icmp_protocol: Optional[_builtins.str] = None,
+                 other_protocol: Optional[_builtins.str] = None,
+                 tcp_protocol: Optional[_builtins.str] = None,
+                 udp_protocol: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str icmp_protocol: ICMP protocol blocking. Valid values: `on` (enable), `off` (disable).
+        :param _builtins.str other_protocol: Blocking of the other protocols (the protocols other than TCP/UDP/ICMP). Valid values: `on` (enable), `off` (disable).
+        :param _builtins.str tcp_protocol: TCP protocol blocking. Valid values: `on` (enable), `off` (disable).
+        :param _builtins.str udp_protocol: UDP protocol blocking. Valid values: `on` (enable), `off` (disable).
+        """
+        if icmp_protocol is not None:
+            pulumi.set(__self__, "icmp_protocol", icmp_protocol)
+        if other_protocol is not None:
+            pulumi.set(__self__, "other_protocol", other_protocol)
+        if tcp_protocol is not None:
+            pulumi.set(__self__, "tcp_protocol", tcp_protocol)
+        if udp_protocol is not None:
+            pulumi.set(__self__, "udp_protocol", udp_protocol)
+
+    @_builtins.property
+    @pulumi.getter(name="icmpProtocol")
+    def icmp_protocol(self) -> Optional[_builtins.str]:
+        """
+        ICMP protocol blocking. Valid values: `on` (enable), `off` (disable).
+        """
+        return pulumi.get(self, "icmp_protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="otherProtocol")
+    def other_protocol(self) -> Optional[_builtins.str]:
+        """
+        Blocking of the other protocols (the protocols other than TCP/UDP/ICMP). Valid values: `on` (enable), `off` (disable).
+        """
+        return pulumi.get(self, "other_protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="tcpProtocol")
+    def tcp_protocol(self) -> Optional[_builtins.str]:
+        """
+        TCP protocol blocking. Valid values: `on` (enable), `off` (disable).
+        """
+        return pulumi.get(self, "tcp_protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="udpProtocol")
+    def udp_protocol(self) -> Optional[_builtins.str]:
+        """
+        UDP protocol blocking. Valid values: `on` (enable), `off` (disable).
+        """
+        return pulumi.get(self, "udp_protocol")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicySpeedLimitRules(dict):
+    def __init__(__self__, *,
+                 rules: Optional[Sequence['outputs.ProtectionPolicyProtectionPolicySpeedLimitRulesRule']] = None):
+        """
+        :param Sequence['ProtectionPolicyProtectionPolicySpeedLimitRulesRuleArgs'] rules: Port rate limiting rule list.
+        """
+        if rules is not None:
+            pulumi.set(__self__, "rules", rules)
+
+    @_builtins.property
+    @pulumi.getter
+    def rules(self) -> Optional[Sequence['outputs.ProtectionPolicyProtectionPolicySpeedLimitRulesRule']]:
+        """
+        Port rate limiting rule list.
+        """
+        return pulumi.get(self, "rules")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicySpeedLimitRulesRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bandwidthLimit":
+            suggest = "bandwidth_limit"
+        elif key == "destinationPortRanges":
+            suggest = "destination_port_ranges"
+        elif key == "ipProtocolNumbers":
+            suggest = "ip_protocol_numbers"
+        elif key == "packetRateLimit":
+            suggest = "packet_rate_limit"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicySpeedLimitRulesRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicySpeedLimitRulesRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicySpeedLimitRulesRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bandwidth_limit: Optional[_builtins.int] = None,
+                 destination_port_ranges: Optional[Sequence['outputs.ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange']] = None,
+                 ip_protocol_numbers: Optional[Sequence[_builtins.str]] = None,
+                 mode: Optional[_builtins.str] = None,
+                 packet_rate_limit: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int bandwidth_limit: Traffic bandwidth limit. Value range: [0, 4294967295]. Unit: bps. 0 means no limit. At least one of `bandwidth_limit` and `packet_rate_limit` must be set to a value greater than 0.
+        :param Sequence['ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRangeArgs'] destination_port_ranges: Destination port range list.
+        :param Sequence[_builtins.str] ip_protocol_numbers: IP protocol numbers. Refer to the IP protocol number list. Format: numbers in the range of 0-255. A single IP protocol number and an IP protocol number range are supported. `0-255` means all protocols.
+        :param _builtins.str mode: Rate limiting statistics dimension. Valid values: `destination_ip` (statistics by destination IP), `source_destination_ip` (statistics by source IP + destination IP).
+        :param _builtins.int packet_rate_limit: Packet rate limit. Value range: [0, 4294967295]. Unit: pps. 0 means no limit. At least one of `bandwidth_limit` and `packet_rate_limit` must be set to a value greater than 0.
+        """
+        if bandwidth_limit is not None:
+            pulumi.set(__self__, "bandwidth_limit", bandwidth_limit)
+        if destination_port_ranges is not None:
+            pulumi.set(__self__, "destination_port_ranges", destination_port_ranges)
+        if ip_protocol_numbers is not None:
+            pulumi.set(__self__, "ip_protocol_numbers", ip_protocol_numbers)
+        if mode is not None:
+            pulumi.set(__self__, "mode", mode)
+        if packet_rate_limit is not None:
+            pulumi.set(__self__, "packet_rate_limit", packet_rate_limit)
+
+    @_builtins.property
+    @pulumi.getter(name="bandwidthLimit")
+    def bandwidth_limit(self) -> Optional[_builtins.int]:
+        """
+        Traffic bandwidth limit. Value range: [0, 4294967295]. Unit: bps. 0 means no limit. At least one of `bandwidth_limit` and `packet_rate_limit` must be set to a value greater than 0.
+        """
+        return pulumi.get(self, "bandwidth_limit")
+
+    @_builtins.property
+    @pulumi.getter(name="destinationPortRanges")
+    def destination_port_ranges(self) -> Optional[Sequence['outputs.ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange']]:
+        """
+        Destination port range list.
+        """
+        return pulumi.get(self, "destination_port_ranges")
+
+    @_builtins.property
+    @pulumi.getter(name="ipProtocolNumbers")
+    def ip_protocol_numbers(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        IP protocol numbers. Refer to the IP protocol number list. Format: numbers in the range of 0-255. A single IP protocol number and an IP protocol number range are supported. `0-255` means all protocols.
+        """
+        return pulumi.get(self, "ip_protocol_numbers")
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> Optional[_builtins.str]:
+        """
+        Rate limiting statistics dimension. Valid values: `destination_ip` (statistics by destination IP), `source_destination_ip` (statistics by source IP + destination IP).
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter(name="packetRateLimit")
+    def packet_rate_limit(self) -> Optional[_builtins.int]:
+        """
+        Packet rate limit. Value range: [0, 4294967295]. Unit: pps. 0 means no limit. At least one of `bandwidth_limit` and `packet_rate_limit` must be set to a value greater than 0.
+        """
+        return pulumi.get(self, "packet_rate_limit")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fromPort":
+            suggest = "from_port"
+        elif key == "toPort":
+            suggest = "to_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicySpeedLimitRulesRuleDestinationPortRange.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 from_port: Optional[_builtins.int] = None,
+                 to_port: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int from_port: Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        :param _builtins.int to_port: End port. Value range: [1, 65535].
+        """
+        if from_port is not None:
+            pulumi.set(__self__, "from_port", from_port)
+        if to_port is not None:
+            pulumi.set(__self__, "to_port", to_port)
+
+    @_builtins.property
+    @pulumi.getter(name="fromPort")
+    def from_port(self) -> Optional[_builtins.int]:
+        """
+        Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        """
+        return pulumi.get(self, "from_port")
+
+    @_builtins.property
+    @pulumi.getter(name="toPort")
+    def to_port(self) -> Optional[_builtins.int]:
+        """
+        End port. Value range: [1, 65535].
+        """
+        return pulumi.get(self, "to_port")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyTrafficSignature(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tcpCheckPortRanges":
+            suggest = "tcp_check_port_ranges"
+        elif key == "tcpTrafficSignatureOffset":
+            suggest = "tcp_traffic_signature_offset"
+        elif key == "trafficSignatureKeys":
+            suggest = "traffic_signature_keys"
+        elif key == "udpCheckPortRanges":
+            suggest = "udp_check_port_ranges"
+        elif key == "udpTrafficSignatureOffset":
+            suggest = "udp_traffic_signature_offset"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyTrafficSignature. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyTrafficSignature.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyTrafficSignature.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 switch: Optional[_builtins.str] = None,
+                 tcp_check_port_ranges: Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange']] = None,
+                 tcp_traffic_signature_offset: Optional[_builtins.int] = None,
+                 traffic_signature_keys: Optional[Sequence[_builtins.str]] = None,
+                 udp_check_port_ranges: Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange']] = None,
+                 udp_traffic_signature_offset: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str switch: Traffic signature configuration switch.
+        :param Sequence['ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRangeArgs'] tcp_check_port_ranges: Port ranges checked for the TCP protocol. Multiple ports or port ranges can be entered.
+        :param _builtins.int tcp_traffic_signature_offset: Start offset of the signature in the packet payload under the TCP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+        :param Sequence[_builtins.str] traffic_signature_keys: Traffic signature keys.
+        :param Sequence['ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRangeArgs'] udp_check_port_ranges: Port ranges checked for the UDP protocol. Multiple ports or port ranges can be entered.
+        :param _builtins.int udp_traffic_signature_offset: Start offset of the signature in the packet payload under the UDP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+        """
+        if switch is not None:
+            pulumi.set(__self__, "switch", switch)
+        if tcp_check_port_ranges is not None:
+            pulumi.set(__self__, "tcp_check_port_ranges", tcp_check_port_ranges)
+        if tcp_traffic_signature_offset is not None:
+            pulumi.set(__self__, "tcp_traffic_signature_offset", tcp_traffic_signature_offset)
+        if traffic_signature_keys is not None:
+            pulumi.set(__self__, "traffic_signature_keys", traffic_signature_keys)
+        if udp_check_port_ranges is not None:
+            pulumi.set(__self__, "udp_check_port_ranges", udp_check_port_ranges)
+        if udp_traffic_signature_offset is not None:
+            pulumi.set(__self__, "udp_traffic_signature_offset", udp_traffic_signature_offset)
+
+    @_builtins.property
+    @pulumi.getter
+    def switch(self) -> Optional[_builtins.str]:
+        """
+        Traffic signature configuration switch.
+        """
+        return pulumi.get(self, "switch")
+
+    @_builtins.property
+    @pulumi.getter(name="tcpCheckPortRanges")
+    def tcp_check_port_ranges(self) -> Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange']]:
+        """
+        Port ranges checked for the TCP protocol. Multiple ports or port ranges can be entered.
+        """
+        return pulumi.get(self, "tcp_check_port_ranges")
+
+    @_builtins.property
+    @pulumi.getter(name="tcpTrafficSignatureOffset")
+    def tcp_traffic_signature_offset(self) -> Optional[_builtins.int]:
+        """
+        Start offset of the signature in the packet payload under the TCP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+        """
+        return pulumi.get(self, "tcp_traffic_signature_offset")
+
+    @_builtins.property
+    @pulumi.getter(name="trafficSignatureKeys")
+    def traffic_signature_keys(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Traffic signature keys.
+        """
+        return pulumi.get(self, "traffic_signature_keys")
+
+    @_builtins.property
+    @pulumi.getter(name="udpCheckPortRanges")
+    def udp_check_port_ranges(self) -> Optional[Sequence['outputs.ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange']]:
+        """
+        Port ranges checked for the UDP protocol. Multiple ports or port ranges can be entered.
+        """
+        return pulumi.get(self, "udp_check_port_ranges")
+
+    @_builtins.property
+    @pulumi.getter(name="udpTrafficSignatureOffset")
+    def udp_traffic_signature_offset(self) -> Optional[_builtins.int]:
+        """
+        Start offset of the signature in the packet payload under the UDP protocol. An offset of 0 to 100 bytes is supported. Default value: 0.
+        """
+        return pulumi.get(self, "udp_traffic_signature_offset")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fromPort":
+            suggest = "from_port"
+        elif key == "toPort":
+            suggest = "to_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyTrafficSignatureTcpCheckPortRange.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 from_port: Optional[_builtins.int] = None,
+                 to_port: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int from_port: Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        :param _builtins.int to_port: End port. Value range: [1, 65535].
+        """
+        if from_port is not None:
+            pulumi.set(__self__, "from_port", from_port)
+        if to_port is not None:
+            pulumi.set(__self__, "to_port", to_port)
+
+    @_builtins.property
+    @pulumi.getter(name="fromPort")
+    def from_port(self) -> Optional[_builtins.int]:
+        """
+        Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        """
+        return pulumi.get(self, "from_port")
+
+    @_builtins.property
+    @pulumi.getter(name="toPort")
+    def to_port(self) -> Optional[_builtins.int]:
+        """
+        End port. Value range: [1, 65535].
+        """
+        return pulumi.get(self, "to_port")
+
+
+@pulumi.output_type
+class ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fromPort":
+            suggest = "from_port"
+        elif key == "toPort":
+            suggest = "to_port"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionPolicyProtectionPolicyTrafficSignatureUdpCheckPortRange.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 from_port: Optional[_builtins.int] = None,
+                 to_port: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int from_port: Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        :param _builtins.int to_port: End port. Value range: [1, 65535].
+        """
+        if from_port is not None:
+            pulumi.set(__self__, "from_port", from_port)
+        if to_port is not None:
+            pulumi.set(__self__, "to_port", to_port)
+
+    @_builtins.property
+    @pulumi.getter(name="fromPort")
+    def from_port(self) -> Optional[_builtins.int]:
+        """
+        Start port. Value range: [1, 65535]. It means a single port when it is the same as `to_port`.
+        """
+        return pulumi.get(self, "from_port")
+
+    @_builtins.property
+    @pulumi.getter(name="toPort")
+    def to_port(self) -> Optional[_builtins.int]:
+        """
+        End port. Value range: [1, 65535].
+        """
+        return pulumi.get(self, "to_port")
+
+
+@pulumi.output_type
+class ProtectionTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProtectionTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProtectionTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProtectionTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: _builtins.str,
+                 tag_value: _builtins.str):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
 
 
 @pulumi.output_type

@@ -10,6 +10,49 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tsf
 {
+    /// <summary>
+    /// Provides a resource to create a TSF repository
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Tsf.Repository("example", new()
+    ///     {
+    ///         RepositoryName = "tf-example",
+    ///         RepositoryType = "default",
+    ///         BucketName = "tf-example-1308919341",
+    ///         BucketRegion = "ap-guangzhou",
+    ///         Directory = "/",
+    ///         RepositoryDesc = "desc.",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateRepository](https://www.tencentcloud.com/search/?wd=CreateRepository&amp;type=document&amp;lang=en)
+    /// * Read: [DescribeRepository](https://www.tencentcloud.com/search/?wd=DescribeRepository&amp;type=document&amp;lang=en)
+    /// * Update: [UpdateRepository](https://www.tencentcloud.com/search/?wd=UpdateRepository&amp;type=document&amp;lang=en)
+    /// * Delete: [DeleteRepository](https://www.tencentcloud.com/search/?wd=DeleteRepository&amp;type=document&amp;lang=en)
+    /// 
+    /// ## Import
+    /// 
+    /// TSF repository can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Tsf/repository:Repository example repository-xxxxxxxx
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Tsf/repository:Repository")]
     public partial class Repository : global::Pulumi.CustomResource
     {

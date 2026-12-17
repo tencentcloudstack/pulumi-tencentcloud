@@ -12,6 +12,66 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a WeData code permissions
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/wedata"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := wedata.NewCodePermissions(ctx, "example", &wedata.CodePermissionsArgs{
+//				ProjectId: pulumi.String("3108707295180644352"),
+//				AuthorizePermissionObjects: wedata.CodePermissionsAuthorizePermissionObjectArray{
+//					&wedata.CodePermissionsAuthorizePermissionObjectArgs{
+//						Resource: &wedata.CodePermissionsAuthorizePermissionObjectResourceArgs{
+//							ResourceType:      pulumi.String(""),
+//							ResourceId:        pulumi.String(""),
+//							ResourceIdForPath: pulumi.String(""),
+//							ResourceCfsPath:   pulumi.String(""),
+//						},
+//						AuthorizeSubjects: wedata.CodePermissionsAuthorizePermissionObjectAuthorizeSubjectArray{
+//							&wedata.CodePermissionsAuthorizePermissionObjectAuthorizeSubjectArgs{
+//								SubjectType:   pulumi.String(""),
+//								SubjectValues: pulumi.StringArray{},
+//								Privileges:    pulumi.StringArray{},
+//							},
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateCodePermissions](https://www.tencentcloud.com/document/api/1174/77907)
+// * Read: [ListCodePermissions](https://www.tencentcloud.com/document/api/1174/77902)
+// * Delete: [DeleteCodePermissions](https://www.tencentcloud.com/document/api/1174/77906)
+//
+// ## Import
+//
+// WeData code permissions can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Wedata/codePermissions:CodePermissions example wedata_code_permissions_id
+// ```
 type CodePermissions struct {
 	pulumi.CustomResourceState
 

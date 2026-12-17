@@ -3315,6 +3315,14 @@ Native<wbr>Node<wbr>Pool<wbr>Native<pulumi-choosable type="language" values="pyt
     </dt>
     <dd>Node pool management parameter settings.</dd><dt class="property-optional"
             title="Optional">
+        <span id="registry_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_csharp" style="color: inherit; text-decoration: inherit;">Registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistry">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Kubernetes.<wbr>Inputs.<wbr>Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry</a></span>
+    </dt>
+    <dd>Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.</dd><dt class="property-optional"
+            title="Optional">
         <span id="replicas_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#replicas_csharp" style="color: inherit; text-decoration: inherit;">Replicas</a>
 </span>
@@ -3488,6 +3496,14 @@ Native<wbr>Node<wbr>Pool<wbr>Native<pulumi-choosable type="language" values="pyt
         <span class="property-type"><a href="#nativenodepoolnativemanagement">Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Management</a></span>
     </dt>
     <dd>Node pool management parameter settings.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="registry_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_go" style="color: inherit; text-decoration: inherit;">Registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistry">Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry</a></span>
+    </dt>
+    <dd>Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.</dd><dt class="property-optional"
             title="Optional">
         <span id="replicas_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#replicas_go" style="color: inherit; text-decoration: inherit;">Replicas</a>
@@ -3663,6 +3679,14 @@ Native<wbr>Node<wbr>Pool<wbr>Native<pulumi-choosable type="language" values="pyt
     </dt>
     <dd>Node pool management parameter settings.</dd><dt class="property-optional"
             title="Optional">
+        <span id="registry_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_hcl" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistry">object</a></span>
+    </dt>
+    <dd>Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.</dd><dt class="property-optional"
+            title="Optional">
         <span id="replicas_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#replicas_hcl" style="color: inherit; text-decoration: inherit;">replicas</a>
 </span>
@@ -3836,6 +3860,14 @@ Native<wbr>Node<wbr>Pool<wbr>Native<pulumi-choosable type="language" values="pyt
         <span class="property-type"><a href="#nativenodepoolnativemanagement">Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Management</a></span>
     </dt>
     <dd>Node pool management parameter settings.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="registry_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_java" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistry">Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry</a></span>
+    </dt>
+    <dd>Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.</dd><dt class="property-optional"
             title="Optional">
         <span id="replicas_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#replicas_java" style="color: inherit; text-decoration: inherit;">replicas</a>
@@ -4011,6 +4043,14 @@ Native<wbr>Node<wbr>Pool<wbr>Native<pulumi-choosable type="language" values="pyt
     </dt>
     <dd>Node pool management parameter settings.</dd><dt class="property-optional"
             title="Optional">
+        <span id="registry_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_nodejs" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistry">Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry</a></span>
+    </dt>
+    <dd>Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.</dd><dt class="property-optional"
+            title="Optional">
         <span id="replicas_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#replicas_nodejs" style="color: inherit; text-decoration: inherit;">replicas</a>
 </span>
@@ -4185,6 +4225,14 @@ Native<wbr>Node<wbr>Pool<wbr>Native<pulumi-choosable type="language" values="pyt
     </dt>
     <dd>Node pool management parameter settings.</dd><dt class="property-optional"
             title="Optional">
+        <span id="registry_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_python" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistry">Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry</a></span>
+    </dt>
+    <dd>Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.</dd><dt class="property-optional"
+            title="Optional">
         <span id="replicas_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#replicas_python" style="color: inherit; text-decoration: inherit;">replicas</a>
 </span>
@@ -4358,6 +4406,14 @@ Native<wbr>Node<wbr>Pool<wbr>Native<pulumi-choosable type="language" values="pyt
         <span class="property-type"><a href="#nativenodepoolnativemanagement">Property Map</a></span>
     </dt>
     <dd>Node pool management parameter settings.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="registry_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_yaml" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistry">Property Map</a></span>
+    </dt>
+    <dd>Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.</dd><dt class="property-optional"
             title="Optional">
         <span id="replicas_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#replicas_yaml" style="color: inherit; text-decoration: inherit;">replicas</a>
@@ -5767,6 +5823,378 @@ Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Management<pulumi-choosable type="langua
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
     <dd>Dns configuration.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="nativenodepoolnativeregistry">
+Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry<pulumi-choosable type="language" values="python,go" class="inline">, Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="insecureregistries_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#insecureregistries_csharp" style="color: inherit; text-decoration: inherit;">Insecure<wbr>Registries</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Insecure image registries (skip certificate verification).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mirrors_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mirrors_csharp" style="color: inherit; text-decoration: inherit;">Mirrors</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistrymirror">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Kubernetes.<wbr>Inputs.<wbr>Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry<wbr>Mirror&gt;</a></span>
+    </dt>
+    <dd>List of image mirror sites, rendering an independent hosts.toml for each registry.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="insecureregistries_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#insecureregistries_go" style="color: inherit; text-decoration: inherit;">Insecure<wbr>Registries</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Insecure image registries (skip certificate verification).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mirrors_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mirrors_go" style="color: inherit; text-decoration: inherit;">Mirrors</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistrymirror">[]Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry<wbr>Mirror</a></span>
+    </dt>
+    <dd>List of image mirror sites, rendering an independent hosts.toml for each registry.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="insecure_registries_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#insecure_registries_hcl" style="color: inherit; text-decoration: inherit;">insecure_<wbr>registries</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Insecure image registries (skip certificate verification).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mirrors_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mirrors_hcl" style="color: inherit; text-decoration: inherit;">mirrors</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistrymirror">list(object)</a></span>
+    </dt>
+    <dd>List of image mirror sites, rendering an independent hosts.toml for each registry.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="insecureregistries_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#insecureregistries_java" style="color: inherit; text-decoration: inherit;">insecure<wbr>Registries</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Insecure image registries (skip certificate verification).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mirrors_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mirrors_java" style="color: inherit; text-decoration: inherit;">mirrors</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistrymirror">List&lt;Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry<wbr>Mirror&gt;</a></span>
+    </dt>
+    <dd>List of image mirror sites, rendering an independent hosts.toml for each registry.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="insecureregistries_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#insecureregistries_nodejs" style="color: inherit; text-decoration: inherit;">insecure<wbr>Registries</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Insecure image registries (skip certificate verification).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mirrors_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mirrors_nodejs" style="color: inherit; text-decoration: inherit;">mirrors</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistrymirror">Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry<wbr>Mirror[]</a></span>
+    </dt>
+    <dd>List of image mirror sites, rendering an independent hosts.toml for each registry.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="insecure_registries_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#insecure_registries_python" style="color: inherit; text-decoration: inherit;">insecure_<wbr>registries</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Insecure image registries (skip certificate verification).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mirrors_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mirrors_python" style="color: inherit; text-decoration: inherit;">mirrors</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistrymirror">Sequence[Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry<wbr>Mirror]</a></span>
+    </dt>
+    <dd>List of image mirror sites, rendering an independent hosts.toml for each registry.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="insecureregistries_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#insecureregistries_yaml" style="color: inherit; text-decoration: inherit;">insecure<wbr>Registries</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Insecure image registries (skip certificate verification).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mirrors_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mirrors_yaml" style="color: inherit; text-decoration: inherit;">mirrors</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#nativenodepoolnativeregistrymirror">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>List of image mirror sites, rendering an independent hosts.toml for each registry.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="nativenodepoolnativeregistrymirror">
+Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry<wbr>Mirror<pulumi-choosable type="language" values="python,go" class="inline">, Native<wbr>Node<wbr>Pool<wbr>Native<wbr>Registry<wbr>Mirror<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="endpoints_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#endpoints_csharp" style="color: inherit; text-decoration: inherit;">Endpoints</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>List of image mirror endpoints, written to hosts.toml in order.</dd><dt class="property-required"
+            title="Required">
+        <span id="registry_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_csharp" style="color: inherit; text-decoration: inherit;">Registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Source registry, such as <code>docker.io</code> or <code>registry.k8s.io</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="overridepath_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#overridepath_csharp" style="color: inherit; text-decoration: inherit;">Override<wbr>Path</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="endpoints_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#endpoints_go" style="color: inherit; text-decoration: inherit;">Endpoints</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>List of image mirror endpoints, written to hosts.toml in order.</dd><dt class="property-required"
+            title="Required">
+        <span id="registry_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_go" style="color: inherit; text-decoration: inherit;">Registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Source registry, such as <code>docker.io</code> or <code>registry.k8s.io</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="overridepath_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#overridepath_go" style="color: inherit; text-decoration: inherit;">Override<wbr>Path</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="endpoints_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#endpoints_hcl" style="color: inherit; text-decoration: inherit;">endpoints</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>List of image mirror endpoints, written to hosts.toml in order.</dd><dt class="property-required"
+            title="Required">
+        <span id="registry_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_hcl" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Source registry, such as <code>docker.io</code> or <code>registry.k8s.io</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="override_path_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#override_path_hcl" style="color: inherit; text-decoration: inherit;">override_<wbr>path</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="endpoints_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#endpoints_java" style="color: inherit; text-decoration: inherit;">endpoints</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>List of image mirror endpoints, written to hosts.toml in order.</dd><dt class="property-required"
+            title="Required">
+        <span id="registry_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_java" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Source registry, such as <code>docker.io</code> or <code>registry.k8s.io</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="overridepath_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#overridepath_java" style="color: inherit; text-decoration: inherit;">override<wbr>Path</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="endpoints_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#endpoints_nodejs" style="color: inherit; text-decoration: inherit;">endpoints</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>List of image mirror endpoints, written to hosts.toml in order.</dd><dt class="property-required"
+            title="Required">
+        <span id="registry_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_nodejs" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Source registry, such as <code>docker.io</code> or <code>registry.k8s.io</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="overridepath_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#overridepath_nodejs" style="color: inherit; text-decoration: inherit;">override<wbr>Path</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="endpoints_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#endpoints_python" style="color: inherit; text-decoration: inherit;">endpoints</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>List of image mirror endpoints, written to hosts.toml in order.</dd><dt class="property-required"
+            title="Required">
+        <span id="registry_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_python" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Source registry, such as <code>docker.io</code> or <code>registry.k8s.io</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="override_path_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#override_path_python" style="color: inherit; text-decoration: inherit;">override_<wbr>path</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="endpoints_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#endpoints_yaml" style="color: inherit; text-decoration: inherit;">endpoints</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>List of image mirror endpoints, written to hosts.toml in order.</dd><dt class="property-required"
+            title="Required">
+        <span id="registry_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#registry_yaml" style="color: inherit; text-decoration: inherit;">registry</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Source registry, such as <code>docker.io</code> or <code>registry.k8s.io</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="overridepath_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#overridepath_yaml" style="color: inherit; text-decoration: inherit;">override<wbr>Path</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.</dd></dl>
 </pulumi-choosable>
 </div>
 

@@ -19,6 +19,38 @@ import * as utilities from "../utilities";
  *
  * const example = tencentcloud.security.getGroups({});
  * ```
+ *
+ * ### Query security groups by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.security.getGroups({
+ *     securityGroupId: "sg-e699atb7",
+ * });
+ * const example2 = tencentcloud.security.getGroups({
+ *     name: "tf-example",
+ * });
+ * const example3 = tencentcloud.security.getGroups({
+ *     projectId: 0,
+ * });
+ * const example4 = tencentcloud.security.getGroups({
+ *     tags: {
+ *         createBy: "Terraform",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read:
+ *   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+ *   - [DescribeSecurityGroupAssociationStatistics](https://www.tencentcloud.com/document/api/215/17799)
+ *   - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+ *   - [DescribeSecurityGroups](https://www.tencentcloud.com/document/api/215/15808)
  */
 export function getGroups(args?: GetGroupsArgs, opts?: pulumi.InvokeOptions): Promise<GetGroupsResult> {
     args = args || {};
@@ -101,6 +133,38 @@ export interface GetGroupsResult {
  *
  * const example = tencentcloud.security.getGroups({});
  * ```
+ *
+ * ### Query security groups by filter
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = tencentcloud.security.getGroups({
+ *     securityGroupId: "sg-e699atb7",
+ * });
+ * const example2 = tencentcloud.security.getGroups({
+ *     name: "tf-example",
+ * });
+ * const example3 = tencentcloud.security.getGroups({
+ *     projectId: 0,
+ * });
+ * const example4 = tencentcloud.security.getGroups({
+ *     tags: {
+ *         createBy: "Terraform",
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read:
+ *   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+ *   - [DescribeSecurityGroupAssociationStatistics](https://www.tencentcloud.com/document/api/215/17799)
+ *   - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+ *   - [DescribeSecurityGroups](https://www.tencentcloud.com/document/api/215/15808)
  */
 export function getGroupsOutput(args?: GetGroupsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetGroupsResult> {
     args = args || {};

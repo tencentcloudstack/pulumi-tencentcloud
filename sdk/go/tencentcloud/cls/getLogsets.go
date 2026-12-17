@@ -38,6 +38,88 @@ import (
 //	}
 //
 // ```
+//
+// ### Query by filters
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cls"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// Query by `logsetName`
+//			_, err := cls.GetLogsets(ctx, &cls.GetLogsetsArgs{
+//				Filters: []cls.GetLogsetsFilter{
+//					{
+//						Key: "logsetName",
+//						Values: []string{
+//							"cls_service_logging",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Query by `logsetId`
+//			_, err = cls.GetLogsets(ctx, &cls.GetLogsetsArgs{
+//				Filters: []cls.GetLogsetsFilter{
+//					{
+//						Key: "logsetId",
+//						Values: []string{
+//							"50d499a8-c4c0-4442-aa04-e8aa8a02437d",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Query by `tagKey`
+//			_, err = cls.GetLogsets(ctx, &cls.GetLogsetsArgs{
+//				Filters: []cls.GetLogsetsFilter{
+//					{
+//						Key: "tagKey",
+//						Values: []string{
+//							"createdBy",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// Query by `tag:tagKey`
+//			_, err = cls.GetLogsets(ctx, &cls.GetLogsetsArgs{
+//				Filters: []cls.GetLogsetsFilter{
+//					{
+//						Key: "tag:createdBy",
+//						Values: []string{
+//							"terraform",
+//						},
+//					},
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeLogsets](https://www.tencentcloud.com/document/api/614/42778)
 func GetLogsets(ctx *pulumi.Context, args *GetLogsetsArgs, opts ...pulumi.InvokeOption) (*GetLogsetsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetLogsetsResult

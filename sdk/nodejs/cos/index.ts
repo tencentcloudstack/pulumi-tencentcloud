@@ -75,6 +75,16 @@ export const getBuckets: typeof import("./getBuckets").getBuckets = null as any;
 export const getBucketsOutput: typeof import("./getBuckets").getBucketsOutput = null as any;
 utilities.lazyLoad(exports, ["getBuckets","getBucketsOutput"], () => require("./getBuckets"));
 
+export { GetVectorBucketsArgs, GetVectorBucketsResult, GetVectorBucketsOutputArgs } from "./getVectorBuckets";
+export const getVectorBuckets: typeof import("./getVectorBuckets").getVectorBuckets = null as any;
+export const getVectorBucketsOutput: typeof import("./getVectorBuckets").getVectorBucketsOutput = null as any;
+utilities.lazyLoad(exports, ["getVectorBuckets","getVectorBucketsOutput"], () => require("./getVectorBuckets"));
+
+export { GetVectorIndexesArgs, GetVectorIndexesResult, GetVectorIndexesOutputArgs } from "./getVectorIndexes";
+export const getVectorIndexes: typeof import("./getVectorIndexes").getVectorIndexes = null as any;
+export const getVectorIndexesOutput: typeof import("./getVectorIndexes").getVectorIndexesOutput = null as any;
+utilities.lazyLoad(exports, ["getVectorIndexes","getVectorIndexesOutput"], () => require("./getVectorIndexes"));
+
 export { ObjectAbortMultipartUploadOperationArgs, ObjectAbortMultipartUploadOperationState } from "./objectAbortMultipartUploadOperation";
 export type ObjectAbortMultipartUploadOperation = import("./objectAbortMultipartUploadOperation").ObjectAbortMultipartUploadOperation;
 export const ObjectAbortMultipartUploadOperation: typeof import("./objectAbortMultipartUploadOperation").ObjectAbortMultipartUploadOperation = null as any;
@@ -94,6 +104,21 @@ export { ObjectRestoreOperationArgs, ObjectRestoreOperationState } from "./objec
 export type ObjectRestoreOperation = import("./objectRestoreOperation").ObjectRestoreOperation;
 export const ObjectRestoreOperation: typeof import("./objectRestoreOperation").ObjectRestoreOperation = null as any;
 utilities.lazyLoad(exports, ["ObjectRestoreOperation"], () => require("./objectRestoreOperation"));
+
+export { VectorBucketArgs, VectorBucketState } from "./vectorBucket";
+export type VectorBucket = import("./vectorBucket").VectorBucket;
+export const VectorBucket: typeof import("./vectorBucket").VectorBucket = null as any;
+utilities.lazyLoad(exports, ["VectorBucket"], () => require("./vectorBucket"));
+
+export { VectorBucketPolicyArgs, VectorBucketPolicyState } from "./vectorBucketPolicy";
+export type VectorBucketPolicy = import("./vectorBucketPolicy").VectorBucketPolicy;
+export const VectorBucketPolicy: typeof import("./vectorBucketPolicy").VectorBucketPolicy = null as any;
+utilities.lazyLoad(exports, ["VectorBucketPolicy"], () => require("./vectorBucketPolicy"));
+
+export { VectorIndexArgs, VectorIndexState } from "./vectorIndex";
+export type VectorIndex = import("./vectorIndex").VectorIndex;
+export const VectorIndex: typeof import("./vectorIndex").VectorIndex = null as any;
+utilities.lazyLoad(exports, ["VectorIndex"], () => require("./vectorIndex"));
 
 
 const _module = {
@@ -126,6 +151,12 @@ const _module = {
                 return new ObjectDownloadOperation(name, <any>undefined, { urn })
             case "tencentcloud:Cos/objectRestoreOperation:ObjectRestoreOperation":
                 return new ObjectRestoreOperation(name, <any>undefined, { urn })
+            case "tencentcloud:Cos/vectorBucket:VectorBucket":
+                return new VectorBucket(name, <any>undefined, { urn })
+            case "tencentcloud:Cos/vectorBucketPolicy:VectorBucketPolicy":
+                return new VectorBucketPolicy(name, <any>undefined, { urn })
+            case "tencentcloud:Cos/vectorIndex:VectorIndex":
+                return new VectorIndex(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -144,3 +175,6 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Cos/objectAbortMultipartU
 pulumi.runtime.registerResourceModule("tencentcloud", "Cos/objectCopyOperation", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cos/objectDownloadOperation", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cos/objectRestoreOperation", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Cos/vectorBucket", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Cos/vectorBucketPolicy", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Cos/vectorIndex", _module)

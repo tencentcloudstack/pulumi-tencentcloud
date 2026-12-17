@@ -15,11 +15,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
     public sealed class SecurityPolicyConfigSecurityPolicyManagedRulesManagedRuleGroupMetaDataRuleDetail
     {
         /// <summary>
-        /// Rule description. Output-only.
+        /// Rule description.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// Protection level of managed rules. valid values: &lt;li&gt;low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.&lt;/li&gt; &lt;li&gt;medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.&lt;/li&gt; &lt;li&gt;high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.&lt;/li&gt; &lt;li&gt;extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.&lt;/li&gt;.
+        /// Protection level of managed rules. Valid values: &lt;li&gt;low: low risk; &lt;/li&gt;&lt;li&gt;medium: medium risk; &lt;/li&gt;&lt;li&gt;high: high risk; &lt;/li&gt;&lt;li&gt;extreme: ultra-high risk. &lt;/li&gt;.
         /// </summary>
         public readonly string? RiskLevel;
         /// <summary>
@@ -31,7 +31,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo.Outputs
         /// </summary>
         public readonly string? RuleVersion;
         /// <summary>
-        /// Rule tag. some types of rules do not have tags.
+        /// Rule tag. Some types of rules do not have tags.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
 

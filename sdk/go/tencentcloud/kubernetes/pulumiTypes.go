@@ -9256,6 +9256,8 @@ type NativeNodePoolNative struct {
 	MachineType *string `pulumi:"machineType"`
 	// Node pool management parameter settings.
 	Management *NativeNodePoolNativeManagement `pulumi:"management"`
+	// Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
+	Registry *NativeNodePoolNativeRegistry `pulumi:"registry"`
 	// Desired number of nodes.
 	Replicas *int `pulumi:"replicas"`
 	// Runtime root directory.
@@ -9312,6 +9314,8 @@ type NativeNodePoolNativeArgs struct {
 	MachineType pulumi.StringPtrInput `pulumi:"machineType"`
 	// Node pool management parameter settings.
 	Management NativeNodePoolNativeManagementPtrInput `pulumi:"management"`
+	// Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
+	Registry NativeNodePoolNativeRegistryPtrInput `pulumi:"registry"`
 	// Desired number of nodes.
 	Replicas pulumi.IntPtrInput `pulumi:"replicas"`
 	// Runtime root directory.
@@ -9478,6 +9482,11 @@ func (o NativeNodePoolNativeOutput) MachineType() pulumi.StringPtrOutput {
 // Node pool management parameter settings.
 func (o NativeNodePoolNativeOutput) Management() NativeNodePoolNativeManagementPtrOutput {
 	return o.ApplyT(func(v NativeNodePoolNative) *NativeNodePoolNativeManagement { return v.Management }).(NativeNodePoolNativeManagementPtrOutput)
+}
+
+// Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
+func (o NativeNodePoolNativeOutput) Registry() NativeNodePoolNativeRegistryPtrOutput {
+	return o.ApplyT(func(v NativeNodePoolNative) *NativeNodePoolNativeRegistry { return v.Registry }).(NativeNodePoolNativeRegistryPtrOutput)
 }
 
 // Desired number of nodes.
@@ -9682,6 +9691,16 @@ func (o NativeNodePoolNativePtrOutput) Management() NativeNodePoolNativeManageme
 		}
 		return v.Management
 	}).(NativeNodePoolNativeManagementPtrOutput)
+}
+
+// Customize the containerd image registry of the native node pool (only effective for containerd). It will be ignored if the node pool is not using containerd.
+func (o NativeNodePoolNativePtrOutput) Registry() NativeNodePoolNativeRegistryPtrOutput {
+	return o.ApplyT(func(v *NativeNodePoolNative) *NativeNodePoolNativeRegistry {
+		if v == nil {
+			return nil
+		}
+		return v.Registry
+	}).(NativeNodePoolNativeRegistryPtrOutput)
 }
 
 // Desired number of nodes.
@@ -10594,6 +10613,277 @@ func (o NativeNodePoolNativeManagementPtrOutput) Nameservers() pulumi.StringArra
 		}
 		return v.Nameservers
 	}).(pulumi.StringArrayOutput)
+}
+
+type NativeNodePoolNativeRegistry struct {
+	// Insecure image registries (skip certificate verification).
+	InsecureRegistries []string `pulumi:"insecureRegistries"`
+	// List of image mirror sites, rendering an independent hosts.toml for each registry.
+	Mirrors []NativeNodePoolNativeRegistryMirror `pulumi:"mirrors"`
+}
+
+// NativeNodePoolNativeRegistryInput is an input type that accepts NativeNodePoolNativeRegistryArgs and NativeNodePoolNativeRegistryOutput values.
+// You can construct a concrete instance of `NativeNodePoolNativeRegistryInput` via:
+//
+//	NativeNodePoolNativeRegistryArgs{...}
+type NativeNodePoolNativeRegistryInput interface {
+	pulumi.Input
+
+	ToNativeNodePoolNativeRegistryOutput() NativeNodePoolNativeRegistryOutput
+	ToNativeNodePoolNativeRegistryOutputWithContext(context.Context) NativeNodePoolNativeRegistryOutput
+}
+
+type NativeNodePoolNativeRegistryArgs struct {
+	// Insecure image registries (skip certificate verification).
+	InsecureRegistries pulumi.StringArrayInput `pulumi:"insecureRegistries"`
+	// List of image mirror sites, rendering an independent hosts.toml for each registry.
+	Mirrors NativeNodePoolNativeRegistryMirrorArrayInput `pulumi:"mirrors"`
+}
+
+func (NativeNodePoolNativeRegistryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeNodePoolNativeRegistry)(nil)).Elem()
+}
+
+func (i NativeNodePoolNativeRegistryArgs) ToNativeNodePoolNativeRegistryOutput() NativeNodePoolNativeRegistryOutput {
+	return i.ToNativeNodePoolNativeRegistryOutputWithContext(context.Background())
+}
+
+func (i NativeNodePoolNativeRegistryArgs) ToNativeNodePoolNativeRegistryOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeNodePoolNativeRegistryOutput)
+}
+
+func (i NativeNodePoolNativeRegistryArgs) ToNativeNodePoolNativeRegistryPtrOutput() NativeNodePoolNativeRegistryPtrOutput {
+	return i.ToNativeNodePoolNativeRegistryPtrOutputWithContext(context.Background())
+}
+
+func (i NativeNodePoolNativeRegistryArgs) ToNativeNodePoolNativeRegistryPtrOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeNodePoolNativeRegistryOutput).ToNativeNodePoolNativeRegistryPtrOutputWithContext(ctx)
+}
+
+// NativeNodePoolNativeRegistryPtrInput is an input type that accepts NativeNodePoolNativeRegistryArgs, NativeNodePoolNativeRegistryPtr and NativeNodePoolNativeRegistryPtrOutput values.
+// You can construct a concrete instance of `NativeNodePoolNativeRegistryPtrInput` via:
+//
+//	        NativeNodePoolNativeRegistryArgs{...}
+//
+//	or:
+//
+//	        nil
+type NativeNodePoolNativeRegistryPtrInput interface {
+	pulumi.Input
+
+	ToNativeNodePoolNativeRegistryPtrOutput() NativeNodePoolNativeRegistryPtrOutput
+	ToNativeNodePoolNativeRegistryPtrOutputWithContext(context.Context) NativeNodePoolNativeRegistryPtrOutput
+}
+
+type nativeNodePoolNativeRegistryPtrType NativeNodePoolNativeRegistryArgs
+
+func NativeNodePoolNativeRegistryPtr(v *NativeNodePoolNativeRegistryArgs) NativeNodePoolNativeRegistryPtrInput {
+	return (*nativeNodePoolNativeRegistryPtrType)(v)
+}
+
+func (*nativeNodePoolNativeRegistryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeNodePoolNativeRegistry)(nil)).Elem()
+}
+
+func (i *nativeNodePoolNativeRegistryPtrType) ToNativeNodePoolNativeRegistryPtrOutput() NativeNodePoolNativeRegistryPtrOutput {
+	return i.ToNativeNodePoolNativeRegistryPtrOutputWithContext(context.Background())
+}
+
+func (i *nativeNodePoolNativeRegistryPtrType) ToNativeNodePoolNativeRegistryPtrOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeNodePoolNativeRegistryPtrOutput)
+}
+
+type NativeNodePoolNativeRegistryOutput struct{ *pulumi.OutputState }
+
+func (NativeNodePoolNativeRegistryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeNodePoolNativeRegistry)(nil)).Elem()
+}
+
+func (o NativeNodePoolNativeRegistryOutput) ToNativeNodePoolNativeRegistryOutput() NativeNodePoolNativeRegistryOutput {
+	return o
+}
+
+func (o NativeNodePoolNativeRegistryOutput) ToNativeNodePoolNativeRegistryOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryOutput {
+	return o
+}
+
+func (o NativeNodePoolNativeRegistryOutput) ToNativeNodePoolNativeRegistryPtrOutput() NativeNodePoolNativeRegistryPtrOutput {
+	return o.ToNativeNodePoolNativeRegistryPtrOutputWithContext(context.Background())
+}
+
+func (o NativeNodePoolNativeRegistryOutput) ToNativeNodePoolNativeRegistryPtrOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NativeNodePoolNativeRegistry) *NativeNodePoolNativeRegistry {
+		return &v
+	}).(NativeNodePoolNativeRegistryPtrOutput)
+}
+
+// Insecure image registries (skip certificate verification).
+func (o NativeNodePoolNativeRegistryOutput) InsecureRegistries() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NativeNodePoolNativeRegistry) []string { return v.InsecureRegistries }).(pulumi.StringArrayOutput)
+}
+
+// List of image mirror sites, rendering an independent hosts.toml for each registry.
+func (o NativeNodePoolNativeRegistryOutput) Mirrors() NativeNodePoolNativeRegistryMirrorArrayOutput {
+	return o.ApplyT(func(v NativeNodePoolNativeRegistry) []NativeNodePoolNativeRegistryMirror { return v.Mirrors }).(NativeNodePoolNativeRegistryMirrorArrayOutput)
+}
+
+type NativeNodePoolNativeRegistryPtrOutput struct{ *pulumi.OutputState }
+
+func (NativeNodePoolNativeRegistryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NativeNodePoolNativeRegistry)(nil)).Elem()
+}
+
+func (o NativeNodePoolNativeRegistryPtrOutput) ToNativeNodePoolNativeRegistryPtrOutput() NativeNodePoolNativeRegistryPtrOutput {
+	return o
+}
+
+func (o NativeNodePoolNativeRegistryPtrOutput) ToNativeNodePoolNativeRegistryPtrOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryPtrOutput {
+	return o
+}
+
+func (o NativeNodePoolNativeRegistryPtrOutput) Elem() NativeNodePoolNativeRegistryOutput {
+	return o.ApplyT(func(v *NativeNodePoolNativeRegistry) NativeNodePoolNativeRegistry {
+		if v != nil {
+			return *v
+		}
+		var ret NativeNodePoolNativeRegistry
+		return ret
+	}).(NativeNodePoolNativeRegistryOutput)
+}
+
+// Insecure image registries (skip certificate verification).
+func (o NativeNodePoolNativeRegistryPtrOutput) InsecureRegistries() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NativeNodePoolNativeRegistry) []string {
+		if v == nil {
+			return nil
+		}
+		return v.InsecureRegistries
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of image mirror sites, rendering an independent hosts.toml for each registry.
+func (o NativeNodePoolNativeRegistryPtrOutput) Mirrors() NativeNodePoolNativeRegistryMirrorArrayOutput {
+	return o.ApplyT(func(v *NativeNodePoolNativeRegistry) []NativeNodePoolNativeRegistryMirror {
+		if v == nil {
+			return nil
+		}
+		return v.Mirrors
+	}).(NativeNodePoolNativeRegistryMirrorArrayOutput)
+}
+
+type NativeNodePoolNativeRegistryMirror struct {
+	// List of image mirror endpoints, written to hosts.toml in order.
+	Endpoints []string `pulumi:"endpoints"`
+	// Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.
+	OverridePath *bool `pulumi:"overridePath"`
+	// Source registry, such as `docker.io` or `registry.k8s.io`.
+	Registry string `pulumi:"registry"`
+}
+
+// NativeNodePoolNativeRegistryMirrorInput is an input type that accepts NativeNodePoolNativeRegistryMirrorArgs and NativeNodePoolNativeRegistryMirrorOutput values.
+// You can construct a concrete instance of `NativeNodePoolNativeRegistryMirrorInput` via:
+//
+//	NativeNodePoolNativeRegistryMirrorArgs{...}
+type NativeNodePoolNativeRegistryMirrorInput interface {
+	pulumi.Input
+
+	ToNativeNodePoolNativeRegistryMirrorOutput() NativeNodePoolNativeRegistryMirrorOutput
+	ToNativeNodePoolNativeRegistryMirrorOutputWithContext(context.Context) NativeNodePoolNativeRegistryMirrorOutput
+}
+
+type NativeNodePoolNativeRegistryMirrorArgs struct {
+	// List of image mirror endpoints, written to hosts.toml in order.
+	Endpoints pulumi.StringArrayInput `pulumi:"endpoints"`
+	// Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.
+	OverridePath pulumi.BoolPtrInput `pulumi:"overridePath"`
+	// Source registry, such as `docker.io` or `registry.k8s.io`.
+	Registry pulumi.StringInput `pulumi:"registry"`
+}
+
+func (NativeNodePoolNativeRegistryMirrorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeNodePoolNativeRegistryMirror)(nil)).Elem()
+}
+
+func (i NativeNodePoolNativeRegistryMirrorArgs) ToNativeNodePoolNativeRegistryMirrorOutput() NativeNodePoolNativeRegistryMirrorOutput {
+	return i.ToNativeNodePoolNativeRegistryMirrorOutputWithContext(context.Background())
+}
+
+func (i NativeNodePoolNativeRegistryMirrorArgs) ToNativeNodePoolNativeRegistryMirrorOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryMirrorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeNodePoolNativeRegistryMirrorOutput)
+}
+
+// NativeNodePoolNativeRegistryMirrorArrayInput is an input type that accepts NativeNodePoolNativeRegistryMirrorArray and NativeNodePoolNativeRegistryMirrorArrayOutput values.
+// You can construct a concrete instance of `NativeNodePoolNativeRegistryMirrorArrayInput` via:
+//
+//	NativeNodePoolNativeRegistryMirrorArray{ NativeNodePoolNativeRegistryMirrorArgs{...} }
+type NativeNodePoolNativeRegistryMirrorArrayInput interface {
+	pulumi.Input
+
+	ToNativeNodePoolNativeRegistryMirrorArrayOutput() NativeNodePoolNativeRegistryMirrorArrayOutput
+	ToNativeNodePoolNativeRegistryMirrorArrayOutputWithContext(context.Context) NativeNodePoolNativeRegistryMirrorArrayOutput
+}
+
+type NativeNodePoolNativeRegistryMirrorArray []NativeNodePoolNativeRegistryMirrorInput
+
+func (NativeNodePoolNativeRegistryMirrorArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NativeNodePoolNativeRegistryMirror)(nil)).Elem()
+}
+
+func (i NativeNodePoolNativeRegistryMirrorArray) ToNativeNodePoolNativeRegistryMirrorArrayOutput() NativeNodePoolNativeRegistryMirrorArrayOutput {
+	return i.ToNativeNodePoolNativeRegistryMirrorArrayOutputWithContext(context.Background())
+}
+
+func (i NativeNodePoolNativeRegistryMirrorArray) ToNativeNodePoolNativeRegistryMirrorArrayOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryMirrorArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NativeNodePoolNativeRegistryMirrorArrayOutput)
+}
+
+type NativeNodePoolNativeRegistryMirrorOutput struct{ *pulumi.OutputState }
+
+func (NativeNodePoolNativeRegistryMirrorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NativeNodePoolNativeRegistryMirror)(nil)).Elem()
+}
+
+func (o NativeNodePoolNativeRegistryMirrorOutput) ToNativeNodePoolNativeRegistryMirrorOutput() NativeNodePoolNativeRegistryMirrorOutput {
+	return o
+}
+
+func (o NativeNodePoolNativeRegistryMirrorOutput) ToNativeNodePoolNativeRegistryMirrorOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryMirrorOutput {
+	return o
+}
+
+// List of image mirror endpoints, written to hosts.toml in order.
+func (o NativeNodePoolNativeRegistryMirrorOutput) Endpoints() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NativeNodePoolNativeRegistryMirror) []string { return v.Endpoints }).(pulumi.StringArrayOutput)
+}
+
+// Whether to write overridePath in hosts.toml. When it is true, the mirror endpoints path no longer appends the namespace suffix.
+func (o NativeNodePoolNativeRegistryMirrorOutput) OverridePath() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NativeNodePoolNativeRegistryMirror) *bool { return v.OverridePath }).(pulumi.BoolPtrOutput)
+}
+
+// Source registry, such as `docker.io` or `registry.k8s.io`.
+func (o NativeNodePoolNativeRegistryMirrorOutput) Registry() pulumi.StringOutput {
+	return o.ApplyT(func(v NativeNodePoolNativeRegistryMirror) string { return v.Registry }).(pulumi.StringOutput)
+}
+
+type NativeNodePoolNativeRegistryMirrorArrayOutput struct{ *pulumi.OutputState }
+
+func (NativeNodePoolNativeRegistryMirrorArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NativeNodePoolNativeRegistryMirror)(nil)).Elem()
+}
+
+func (o NativeNodePoolNativeRegistryMirrorArrayOutput) ToNativeNodePoolNativeRegistryMirrorArrayOutput() NativeNodePoolNativeRegistryMirrorArrayOutput {
+	return o
+}
+
+func (o NativeNodePoolNativeRegistryMirrorArrayOutput) ToNativeNodePoolNativeRegistryMirrorArrayOutputWithContext(ctx context.Context) NativeNodePoolNativeRegistryMirrorArrayOutput {
+	return o
+}
+
+func (o NativeNodePoolNativeRegistryMirrorArrayOutput) Index(i pulumi.IntInput) NativeNodePoolNativeRegistryMirrorOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NativeNodePoolNativeRegistryMirror {
+		return vs[0].([]NativeNodePoolNativeRegistryMirror)[vs[1].(int)]
+	}).(NativeNodePoolNativeRegistryMirrorOutput)
 }
 
 type NativeNodePoolNativeScaling struct {
@@ -23181,6 +23471,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeLifecyclePtrInput)(nil)).Elem(), NativeNodePoolNativeLifecycleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeManagementInput)(nil)).Elem(), NativeNodePoolNativeManagementArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeManagementPtrInput)(nil)).Elem(), NativeNodePoolNativeManagementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeRegistryInput)(nil)).Elem(), NativeNodePoolNativeRegistryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeRegistryPtrInput)(nil)).Elem(), NativeNodePoolNativeRegistryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeRegistryMirrorInput)(nil)).Elem(), NativeNodePoolNativeRegistryMirrorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeRegistryMirrorArrayInput)(nil)).Elem(), NativeNodePoolNativeRegistryMirrorArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeScalingInput)(nil)).Elem(), NativeNodePoolNativeScalingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeScalingPtrInput)(nil)).Elem(), NativeNodePoolNativeScalingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolNativeSystemDiskInput)(nil)).Elem(), NativeNodePoolNativeSystemDiskArgs{})
@@ -23465,6 +23759,10 @@ func init() {
 	pulumi.RegisterOutputType(NativeNodePoolNativeLifecyclePtrOutput{})
 	pulumi.RegisterOutputType(NativeNodePoolNativeManagementOutput{})
 	pulumi.RegisterOutputType(NativeNodePoolNativeManagementPtrOutput{})
+	pulumi.RegisterOutputType(NativeNodePoolNativeRegistryOutput{})
+	pulumi.RegisterOutputType(NativeNodePoolNativeRegistryPtrOutput{})
+	pulumi.RegisterOutputType(NativeNodePoolNativeRegistryMirrorOutput{})
+	pulumi.RegisterOutputType(NativeNodePoolNativeRegistryMirrorArrayOutput{})
 	pulumi.RegisterOutputType(NativeNodePoolNativeScalingOutput{})
 	pulumi.RegisterOutputType(NativeNodePoolNativeScalingPtrOutput{})
 	pulumi.RegisterOutputType(NativeNodePoolNativeSystemDiskOutput{})

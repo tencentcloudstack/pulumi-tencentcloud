@@ -12,6 +12,126 @@ import (
 )
 
 // Use this data source to query the list of SQL Server account DB privileges.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "sqlserver",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("example-vpc"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("example-vpc"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			securityGroup, err := security.NewGroup(ctx, "security_group", &security.GroupArgs{
+//				Name:        pulumi.String("example-sg"),
+//				Description: pulumi.String("desc."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := sqlserver.NewInstance(ctx, "example", &sqlserver.InstanceArgs{
+//				Name:             pulumi.String("tf_example_sql"),
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				ChargeType:       pulumi.String("POSTPAID_BY_HOUR"),
+//				Period:           pulumi.Int(1),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
+//				SecurityGroups: pulumi.StringArray{
+//					securityGroup.ID().ToIDOutput().ToStringOutput(),
+//				},
+//				ProjectId: pulumi.Int(0),
+//				Memory:    pulumi.Int(2),
+//				Storage:   pulumi.Int(20),
+//				MaintenanceWeekSets: pulumi.IntArray{
+//					pulumi.Int(1),
+//					pulumi.Int(2),
+//					pulumi.Int(3),
+//				},
+//				MaintenanceStartTime: pulumi.String("01:00"),
+//				MaintenanceTimeSpan:  pulumi.Int(3),
+//				Tags: pulumi.StringMap{
+//					"createBy": pulumi.String("tfExample"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleDb, err := sqlserver.NewDb(ctx, "example", &sqlserver.DbArgs{
+//				InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+//				Name:       pulumi.String("tfExampleDb"),
+//				Charset:    pulumi.String("Chinese_PRC_BIN"),
+//				Remark:     pulumi.String("remark desc."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleAccount, err := sqlserver.NewAccount(ctx, "example", &sqlserver.AccountArgs{
+//				InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+//				Name:       pulumi.String("tf_example_account"),
+//				Password:   pulumi.String("PassWord@123"),
+//				Remark:     pulumi.String("remark desc."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleAccountDbAttachment, err := sqlserver.NewAccountDbAttachment(ctx, "example", &sqlserver.AccountDbAttachmentArgs{
+//				InstanceId:  example.ID().ToIDOutput().ToStringOutput(),
+//				AccountName: exampleAccount.Name,
+//				DbName:      exampleDb.Name,
+//				Privilege:   pulumi.String("ReadWrite"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_ = sqlserver.GetAccountDbAttachmentsOutput(ctx, sqlserver.GetAccountDbAttachmentsOutputArgs{
+//				InstanceId:  example.ID().ToIDOutput().ToStringOutput(),
+//				AccountName: exampleAccountDbAttachment.AccountName,
+//			}, nil)
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read:
+//   - [DescribeAccounts](https://www.tencentcloud.com/document/api/238/32116)
+//   - [DescribeDBs](https://www.tencentcloud.com/document/api/238/32114)
 func GetAccountDbAttachments(ctx *pulumi.Context, args *GetAccountDbAttachmentsArgs, opts ...pulumi.InvokeOption) (*GetAccountDbAttachmentsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetAccountDbAttachmentsResult

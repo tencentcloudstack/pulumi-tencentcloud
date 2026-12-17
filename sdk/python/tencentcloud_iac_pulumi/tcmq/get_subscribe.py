@@ -120,6 +120,22 @@ def get_subscribe(limit: Optional[_builtins.int] = None,
     """
     Use this data source to query detailed information of tcmq subscribe
 
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    subscribe = tencentcloud.tcmq.get_subscribe(topic_name="topic_name",
+        subscription_name="subscription_name")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
+
 
     :param _builtins.int limit: Number of topics to be returned per page in case of paginated return. If this parameter is not passed in, 20 will be used by default. Maximum value: 50.
     :param _builtins.int offset: Starting position of the list of topics to be returned on the current page in case of paginated return. If a value is entered, limit is required. If this parameter is left empty, 0 will be used by default.
@@ -152,6 +168,22 @@ def get_subscribe_output(limit: pulumi.Input[Optional[Optional[_builtins.int]]] 
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSubscribeResult]:
     """
     Use this data source to query detailed information of tcmq subscribe
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    subscribe = tencentcloud.tcmq.get_subscribe(topic_name="topic_name",
+        subscription_name="subscription_name")
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&type=document&lang=en)
 
 
     :param _builtins.int limit: Number of topics to be returned per page in case of paginated return. If this parameter is not passed in, 20 will be used by default. Maximum value: 50.

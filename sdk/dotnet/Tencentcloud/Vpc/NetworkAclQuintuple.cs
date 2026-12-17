@@ -10,6 +10,114 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
 {
+    /// <summary>
+    /// Provides a resource to create a vpc network acl quintuple
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         Name = "subnet-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Vpc.Acl("example", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         Name = "tf-example",
+    ///         Ingresses = new[]
+    ///         {
+    ///             "ACCEPT#192.168.1.0/24#800#TCP",
+    ///             "ACCEPT#192.168.1.0/24#800-900#TCP",
+    ///         },
+    ///         Egresses = new[]
+    ///         {
+    ///             "ACCEPT#192.168.1.0/24#800#TCP",
+    ///             "ACCEPT#192.168.1.0/24#800-900#TCP",
+    ///         },
+    ///     });
+    /// 
+    ///     var networkAclQuintuple = new Tencentcloud.Vpc.NetworkAclQuintuple("network_acl_quintuple", new()
+    ///     {
+    ///         NetworkAclId = example.Id,
+    ///         NetworkAclQuintupleSet = new Tencentcloud.Vpc.Inputs.NetworkAclQuintupleNetworkAclQuintupleSetArgs
+    ///         {
+    ///             Ingresses = new[]
+    ///             {
+    ///                 new Tencentcloud.Vpc.Inputs.NetworkAclQuintupleNetworkAclQuintupleSetIngressArgs
+    ///                 {
+    ///                     Protocol = "TCP",
+    ///                     Description = "ingress desc.",
+    ///                     SourcePort = "80",
+    ///                     SourceCidr = "192.168.0.0/24",
+    ///                     DestinationPort = "8080",
+    ///                     DestinationCidr = "192.168.0.0/24",
+    ///                     Action = "DROP",
+    ///                     NetworkAclQuintupleEntryId = "acli45-q1phngkz",
+    ///                     Priority = 1,
+    ///                     NetworkAclDirection = "INGRESS",
+    ///                 },
+    ///             },
+    ///             Egresses = new[]
+    ///             {
+    ///                 new Tencentcloud.Vpc.Inputs.NetworkAclQuintupleNetworkAclQuintupleSetEgressArgs
+    ///                 {
+    ///                     Protocol = "TCP",
+    ///                     Description = "egress desc.",
+    ///                     SourcePort = "80",
+    ///                     SourceCidr = "192.168.0.0/24",
+    ///                     DestinationPort = "8080",
+    ///                     DestinationCidr = "192.168.0.0/24",
+    ///                     Action = "DROP",
+    ///                     NetworkAclQuintupleEntryId = "acli45-q1phngkz",
+    ///                     Priority = 1,
+    ///                     NetworkAclDirection = "EGRESS",
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49661)
+    /// * Read: [DescribeNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49659)
+    /// * Update: [ModifyNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49658)
+    /// * Delete: [DeleteNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49660)
+    /// 
+    /// ## Import
+    /// 
+    /// vpc NetworkAclQuintuple can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Vpc/networkAclQuintuple:NetworkAclQuintuple network_acl_quintuple network_acl_quintuple_id
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Vpc/networkAclQuintuple:NetworkAclQuintuple")]
     public partial class NetworkAclQuintuple : global::Pulumi.CustomResource
     {

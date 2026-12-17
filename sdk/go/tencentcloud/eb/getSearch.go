@@ -11,6 +11,107 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Use this data source to query detailed information of eb ebSearch
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"encoding/json"
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eb"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			foo, err := eb.NewEventBus(ctx, "foo", &eb.EventBusArgs{
+//				EventBusName: pulumi.String("tf-event_bus"),
+//				Description:  pulumi.String("event bus desc"),
+//				EnableStore:  pulumi.Bool(false),
+//				SaveDays:     pulumi.Int(1),
+//				Tags: pulumi.StringMap{
+//					"createdBy": pulumi.String("terraform"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tmpJSON0, err := json.Marshal(map[string]interface{}{
+//				"topic":     "test-topic",
+//				"Partition": 1,
+//				"offset":    37,
+//				"msgKey":    "test",
+//				"msgBody":   "Hello from Ckafka again!",
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			json0 := string(tmpJSON0)
+//			_, err = eb.NewPutEvents(ctx, "put_events", &eb.PutEventsArgs{
+//				EventLists: eb.PutEventsEventListArray{
+//					&eb.PutEventsEventListArgs{
+//						Source:  pulumi.String("ckafka.cloud.tencent"),
+//						Data:    pulumi.String(json0),
+//						Type:    pulumi.String("connector:ckafka"),
+//						Subject: pulumi.String("qcs::ckafka:ap-guangzhou:uin/1250000000:ckafkaId/uin/1250000000/ckafka-123456"),
+//						Time:    pulumi.Int(1691572461939),
+//					},
+//				},
+//				EventBusId: foo.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = eb.GetSearch(ctx, &eb.GetSearchArgs{
+//				StartTime:  1691637288422,
+//				EndTime:    1691648088422,
+//				EventBusId: "eb-jzytzr4e",
+//				GroupField: pulumi.StringRef("RuleIds"),
+//				Filters: []eb.GetSearchFilter{
+//					{
+//						Type: pulumi.StringRef("OR"),
+//						Filters: []eb.GetSearchFilterFilter{
+//							{
+//								Key:      "status",
+//								Operator: "eq",
+//								Value:    "1",
+//							},
+//						},
+//					},
+//					{
+//						Type: pulumi.StringRef("OR"),
+//						Filters: []eb.GetSearchFilterFilter{
+//							{
+//								Key:      "type",
+//								Operator: "eq",
+//								Value:    "connector:ckafka",
+//							},
+//						},
+//					},
+//				},
+//				OrderBy: pulumi.StringRef("desc"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read:
+//   - [DescribeLogTagValue](https://www.tencentcloud.com/document/api/1108/57987)
+//   - [SearchLog](https://www.tencentcloud.com/document/api/1108/57986)
 func LookupSearch(ctx *pulumi.Context, args *LookupSearchArgs, opts ...pulumi.InvokeOption) (*LookupSearchResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupSearchResult
@@ -23,30 +124,40 @@ func LookupSearch(ctx *pulumi.Context, args *LookupSearchArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getSearch.
 type LookupSearchArgs struct {
-	EndTime          int               `pulumi:"endTime"`
-	EventBusId       string            `pulumi:"eventBusId"`
-	Filters          []GetSearchFilter `pulumi:"filters"`
-	GroupField       *string           `pulumi:"groupField"`
-	OrderBy          *string           `pulumi:"orderBy"`
-	OrderFields      []string          `pulumi:"orderFields"`
-	ResultOutputFile *string           `pulumi:"resultOutputFile"`
-	StartTime        int               `pulumi:"startTime"`
+	// end time.
+	EndTime int `pulumi:"endTime"`
+	// event bus Id.
+	EventBusId string `pulumi:"eventBusId"`
+	// filter criteria.
+	Filters []GetSearchFilter `pulumi:"filters"`
+	// aggregate field, When querying the log index dimension value, you must enter.
+	GroupField *string `pulumi:"groupField"`
+	// Sort by, asc from old to new, desc from new to old, take effect when the log is retrieved.
+	OrderBy *string `pulumi:"orderBy"`
+	// sort array, take effect when the log is retrieved.
+	OrderFields []string `pulumi:"orderFields"`
+	// Used to save results.
+	ResultOutputFile *string `pulumi:"resultOutputFile"`
+	// start time.
+	StartTime int `pulumi:"startTime"`
 }
 
 // A collection of values returned by getSearch.
 type LookupSearchResult struct {
+	// Index retrieves dimension values.
 	DimensionValues []string          `pulumi:"dimensionValues"`
 	EndTime         int               `pulumi:"endTime"`
 	EventBusId      string            `pulumi:"eventBusId"`
 	Filters         []GetSearchFilter `pulumi:"filters"`
 	GroupField      *string           `pulumi:"groupField"`
 	// The provider-assigned unique ID for this managed resource.
-	Id               string            `pulumi:"id"`
-	OrderBy          *string           `pulumi:"orderBy"`
-	OrderFields      []string          `pulumi:"orderFields"`
-	ResultOutputFile *string           `pulumi:"resultOutputFile"`
-	Results          []GetSearchResult `pulumi:"results"`
-	StartTime        int               `pulumi:"startTime"`
+	Id               string   `pulumi:"id"`
+	OrderBy          *string  `pulumi:"orderBy"`
+	OrderFields      []string `pulumi:"orderFields"`
+	ResultOutputFile *string  `pulumi:"resultOutputFile"`
+	// Log search results, note: this field may return null, indicating that no valid value can be obtained.
+	Results   []GetSearchResult `pulumi:"results"`
+	StartTime int               `pulumi:"startTime"`
 }
 
 func LookupSearchOutput(ctx *pulumi.Context, args LookupSearchOutputArgs, opts ...pulumi.InvokeOption) LookupSearchResultOutput {
@@ -56,14 +167,22 @@ func LookupSearchOutput(ctx *pulumi.Context, args LookupSearchOutputArgs, opts .
 
 // A collection of arguments for invoking getSearch.
 type LookupSearchOutputArgs struct {
-	EndTime          pulumi.IntInput           `pulumi:"endTime"`
-	EventBusId       pulumi.StringInput        `pulumi:"eventBusId"`
-	Filters          GetSearchFilterArrayInput `pulumi:"filters"`
-	GroupField       pulumi.StringPtrInput     `pulumi:"groupField"`
-	OrderBy          pulumi.StringPtrInput     `pulumi:"orderBy"`
-	OrderFields      pulumi.StringArrayInput   `pulumi:"orderFields"`
-	ResultOutputFile pulumi.StringPtrInput     `pulumi:"resultOutputFile"`
-	StartTime        pulumi.IntInput           `pulumi:"startTime"`
+	// end time.
+	EndTime pulumi.IntInput `pulumi:"endTime"`
+	// event bus Id.
+	EventBusId pulumi.StringInput `pulumi:"eventBusId"`
+	// filter criteria.
+	Filters GetSearchFilterArrayInput `pulumi:"filters"`
+	// aggregate field, When querying the log index dimension value, you must enter.
+	GroupField pulumi.StringPtrInput `pulumi:"groupField"`
+	// Sort by, asc from old to new, desc from new to old, take effect when the log is retrieved.
+	OrderBy pulumi.StringPtrInput `pulumi:"orderBy"`
+	// sort array, take effect when the log is retrieved.
+	OrderFields pulumi.StringArrayInput `pulumi:"orderFields"`
+	// Used to save results.
+	ResultOutputFile pulumi.StringPtrInput `pulumi:"resultOutputFile"`
+	// start time.
+	StartTime pulumi.IntInput `pulumi:"startTime"`
 }
 
 func (LookupSearchOutputArgs) ElementType() reflect.Type {
@@ -85,6 +204,7 @@ func (o LookupSearchResultOutput) ToLookupSearchResultOutputWithContext(ctx cont
 	return o
 }
 
+// Index retrieves dimension values.
 func (o LookupSearchResultOutput) DimensionValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupSearchResult) []string { return v.DimensionValues }).(pulumi.StringArrayOutput)
 }
@@ -122,6 +242,7 @@ func (o LookupSearchResultOutput) ResultOutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupSearchResult) *string { return v.ResultOutputFile }).(pulumi.StringPtrOutput)
 }
 
+// Log search results, note: this field may return null, indicating that no valid value can be obtained.
 func (o LookupSearchResultOutput) Results() GetSearchResultArrayOutput {
 	return o.ApplyT(func(v LookupSearchResult) []GetSearchResult { return v.Results }).(GetSearchResultArrayOutput)
 }

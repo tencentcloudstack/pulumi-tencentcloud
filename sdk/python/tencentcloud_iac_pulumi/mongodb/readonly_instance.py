@@ -62,6 +62,7 @@ class ReadonlyInstanceArgs:
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] father_instance_id: Indicates the main instance ID of readonly instances.
         :param pulumi.Input[_builtins.str] father_instance_region: Indicates the region of main instance.
         :param pulumi.Input[_builtins.str] instance_name: Name of the Mongodb instance.
@@ -178,6 +179,7 @@ class ReadonlyInstanceArgs:
         - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         """
         return pulumi.get(self, "engine_version")
 
@@ -556,6 +558,7 @@ class _ReadonlyInstanceState:
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] father_instance_id: Indicates the main instance ID of readonly instances.
         :param pulumi.Input[_builtins.str] father_instance_region: Indicates the region of main instance.
         :param pulumi.Input[_builtins.int] in_maintenance: Switch time for instance configuration changes.
@@ -759,6 +762,7 @@ class _ReadonlyInstanceState:
         - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1204,7 +1208,9 @@ class ReadonlyInstance(pulumi.CustomResource):
           - [DescribeTransparentDataEncryptionStatus](https://www.tencentcloud.com/search/?wd=DescribeTransparentDataEncryptionStatus&type=document&lang=en)
         * Update:
           - [AssignProject](https://www.tencentcloud.com/document/api/240/34705)
+          - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
           - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
+          - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
           - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
           - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
           - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
@@ -1241,6 +1247,7 @@ class ReadonlyInstance(pulumi.CustomResource):
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] father_instance_id: Indicates the main instance ID of readonly instances.
         :param pulumi.Input[_builtins.str] father_instance_region: Indicates the region of main instance.
         :param pulumi.Input[_builtins.int] in_maintenance: Switch time for instance configuration changes.
@@ -1382,7 +1389,9 @@ class ReadonlyInstance(pulumi.CustomResource):
           - [DescribeTransparentDataEncryptionStatus](https://www.tencentcloud.com/search/?wd=DescribeTransparentDataEncryptionStatus&type=document&lang=en)
         * Update:
           - [AssignProject](https://www.tencentcloud.com/document/api/240/34705)
+          - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
           - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
+          - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
           - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
           - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
           - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
@@ -1572,6 +1581,7 @@ class ReadonlyInstance(pulumi.CustomResource):
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] father_instance_id: Indicates the main instance ID of readonly instances.
         :param pulumi.Input[_builtins.str] father_instance_region: Indicates the region of main instance.
         :param pulumi.Input[_builtins.int] in_maintenance: Switch time for instance configuration changes.
@@ -1715,6 +1725,7 @@ class ReadonlyInstance(pulumi.CustomResource):
         - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         """
         return pulumi.get(self, "engine_version")
 

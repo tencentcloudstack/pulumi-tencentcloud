@@ -204,7 +204,38 @@ class UserQuota(pulumi.CustomResource):
                  user_type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a UserQuota resource with the given unique name, props, and options.
+        Provides a resource to create a cfs user_quota
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        user_quota = tencentcloud.cfs.UserQuota("user_quota",
+            file_system_id="cfs-4636029bc",
+            user_type="Uid",
+            user_id="2159973417",
+            capacity_hard_limit=10,
+            file_hard_limit=10000)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [SetUserQuota](https://www.tencentcloud.com/search/?wd=SetUserQuota&type=document&lang=en)
+        * Read: [DescribeUserQuota](https://www.tencentcloud.com/search/?wd=DescribeUserQuota&type=document&lang=en)
+        * Delete: [DeleteUserQuota](https://www.tencentcloud.com/search/?wd=DeleteUserQuota&type=document&lang=en)
+
+        ## Import
+
+        cfs user_quota can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Cfs/userQuota:UserQuota user_quota fileSystemId#userType#userId
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -221,7 +252,38 @@ class UserQuota(pulumi.CustomResource):
                  args: UserQuotaArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a UserQuota resource with the given unique name, props, and options.
+        Provides a resource to create a cfs user_quota
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        user_quota = tencentcloud.cfs.UserQuota("user_quota",
+            file_system_id="cfs-4636029bc",
+            user_type="Uid",
+            user_id="2159973417",
+            capacity_hard_limit=10,
+            file_hard_limit=10000)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [SetUserQuota](https://www.tencentcloud.com/search/?wd=SetUserQuota&type=document&lang=en)
+        * Read: [DescribeUserQuota](https://www.tencentcloud.com/search/?wd=DescribeUserQuota&type=document&lang=en)
+        * Delete: [DeleteUserQuota](https://www.tencentcloud.com/search/?wd=DeleteUserQuota&type=document&lang=en)
+
+        ## Import
+
+        cfs user_quota can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Cfs/userQuota:UserQuota user_quota fileSystemId#userType#userId
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param UserQuotaArgs args: The arguments to use to populate this resource's properties.

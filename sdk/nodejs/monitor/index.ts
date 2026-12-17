@@ -25,6 +25,11 @@ export type BindingReceiver = import("./bindingReceiver").BindingReceiver;
 export const BindingReceiver: typeof import("./bindingReceiver").BindingReceiver = null as any;
 utilities.lazyLoad(exports, ["BindingReceiver"], () => require("./bindingReceiver"));
 
+export { DispenseExternalRuleArgs, DispenseExternalRuleState } from "./dispenseExternalRule";
+export type DispenseExternalRule = import("./dispenseExternalRule").DispenseExternalRule;
+export const DispenseExternalRule: typeof import("./dispenseExternalRule").DispenseExternalRule = null as any;
+utilities.lazyLoad(exports, ["DispenseExternalRule"], () => require("./dispenseExternalRule"));
+
 export { ExternalClusterArgs, ExternalClusterState } from "./externalCluster";
 export type ExternalCluster = import("./externalCluster").ExternalCluster;
 export const ExternalCluster: typeof import("./externalCluster").ExternalCluster = null as any;
@@ -89,6 +94,21 @@ export { GetDataArgs, GetDataResult, GetDataOutputArgs } from "./getData";
 export const getData: typeof import("./getData").getData = null as any;
 export const getDataOutput: typeof import("./getData").getDataOutput = null as any;
 utilities.lazyLoad(exports, ["getData","getDataOutput"], () => require("./getData"));
+
+export { GetDispenseRegionResult } from "./getDispenseRegion";
+export const getDispenseRegion: typeof import("./getDispenseRegion").getDispenseRegion = null as any;
+export const getDispenseRegionOutput: typeof import("./getDispenseRegion").getDispenseRegionOutput = null as any;
+utilities.lazyLoad(exports, ["getDispenseRegion","getDispenseRegionOutput"], () => require("./getDispenseRegion"));
+
+export { GetExtMetricArgs, GetExtMetricResult, GetExtMetricOutputArgs } from "./getExtMetric";
+export const getExtMetric: typeof import("./getExtMetric").getExtMetric = null as any;
+export const getExtMetricOutput: typeof import("./getExtMetric").getExtMetricOutput = null as any;
+utilities.lazyLoad(exports, ["getExtMetric","getExtMetricOutput"], () => require("./getExtMetric"));
+
+export { GetExtNamespaceResult } from "./getExtNamespace";
+export const getExtNamespace: typeof import("./getExtNamespace").getExtNamespace = null as any;
+export const getExtNamespaceOutput: typeof import("./getExtNamespace").getExtNamespaceOutput = null as any;
+utilities.lazyLoad(exports, ["getExtNamespace","getExtNamespaceOutput"], () => require("./getExtNamespace"));
 
 export { GetExternalClusterRegisterCommandArgs, GetExternalClusterRegisterCommandResult, GetExternalClusterRegisterCommandOutputArgs } from "./getExternalClusterRegisterCommand";
 export const getExternalClusterRegisterCommand: typeof import("./getExternalClusterRegisterCommand").getExternalClusterRegisterCommand = null as any;
@@ -308,6 +328,8 @@ const _module = {
                 return new AlarmPolicySetDefault(name, <any>undefined, { urn })
             case "tencentcloud:Monitor/bindingReceiver:BindingReceiver":
                 return new BindingReceiver(name, <any>undefined, { urn })
+            case "tencentcloud:Monitor/dispenseExternalRule:DispenseExternalRule":
+                return new DispenseExternalRule(name, <any>undefined, { urn })
             case "tencentcloud:Monitor/externalCluster:ExternalCluster":
                 return new ExternalCluster(name, <any>undefined, { urn })
             case "tencentcloud:Monitor/grafanaDnsConfig:GrafanaDnsConfig":
@@ -379,6 +401,7 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Monitor/alarmNotice", _mo
 pulumi.runtime.registerResourceModule("tencentcloud", "Monitor/alarmPolicy", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Monitor/alarmPolicySetDefault", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Monitor/bindingReceiver", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Monitor/dispenseExternalRule", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Monitor/externalCluster", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Monitor/grafanaDnsConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Monitor/grafanaEnvConfig", _module)

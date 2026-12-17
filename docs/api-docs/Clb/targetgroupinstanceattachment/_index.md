@@ -16,6 +16,634 @@ outputs:
 
 Provides a resource to create a CLB target group instance attachment.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const _default = tencentcloud.availability.getZonesByProduct({
+    product: "cvm",
+});
+const images = tencentcloud.images.getInstance({
+    imageTypes: ["PUBLIC_IMAGE"],
+    osName: "centos",
+});
+const instanceTypes = tencentcloud.instance.getTypes({
+    cpuCoreCount: 2,
+    memorySize: 4,
+    filters: [{
+        name: "instance-family",
+        values: ["S5"],
+    }],
+});
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    cidrBlock: "10.0.0.0/16",
+    name: "vpc",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    vpcId: vpc.id,
+    availabilityZone: _default.then(_default => _default.zones?.[0]?.name),
+    name: "subnet",
+    cidrBlock: "10.0.1.0/24",
+});
+const example = new tencentcloud.instance.Instance("example", {
+    instanceName: "tf-example",
+    availabilityZone: _default.then(_default => _default.zones?.[0]?.name),
+    imageId: images.then(images => images.images?.[0]?.imageId),
+    instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+    systemDiskType: "CLOUD_PREMIUM",
+    systemDiskSize: 50,
+    hostname: "user",
+    projectId: 0,
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    internetMaxBandwidthOut: 100,
+    dataDisks: [{
+        dataDiskType: "CLOUD_PREMIUM",
+        dataDiskSize: 50,
+        encrypt: false,
+    }],
+    tags: {
+        tagKey: "tagValue",
+    },
+});
+const instances = tencentcloud.instances.getInstanceOutput({
+    instanceId: example.id,
+});
+const exampleTargetGroup = new tencentcloud.clb.TargetGroup("example", {
+    targetGroupName: "tf-example",
+    vpcId: vpc.id,
+});
+const exampleTargetGroupInstanceAttachment = new tencentcloud.clb.TargetGroupInstanceAttachment("example", {
+    targetGroupId: exampleTargetGroup.id,
+    bindIp: instances.apply(instances => instances.instanceLists?.[0]?.privateIp),
+    port: 8080,
+    weight: 10,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+default = tencentcloud.availability.get_zones_by_product(product="cvm")
+images = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+    os_name="centos")
+instance_types = tencentcloud.instance.get_types(cpu_core_count=2,
+    memory_size=4,
+    filters=[{
+        "name": "instance-family",
+        "values": ["S5"],
+    }])
+vpc = tencentcloud.vpc.Instance("vpc",
+    cidr_block="10.0.0.0/16",
+    name="vpc")
+subnet = tencentcloud.subnet.Instance("subnet",
+    vpc_id=vpc.id,
+    availability_zone=default.zones[0].name,
+    name="subnet",
+    cidr_block="10.0.1.0/24")
+example = tencentcloud.instance.Instance("example",
+    instance_name="tf-example",
+    availability_zone=default.zones[0].name,
+    image_id=images.images[0].image_id,
+    instance_type=instance_types.instance_types[0].instance_type,
+    system_disk_type="CLOUD_PREMIUM",
+    system_disk_size=50,
+    hostname="user",
+    project_id=0,
+    vpc_id=vpc.id,
+    subnet_id=subnet.id,
+    internet_max_bandwidth_out=100,
+    data_disks=[{
+        "data_disk_type": "CLOUD_PREMIUM",
+        "data_disk_size": 50,
+        "encrypt": False,
+    }],
+    tags={
+        "tagKey": "tagValue",
+    })
+instances = tencentcloud.instances.get_instance_output(instance_id=example.id)
+example_target_group = tencentcloud.clb.TargetGroup("example",
+    target_group_name="tf-example",
+    vpc_id=vpc.id)
+example_target_group_instance_attachment = tencentcloud.clb.TargetGroupInstanceAttachment("example",
+    target_group_id=example_target_group.id,
+    bind_ip=instances.instance_lists[0].private_ip,
+    port=8080,
+    weight=10)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/clb"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instances"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_default, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "cvm",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		images2, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+			ImageTypes: []string{
+				"PUBLIC_IMAGE",
+			},
+			OsName: pulumi.StringRef("centos"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+			CpuCoreCount: pulumi.IntRef(2),
+			MemorySize:   pulumi.IntRef(4),
+			Filters: []instance.GetTypesFilter{
+				{
+					Name: "instance-family",
+					Values: []string{
+						"S5",
+					},
+				},
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+			Name:      pulumi.String("vpc"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			AvailabilityZone: pulumi.String(_default.Zones[0].Name),
+			Name:             pulumi.String("subnet"),
+			CidrBlock:        pulumi.String("10.0.1.0/24"),
+		})
+		if err != nil {
+			return err
+		}
+		example, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+			InstanceName:            pulumi.String("tf-example"),
+			AvailabilityZone:        pulumi.String(_default.Zones[0].Name),
+			ImageId:                 pulumi.String(images2.Images[0].ImageId),
+			InstanceType:            pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+			SystemDiskType:          pulumi.String("CLOUD_PREMIUM"),
+			SystemDiskSize:          pulumi.Int(50),
+			Hostname:                pulumi.String("user"),
+			ProjectId:               pulumi.Int(0),
+			VpcId:                   vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:                subnet2.ID().ToIDOutput().ToStringOutput(),
+			InternetMaxBandwidthOut: pulumi.Int(100),
+			DataDisks: instance.InstanceDataDiskArray{
+				&instance.InstanceDataDiskArgs{
+					DataDiskType: pulumi.String("CLOUD_PREMIUM"),
+					DataDiskSize: pulumi.Int(50),
+					Encrypt:      pulumi.Bool(false),
+				},
+			},
+			Tags: pulumi.StringMap{
+				"tagKey": pulumi.String("tagValue"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		instances2 := instances.GetInstanceOutput(ctx, instances.GetInstanceOutputArgs{
+			InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+		}, nil)
+		exampleTargetGroup, err := clb.NewTargetGroup(ctx, "example", &clb.TargetGroupArgs{
+			TargetGroupName: pulumi.String("tf-example"),
+			VpcId:           vpc2.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = clb.NewTargetGroupInstanceAttachment(ctx, "example", &clb.TargetGroupInstanceAttachmentArgs{
+			TargetGroupId: exampleTargetGroup.ID().ToIDOutput().ToStringOutput(),
+			BindIp: instances2.ApplyT(func(instances instances.GetInstanceResult) (*string, error) {
+				return instances2.InstanceLists[0].PrivateIp, nil
+			}).(pulumi.StringPtrOutput),
+			Port:   pulumi.Int(8080),
+			Weight: pulumi.Int(10),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var @default = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "cvm",
+    });
+
+    var images = Tencentcloud.Images.GetInstance.Invoke(new()
+    {
+        ImageTypes = new[]
+        {
+            "PUBLIC_IMAGE",
+        },
+        OsName = "centos",
+    });
+
+    var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    {
+        CpuCoreCount = 2,
+        MemorySize = 4,
+        Filters = new[]
+        {
+            new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+            {
+                Name = "instance-family",
+                Values = new[]
+                {
+                    "S5",
+                },
+            },
+        },
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        CidrBlock = "10.0.0.0/16",
+        Name = "vpc",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        VpcId = vpc.Id,
+        AvailabilityZone = @default.Apply(@default => @default.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name)),
+        Name = "subnet",
+        CidrBlock = "10.0.1.0/24",
+    });
+
+    var example = new Tencentcloud.Instance.Instance("example", new()
+    {
+        InstanceName = "tf-example",
+        AvailabilityZone = @default.Apply(@default => @default.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name)),
+        ImageId = images.Apply(getInstanceResult => getInstanceResult.Images[0]?.ImageId),
+        InstanceType = instanceTypes.Apply(getTypesResult => getTypesResult.InstanceTypes[0]?.InstanceType),
+        SystemDiskType = "CLOUD_PREMIUM",
+        SystemDiskSize = 50,
+        Hostname = "user",
+        ProjectId = 0,
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        InternetMaxBandwidthOut = 100,
+        DataDisks = new[]
+        {
+            new Tencentcloud.Instance.Inputs.InstanceDataDiskArgs
+            {
+                DataDiskType = "CLOUD_PREMIUM",
+                DataDiskSize = 50,
+                Encrypt = false,
+            },
+        },
+        Tags = 
+        {
+            { "tagKey", "tagValue" },
+        },
+    });
+
+    var instances = Tencentcloud.Instances.GetInstance.Invoke(new()
+    {
+        InstanceId = example.Id,
+    });
+
+    var exampleTargetGroup = new Tencentcloud.Clb.TargetGroup("example", new()
+    {
+        TargetGroupName = "tf-example",
+        VpcId = vpc.Id,
+    });
+
+    var exampleTargetGroupInstanceAttachment = new Tencentcloud.Clb.TargetGroupInstanceAttachment("example", new()
+    {
+        TargetGroupId = exampleTargetGroup.Id,
+        BindIp = instances.Apply(getInstanceResult => getInstanceResult.InstanceLists[0]?.PrivateIp),
+        Port = 8080,
+        Weight = 10,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Images.ImagesFunctions;
+import com.pulumi.tencentcloud.Instance.InstanceFunctions;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesArgs;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesFilterArgs;
+import com.pulumi.tencentcloud.Instance.inputs.InstanceDataDiskArgs;
+import com.pulumi.tencentcloud.Instances.InstancesFunctions;
+import com.pulumi.tencentcloud.Clb.TargetGroup;
+import com.pulumi.tencentcloud.Clb.TargetGroupArgs;
+import com.pulumi.tencentcloud.Clb.TargetGroupInstanceAttachment;
+import com.pulumi.tencentcloud.Clb.TargetGroupInstanceAttachmentArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var default = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("cvm")
+            .build());
+
+        final var images = ImagesFunctions.getInstance(com.pulumi.tencentcloud.Images.inputs.GetInstanceArgs.builder()
+            .imageTypes("PUBLIC_IMAGE")
+            .osName("centos")
+            .build());
+
+        final var instanceTypes = InstanceFunctions.getTypes(GetTypesArgs.builder()
+            .cpuCoreCount(2)
+            .memorySize(4)
+            .filters(GetTypesFilterArgs.builder()
+                .name("instance-family")
+                .values("S5")
+                .build())
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .cidrBlock("10.0.0.0/16")
+            .name("vpc")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .vpcId(vpc.id())
+            .availabilityZone(default_.zones()[0].name())
+            .name("subnet")
+            .cidrBlock("10.0.1.0/24")
+            .build());
+
+        var example = new com.pulumi.tencentcloud.Instance.Instance("example", com.pulumi.tencentcloud.Instance.InstanceArgs.builder()
+            .instanceName("tf-example")
+            .availabilityZone(default_.zones()[0].name())
+            .imageId(images.images()[0].imageId())
+            .instanceType(instanceTypes.instanceTypes()[0].instanceType())
+            .systemDiskType("CLOUD_PREMIUM")
+            .systemDiskSize(50)
+            .hostname("user")
+            .projectId(0)
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .internetMaxBandwidthOut(100)
+            .dataDisks(InstanceDataDiskArgs.builder()
+                .dataDiskType("CLOUD_PREMIUM")
+                .dataDiskSize(50)
+                .encrypt(false)
+                .build())
+            .tags(Map.of("tagKey", "tagValue"))
+            .build());
+
+        final var instances = InstancesFunctions.getInstance(com.pulumi.tencentcloud.Instances.inputs.GetInstanceArgs.builder()
+            .instanceId(example.id())
+            .build());
+
+        var exampleTargetGroup = new TargetGroup("exampleTargetGroup", TargetGroupArgs.builder()
+            .targetGroupName("tf-example")
+            .vpcId(vpc.id())
+            .build());
+
+        var exampleTargetGroupInstanceAttachment = new TargetGroupInstanceAttachment("exampleTargetGroupInstanceAttachment", TargetGroupInstanceAttachmentArgs.builder()
+            .targetGroupId(exampleTargetGroup.id())
+            .bindIp(instances.applyValue(_instances -> _instances.instanceLists()[0].privateIp()))
+            .port(8080)
+            .weight(10)
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      cidrBlock: 10.0.0.0/16
+      name: vpc
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      vpcId: ${vpc.id}
+      availabilityZone: ${default.zones[0].name}
+      name: subnet
+      cidrBlock: 10.0.1.0/24
+  example:
+    type: tencentcloud:Instance:Instance
+    properties:
+      instanceName: tf-example
+      availabilityZone: ${default.zones[0].name}
+      imageId: ${images.images[0].imageId}
+      instanceType: ${instanceTypes.instanceTypes[0].instanceType}
+      systemDiskType: CLOUD_PREMIUM
+      systemDiskSize: 50
+      hostname: user
+      projectId: 0
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      internetMaxBandwidthOut: 100
+      dataDisks:
+        - dataDiskType: CLOUD_PREMIUM
+          dataDiskSize: 50
+          encrypt: false
+      tags:
+        tagKey: tagValue
+  exampleTargetGroup:
+    type: tencentcloud:Clb:TargetGroup
+    name: example
+    properties:
+      targetGroupName: tf-example
+      vpcId: ${vpc.id}
+  exampleTargetGroupInstanceAttachment:
+    type: tencentcloud:Clb:TargetGroupInstanceAttachment
+    name: example
+    properties:
+      targetGroupId: ${exampleTargetGroup.id}
+      bindIp: ${instances.instanceLists[0].privateIp}
+      port: 8080
+      weight: 10
+variables:
+  default:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: cvm
+  images:
+    fn::invoke:
+      function: tencentcloud:Images:getInstance
+      arguments:
+        imageTypes:
+          - PUBLIC_IMAGE
+        osName: centos
+  instanceTypes:
+    fn::invoke:
+      function: tencentcloud:Instance:getTypes
+      arguments:
+        cpuCoreCount: 2
+        memorySize: 4
+        filters:
+          - name: instance-family
+            values:
+              - S5
+  instances:
+    fn::invoke:
+      function: tencentcloud:Instances:getInstance
+      arguments:
+        instanceId: ${example.id}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "default" {
+  product = "cvm"
+}
+data "tencentcloud_images_getinstance" "images" {
+  image_types = ["PUBLIC_IMAGE"]
+  os_name     = "centos"
+}
+data "tencentcloud_instance_gettypes" "instanceTypes" {
+  cpu_core_count = 2
+  memory_size    = 4
+  filters {
+    name   = "instance-family"
+    values = ["S5"]
+  }
+}
+data "tencentcloud_instances_getinstance" "instances" {
+  instance_id = tencentcloud_instance_instance.example.id
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  cidr_block = "10.0.0.0/16"
+  name       = "vpc"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.default.zones[0].name
+  name              = "subnet"
+  cidr_block        = "10.0.1.0/24"
+}
+resource "tencentcloud_instance_instance" "example" {
+  instance_name              = "tf-example"
+  availability_zone          = data.tencentcloud_availability_getzonesbyproduct.default.zones[0].name
+  image_id                   = data.tencentcloud_images_getinstance.images.images[0].image_id
+  instance_type              = data.tencentcloud_instance_gettypes.instanceTypes.instance_types[0].instance_type
+  system_disk_type           = "CLOUD_PREMIUM"
+  system_disk_size           = 50
+  hostname                   = "user"
+  project_id                 = 0
+  vpc_id                     = tencentcloud_vpc_instance.vpc.id
+  subnet_id                  = tencentcloud_subnet_instance.subnet.id
+  internet_max_bandwidth_out = 100
+  data_disks {
+    data_disk_type = "CLOUD_PREMIUM"
+    data_disk_size = 50
+    encrypt        = false
+  }
+  tags = {
+    "tagKey" = "tagValue"
+  }
+}
+resource "tencentcloud_clb_targetgroup" "example" {
+  target_group_name = "tf-example"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+}
+resource "tencentcloud_clb_targetgroupinstanceattachment" "example" {
+  target_group_id = tencentcloud_clb_targetgroup.example.id
+  bind_ip         = data.tencentcloud_instances_getinstance.instances.instance_lists[0].private_ip
+  port            = 8080
+  weight          = 10
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create: [RegisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33810)
+* Read: [DescribeTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33828)
+* Update: [ModifyTargetGroupInstancesWeight](https://www.tencentcloud.com/document/api/214/33813)
+* Delete: [DeregisterTargetGroupInstances](https://www.tencentcloud.com/document/api/214/33833)
 
 
 ## Create TargetGroupInstanceAttachment Resource {#create}
@@ -1134,6 +1762,7 @@ CLB target group instance attachment can be imported using the id, e.g.
 ```sh
 $ pulumi import tencentcloud:Clb/targetGroupInstanceAttachment:TargetGroupInstanceAttachment example lbtg-3k3io0i0#172.16.48.18#8080
 ```
+
 
 
 To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).

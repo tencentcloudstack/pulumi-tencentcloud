@@ -29,6 +29,9 @@ Explore the resources and functions of the tencentcloud.Cos module.
     <li><a href="objectcopyoperation/" title="ObjectCopyOperation">ObjectCopyOperation</a></li>
     <li><a href="objectdownloadoperation/" title="ObjectDownloadOperation">ObjectDownloadOperation</a></li>
     <li><a href="objectrestoreoperation/" title="ObjectRestoreOperation">ObjectRestoreOperation</a></li>
+    <li><a href="vectorbucket/" title="VectorBucket">VectorBucket</a></li>
+    <li><a href="vectorbucketpolicy/" title="VectorBucketPolicy">VectorBucketPolicy</a></li>
+    <li><a href="vectorindex/" title="VectorIndex">VectorIndex</a></li>
 </ul>
 
 <h2 id="functions">Functions</h2>
@@ -38,6 +41,8 @@ Explore the resources and functions of the tencentcloud.Cos module.
     <li><a href="getbucketmultipartuploads/" title="GetBucketMultipartUploads">GetBucketMultipartUploads</a></li>
     <li><a href="getbucketobject/" title="GetBucketObject">GetBucketObject</a></li>
     <li><a href="getbuckets/" title="GetBuckets">GetBuckets</a></li>
+    <li><a href="getvectorbuckets/" title="GetVectorBuckets">GetVectorBuckets</a></li>
+    <li><a href="getvectorindexes/" title="GetVectorIndexes">GetVectorIndexes</a></li>
 </ul>
 
 <h2 id="package-details">Package Details</h2>
@@ -49,6 +54,6 @@ Explore the resources and functions of the tencentcloud.Cos module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.0</dd>
+	<dd>0.3.1</dd>
 </dl>
 

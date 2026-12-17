@@ -10,6 +10,48 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
 {
+    /// <summary>
+    /// Provides a resource to create a rum release file
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Rum.ReleaseFile("example", new()
+    ///     {
+    ///         ProjectId = 123,
+    ///         Version = "1.0",
+    ///         FileKey = "120000-last-1632921299138-index.js.map",
+    ///         FileName = "index.js.map",
+    ///         FileHash = "b148c43fd81d845ba7cc6907928ce430",
+    ///         ReleaseFileId = 1,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateReleaseFile](https://www.tencentcloud.com/document/api/1131/45345)
+    /// * Read: [DescribeReleaseFiles](https://www.tencentcloud.com/document/api/1131/45305)
+    /// * Delete: [DeleteReleaseFile](https://www.tencentcloud.com/document/api/1131/45336)
+    /// 
+    /// ## Import
+    /// 
+    /// rum ReleaseFile can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Rum/releaseFile:ReleaseFile example projectId#releaseFileId
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Rum/releaseFile:ReleaseFile")]
     public partial class ReleaseFile : global::Pulumi.CustomResource
     {

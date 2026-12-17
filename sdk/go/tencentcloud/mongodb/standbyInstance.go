@@ -94,7 +94,9 @@ import (
 //
 // * Update:
 //   - [AssignProject](https://www.tencentcloud.com/document/api/240/34705)
+//   - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
 //   - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
+//   - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
 //   - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
 //   - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
 //   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)

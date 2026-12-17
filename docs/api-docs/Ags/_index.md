@@ -16,7 +16,13 @@ Explore the resources and functions of the tencentcloud.Ags module.
 
 <h2 id="resources">Resources</h2>
 <ul class="api">
+    <li><a href="sandboxinstance/" title="SandboxInstance">SandboxInstance</a></li>
     <li><a href="sandboxtool/" title="SandboxTool">SandboxTool</a></li>
+</ul>
+
+<h2 id="functions">Functions</h2>
+<ul class="api">
+    <li><a href="getsandboxinstances/" title="GetSandboxInstances">GetSandboxInstances</a></li>
 </ul>
 
 <h2 id="package-details">Package Details</h2>
@@ -28,6 +34,6 @@ Explore the resources and functions of the tencentcloud.Ags module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.0</dd>
+	<dd>0.3.1</dd>
 </dl>
 

@@ -6,6 +6,39 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a mongodb instanceBackupDownloadTask
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const instanceBackupDownloadTask = new tencentcloud.mongodb.InstanceBackupDownloadTask("instance_backup_download_task", {
+ *     instanceId: "cmgo-b43i3wkj",
+ *     backupName: "cmgo-b43i3wkj_2023-05-09 14:54",
+ *     backupSets: [{
+ *         replicaSetId: "cmgo-b43i3wkj_0",
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40343)
+ * * Read: [DescribeBackupDownloadTask](https://www.tencentcloud.com/document/api/240/40342)
+ *
+ * ## Import
+ *
+ * mongodb instanceBackupDownloadTask can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Mongodb/instanceBackupDownloadTask:InstanceBackupDownloadTask instance_backup_download_task instanceId#backupName
+ * ```
+ */
 export class InstanceBackupDownloadTask extends pulumi.CustomResource {
     /**
      * Get an existing InstanceBackupDownloadTask resource's state with the given name, ID, and optional extra

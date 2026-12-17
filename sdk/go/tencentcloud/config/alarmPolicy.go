@@ -12,6 +12,69 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a Config alarm policy.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/config"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := config.NewAlarmPolicy(ctx, "example", &config.AlarmPolicyArgs{
+//				Name: pulumi.String("tf-example"),
+//				Type: pulumi.Int(1),
+//				EventScopes: pulumi.IntArray{
+//					pulumi.Int(1),
+//				},
+//				RiskLevels: pulumi.IntArray{
+//					pulumi.Int(1),
+//					pulumi.Int(2),
+//				},
+//				NoticeTime:            pulumi.String("09:30:00~23:30:00"),
+//				NotificationMechanism: pulumi.String("Send in real time"),
+//				Status:                pulumi.Int(1),
+//				NoticePeriods: pulumi.IntArray{
+//					pulumi.Int(1),
+//					pulumi.Int(2),
+//					pulumi.Int(3),
+//					pulumi.Int(4),
+//					pulumi.Int(5),
+//				},
+//				Description: pulumi.String("tf example alarm policy"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [AddAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85014)
+// * Read: [ListAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85013)
+// * Update: [UpdateAlarmPolicy](https://www.tencentcloud.com/document/api/1164/85012)
+// * Delete: [DeleteAlarmPolicy](https://www.tencentcloud.com/document/api/1164/84988)
+//
+// ## Import
+//
+// Config alarm policy can be imported using the alarmPolicyId, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Config/alarmPolicy:AlarmPolicy example 65
+// ```
 type AlarmPolicy struct {
 	pulumi.CustomResourceState
 

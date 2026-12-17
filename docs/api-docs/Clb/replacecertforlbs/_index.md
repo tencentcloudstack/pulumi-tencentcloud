@@ -609,8 +609,11 @@ resource "tencentcloud_clb_replacecertforlbs" "replace_cert_for_lbs" {
 </div>
 
 
+## API Reference
 
+This resource interacts with the following TencentCloud APIs:
 
+* Create: [ReplaceCertForLoadBalancers](https://www.tencentcloud.com/document/api/214/33799)
 
 
 

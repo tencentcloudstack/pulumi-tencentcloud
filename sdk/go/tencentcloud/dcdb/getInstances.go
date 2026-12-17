@@ -12,6 +12,67 @@ import (
 )
 
 // Use this data source to query detailed information of dcdb instances
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dcdb"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := dcdb.GetInstances(ctx, &dcdb.GetInstancesArgs{
+//				InstanceIds: []string{
+//					"your_dcdb_instance1_id",
+//				},
+//				SearchName: pulumi.StringRef("instancename"),
+//				SearchKey:  pulumi.StringRef("search_key"),
+//				ProjectIds: []int{
+//					0,
+//				},
+//				ExclusterType:     pulumi.IntRef(0),
+//				IsFilterExcluster: pulumi.BoolRef(true),
+//				IsFilterVpc:       pulumi.BoolRef(true),
+//				VpcId:             pulumi.StringRef("your_vpc_id"),
+//				SubnetId:          pulumi.StringRef("your_subnet_id"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = dcdb.GetInstances(ctx, &dcdb.GetInstancesArgs{
+//				InstanceIds: []string{
+//					"your_dcdb_instance2_id",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = dcdb.GetInstances(ctx, &dcdb.GetInstancesArgs{
+//				SearchName:        pulumi.StringRef("instancename"),
+//				SearchKey:         pulumi.StringRef("instances3"),
+//				IsFilterExcluster: pulumi.BoolRef(false),
+//				ExclusterType:     pulumi.IntRef(2),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
 func GetInstances(ctx *pulumi.Context, args *GetInstancesArgs, opts ...pulumi.InvokeOption) (*GetInstancesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetInstancesResult

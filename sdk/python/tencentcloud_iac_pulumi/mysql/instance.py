@@ -1467,6 +1467,38 @@ class Instance(pulumi.CustomResource):
             })
         ```
 
+        ### Create a three node instance
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.mysql.Instance("example",
+            internet_service=1,
+            engine_version="5.7",
+            charge_type="POSTPAID",
+            root_password="PassWord123",
+            slave_deploy_mode=1,
+            availability_zone=zones["zones"][0]["name"],
+            first_slave_zone=zones["zones"][1]["name"],
+            second_slave_zone=zones["zones"][1]["name"],
+            slave_sync_mode=1,
+            instance_name="tf-example-mysql",
+            mem_size=4000,
+            volume_size=200,
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            intranet_port=3306,
+            security_groups=[security_group["id"]],
+            tags={
+                "name": "test",
+            },
+            parameters={
+                "character_set_server": "utf8",
+                "max_connections": "1000",
+            })
+        ```
+
         ### Create instance by custom cluster_topology
 
         ```python
@@ -1722,6 +1754,38 @@ class Instance(pulumi.CustomResource):
             slave_deploy_mode=1,
             availability_zone=zones["zones"][0]["name"],
             first_slave_zone=zones["zones"][1]["name"],
+            slave_sync_mode=1,
+            instance_name="tf-example-mysql",
+            mem_size=4000,
+            volume_size=200,
+            vpc_id=vpc["id"],
+            subnet_id=subnet["id"],
+            intranet_port=3306,
+            security_groups=[security_group["id"]],
+            tags={
+                "name": "test",
+            },
+            parameters={
+                "character_set_server": "utf8",
+                "max_connections": "1000",
+            })
+        ```
+
+        ### Create a three node instance
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.mysql.Instance("example",
+            internet_service=1,
+            engine_version="5.7",
+            charge_type="POSTPAID",
+            root_password="PassWord123",
+            slave_deploy_mode=1,
+            availability_zone=zones["zones"][0]["name"],
+            first_slave_zone=zones["zones"][1]["name"],
+            second_slave_zone=zones["zones"][1]["name"],
             slave_sync_mode=1,
             instance_name="tf-example-mysql",
             mem_size=4000,

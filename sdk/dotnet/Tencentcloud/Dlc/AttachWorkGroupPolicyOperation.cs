@@ -10,6 +10,46 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dlc
 {
+    /// <summary>
+    /// Provides a resource to create a DLC attach work group policy operation
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Dlc.AttachWorkGroupPolicyOperation("example", new()
+    ///     {
+    ///         WorkGroupId = 23184,
+    ///         PolicySets = new[]
+    ///         {
+    ///             new Tencentcloud.Dlc.Inputs.AttachWorkGroupPolicyOperationPolicySetArgs
+    ///             {
+    ///                 Database = "tf_example_db",
+    ///                 Catalog = "DataLakeCatalog",
+    ///                 Table = "tf_example_table",
+    ///                 Operation = "ASSAYER",
+    ///                 PolicyType = "DATABASE",
+    ///                 Source = "USER",
+    ///                 Mode = "COMMON",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [AttachWorkGroupPolicy](https://www.tencentcloud.com/document/api/1155/62677)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Dlc/attachWorkGroupPolicyOperation:AttachWorkGroupPolicyOperation")]
     public partial class AttachWorkGroupPolicyOperation : global::Pulumi.CustomResource
     {

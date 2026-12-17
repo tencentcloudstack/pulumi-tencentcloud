@@ -14,6 +14,68 @@ import (
 
 // Provides a resource to create a vpc dhcpIp
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("subnet-example"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewDhcpIp(ctx, "example", &vpc.DhcpIpArgs{
+//				VpcId:      vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:   subnet2.ID().ToIDOutput().ToStringOutput(),
+//				DhcpIpName: pulumi.String("tf-example"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateDhcpIp](https://www.tencentcloud.com/search/?wd=CreateDhcpIp&type=document&lang=en)
+// * Read: [DescribeDhcpIps](https://www.tencentcloud.com/search/?wd=DescribeDhcpIps&type=document&lang=en)
+// * Update: [ModifyDhcpIpAttribute](https://www.tencentcloud.com/search/?wd=ModifyDhcpIpAttribute&type=document&lang=en)
+// * Delete: [DeleteDhcpIp](https://www.tencentcloud.com/search/?wd=DeleteDhcpIp&type=document&lang=en)
+//
 // ## Import
 //
 // vpc dhcpIp can be imported using the id, e.g.

@@ -11,7 +11,57 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Use this data source to query detailed information of postgresql baseBackups
+// Use this data source to query detailed information of postgresql base backups
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/postgresql"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := postgresql.GetBaseBackups(ctx, &postgresql.GetBaseBackupsArgs{
+//				MinFinishTime: pulumi.StringRef("%s"),
+//				MaxFinishTime: pulumi.StringRef("%s"),
+//				OrderBy:       pulumi.StringRef("StartTime"),
+//				OrderByType:   pulumi.StringRef("asc"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			_, err = postgresql.GetBaseBackups(ctx, &postgresql.GetBaseBackupsArgs{
+//				Filters: []postgresql.GetBaseBackupsFilter{
+//					{
+//						Name: pulumi.StringRef("db-instance-id"),
+//						Values: []string{
+//							"postgres-gzg9jb2n",
+//						},
+//					},
+//				},
+//				OrderBy:     pulumi.StringRef("Size"),
+//				OrderByType: pulumi.StringRef("asc"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This data source queries the following TencentCloud APIs:
+//
+// * Read: [DescribeBaseBackups](https://www.tencentcloud.com/document/api/409/54343)
 func GetBaseBackups(ctx *pulumi.Context, args *GetBaseBackupsArgs, opts ...pulumi.InvokeOption) (*GetBaseBackupsResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetBaseBackupsResult

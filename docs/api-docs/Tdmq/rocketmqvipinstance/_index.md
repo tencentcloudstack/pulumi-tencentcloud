@@ -17,8 +17,439 @@ outputs:
 Provides a resource to create a tdmq rocketmqVipInstance
 
 > **NOTE:** The instance cannot be downgraded, Include parameters `nodeCount`, `spec`, `storageSize`.
-**NOTE:** If `spec` is `rocket-vip-basic-2`, configuration changes are not supported.
+> **NOTE:** If `spec` is `rocket-vip-basic-2`, configuration changes are not supported.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+// query availability zones
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "vpc",
+});
+// create vpc
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "vpc-example",
+    cidrBlock: "10.0.0.0/16",
+});
+// create subnet
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    availabilityZone: zones.then(zones => zones.zones?.[1]?.name),
+    name: "subnet-example",
+    vpcId: vpc.id,
+    cidrBlock: "10.0.0.0/16",
+    isMulticast: false,
+});
+// create rocketmq vip instance
+const example = new tencentcloud.tdmq.RocketmqVipInstance("example", {
+    name: "tx-example",
+    spec: "rocket-vip-basic-2",
+    nodeCount: 2,
+    storageSize: 200,
+    zoneIds: [
+        zones.then(zones => zones.zones?.[0]?.id),
+        zones.then(zones => zones.zones?.[1]?.id),
+    ],
+    vpcInfo: {
+        vpcId: vpc.id,
+        subnetId: subnet.id,
+    },
+    timeSpan: 1,
+    ipRules: [{
+        ipRule: "0.0.0.0/0",
+        allow: true,
+        remark: "remark.",
+    }],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+# query availability zones
+zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+# create vpc
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="vpc-example",
+    cidr_block="10.0.0.0/16")
+# create subnet
+subnet = tencentcloud.subnet.Instance("subnet",
+    availability_zone=zones.zones[1].name,
+    name="subnet-example",
+    vpc_id=vpc.id,
+    cidr_block="10.0.0.0/16",
+    is_multicast=False)
+# create rocketmq vip instance
+example = tencentcloud.tdmq.RocketmqVipInstance("example",
+    name="tx-example",
+    spec="rocket-vip-basic-2",
+    node_count=2,
+    storage_size=200,
+    zone_ids=[
+        zones.zones[0].id,
+        zones.zones[1].id,
+    ],
+    vpc_info={
+        "vpc_id": vpc.id,
+        "subnet_id": subnet.id,
+    },
+    time_span=1,
+    ip_rules=[{
+        "ip_rule": "0.0.0.0/0",
+        "allow": True,
+        "remark": "remark.",
+    }])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tdmq"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		// query availability zones
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "vpc",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// create vpc
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("vpc-example"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		// create subnet
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			AvailabilityZone: pulumi.String(zones.Zones[1].Name),
+			Name:             pulumi.String("subnet-example"),
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			IsMulticast:      pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		// create rocketmq vip instance
+		_, err = tdmq.NewRocketmqVipInstance(ctx, "example", &tdmq.RocketmqVipInstanceArgs{
+			Name:        pulumi.String("tx-example"),
+			Spec:        pulumi.String("rocket-vip-basic-2"),
+			NodeCount:   pulumi.Int(2),
+			StorageSize: pulumi.Int(200),
+			ZoneIds: pulumi.StringArray{
+				pulumi.String(zones.Zones[0].Id),
+				pulumi.String(zones.Zones[1].Id),
+			},
+			VpcInfo: &tdmq.RocketmqVipInstanceVpcInfoArgs{
+				VpcId:    vpc2.ID().ToIDOutput().ToStringOutput(),
+				SubnetId: subnet2.ID().ToIDOutput().ToStringOutput(),
+			},
+			TimeSpan: pulumi.Int(1),
+			IpRules: tdmq.RocketmqVipInstanceIpRuleArray{
+				&tdmq.RocketmqVipInstanceIpRuleArgs{
+					IpRule: pulumi.String("0.0.0.0/0"),
+					Allow:  pulumi.Bool(true),
+					Remark: pulumi.String("remark."),
+				},
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    // query availability zones
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "vpc",
+    });
+
+    // create vpc
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "vpc-example",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    // create subnet
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[1]?.Name),
+        Name = "subnet-example",
+        VpcId = vpc.Id,
+        CidrBlock = "10.0.0.0/16",
+        IsMulticast = false,
+    });
+
+    // create rocketmq vip instance
+    var example = new Tencentcloud.Tdmq.RocketmqVipInstance("example", new()
+    {
+        Name = "tx-example",
+        Spec = "rocket-vip-basic-2",
+        NodeCount = 2,
+        StorageSize = 200,
+        ZoneIds = new[]
+        {
+            zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Id),
+            zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[1]?.Id),
+        },
+        VpcInfo = new Tencentcloud.Tdmq.Inputs.RocketmqVipInstanceVpcInfoArgs
+        {
+            VpcId = vpc.Id,
+            SubnetId = subnet.Id,
+        },
+        TimeSpan = 1,
+        IpRules = new[]
+        {
+            new Tencentcloud.Tdmq.Inputs.RocketmqVipInstanceIpRuleArgs
+            {
+                IpRule = "0.0.0.0/0",
+                Allow = true,
+                Remark = "remark.",
+            },
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Tdmq.RocketmqVipInstance;
+import com.pulumi.tencentcloud.Tdmq.RocketmqVipInstanceArgs;
+import com.pulumi.tencentcloud.Tdmq.inputs.RocketmqVipInstanceVpcInfoArgs;
+import com.pulumi.tencentcloud.Tdmq.inputs.RocketmqVipInstanceIpRuleArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        // query availability zones
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("vpc")
+            .build());
+
+        // create vpc
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("vpc-example")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        // create subnet
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .availabilityZone(zones.zones()[1].name())
+            .name("subnet-example")
+            .vpcId(vpc.id())
+            .cidrBlock("10.0.0.0/16")
+            .isMulticast(false)
+            .build());
+
+        // create rocketmq vip instance
+        var example = new RocketmqVipInstance("example", RocketmqVipInstanceArgs.builder()
+            .name("tx-example")
+            .spec("rocket-vip-basic-2")
+            .nodeCount(2)
+            .storageSize(200)
+            .zoneIds(            
+                zones.zones()[0].id(),
+                zones.zones()[1].id())
+            .vpcInfo(RocketmqVipInstanceVpcInfoArgs.builder()
+                .vpcId(vpc.id())
+                .subnetId(subnet.id())
+                .build())
+            .timeSpan(1)
+            .ipRules(RocketmqVipInstanceIpRuleArgs.builder()
+                .ipRule("0.0.0.0/0")
+                .allow(true)
+                .remark("remark.")
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  # create vpc
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: vpc-example
+      cidrBlock: 10.0.0.0/16
+  # create subnet
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      availabilityZone: ${zones.zones[1].name}
+      name: subnet-example
+      vpcId: ${vpc.id}
+      cidrBlock: 10.0.0.0/16
+      isMulticast: false
+  # create rocketmq vip instance
+  example:
+    type: tencentcloud:Tdmq:RocketmqVipInstance
+    properties:
+      name: tx-example
+      spec: rocket-vip-basic-2
+      nodeCount: 2
+      storageSize: 200
+      zoneIds:
+        - ${zones.zones[0].id}
+        - ${zones.zones[1].id}
+      vpcInfo:
+        vpcId: ${vpc.id}
+        subnetId: ${subnet.id}
+      timeSpan: 1
+      ipRules:
+        - ipRule: 0.0.0.0/0
+          allow: true
+          remark: remark.
+variables:
+  # query availability zones
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: vpc
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "vpc"
+}
+
+# create vpc
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "vpc-example"
+  cidr_block = "10.0.0.0/16"
+}
+# create subnet
+resource "tencentcloud_subnet_instance" "subnet" {
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[1].name
+  name              = "subnet-example"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  cidr_block        = "10.0.0.0/16"
+  is_multicast      = false
+}
+# create rocketmq vip instance
+resource "tencentcloud_tdmq_rocketmqvipinstance" "example" {
+  name         = "tx-example"
+  spec         = "rocket-vip-basic-2"
+  node_count   = 2
+  storage_size = 200
+  zone_ids     = [data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].id, data.tencentcloud_availability_getzonesbyproduct.zones.zones[1].id]
+  vpc_info = {
+    vpc_id    = tencentcloud_vpc_instance.vpc.id
+    subnet_id = tencentcloud_subnet_instance.subnet.id
+  }
+  time_span = 1
+  ip_rules {
+    ip_rule = "0.0.0.0/0"
+    allow   = true
+    remark  = "remark."
+  }
+}
+# query availability zones
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create:
+  - [CreateRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=CreateRocketMQVipInstance&type=document&lang=en)
+  - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+* Read:
+  - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+  - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+* Update:
+  - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+  - [ModifyRocketMQCluster](https://www.tencentcloud.com/search/?wd=ModifyRocketMQCluster&type=document&lang=en)
+  - [ModifyRocketMQInstanceSpec](https://www.tencentcloud.com/search/?wd=ModifyRocketMQInstanceSpec&type=document&lang=en)
+* Delete:
+  - [DeleteRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=DeleteRocketMQVipInstance&type=document&lang=en)
+  - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
 
 
 

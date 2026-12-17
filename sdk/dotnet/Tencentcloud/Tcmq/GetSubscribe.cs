@@ -14,18 +14,93 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tcmq
     {
         /// <summary>
         /// Use this data source to query detailed information of tcmq subscribe
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var subscribe = Tencentcloud.Tcmq.GetSubscribe.Invoke(new()
+        ///     {
+        ///         TopicName = "topic_name",
+        ///         SubscriptionName = "subscription_name",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&amp;type=document&amp;lang=en)
         /// </summary>
         public static Task<GetSubscribeResult> InvokeAsync(GetSubscribeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSubscribeResult>("tencentcloud:Tcmq/getSubscribe:getSubscribe", args ?? new GetSubscribeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of tcmq subscribe
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var subscribe = Tencentcloud.Tcmq.GetSubscribe.Invoke(new()
+        ///     {
+        ///         TopicName = "topic_name",
+        ///         SubscriptionName = "subscription_name",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetSubscribeResult> Invoke(GetSubscribeInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetSubscribeResult>("tencentcloud:Tcmq/getSubscribe:getSubscribe", args ?? new GetSubscribeInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query detailed information of tcmq subscribe
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var subscribe = Tencentcloud.Tcmq.GetSubscribe.Invoke(new()
+        ///     {
+        ///         TopicName = "topic_name",
+        ///         SubscriptionName = "subscription_name",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&amp;type=document&amp;lang=en)
         /// </summary>
         public static Output<GetSubscribeResult> Invoke(GetSubscribeInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetSubscribeResult>("tencentcloud:Tcmq/getSubscribe:getSubscribe", args ?? new GetSubscribeInvokeArgs(), options.WithDefaults());

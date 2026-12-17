@@ -14,6 +14,99 @@ import (
 
 // Provides a resource to create a tdmq rabbitmqUser
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tdmq"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//				Name:    pulumi.StringRef("ap-guangzhou-6"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// create vpc
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create vpc subnet
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				Name:             pulumi.String("subnet"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				AvailabilityZone: pulumi.String("ap-guangzhou-6"),
+//				CidrBlock:        pulumi.String("10.0.20.0/28"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create rabbitmq instance
+//			example, err := tdmq.NewRabbitmqVipInstance(ctx, "example", &tdmq.RabbitmqVipInstanceArgs{
+//				ZoneIds: pulumi.IntArray{
+//					pulumi.String(zones.Zones[0].Id),
+//				},
+//				VpcId:                            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                         subnet2.ID().ToIDOutput().ToStringOutput(),
+//				ClusterName:                      pulumi.String("tf-example-rabbitmq-vip-instance"),
+//				NodeSpec:                         pulumi.String("rabbit-vip-basic-1"),
+//				NodeNum:                          pulumi.Int(1),
+//				StorageSize:                      pulumi.Int(200),
+//				EnableCreateDefaultHaMirrorQueue: pulumi.Bool(false),
+//				AutoRenewFlag:                    pulumi.Bool(true),
+//				TimeSpan:                         pulumi.Int(1),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create rabbitmq user
+//			_, err = tdmq.NewRabbitmqUser(ctx, "example", &tdmq.RabbitmqUserArgs{
+//				InstanceId:  example.ID().ToIDOutput().ToStringOutput(),
+//				User:        pulumi.String("tf-example-user"),
+//				Password:    pulumi.String("$Password"),
+//				Description: pulumi.String("desc."),
+//				Tags: pulumi.StringArray{
+//					pulumi.String("management"),
+//					pulumi.String("monitoring"),
+//					pulumi.String("example"),
+//				},
+//				MaxConnections: pulumi.Int(3),
+//				MaxChannels:    pulumi.Int(3),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateRabbitMQUser](https://www.tencentcloud.com/search/?wd=CreateRabbitMQUser&type=document&lang=en)
+// * Read: [DescribeRabbitMQUser](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQUser&type=document&lang=en)
+// * Update: [ModifyRabbitMQUser](https://www.tencentcloud.com/search/?wd=ModifyRabbitMQUser&type=document&lang=en)
+// * Delete: [DeleteRabbitMQUser](https://www.tencentcloud.com/search/?wd=DeleteRabbitMQUser&type=document&lang=en)
+//
 // ## Import
 //
 // tdmq rabbitmqUser can be imported using the id, e.g.

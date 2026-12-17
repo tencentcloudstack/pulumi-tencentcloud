@@ -10,6 +10,106 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
 {
+    /// <summary>
+    /// Provides a resource to create a mysql DbImportJobOperation
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "cdb",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-mysql",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         Name = "subnet-mysql",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+    ///     {
+    ///         Name = "sg-mysql",
+    ///         Description = "mysql test",
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Mysql.Instance("example", new()
+    ///     {
+    ///         InternetService = 1,
+    ///         EngineVersion = "5.7",
+    ///         ChargeType = "POSTPAID",
+    ///         RootPassword = "PassWord123",
+    ///         SlaveDeployMode = 0,
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         SlaveSyncMode = 1,
+    ///         InstanceName = "tf-example-mysql",
+    ///         MemSize = 4000,
+    ///         VolumeSize = 200,
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         IntranetPort = 3306,
+    ///         SecurityGroups = new[]
+    ///         {
+    ///             securityGroup.Id,
+    ///         },
+    ///         Tags = 
+    ///         {
+    ///             { "name", "test" },
+    ///         },
+    ///         Parameters = 
+    ///         {
+    ///             { "character_set_server", "utf8" },
+    ///             { "max_connections", "1000" },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleAccount = new Tencentcloud.Mysql.Account("example", new()
+    ///     {
+    ///         MysqlId = example.Id,
+    ///         Name = "tf_example",
+    ///         Password = "Qwer@234",
+    ///         Description = "desc.",
+    ///         MaxUserConnections = 10,
+    ///     });
+    /// 
+    ///     var exampleDbImportJobOperation = new Tencentcloud.Mysql.DbImportJobOperation("example", new()
+    ///     {
+    ///         InstanceId = example.Id,
+    ///         User = exampleAccount.Name,
+    ///         Password = exampleAccount.Password,
+    ///         DbName = "tf_example_db",
+    ///         FileName = "tf_mysql.sql",
+    ///         CosUrl = "https://terraform-ci-1308919341.cos.ap-guangzhou.myqcloud.com/mysql/mysql.sql?q-sign-algorithm=sha1&amp;q-ak=AKIDRnMWiUNr14F29GvCwOSHu9l_FdCdORqAxblrE10nDaO6mVI701oXTe-gL1QpClgW&amp;q-sign-time=1684921483;1684925083&amp;q-key-time=1684921483;1684925083&amp;q-header-list=host&amp;q-url-param-list=&amp;q-signature=7410be4ef93075aebca459af4e617f8bcaa36f48&amp;x-cos-security-token=EzDm9S6aRDwBLQcaxUNfb0TA30PqhOTa7d82a06a36e94b66bdbc6d09064a397bZypr0mD3oVkbJR9bRYix6BSDVYncX3Y2VCGYK6V2jFWZqIuEHoWJCe-2pDvJDNbMjF3ttWfLMqEouOkxNk28ay9NPHtMXrJgEEMb95BMAhGwi38oA2LjYfQRkk7AHesg2toSf11hiTAjVv-alf5uEidWGnFKe_6BgmnADYvtPptgXHNtsUZCxc33PF6tGBqX",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [CreateDBImportJob](https://www.tencentcloud.com/document/api/236/15858)
+    ///   - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/236/34462)
+    /// * Read: [DescribeDBImportRecords](https://www.tencentcloud.com/document/api/236/15856)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Mysql/dbImportJobOperation:DbImportJobOperation")]
     public partial class DbImportJobOperation : global::Pulumi.CustomResource
     {
@@ -32,7 +132,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
         public Output<string?> DbName { get; private set; } = null!;
 
         /// <summary>
-        /// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+        /// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
         /// </summary>
         [Output("fileName")]
         public Output<string?> FileName { get; private set; } = null!;
@@ -115,7 +215,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
         public Input<string>? DbName { get; set; }
 
         /// <summary>
-        /// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+        /// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
         /// </summary>
         [Input("fileName")]
         public Input<string>? FileName { get; set; }
@@ -165,7 +265,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mysql
         public Input<string>? DbName { get; set; }
 
         /// <summary>
-        /// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only .sql files are supported.
+        /// file name. This file refers to the file that the user has uploaded to Tencent Cloud, and only `.sql` files are supported.
         /// </summary>
         [Input("fileName")]
         public Input<string>? FileName { get; set; }

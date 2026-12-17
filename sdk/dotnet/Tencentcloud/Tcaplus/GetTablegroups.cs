@@ -14,18 +14,147 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tcaplus
     {
         /// <summary>
         /// Use this data source to query table groups of the TcaplusDB cluster.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var byCluster = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///     });
+        /// 
+        ///     var id = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:1",
+        ///     });
+        /// 
+        ///     var name = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupName = "test",
+        ///     });
+        /// 
+        ///     var all = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:1",
+        ///         TablegroupName = "test",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeTableGroups](https://www.tencentcloud.com/document/api/1016/35025)
         /// </summary>
         public static Task<GetTablegroupsResult> InvokeAsync(GetTablegroupsArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetTablegroupsResult>("tencentcloud:Tcaplus/getTablegroups:getTablegroups", args ?? new GetTablegroupsArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query table groups of the TcaplusDB cluster.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var byCluster = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///     });
+        /// 
+        ///     var id = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:1",
+        ///     });
+        /// 
+        ///     var name = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupName = "test",
+        ///     });
+        /// 
+        ///     var all = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:1",
+        ///         TablegroupName = "test",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeTableGroups](https://www.tencentcloud.com/document/api/1016/35025)
         /// </summary>
         public static Output<GetTablegroupsResult> Invoke(GetTablegroupsInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetTablegroupsResult>("tencentcloud:Tcaplus/getTablegroups:getTablegroups", args ?? new GetTablegroupsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
         /// Use this data source to query table groups of the TcaplusDB cluster.
+        /// 
+        /// ## Example Usage
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var byCluster = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///     });
+        /// 
+        ///     var id = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:1",
+        ///     });
+        /// 
+        ///     var name = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupName = "test",
+        ///     });
+        /// 
+        ///     var all = Tencentcloud.Tcaplus.GetTablegroups.Invoke(new()
+        ///     {
+        ///         ClusterId = "19162256624",
+        ///         TablegroupId = "19162256624:1",
+        ///         TablegroupName = "test",
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// 
+        /// ## API Reference
+        /// 
+        /// This data source queries the following TencentCloud APIs:
+        /// 
+        /// * Read: [DescribeTableGroups](https://www.tencentcloud.com/document/api/1016/35025)
         /// </summary>
         public static Output<GetTablegroupsResult> Invoke(GetTablegroupsInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetTablegroupsResult>("tencentcloud:Tcaplus/getTablegroups:getTablegroups", args ?? new GetTablegroupsInvokeArgs(), options.WithDefaults());

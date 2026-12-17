@@ -12,6 +12,121 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a vpc classic link attachment
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cvm",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			image, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+//				ImageTypes: []string{
+//					"PUBLIC_IMAGE",
+//				},
+//				ImageNameRegex: pulumi.StringRef("Final"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+//				Filters: []instance.GetTypesFilter{
+//					{
+//						Name: "zone",
+//						Values: pulumi.StringArray{
+//							zones.Zones[0].Name,
+//						},
+//					},
+//					{
+//						Name: "instance-family",
+//						Values: []string{
+//							"S5",
+//						},
+//					},
+//				},
+//				CpuCoreCount:   pulumi.IntRef(2),
+//				ExcludeSoldOut: pulumi.BoolRef(true),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("subnet-example"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+//				InstanceName:           pulumi.String("tf-example"),
+//				AvailabilityZone:       pulumi.String(zones.Zones[0].Name),
+//				ImageId:                pulumi.String(image.Images[0].ImageId),
+//				InstanceType:           pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+//				SystemDiskType:         pulumi.String("CLOUD_PREMIUM"),
+//				DisableSecurityService: pulumi.Bool(true),
+//				DisableMonitorService:  pulumi.Bool(true),
+//				VpcId:                  vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:               subnet2.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewClassicLinkAttachment(ctx, "example", &vpc.ClassicLinkAttachmentArgs{
+//				VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+//				InstanceIds: example.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [AttachClassicLinkVpc](https://www.tencentcloud.com/document/api/215/15779)
+// * Read: [DescribeClassicLinkInstances](https://www.tencentcloud.com/document/api/215/15776)
+// * Delete: [DetachClassicLinkVpc](https://www.tencentcloud.com/document/api/215/15777)
+//
+// ## Import
+//
+// vpc classic link attachment can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Vpc/classicLinkAttachment:ClassicLinkAttachment example classic_link_attachment_id
+// ```
 type ClassicLinkAttachment struct {
 	pulumi.CustomResourceState
 

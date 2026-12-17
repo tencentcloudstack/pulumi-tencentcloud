@@ -14,6 +14,152 @@ import (
 
 // Provides a resource to create a NAT forwarding.
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dnat"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eip"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/nat"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "cvm",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			example, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+//				ImageTypes: []string{
+//					"PUBLIC_IMAGE",
+//				},
+//				OsName: pulumi.StringRef("TencentOS Server 3.2 (Final)"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+//				Filters: []instance.GetTypesFilter{
+//					{
+//						Name: "zone",
+//						Values: pulumi.StringArray{
+//							zones.Zones[0].Name,
+//						},
+//					},
+//					{
+//						Name: "instance-family",
+//						Values: []string{
+//							"S5",
+//						},
+//					},
+//				},
+//				CpuCoreCount:   pulumi.IntRef(2),
+//				ExcludeSoldOut: pulumi.BoolRef(true),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//				Name:             pulumi.String("example-vpc"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			eipExample, err := eip.NewInstance(ctx, "eip_example", &eip.InstanceArgs{
+//				Name: pulumi.String("tf_nat_gateway_eip"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleGateway, err := nat.NewGateway(ctx, "example", &nat.GatewayArgs{
+//				Name:          pulumi.String("tf_example_nat_gateway"),
+//				VpcId:         vpc2.ID().ToIDOutput().ToStringOutput(),
+//				Bandwidth:     pulumi.Int(100),
+//				MaxConcurrent: pulumi.Int(1000000),
+//				AssignedEipSets: pulumi.StringArray{
+//					eipExample.PublicIp,
+//				},
+//				Tags: pulumi.StringMap{
+//					"tf_tag_key": pulumi.String("tf_tag_value"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleInstance, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+//				InstanceName:            pulumi.String("tf_example_instance"),
+//				AvailabilityZone:        pulumi.String(zones.Zones[0].Name),
+//				ImageId:                 pulumi.String(example.Images[0].ImageId),
+//				InstanceType:            pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+//				SystemDiskType:          pulumi.String("CLOUD_PREMIUM"),
+//				SystemDiskSize:          pulumi.Int(50),
+//				AllocatePublicIp:        pulumi.Bool(true),
+//				InternetMaxBandwidthOut: pulumi.Int(10),
+//				VpcId:                   vpc2.ID().ToIDOutput().ToStringOutput(),
+//				SubnetId:                subnet2.ID().ToIDOutput().ToStringOutput(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = dnat.NewInstance(ctx, "example", &dnat.InstanceArgs{
+//				VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+//				NatId:       exampleGateway.ID().ToIDOutput().ToStringOutput(),
+//				Protocol:    pulumi.String("TCP"),
+//				ElasticIp:   eipExample.PublicIp,
+//				ElasticPort: pulumi.String("80"),
+//				PrivateIp:   exampleInstance.PrivateIp,
+//				PrivatePort: pulumi.String("9090"),
+//				Description: pulumi.String("desc."),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [CreateNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34756)
+//   - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+//
+// * Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+// * Update:
+//   - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+//   - [ModifyNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34749)
+//
+// * Delete:
+//   - [DeleteNatGatewayDestinationIpPortTranslationNatRule](https://www.tencentcloud.com/document/api/215/34754)
+//   - [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
+//
 // ## Import
 //
 // NAT forwarding can be imported using the id, e.g.

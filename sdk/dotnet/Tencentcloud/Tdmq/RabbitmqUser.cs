@@ -13,6 +13,86 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tdmq
     /// <summary>
     /// Provides a resource to create a tdmq RabbitmqUser
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///         Name = "ap-guangzhou-6",
+    ///     });
+    /// 
+    ///     // create vpc
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     // create vpc subnet
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         Name = "subnet",
+    ///         VpcId = vpc.Id,
+    ///         AvailabilityZone = "ap-guangzhou-6",
+    ///         CidrBlock = "10.0.20.0/28",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     // create rabbitmq instance
+    ///     var example = new Tencentcloud.Tdmq.RabbitmqVipInstance("example", new()
+    ///     {
+    ///         ZoneIds = new[]
+    ///         {
+    ///             zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Id),
+    ///         },
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         ClusterName = "tf-example-rabbitmq-vip-instance",
+    ///         NodeSpec = "rabbit-vip-basic-1",
+    ///         NodeNum = 1,
+    ///         StorageSize = 200,
+    ///         EnableCreateDefaultHaMirrorQueue = false,
+    ///         AutoRenewFlag = true,
+    ///         TimeSpan = 1,
+    ///     });
+    /// 
+    ///     // create rabbitmq user
+    ///     var exampleRabbitmqUser = new Tencentcloud.Tdmq.RabbitmqUser("example", new()
+    ///     {
+    ///         InstanceId = example.Id,
+    ///         User = "tf-example-user",
+    ///         Password = "$Password",
+    ///         Description = "desc.",
+    ///         Tags = new[]
+    ///         {
+    ///             "management",
+    ///             "monitoring",
+    ///             "example",
+    ///         },
+    ///         MaxConnections = 3,
+    ///         MaxChannels = 3,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateRabbitMQUser](https://www.tencentcloud.com/search/?wd=CreateRabbitMQUser&amp;type=document&amp;lang=en)
+    /// * Read: [DescribeRabbitMQUser](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQUser&amp;type=document&amp;lang=en)
+    /// * Update: [ModifyRabbitMQUser](https://www.tencentcloud.com/search/?wd=ModifyRabbitMQUser&amp;type=document&amp;lang=en)
+    /// * Delete: [DeleteRabbitMQUser](https://www.tencentcloud.com/search/?wd=DeleteRabbitMQUser&amp;type=document&amp;lang=en)
+    /// 
     /// ## Import
     /// 
     /// tdmq RabbitmqUser can be imported using the id, e.g.

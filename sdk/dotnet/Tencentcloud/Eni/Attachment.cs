@@ -13,6 +13,103 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Eni
     /// <summary>
     /// Provides a resource to detailed information of attached backend server to an ENI.
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var images = Tencentcloud.Images.GetInstance.Invoke(new()
+    ///     {
+    ///         ImageTypes = new[]
+    ///         {
+    ///             "PUBLIC_IMAGE",
+    ///         },
+    ///         OsName = "centos",
+    ///     });
+    /// 
+    ///     var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    ///     {
+    ///         Filters = new[]
+    ///         {
+    ///             new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+    ///             {
+    ///                 Name = "instance-family",
+    ///                 Values = new[]
+    ///                 {
+    ///                     "S3",
+    ///                 },
+    ///             },
+    ///         },
+    ///         CpuCoreCount = 1,
+    ///         MemorySize = 1,
+    ///     });
+    /// 
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "cvm",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "ci-test-eni-vpc",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = "ap-guangzhou-3",
+    ///         Name = "ci-test-eni-subnet",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var eni = new Tencentcloud.Eni.Instance("eni", new()
+    ///     {
+    ///         Name = "ci-test-eni",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         Description = "eni desc",
+    ///         Ipv4Count = 1,
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Instance.Instance("example", new()
+    ///     {
+    ///         InstanceName = "ci-test-eni-attach",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///         ImageId = images.Apply(getInstanceResult =&gt; getInstanceResult.Images[0]?.ImageId),
+    ///         InstanceType = instanceTypes.Apply(getTypesResult =&gt; getTypesResult.InstanceTypes[0]?.InstanceType),
+    ///         SystemDiskType = "CLOUD_PREMIUM",
+    ///         DisableSecurityService = true,
+    ///         DisableMonitorService = true,
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///     });
+    /// 
+    ///     var exampleAttachment = new Tencentcloud.Eni.Attachment("example", new()
+    ///     {
+    ///         EniId = eni.Id,
+    ///         InstanceId = example.Id,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create:
+    ///   - [AttachNetworkInterface](https://www.tencentcloud.com/document/api/215/15819)
+    ///   - [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+    /// * Read: [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+    /// * Delete: [DetachNetworkInterface](https://www.tencentcloud.com/document/api/215/15816)
+    /// 
     /// ## Import
     /// 
     /// ENI attachment can be imported using the id, e.g.

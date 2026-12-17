@@ -284,7 +284,40 @@ class Repository(pulumi.CustomResource):
                  repository_type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a Repository resource with the given unique name, props, and options.
+        Provides a resource to create a TSF repository
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.tsf.Repository("example",
+            repository_name="tf-example",
+            repository_type="default",
+            bucket_name="tf-example-1308919341",
+            bucket_region="ap-guangzhou",
+            directory="/",
+            repository_desc="desc.")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateRepository](https://www.tencentcloud.com/search/?wd=CreateRepository&type=document&lang=en)
+        * Read: [DescribeRepository](https://www.tencentcloud.com/search/?wd=DescribeRepository&type=document&lang=en)
+        * Update: [UpdateRepository](https://www.tencentcloud.com/search/?wd=UpdateRepository&type=document&lang=en)
+        * Delete: [DeleteRepository](https://www.tencentcloud.com/search/?wd=DeleteRepository&type=document&lang=en)
+
+        ## Import
+
+        TSF repository can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Tsf/repository:Repository example repository-xxxxxxxx
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -302,7 +335,40 @@ class Repository(pulumi.CustomResource):
                  args: RepositoryArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a Repository resource with the given unique name, props, and options.
+        Provides a resource to create a TSF repository
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.tsf.Repository("example",
+            repository_name="tf-example",
+            repository_type="default",
+            bucket_name="tf-example-1308919341",
+            bucket_region="ap-guangzhou",
+            directory="/",
+            repository_desc="desc.")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateRepository](https://www.tencentcloud.com/search/?wd=CreateRepository&type=document&lang=en)
+        * Read: [DescribeRepository](https://www.tencentcloud.com/search/?wd=DescribeRepository&type=document&lang=en)
+        * Update: [UpdateRepository](https://www.tencentcloud.com/search/?wd=UpdateRepository&type=document&lang=en)
+        * Delete: [DeleteRepository](https://www.tencentcloud.com/search/?wd=DeleteRepository&type=document&lang=en)
+
+        ## Import
+
+        TSF repository can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Tsf/repository:Repository example repository-xxxxxxxx
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param RepositoryArgs args: The arguments to use to populate this resource's properties.

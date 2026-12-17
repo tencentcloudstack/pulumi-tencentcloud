@@ -59,6 +59,9 @@ class GetRabbitmqVipInstanceResult:
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetRabbitmqVipInstanceInstanceResult']:
+        """
+        Instance information list.
+        """
         return pulumi.get(self, "instances")
 
     @_builtins.property
@@ -83,7 +86,29 @@ def get_rabbitmq_vip_instance(filters: Optional[Sequence[Union['GetRabbitmqVipIn
                               result_output_file: Optional[_builtins.str] = None,
                               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetRabbitmqVipInstanceResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of tdmq rabbitmq_vip_instance
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    rabbitmq_vip_instance = tencentcloud.tdmq.get_rabbitmq_vip_instance(filters=[{
+        "name": "",
+        "values": [],
+    }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRabbitMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVipInstances&type=document&lang=en)
+
+
+    :param Sequence[Union['GetRabbitmqVipInstanceFilterArgs', 'GetRabbitmqVipInstanceFilterArgsDict']] filters: query condition filter.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['filters'] = filters
@@ -100,7 +125,29 @@ def get_rabbitmq_vip_instance_output(filters: pulumi.Input[Optional[Optional[Seq
                                      result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRabbitmqVipInstanceResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of tdmq rabbitmq_vip_instance
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    rabbitmq_vip_instance = tencentcloud.tdmq.get_rabbitmq_vip_instance(filters=[{
+        "name": "",
+        "values": [],
+    }])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeRabbitMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRabbitMQVipInstances&type=document&lang=en)
+
+
+    :param Sequence[Union['GetRabbitmqVipInstanceFilterArgs', 'GetRabbitmqVipInstanceFilterArgsDict']] filters: query condition filter.
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['filters'] = filters

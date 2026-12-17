@@ -127,17 +127,47 @@ class ReadOnly(pulumi.CustomResource):
             name="tf_redis_subnet",
             cidr_block="10.0.1.0/24")
         security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
-        example = tencentcloud.SecurityGroupLiteRule("example",
+        example = tencentcloud.security.GroupRuleSet("example",
             security_group_id=security_group.id,
             ingresses=[
-                ACCEPT#192.168.1.0/24#80#TCP,
-                DROP#8.8.8.8#80,90#UDP,
-                DROP#0.0.0.0/0#80-90#TCP,
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.1.0/24",
+                    "protocol": "TCP",
+                    "port": "80",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "8.8.8.8",
+                    "protocol": "UDP",
+                    "port": "80,90",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "TCP",
+                    "port": "80-90",
+                },
             ],
             egresses=[
-                ACCEPT#192.168.0.0/16#ALL#TCP,
-                ACCEPT#10.0.0.0/8#ALL#ICMP,
-                DROP#0.0.0.0/0#ALL#ALL,
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.0.0/16",
+                    "protocol": "TCP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "10.0.0.0/8",
+                    "protocol": "ICMP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
             ])
         example_instance = tencentcloud.redis.Instance("example",
             availability_zone=zone.lists[0].zone,
@@ -150,7 +180,7 @@ class ReadOnly(pulumi.CustomResource):
             port=6379,
             vpc_id=vpc.id,
             subnet_id=subnet.id,
-            security_groups=[security_group.id])
+            security_groups=[example.id])
         example_read_only = tencentcloud.redis.ReadOnly("example",
             instance_id=example_instance.id,
             input_mode="0")
@@ -210,17 +240,47 @@ class ReadOnly(pulumi.CustomResource):
             name="tf_redis_subnet",
             cidr_block="10.0.1.0/24")
         security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
-        example = tencentcloud.SecurityGroupLiteRule("example",
+        example = tencentcloud.security.GroupRuleSet("example",
             security_group_id=security_group.id,
             ingresses=[
-                ACCEPT#192.168.1.0/24#80#TCP,
-                DROP#8.8.8.8#80,90#UDP,
-                DROP#0.0.0.0/0#80-90#TCP,
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.1.0/24",
+                    "protocol": "TCP",
+                    "port": "80",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "8.8.8.8",
+                    "protocol": "UDP",
+                    "port": "80,90",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "TCP",
+                    "port": "80-90",
+                },
             ],
             egresses=[
-                ACCEPT#192.168.0.0/16#ALL#TCP,
-                ACCEPT#10.0.0.0/8#ALL#ICMP,
-                DROP#0.0.0.0/0#ALL#ALL,
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "192.168.0.0/16",
+                    "protocol": "TCP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "ACCEPT",
+                    "cidr_block": "10.0.0.0/8",
+                    "protocol": "ICMP",
+                    "port": "ALL",
+                },
+                {
+                    "action": "DROP",
+                    "cidr_block": "0.0.0.0/0",
+                    "protocol": "ALL",
+                    "port": "ALL",
+                },
             ])
         example_instance = tencentcloud.redis.Instance("example",
             availability_zone=zone.lists[0].zone,
@@ -233,7 +293,7 @@ class ReadOnly(pulumi.CustomResource):
             port=6379,
             vpc_id=vpc.id,
             subnet_id=subnet.id,
-            security_groups=[security_group.id])
+            security_groups=[example.id])
         example_read_only = tencentcloud.redis.ReadOnly("example",
             instance_id=example_instance.id,
             input_mode="0")

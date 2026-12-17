@@ -207,12 +207,14 @@ def get_subnets(availability_zone: Optional[_builtins.str] = None,
 
     ```python
     import pulumi
+    import pulumi_tencentcloud as tencentcloud
     import tencentcloud_iac_pulumi as tencentcloud
 
     config = pulumi.Config()
     availability_zone = config.get("availabilityZone")
     if availability_zone is None:
         availability_zone = "ap-guangzhou-3"
+    zones = tencentcloud.availability.get_zones_by_product(product="vpc")
     vpc = tencentcloud.vpc.Instance("vpc",
         name="vpc",
         cidr_block="10.0.0.0/16")
@@ -230,7 +232,7 @@ def get_subnets(availability_zone: Optional[_builtins.str] = None,
         name="subnet2",
         cidr_block="10.0.0.0/16",
         cdc_id="cluster-lchwgxhs",
-        availability_zone=zones["zones"][0]["name"],
+        availability_zone=zones.zones[0].name,
         is_multicast=False)
     ```
 
@@ -242,6 +244,27 @@ def get_subnets(availability_zone: Optional[_builtins.str] = None,
 
     subnets = tencentcloud.vpc.get_subnets()
     ```
+
+    ### Query subnets by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    by_vpc = tencentcloud.vpc.get_subnets(vpc_id=vpc["id"])
+    by_subnet_id = tencentcloud.vpc.get_subnets(subnet_id=subnet["id"])
+    by_name = tencentcloud.vpc.get_subnets(name=subnet["name"])
+    by_tags = tencentcloud.vpc.get_subnets(tags=subnet["tags"])
+    by_cdc_id = tencentcloud.vpc.get_subnets(cdc_id=subnet_cdc["cdcId"])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read:
+      - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+      - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
 
 
     :param _builtins.str availability_zone: Zone of the subnet to be queried.
@@ -306,12 +329,14 @@ def get_subnets_output(availability_zone: pulumi.Input[Optional[Optional[_builti
 
     ```python
     import pulumi
+    import pulumi_tencentcloud as tencentcloud
     import tencentcloud_iac_pulumi as tencentcloud
 
     config = pulumi.Config()
     availability_zone = config.get("availabilityZone")
     if availability_zone is None:
         availability_zone = "ap-guangzhou-3"
+    zones = tencentcloud.availability.get_zones_by_product(product="vpc")
     vpc = tencentcloud.vpc.Instance("vpc",
         name="vpc",
         cidr_block="10.0.0.0/16")
@@ -329,7 +354,7 @@ def get_subnets_output(availability_zone: pulumi.Input[Optional[Optional[_builti
         name="subnet2",
         cidr_block="10.0.0.0/16",
         cdc_id="cluster-lchwgxhs",
-        availability_zone=zones["zones"][0]["name"],
+        availability_zone=zones.zones[0].name,
         is_multicast=False)
     ```
 
@@ -341,6 +366,27 @@ def get_subnets_output(availability_zone: pulumi.Input[Optional[Optional[_builti
 
     subnets = tencentcloud.vpc.get_subnets()
     ```
+
+    ### Query subnets by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    by_vpc = tencentcloud.vpc.get_subnets(vpc_id=vpc["id"])
+    by_subnet_id = tencentcloud.vpc.get_subnets(subnet_id=subnet["id"])
+    by_name = tencentcloud.vpc.get_subnets(name=subnet["name"])
+    by_tags = tencentcloud.vpc.get_subnets(tags=subnet["tags"])
+    by_cdc_id = tencentcloud.vpc.get_subnets(cdc_id=subnet_cdc["cdcId"])
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read:
+      - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+      - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
 
 
     :param _builtins.str availability_zone: Zone of the subnet to be queried.

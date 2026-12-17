@@ -1082,16 +1082,20 @@ Resources are created with functions called constructors. To learn more about de
 <span class=nd>@overload</span>
 <span class="k">def </span><span class="nx">CustomRule</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
                <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
+               <span class="nx">sort_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">action_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">domain</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">expire_time</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-               <span class="nx">sort_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                <span class="nx">strategies</span><span class="p">:</span> <span class="nx">Optional[Sequence[CustomRuleStrategyArgs]]</span> = None<span class="p">,</span>
-               <span class="nx">job_date_time</span><span class="p">:</span> <span class="nx">Optional[CustomRuleJobDateTimeArgs]</span> = None<span class="p">,</span>
-               <span class="nx">job_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+               <span class="nx">logical_op</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+               <span class="nx">action_ratio</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
                <span class="nx">name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+               <span class="nx">page_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+               <span class="nx">preview</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
                <span class="nx">redirect</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-               <span class="nx">status</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">)</span></code></pre></div>
+               <span class="nx">job_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+               <span class="nx">status</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+               <span class="nx">job_date_time</span><span class="p">:</span> <span class="nx">Optional[CustomRuleJobDateTimeArgs]</span> = None<span class="p">)</span></code></pre></div>
 </div></pulumi-choosable>
 </div>
 
@@ -1334,6 +1338,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Strategies detail.</dd><dt class="property-optional"
             title="Optional">
+        <span id="actionratio_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#actionratio_csharp" style="color: inherit; text-decoration: inherit;">Action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="jobdatetime_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jobdatetime_csharp" style="color: inherit; text-decoration: inherit;">Job<wbr>Date<wbr>Time</a>
 </span>
@@ -1350,6 +1362,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="logicalop_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#logicalop_csharp" style="color: inherit; text-decoration: inherit;">Logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_csharp" style="color: inherit; text-decoration: inherit;">Name</a>
 </span>
@@ -1357,6 +1377,22 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">string</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="pageid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pageid_csharp" style="color: inherit; text-decoration: inherit;">Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="preview_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#preview_csharp" style="color: inherit; text-decoration: inherit;">Preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="redirect_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_csharp" style="color: inherit; text-decoration: inherit;">Redirect</a>
@@ -1420,6 +1456,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Strategies detail.</dd><dt class="property-optional"
             title="Optional">
+        <span id="actionratio_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#actionratio_go" style="color: inherit; text-decoration: inherit;">Action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="jobdatetime_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jobdatetime_go" style="color: inherit; text-decoration: inherit;">Job<wbr>Date<wbr>Time</a>
 </span>
@@ -1436,6 +1480,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="logicalop_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#logicalop_go" style="color: inherit; text-decoration: inherit;">Logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_go" style="color: inherit; text-decoration: inherit;">Name</a>
 </span>
@@ -1443,6 +1495,22 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">string</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="pageid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pageid_go" style="color: inherit; text-decoration: inherit;">Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="preview_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#preview_go" style="color: inherit; text-decoration: inherit;">Preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="redirect_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_go" style="color: inherit; text-decoration: inherit;">Redirect</a>
@@ -1506,6 +1574,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Strategies detail.</dd><dt class="property-optional"
             title="Optional">
+        <span id="action_ratio_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#action_ratio_hcl" style="color: inherit; text-decoration: inherit;">action_<wbr>ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="job_date_time_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#job_date_time_hcl" style="color: inherit; text-decoration: inherit;">job_<wbr>date_<wbr>time</a>
 </span>
@@ -1522,6 +1598,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="logical_op_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#logical_op_hcl" style="color: inherit; text-decoration: inherit;">logical_<wbr>op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_hcl" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -1529,6 +1613,22 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">string</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="page_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#page_id_hcl" style="color: inherit; text-decoration: inherit;">page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="preview_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#preview_hcl" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="redirect_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_hcl" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -1592,6 +1692,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Strategies detail.</dd><dt class="property-optional"
             title="Optional">
+        <span id="actionratio_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#actionratio_java" style="color: inherit; text-decoration: inherit;">action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="jobdatetime_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jobdatetime_java" style="color: inherit; text-decoration: inherit;">job<wbr>Date<wbr>Time</a>
 </span>
@@ -1608,6 +1716,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="logicalop_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#logicalop_java" style="color: inherit; text-decoration: inherit;">logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_java" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -1615,6 +1731,22 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">String</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="pageid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pageid_java" style="color: inherit; text-decoration: inherit;">page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="preview_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#preview_java" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="redirect_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_java" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -1678,6 +1810,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Strategies detail.</dd><dt class="property-optional"
             title="Optional">
+        <span id="actionratio_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#actionratio_nodejs" style="color: inherit; text-decoration: inherit;">action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="jobdatetime_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jobdatetime_nodejs" style="color: inherit; text-decoration: inherit;">job<wbr>Date<wbr>Time</a>
 </span>
@@ -1694,6 +1834,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="logicalop_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#logicalop_nodejs" style="color: inherit; text-decoration: inherit;">logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_nodejs" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -1701,6 +1849,22 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">string</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="pageid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pageid_nodejs" style="color: inherit; text-decoration: inherit;">page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="preview_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#preview_nodejs" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="redirect_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_nodejs" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -1764,6 +1928,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Strategies detail.</dd><dt class="property-optional"
             title="Optional">
+        <span id="action_ratio_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#action_ratio_python" style="color: inherit; text-decoration: inherit;">action_<wbr>ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="job_date_time_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#job_date_time_python" style="color: inherit; text-decoration: inherit;">job_<wbr>date_<wbr>time</a>
 </span>
@@ -1780,6 +1952,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="logical_op_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#logical_op_python" style="color: inherit; text-decoration: inherit;">logical_<wbr>op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_python" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -1787,6 +1967,22 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">str</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="page_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#page_id_python" style="color: inherit; text-decoration: inherit;">page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="preview_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#preview_python" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="redirect_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_python" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -1850,6 +2046,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Strategies detail.</dd><dt class="property-optional"
             title="Optional">
+        <span id="actionratio_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#actionratio_yaml" style="color: inherit; text-decoration: inherit;">action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="jobdatetime_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jobdatetime_yaml" style="color: inherit; text-decoration: inherit;">job<wbr>Date<wbr>Time</a>
 </span>
@@ -1866,6 +2070,14 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="logicalop_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#logicalop_yaml" style="color: inherit; text-decoration: inherit;">logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_yaml" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -1873,6 +2085,22 @@ The CustomRule resource accepts the following [input](/docs/intro/concepts/input
         <span class="property-type">String</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="pageid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pageid_yaml" style="color: inherit; text-decoration: inherit;">page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="preview_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#preview_yaml" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="redirect_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_yaml" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -2074,12 +2302,16 @@ Get an existing CustomRule resource's state with the given name, ID, and optiona
 <span class="k">def </span><span class="nf">get</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">id</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
+        <span class="nx">action_ratio</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">action_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">domain</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">expire_time</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">job_date_time</span><span class="p">:</span> <span class="nx">Optional[CustomRuleJobDateTimeArgs]</span> = None<span class="p">,</span>
         <span class="nx">job_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">logical_op</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">page_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">preview</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">redirect</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">rule_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">sort_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
@@ -2299,6 +2531,14 @@ The following state arguments are supported:
 <pulumi-choosable type="language" values="csharp">
 <dl class="resources-properties"><dt class="property-optional"
             title="Optional">
+        <span id="state_actionratio_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actionratio_csharp" style="color: inherit; text-decoration: inherit;">Action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_actiontype_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actiontype_csharp" style="color: inherit; text-decoration: inherit;">Action<wbr>Type</a>
 </span>
@@ -2339,6 +2579,14 @@ The following state arguments are supported:
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_logicalop_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_logicalop_csharp" style="color: inherit; text-decoration: inherit;">Logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_name_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_name_csharp" style="color: inherit; text-decoration: inherit;">Name</a>
 </span>
@@ -2346,6 +2594,22 @@ The following state arguments are supported:
         <span class="property-type">string</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_pageid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_pageid_csharp" style="color: inherit; text-decoration: inherit;">Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_preview_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_preview_csharp" style="color: inherit; text-decoration: inherit;">Preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_redirect_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_redirect_csharp" style="color: inherit; text-decoration: inherit;">Redirect</a>
@@ -2393,6 +2657,14 @@ The following state arguments are supported:
 <pulumi-choosable type="language" values="go">
 <dl class="resources-properties"><dt class="property-optional"
             title="Optional">
+        <span id="state_actionratio_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actionratio_go" style="color: inherit; text-decoration: inherit;">Action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_actiontype_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actiontype_go" style="color: inherit; text-decoration: inherit;">Action<wbr>Type</a>
 </span>
@@ -2433,6 +2705,14 @@ The following state arguments are supported:
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_logicalop_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_logicalop_go" style="color: inherit; text-decoration: inherit;">Logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_name_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_name_go" style="color: inherit; text-decoration: inherit;">Name</a>
 </span>
@@ -2440,6 +2720,22 @@ The following state arguments are supported:
         <span class="property-type">string</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_pageid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_pageid_go" style="color: inherit; text-decoration: inherit;">Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_preview_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_preview_go" style="color: inherit; text-decoration: inherit;">Preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_redirect_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_redirect_go" style="color: inherit; text-decoration: inherit;">Redirect</a>
@@ -2487,6 +2783,14 @@ The following state arguments are supported:
 <pulumi-choosable type="language" values="hcl">
 <dl class="resources-properties"><dt class="property-optional"
             title="Optional">
+        <span id="state_action_ratio_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_action_ratio_hcl" style="color: inherit; text-decoration: inherit;">action_<wbr>ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_action_type_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_action_type_hcl" style="color: inherit; text-decoration: inherit;">action_<wbr>type</a>
 </span>
@@ -2527,6 +2831,14 @@ The following state arguments are supported:
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_logical_op_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_logical_op_hcl" style="color: inherit; text-decoration: inherit;">logical_<wbr>op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_name_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_name_hcl" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -2534,6 +2846,22 @@ The following state arguments are supported:
         <span class="property-type">string</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_page_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_page_id_hcl" style="color: inherit; text-decoration: inherit;">page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_preview_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_preview_hcl" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_redirect_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_redirect_hcl" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -2581,6 +2909,14 @@ The following state arguments are supported:
 <pulumi-choosable type="language" values="java">
 <dl class="resources-properties"><dt class="property-optional"
             title="Optional">
+        <span id="state_actionratio_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actionratio_java" style="color: inherit; text-decoration: inherit;">action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_actiontype_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actiontype_java" style="color: inherit; text-decoration: inherit;">action<wbr>Type</a>
 </span>
@@ -2621,6 +2957,14 @@ The following state arguments are supported:
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_logicalop_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_logicalop_java" style="color: inherit; text-decoration: inherit;">logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_name_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_name_java" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -2628,6 +2972,22 @@ The following state arguments are supported:
         <span class="property-type">String</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_pageid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_pageid_java" style="color: inherit; text-decoration: inherit;">page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_preview_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_preview_java" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_redirect_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_redirect_java" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -2675,6 +3035,14 @@ The following state arguments are supported:
 <pulumi-choosable type="language" values="javascript,typescript">
 <dl class="resources-properties"><dt class="property-optional"
             title="Optional">
+        <span id="state_actionratio_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actionratio_nodejs" style="color: inherit; text-decoration: inherit;">action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_actiontype_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actiontype_nodejs" style="color: inherit; text-decoration: inherit;">action<wbr>Type</a>
 </span>
@@ -2715,6 +3083,14 @@ The following state arguments are supported:
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_logicalop_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_logicalop_nodejs" style="color: inherit; text-decoration: inherit;">logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_name_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_name_nodejs" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -2722,6 +3098,22 @@ The following state arguments are supported:
         <span class="property-type">string</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_pageid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_pageid_nodejs" style="color: inherit; text-decoration: inherit;">page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_preview_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_preview_nodejs" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_redirect_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_redirect_nodejs" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -2769,6 +3161,14 @@ The following state arguments are supported:
 <pulumi-choosable type="language" values="python">
 <dl class="resources-properties"><dt class="property-optional"
             title="Optional">
+        <span id="state_action_ratio_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_action_ratio_python" style="color: inherit; text-decoration: inherit;">action_<wbr>ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_action_type_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_action_type_python" style="color: inherit; text-decoration: inherit;">action_<wbr>type</a>
 </span>
@@ -2809,6 +3209,14 @@ The following state arguments are supported:
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_logical_op_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_logical_op_python" style="color: inherit; text-decoration: inherit;">logical_<wbr>op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_name_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_name_python" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -2816,6 +3224,22 @@ The following state arguments are supported:
         <span class="property-type">str</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_page_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_page_id_python" style="color: inherit; text-decoration: inherit;">page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_preview_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_preview_python" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_redirect_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_redirect_python" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -2863,6 +3287,14 @@ The following state arguments are supported:
 <pulumi-choosable type="language" values="yaml">
 <dl class="resources-properties"><dt class="property-optional"
             title="Optional">
+        <span id="state_actionratio_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actionratio_yaml" style="color: inherit; text-decoration: inherit;">action<wbr>Ratio</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Action grayscale ratio, which is the percentage of traffic that executes the action after the rule is hit. Valid values: 1-100. Default value: 100 (fully effective).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_actiontype_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_actiontype_yaml" style="color: inherit; text-decoration: inherit;">action<wbr>Type</a>
 </span>
@@ -2903,6 +3335,14 @@ The following state arguments are supported:
     </dt>
     <dd>Rule execution mode: TimedJob indicates scheduled execution. CronJob indicates periodic execution.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_logicalop_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_logicalop_yaml" style="color: inherit; text-decoration: inherit;">logical<wbr>Op</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Logical relationship of matching conditions, supports and, or, which respectively indicate that multiple logical matching conditions are in the relationship of and, or. Default value: and. Valid values: and, or (case-insensitive).</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_name_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_name_yaml" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -2910,6 +3350,22 @@ The following state arguments are supported:
         <span class="property-type">String</span>
     </dt>
     <dd>Rule Name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_pageid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_pageid_yaml" style="color: inherit; text-decoration: inherit;">page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>ID of the blocked page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_preview_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_preview_yaml" style="color: inherit; text-decoration: inherit;">preview</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Custom rule preview switch. Valid values: 0 (disable preview, default), 1 (enable preview). After enabling, only rule hits are recorded and subsequent rules continue to be matched, without executing the protection action configured in this rule.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_redirect_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_redirect_yaml" style="color: inherit; text-decoration: inherit;">redirect</a>
@@ -4202,7 +4658,7 @@ Different matching fields result in different matching parameters, logical opera
 
 
 
-waf custom rule can be imported using the id, e.g.
+waf custom rule can be imported using the domain#ruleId, e.g.
 
 ```sh
 $ pulumi import tencentcloud:Waf/customRule:CustomRule example test.com#1100310609

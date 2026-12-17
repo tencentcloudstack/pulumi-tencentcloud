@@ -7,14 +7,69 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Provides a resource to create a scf functionAlias
+ * Provides a resource to create a scf function alias
+ *
+ * ## Example Usage
+ *
+ * ### Route by weight
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.scf.FunctionAlias("example", {
+ *     description: "weight test",
+ *     functionName: "keep-1676351130",
+ *     functionVersion: "$LATEST",
+ *     name: "weight",
+ *     namespace: "default",
+ *     routingConfig: {
+ *         additionalVersionWeights: [{
+ *             version: "2",
+ *             weight: 0.4,
+ *         }],
+ *     },
+ * });
+ * ```
+ *
+ * ### Route by matching rules
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.scf.FunctionAlias("example", {
+ *     description: "matchs for test",
+ *     functionName: "keep-1676351130",
+ *     functionVersion: "3",
+ *     name: "matchs",
+ *     namespace: "default",
+ *     routingConfig: {
+ *         additionalVersionMatches: [{
+ *             expression: "testuser",
+ *             key: "invoke.headers.User",
+ *             method: "exact",
+ *             version: "2",
+ *         }],
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateAlias](https://www.tencentcloud.com/document/api/583/36325)
+ * * Read: [GetAlias](https://www.tencentcloud.com/document/api/583/36323)
+ * * Update: [UpdateAlias](https://www.tencentcloud.com/document/api/583/36321)
+ * * Delete: [DeleteAlias](https://www.tencentcloud.com/document/api/583/36324)
  *
  * ## Import
  *
  * scf functionAlias can be imported using the id, e.g.
  *
  * ```sh
- * $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias function_alias namespace#functionName#name
+ * $ pulumi import tencentcloud:Scf/functionAlias:FunctionAlias example namespace#functionName#name
  * ```
  */
 export class FunctionAlias extends pulumi.CustomResource {

@@ -140,6 +140,30 @@ def get_groups(name: Optional[_builtins.str] = None,
     example = tencentcloud.security.get_groups()
     ```
 
+    ### Query security groups by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.security.get_groups(security_group_id="sg-e699atb7")
+    example2 = tencentcloud.security.get_groups(name="tf-example")
+    example3 = tencentcloud.security.get_groups(project_id=0)
+    example4 = tencentcloud.security.get_groups(tags={
+        "createBy": "Terraform",
+    })
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read:
+      - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+      - [DescribeSecurityGroupAssociationStatistics](https://www.tencentcloud.com/document/api/215/17799)
+      - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+      - [DescribeSecurityGroups](https://www.tencentcloud.com/document/api/215/15808)
+
 
     :param _builtins.str name: Name of the security group to be queried. Conflict with `security_group_id`.
     :param _builtins.int project_id: Project ID of the security group to be queried. Conflict with `security_group_id`.
@@ -183,6 +207,30 @@ def get_groups_output(name: pulumi.Input[Optional[Optional[_builtins.str]]] = No
 
     example = tencentcloud.security.get_groups()
     ```
+
+    ### Query security groups by filter
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    example = tencentcloud.security.get_groups(security_group_id="sg-e699atb7")
+    example2 = tencentcloud.security.get_groups(name="tf-example")
+    example3 = tencentcloud.security.get_groups(project_id=0)
+    example4 = tencentcloud.security.get_groups(tags={
+        "createBy": "Terraform",
+    })
+    ```
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read:
+      - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+      - [DescribeSecurityGroupAssociationStatistics](https://www.tencentcloud.com/document/api/215/17799)
+      - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+      - [DescribeSecurityGroups](https://www.tencentcloud.com/document/api/215/15808)
 
 
     :param _builtins.str name: Name of the security group to be queried. Conflict with `security_group_id`.

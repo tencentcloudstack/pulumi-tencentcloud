@@ -108,7 +108,28 @@ class RenewHost(pulumi.CustomResource):
                  host_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a RenewHost resource with the given unique name, props, and options.
+        Provides a resource to create a cvm renew_host
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        renew_host = tencentcloud.cvm.RenewHost("renew_host",
+            host_id="xxxxxx",
+            host_charge_prepaid={
+                "period": 1,
+                "renew_flag": "NOTIFY_AND_MANUAL_RENEW",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [RenewHosts](https://www.tencentcloud.com/search/?wd=RenewHosts&type=document&lang=en)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -122,7 +143,28 @@ class RenewHost(pulumi.CustomResource):
                  args: RenewHostArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a RenewHost resource with the given unique name, props, and options.
+        Provides a resource to create a cvm renew_host
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        renew_host = tencentcloud.cvm.RenewHost("renew_host",
+            host_id="xxxxxx",
+            host_charge_prepaid={
+                "period": 1,
+                "renew_flag": "NOTIFY_AND_MANUAL_RENEW",
+            })
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [RenewHosts](https://www.tencentcloud.com/search/?wd=RenewHosts&type=document&lang=en)
+
 
         :param str resource_name: The name of the resource.
         :param RenewHostArgs args: The arguments to use to populate this resource's properties.

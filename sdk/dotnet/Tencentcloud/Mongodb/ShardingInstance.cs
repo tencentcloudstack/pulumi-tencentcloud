@@ -222,6 +222,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
     ///   - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
     ///   - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
     ///   - [DescribeDBInstances](https://www.tencentcloud.com/document/api/240/34702)
+    ///   - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
     ///   - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
     ///   - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
     ///   - [ModifyInstanceAz](https://www.tencentcloud.com/document/api/240/79881)
@@ -314,6 +315,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
         /// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         /// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         /// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        /// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
@@ -589,6 +591,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
         /// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         /// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         /// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        /// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         /// </summary>
         [Input("engineVersion", required: true)]
         public Input<string> EngineVersion { get; set; } = null!;
@@ -837,6 +840,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Mongodb
         /// - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         /// - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         /// - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        /// - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }

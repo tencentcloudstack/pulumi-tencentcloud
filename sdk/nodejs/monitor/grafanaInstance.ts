@@ -25,15 +25,15 @@ import * as utilities from "../utilities";
  *     name: "tf_monitor_subnet",
  *     cidrBlock: "10.0.1.0/24",
  * });
- * const foo = new tencentcloud.monitor.GrafanaInstance("foo", {
- *     instanceName: "test-grafana",
+ * const example = new tencentcloud.monitor.GrafanaInstance("example", {
+ *     instanceName: "tf-example",
  *     vpcId: vpc.id,
  *     subnetIds: [subnet.id],
  *     grafanaInitPassword: "1234567890",
  *     enableInternet: false,
  *     isDestroy: true,
  *     tags: {
- *         createdBy: "test",
+ *         createdBy: "Terraform",
  *     },
  * });
  * ```
@@ -61,8 +61,9 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * monitor grafanaInstance can be imported using the id, e.g.
+ *
  * ```sh
- * $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance foo grafanaInstance_id
+ * $ pulumi import tencentcloud:Monitor/grafanaInstance:GrafanaInstance example grafana-ab6g4fgh
  * ```
  */
 export class GrafanaInstance extends pulumi.CustomResource {
@@ -97,6 +98,10 @@ export class GrafanaInstance extends pulumi.CustomResource {
      * Whether to automatically use vouchers.
      */
     declare public readonly autoVoucher: pulumi.Output<boolean | undefined>;
+    /**
+     * Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+     */
+    declare public readonly dockerImage: pulumi.Output<string>;
     /**
      * Control whether grafana could be accessed by internet.
      */
@@ -166,6 +171,7 @@ export class GrafanaInstance extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as GrafanaInstanceState | undefined;
             resourceInputs["autoVoucher"] = state?.autoVoucher;
+            resourceInputs["dockerImage"] = state?.dockerImage;
             resourceInputs["enableInternet"] = state?.enableInternet;
             resourceInputs["grafanaInitPassword"] = state?.grafanaInitPassword;
             resourceInputs["instanceId"] = state?.instanceId;
@@ -185,6 +191,7 @@ export class GrafanaInstance extends pulumi.CustomResource {
                 throw new Error("Missing required property 'instanceName'");
             }
             resourceInputs["autoVoucher"] = args?.autoVoucher;
+            resourceInputs["dockerImage"] = args?.dockerImage;
             resourceInputs["enableInternet"] = args?.enableInternet;
             resourceInputs["grafanaInitPassword"] = args?.grafanaInitPassword;
             resourceInputs["instanceName"] = args?.instanceName;
@@ -212,6 +219,10 @@ export interface GrafanaInstanceState {
      * Whether to automatically use vouchers.
      */
     autoVoucher?: pulumi.Input<boolean | undefined>;
+    /**
+     * Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+     */
+    dockerImage?: pulumi.Input<string | undefined>;
     /**
      * Control whether grafana could be accessed by internet.
      */
@@ -276,6 +287,10 @@ export interface GrafanaInstanceArgs {
      * Whether to automatically use vouchers.
      */
     autoVoucher?: pulumi.Input<boolean | undefined>;
+    /**
+     * Custom docker image of the Grafana instance. The value should be obtained from the `Version` field in the response of the `monitor:DescribeGrafanaVersions` API.
+     */
+    dockerImage?: pulumi.Input<string | undefined>;
     /**
      * Control whether grafana could be accessed by internet.
      */

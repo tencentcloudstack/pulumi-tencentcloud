@@ -8,6 +8,96 @@ import * as utilities from "../utilities";
  * Provides a resource to create a redis renew instance operation
  *
  * ## Example Usage
+ *
+ * ### Renew Subscription Instances
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zone = tencentcloud.redis.getZoneConfig({
+ *     typeId: 7,
+ * });
+ * const vpc = tencentcloud.vpc.getInstances({
+ *     name: "Default-VPC",
+ * });
+ * const subnet = Promise.all([vpc, zone]).then(([vpc, zone]) => tencentcloud.vpc.getSubnets({
+ *     vpcId: vpc.instanceLists?.[0]?.vpcId,
+ *     availabilityZone: zone.lists?.[1]?.zone,
+ * }));
+ * const securityGroup = new tencentcloud.security.Group("security_group", {name: "tf-redis-sg"});
+ * const example = new tencentcloud.security.GroupRuleSet("example", {
+ *     securityGroupId: securityGroup.id,
+ *     ingresses: [
+ *         {
+ *             action: "ACCEPT",
+ *             cidrBlock: "192.168.1.0/24",
+ *             protocol: "TCP",
+ *             port: "80",
+ *         },
+ *         {
+ *             action: "DROP",
+ *             cidrBlock: "8.8.8.8",
+ *             protocol: "UDP",
+ *             port: "80,90",
+ *         },
+ *         {
+ *             action: "DROP",
+ *             cidrBlock: "0.0.0.0/0",
+ *             protocol: "TCP",
+ *             port: "80-90",
+ *         },
+ *     ],
+ *     egresses: [
+ *         {
+ *             action: "ACCEPT",
+ *             cidrBlock: "192.168.0.0/16",
+ *             protocol: "TCP",
+ *             port: "ALL",
+ *         },
+ *         {
+ *             action: "ACCEPT",
+ *             cidrBlock: "10.0.0.0/8",
+ *             protocol: "ICMP",
+ *             port: "ALL",
+ *         },
+ *         {
+ *             action: "DROP",
+ *             cidrBlock: "0.0.0.0/0",
+ *             protocol: "ALL",
+ *             port: "ALL",
+ *         },
+ *     ],
+ * });
+ * const exampleInstance = new tencentcloud.redis.Instance("example", {
+ *     availabilityZone: zone.then(zone => zone.lists?.[0]?.zone),
+ *     typeId: zone.then(zone => zone.lists?.[0]?.typeId),
+ *     password: "Password@123",
+ *     memSize: 8192,
+ *     redisShardNum: zone.then(zone => zone.lists?.[0]?.redisShardNums?.[0]),
+ *     redisReplicasNum: zone.then(zone => zone.lists?.[0]?.redisReplicasNums?.[0]),
+ *     name: "tf_example",
+ *     port: 6379,
+ *     vpcId: vpc.then(vpc => vpc.instanceLists?.[0]?.vpcId),
+ *     subnetId: subnet.then(subnet => subnet.instanceLists?.[0]?.subnetId),
+ *     securityGroups: [example.id],
+ *     chargeType: "PREPAID",
+ *     prepaidPeriod: 1,
+ * });
+ * const exampleRenewInstanceOperation = new tencentcloud.redis.RenewInstanceOperation("example", {
+ *     instanceId: exampleInstance.id,
+ *     period: 1,
+ *     modifyPayMode: "prepaid",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create:
+ *   - [DescribeInstances](https://www.tencentcloud.com/document/api/239/32065)
+ *   - [RenewInstance](https://www.tencentcloud.com/document/api/239/32055)
  */
 export class RenewInstanceOperation extends pulumi.CustomResource {
     /**

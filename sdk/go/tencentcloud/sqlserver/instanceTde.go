@@ -12,7 +12,9 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Provides a resource to create a sqlserver instanceTde
+// Provides a resource to create a sqlserver instance tde
+//
+// > **NOTE:** All instances under the same account (uin) can only choose the same key source, and cannot be changed when other instances are opened, Once TDE is activated, it cannot be deactivated
 //
 // ## Example Usage
 //
@@ -118,7 +120,7 @@ import (
 //
 // ## Import
 //
-// sqlserver instanceTde can be imported using the id, e.g.
+// sqlserver instance tde can be imported using the id, e.g.
 //
 // ```sh
 // $ pulumi import tencentcloud:Sqlserver/instanceTde:InstanceTde example mssql-farjz9tz
@@ -130,6 +132,10 @@ type InstanceTde struct {
 	CertificateAttribution pulumi.StringOutput `pulumi:"certificateAttribution"`
 	// Instance ID.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
+	// Required when CertificateAttribution is kms.
+	KeyId pulumi.StringOutput `pulumi:"keyId"`
+	// Required when CertificateAttribution is kms.
+	KeyRegion pulumi.StringOutput `pulumi:"keyRegion"`
 	// Other referenced main account IDs, required when CertificateAttribute is others.
 	QuoteUin pulumi.StringPtrOutput `pulumi:"quoteUin"`
 }
@@ -174,6 +180,10 @@ type instanceTdeState struct {
 	CertificateAttribution *string `pulumi:"certificateAttribution"`
 	// Instance ID.
 	InstanceId *string `pulumi:"instanceId"`
+	// Required when CertificateAttribution is kms.
+	KeyId *string `pulumi:"keyId"`
+	// Required when CertificateAttribution is kms.
+	KeyRegion *string `pulumi:"keyRegion"`
 	// Other referenced main account IDs, required when CertificateAttribute is others.
 	QuoteUin *string `pulumi:"quoteUin"`
 }
@@ -183,6 +193,10 @@ type InstanceTdeState struct {
 	CertificateAttribution pulumi.StringPtrInput
 	// Instance ID.
 	InstanceId pulumi.StringPtrInput
+	// Required when CertificateAttribution is kms.
+	KeyId pulumi.StringPtrInput
+	// Required when CertificateAttribution is kms.
+	KeyRegion pulumi.StringPtrInput
 	// Other referenced main account IDs, required when CertificateAttribute is others.
 	QuoteUin pulumi.StringPtrInput
 }
@@ -196,6 +210,10 @@ type instanceTdeArgs struct {
 	CertificateAttribution string `pulumi:"certificateAttribution"`
 	// Instance ID.
 	InstanceId string `pulumi:"instanceId"`
+	// Required when CertificateAttribution is kms.
+	KeyId *string `pulumi:"keyId"`
+	// Required when CertificateAttribution is kms.
+	KeyRegion *string `pulumi:"keyRegion"`
 	// Other referenced main account IDs, required when CertificateAttribute is others.
 	QuoteUin *string `pulumi:"quoteUin"`
 }
@@ -206,6 +224,10 @@ type InstanceTdeArgs struct {
 	CertificateAttribution pulumi.StringInput
 	// Instance ID.
 	InstanceId pulumi.StringInput
+	// Required when CertificateAttribution is kms.
+	KeyId pulumi.StringPtrInput
+	// Required when CertificateAttribution is kms.
+	KeyRegion pulumi.StringPtrInput
 	// Other referenced main account IDs, required when CertificateAttribute is others.
 	QuoteUin pulumi.StringPtrInput
 }
@@ -305,6 +327,16 @@ func (o InstanceTdeOutput) CertificateAttribution() pulumi.StringOutput {
 // Instance ID.
 func (o InstanceTdeOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *InstanceTde) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// Required when CertificateAttribution is kms.
+func (o InstanceTdeOutput) KeyId() pulumi.StringOutput {
+	return o.ApplyT(func(v *InstanceTde) pulumi.StringOutput { return v.KeyId }).(pulumi.StringOutput)
+}
+
+// Required when CertificateAttribution is kms.
+func (o InstanceTdeOutput) KeyRegion() pulumi.StringOutput {
+	return o.ApplyT(func(v *InstanceTde) pulumi.StringOutput { return v.KeyRegion }).(pulumi.StringOutput)
 }
 
 // Other referenced main account IDs, required when CertificateAttribute is others.

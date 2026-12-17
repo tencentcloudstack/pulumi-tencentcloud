@@ -16,6 +16,102 @@ import (
 //
 // > **NOTE:** The instance cannot be downgraded, Include parameters `nodeCount`, `spec`, `storageSize`.
 // **NOTE:** If `spec` is `rocket-vip-basic-2`, configuration changes are not supported.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tdmq"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			// query availability zones
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			// create vpc
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create subnet
+//			subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				AvailabilityZone: pulumi.String(zones.Zones[1].Name),
+//				Name:             pulumi.String("subnet-example"),
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				IsMulticast:      pulumi.Bool(false),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// create rocketmq vip instance
+//			_, err = tdmq.NewRocketmqVipInstance(ctx, "example", &tdmq.RocketmqVipInstanceArgs{
+//				Name:        pulumi.String("tx-example"),
+//				Spec:        pulumi.String("rocket-vip-basic-2"),
+//				NodeCount:   pulumi.Int(2),
+//				StorageSize: pulumi.Int(200),
+//				ZoneIds: pulumi.StringArray{
+//					pulumi.String(zones.Zones[0].Id),
+//					pulumi.String(zones.Zones[1].Id),
+//				},
+//				VpcInfo: &tdmq.RocketmqVipInstanceVpcInfoArgs{
+//					VpcId:    vpc2.ID().ToIDOutput().ToStringOutput(),
+//					SubnetId: subnet2.ID().ToIDOutput().ToStringOutput(),
+//				},
+//				TimeSpan: pulumi.Int(1),
+//				IpRules: tdmq.RocketmqVipInstanceIpRuleArray{
+//					&tdmq.RocketmqVipInstanceIpRuleArgs{
+//						IpRule: pulumi.String("0.0.0.0/0"),
+//						Allow:  pulumi.Bool(true),
+//						Remark: pulumi.String("remark."),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [CreateRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=CreateRocketMQVipInstance&type=document&lang=en)
+//   - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+//
+// * Read:
+//   - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
+//   - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+//
+// * Update:
+//   - [DescribeRocketMQVipInstances](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstances&type=document&lang=en)
+//   - [ModifyRocketMQCluster](https://www.tencentcloud.com/search/?wd=ModifyRocketMQCluster&type=document&lang=en)
+//   - [ModifyRocketMQInstanceSpec](https://www.tencentcloud.com/search/?wd=ModifyRocketMQInstanceSpec&type=document&lang=en)
+//
+// * Delete:
+//   - [DeleteRocketMQVipInstance](https://www.tencentcloud.com/search/?wd=DeleteRocketMQVipInstance&type=document&lang=en)
+//   - [DescribeRocketMQVipInstanceDetail](https://www.tencentcloud.com/search/?wd=DescribeRocketMQVipInstanceDetail&type=document&lang=en)
 type RocketmqVipInstance struct {
 	pulumi.CustomResourceState
 

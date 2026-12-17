@@ -18,6 +18,2043 @@ Provides a resource to create a vpc netDetect
 
 ## Example Usage
 
+### Create a basic Net Detect
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "vpc",
+});
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "vpc-example",
+    cidrBlock: "10.0.0.0/16",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    vpcId: vpc.id,
+    name: "subnet-example",
+    cidrBlock: "10.0.0.0/16",
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+});
+const example = new tencentcloud.vpc.NetDetect("example", {
+    netDetectName: "tf-example",
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    detectDestinationIps: [
+        "10.0.0.1",
+        "10.0.0.2",
+    ],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="vpc-example",
+    cidr_block="10.0.0.0/16")
+subnet = tencentcloud.subnet.Instance("subnet",
+    vpc_id=vpc.id,
+    name="subnet-example",
+    cidr_block="10.0.0.0/16",
+    availability_zone=zones.zones[0].name)
+example = tencentcloud.vpc.NetDetect("example",
+    net_detect_name="tf-example",
+    vpc_id=vpc.id,
+    subnet_id=subnet.id,
+    detect_destination_ips=[
+        "10.0.0.1",
+        "10.0.0.2",
+    ])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "vpc",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("vpc-example"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			Name:             pulumi.String("subnet-example"),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+			NetDetectName: pulumi.String("tf-example"),
+			VpcId:         vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:      subnet2.ID().ToIDOutput().ToStringOutput(),
+			DetectDestinationIps: pulumi.StringArray{
+				pulumi.String("10.0.0.1"),
+				pulumi.String("10.0.0.2"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "vpc",
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "vpc-example",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        VpcId = vpc.Id,
+        Name = "subnet-example",
+        CidrBlock = "10.0.0.0/16",
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+    });
+
+    var example = new Tencentcloud.Vpc.NetDetect("example", new()
+    {
+        NetDetectName = "tf-example",
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        DetectDestinationIps = new[]
+        {
+            "10.0.0.1",
+            "10.0.0.2",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Vpc.NetDetect;
+import com.pulumi.tencentcloud.Vpc.NetDetectArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("vpc")
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("vpc-example")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .vpcId(vpc.id())
+            .name("subnet-example")
+            .cidrBlock("10.0.0.0/16")
+            .availabilityZone(zones.zones()[0].name())
+            .build());
+
+        var example = new NetDetect("example", NetDetectArgs.builder()
+            .netDetectName("tf-example")
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .detectDestinationIps(            
+                "10.0.0.1",
+                "10.0.0.2")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: vpc-example
+      cidrBlock: 10.0.0.0/16
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      vpcId: ${vpc.id}
+      name: subnet-example
+      cidrBlock: 10.0.0.0/16
+      availabilityZone: ${zones.zones[0].name}
+  example:
+    type: tencentcloud:Vpc:NetDetect
+    properties:
+      netDetectName: tf-example
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      detectDestinationIps:
+        - 10.0.0.1
+        - 10.0.0.2
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: vpc
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "vpc"
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "vpc-example"
+  cidr_block = "10.0.0.0/16"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  name              = "subnet-example"
+  cidr_block        = "10.0.0.0/16"
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+}
+resource "tencentcloud_vpc_netdetect" "example" {
+  net_detect_name        = "tf-example"
+  vpc_id                 = tencentcloud_vpc_instance.vpc.id
+  subnet_id              = tencentcloud_subnet_instance.subnet.id
+  detect_destination_ips = ["10.0.0.1", "10.0.0.2"]
+}
+```
+</pulumi-choosable>
+</div>
+
+
+
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const vpn = new tencentcloud.vpn.Gateway("vpn", {
+    name: "tf-example",
+    bandwidth: 100,
+    zone: zones.zones[0].name,
+    type: "SSL",
+    vpcId: vpc.id,
+    tags: {
+        test: "test",
+    },
+});
+const example = new tencentcloud.vpc.NetDetect("example", {
+    netDetectName: "tf-example",
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    nextHopType: "VPN",
+    nextHopDestination: vpn.id,
+    detectDestinationIps: [
+        "192.16.10.10",
+        "172.16.10.22",
+    ],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+vpn = tencentcloud.vpn.Gateway("vpn",
+    name="tf-example",
+    bandwidth=100,
+    zone=zones["zones"][0]["name"],
+    type="SSL",
+    vpc_id=vpc["id"],
+    tags={
+        "test": "test",
+    })
+example = tencentcloud.vpc.NetDetect("example",
+    net_detect_name="tf-example",
+    vpc_id=vpc["id"],
+    subnet_id=subnet["id"],
+    next_hop_type="VPN",
+    next_hop_destination=vpn.id,
+    detect_destination_ips=[
+        "192.16.10.10",
+        "172.16.10.22",
+    ])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpn"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		vpn2, err := vpn.NewGateway(ctx, "vpn", &vpn.GatewayArgs{
+			Name:      pulumi.String("tf-example"),
+			Bandwidth: pulumi.Int(100),
+			Zone:      pulumi.Any(zones.Zones[0].Name),
+			Type:      pulumi.String("SSL"),
+			VpcId:     pulumi.Any(vpc.Id),
+			Tags: pulumi.StringMap{
+				"test": pulumi.String("test"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+			NetDetectName:      pulumi.String("tf-example"),
+			VpcId:              pulumi.Any(vpc.Id),
+			SubnetId:           pulumi.Any(subnet.Id),
+			NextHopType:        pulumi.String("VPN"),
+			NextHopDestination: vpn2.ID().ToIDOutput().ToStringOutput(),
+			DetectDestinationIps: pulumi.StringArray{
+				pulumi.String("192.16.10.10"),
+				pulumi.String("172.16.10.22"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var vpn = new Tencentcloud.Vpn.Gateway("vpn", new()
+    {
+        Name = "tf-example",
+        Bandwidth = 100,
+        Zone = zones.Zones[0].Name,
+        Type = "SSL",
+        VpcId = vpc.Id,
+        Tags = 
+        {
+            { "test", "test" },
+        },
+    });
+
+    var example = new Tencentcloud.Vpc.NetDetect("example", new()
+    {
+        NetDetectName = "tf-example",
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        NextHopType = "VPN",
+        NextHopDestination = vpn.Id,
+        DetectDestinationIps = new[]
+        {
+            "192.16.10.10",
+            "172.16.10.22",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Vpn.Gateway;
+import com.pulumi.tencentcloud.Vpn.GatewayArgs;
+import com.pulumi.tencentcloud.Vpc.NetDetect;
+import com.pulumi.tencentcloud.Vpc.NetDetectArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var vpn = new Gateway("vpn", GatewayArgs.builder()
+            .name("tf-example")
+            .bandwidth(100)
+            .zone(zones.zones()[0].name())
+            .type("SSL")
+            .vpcId(vpc.id())
+            .tags(Map.of("test", "test"))
+            .build());
+
+        var example = new NetDetect("example", NetDetectArgs.builder()
+            .netDetectName("tf-example")
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .nextHopType("VPN")
+            .nextHopDestination(vpn.id())
+            .detectDestinationIps(            
+                "192.16.10.10",
+                "172.16.10.22")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpn:
+    type: tencentcloud:Vpn:Gateway
+    properties:
+      name: tf-example
+      bandwidth: 100
+      zone: ${zones.zones[0].name}
+      type: SSL
+      vpcId: ${vpc.id}
+      tags:
+        test: test
+  example:
+    type: tencentcloud:Vpc:NetDetect
+    properties:
+      netDetectName: tf-example
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      nextHopType: VPN
+      nextHopDestination: ${vpn.id}
+      detectDestinationIps:
+        - 192.16.10.10
+        - 172.16.10.22
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_vpn_gateway" "vpn" {
+  name      = "tf-example"
+  bandwidth = 100
+  zone      = zones.zones[0].name
+  type      = "SSL"
+  vpc_id    = vpc.id
+  tags = {
+    "test" = "test"
+  }
+}
+resource "tencentcloud_vpc_netdetect" "example" {
+  net_detect_name        = "tf-example"
+  vpc_id                 = vpc.id
+  subnet_id              = subnet.id
+  next_hop_type          = "VPN"
+  next_hop_destination   = tencentcloud_vpn_gateway.vpn.id
+  detect_destination_ips = ["192.16.10.10", "172.16.10.22"]
+}
+```
+</pulumi-choosable>
+</div>
+
+
+
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.dc.Gateway("example", {
+    name: "ci-cdg-vpc-test",
+    networkInstanceId: vpc.id,
+    networkType: "VPC",
+    gatewayType: "NAT",
+});
+const exampleNetDetect = new tencentcloud.vpc.NetDetect("example", {
+    netDetectName: "tf-example",
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    nextHopType: "DIRECTCONNECT",
+    nextHopDestination: example.id,
+    detectDestinationIps: [
+        "192.16.10.10",
+        "172.16.10.22",
+    ],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.dc.Gateway("example",
+    name="ci-cdg-vpc-test",
+    network_instance_id=vpc["id"],
+    network_type="VPC",
+    gateway_type="NAT")
+example_net_detect = tencentcloud.vpc.NetDetect("example",
+    net_detect_name="tf-example",
+    vpc_id=vpc["id"],
+    subnet_id=subnet["id"],
+    next_hop_type="DIRECTCONNECT",
+    next_hop_destination=example.id,
+    detect_destination_ips=[
+        "192.16.10.10",
+        "172.16.10.22",
+    ])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dc"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		example, err := dc.NewGateway(ctx, "example", &dc.GatewayArgs{
+			Name:              pulumi.String("ci-cdg-vpc-test"),
+			NetworkInstanceId: pulumi.Any(vpc.Id),
+			NetworkType:       pulumi.String("VPC"),
+			GatewayType:       pulumi.String("NAT"),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+			NetDetectName:      pulumi.String("tf-example"),
+			VpcId:              pulumi.Any(vpc.Id),
+			SubnetId:           pulumi.Any(subnet.Id),
+			NextHopType:        pulumi.String("DIRECTCONNECT"),
+			NextHopDestination: example.ID().ToIDOutput().ToStringOutput(),
+			DetectDestinationIps: pulumi.StringArray{
+				pulumi.String("192.16.10.10"),
+				pulumi.String("172.16.10.22"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Dc.Gateway("example", new()
+    {
+        Name = "ci-cdg-vpc-test",
+        NetworkInstanceId = vpc.Id,
+        NetworkType = "VPC",
+        GatewayType = "NAT",
+    });
+
+    var exampleNetDetect = new Tencentcloud.Vpc.NetDetect("example", new()
+    {
+        NetDetectName = "tf-example",
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        NextHopType = "DIRECTCONNECT",
+        NextHopDestination = example.Id,
+        DetectDestinationIps = new[]
+        {
+            "192.16.10.10",
+            "172.16.10.22",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Dc.Gateway;
+import com.pulumi.tencentcloud.Dc.GatewayArgs;
+import com.pulumi.tencentcloud.Vpc.NetDetect;
+import com.pulumi.tencentcloud.Vpc.NetDetectArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new Gateway("example", GatewayArgs.builder()
+            .name("ci-cdg-vpc-test")
+            .networkInstanceId(vpc.id())
+            .networkType("VPC")
+            .gatewayType("NAT")
+            .build());
+
+        var exampleNetDetect = new NetDetect("exampleNetDetect", NetDetectArgs.builder()
+            .netDetectName("tf-example")
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .nextHopType("DIRECTCONNECT")
+            .nextHopDestination(example.id())
+            .detectDestinationIps(            
+                "192.16.10.10",
+                "172.16.10.22")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Dc:Gateway
+    properties:
+      name: ci-cdg-vpc-test
+      networkInstanceId: ${vpc.id}
+      networkType: VPC
+      gatewayType: NAT
+  exampleNetDetect:
+    type: tencentcloud:Vpc:NetDetect
+    name: example
+    properties:
+      netDetectName: tf-example
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      nextHopType: DIRECTCONNECT
+      nextHopDestination: ${example.id}
+      detectDestinationIps:
+        - 192.16.10.10
+        - 172.16.10.22
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_dc_gateway" "example" {
+  name                = "ci-cdg-vpc-test"
+  network_instance_id = vpc.id
+  network_type        = "VPC"
+  gateway_type        = "NAT"
+}
+resource "tencentcloud_vpc_netdetect" "example" {
+  net_detect_name        = "tf-example"
+  vpc_id                 = vpc.id
+  subnet_id              = subnet.id
+  next_hop_type          = "DIRECTCONNECT"
+  next_hop_destination   = tencentcloud_dc_gateway.example.id
+  detect_destination_ips = ["192.16.10.10", "172.16.10.22"]
+}
+```
+</pulumi-choosable>
+</div>
+
+
+
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const eipExample1 = new tencentcloud.eip.Instance("eip_example1", {name: "tf_nat_gateway_eip1"});
+const eipExample2 = new tencentcloud.eip.Instance("eip_example2", {name: "tf_nat_gateway_eip2"});
+const example = new tencentcloud.nat.Gateway("example", {
+    name: "tf_example_nat_gateway",
+    vpcId: vpc.id,
+    bandwidth: 100,
+    maxConcurrent: 1000000,
+    assignedEipSets: [
+        eipExample1.publicIp,
+        eipExample2.publicIp,
+    ],
+    tags: {
+        tf_tag_key: "tf_tag_value",
+    },
+});
+const exampleNetDetect = new tencentcloud.vpc.NetDetect("example", {
+    netDetectName: "tf-example",
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    nextHopType: "NAT",
+    nextHopDestination: example.id,
+    detectDestinationIps: [
+        "192.16.10.10",
+        "172.16.10.22",
+    ],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+eip_example1 = tencentcloud.eip.Instance("eip_example1", name="tf_nat_gateway_eip1")
+eip_example2 = tencentcloud.eip.Instance("eip_example2", name="tf_nat_gateway_eip2")
+example = tencentcloud.nat.Gateway("example",
+    name="tf_example_nat_gateway",
+    vpc_id=vpc["id"],
+    bandwidth=100,
+    max_concurrent=1000000,
+    assigned_eip_sets=[
+        eip_example1.public_ip,
+        eip_example2.public_ip,
+    ],
+    tags={
+        "tf_tag_key": "tf_tag_value",
+    })
+example_net_detect = tencentcloud.vpc.NetDetect("example",
+    net_detect_name="tf-example",
+    vpc_id=vpc["id"],
+    subnet_id=subnet["id"],
+    next_hop_type="NAT",
+    next_hop_destination=example.id,
+    detect_destination_ips=[
+        "192.16.10.10",
+        "172.16.10.22",
+    ])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eip"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/nat"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		eipExample1, err := eip.NewInstance(ctx, "eip_example1", &eip.InstanceArgs{
+			Name: pulumi.String("tf_nat_gateway_eip1"),
+		})
+		if err != nil {
+			return err
+		}
+		eipExample2, err := eip.NewInstance(ctx, "eip_example2", &eip.InstanceArgs{
+			Name: pulumi.String("tf_nat_gateway_eip2"),
+		})
+		if err != nil {
+			return err
+		}
+		example, err := nat.NewGateway(ctx, "example", &nat.GatewayArgs{
+			Name:          pulumi.String("tf_example_nat_gateway"),
+			VpcId:         pulumi.Any(vpc.Id),
+			Bandwidth:     pulumi.Int(100),
+			MaxConcurrent: pulumi.Int(1000000),
+			AssignedEipSets: pulumi.StringArray{
+				eipExample1.PublicIp,
+				eipExample2.PublicIp,
+			},
+			Tags: pulumi.StringMap{
+				"tf_tag_key": pulumi.String("tf_tag_value"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+			NetDetectName:      pulumi.String("tf-example"),
+			VpcId:              pulumi.Any(vpc.Id),
+			SubnetId:           pulumi.Any(subnet.Id),
+			NextHopType:        pulumi.String("NAT"),
+			NextHopDestination: example.ID().ToIDOutput().ToStringOutput(),
+			DetectDestinationIps: pulumi.StringArray{
+				pulumi.String("192.16.10.10"),
+				pulumi.String("172.16.10.22"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var eipExample1 = new Tencentcloud.Eip.Instance("eip_example1", new()
+    {
+        Name = "tf_nat_gateway_eip1",
+    });
+
+    var eipExample2 = new Tencentcloud.Eip.Instance("eip_example2", new()
+    {
+        Name = "tf_nat_gateway_eip2",
+    });
+
+    var example = new Tencentcloud.Nat.Gateway("example", new()
+    {
+        Name = "tf_example_nat_gateway",
+        VpcId = vpc.Id,
+        Bandwidth = 100,
+        MaxConcurrent = 1000000,
+        AssignedEipSets = new[]
+        {
+            eipExample1.PublicIp,
+            eipExample2.PublicIp,
+        },
+        Tags = 
+        {
+            { "tf_tag_key", "tf_tag_value" },
+        },
+    });
+
+    var exampleNetDetect = new Tencentcloud.Vpc.NetDetect("example", new()
+    {
+        NetDetectName = "tf-example",
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        NextHopType = "NAT",
+        NextHopDestination = example.Id,
+        DetectDestinationIps = new[]
+        {
+            "192.16.10.10",
+            "172.16.10.22",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Eip.Instance;
+import com.pulumi.tencentcloud.Eip.InstanceArgs;
+import com.pulumi.tencentcloud.Nat.Gateway;
+import com.pulumi.tencentcloud.Nat.GatewayArgs;
+import com.pulumi.tencentcloud.Vpc.NetDetect;
+import com.pulumi.tencentcloud.Vpc.NetDetectArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var eipExample1 = new Instance("eipExample1", InstanceArgs.builder()
+            .name("tf_nat_gateway_eip1")
+            .build());
+
+        var eipExample2 = new Instance("eipExample2", InstanceArgs.builder()
+            .name("tf_nat_gateway_eip2")
+            .build());
+
+        var example = new Gateway("example", GatewayArgs.builder()
+            .name("tf_example_nat_gateway")
+            .vpcId(vpc.id())
+            .bandwidth(100)
+            .maxConcurrent(1000000)
+            .assignedEipSets(            
+                eipExample1.publicIp(),
+                eipExample2.publicIp())
+            .tags(Map.of("tf_tag_key", "tf_tag_value"))
+            .build());
+
+        var exampleNetDetect = new NetDetect("exampleNetDetect", NetDetectArgs.builder()
+            .netDetectName("tf-example")
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .nextHopType("NAT")
+            .nextHopDestination(example.id())
+            .detectDestinationIps(            
+                "192.16.10.10",
+                "172.16.10.22")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  eipExample1:
+    type: tencentcloud:Eip:Instance
+    name: eip_example1
+    properties:
+      name: tf_nat_gateway_eip1
+  eipExample2:
+    type: tencentcloud:Eip:Instance
+    name: eip_example2
+    properties:
+      name: tf_nat_gateway_eip2
+  example:
+    type: tencentcloud:Nat:Gateway
+    properties:
+      name: tf_example_nat_gateway
+      vpcId: ${vpc.id}
+      bandwidth: 100
+      maxConcurrent: 1e+06
+      assignedEipSets:
+        - ${eipExample1.publicIp}
+        - ${eipExample2.publicIp}
+      tags:
+        tf_tag_key: tf_tag_value
+  exampleNetDetect:
+    type: tencentcloud:Vpc:NetDetect
+    name: example
+    properties:
+      netDetectName: tf-example
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      nextHopType: NAT
+      nextHopDestination: ${example.id}
+      detectDestinationIps:
+        - 192.16.10.10
+        - 172.16.10.22
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_eip_instance" "eip_example1" {
+  name = "tf_nat_gateway_eip1"
+}
+resource "tencentcloud_eip_instance" "eip_example2" {
+  name = "tf_nat_gateway_eip2"
+}
+resource "tencentcloud_nat_gateway" "example" {
+  name              = "tf_example_nat_gateway"
+  vpc_id            = vpc.id
+  bandwidth         = 100
+  max_concurrent    = 1000000
+  assigned_eip_sets = [tencentcloud_eip_instance.eip_example1.public_ip, tencentcloud_eip_instance.eip_example2.public_ip]
+  tags = {
+    "tf_tag_key" = "tf_tag_value"
+  }
+}
+resource "tencentcloud_vpc_netdetect" "example" {
+  net_detect_name        = "tf-example"
+  vpc_id                 = vpc.id
+  subnet_id              = subnet.id
+  next_hop_type          = "NAT"
+  next_hop_destination   = tencentcloud_nat_gateway.example.id
+  detect_destination_ips = ["192.16.10.10", "172.16.10.22"]
+}
+```
+</pulumi-choosable>
+</div>
+
+
+
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const image = tencentcloud.images.getInstance({
+    imageTypes: ["PUBLIC_IMAGE"],
+    osName: "TencentOS Server 3.2 (Final)",
+});
+const instanceTypes = tencentcloud.instance.getTypes({
+    filters: [
+        {
+            name: "zone",
+            values: [zones.zones[0].name],
+        },
+        {
+            name: "instance-family",
+            values: ["S5"],
+        },
+    ],
+    cpuCoreCount: 2,
+    excludeSoldOut: true,
+});
+const example = new tencentcloud.instance.Instance("example", {
+    instanceName: "tf_example",
+    availabilityZone: zones.zones[0].name,
+    imageId: image.then(image => image.images?.[0]?.imageId),
+    instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+    systemDiskType: "CLOUD_PREMIUM",
+    systemDiskSize: 50,
+    hostname: "user",
+    projectId: 0,
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+});
+const exampleNetDetect = new tencentcloud.vpc.NetDetect("example", {
+    netDetectName: "tf-example",
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    nextHopType: "NORMAL_CVM",
+    nextHopDestination: example.privateIp,
+    detectDestinationIps: [
+        "192.16.10.10",
+        "172.16.10.22",
+    ],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+    os_name="TencentOS Server 3.2 (Final)")
+instance_types = tencentcloud.instance.get_types(filters=[
+        {
+            "name": "zone",
+            "values": [zones["zones"][0]["name"]],
+        },
+        {
+            "name": "instance-family",
+            "values": ["S5"],
+        },
+    ],
+    cpu_core_count=2,
+    exclude_sold_out=True)
+example = tencentcloud.instance.Instance("example",
+    instance_name="tf_example",
+    availability_zone=zones["zones"][0]["name"],
+    image_id=image.images[0].image_id,
+    instance_type=instance_types.instance_types[0].instance_type,
+    system_disk_type="CLOUD_PREMIUM",
+    system_disk_size=50,
+    hostname="user",
+    project_id=0,
+    vpc_id=vpc["id"],
+    subnet_id=subnet["id"])
+example_net_detect = tencentcloud.vpc.NetDetect("example",
+    net_detect_name="tf-example",
+    vpc_id=vpc["id"],
+    subnet_id=subnet["id"],
+    next_hop_type="NORMAL_CVM",
+    next_hop_destination=example.private_ip,
+    detect_destination_ips=[
+        "192.16.10.10",
+        "172.16.10.22",
+    ])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		image, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+			ImageTypes: []string{
+				"PUBLIC_IMAGE",
+			},
+			OsName: pulumi.StringRef("TencentOS Server 3.2 (Final)"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+			Filters: []instance.GetTypesFilter{
+				{
+					Name: "zone",
+					Values: pulumi.StringArray{
+						zones.Zones[0].Name,
+					},
+				},
+				{
+					Name: "instance-family",
+					Values: []string{
+						"S5",
+					},
+				},
+			},
+			CpuCoreCount:   pulumi.IntRef(2),
+			ExcludeSoldOut: pulumi.BoolRef(true),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		example, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+			InstanceName:     pulumi.String("tf_example"),
+			AvailabilityZone: pulumi.Any(zones.Zones[0].Name),
+			ImageId:          pulumi.String(image.Images[0].ImageId),
+			InstanceType:     pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+			SystemDiskType:   pulumi.String("CLOUD_PREMIUM"),
+			SystemDiskSize:   pulumi.Int(50),
+			Hostname:         pulumi.String("user"),
+			ProjectId:        pulumi.Int(0),
+			VpcId:            pulumi.Any(vpc.Id),
+			SubnetId:         pulumi.Any(subnet.Id),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+			NetDetectName:      pulumi.String("tf-example"),
+			VpcId:              pulumi.Any(vpc.Id),
+			SubnetId:           pulumi.Any(subnet.Id),
+			NextHopType:        pulumi.String("NORMAL_CVM"),
+			NextHopDestination: example.PrivateIp,
+			DetectDestinationIps: pulumi.StringArray{
+				pulumi.String("192.16.10.10"),
+				pulumi.String("172.16.10.22"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var image = Tencentcloud.Images.GetInstance.Invoke(new()
+    {
+        ImageTypes = new[]
+        {
+            "PUBLIC_IMAGE",
+        },
+        OsName = "TencentOS Server 3.2 (Final)",
+    });
+
+    var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    {
+        Filters = new[]
+        {
+            new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+            {
+                Name = "zone",
+                Values = new[]
+                {
+                    zones.Zones[0].Name,
+                },
+            },
+            new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+            {
+                Name = "instance-family",
+                Values = new[]
+                {
+                    "S5",
+                },
+            },
+        },
+        CpuCoreCount = 2,
+        ExcludeSoldOut = true,
+    });
+
+    var example = new Tencentcloud.Instance.Instance("example", new()
+    {
+        InstanceName = "tf_example",
+        AvailabilityZone = zones.Zones[0].Name,
+        ImageId = image.Apply(getInstanceResult => getInstanceResult.Images[0]?.ImageId),
+        InstanceType = instanceTypes.Apply(getTypesResult => getTypesResult.InstanceTypes[0]?.InstanceType),
+        SystemDiskType = "CLOUD_PREMIUM",
+        SystemDiskSize = 50,
+        Hostname = "user",
+        ProjectId = 0,
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+    });
+
+    var exampleNetDetect = new Tencentcloud.Vpc.NetDetect("example", new()
+    {
+        NetDetectName = "tf-example",
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        NextHopType = "NORMAL_CVM",
+        NextHopDestination = example.PrivateIp,
+        DetectDestinationIps = new[]
+        {
+            "192.16.10.10",
+            "172.16.10.22",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Images.ImagesFunctions;
+import com.pulumi.tencentcloud.Images.inputs.GetInstanceArgs;
+import com.pulumi.tencentcloud.Instance.InstanceFunctions;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesArgs;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesFilterArgs;
+import com.pulumi.tencentcloud.Instance.Instance;
+import com.pulumi.tencentcloud.Instance.InstanceArgs;
+import com.pulumi.tencentcloud.Vpc.NetDetect;
+import com.pulumi.tencentcloud.Vpc.NetDetectArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var image = ImagesFunctions.getInstance(GetInstanceArgs.builder()
+            .imageTypes("PUBLIC_IMAGE")
+            .osName("TencentOS Server 3.2 (Final)")
+            .build());
+
+        final var instanceTypes = InstanceFunctions.getTypes(GetTypesArgs.builder()
+            .filters(            
+                GetTypesFilterArgs.builder()
+                    .name("zone")
+                    .values(zones.zones()[0].name())
+                    .build(),
+                GetTypesFilterArgs.builder()
+                    .name("instance-family")
+                    .values("S5")
+                    .build())
+            .cpuCoreCount(2)
+            .excludeSoldOut(true)
+            .build());
+
+        var example = new Instance("example", InstanceArgs.builder()
+            .instanceName("tf_example")
+            .availabilityZone(zones.zones()[0].name())
+            .imageId(image.images()[0].imageId())
+            .instanceType(instanceTypes.instanceTypes()[0].instanceType())
+            .systemDiskType("CLOUD_PREMIUM")
+            .systemDiskSize(50)
+            .hostname("user")
+            .projectId(0)
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .build());
+
+        var exampleNetDetect = new NetDetect("exampleNetDetect", NetDetectArgs.builder()
+            .netDetectName("tf-example")
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .nextHopType("NORMAL_CVM")
+            .nextHopDestination(example.privateIp())
+            .detectDestinationIps(            
+                "192.16.10.10",
+                "172.16.10.22")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Instance:Instance
+    properties:
+      instanceName: tf_example
+      availabilityZone: ${zones.zones[0].name}
+      imageId: ${image.images[0].imageId}
+      instanceType: ${instanceTypes.instanceTypes[0].instanceType}
+      systemDiskType: CLOUD_PREMIUM
+      systemDiskSize: 50
+      hostname: user
+      projectId: 0
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+  exampleNetDetect:
+    type: tencentcloud:Vpc:NetDetect
+    name: example
+    properties:
+      netDetectName: tf-example
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      nextHopType: NORMAL_CVM
+      nextHopDestination: ${example.privateIp}
+      detectDestinationIps:
+        - 192.16.10.10
+        - 172.16.10.22
+variables:
+  image:
+    fn::invoke:
+      function: tencentcloud:Images:getInstance
+      arguments:
+        imageTypes:
+          - PUBLIC_IMAGE
+        osName: TencentOS Server 3.2 (Final)
+  instanceTypes:
+    fn::invoke:
+      function: tencentcloud:Instance:getTypes
+      arguments:
+        filters:
+          - name: zone
+            values:
+              - ${zones.zones[0].name}
+          - name: instance-family
+            values:
+              - S5
+        cpuCoreCount: 2
+        excludeSoldOut: true
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_images_getinstance" "image" {
+  image_types = ["PUBLIC_IMAGE"]
+  os_name     = "TencentOS Server 3.2 (Final)"
+}
+data "tencentcloud_instance_gettypes" "instanceTypes" {
+  filters {
+    name   = "zone"
+    values = [zones.zones[0].name]
+  }
+  filters {
+    name   = "instance-family"
+    values = ["S5"]
+  }
+  cpu_core_count   = 2
+  exclude_sold_out = true
+}
+
+resource "tencentcloud_instance_instance" "example" {
+  instance_name     = "tf_example"
+  availability_zone = zones.zones[0].name
+  image_id          = data.tencentcloud_images_getinstance.image.images[0].image_id
+  instance_type     = data.tencentcloud_instance_gettypes.instanceTypes.instance_types[0].instance_type
+  system_disk_type  = "CLOUD_PREMIUM"
+  system_disk_size  = 50
+  hostname          = "user"
+  project_id        = 0
+  vpc_id            = vpc.id
+  subnet_id         = subnet.id
+}
+resource "tencentcloud_vpc_netdetect" "example" {
+  net_detect_name        = "tf-example"
+  vpc_id                 = vpc.id
+  subnet_id              = subnet.id
+  next_hop_type          = "NORMAL_CVM"
+  next_hop_destination   = tencentcloud_instance_instance.example.private_ip
+  detect_destination_ips = ["192.16.10.10", "172.16.10.22"]
+}
+```
+</pulumi-choosable>
+</div>
+
+
+
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.ccn.Instance("example", {
+    name: "tf-example",
+    description: "desc.",
+    qos: "AU",
+    chargeType: "POSTPAID",
+    bandwidthLimitType: "OUTER_REGION_LIMIT",
+});
+const exampleNetDetect = new tencentcloud.vpc.NetDetect("example", {
+    netDetectName: "tf-example",
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    nextHopType: "CCN",
+    nextHopDestination: example.id,
+    detectDestinationIps: [
+        "172.10.0.1",
+        "172.10.0.2",
+    ],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.ccn.Instance("example",
+    name="tf-example",
+    description="desc.",
+    qos="AU",
+    charge_type="POSTPAID",
+    bandwidth_limit_type="OUTER_REGION_LIMIT")
+example_net_detect = tencentcloud.vpc.NetDetect("example",
+    net_detect_name="tf-example",
+    vpc_id=vpc["id"],
+    subnet_id=subnet["id"],
+    next_hop_type="CCN",
+    next_hop_destination=example.id,
+    detect_destination_ips=[
+        "172.10.0.1",
+        "172.10.0.2",
+    ])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ccn"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		example, err := ccn.NewInstance(ctx, "example", &ccn.InstanceArgs{
+			Name:               pulumi.String("tf-example"),
+			Description:        pulumi.String("desc."),
+			Qos:                pulumi.String("AU"),
+			ChargeType:         pulumi.String("POSTPAID"),
+			BandwidthLimitType: pulumi.String("OUTER_REGION_LIMIT"),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+			NetDetectName:      pulumi.String("tf-example"),
+			VpcId:              pulumi.Any(vpc.Id),
+			SubnetId:           pulumi.Any(subnet.Id),
+			NextHopType:        pulumi.String("CCN"),
+			NextHopDestination: example.ID().ToIDOutput().ToStringOutput(),
+			DetectDestinationIps: pulumi.StringArray{
+				pulumi.String("172.10.0.1"),
+				pulumi.String("172.10.0.2"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Ccn.Instance("example", new()
+    {
+        Name = "tf-example",
+        Description = "desc.",
+        Qos = "AU",
+        ChargeType = "POSTPAID",
+        BandwidthLimitType = "OUTER_REGION_LIMIT",
+    });
+
+    var exampleNetDetect = new Tencentcloud.Vpc.NetDetect("example", new()
+    {
+        NetDetectName = "tf-example",
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        NextHopType = "CCN",
+        NextHopDestination = example.Id,
+        DetectDestinationIps = new[]
+        {
+            "172.10.0.1",
+            "172.10.0.2",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Ccn.Instance;
+import com.pulumi.tencentcloud.Ccn.InstanceArgs;
+import com.pulumi.tencentcloud.Vpc.NetDetect;
+import com.pulumi.tencentcloud.Vpc.NetDetectArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new Instance("example", InstanceArgs.builder()
+            .name("tf-example")
+            .description("desc.")
+            .qos("AU")
+            .chargeType("POSTPAID")
+            .bandwidthLimitType("OUTER_REGION_LIMIT")
+            .build());
+
+        var exampleNetDetect = new NetDetect("exampleNetDetect", NetDetectArgs.builder()
+            .netDetectName("tf-example")
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .nextHopType("CCN")
+            .nextHopDestination(example.id())
+            .detectDestinationIps(            
+                "172.10.0.1",
+                "172.10.0.2")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Ccn:Instance
+    properties:
+      name: tf-example
+      description: desc.
+      qos: AU
+      chargeType: POSTPAID
+      bandwidthLimitType: OUTER_REGION_LIMIT
+  exampleNetDetect:
+    type: tencentcloud:Vpc:NetDetect
+    name: example
+    properties:
+      netDetectName: tf-example
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      nextHopType: CCN
+      nextHopDestination: ${example.id}
+      detectDestinationIps:
+        - 172.10.0.1
+        - 172.10.0.2
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_ccn_instance" "example" {
+  name                 = "tf-example"
+  description          = "desc."
+  qos                  = "AU"
+  charge_type          = "POSTPAID"
+  bandwidth_limit_type = "OUTER_REGION_LIMIT"
+}
+resource "tencentcloud_vpc_netdetect" "example" {
+  net_detect_name        = "tf-example"
+  vpc_id                 = vpc.id
+  subnet_id              = subnet.id
+  next_hop_type          = "CCN"
+  next_hop_destination   = tencentcloud_ccn_instance.example.id
+  detect_destination_ips = ["172.10.0.1", "172.10.0.2"]
+}
+```
+</pulumi-choosable>
+</div>
+
+
+
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.vpc.NetDetect("example", {
+    netDetectName: "tf-example",
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    nextHopType: "NONEXTHOP",
+    detectDestinationIps: [
+        "10.0.0.1",
+        "10.0.0.2",
+    ],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.vpc.NetDetect("example",
+    net_detect_name="tf-example",
+    vpc_id=vpc["id"],
+    subnet_id=subnet["id"],
+    next_hop_type="NONEXTHOP",
+    detect_destination_ips=[
+        "10.0.0.1",
+        "10.0.0.2",
+    ])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := vpc.NewNetDetect(ctx, "example", &vpc.NetDetectArgs{
+			NetDetectName: pulumi.String("tf-example"),
+			VpcId:         pulumi.Any(vpc.Id),
+			SubnetId:      pulumi.Any(subnet.Id),
+			NextHopType:   pulumi.String("NONEXTHOP"),
+			DetectDestinationIps: pulumi.StringArray{
+				pulumi.String("10.0.0.1"),
+				pulumi.String("10.0.0.2"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Vpc.NetDetect("example", new()
+    {
+        NetDetectName = "tf-example",
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        NextHopType = "NONEXTHOP",
+        DetectDestinationIps = new[]
+        {
+            "10.0.0.1",
+            "10.0.0.2",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Vpc.NetDetect;
+import com.pulumi.tencentcloud.Vpc.NetDetectArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new NetDetect("example", NetDetectArgs.builder()
+            .netDetectName("tf-example")
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .nextHopType("NONEXTHOP")
+            .detectDestinationIps(            
+                "10.0.0.1",
+                "10.0.0.2")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Vpc:NetDetect
+    properties:
+      netDetectName: tf-example
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      nextHopType: NONEXTHOP
+      detectDestinationIps:
+        - 10.0.0.1
+        - 10.0.0.2
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_vpc_netdetect" "example" {
+  net_detect_name        = "tf-example"
+  vpc_id                 = vpc.id
+  subnet_id              = subnet.id
+  next_hop_type          = "NONEXTHOP"
+  detect_destination_ips = ["10.0.0.1", "10.0.0.2"]
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create: [CreateNetDetect](https://www.tencentcloud.com/document/api/215/34745)
+* Read: [DescribeNetDetects](https://www.tencentcloud.com/document/api/215/34742)
+* Update: [ModifyNetDetect](https://www.tencentcloud.com/document/api/215/34741)
+* Delete: [DeleteNetDetect](https://www.tencentcloud.com/document/api/215/34744)
 
 
 ## Create NetDetect Resource {#create}
@@ -1478,6 +3515,7 @@ vpc netDetect can be imported using the id, e.g.
 ```sh
 $ pulumi import tencentcloud:Vpc/netDetect:NetDetect net_detect net_detect_id
 ```
+
 
 
 To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).

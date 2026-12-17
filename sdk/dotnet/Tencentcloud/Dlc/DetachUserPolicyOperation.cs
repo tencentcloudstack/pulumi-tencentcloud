@@ -10,6 +10,46 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Dlc
 {
+    /// <summary>
+    /// Provides a resource to create a DLC detach user policy operation
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Dlc.DetachUserPolicyOperation("example", new()
+    ///     {
+    ///         UserId = "100032676511",
+    ///         PolicySets = new[]
+    ///         {
+    ///             new Tencentcloud.Dlc.Inputs.DetachUserPolicyOperationPolicySetArgs
+    ///             {
+    ///                 Database = "tf_example_db",
+    ///                 Catalog = "DataLakeCatalog",
+    ///                 Table = "tf_example_table",
+    ///                 Operation = "ASSAYER",
+    ///                 PolicyType = "DATABASE",
+    ///                 Source = "USER",
+    ///                 Mode = "COMMON",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [DetachUserPolicy](https://www.tencentcloud.com/document/api/1155/62665)
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Dlc/detachUserPolicyOperation:DetachUserPolicyOperation")]
     public partial class DetachUserPolicyOperation : global::Pulumi.CustomResource
     {

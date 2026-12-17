@@ -24,40 +24,121 @@ Use this data source to query detailed information of DC instances.
 <div>
 <pulumi-choosable type="language" values="javascript,typescript">
 
-```
-Example coming soon!
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const nameSelect = tencentcloud.dc.getInstances({
+    name: "t",
+});
+const id = tencentcloud.dc.getInstances({
+    dcId: "dc-kax48sg7",
+});
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="python">
 
-```
-Example coming soon!
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+name_select = tencentcloud.dc.get_instances(name="t")
+id = tencentcloud.dc.get_instances(dc_id="dc-kax48sg7")
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="go">
 
-```
-Example coming soon!
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := dc.GetInstances(ctx, &dc.GetInstancesArgs{
+			Name: pulumi.StringRef("t"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = dc.GetInstances(ctx, &dc.GetInstancesArgs{
+			DcId: pulumi.StringRef("dc-kax48sg7"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="csharp">
 
-```
-Example coming soon!
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var nameSelect = Tencentcloud.Dc.GetInstances.Invoke(new()
+    {
+        Name = "t",
+    });
+
+    var id = Tencentcloud.Dc.GetInstances.Invoke(new()
+    {
+        DcId = "dc-kax48sg7",
+    });
+
+});
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="java">
 
-```
-Example coming soon!
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Dc.DcFunctions;
+import com.pulumi.tencentcloud.Dc.inputs.GetInstancesArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var nameSelect = DcFunctions.getInstances(GetInstancesArgs.builder()
+            .name("t")
+            .build());
+
+        final var id = DcFunctions.getInstances(GetInstancesArgs.builder()
+            .dcId("dc-kax48sg7")
+            .build());
+
+    }
+}
 ```
 </pulumi-choosable>
 </div>
@@ -75,7 +156,7 @@ variables:
     fn::invoke:
       function: tencentcloud:Dc:getInstances
       arguments:
-        dcxId: dc-kax48sg7
+        dcId: dc-kax48sg7
 ```
 </pulumi-choosable>
 </div>
@@ -95,7 +176,7 @@ data "tencentcloud_dc_getinstances" "nameSelect" {
   name = "t"
 }
 data "tencentcloud_dc_getinstances" "id" {
-  dcx_id = "dc-kax48sg7"
+  dc_id = "dc-kax48sg7"
 }
 ```
 </pulumi-choosable>

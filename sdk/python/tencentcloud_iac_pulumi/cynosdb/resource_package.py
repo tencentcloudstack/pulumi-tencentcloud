@@ -299,7 +299,42 @@ class ResourcePackage(pulumi.CustomResource):
                  package_version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a ResourcePackage resource with the given unique name, props, and options.
+        Provides a resource to create a cynosdb resource_package
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        resource_package = tencentcloud.cynosdb.ResourcePackage("resource_package",
+            instance_type="cdb",
+            package_region="china",
+            package_type="CCU",
+            package_version="base",
+            package_spec=float(1),
+            expire_day=180,
+            package_count=1,
+            package_name="PackageName")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateResourcePackage](https://www.tencentcloud.com/document/api/1098/55899)
+        * Read: [DescribeResourcePackageDetail](https://www.tencentcloud.com/document/api/1098/55898)
+        * Update: [ModifyResourcePackageName](https://www.tencentcloud.com/document/api/1098/55894)
+        * Delete: [RefundResourcePackage](https://www.tencentcloud.com/document/api/1098/55893)
+
+        ## Import
+
+        cynosdb resource_package can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Cynosdb/resourcePackage:ResourcePackage resource_package resource_package_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -319,7 +354,42 @@ class ResourcePackage(pulumi.CustomResource):
                  args: ResourcePackageArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ResourcePackage resource with the given unique name, props, and options.
+        Provides a resource to create a cynosdb resource_package
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        resource_package = tencentcloud.cynosdb.ResourcePackage("resource_package",
+            instance_type="cdb",
+            package_region="china",
+            package_type="CCU",
+            package_version="base",
+            package_spec=float(1),
+            expire_day=180,
+            package_count=1,
+            package_name="PackageName")
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateResourcePackage](https://www.tencentcloud.com/document/api/1098/55899)
+        * Read: [DescribeResourcePackageDetail](https://www.tencentcloud.com/document/api/1098/55898)
+        * Update: [ModifyResourcePackageName](https://www.tencentcloud.com/document/api/1098/55894)
+        * Delete: [RefundResourcePackage](https://www.tencentcloud.com/document/api/1098/55893)
+
+        ## Import
+
+        cynosdb resource_package can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Cynosdb/resourcePackage:ResourcePackage resource_package resource_package_id
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ResourcePackageArgs args: The arguments to use to populate this resource's properties.

@@ -12,6 +12,119 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a vpc network acl quintuple
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+//				Product: "vpc",
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+//				Name:      pulumi.String("vpc-example"),
+//				CidrBlock: pulumi.String("10.0.0.0/16"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+//				VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+//				Name:             pulumi.String("subnet-example"),
+//				CidrBlock:        pulumi.String("10.0.0.0/16"),
+//				AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			example, err := vpc.NewAcl(ctx, "example", &vpc.AclArgs{
+//				VpcId: vpc2.ID().ToIDOutput().ToStringOutput(),
+//				Name:  pulumi.String("tf-example"),
+//				Ingresses: pulumi.StringArray{
+//					pulumi.String("ACCEPT#192.168.1.0/24#800#TCP"),
+//					pulumi.String("ACCEPT#192.168.1.0/24#800-900#TCP"),
+//				},
+//				Egresses: pulumi.StringArray{
+//					pulumi.String("ACCEPT#192.168.1.0/24#800#TCP"),
+//					pulumi.String("ACCEPT#192.168.1.0/24#800-900#TCP"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = vpc.NewNetworkAclQuintuple(ctx, "network_acl_quintuple", &vpc.NetworkAclQuintupleArgs{
+//				NetworkAclId: example.ID().ToIDOutput().ToStringOutput(),
+//				NetworkAclQuintupleSet: &vpc.NetworkAclQuintupleNetworkAclQuintupleSetArgs{
+//					Ingresses: vpc.NetworkAclQuintupleNetworkAclQuintupleSetIngressArray{
+//						&vpc.NetworkAclQuintupleNetworkAclQuintupleSetIngressArgs{
+//							Protocol:                   pulumi.String("TCP"),
+//							Description:                pulumi.String("ingress desc."),
+//							SourcePort:                 pulumi.String("80"),
+//							SourceCidr:                 pulumi.String("192.168.0.0/24"),
+//							DestinationPort:            pulumi.String("8080"),
+//							DestinationCidr:            pulumi.String("192.168.0.0/24"),
+//							Action:                     pulumi.String("DROP"),
+//							NetworkAclQuintupleEntryId: pulumi.String("acli45-q1phngkz"),
+//							Priority:                   pulumi.Int(1),
+//							NetworkAclDirection:        pulumi.String("INGRESS"),
+//						},
+//					},
+//					Egresses: vpc.NetworkAclQuintupleNetworkAclQuintupleSetEgressArray{
+//						&vpc.NetworkAclQuintupleNetworkAclQuintupleSetEgressArgs{
+//							Protocol:                   pulumi.String("TCP"),
+//							Description:                pulumi.String("egress desc."),
+//							SourcePort:                 pulumi.String("80"),
+//							SourceCidr:                 pulumi.String("192.168.0.0/24"),
+//							DestinationPort:            pulumi.String("8080"),
+//							DestinationCidr:            pulumi.String("192.168.0.0/24"),
+//							Action:                     pulumi.String("DROP"),
+//							NetworkAclQuintupleEntryId: pulumi.String("acli45-q1phngkz"),
+//							Priority:                   pulumi.Int(1),
+//							NetworkAclDirection:        pulumi.String("EGRESS"),
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create: [CreateNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49661)
+// * Read: [DescribeNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49659)
+// * Update: [ModifyNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49658)
+// * Delete: [DeleteNetworkAclQuintupleEntries](https://www.tencentcloud.com/document/api/215/49660)
+//
+// ## Import
+//
+// vpc networkAclQuintuple can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import tencentcloud:Vpc/networkAclQuintuple:NetworkAclQuintuple network_acl_quintuple network_acl_quintuple_id
+// ```
 type NetworkAclQuintuple struct {
 	pulumi.CustomResourceState
 

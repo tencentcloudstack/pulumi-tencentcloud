@@ -105,6 +105,14 @@ def get_instances(dc_id: Optional[_builtins.str] = None,
 
     ## Example Usage
 
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    name_select = tencentcloud.dc.get_instances(name="t")
+    id = tencentcloud.dc.get_instances(dc_id="dc-kax48sg7")
+    ```
+
     ## API Reference
 
     This data source queries the following TencentCloud APIs:
@@ -137,6 +145,14 @@ def get_instances_output(dc_id: pulumi.Input[Optional[Optional[_builtins.str]]] 
     Use this data source to query detailed information of DC instances.
 
     ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_tencentcloud as tencentcloud
+
+    name_select = tencentcloud.dc.get_instances(name="t")
+    id = tencentcloud.dc.get_instances(dc_id="dc-kax48sg7")
+    ```
 
     ## API Reference
 

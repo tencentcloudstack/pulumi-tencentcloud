@@ -64,6 +64,7 @@ class ShardingInstanceArgs:
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] instance_name: Name of the Mongodb instance.
         :param pulumi.Input[_builtins.str] machine_type: Type of Mongodb instance, and available values include `HIO`(or `GIO` which will be deprecated, represents high IO) and `HIO10G`(or `TGIO` which will be deprecated, represents 10-gigabit high IO).
         :param pulumi.Input[_builtins.int] memory: Memory size. The minimum value is 2, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.
@@ -177,6 +178,7 @@ class ShardingInstanceArgs:
         - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         """
         return pulumi.get(self, "engine_version")
 
@@ -589,6 +591,7 @@ class _ShardingInstanceState:
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] hidden_zone: The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
         :param pulumi.Input[_builtins.int] in_maintenance: Switch time for instance configuration changes.
                - 0: When the adjustment is completed, perform the configuration task immediately. Default is 0.
@@ -810,6 +813,7 @@ class _ShardingInstanceState:
         - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1310,6 +1314,7 @@ class ShardingInstance(pulumi.CustomResource):
           - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
           - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
           - [DescribeDBInstances](https://www.tencentcloud.com/document/api/240/34702)
+          - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
           - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
           - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
           - [ModifyInstanceAz](https://www.tencentcloud.com/document/api/240/79881)
@@ -1355,6 +1360,7 @@ class ShardingInstance(pulumi.CustomResource):
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] hidden_zone: The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
         :param pulumi.Input[_builtins.int] in_maintenance: Switch time for instance configuration changes.
                - 0: When the adjustment is completed, perform the configuration task immediately. Default is 0.
@@ -1550,6 +1556,7 @@ class ShardingInstance(pulumi.CustomResource):
           - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
           - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
           - [DescribeDBInstances](https://www.tencentcloud.com/document/api/240/34702)
+          - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
           - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
           - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
           - [ModifyInstanceAz](https://www.tencentcloud.com/document/api/240/79881)
@@ -1751,6 +1758,7 @@ class ShardingInstance(pulumi.CustomResource):
                - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
                - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
                - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+               - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         :param pulumi.Input[_builtins.str] hidden_zone: The availability zone to which the Hidden node belongs. This parameter is required in cross-AZ instance deployment.
         :param pulumi.Input[_builtins.int] in_maintenance: Switch time for instance configuration changes.
                - 0: When the adjustment is completed, perform the configuration task immediately. Default is 0.
@@ -1907,6 +1915,7 @@ class ShardingInstance(pulumi.CustomResource):
         - MONGO_60_WT: version of the MongoDB 6.0 WiredTiger storage engine.
         - MONGO_70_WT: version of the MongoDB 7.0 WiredTiger storage engine.
         - MONGO_80_WT: version of the MongoDB 8.0 WiredTiger storage engine.
+        - MONGO_83_WT: version of the MongoDB 8.3 WiredTiger storage engine.
         """
         return pulumi.get(self, "engine_version")
 

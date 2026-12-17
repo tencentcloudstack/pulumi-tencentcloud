@@ -12,6 +12,47 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
+// Provides a resource to create a sqlserver instanceSsl
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := sqlserver.NewInstanceSsl(ctx, "example", &sqlserver.InstanceSslArgs{
+//				InstanceId: pulumi.String("mssql-qelbzgwf"),
+//				Type:       pulumi.String("enable"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ## API Reference
+//
+// This resource interacts with the following TencentCloud APIs:
+//
+// * Create:
+//   - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+//   - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
+//
+// * Read: [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+// * Update:
+//   - [DescribeDBInstancesAttribute](https://www.tencentcloud.com/document/api/238/54811)
+//   - [ModifyDBInstanceSSL](https://www.tencentcloud.com/document/api/238/72764)
 type InstanceSsl struct {
 	pulumi.CustomResourceState
 

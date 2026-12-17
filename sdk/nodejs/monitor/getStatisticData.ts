@@ -6,6 +6,33 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Use this data source to query detailed information of monitor statisticData
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const statisticData = tencentcloud.monitor.getStatisticData({
+ *     module: "monitor",
+ *     namespace: "QCE/TKE2",
+ *     metricNames: ["cpu_usage"],
+ *     conditions: [{
+ *         key: "tke_cluster_instance_id",
+ *         operator: "=",
+ *         values: ["cls-mw2w40s7"],
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeStatisticData](https://www.tencentcloud.com/document/api/248/39481)
+ */
 export function getStatisticData(args: GetStatisticDataArgs, opts?: pulumi.InvokeOptions): Promise<GetStatisticDataResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("tencentcloud:Monitor/getStatisticData:getStatisticData", {
@@ -22,11 +49,29 @@ export function getStatisticData(args: GetStatisticDataArgs, opts?: pulumi.Invok
  * A collection of arguments for invoking getStatisticData.
  */
 export interface GetStatisticDataArgs {
+    /**
+     * Dimension condition. The = and in operators are supported.
+     */
     conditions?: inputs.Monitor.GetStatisticDataCondition[];
+    /**
+     * GroupBy by the specified dimension.
+     */
     groupBys?: string[];
+    /**
+     * Metric name list.
+     */
     metricNames: string[];
+    /**
+     * Module, whose value is fixed at monitor.
+     */
     module: string;
+    /**
+     * Namespace. Valid values: QCE, TKE2.
+     */
     namespace: string;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: string;
 }
 
@@ -35,7 +80,13 @@ export interface GetStatisticDataArgs {
  */
 export interface GetStatisticDataResult {
     readonly conditions?: outputs.Monitor.GetStatisticDataCondition[];
+    /**
+     * Monitoring data.
+     */
     readonly datas: outputs.Monitor.GetStatisticDataData[];
+    /**
+     * End time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
+     */
     readonly endTime: string;
     readonly groupBys?: string[];
     /**
@@ -45,10 +96,43 @@ export interface GetStatisticDataResult {
     readonly metricNames: string[];
     readonly module: string;
     readonly namespace: string;
+    /**
+     * Statistical period in seconds. Default value: 300. Optional values: 60, 300, 3,600, and 86,400.Due to the storage period limit, the statistical period is subject to the time range of statistics:60s: The time range is less than 12 hours, and the timespan between StartTime and the current time cannot exceed 15 days.300s: The time range is less than three days, and the timespan between StartTime and the current time cannot exceed 31 days.3,600s: The time range is less than 30 days, and the timespan between StartTime and the current time cannot exceed 93 days.86,400s: The time range is less than 186 days, and the timespan between StartTime and the current time cannot exceed 186 days.
+     */
     readonly period: number;
     readonly resultOutputFile?: string;
+    /**
+     * Start time, which is the current time by default, such as 2020-12-08T19:51:23+08:00.
+     */
     readonly startTime: string;
 }
+/**
+ * Use this data source to query detailed information of monitor statisticData
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const statisticData = tencentcloud.monitor.getStatisticData({
+ *     module: "monitor",
+ *     namespace: "QCE/TKE2",
+ *     metricNames: ["cpu_usage"],
+ *     conditions: [{
+ *         key: "tke_cluster_instance_id",
+ *         operator: "=",
+ *         values: ["cls-mw2w40s7"],
+ *     }],
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This data source queries the following TencentCloud APIs:
+ *
+ * * Read: [DescribeStatisticData](https://www.tencentcloud.com/document/api/248/39481)
+ */
 export function getStatisticDataOutput(args: GetStatisticDataOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetStatisticDataResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("tencentcloud:Monitor/getStatisticData:getStatisticData", {
@@ -65,10 +149,28 @@ export function getStatisticDataOutput(args: GetStatisticDataOutputArgs, opts?: 
  * A collection of arguments for invoking getStatisticData.
  */
 export interface GetStatisticDataOutputArgs {
+    /**
+     * Dimension condition. The = and in operators are supported.
+     */
     conditions?: pulumi.Input<pulumi.Input<inputs.Monitor.GetStatisticDataConditionArgs>[] | undefined>;
+    /**
+     * GroupBy by the specified dimension.
+     */
     groupBys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Metric name list.
+     */
     metricNames: pulumi.Input<pulumi.Input<string>[]>;
+    /**
+     * Module, whose value is fixed at monitor.
+     */
     module: pulumi.Input<string>;
+    /**
+     * Namespace. Valid values: QCE, TKE2.
+     */
     namespace: pulumi.Input<string>;
+    /**
+     * Used to save results.
+     */
     resultOutputFile?: pulumi.Input<string | undefined>;
 }

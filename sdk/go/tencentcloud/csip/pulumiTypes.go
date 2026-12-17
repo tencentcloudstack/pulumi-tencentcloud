@@ -800,6 +800,779 @@ func (o RiskCenterTaskAdvanceCfgWeakPwdRiskArrayOutput) Index(i pulumi.IntInput)
 	}).(RiskCenterTaskAdvanceCfgWeakPwdRiskOutput)
 }
 
+type GetCheckViewRisksAssetTypeList struct {
+	// CVM instance type.
+	Text string `pulumi:"text"`
+	// CVM instance name.
+	Value string `pulumi:"value"`
+}
+
+// GetCheckViewRisksAssetTypeListInput is an input type that accepts GetCheckViewRisksAssetTypeListArgs and GetCheckViewRisksAssetTypeListOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksAssetTypeListInput` via:
+//
+//	GetCheckViewRisksAssetTypeListArgs{...}
+type GetCheckViewRisksAssetTypeListInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksAssetTypeListOutput() GetCheckViewRisksAssetTypeListOutput
+	ToGetCheckViewRisksAssetTypeListOutputWithContext(context.Context) GetCheckViewRisksAssetTypeListOutput
+}
+
+type GetCheckViewRisksAssetTypeListArgs struct {
+	// CVM instance type.
+	Text pulumi.StringInput `pulumi:"text"`
+	// CVM instance name.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetCheckViewRisksAssetTypeListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksAssetTypeList)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksAssetTypeListArgs) ToGetCheckViewRisksAssetTypeListOutput() GetCheckViewRisksAssetTypeListOutput {
+	return i.ToGetCheckViewRisksAssetTypeListOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksAssetTypeListArgs) ToGetCheckViewRisksAssetTypeListOutputWithContext(ctx context.Context) GetCheckViewRisksAssetTypeListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksAssetTypeListOutput)
+}
+
+// GetCheckViewRisksAssetTypeListArrayInput is an input type that accepts GetCheckViewRisksAssetTypeListArray and GetCheckViewRisksAssetTypeListArrayOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksAssetTypeListArrayInput` via:
+//
+//	GetCheckViewRisksAssetTypeListArray{ GetCheckViewRisksAssetTypeListArgs{...} }
+type GetCheckViewRisksAssetTypeListArrayInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksAssetTypeListArrayOutput() GetCheckViewRisksAssetTypeListArrayOutput
+	ToGetCheckViewRisksAssetTypeListArrayOutputWithContext(context.Context) GetCheckViewRisksAssetTypeListArrayOutput
+}
+
+type GetCheckViewRisksAssetTypeListArray []GetCheckViewRisksAssetTypeListInput
+
+func (GetCheckViewRisksAssetTypeListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksAssetTypeList)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksAssetTypeListArray) ToGetCheckViewRisksAssetTypeListArrayOutput() GetCheckViewRisksAssetTypeListArrayOutput {
+	return i.ToGetCheckViewRisksAssetTypeListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksAssetTypeListArray) ToGetCheckViewRisksAssetTypeListArrayOutputWithContext(ctx context.Context) GetCheckViewRisksAssetTypeListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksAssetTypeListArrayOutput)
+}
+
+type GetCheckViewRisksAssetTypeListOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksAssetTypeListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksAssetTypeList)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksAssetTypeListOutput) ToGetCheckViewRisksAssetTypeListOutput() GetCheckViewRisksAssetTypeListOutput {
+	return o
+}
+
+func (o GetCheckViewRisksAssetTypeListOutput) ToGetCheckViewRisksAssetTypeListOutputWithContext(ctx context.Context) GetCheckViewRisksAssetTypeListOutput {
+	return o
+}
+
+// CVM instance type.
+func (o GetCheckViewRisksAssetTypeListOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksAssetTypeList) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// CVM instance name.
+func (o GetCheckViewRisksAssetTypeListOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksAssetTypeList) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetCheckViewRisksAssetTypeListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksAssetTypeListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksAssetTypeList)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksAssetTypeListArrayOutput) ToGetCheckViewRisksAssetTypeListArrayOutput() GetCheckViewRisksAssetTypeListArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksAssetTypeListArrayOutput) ToGetCheckViewRisksAssetTypeListArrayOutputWithContext(ctx context.Context) GetCheckViewRisksAssetTypeListArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksAssetTypeListArrayOutput) Index(i pulumi.IntInput) GetCheckViewRisksAssetTypeListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCheckViewRisksAssetTypeList {
+		return vs[0].([]GetCheckViewRisksAssetTypeList)[vs[1].(int)]
+	}).(GetCheckViewRisksAssetTypeListOutput)
+}
+
+type GetCheckViewRisksCheckViewRiskList struct {
+	// Number of affected assets.
+	AssetCount int `pulumi:"assetCount"`
+	// Asset type.
+	AssetType string `pulumi:"assetType"`
+	// Asset type icon.
+	AssetTypeIconUrl string `pulumi:"assetTypeIconUrl"`
+	// Check type.
+	CheckType string `pulumi:"checkType"`
+	// Disposition classification.
+	Classify string `pulumi:"classify"`
+	// First discovery time.
+	CreateTime string `pulumi:"createTime"`
+	// Event type.
+	EventType string `pulumi:"eventType"`
+	// Cloud provider.
+	Provider string `pulumi:"provider"`
+	// Number of risks.
+	RiskCount int `pulumi:"riskCount"`
+	// 1 risk item exists.
+	RiskDesc string `pulumi:"riskDesc"`
+	// Check item rule ID.
+	RiskRuleId string `pulumi:"riskRuleId"`
+	// Risk status.
+	RiskStatus int `pulumi:"riskStatus"`
+	// Risk name.
+	RiskTitle string `pulumi:"riskTitle"`
+	// Risk level.
+	Severity string `pulumi:"severity"`
+	// CSPM standard terms.
+	StandardTerms []GetCheckViewRisksCheckViewRiskListStandardTerm `pulumi:"standardTerms"`
+	// Risk update time.
+	UpdateTime string `pulumi:"updateTime"`
+}
+
+// GetCheckViewRisksCheckViewRiskListInput is an input type that accepts GetCheckViewRisksCheckViewRiskListArgs and GetCheckViewRisksCheckViewRiskListOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksCheckViewRiskListInput` via:
+//
+//	GetCheckViewRisksCheckViewRiskListArgs{...}
+type GetCheckViewRisksCheckViewRiskListInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksCheckViewRiskListOutput() GetCheckViewRisksCheckViewRiskListOutput
+	ToGetCheckViewRisksCheckViewRiskListOutputWithContext(context.Context) GetCheckViewRisksCheckViewRiskListOutput
+}
+
+type GetCheckViewRisksCheckViewRiskListArgs struct {
+	// Number of affected assets.
+	AssetCount pulumi.IntInput `pulumi:"assetCount"`
+	// Asset type.
+	AssetType pulumi.StringInput `pulumi:"assetType"`
+	// Asset type icon.
+	AssetTypeIconUrl pulumi.StringInput `pulumi:"assetTypeIconUrl"`
+	// Check type.
+	CheckType pulumi.StringInput `pulumi:"checkType"`
+	// Disposition classification.
+	Classify pulumi.StringInput `pulumi:"classify"`
+	// First discovery time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// Event type.
+	EventType pulumi.StringInput `pulumi:"eventType"`
+	// Cloud provider.
+	Provider pulumi.StringInput `pulumi:"provider"`
+	// Number of risks.
+	RiskCount pulumi.IntInput `pulumi:"riskCount"`
+	// 1 risk item exists.
+	RiskDesc pulumi.StringInput `pulumi:"riskDesc"`
+	// Check item rule ID.
+	RiskRuleId pulumi.StringInput `pulumi:"riskRuleId"`
+	// Risk status.
+	RiskStatus pulumi.IntInput `pulumi:"riskStatus"`
+	// Risk name.
+	RiskTitle pulumi.StringInput `pulumi:"riskTitle"`
+	// Risk level.
+	Severity pulumi.StringInput `pulumi:"severity"`
+	// CSPM standard terms.
+	StandardTerms GetCheckViewRisksCheckViewRiskListStandardTermArrayInput `pulumi:"standardTerms"`
+	// Risk update time.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+}
+
+func (GetCheckViewRisksCheckViewRiskListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksCheckViewRiskList)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksCheckViewRiskListArgs) ToGetCheckViewRisksCheckViewRiskListOutput() GetCheckViewRisksCheckViewRiskListOutput {
+	return i.ToGetCheckViewRisksCheckViewRiskListOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksCheckViewRiskListArgs) ToGetCheckViewRisksCheckViewRiskListOutputWithContext(ctx context.Context) GetCheckViewRisksCheckViewRiskListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksCheckViewRiskListOutput)
+}
+
+// GetCheckViewRisksCheckViewRiskListArrayInput is an input type that accepts GetCheckViewRisksCheckViewRiskListArray and GetCheckViewRisksCheckViewRiskListArrayOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksCheckViewRiskListArrayInput` via:
+//
+//	GetCheckViewRisksCheckViewRiskListArray{ GetCheckViewRisksCheckViewRiskListArgs{...} }
+type GetCheckViewRisksCheckViewRiskListArrayInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksCheckViewRiskListArrayOutput() GetCheckViewRisksCheckViewRiskListArrayOutput
+	ToGetCheckViewRisksCheckViewRiskListArrayOutputWithContext(context.Context) GetCheckViewRisksCheckViewRiskListArrayOutput
+}
+
+type GetCheckViewRisksCheckViewRiskListArray []GetCheckViewRisksCheckViewRiskListInput
+
+func (GetCheckViewRisksCheckViewRiskListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksCheckViewRiskList)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksCheckViewRiskListArray) ToGetCheckViewRisksCheckViewRiskListArrayOutput() GetCheckViewRisksCheckViewRiskListArrayOutput {
+	return i.ToGetCheckViewRisksCheckViewRiskListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksCheckViewRiskListArray) ToGetCheckViewRisksCheckViewRiskListArrayOutputWithContext(ctx context.Context) GetCheckViewRisksCheckViewRiskListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksCheckViewRiskListArrayOutput)
+}
+
+type GetCheckViewRisksCheckViewRiskListOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksCheckViewRiskListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksCheckViewRiskList)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksCheckViewRiskListOutput) ToGetCheckViewRisksCheckViewRiskListOutput() GetCheckViewRisksCheckViewRiskListOutput {
+	return o
+}
+
+func (o GetCheckViewRisksCheckViewRiskListOutput) ToGetCheckViewRisksCheckViewRiskListOutputWithContext(ctx context.Context) GetCheckViewRisksCheckViewRiskListOutput {
+	return o
+}
+
+// Number of affected assets.
+func (o GetCheckViewRisksCheckViewRiskListOutput) AssetCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) int { return v.AssetCount }).(pulumi.IntOutput)
+}
+
+// Asset type.
+func (o GetCheckViewRisksCheckViewRiskListOutput) AssetType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.AssetType }).(pulumi.StringOutput)
+}
+
+// Asset type icon.
+func (o GetCheckViewRisksCheckViewRiskListOutput) AssetTypeIconUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.AssetTypeIconUrl }).(pulumi.StringOutput)
+}
+
+// Check type.
+func (o GetCheckViewRisksCheckViewRiskListOutput) CheckType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.CheckType }).(pulumi.StringOutput)
+}
+
+// Disposition classification.
+func (o GetCheckViewRisksCheckViewRiskListOutput) Classify() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.Classify }).(pulumi.StringOutput)
+}
+
+// First discovery time.
+func (o GetCheckViewRisksCheckViewRiskListOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Event type.
+func (o GetCheckViewRisksCheckViewRiskListOutput) EventType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.EventType }).(pulumi.StringOutput)
+}
+
+// Cloud provider.
+func (o GetCheckViewRisksCheckViewRiskListOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+// Number of risks.
+func (o GetCheckViewRisksCheckViewRiskListOutput) RiskCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) int { return v.RiskCount }).(pulumi.IntOutput)
+}
+
+// 1 risk item exists.
+func (o GetCheckViewRisksCheckViewRiskListOutput) RiskDesc() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.RiskDesc }).(pulumi.StringOutput)
+}
+
+// Check item rule ID.
+func (o GetCheckViewRisksCheckViewRiskListOutput) RiskRuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.RiskRuleId }).(pulumi.StringOutput)
+}
+
+// Risk status.
+func (o GetCheckViewRisksCheckViewRiskListOutput) RiskStatus() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) int { return v.RiskStatus }).(pulumi.IntOutput)
+}
+
+// Risk name.
+func (o GetCheckViewRisksCheckViewRiskListOutput) RiskTitle() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.RiskTitle }).(pulumi.StringOutput)
+}
+
+// Risk level.
+func (o GetCheckViewRisksCheckViewRiskListOutput) Severity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.Severity }).(pulumi.StringOutput)
+}
+
+// CSPM standard terms.
+func (o GetCheckViewRisksCheckViewRiskListOutput) StandardTerms() GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) []GetCheckViewRisksCheckViewRiskListStandardTerm {
+		return v.StandardTerms
+	}).(GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput)
+}
+
+// Risk update time.
+func (o GetCheckViewRisksCheckViewRiskListOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskList) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+type GetCheckViewRisksCheckViewRiskListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksCheckViewRiskListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksCheckViewRiskList)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksCheckViewRiskListArrayOutput) ToGetCheckViewRisksCheckViewRiskListArrayOutput() GetCheckViewRisksCheckViewRiskListArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksCheckViewRiskListArrayOutput) ToGetCheckViewRisksCheckViewRiskListArrayOutputWithContext(ctx context.Context) GetCheckViewRisksCheckViewRiskListArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksCheckViewRiskListArrayOutput) Index(i pulumi.IntInput) GetCheckViewRisksCheckViewRiskListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCheckViewRisksCheckViewRiskList {
+		return vs[0].([]GetCheckViewRisksCheckViewRiskList)[vs[1].(int)]
+	}).(GetCheckViewRisksCheckViewRiskListOutput)
+}
+
+type GetCheckViewRisksCheckViewRiskListStandardTerm struct {
+	// Tag.
+	Tag string `pulumi:"tag"`
+	// Terms.
+	Terms []string `pulumi:"terms"`
+}
+
+// GetCheckViewRisksCheckViewRiskListStandardTermInput is an input type that accepts GetCheckViewRisksCheckViewRiskListStandardTermArgs and GetCheckViewRisksCheckViewRiskListStandardTermOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksCheckViewRiskListStandardTermInput` via:
+//
+//	GetCheckViewRisksCheckViewRiskListStandardTermArgs{...}
+type GetCheckViewRisksCheckViewRiskListStandardTermInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksCheckViewRiskListStandardTermOutput() GetCheckViewRisksCheckViewRiskListStandardTermOutput
+	ToGetCheckViewRisksCheckViewRiskListStandardTermOutputWithContext(context.Context) GetCheckViewRisksCheckViewRiskListStandardTermOutput
+}
+
+type GetCheckViewRisksCheckViewRiskListStandardTermArgs struct {
+	// Tag.
+	Tag pulumi.StringInput `pulumi:"tag"`
+	// Terms.
+	Terms pulumi.StringArrayInput `pulumi:"terms"`
+}
+
+func (GetCheckViewRisksCheckViewRiskListStandardTermArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksCheckViewRiskListStandardTerm)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksCheckViewRiskListStandardTermArgs) ToGetCheckViewRisksCheckViewRiskListStandardTermOutput() GetCheckViewRisksCheckViewRiskListStandardTermOutput {
+	return i.ToGetCheckViewRisksCheckViewRiskListStandardTermOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksCheckViewRiskListStandardTermArgs) ToGetCheckViewRisksCheckViewRiskListStandardTermOutputWithContext(ctx context.Context) GetCheckViewRisksCheckViewRiskListStandardTermOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksCheckViewRiskListStandardTermOutput)
+}
+
+// GetCheckViewRisksCheckViewRiskListStandardTermArrayInput is an input type that accepts GetCheckViewRisksCheckViewRiskListStandardTermArray and GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksCheckViewRiskListStandardTermArrayInput` via:
+//
+//	GetCheckViewRisksCheckViewRiskListStandardTermArray{ GetCheckViewRisksCheckViewRiskListStandardTermArgs{...} }
+type GetCheckViewRisksCheckViewRiskListStandardTermArrayInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksCheckViewRiskListStandardTermArrayOutput() GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput
+	ToGetCheckViewRisksCheckViewRiskListStandardTermArrayOutputWithContext(context.Context) GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput
+}
+
+type GetCheckViewRisksCheckViewRiskListStandardTermArray []GetCheckViewRisksCheckViewRiskListStandardTermInput
+
+func (GetCheckViewRisksCheckViewRiskListStandardTermArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksCheckViewRiskListStandardTerm)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksCheckViewRiskListStandardTermArray) ToGetCheckViewRisksCheckViewRiskListStandardTermArrayOutput() GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput {
+	return i.ToGetCheckViewRisksCheckViewRiskListStandardTermArrayOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksCheckViewRiskListStandardTermArray) ToGetCheckViewRisksCheckViewRiskListStandardTermArrayOutputWithContext(ctx context.Context) GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput)
+}
+
+type GetCheckViewRisksCheckViewRiskListStandardTermOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksCheckViewRiskListStandardTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksCheckViewRiskListStandardTerm)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksCheckViewRiskListStandardTermOutput) ToGetCheckViewRisksCheckViewRiskListStandardTermOutput() GetCheckViewRisksCheckViewRiskListStandardTermOutput {
+	return o
+}
+
+func (o GetCheckViewRisksCheckViewRiskListStandardTermOutput) ToGetCheckViewRisksCheckViewRiskListStandardTermOutputWithContext(ctx context.Context) GetCheckViewRisksCheckViewRiskListStandardTermOutput {
+	return o
+}
+
+// Tag.
+func (o GetCheckViewRisksCheckViewRiskListStandardTermOutput) Tag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskListStandardTerm) string { return v.Tag }).(pulumi.StringOutput)
+}
+
+// Terms.
+func (o GetCheckViewRisksCheckViewRiskListStandardTermOutput) Terms() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetCheckViewRisksCheckViewRiskListStandardTerm) []string { return v.Terms }).(pulumi.StringArrayOutput)
+}
+
+type GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksCheckViewRiskListStandardTerm)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput) ToGetCheckViewRisksCheckViewRiskListStandardTermArrayOutput() GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput) ToGetCheckViewRisksCheckViewRiskListStandardTermArrayOutputWithContext(ctx context.Context) GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput) Index(i pulumi.IntInput) GetCheckViewRisksCheckViewRiskListStandardTermOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCheckViewRisksCheckViewRiskListStandardTerm {
+		return vs[0].([]GetCheckViewRisksCheckViewRiskListStandardTerm)[vs[1].(int)]
+	}).(GetCheckViewRisksCheckViewRiskListStandardTermOutput)
+}
+
+type GetCheckViewRisksFilter struct {
+	// Whether to match exactly: 1 means exact match; fuzzy match by default.
+	ExactMatch *string `pulumi:"exactMatch"`
+	// Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+	Name string `pulumi:"name"`
+	// List of filter values.
+	Values []string `pulumi:"values"`
+}
+
+// GetCheckViewRisksFilterInput is an input type that accepts GetCheckViewRisksFilterArgs and GetCheckViewRisksFilterOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksFilterInput` via:
+//
+//	GetCheckViewRisksFilterArgs{...}
+type GetCheckViewRisksFilterInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksFilterOutput() GetCheckViewRisksFilterOutput
+	ToGetCheckViewRisksFilterOutputWithContext(context.Context) GetCheckViewRisksFilterOutput
+}
+
+type GetCheckViewRisksFilterArgs struct {
+	// Whether to match exactly: 1 means exact match; fuzzy match by default.
+	ExactMatch pulumi.StringPtrInput `pulumi:"exactMatch"`
+	// Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+	Name pulumi.StringInput `pulumi:"name"`
+	// List of filter values.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetCheckViewRisksFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksFilter)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksFilterArgs) ToGetCheckViewRisksFilterOutput() GetCheckViewRisksFilterOutput {
+	return i.ToGetCheckViewRisksFilterOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksFilterArgs) ToGetCheckViewRisksFilterOutputWithContext(ctx context.Context) GetCheckViewRisksFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksFilterOutput)
+}
+
+// GetCheckViewRisksFilterArrayInput is an input type that accepts GetCheckViewRisksFilterArray and GetCheckViewRisksFilterArrayOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksFilterArrayInput` via:
+//
+//	GetCheckViewRisksFilterArray{ GetCheckViewRisksFilterArgs{...} }
+type GetCheckViewRisksFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksFilterArrayOutput() GetCheckViewRisksFilterArrayOutput
+	ToGetCheckViewRisksFilterArrayOutputWithContext(context.Context) GetCheckViewRisksFilterArrayOutput
+}
+
+type GetCheckViewRisksFilterArray []GetCheckViewRisksFilterInput
+
+func (GetCheckViewRisksFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksFilter)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksFilterArray) ToGetCheckViewRisksFilterArrayOutput() GetCheckViewRisksFilterArrayOutput {
+	return i.ToGetCheckViewRisksFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksFilterArray) ToGetCheckViewRisksFilterArrayOutputWithContext(ctx context.Context) GetCheckViewRisksFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksFilterArrayOutput)
+}
+
+type GetCheckViewRisksFilterOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksFilter)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksFilterOutput) ToGetCheckViewRisksFilterOutput() GetCheckViewRisksFilterOutput {
+	return o
+}
+
+func (o GetCheckViewRisksFilterOutput) ToGetCheckViewRisksFilterOutputWithContext(ctx context.Context) GetCheckViewRisksFilterOutput {
+	return o
+}
+
+// Whether to match exactly: 1 means exact match; fuzzy match by default.
+func (o GetCheckViewRisksFilterOutput) ExactMatch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetCheckViewRisksFilter) *string { return v.ExactMatch }).(pulumi.StringPtrOutput)
+}
+
+// Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+func (o GetCheckViewRisksFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// List of filter values.
+func (o GetCheckViewRisksFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetCheckViewRisksFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetCheckViewRisksFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksFilter)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksFilterArrayOutput) ToGetCheckViewRisksFilterArrayOutput() GetCheckViewRisksFilterArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksFilterArrayOutput) ToGetCheckViewRisksFilterArrayOutputWithContext(ctx context.Context) GetCheckViewRisksFilterArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksFilterArrayOutput) Index(i pulumi.IntInput) GetCheckViewRisksFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCheckViewRisksFilter {
+		return vs[0].([]GetCheckViewRisksFilter)[vs[1].(int)]
+	}).(GetCheckViewRisksFilterOutput)
+}
+
+type GetCheckViewRisksProviderList struct {
+	// CVM instance type.
+	Text string `pulumi:"text"`
+	// CVM instance name.
+	Value string `pulumi:"value"`
+}
+
+// GetCheckViewRisksProviderListInput is an input type that accepts GetCheckViewRisksProviderListArgs and GetCheckViewRisksProviderListOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksProviderListInput` via:
+//
+//	GetCheckViewRisksProviderListArgs{...}
+type GetCheckViewRisksProviderListInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksProviderListOutput() GetCheckViewRisksProviderListOutput
+	ToGetCheckViewRisksProviderListOutputWithContext(context.Context) GetCheckViewRisksProviderListOutput
+}
+
+type GetCheckViewRisksProviderListArgs struct {
+	// CVM instance type.
+	Text pulumi.StringInput `pulumi:"text"`
+	// CVM instance name.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetCheckViewRisksProviderListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksProviderList)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksProviderListArgs) ToGetCheckViewRisksProviderListOutput() GetCheckViewRisksProviderListOutput {
+	return i.ToGetCheckViewRisksProviderListOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksProviderListArgs) ToGetCheckViewRisksProviderListOutputWithContext(ctx context.Context) GetCheckViewRisksProviderListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksProviderListOutput)
+}
+
+// GetCheckViewRisksProviderListArrayInput is an input type that accepts GetCheckViewRisksProviderListArray and GetCheckViewRisksProviderListArrayOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksProviderListArrayInput` via:
+//
+//	GetCheckViewRisksProviderListArray{ GetCheckViewRisksProviderListArgs{...} }
+type GetCheckViewRisksProviderListArrayInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksProviderListArrayOutput() GetCheckViewRisksProviderListArrayOutput
+	ToGetCheckViewRisksProviderListArrayOutputWithContext(context.Context) GetCheckViewRisksProviderListArrayOutput
+}
+
+type GetCheckViewRisksProviderListArray []GetCheckViewRisksProviderListInput
+
+func (GetCheckViewRisksProviderListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksProviderList)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksProviderListArray) ToGetCheckViewRisksProviderListArrayOutput() GetCheckViewRisksProviderListArrayOutput {
+	return i.ToGetCheckViewRisksProviderListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksProviderListArray) ToGetCheckViewRisksProviderListArrayOutputWithContext(ctx context.Context) GetCheckViewRisksProviderListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksProviderListArrayOutput)
+}
+
+type GetCheckViewRisksProviderListOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksProviderListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksProviderList)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksProviderListOutput) ToGetCheckViewRisksProviderListOutput() GetCheckViewRisksProviderListOutput {
+	return o
+}
+
+func (o GetCheckViewRisksProviderListOutput) ToGetCheckViewRisksProviderListOutputWithContext(ctx context.Context) GetCheckViewRisksProviderListOutput {
+	return o
+}
+
+// CVM instance type.
+func (o GetCheckViewRisksProviderListOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksProviderList) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// CVM instance name.
+func (o GetCheckViewRisksProviderListOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksProviderList) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetCheckViewRisksProviderListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksProviderListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksProviderList)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksProviderListArrayOutput) ToGetCheckViewRisksProviderListArrayOutput() GetCheckViewRisksProviderListArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksProviderListArrayOutput) ToGetCheckViewRisksProviderListArrayOutputWithContext(ctx context.Context) GetCheckViewRisksProviderListArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksProviderListArrayOutput) Index(i pulumi.IntInput) GetCheckViewRisksProviderListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCheckViewRisksProviderList {
+		return vs[0].([]GetCheckViewRisksProviderList)[vs[1].(int)]
+	}).(GetCheckViewRisksProviderListOutput)
+}
+
+type GetCheckViewRisksStandardNameList struct {
+	// ID of the data source, a random token.
+	Id int `pulumi:"id"`
+	// Standard name.
+	Name string `pulumi:"name"`
+}
+
+// GetCheckViewRisksStandardNameListInput is an input type that accepts GetCheckViewRisksStandardNameListArgs and GetCheckViewRisksStandardNameListOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksStandardNameListInput` via:
+//
+//	GetCheckViewRisksStandardNameListArgs{...}
+type GetCheckViewRisksStandardNameListInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksStandardNameListOutput() GetCheckViewRisksStandardNameListOutput
+	ToGetCheckViewRisksStandardNameListOutputWithContext(context.Context) GetCheckViewRisksStandardNameListOutput
+}
+
+type GetCheckViewRisksStandardNameListArgs struct {
+	// ID of the data source, a random token.
+	Id pulumi.IntInput `pulumi:"id"`
+	// Standard name.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetCheckViewRisksStandardNameListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksStandardNameList)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksStandardNameListArgs) ToGetCheckViewRisksStandardNameListOutput() GetCheckViewRisksStandardNameListOutput {
+	return i.ToGetCheckViewRisksStandardNameListOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksStandardNameListArgs) ToGetCheckViewRisksStandardNameListOutputWithContext(ctx context.Context) GetCheckViewRisksStandardNameListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksStandardNameListOutput)
+}
+
+// GetCheckViewRisksStandardNameListArrayInput is an input type that accepts GetCheckViewRisksStandardNameListArray and GetCheckViewRisksStandardNameListArrayOutput values.
+// You can construct a concrete instance of `GetCheckViewRisksStandardNameListArrayInput` via:
+//
+//	GetCheckViewRisksStandardNameListArray{ GetCheckViewRisksStandardNameListArgs{...} }
+type GetCheckViewRisksStandardNameListArrayInput interface {
+	pulumi.Input
+
+	ToGetCheckViewRisksStandardNameListArrayOutput() GetCheckViewRisksStandardNameListArrayOutput
+	ToGetCheckViewRisksStandardNameListArrayOutputWithContext(context.Context) GetCheckViewRisksStandardNameListArrayOutput
+}
+
+type GetCheckViewRisksStandardNameListArray []GetCheckViewRisksStandardNameListInput
+
+func (GetCheckViewRisksStandardNameListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksStandardNameList)(nil)).Elem()
+}
+
+func (i GetCheckViewRisksStandardNameListArray) ToGetCheckViewRisksStandardNameListArrayOutput() GetCheckViewRisksStandardNameListArrayOutput {
+	return i.ToGetCheckViewRisksStandardNameListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCheckViewRisksStandardNameListArray) ToGetCheckViewRisksStandardNameListArrayOutputWithContext(ctx context.Context) GetCheckViewRisksStandardNameListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckViewRisksStandardNameListArrayOutput)
+}
+
+type GetCheckViewRisksStandardNameListOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksStandardNameListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCheckViewRisksStandardNameList)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksStandardNameListOutput) ToGetCheckViewRisksStandardNameListOutput() GetCheckViewRisksStandardNameListOutput {
+	return o
+}
+
+func (o GetCheckViewRisksStandardNameListOutput) ToGetCheckViewRisksStandardNameListOutputWithContext(ctx context.Context) GetCheckViewRisksStandardNameListOutput {
+	return o
+}
+
+// ID of the data source, a random token.
+func (o GetCheckViewRisksStandardNameListOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCheckViewRisksStandardNameList) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// Standard name.
+func (o GetCheckViewRisksStandardNameListOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCheckViewRisksStandardNameList) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetCheckViewRisksStandardNameListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCheckViewRisksStandardNameListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckViewRisksStandardNameList)(nil)).Elem()
+}
+
+func (o GetCheckViewRisksStandardNameListArrayOutput) ToGetCheckViewRisksStandardNameListArrayOutput() GetCheckViewRisksStandardNameListArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksStandardNameListArrayOutput) ToGetCheckViewRisksStandardNameListArrayOutputWithContext(ctx context.Context) GetCheckViewRisksStandardNameListArrayOutput {
+	return o
+}
+
+func (o GetCheckViewRisksStandardNameListArrayOutput) Index(i pulumi.IntInput) GetCheckViewRisksStandardNameListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCheckViewRisksStandardNameList {
+		return vs[0].([]GetCheckViewRisksStandardNameList)[vs[1].(int)]
+	}).(GetCheckViewRisksStandardNameListOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RiskCenterAssetInput)(nil)).Elem(), RiskCenterAssetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RiskCenterAssetArrayInput)(nil)).Elem(), RiskCenterAssetArray{})
@@ -813,6 +1586,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RiskCenterTaskAdvanceCfgVulRiskArrayInput)(nil)).Elem(), RiskCenterTaskAdvanceCfgVulRiskArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RiskCenterTaskAdvanceCfgWeakPwdRiskInput)(nil)).Elem(), RiskCenterTaskAdvanceCfgWeakPwdRiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RiskCenterTaskAdvanceCfgWeakPwdRiskArrayInput)(nil)).Elem(), RiskCenterTaskAdvanceCfgWeakPwdRiskArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksAssetTypeListInput)(nil)).Elem(), GetCheckViewRisksAssetTypeListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksAssetTypeListArrayInput)(nil)).Elem(), GetCheckViewRisksAssetTypeListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksCheckViewRiskListInput)(nil)).Elem(), GetCheckViewRisksCheckViewRiskListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksCheckViewRiskListArrayInput)(nil)).Elem(), GetCheckViewRisksCheckViewRiskListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksCheckViewRiskListStandardTermInput)(nil)).Elem(), GetCheckViewRisksCheckViewRiskListStandardTermArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksCheckViewRiskListStandardTermArrayInput)(nil)).Elem(), GetCheckViewRisksCheckViewRiskListStandardTermArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksFilterInput)(nil)).Elem(), GetCheckViewRisksFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksFilterArrayInput)(nil)).Elem(), GetCheckViewRisksFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksProviderListInput)(nil)).Elem(), GetCheckViewRisksProviderListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksProviderListArrayInput)(nil)).Elem(), GetCheckViewRisksProviderListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksStandardNameListInput)(nil)).Elem(), GetCheckViewRisksStandardNameListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksStandardNameListArrayInput)(nil)).Elem(), GetCheckViewRisksStandardNameListArray{})
 	pulumi.RegisterOutputType(RiskCenterAssetOutput{})
 	pulumi.RegisterOutputType(RiskCenterAssetArrayOutput{})
 	pulumi.RegisterOutputType(RiskCenterTaskAdvanceCfgOutput{})
@@ -825,4 +1610,16 @@ func init() {
 	pulumi.RegisterOutputType(RiskCenterTaskAdvanceCfgVulRiskArrayOutput{})
 	pulumi.RegisterOutputType(RiskCenterTaskAdvanceCfgWeakPwdRiskOutput{})
 	pulumi.RegisterOutputType(RiskCenterTaskAdvanceCfgWeakPwdRiskArrayOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksAssetTypeListOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksAssetTypeListArrayOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksCheckViewRiskListOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksCheckViewRiskListArrayOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksCheckViewRiskListStandardTermOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksCheckViewRiskListStandardTermArrayOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksFilterOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksProviderListOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksProviderListArrayOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksStandardNameListOutput{})
+	pulumi.RegisterOutputType(GetCheckViewRisksStandardNameListArrayOutput{})
 }

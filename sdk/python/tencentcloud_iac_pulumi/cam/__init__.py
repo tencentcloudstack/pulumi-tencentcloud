@@ -48,3 +48,4 @@ from .user import *
 from .user_permission_boundary_attachment import *
 from .user_policy_attachment import *
 from .user_saml_config import *
+from .user_wo import *

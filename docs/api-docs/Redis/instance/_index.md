@@ -369,17 +369,47 @@ const subnet = new tencentcloud.subnet.Instance("subnet", {
     cidrBlock: "10.0.1.0/24",
 });
 const securityGroup = new tencentcloud.security.Group("security_group", {name: "tf-redis-sg"});
-const sgRule = new tencentcloud.index.SecurityGroupLiteRule("sg_rule", {
+const sgRule = new tencentcloud.security.GroupRuleSet("sg_rule", {
     securityGroupId: securityGroup.id,
     ingresses: [
-        "ACCEPT#192.168.1.0/24#80#TCP",
-        "DROP#8.8.8.8#80,90#UDP",
-        "DROP#0.0.0.0/0#80-90#TCP",
+        {
+            action: "ACCEPT",
+            cidrBlock: "192.168.1.0/24",
+            protocol: "TCP",
+            port: "80",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "8.8.8.8",
+            protocol: "UDP",
+            port: "80,90",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "0.0.0.0/0",
+            protocol: "TCP",
+            port: "80-90",
+        },
     ],
     egresses: [
-        "ACCEPT#192.168.0.0/16#ALL#TCP",
-        "ACCEPT#10.0.0.0/8#ALL#ICMP",
-        "DROP#0.0.0.0/0#ALL#ALL",
+        {
+            action: "ACCEPT",
+            cidrBlock: "192.168.0.0/16",
+            protocol: "TCP",
+            port: "ALL",
+        },
+        {
+            action: "ACCEPT",
+            cidrBlock: "10.0.0.0/8",
+            protocol: "ICMP",
+            port: "ALL",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "0.0.0.0/0",
+            protocol: "ALL",
+            port: "ALL",
+        },
     ],
 });
 const example = new tencentcloud.redis.Instance("example", {
@@ -393,7 +423,7 @@ const example = new tencentcloud.redis.Instance("example", {
     vpcId: vpc.id,
     subnetId: subnet.id,
     password: "Password@123",
-    securityGroups: [securityGroup.id],
+    securityGroups: [sgRule.id],
     redisReplicasNum: redisReplicasNum,
     redisShardNum: 1,
     replicaZoneIds: pulumi.all([std.range({
@@ -429,17 +459,47 @@ subnet = tencentcloud.subnet.Instance("subnet",
     name="tf_redis_subnet",
     cidr_block="10.0.1.0/24")
 security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
-sg_rule = tencentcloud.SecurityGroupLiteRule("sg_rule",
+sg_rule = tencentcloud.security.GroupRuleSet("sg_rule",
     security_group_id=security_group.id,
     ingresses=[
-        ACCEPT#192.168.1.0/24#80#TCP,
-        DROP#8.8.8.8#80,90#UDP,
-        DROP#0.0.0.0/0#80-90#TCP,
+        {
+            "action": "ACCEPT",
+            "cidr_block": "192.168.1.0/24",
+            "protocol": "TCP",
+            "port": "80",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "8.8.8.8",
+            "protocol": "UDP",
+            "port": "80,90",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "0.0.0.0/0",
+            "protocol": "TCP",
+            "port": "80-90",
+        },
     ],
     egresses=[
-        ACCEPT#192.168.0.0/16#ALL#TCP,
-        ACCEPT#10.0.0.0/8#ALL#ICMP,
-        DROP#0.0.0.0/0#ALL#ALL,
+        {
+            "action": "ACCEPT",
+            "cidr_block": "192.168.0.0/16",
+            "protocol": "TCP",
+            "port": "ALL",
+        },
+        {
+            "action": "ACCEPT",
+            "cidr_block": "10.0.0.0/8",
+            "protocol": "ICMP",
+            "port": "ALL",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "0.0.0.0/0",
+            "protocol": "ALL",
+            "port": "ALL",
+        },
     ])
 example = tencentcloud.redis.Instance("example",
     availability_zone=az.zones[0].name,
@@ -452,7 +512,7 @@ example = tencentcloud.redis.Instance("example",
     vpc_id=vpc.id,
     subnet_id=subnet.id,
     password="Password@123",
-    security_groups=[security_group.id],
+    security_groups=[sg_rule.id],
     redis_replicas_num=int(redis_replicas_num),
     redis_shard_num=1,
     replica_zone_ids=[int(_arg0_.id) for i in std.range(limit=redis_replicas_num).result])
@@ -506,20 +566,56 @@ return await Deployment.RunAsync(() =>
         Name = "tf-redis-sg",
     });
 
-    var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
+    var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
     {
         SecurityGroupId = securityGroup.Id,
         Ingresses = new[]
         {
-            "ACCEPT#192.168.1.0/24#80#TCP",
-            "DROP#8.8.8.8#80,90#UDP",
-            "DROP#0.0.0.0/0#80-90#TCP",
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "192.168.1.0/24",
+                Protocol = "TCP",
+                Port = "80",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "8.8.8.8",
+                Protocol = "UDP",
+                Port = "80,90",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "0.0.0.0/0",
+                Protocol = "TCP",
+                Port = "80-90",
+            },
         },
         Egresses = new[]
         {
-            "ACCEPT#192.168.0.0/16#ALL#TCP",
-            "ACCEPT#10.0.0.0/8#ALL#ICMP",
-            "DROP#0.0.0.0/0#ALL#ALL",
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "192.168.0.0/16",
+                Protocol = "TCP",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "10.0.0.0/8",
+                Protocol = "ICMP",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "0.0.0.0/0",
+                Protocol = "ALL",
+                Port = "ALL",
+            },
         },
     });
 
@@ -537,7 +633,7 @@ return await Deployment.RunAsync(() =>
         Password = "Password@123",
         SecurityGroups = new[]
         {
-            securityGroup.Id,
+            sgRule.Id,
         },
         RedisReplicasNum = redisReplicasNum,
         RedisShardNum = 1,
@@ -608,10 +704,44 @@ resource "tencentcloud_subnet_instance" "subnet" {
 resource "tencentcloud_security_group" "security_group" {
   name = "tf-redis-sg"
 }
-resource "tencentcloud_securitygroupliterule" "sg_rule" {
+resource "tencentcloud_security_groupruleset" "sg_rule" {
   security_group_id = tencentcloud_security_group.security_group.id
-  ingresses         = ["ACCEPT#192.168.1.0/24#80#TCP", "DROP#8.8.8.8#80,90#UDP", "DROP#0.0.0.0/0#80-90#TCP"]
-  egresses          = ["ACCEPT#192.168.0.0/16#ALL#TCP", "ACCEPT#10.0.0.0/8#ALL#ICMP", "DROP#0.0.0.0/0#ALL#ALL"]
+  ingresses {
+    action     = "ACCEPT"
+    cidr_block = "192.168.1.0/24"
+    protocol   = "TCP"
+    port       = "80"
+  }
+  ingresses {
+    action     = "DROP"
+    cidr_block = "8.8.8.8"
+    protocol   = "UDP"
+    port       = "80,90"
+  }
+  ingresses {
+    action     = "DROP"
+    cidr_block = "0.0.0.0/0"
+    protocol   = "TCP"
+    port       = "80-90"
+  }
+  egresses {
+    action     = "ACCEPT"
+    cidr_block = "192.168.0.0/16"
+    protocol   = "TCP"
+    port       = "ALL"
+  }
+  egresses {
+    action     = "ACCEPT"
+    cidr_block = "10.0.0.0/8"
+    protocol   = "ICMP"
+    port       = "ALL"
+  }
+  egresses {
+    action     = "DROP"
+    cidr_block = "0.0.0.0/0"
+    protocol   = "ALL"
+    port       = "ALL"
+  }
 }
 resource "tencentcloud_redis_instance" "example" {
   availability_zone  = data.tencentcloud_availability_getzonesbyproduct.az.zones[0].name
@@ -624,7 +754,7 @@ resource "tencentcloud_redis_instance" "example" {
   vpc_id             = tencentcloud_vpc_instance.vpc.id
   subnet_id          = tencentcloud_subnet_instance.subnet.id
   password           = "Password@123"
-  security_groups    = [tencentcloud_security_group.security_group.id]
+  security_groups    = [tencentcloud_security_groupruleset.sg_rule.id]
   redis_replicas_num = var.redisReplicasNum
   redis_shard_num    = 1
   replica_zone_ids   = [for i in range(var.redisReplicasNum) : data.tencentcloud_availability_getzonesbyproduct.az.zones[i % length(data.tencentcloud_availability_getzonesbyproduct.az.zones)].id]
@@ -668,17 +798,47 @@ const subnet = new tencentcloud.subnet.Instance("subnet", {
     cidrBlock: "10.0.1.0/24",
 });
 const securityGroup = new tencentcloud.security.Group("security_group", {name: "tf-redis-sg"});
-const sgRule = new tencentcloud.index.SecurityGroupLiteRule("sg_rule", {
+const sgRule = new tencentcloud.security.GroupRuleSet("sg_rule", {
     securityGroupId: securityGroup.id,
     ingresses: [
-        "ACCEPT#192.168.1.0/24#80#TCP",
-        "DROP#8.8.8.8#80,90#UDP",
-        "DROP#0.0.0.0/0#80-90#TCP",
+        {
+            action: "ACCEPT",
+            cidrBlock: "192.168.1.0/24",
+            protocol: "TCP",
+            port: "80",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "8.8.8.8",
+            protocol: "UDP",
+            port: "80,90",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "0.0.0.0/0",
+            protocol: "TCP",
+            port: "80-90",
+        },
     ],
     egresses: [
-        "ACCEPT#192.168.0.0/16#ALL#TCP",
-        "ACCEPT#10.0.0.0/8#ALL#ICMP",
-        "DROP#0.0.0.0/0#ALL#ALL",
+        {
+            action: "ACCEPT",
+            cidrBlock: "192.168.0.0/16",
+            protocol: "TCP",
+            port: "ALL",
+        },
+        {
+            action: "ACCEPT",
+            cidrBlock: "10.0.0.0/8",
+            protocol: "ICMP",
+            port: "ALL",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "0.0.0.0/0",
+            protocol: "ALL",
+            port: "ALL",
+        },
     ],
 });
 const example = new tencentcloud.redis.Instance("example", {
@@ -692,7 +852,7 @@ const example = new tencentcloud.redis.Instance("example", {
     port: 6379,
     vpcId: vpc.id,
     subnetId: subnet.id,
-    securityGroups: [securityGroup.id],
+    securityGroups: [sgRule.id],
     chargeType: "PREPAID",
     prepaidPeriod: 1,
 });
@@ -717,17 +877,47 @@ subnet = tencentcloud.subnet.Instance("subnet",
     name="tf_redis_subnet",
     cidr_block="10.0.1.0/24")
 security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
-sg_rule = tencentcloud.SecurityGroupLiteRule("sg_rule",
+sg_rule = tencentcloud.security.GroupRuleSet("sg_rule",
     security_group_id=security_group.id,
     ingresses=[
-        ACCEPT#192.168.1.0/24#80#TCP,
-        DROP#8.8.8.8#80,90#UDP,
-        DROP#0.0.0.0/0#80-90#TCP,
+        {
+            "action": "ACCEPT",
+            "cidr_block": "192.168.1.0/24",
+            "protocol": "TCP",
+            "port": "80",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "8.8.8.8",
+            "protocol": "UDP",
+            "port": "80,90",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "0.0.0.0/0",
+            "protocol": "TCP",
+            "port": "80-90",
+        },
     ],
     egresses=[
-        ACCEPT#192.168.0.0/16#ALL#TCP,
-        ACCEPT#10.0.0.0/8#ALL#ICMP,
-        DROP#0.0.0.0/0#ALL#ALL,
+        {
+            "action": "ACCEPT",
+            "cidr_block": "192.168.0.0/16",
+            "protocol": "TCP",
+            "port": "ALL",
+        },
+        {
+            "action": "ACCEPT",
+            "cidr_block": "10.0.0.0/8",
+            "protocol": "ICMP",
+            "port": "ALL",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "0.0.0.0/0",
+            "protocol": "ALL",
+            "port": "ALL",
+        },
     ])
 example = tencentcloud.redis.Instance("example",
     availability_zone=zone.lists[0].zone,
@@ -740,7 +930,7 @@ example = tencentcloud.redis.Instance("example",
     port=6379,
     vpc_id=vpc.id,
     subnet_id=subnet.id,
-    security_groups=[security_group.id],
+    security_groups=[sg_rule.id],
     charge_type="PREPAID",
     prepaid_period=1)
 ```
@@ -754,7 +944,6 @@ package main
 
 import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/redis"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
@@ -791,17 +980,47 @@ func main() {
 		if err != nil {
 			return err
 		}
-		_, err = tencentcloud.NewSecurityGroupLiteRule(ctx, "sg_rule", &tencentcloud.SecurityGroupLiteRuleArgs{
-			SecurityGroupId: securityGroup.ID(),
-			Ingresses: []string{
-				"ACCEPT#192.168.1.0/24#80#TCP",
-				"DROP#8.8.8.8#80,90#UDP",
-				"DROP#0.0.0.0/0#80-90#TCP",
+		sgRule, err := security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
+			SecurityGroupId: securityGroup.ID().ToIDOutput().ToStringOutput(),
+			Ingresses: security.GroupRuleSetIngressArray{
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("192.168.1.0/24"),
+					Protocol:  pulumi.String("TCP"),
+					Port:      pulumi.String("80"),
+				},
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("8.8.8.8"),
+					Protocol:  pulumi.String("UDP"),
+					Port:      pulumi.String("80,90"),
+				},
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("0.0.0.0/0"),
+					Protocol:  pulumi.String("TCP"),
+					Port:      pulumi.String("80-90"),
+				},
 			},
-			Egresses: []string{
-				"ACCEPT#192.168.0.0/16#ALL#TCP",
-				"ACCEPT#10.0.0.0/8#ALL#ICMP",
-				"DROP#0.0.0.0/0#ALL#ALL",
+			Egresses: security.GroupRuleSetEgressArray{
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("192.168.0.0/16"),
+					Protocol:  pulumi.String("TCP"),
+					Port:      pulumi.String("ALL"),
+				},
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("10.0.0.0/8"),
+					Protocol:  pulumi.String("ICMP"),
+					Port:      pulumi.String("ALL"),
+				},
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("0.0.0.0/0"),
+					Protocol:  pulumi.String("ALL"),
+					Port:      pulumi.String("ALL"),
+				},
 			},
 		})
 		if err != nil {
@@ -819,7 +1038,7 @@ func main() {
 			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
 			SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
 			SecurityGroups: pulumi.StringArray{
-				securityGroup.ID().ToIDOutput().ToStringOutput(),
+				sgRule.ID().ToIDOutput().ToStringOutput(),
 			},
 			ChargeType:    pulumi.String("PREPAID"),
 			PrepaidPeriod: pulumi.Int(1),
@@ -868,20 +1087,56 @@ return await Deployment.RunAsync(() =>
         Name = "tf-redis-sg",
     });
 
-    var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
+    var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
     {
         SecurityGroupId = securityGroup.Id,
         Ingresses = new[]
         {
-            "ACCEPT#192.168.1.0/24#80#TCP",
-            "DROP#8.8.8.8#80,90#UDP",
-            "DROP#0.0.0.0/0#80-90#TCP",
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "192.168.1.0/24",
+                Protocol = "TCP",
+                Port = "80",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "8.8.8.8",
+                Protocol = "UDP",
+                Port = "80,90",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "0.0.0.0/0",
+                Protocol = "TCP",
+                Port = "80-90",
+            },
         },
         Egresses = new[]
         {
-            "ACCEPT#192.168.0.0/16#ALL#TCP",
-            "ACCEPT#10.0.0.0/8#ALL#ICMP",
-            "DROP#0.0.0.0/0#ALL#ALL",
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "192.168.0.0/16",
+                Protocol = "TCP",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "10.0.0.0/8",
+                Protocol = "ICMP",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "0.0.0.0/0",
+                Protocol = "ALL",
+                Port = "ALL",
+            },
         },
     });
 
@@ -899,7 +1154,7 @@ return await Deployment.RunAsync(() =>
         SubnetId = subnet.Id,
         SecurityGroups = new[]
         {
-            securityGroup.Id,
+            sgRule.Id,
         },
         ChargeType = "PREPAID",
         PrepaidPeriod = 1,
@@ -922,8 +1177,10 @@ import com.pulumi.tencentcloud.Redis.RedisFunctions;
 import com.pulumi.tencentcloud.Redis.inputs.GetZoneConfigArgs;
 import com.pulumi.tencentcloud.Security.Group;
 import com.pulumi.tencentcloud.Security.GroupArgs;
-import com.pulumi.tencentcloud.SecurityGroupLiteRule;
-import com.pulumi.tencentcloud.SecurityGroupLiteRuleArgs;
+import com.pulumi.tencentcloud.Security.GroupRuleSet;
+import com.pulumi.tencentcloud.Security.GroupRuleSetArgs;
+import com.pulumi.tencentcloud.Security.inputs.GroupRuleSetIngressArgs;
+import com.pulumi.tencentcloud.Security.inputs.GroupRuleSetEgressArgs;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
@@ -957,16 +1214,46 @@ public class App {
             .name("tf-redis-sg")
             .build());
 
-        var sgRule = new SecurityGroupLiteRule("sgRule", SecurityGroupLiteRuleArgs.builder()
+        var sgRule = new GroupRuleSet("sgRule", GroupRuleSetArgs.builder()
             .securityGroupId(securityGroup.id())
-            .ingresses(Arrays.asList(            
-                "ACCEPT#192.168.1.0/24#80#TCP",
-                "DROP#8.8.8.8#80,90#UDP",
-                "DROP#0.0.0.0/0#80-90#TCP"))
-            .egresses(Arrays.asList(            
-                "ACCEPT#192.168.0.0/16#ALL#TCP",
-                "ACCEPT#10.0.0.0/8#ALL#ICMP",
-                "DROP#0.0.0.0/0#ALL#ALL"))
+            .ingresses(            
+                GroupRuleSetIngressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("192.168.1.0/24")
+                    .protocol("TCP")
+                    .port("80")
+                    .build(),
+                GroupRuleSetIngressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("8.8.8.8")
+                    .protocol("UDP")
+                    .port("80,90")
+                    .build(),
+                GroupRuleSetIngressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("0.0.0.0/0")
+                    .protocol("TCP")
+                    .port("80-90")
+                    .build())
+            .egresses(            
+                GroupRuleSetEgressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("192.168.0.0/16")
+                    .protocol("TCP")
+                    .port("ALL")
+                    .build(),
+                GroupRuleSetEgressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("10.0.0.0/8")
+                    .protocol("ICMP")
+                    .port("ALL")
+                    .build(),
+                GroupRuleSetEgressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("0.0.0.0/0")
+                    .protocol("ALL")
+                    .port("ALL")
+                    .build())
             .build());
 
         var example = new com.pulumi.tencentcloud.Redis.Instance("example", com.pulumi.tencentcloud.Redis.InstanceArgs.builder()
@@ -980,7 +1267,7 @@ public class App {
             .port(6379)
             .vpcId(vpc.id())
             .subnetId(subnet.id())
-            .securityGroups(securityGroup.id())
+            .securityGroups(sgRule.id())
             .chargeType("PREPAID")
             .prepaidPeriod(1)
             .build());
@@ -1013,18 +1300,36 @@ resources:
     properties:
       name: tf-redis-sg
   sgRule:
-    type: tencentcloud:SecurityGroupLiteRule
+    type: tencentcloud:Security:GroupRuleSet
     name: sg_rule
     properties:
       securityGroupId: ${securityGroup.id}
       ingresses:
-        - ACCEPT#192.168.1.0/24#80#TCP
-        - DROP#8.8.8.8#80,90#UDP
-        - DROP#0.0.0.0/0#80-90#TCP
+        - action: ACCEPT
+          cidrBlock: 192.168.1.0/24
+          protocol: TCP
+          port: '80'
+        - action: DROP
+          cidrBlock: 8.8.8.8
+          protocol: UDP
+          port: 80,90
+        - action: DROP
+          cidrBlock: 0.0.0.0/0
+          protocol: TCP
+          port: 80-90
       egresses:
-        - ACCEPT#192.168.0.0/16#ALL#TCP
-        - ACCEPT#10.0.0.0/8#ALL#ICMP
-        - DROP#0.0.0.0/0#ALL#ALL
+        - action: ACCEPT
+          cidrBlock: 192.168.0.0/16
+          protocol: TCP
+          port: ALL
+        - action: ACCEPT
+          cidrBlock: 10.0.0.0/8
+          protocol: ICMP
+          port: ALL
+        - action: DROP
+          cidrBlock: 0.0.0.0/0
+          protocol: ALL
+          port: ALL
   example:
     type: tencentcloud:Redis:Instance
     properties:
@@ -1039,7 +1344,7 @@ resources:
       vpcId: ${vpc.id}
       subnetId: ${subnet.id}
       securityGroups:
-        - ${securityGroup.id}
+        - ${sgRule.id}
       chargeType: PREPAID
       prepaidPeriod: 1
 variables:
@@ -1080,10 +1385,44 @@ resource "tencentcloud_subnet_instance" "subnet" {
 resource "tencentcloud_security_group" "security_group" {
   name = "tf-redis-sg"
 }
-resource "tencentcloud_securitygroupliterule" "sg_rule" {
+resource "tencentcloud_security_groupruleset" "sg_rule" {
   security_group_id = tencentcloud_security_group.security_group.id
-  ingresses         = ["ACCEPT#192.168.1.0/24#80#TCP", "DROP#8.8.8.8#80,90#UDP", "DROP#0.0.0.0/0#80-90#TCP"]
-  egresses          = ["ACCEPT#192.168.0.0/16#ALL#TCP", "ACCEPT#10.0.0.0/8#ALL#ICMP", "DROP#0.0.0.0/0#ALL#ALL"]
+  ingresses {
+    action     = "ACCEPT"
+    cidr_block = "192.168.1.0/24"
+    protocol   = "TCP"
+    port       = "80"
+  }
+  ingresses {
+    action     = "DROP"
+    cidr_block = "8.8.8.8"
+    protocol   = "UDP"
+    port       = "80,90"
+  }
+  ingresses {
+    action     = "DROP"
+    cidr_block = "0.0.0.0/0"
+    protocol   = "TCP"
+    port       = "80-90"
+  }
+  egresses {
+    action     = "ACCEPT"
+    cidr_block = "192.168.0.0/16"
+    protocol   = "TCP"
+    port       = "ALL"
+  }
+  egresses {
+    action     = "ACCEPT"
+    cidr_block = "10.0.0.0/8"
+    protocol   = "ICMP"
+    port       = "ALL"
+  }
+  egresses {
+    action     = "DROP"
+    cidr_block = "0.0.0.0/0"
+    protocol   = "ALL"
+    port       = "ALL"
+  }
 }
 resource "tencentcloud_redis_instance" "example" {
   availability_zone  = data.tencentcloud_redis_getzoneconfig.zone.lists[0].zone
@@ -1096,7 +1435,7 @@ resource "tencentcloud_redis_instance" "example" {
   port               = 6379
   vpc_id             = tencentcloud_vpc_instance.vpc.id
   subnet_id          = tencentcloud_subnet_instance.subnet.id
-  security_groups    = [tencentcloud_security_group.security_group.id]
+  security_groups    = [tencentcloud_security_groupruleset.sg_rule.id]
   charge_type        = "PREPAID"
   prepaid_period     = 1
 }
@@ -1137,17 +1476,47 @@ const subnet = new tencentcloud.subnet.Instance("subnet", {
     cidrBlock: "10.0.1.0/24",
 });
 const securityGroup = new tencentcloud.security.Group("security_group", {name: "tf-redis-sg"});
-const sgRule = new tencentcloud.index.SecurityGroupLiteRule("sg_rule", {
+const sgRule = new tencentcloud.security.GroupRuleSet("sg_rule", {
     securityGroupId: securityGroup.id,
     ingresses: [
-        "ACCEPT#192.168.1.0/24#80#TCP",
-        "DROP#8.8.8.8#80,90#UDP",
-        "DROP#0.0.0.0/0#80-90#TCP",
+        {
+            action: "ACCEPT",
+            cidrBlock: "192.168.1.0/24",
+            protocol: "TCP",
+            port: "80",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "8.8.8.8",
+            protocol: "UDP",
+            port: "80,90",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "0.0.0.0/0",
+            protocol: "TCP",
+            port: "80-90",
+        },
     ],
     egresses: [
-        "ACCEPT#192.168.0.0/16#ALL#TCP",
-        "ACCEPT#10.0.0.0/8#ALL#ICMP",
-        "DROP#0.0.0.0/0#ALL#ALL",
+        {
+            action: "ACCEPT",
+            cidrBlock: "192.168.0.0/16",
+            protocol: "TCP",
+            port: "ALL",
+        },
+        {
+            action: "ACCEPT",
+            cidrBlock: "10.0.0.0/8",
+            protocol: "ICMP",
+            port: "ALL",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "0.0.0.0/0",
+            protocol: "ALL",
+            port: "ALL",
+        },
     ],
 });
 const example = new tencentcloud.redis.Instance("example", {
@@ -1162,7 +1531,7 @@ const example = new tencentcloud.redis.Instance("example", {
     port: 6379,
     vpcId: vpc.id,
     subnetId: subnet.id,
-    securityGroups: [securityGroup.id],
+    securityGroups: [sgRule.id],
 });
 ```
 </pulumi-choosable>
@@ -1193,17 +1562,47 @@ subnet = tencentcloud.subnet.Instance("subnet",
     name="tf_redis_subnet",
     cidr_block="10.0.1.0/24")
 security_group = tencentcloud.security.Group("security_group", name="tf-redis-sg")
-sg_rule = tencentcloud.SecurityGroupLiteRule("sg_rule",
+sg_rule = tencentcloud.security.GroupRuleSet("sg_rule",
     security_group_id=security_group.id,
     ingresses=[
-        ACCEPT#192.168.1.0/24#80#TCP,
-        DROP#8.8.8.8#80,90#UDP,
-        DROP#0.0.0.0/0#80-90#TCP,
+        {
+            "action": "ACCEPT",
+            "cidr_block": "192.168.1.0/24",
+            "protocol": "TCP",
+            "port": "80",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "8.8.8.8",
+            "protocol": "UDP",
+            "port": "80,90",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "0.0.0.0/0",
+            "protocol": "TCP",
+            "port": "80-90",
+        },
     ],
     egresses=[
-        ACCEPT#192.168.0.0/16#ALL#TCP,
-        ACCEPT#10.0.0.0/8#ALL#ICMP,
-        DROP#0.0.0.0/0#ALL#ALL,
+        {
+            "action": "ACCEPT",
+            "cidr_block": "192.168.0.0/16",
+            "protocol": "TCP",
+            "port": "ALL",
+        },
+        {
+            "action": "ACCEPT",
+            "cidr_block": "10.0.0.0/8",
+            "protocol": "ICMP",
+            "port": "ALL",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "0.0.0.0/0",
+            "protocol": "ALL",
+            "port": "ALL",
+        },
     ])
 example = tencentcloud.redis.Instance("example",
     availability_zone=zone.lists[2].zone,
@@ -1217,7 +1616,7 @@ example = tencentcloud.redis.Instance("example",
     port=6379,
     vpc_id=vpc.id,
     subnet_id=subnet.id,
-    security_groups=[security_group.id])
+    security_groups=[sg_rule.id])
 ```
 </pulumi-choosable>
 </div>
@@ -1230,7 +1629,6 @@ package main
 import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/redis"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
@@ -1276,17 +1674,47 @@ func main() {
 		if err != nil {
 			return err
 		}
-		_, err = tencentcloud.NewSecurityGroupLiteRule(ctx, "sg_rule", &tencentcloud.SecurityGroupLiteRuleArgs{
-			SecurityGroupId: securityGroup.ID(),
-			Ingresses: []string{
-				"ACCEPT#192.168.1.0/24#80#TCP",
-				"DROP#8.8.8.8#80,90#UDP",
-				"DROP#0.0.0.0/0#80-90#TCP",
+		sgRule, err := security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
+			SecurityGroupId: securityGroup.ID().ToIDOutput().ToStringOutput(),
+			Ingresses: security.GroupRuleSetIngressArray{
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("192.168.1.0/24"),
+					Protocol:  pulumi.String("TCP"),
+					Port:      pulumi.String("80"),
+				},
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("8.8.8.8"),
+					Protocol:  pulumi.String("UDP"),
+					Port:      pulumi.String("80,90"),
+				},
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("0.0.0.0/0"),
+					Protocol:  pulumi.String("TCP"),
+					Port:      pulumi.String("80-90"),
+				},
 			},
-			Egresses: []string{
-				"ACCEPT#192.168.0.0/16#ALL#TCP",
-				"ACCEPT#10.0.0.0/8#ALL#ICMP",
-				"DROP#0.0.0.0/0#ALL#ALL",
+			Egresses: security.GroupRuleSetEgressArray{
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("192.168.0.0/16"),
+					Protocol:  pulumi.String("TCP"),
+					Port:      pulumi.String("ALL"),
+				},
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("10.0.0.0/8"),
+					Protocol:  pulumi.String("ICMP"),
+					Port:      pulumi.String("ALL"),
+				},
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("0.0.0.0/0"),
+					Protocol:  pulumi.String("ALL"),
+					Port:      pulumi.String("ALL"),
+				},
 			},
 		})
 		if err != nil {
@@ -1305,7 +1733,7 @@ func main() {
 			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
 			SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
 			SecurityGroups: pulumi.StringArray{
-				securityGroup.ID().ToIDOutput().ToStringOutput(),
+				sgRule.ID().ToIDOutput().ToStringOutput(),
 			},
 		})
 		if err != nil {
@@ -1359,20 +1787,56 @@ return await Deployment.RunAsync(() =>
         Name = "tf-redis-sg",
     });
 
-    var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
+    var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
     {
         SecurityGroupId = securityGroup.Id,
         Ingresses = new[]
         {
-            "ACCEPT#192.168.1.0/24#80#TCP",
-            "DROP#8.8.8.8#80,90#UDP",
-            "DROP#0.0.0.0/0#80-90#TCP",
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "192.168.1.0/24",
+                Protocol = "TCP",
+                Port = "80",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "8.8.8.8",
+                Protocol = "UDP",
+                Port = "80,90",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "0.0.0.0/0",
+                Protocol = "TCP",
+                Port = "80-90",
+            },
         },
         Egresses = new[]
         {
-            "ACCEPT#192.168.0.0/16#ALL#TCP",
-            "ACCEPT#10.0.0.0/8#ALL#ICMP",
-            "DROP#0.0.0.0/0#ALL#ALL",
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "192.168.0.0/16",
+                Protocol = "TCP",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "10.0.0.0/8",
+                Protocol = "ICMP",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "0.0.0.0/0",
+                Protocol = "ALL",
+                Port = "ALL",
+            },
         },
     });
 
@@ -1391,7 +1855,7 @@ return await Deployment.RunAsync(() =>
         SubnetId = subnet.Id,
         SecurityGroups = new[]
         {
-            securityGroup.Id,
+            sgRule.Id,
         },
     });
 
@@ -1412,8 +1876,10 @@ import com.pulumi.tencentcloud.Redis.RedisFunctions;
 import com.pulumi.tencentcloud.Redis.inputs.GetZoneConfigArgs;
 import com.pulumi.tencentcloud.Security.Group;
 import com.pulumi.tencentcloud.Security.GroupArgs;
-import com.pulumi.tencentcloud.SecurityGroupLiteRule;
-import com.pulumi.tencentcloud.SecurityGroupLiteRuleArgs;
+import com.pulumi.tencentcloud.Security.GroupRuleSet;
+import com.pulumi.tencentcloud.Security.GroupRuleSetArgs;
+import com.pulumi.tencentcloud.Security.inputs.GroupRuleSetIngressArgs;
+import com.pulumi.tencentcloud.Security.inputs.GroupRuleSetEgressArgs;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
@@ -1452,16 +1918,46 @@ public class App {
             .name("tf-redis-sg")
             .build());
 
-        var sgRule = new SecurityGroupLiteRule("sgRule", SecurityGroupLiteRuleArgs.builder()
+        var sgRule = new GroupRuleSet("sgRule", GroupRuleSetArgs.builder()
             .securityGroupId(securityGroup.id())
-            .ingresses(Arrays.asList(            
-                "ACCEPT#192.168.1.0/24#80#TCP",
-                "DROP#8.8.8.8#80,90#UDP",
-                "DROP#0.0.0.0/0#80-90#TCP"))
-            .egresses(Arrays.asList(            
-                "ACCEPT#192.168.0.0/16#ALL#TCP",
-                "ACCEPT#10.0.0.0/8#ALL#ICMP",
-                "DROP#0.0.0.0/0#ALL#ALL"))
+            .ingresses(            
+                GroupRuleSetIngressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("192.168.1.0/24")
+                    .protocol("TCP")
+                    .port("80")
+                    .build(),
+                GroupRuleSetIngressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("8.8.8.8")
+                    .protocol("UDP")
+                    .port("80,90")
+                    .build(),
+                GroupRuleSetIngressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("0.0.0.0/0")
+                    .protocol("TCP")
+                    .port("80-90")
+                    .build())
+            .egresses(            
+                GroupRuleSetEgressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("192.168.0.0/16")
+                    .protocol("TCP")
+                    .port("ALL")
+                    .build(),
+                GroupRuleSetEgressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("10.0.0.0/8")
+                    .protocol("ICMP")
+                    .port("ALL")
+                    .build(),
+                GroupRuleSetEgressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("0.0.0.0/0")
+                    .protocol("ALL")
+                    .port("ALL")
+                    .build())
             .build());
 
         var example = new com.pulumi.tencentcloud.Redis.Instance("example", com.pulumi.tencentcloud.Redis.InstanceArgs.builder()
@@ -1476,7 +1972,7 @@ public class App {
             .port(6379)
             .vpcId(vpc.id())
             .subnetId(subnet.id())
-            .securityGroups(securityGroup.id())
+            .securityGroups(sgRule.id())
             .build());
 
     }
@@ -1513,18 +2009,36 @@ resources:
     properties:
       name: tf-redis-sg
   sgRule:
-    type: tencentcloud:SecurityGroupLiteRule
+    type: tencentcloud:Security:GroupRuleSet
     name: sg_rule
     properties:
       securityGroupId: ${securityGroup.id}
       ingresses:
-        - ACCEPT#192.168.1.0/24#80#TCP
-        - DROP#8.8.8.8#80,90#UDP
-        - DROP#0.0.0.0/0#80-90#TCP
+        - action: ACCEPT
+          cidrBlock: 192.168.1.0/24
+          protocol: TCP
+          port: '80'
+        - action: DROP
+          cidrBlock: 8.8.8.8
+          protocol: UDP
+          port: 80,90
+        - action: DROP
+          cidrBlock: 0.0.0.0/0
+          protocol: TCP
+          port: 80-90
       egresses:
-        - ACCEPT#192.168.0.0/16#ALL#TCP
-        - ACCEPT#10.0.0.0/8#ALL#ICMP
-        - DROP#0.0.0.0/0#ALL#ALL
+        - action: ACCEPT
+          cidrBlock: 192.168.0.0/16
+          protocol: TCP
+          port: ALL
+        - action: ACCEPT
+          cidrBlock: 10.0.0.0/8
+          protocol: ICMP
+          port: ALL
+        - action: DROP
+          cidrBlock: 0.0.0.0/0
+          protocol: ALL
+          port: ALL
   example:
     type: tencentcloud:Redis:Instance
     properties:
@@ -1540,7 +2054,7 @@ resources:
       vpcId: ${vpc.id}
       subnetId: ${subnet.id}
       securityGroups:
-        - ${securityGroup.id}
+        - ${sgRule.id}
 variables:
   zone:
     fn::invoke:
@@ -1581,10 +2095,44 @@ resource "tencentcloud_subnet_instance" "subnet" {
 resource "tencentcloud_security_group" "security_group" {
   name = "tf-redis-sg"
 }
-resource "tencentcloud_securitygroupliterule" "sg_rule" {
+resource "tencentcloud_security_groupruleset" "sg_rule" {
   security_group_id = tencentcloud_security_group.security_group.id
-  ingresses         = ["ACCEPT#192.168.1.0/24#80#TCP", "DROP#8.8.8.8#80,90#UDP", "DROP#0.0.0.0/0#80-90#TCP"]
-  egresses          = ["ACCEPT#192.168.0.0/16#ALL#TCP", "ACCEPT#10.0.0.0/8#ALL#ICMP", "DROP#0.0.0.0/0#ALL#ALL"]
+  ingresses {
+    action     = "ACCEPT"
+    cidr_block = "192.168.1.0/24"
+    protocol   = "TCP"
+    port       = "80"
+  }
+  ingresses {
+    action     = "DROP"
+    cidr_block = "8.8.8.8"
+    protocol   = "UDP"
+    port       = "80,90"
+  }
+  ingresses {
+    action     = "DROP"
+    cidr_block = "0.0.0.0/0"
+    protocol   = "TCP"
+    port       = "80-90"
+  }
+  egresses {
+    action     = "ACCEPT"
+    cidr_block = "192.168.0.0/16"
+    protocol   = "TCP"
+    port       = "ALL"
+  }
+  egresses {
+    action     = "ACCEPT"
+    cidr_block = "10.0.0.0/8"
+    protocol   = "ICMP"
+    port       = "ALL"
+  }
+  egresses {
+    action     = "DROP"
+    cidr_block = "0.0.0.0/0"
+    protocol   = "ALL"
+    port       = "ALL"
+  }
 }
 resource "tencentcloud_redis_instance" "example" {
   availability_zone  = data.tencentcloud_redis_getzoneconfig.zone.lists[2].zone
@@ -1598,7 +2146,7 @@ resource "tencentcloud_redis_instance" "example" {
   port               = 6379
   vpc_id             = tencentcloud_vpc_instance.vpc.id
   subnet_id          = tencentcloud_subnet_instance.subnet.id
-  security_groups    = [tencentcloud_security_group.security_group.id]
+  security_groups    = [tencentcloud_security_groupruleset.sg_rule.id]
 }
 variable "replicaZoneIds" {
   default = [100004, 100006]
@@ -1685,7 +2233,7 @@ const example = new tencentcloud.redis.Instance("example", {
     port: 6379,
     vpcId: vpc.id,
     subnetId: subnet.id,
-    securityGroups: [securityGroup.id],
+    securityGroups: [sgRule.id],
     forceDelete: true,
 });
 ```
@@ -1761,7 +2309,7 @@ example = tencentcloud.redis.Instance("example",
     port=6379,
     vpc_id=vpc.id,
     subnet_id=subnet.id,
-    security_groups=[security_group.id],
+    security_groups=[sg_rule.id],
     force_delete=True)
 ```
 </pulumi-choosable>
@@ -1820,7 +2368,7 @@ func main() {
 		if err != nil {
 			return err
 		}
-		_, err = security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
+		sgRule, err := security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
 			SecurityGroupId: securityGroup.ID().ToIDOutput().ToStringOutput(),
 			Ingresses: security.GroupRuleSetIngressArray{
 				&security.GroupRuleSetIngressArgs{
@@ -1869,7 +2417,7 @@ func main() {
 			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
 			SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
 			SecurityGroups: pulumi.StringArray{
-				securityGroup.ID().ToIDOutput().ToStringOutput(),
+				sgRule.ID().ToIDOutput().ToStringOutput(),
 			},
 			ForceDelete: pulumi.Bool(true),
 		})
@@ -1980,7 +2528,7 @@ return await Deployment.RunAsync(() =>
         SubnetId = subnet.Id,
         SecurityGroups = new[]
         {
-            securityGroup.Id,
+            sgRule.Id,
         },
         ForceDelete = true,
     });
@@ -2088,7 +2636,7 @@ public class App {
             .port(6379)
             .vpcId(vpc.id())
             .subnetId(subnet.id())
-            .securityGroups(securityGroup.id())
+            .securityGroups(sgRule.id())
             .forceDelete(true)
             .build());
 
@@ -2165,7 +2713,7 @@ resources:
       vpcId: ${vpc.id}
       subnetId: ${subnet.id}
       securityGroups:
-        - ${securityGroup.id}
+        - ${sgRule.id}
       forceDelete: true
 variables:
   zone:
@@ -2248,7 +2796,7 @@ resource "tencentcloud_redis_instance" "example" {
   port               = 6379
   vpc_id             = tencentcloud_vpc_instance.vpc.id
   subnet_id          = tencentcloud_subnet_instance.subnet.id
-  security_groups    = [tencentcloud_security_group.security_group.id]
+  security_groups    = [tencentcloud_security_groupruleset.sg_rule.id]
   force_delete       = true
 }
 variable "replicaZoneIds" {

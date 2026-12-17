@@ -6,6 +6,108 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provide a resource to create a VOD super player config.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const foo = new tencentcloud.vod.AdaptiveDynamicStreamingTemplate("foo", {
+ *     format: "HLS",
+ *     name: "tf-adaptive",
+ *     drmType: "SimpleAES",
+ *     disableHigherVideoBitrate: false,
+ *     disableHigherVideoResolution: false,
+ *     comment: "test",
+ *     streamInfos: [
+ *         {
+ *             video: {
+ *                 codec: "libx265",
+ *                 fps: 4,
+ *                 bitrate: 129,
+ *                 resolutionAdaptive: false,
+ *                 width: 128,
+ *                 height: 128,
+ *                 fillType: "stretch",
+ *             },
+ *             audio: {
+ *                 codec: "libmp3lame",
+ *                 bitrate: 129,
+ *                 sampleRate: 44100,
+ *                 audioChannel: "dual",
+ *             },
+ *             removeAudio: false,
+ *         },
+ *         {
+ *             video: {
+ *                 codec: "libx264",
+ *                 fps: 4,
+ *                 bitrate: 256,
+ *             },
+ *             audio: {
+ *                 codec: "libfdk_aac",
+ *                 bitrate: 256,
+ *                 sampleRate: 44100,
+ *             },
+ *             removeAudio: true,
+ *         },
+ *     ],
+ * });
+ * const fooImageSpriteTemplate = new tencentcloud.vod.ImageSpriteTemplate("foo", {
+ *     sampleType: "Percent",
+ *     sampleInterval: 10,
+ *     rowCount: 3,
+ *     columnCount: 3,
+ *     name: "tf-sprite",
+ *     comment: "test",
+ *     fillType: "stretch",
+ *     width: 128,
+ *     height: 128,
+ *     resolutionAdaptive: false,
+ * });
+ * const fooSuperPlayerConfig = new tencentcloud.vod.SuperPlayerConfig("foo", {
+ *     name: "tf-super-player",
+ *     drmSwitch: true,
+ *     drmStreamingInfo: {
+ *         simpleAesDefinition: foo.id,
+ *     },
+ *     imageSpriteDefinition: fooImageSpriteTemplate.id,
+ *     resolutionNames: [
+ *         {
+ *             minEdgeLength: 889,
+ *             name: "test1",
+ *         },
+ *         {
+ *             minEdgeLength: 890,
+ *             name: "test2",
+ *         },
+ *     ],
+ *     domain: "Default",
+ *     scheme: "Default",
+ *     comment: "test",
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateSuperPlayerConfig](https://www.tencentcloud.com/search/?wd=CreateSuperPlayerConfig&type=document&lang=en)
+ * * Read: [DescribeSuperPlayerConfigs](https://www.tencentcloud.com/search/?wd=DescribeSuperPlayerConfigs&type=document&lang=en)
+ * * Update: [ModifySuperPlayerConfig](https://www.tencentcloud.com/search/?wd=ModifySuperPlayerConfig&type=document&lang=en)
+ * * Delete: [DeleteSuperPlayerConfig](https://www.tencentcloud.com/search/?wd=DeleteSuperPlayerConfig&type=document&lang=en)
+ *
+ * ## Import
+ *
+ * VOD super player config can be imported using the name, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Vod/superPlayerConfig:SuperPlayerConfig foo tf-super-player
+ * ```
+ */
 export class SuperPlayerConfig extends pulumi.CustomResource {
     /**
      * Get an existing SuperPlayerConfig resource's state with the given name, ID, and optional extra

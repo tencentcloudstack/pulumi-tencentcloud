@@ -13,12 +13,42 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Tcmq
     /// <summary>
     /// Provides a resource to create a tcmq subscribe
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Tcmq.Subscribe("example", new()
+    ///     {
+    ///         TopicName = "topic_name",
+    ///         SubscriptionName = "subscription_name",
+    ///         Protocol = "http",
+    ///         Endpoint = "http://xxxxxx",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [CreateCmqSubscribe](https://www.tencentcloud.com/search/?wd=CreateCmqSubscribe&amp;type=document&amp;lang=en)
+    /// * Read: [DescribeCmqSubscriptionDetail](https://www.tencentcloud.com/search/?wd=DescribeCmqSubscriptionDetail&amp;type=document&amp;lang=en)
+    /// * Update: [ModifyCmqSubscriptionAttribute](https://www.tencentcloud.com/search/?wd=ModifyCmqSubscriptionAttribute&amp;type=document&amp;lang=en)
+    /// * Delete: [DeleteCmqSubscribe](https://www.tencentcloud.com/search/?wd=DeleteCmqSubscribe&amp;type=document&amp;lang=en)
+    /// 
     /// ## Import
     /// 
     /// tcmq subscribe can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import tencentcloud:Tcmq/subscribe:Subscribe subscribe subscribe_id
+    /// $ pulumi import tencentcloud:Tcmq/subscribe:Subscribe example subscribe_id
     /// ```
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Tcmq/subscribe:Subscribe")]

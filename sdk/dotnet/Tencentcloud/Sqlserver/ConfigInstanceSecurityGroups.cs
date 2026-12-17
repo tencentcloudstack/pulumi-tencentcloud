@@ -10,6 +10,99 @@ using Pulumi;
 
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Sqlserver
 {
+    /// <summary>
+    /// Provides a resource to create a sqlserver ConfigInstanceSecurityGroups
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "sqlserver",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[4]?.Name),
+    ///         Name = "subnet-example",
+    ///         VpcId = vpc.Id,
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         IsMulticast = false,
+    ///     });
+    /// 
+    ///     var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+    ///     {
+    ///         Name = "sg-example",
+    ///         Description = "desc.",
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Sqlserver.BasicInstance("example", new()
+    ///     {
+    ///         Name = "tf-example",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[4]?.Name),
+    ///         ChargeType = "POSTPAID_BY_HOUR",
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         ProjectId = 0,
+    ///         Memory = 4,
+    ///         Storage = 100,
+    ///         Cpu = 2,
+    ///         MachineType = "CLOUD_PREMIUM",
+    ///         MaintenanceWeekSets = new[]
+    ///         {
+    ///             1,
+    ///             2,
+    ///             3,
+    ///         },
+    ///         MaintenanceStartTime = "09:00",
+    ///         MaintenanceTimeSpan = 3,
+    ///         Tags = 
+    ///         {
+    ///             { "test", "test" },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleConfigInstanceSecurityGroups = new Tencentcloud.Sqlserver.ConfigInstanceSecurityGroups("example", new()
+    ///     {
+    ///         InstanceId = example.Id,
+    ///         SecurityGroupIdSets = new[]
+    ///         {
+    ///             securityGroup.Id,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/document/api/238/72727)
+    /// * Read: [DescribeDBSecurityGroups](https://www.tencentcloud.com/document/api/238/72730)
+    /// * Update: [ModifyDBInstanceSecurityGroups](https://www.tencentcloud.com/document/api/238/72727)
+    /// 
+    /// ## Import
+    /// 
+    /// sqlserver ConfigInstanceSecurityGroups can be imported using the id, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import tencentcloud:Sqlserver/configInstanceSecurityGroups:ConfigInstanceSecurityGroups example mssql-i9ma6oy7
+    /// ```
+    /// </summary>
     [TencentcloudResourceType("tencentcloud:Sqlserver/configInstanceSecurityGroups:ConfigInstanceSecurityGroups")]
     public partial class ConfigInstanceSecurityGroups : global::Pulumi.CustomResource
     {

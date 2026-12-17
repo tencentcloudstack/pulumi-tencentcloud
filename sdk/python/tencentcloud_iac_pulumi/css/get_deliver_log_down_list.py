@@ -50,6 +50,9 @@ class GetDeliverLogDownListResult:
     @_builtins.property
     @pulumi.getter(name="logInfoLists")
     def log_info_lists(self) -> Sequence['outputs.GetDeliverLogDownListLogInfoListResult']:
+        """
+        List of log information.
+        """
         return pulumi.get(self, "log_info_lists")
 
     @_builtins.property
@@ -72,7 +75,16 @@ class AwaitableGetDeliverLogDownListResult(GetDeliverLogDownListResult):
 def get_deliver_log_down_list(result_output_file: Optional[_builtins.str] = None,
                               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDeliverLogDownListResult:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of css deliver_log_down_list
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDeliverLogDownList](https://www.tencentcloud.com/search/?wd=DescribeDeliverLogDownList&type=document&lang=en)
+
+
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['resultOutputFile'] = result_output_file
@@ -86,7 +98,16 @@ def get_deliver_log_down_list(result_output_file: Optional[_builtins.str] = None
 def get_deliver_log_down_list_output(result_output_file: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDeliverLogDownListResult]:
     """
-    Use this data source to access information about an existing resource.
+    Use this data source to query detailed information of css deliver_log_down_list
+
+    ## API Reference
+
+    This data source queries the following TencentCloud APIs:
+
+    * Read: [DescribeDeliverLogDownList](https://www.tencentcloud.com/search/?wd=DescribeDeliverLogDownList&type=document&lang=en)
+
+
+    :param _builtins.str result_output_file: Used to save results.
     """
     __args__ = {}
     __args__['resultOutputFile'] = result_output_file

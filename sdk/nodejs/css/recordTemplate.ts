@@ -6,6 +6,96 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * Provides a resource to create a css recordTemplate
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const recordTemplate = new tencentcloud.css.RecordTemplate("record_template", {
+ *     templateName: "demo",
+ *     description: "this is demo",
+ *     flvParam: {
+ *         recordInterval: 30,
+ *         storageTime: 2,
+ *         enable: 0,
+ *         vodSubAppId: 123,
+ *         vodFileName: "demo",
+ *         procedure: "",
+ *         storageMode: "Normal",
+ *         classId: 123,
+ *     },
+ *     hlsParam: {
+ *         recordInterval: 40,
+ *         storageTime: 2,
+ *         enable: 1,
+ *         vodSubAppId: 123,
+ *         vodFileName: "test",
+ *         procedure: "",
+ *         storageMode: "Cold",
+ *         classId: 123,
+ *     },
+ *     mp4Param: {
+ *         recordInterval: 45,
+ *         storageTime: 56,
+ *         enable: 0,
+ *         vodSubAppId: 234,
+ *         vodFileName: "test",
+ *         procedure: "",
+ *         storageMode: "Cold",
+ *         classId: 123,
+ *     },
+ *     aacParam: {
+ *         recordInterval: 5678,
+ *         storageTime: 1234,
+ *         enable: 1,
+ *         vodSubAppId: 123,
+ *         vodFileName: "test",
+ *         procedure: "",
+ *         storageMode: "Normal",
+ *         classId: 123,
+ *     },
+ *     isDelayLive: 1,
+ *     hlsSpecialParam: {
+ *         flowContinueDuration: 1200,
+ *     },
+ *     mp3Param: {
+ *         recordInterval: 100,
+ *         storageTime: 100,
+ *         enable: 1,
+ *         vodSubAppId: 123,
+ *         vodFileName: "test",
+ *         procedure: "",
+ *         storageMode: "Normal",
+ *         classId: 123,
+ *     },
+ *     removeWatermark: true,
+ *     flvSpecialParam: {
+ *         uploadInRecording: true,
+ *     },
+ * });
+ * ```
+ *
+ * ## API Reference
+ *
+ * This resource interacts with the following TencentCloud APIs:
+ *
+ * * Create: [CreateLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30845)
+ * * Read: [DescribeLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30840)
+ * * Update: [ModifyLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30838)
+ * * Delete: [DeleteLiveRecordTemplate](https://www.tencentcloud.com/document/api/267/30842)
+ *
+ * ## Import
+ *
+ * css recordTemplate can be imported using the id, e.g.
+ *
+ * ```sh
+ * $ pulumi import tencentcloud:Css/recordTemplate:RecordTemplate record_template templateId
+ * ```
+ */
 export class RecordTemplate extends pulumi.CustomResource {
     /**
      * Get an existing RecordTemplate resource's state with the given name, ID, and optional extra

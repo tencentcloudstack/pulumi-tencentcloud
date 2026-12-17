@@ -5,7 +5,7 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * Provides a resource to create a organization identityCenterRoleConfigurationPermissionPolicyAttachment
+ * Provides a resource to create a organization identity center role configuration permission policy attachment
  *
  * ## Example Usage
  *
@@ -13,10 +13,10 @@ import * as utilities from "../utilities";
  * import * as pulumi from "@pulumi/pulumi";
  * import * as tencentcloud from "@tencentcloud_iac/pulumi";
  *
- * const identityCenterRoleConfigurationPermissionPolicyAttachment = new tencentcloud.identity.CenterRoleConfigurationPermissionPolicyAttachment("identity_center_role_configuration_permission_policy_attachment", {
+ * const example = new tencentcloud.identity.CenterRoleConfigurationPermissionPolicyAttachment("example", {
  *     zoneId: "z-xxxxxx",
  *     roleConfigurationId: "rc-xxxxxx",
- *     rolePolicyId: Number(xxxxxx),
+ *     rolePolicyId: 12345,
  * });
  * ```
  *
@@ -30,10 +30,10 @@ import * as utilities from "../utilities";
  *
  * ## Import
  *
- * organization identityCenterRoleConfigurationPermissionPolicyAttachment can be imported using the id, e.g.
+ * organization identity center role configuration permission policy attachment can be imported using the id, e.g.
  *
  * ```sh
- * $ pulumi import tencentcloud:Identity/centerRoleConfigurationPermissionPolicyAttachment:CenterRoleConfigurationPermissionPolicyAttachment identity_center_role_configuration_permission_policy_attachment ${zoneId}#${roleConfigurationId}#${rolePolicyIdString}
+ * $ pulumi import tencentcloud:Identity/centerRoleConfigurationPermissionPolicyAttachment:CenterRoleConfigurationPermissionPolicyAttachment example ${zoneId}#${roleConfigurationId}#${rolePolicyIdString}
  * ```
  */
 export class CenterRoleConfigurationPermissionPolicyAttachment extends pulumi.CustomResource {

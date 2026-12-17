@@ -148,6 +148,232 @@ data "tencentcloud_ha_getvips" "haVips" {
 </div>
 
 
+### Query HA vips by filters
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const haVips = tencentcloud.ha.getVips({
+    name: "tf-example",
+});
+const haVips2 = tencentcloud.ha.getVips({
+    id: "havip-rg9y1k2c",
+});
+const haVips3 = tencentcloud.ha.getVips({
+    vpcId: "vpc-q23dnivj",
+});
+const haVips4 = tencentcloud.ha.getVips({
+    subnetId: "subnet-g6c7yi7o",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+ha_vips = tencentcloud.ha.get_vips(name="tf-example")
+ha_vips2 = tencentcloud.ha.get_vips(id="havip-rg9y1k2c")
+ha_vips3 = tencentcloud.ha.get_vips(vpc_id="vpc-q23dnivj")
+ha_vips4 = tencentcloud.ha.get_vips(subnet_id="subnet-g6c7yi7o")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ha"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := ha.GetVips(ctx, &ha.GetVipsArgs{
+			Name: pulumi.StringRef("tf-example"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = ha.GetVips(ctx, &ha.GetVipsArgs{
+			Id: pulumi.StringRef("havip-rg9y1k2c"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = ha.GetVips(ctx, &ha.GetVipsArgs{
+			VpcId: pulumi.StringRef("vpc-q23dnivj"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = ha.GetVips(ctx, &ha.GetVipsArgs{
+			SubnetId: pulumi.StringRef("subnet-g6c7yi7o"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var haVips = Tencentcloud.Ha.GetVips.Invoke(new()
+    {
+        Name = "tf-example",
+    });
+
+    var haVips2 = Tencentcloud.Ha.GetVips.Invoke(new()
+    {
+        Id = "havip-rg9y1k2c",
+    });
+
+    var haVips3 = Tencentcloud.Ha.GetVips.Invoke(new()
+    {
+        VpcId = "vpc-q23dnivj",
+    });
+
+    var haVips4 = Tencentcloud.Ha.GetVips.Invoke(new()
+    {
+        SubnetId = "subnet-g6c7yi7o",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Ha.HaFunctions;
+import com.pulumi.tencentcloud.Ha.inputs.GetVipsArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var haVips = HaFunctions.getVips(GetVipsArgs.builder()
+            .name("tf-example")
+            .build());
+
+        final var haVips2 = HaFunctions.getVips(GetVipsArgs.builder()
+            .id("havip-rg9y1k2c")
+            .build());
+
+        final var haVips3 = HaFunctions.getVips(GetVipsArgs.builder()
+            .vpcId("vpc-q23dnivj")
+            .build());
+
+        final var haVips4 = HaFunctions.getVips(GetVipsArgs.builder()
+            .subnetId("subnet-g6c7yi7o")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  haVips:
+    fn::invoke:
+      function: tencentcloud:Ha:getVips
+      arguments:
+        name: tf-example
+  haVips2:
+    fn::invoke:
+      function: tencentcloud:Ha:getVips
+      arguments:
+        id: havip-rg9y1k2c
+  haVips3:
+    fn::invoke:
+      function: tencentcloud:Ha:getVips
+      arguments:
+        vpcId: vpc-q23dnivj
+  haVips4:
+    fn::invoke:
+      function: tencentcloud:Ha:getVips
+      arguments:
+        subnetId: subnet-g6c7yi7o
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_ha_getvips" "haVips" {
+  name = "tf-example"
+}
+data "tencentcloud_ha_getvips" "haVips2" {
+  id = "havip-rg9y1k2c"
+}
+data "tencentcloud_ha_getvips" "haVips3" {
+  vpc_id = "vpc-q23dnivj"
+}
+data "tencentcloud_ha_getvips" "haVips4" {
+  subnet_id = "subnet-g6c7yi7o"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeHaVips](https://www.tencentcloud.com/document/api/215/34762)
 
 
 

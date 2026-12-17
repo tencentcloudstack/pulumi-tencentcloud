@@ -103,20 +103,56 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     ///         Name = "tf-redis-sg",
     ///     });
     /// 
-    ///     var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
+    ///     var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
     ///     {
     ///         SecurityGroupId = securityGroup.Id,
     ///         Ingresses = new[]
     ///         {
-    ///             "ACCEPT#192.168.1.0/24#80#TCP",
-    ///             "DROP#8.8.8.8#80,90#UDP",
-    ///             "DROP#0.0.0.0/0#80-90#TCP",
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "192.168.1.0/24",
+    ///                 Protocol = "TCP",
+    ///                 Port = "80",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "8.8.8.8",
+    ///                 Protocol = "UDP",
+    ///                 Port = "80,90",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "TCP",
+    ///                 Port = "80-90",
+    ///             },
     ///         },
     ///         Egresses = new[]
     ///         {
-    ///             "ACCEPT#192.168.0.0/16#ALL#TCP",
-    ///             "ACCEPT#10.0.0.0/8#ALL#ICMP",
-    ///             "DROP#0.0.0.0/0#ALL#ALL",
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "192.168.0.0/16",
+    ///                 Protocol = "TCP",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "10.0.0.0/8",
+    ///                 Protocol = "ICMP",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
     ///         },
     ///     });
     /// 
@@ -134,7 +170,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     ///         Password = "Password@123",
     ///         SecurityGroups = new[]
     ///         {
-    ///             securityGroup.Id,
+    ///             sgRule.Id,
     ///         },
     ///         RedisReplicasNum = redisReplicasNum,
     ///         RedisShardNum = 1,
@@ -190,20 +226,56 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     ///         Name = "tf-redis-sg",
     ///     });
     /// 
-    ///     var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
+    ///     var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
     ///     {
     ///         SecurityGroupId = securityGroup.Id,
     ///         Ingresses = new[]
     ///         {
-    ///             "ACCEPT#192.168.1.0/24#80#TCP",
-    ///             "DROP#8.8.8.8#80,90#UDP",
-    ///             "DROP#0.0.0.0/0#80-90#TCP",
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "192.168.1.0/24",
+    ///                 Protocol = "TCP",
+    ///                 Port = "80",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "8.8.8.8",
+    ///                 Protocol = "UDP",
+    ///                 Port = "80,90",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "TCP",
+    ///                 Port = "80-90",
+    ///             },
     ///         },
     ///         Egresses = new[]
     ///         {
-    ///             "ACCEPT#192.168.0.0/16#ALL#TCP",
-    ///             "ACCEPT#10.0.0.0/8#ALL#ICMP",
-    ///             "DROP#0.0.0.0/0#ALL#ALL",
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "192.168.0.0/16",
+    ///                 Protocol = "TCP",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "10.0.0.0/8",
+    ///                 Protocol = "ICMP",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
     ///         },
     ///     });
     /// 
@@ -221,7 +293,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     ///         SubnetId = subnet.Id,
     ///         SecurityGroups = new[]
     ///         {
-    ///             securityGroup.Id,
+    ///             sgRule.Id,
     ///         },
     ///         ChargeType = "PREPAID",
     ///         PrepaidPeriod = 1,
@@ -271,20 +343,56 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     ///         Name = "tf-redis-sg",
     ///     });
     /// 
-    ///     var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
+    ///     var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
     ///     {
     ///         SecurityGroupId = securityGroup.Id,
     ///         Ingresses = new[]
     ///         {
-    ///             "ACCEPT#192.168.1.0/24#80#TCP",
-    ///             "DROP#8.8.8.8#80,90#UDP",
-    ///             "DROP#0.0.0.0/0#80-90#TCP",
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "192.168.1.0/24",
+    ///                 Protocol = "TCP",
+    ///                 Port = "80",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "8.8.8.8",
+    ///                 Protocol = "UDP",
+    ///                 Port = "80,90",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "TCP",
+    ///                 Port = "80-90",
+    ///             },
     ///         },
     ///         Egresses = new[]
     ///         {
-    ///             "ACCEPT#192.168.0.0/16#ALL#TCP",
-    ///             "ACCEPT#10.0.0.0/8#ALL#ICMP",
-    ///             "DROP#0.0.0.0/0#ALL#ALL",
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "192.168.0.0/16",
+    ///                 Protocol = "TCP",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "ACCEPT",
+    ///                 CidrBlock = "10.0.0.0/8",
+    ///                 Protocol = "ICMP",
+    ///                 Port = "ALL",
+    ///             },
+    ///             new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+    ///             {
+    ///                 Action = "DROP",
+    ///                 CidrBlock = "0.0.0.0/0",
+    ///                 Protocol = "ALL",
+    ///                 Port = "ALL",
+    ///             },
     ///         },
     ///     });
     /// 
@@ -303,7 +411,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     ///         SubnetId = subnet.Id,
     ///         SecurityGroups = new[]
     ///         {
-    ///             securityGroup.Id,
+    ///             sgRule.Id,
     ///         },
     ///     });
     /// 
@@ -407,7 +515,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     ///         SubnetId = subnet.Id,
     ///         SecurityGroups = new[]
     ///         {
-    ///             securityGroup.Id,
+    ///             sgRule.Id,
     ///         },
     ///         ForceDelete = true,
     ///     });

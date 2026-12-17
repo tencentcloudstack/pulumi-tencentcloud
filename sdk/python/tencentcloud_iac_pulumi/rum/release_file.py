@@ -234,7 +234,39 @@ class ReleaseFile(pulumi.CustomResource):
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Create a ReleaseFile resource with the given unique name, props, and options.
+        Provides a resource to create a rum release file
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.rum.ReleaseFile("example",
+            project_id=123,
+            version="1.0",
+            file_key="120000-last-1632921299138-index.js.map",
+            file_name="index.js.map",
+            file_hash="b148c43fd81d845ba7cc6907928ce430",
+            release_file_id=1)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateReleaseFile](https://www.tencentcloud.com/document/api/1131/45345)
+        * Read: [DescribeReleaseFiles](https://www.tencentcloud.com/document/api/1131/45305)
+        * Delete: [DeleteReleaseFile](https://www.tencentcloud.com/document/api/1131/45336)
+
+        ## Import
+
+        rum release_file can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Rum/releaseFile:ReleaseFile example projectId#releaseFileId
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -252,7 +284,39 @@ class ReleaseFile(pulumi.CustomResource):
                  args: ReleaseFileArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Create a ReleaseFile resource with the given unique name, props, and options.
+        Provides a resource to create a rum release file
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.rum.ReleaseFile("example",
+            project_id=123,
+            version="1.0",
+            file_key="120000-last-1632921299138-index.js.map",
+            file_name="index.js.map",
+            file_hash="b148c43fd81d845ba7cc6907928ce430",
+            release_file_id=1)
+        ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateReleaseFile](https://www.tencentcloud.com/document/api/1131/45345)
+        * Read: [DescribeReleaseFiles](https://www.tencentcloud.com/document/api/1131/45305)
+        * Delete: [DeleteReleaseFile](https://www.tencentcloud.com/document/api/1131/45336)
+
+        ## Import
+
+        rum release_file can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import tencentcloud:Rum/releaseFile:ReleaseFile example projectId#releaseFileId
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ReleaseFileArgs args: The arguments to use to populate this resource's properties.

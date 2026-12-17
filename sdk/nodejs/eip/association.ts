@@ -11,6 +11,105 @@ import * as utilities from "../utilities";
  *
  * ## Example Usage
  *
+ * ### Bind elastic public IP By Instance ID
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cvm",
+ * });
+ * const image = tencentcloud.images.getInstance({
+ *     imageTypes: ["PUBLIC_IMAGE"],
+ *     imageNameRegex: "Final",
+ * });
+ * const instanceTypes = zones.then(zones => tencentcloud.instance.getTypes({
+ *     filters: [
+ *         {
+ *             name: "zone",
+ *             values: [zones.zones?.[0]?.name],
+ *         },
+ *         {
+ *             name: "instance-family",
+ *             values: ["S5"],
+ *         },
+ *     ],
+ *     cpuCoreCount: 2,
+ *     excludeSoldOut: true,
+ * }));
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "example-vpc",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "example-vpc",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const eip = new tencentcloud.eip.Instance("eip", {
+ *     name: "example-eip",
+ *     internetChargeType: "TRAFFIC_POSTPAID_BY_HOUR",
+ *     type: "EIP",
+ * });
+ * const example = new tencentcloud.instance.Instance("example", {
+ *     instanceName: "example-cvm",
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     imageId: image.then(image => image.images?.[0]?.imageId),
+ *     instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+ *     systemDiskType: "CLOUD_PREMIUM",
+ *     disableSecurityService: true,
+ *     disableMonitorService: true,
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ * });
+ * const exampleAssociation = new tencentcloud.eip.Association("example", {
+ *     eipId: eip.id,
+ *     instanceId: example.id,
+ * });
+ * ```
+ *
+ * ### Bind elastic public IP By elastic network card
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const zones = tencentcloud.availability.getZonesByProduct({
+ *     product: "cvm",
+ * });
+ * const vpc = new tencentcloud.vpc.Instance("vpc", {
+ *     name: "example-vpc",
+ *     cidrBlock: "10.0.0.0/16",
+ * });
+ * const subnet = new tencentcloud.subnet.Instance("subnet", {
+ *     availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+ *     name: "example-vpc",
+ *     vpcId: vpc.id,
+ *     cidrBlock: "10.0.0.0/16",
+ *     isMulticast: false,
+ * });
+ * const eni = new tencentcloud.eni.Instance("eni", {
+ *     name: "example-eni",
+ *     vpcId: vpc.id,
+ *     subnetId: subnet.id,
+ *     description: "eni desc",
+ *     ipv4Count: 1,
+ * });
+ * const eip = new tencentcloud.eip.Instance("eip", {
+ *     name: "example-eip",
+ *     internetChargeType: "TRAFFIC_POSTPAID_BY_HOUR",
+ *     type: "EIP",
+ * });
+ * const example = new tencentcloud.eip.Association("example", {
+ *     eipId: eip.id,
+ *     networkInterfaceId: eni.id,
+ *     privateIp: eni.ipv4Infos[0].ip,
+ * });
+ * ```
+ *
  * ### Bind elastic public IP By WAF(SaaS)
  *
  * ```typescript

@@ -12,6 +12,78 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Vpc
 {
     /// <summary>
     /// Provides a resource to create a vpc BandwidthPackageAttachment
+    /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    ///     {
+    ///         Product = "vpc",
+    ///     });
+    /// 
+    ///     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    ///     {
+    ///         Name = "vpc-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///     });
+    /// 
+    ///     var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    ///     {
+    ///         VpcId = vpc.Id,
+    ///         Name = "subnet-example",
+    ///         CidrBlock = "10.0.0.0/16",
+    ///         AvailabilityZone = zones.Apply(getZonesByProductResult =&gt; getZonesByProductResult.Zones[0]?.Name),
+    ///     });
+    /// 
+    ///     var example = new Tencentcloud.Vpc.BandwidthPackage("example", new()
+    ///     {
+    ///         NetworkType = "BGP",
+    ///         ChargeType = "TOP5_POSTPAID_BY_MONTH",
+    ///         BandwidthPackageName = "tf-example",
+    ///         Tags = 
+    ///         {
+    ///             { "createdBy", "terraform" },
+    ///         },
+    ///     });
+    /// 
+    ///     var exampleInstance = new Tencentcloud.Clb.Instance("example", new()
+    ///     {
+    ///         NetworkType = "INTERNAL",
+    ///         ClbName = "tf-example",
+    ///         ProjectId = 0,
+    ///         VpcId = vpc.Id,
+    ///         SubnetId = subnet.Id,
+    ///         Tags = 
+    ///         {
+    ///             { "createdBy", "terraform" },
+    ///         },
+    ///     });
+    /// 
+    ///     var attachment = new Tencentcloud.Vpc.BandwidthPackageAttachment("attachment", new()
+    ///     {
+    ///         ResourceId = exampleInstance.Id,
+    ///         BandwidthPackageId = example.Id,
+    ///         NetworkType = "BGP",
+    ///         ResourceType = "LoadBalance",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ## API Reference
+    /// 
+    /// This resource interacts with the following TencentCloud APIs:
+    /// 
+    /// * Create: [AddBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36923)
+    /// * Read: [DescribeBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/38516)
+    /// * Delete: [RemoveBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36917)
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Vpc/bandwidthPackageAttachment:BandwidthPackageAttachment")]
     public partial class BandwidthPackageAttachment : global::Pulumi.CustomResource
