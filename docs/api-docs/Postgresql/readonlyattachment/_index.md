@@ -28,9 +28,9 @@ Use this resource to create postgresql readonly attachment.
 import * as pulumi from "@pulumi/pulumi";
 import * as tencentcloud from "@tencentcloud_iac/pulumi";
 
-const attach = new tencentcloud.postgresql.ReadonlyAttachment("attach", {
-    dbInstanceId: foo.id,
-    readOnlyGroupId: group.id,
+const example = new tencentcloud.postgresql.ReadonlyAttachment("example", {
+    dbInstanceId: "pgro-k95qzetn",
+    readOnlyGroupId: "pgrogrp-test",
 });
 ```
 </pulumi-choosable>
@@ -42,9 +42,9 @@ const attach = new tencentcloud.postgresql.ReadonlyAttachment("attach", {
 import pulumi
 import tencentcloud_iac_pulumi as tencentcloud
 
-attach = tencentcloud.postgresql.ReadonlyAttachment("attach",
-    db_instance_id=foo["id"],
-    read_only_group_id=group["id"])
+example = tencentcloud.postgresql.ReadonlyAttachment("example",
+    db_instance_id="pgro-k95qzetn",
+    read_only_group_id="pgrogrp-test")
 ```
 </pulumi-choosable>
 </div>
@@ -61,9 +61,9 @@ import (
 
 func main() {
 	pulumi.Run(func(ctx *pulumi.Context) error {
-		_, err := postgresql.NewReadonlyAttachment(ctx, "attach", &postgresql.ReadonlyAttachmentArgs{
-			DbInstanceId:    pulumi.Any(foo.Id),
-			ReadOnlyGroupId: pulumi.Any(group.Id),
+		_, err := postgresql.NewReadonlyAttachment(ctx, "example", &postgresql.ReadonlyAttachmentArgs{
+			DbInstanceId:    pulumi.String("pgro-k95qzetn"),
+			ReadOnlyGroupId: pulumi.String("pgrogrp-test"),
 		})
 		if err != nil {
 			return err
@@ -85,10 +85,10 @@ using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
 
 return await Deployment.RunAsync(() => 
 {
-    var attach = new Tencentcloud.Postgresql.ReadonlyAttachment("attach", new()
+    var example = new Tencentcloud.Postgresql.ReadonlyAttachment("example", new()
     {
-        DbInstanceId = foo.Id,
-        ReadOnlyGroupId = @group.Id,
+        DbInstanceId = "pgro-k95qzetn",
+        ReadOnlyGroupId = "pgrogrp-test",
     });
 
 });
@@ -119,9 +119,9 @@ public class App {
     }
 
     public static void stack(Context ctx) {
-        var attach = new ReadonlyAttachment("attach", ReadonlyAttachmentArgs.builder()
-            .dbInstanceId(foo.id())
-            .readOnlyGroupId(group.id())
+        var example = new ReadonlyAttachment("example", ReadonlyAttachmentArgs.builder()
+            .dbInstanceId("pgro-k95qzetn")
+            .readOnlyGroupId("pgrogrp-test")
             .build());
 
     }
@@ -134,11 +134,11 @@ public class App {
 
 ```yaml
 resources:
-  attach:
+  example:
     type: tencentcloud:Postgresql:ReadonlyAttachment
     properties:
-      dbInstanceId: ${foo.id}
-      readOnlyGroupId: ${group.id}
+      dbInstanceId: pgro-k95qzetn
+      readOnlyGroupId: pgrogrp-test
 ```
 </pulumi-choosable>
 </div>
@@ -154,9 +154,9 @@ pulumi {
   }
 }
 
-resource "tencentcloud_postgresql_readonlyattachment" "attach" {
-  db_instance_id     = foo.id
-  read_only_group_id = group.id
+resource "tencentcloud_postgresql_readonlyattachment" "example" {
+  db_instance_id     = "pgro-k95qzetn"
+  read_only_group_id = "pgrogrp-test"
 }
 ```
 </pulumi-choosable>

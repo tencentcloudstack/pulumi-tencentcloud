@@ -20,6 +20,7 @@ A Pulumi package for creating and managing Tencent Cloud resources.
     <li><a href="address/" title="Address">Address</a></li>
     <li><a href="advisor/" title="Advisor">Advisor</a></li>
     <li><a href="ags/" title="Ags">Ags</a></li>
+    <li><a href="alb/" title="Alb">Alb</a></li>
     <li><a href="antiddos/" title="Antiddos">Antiddos</a></li>
     <li><a href="apigateway/" title="ApiGateway">ApiGateway</a></li>
     <li><a href="apm/" title="Apm">Apm</a></li>
@@ -43,6 +44,7 @@ A Pulumi package for creating and managing Tencent Cloud resources.
     <li><a href="cdn/" title="Cdn">Cdn</a></li>
     <li><a href="cdwdoris/" title="Cdwdoris">Cdwdoris</a></li>
     <li><a href="cdwpg/" title="Cdwpg">Cdwpg</a></li>
+    <li><a href="cetcd/" title="Cetcd">Cetcd</a></li>
     <li><a href="cfs/" title="Cfs">Cfs</a></li>
     <li><a href="cfw/" title="Cfw">Cfw</a></li>
     <li><a href="chdfs/" title="Chdfs">Chdfs</a></li>
@@ -62,6 +64,7 @@ A Pulumi package for creating and managing Tencent Cloud resources.
     <li><a href="cwp/" title="Cwp">Cwp</a></li>
     <li><a href="cynosdb/" title="Cynosdb">Cynosdb</a></li>
     <li><a href="dasb/" title="Dasb">Dasb</a></li>
+    <li><a href="databuddy/" title="Databuddy">Databuddy</a></li>
     <li><a href="dayu/" title="Dayu">Dayu</a></li>
     <li><a href="dbbrain/" title="Dbbrain">Dbbrain</a></li>
     <li><a href="dbdc/" title="Dbdc">Dbdc</a></li>
@@ -103,6 +106,7 @@ A Pulumi package for creating and managing Tencent Cloud resources.
     <li><a href="kms/" title="Kms">Kms</a></li>
     <li><a href="kubernetes/" title="Kubernetes">Kubernetes</a></li>
     <li><a href="lighthouse/" title="Lighthouse">Lighthouse</a></li>
+    <li><a href="makers/" title="Makers">Makers</a></li>
     <li><a href="mariadb/" title="Mariadb">Mariadb</a></li>
     <li><a href="mdl/" title="Mdl">Mdl</a></li>
     <li><a href="mongodb/" title="Mongodb">Mongodb</a></li>
@@ -159,6 +163,7 @@ A Pulumi package for creating and managing Tencent Cloud resources.
     <li><a href="tem/" title="Tem">Tem</a></li>
     <li><a href="teo/" title="Teo">Teo</a></li>
     <li><a href="thpc/" title="Thpc">Thpc</a></li>
+    <li><a href="tokenhub/" title="Tokenhub">Tokenhub</a></li>
     <li><a href="trocket/" title="Trocket">Trocket</a></li>
     <li><a href="tse/" title="Tse">Tse</a></li>
     <li><a href="tsf/" title="Tsf">Tsf</a></li>
@@ -187,6 +192,6 @@ A Pulumi package for creating and managing Tencent Cloud resources.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.0</dd>
+	<dd>0.3.1</dd>
 </dl>
 

@@ -32,6 +32,9 @@ import * as tencentcloud from "@tencentcloud_iac/pulumi";
 
 const config = new pulumi.Config();
 const availabilityZone = config.get("availabilityZone") || "ap-guangzhou-3";
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "vpc",
+});
 const vpc = new tencentcloud.vpc.Instance("vpc", {
     name: "vpc",
     cidrBlock: "10.0.0.0/16",
@@ -51,7 +54,7 @@ const subnetCDC = new tencentcloud.subnet.Instance("subnetCDC", {
     name: "subnet2",
     cidrBlock: "10.0.0.0/16",
     cdcId: "cluster-lchwgxhs",
-    availabilityZone: zones.zones[0].name,
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
     isMulticast: false,
 });
 ```
@@ -62,12 +65,14 @@ const subnetCDC = new tencentcloud.subnet.Instance("subnetCDC", {
 
 ```python
 import pulumi
+import pulumi_tencentcloud as tencentcloud
 import tencentcloud_iac_pulumi as tencentcloud
 
 config = pulumi.Config()
 availability_zone = config.get("availabilityZone")
 if availability_zone is None:
     availability_zone = "ap-guangzhou-3"
+zones = tencentcloud.availability.get_zones_by_product(product="vpc")
 vpc = tencentcloud.vpc.Instance("vpc",
     name="vpc",
     cidr_block="10.0.0.0/16")
@@ -85,7 +90,7 @@ subnet_cdc = tencentcloud.subnet.Instance("subnetCDC",
     name="subnet2",
     cidr_block="10.0.0.0/16",
     cdc_id="cluster-lchwgxhs",
-    availability_zone=zones["zones"][0]["name"],
+    availability_zone=zones.zones[0].name,
     is_multicast=False)
 ```
 </pulumi-choosable>
@@ -99,6 +104,7 @@ package main
 import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
 )
@@ -109,6 +115,12 @@ func main() {
 		availabilityZone := "ap-guangzhou-3"
 		if param := cfg.Get("availabilityZone"); param != "" {
 			availabilityZone = param
+		}
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "vpc",
+		}, nil)
+		if err != nil {
+			return err
 		}
 		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
 			Name:      pulumi.String("vpc"),
@@ -135,7 +147,7 @@ func main() {
 			Name:             pulumi.String("subnet2"),
 			CidrBlock:        pulumi.String("10.0.0.0/16"),
 			CdcId:            pulumi.String("cluster-lchwgxhs"),
-			AvailabilityZone: pulumi.Any(zones.Zones[0].Name),
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
 			IsMulticast:      pulumi.Bool(false),
 		})
 		if err != nil {
@@ -160,6 +172,11 @@ return await Deployment.RunAsync(() =>
 {
     var config = new Config();
     var availabilityZone = config.Get("availabilityZone") ?? "ap-guangzhou-3";
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "vpc",
+    });
+
     var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
     {
         Name = "vpc",
@@ -185,7 +202,7 @@ return await Deployment.RunAsync(() =>
         Name = "subnet2",
         CidrBlock = "10.0.0.0/16",
         CdcId = "cluster-lchwgxhs",
-        AvailabilityZone = zones.Zones[0].Name,
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
         IsMulticast = false,
     });
 
@@ -202,6 +219,8 @@ package generated_program;
 import com.pulumi.Context;
 import com.pulumi.Pulumi;
 import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Map;
@@ -217,6 +236,10 @@ public class App {
     public static void stack(Context ctx) {
         final var config = ctx.config();
         final var availabilityZone = config.get("availabilityZone").orElse("ap-guangzhou-3");
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("vpc")
+            .build());
+
         var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
             .name("vpc")
             .cidrBlock("10.0.0.0/16")
@@ -278,6 +301,12 @@ resources:
       cdcId: cluster-lchwgxhs
       availabilityZone: ${zones.zones[0].name}
       isMulticast: false
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: vpc
 ```
 </pulumi-choosable>
 </div>
@@ -291,6 +320,10 @@ pulumi {
       source = "pulumi/tencentcloud"
     }
   }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "vpc"
 }
 
 resource "tencentcloud_vpc_instance" "vpc" {
@@ -312,7 +345,7 @@ resource "tencentcloud_subnet_instance" "subnetCDC" {
   name              = "subnet2"
   cidr_block        = "10.0.0.0/16"
   cdc_id            = "cluster-lchwgxhs"
-  availability_zone = zones.zones[0].name
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
   is_multicast      = false
 }
 variable "availabilityZone" {
@@ -454,6 +487,261 @@ data "tencentcloud_vpc_getsubnets" "subnets" {
 </div>
 
 
+### Query subnets by filter
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const byVpc = tencentcloud.vpc.getSubnets({
+    vpcId: vpc.id,
+});
+const bySubnetId = tencentcloud.vpc.getSubnets({
+    subnetId: subnet.id,
+});
+const byName = tencentcloud.vpc.getSubnets({
+    name: subnet.name,
+});
+const byTags = tencentcloud.vpc.getSubnets({
+    tags: subnet.tags,
+});
+const byCdcId = tencentcloud.vpc.getSubnets({
+    cdcId: subnetCDC.cdcId,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+by_vpc = tencentcloud.vpc.get_subnets(vpc_id=vpc["id"])
+by_subnet_id = tencentcloud.vpc.get_subnets(subnet_id=subnet["id"])
+by_name = tencentcloud.vpc.get_subnets(name=subnet["name"])
+by_tags = tencentcloud.vpc.get_subnets(tags=subnet["tags"])
+by_cdc_id = tencentcloud.vpc.get_subnets(cdc_id=subnet_cdc["cdcId"])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+			VpcId: pulumi.StringRef(vpc.Id),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+			SubnetId: pulumi.StringRef(subnet.Id),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+			Name: pulumi.StringRef(subnet.Name),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+			Tags: pulumi.ToMap(subnet.Tags),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = vpc.GetSubnets(ctx, &vpc.GetSubnetsArgs{
+			CdcId: pulumi.StringRef(subnetCDC.CdcId),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var byVpc = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+    {
+        VpcId = vpc.Id,
+    });
+
+    var bySubnetId = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+    {
+        SubnetId = subnet.Id,
+    });
+
+    var byName = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+    {
+        Name = subnet.Name,
+    });
+
+    var byTags = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+    {
+        Tags = subnet.Tags,
+    });
+
+    var byCdcId = Tencentcloud.Vpc.GetSubnets.Invoke(new()
+    {
+        CdcId = subnetCDC.CdcId,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Vpc.VpcFunctions;
+import com.pulumi.tencentcloud.Vpc.inputs.GetSubnetsArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var byVpc = VpcFunctions.getSubnets(GetSubnetsArgs.builder()
+            .vpcId(vpc.id())
+            .build());
+
+        final var bySubnetId = VpcFunctions.getSubnets(GetSubnetsArgs.builder()
+            .subnetId(subnet.id())
+            .build());
+
+        final var byName = VpcFunctions.getSubnets(GetSubnetsArgs.builder()
+            .name(subnet.name())
+            .build());
+
+        final var byTags = VpcFunctions.getSubnets(GetSubnetsArgs.builder()
+            .tags(subnet.tags())
+            .build());
+
+        final var byCdcId = VpcFunctions.getSubnets(GetSubnetsArgs.builder()
+            .cdcId(subnetCDC.cdcId())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  byVpc:
+    fn::invoke:
+      function: tencentcloud:Vpc:getSubnets
+      arguments:
+        vpcId: ${vpc.id}
+  bySubnetId:
+    fn::invoke:
+      function: tencentcloud:Vpc:getSubnets
+      arguments:
+        subnetId: ${subnet.id}
+  byName:
+    fn::invoke:
+      function: tencentcloud:Vpc:getSubnets
+      arguments:
+        name: ${subnet.name}
+  byTags:
+    fn::invoke:
+      function: tencentcloud:Vpc:getSubnets
+      arguments:
+        tags: ${subnet.tags}
+  byCdcId:
+    fn::invoke:
+      function: tencentcloud:Vpc:getSubnets
+      arguments:
+        cdcId: ${subnetCDC.cdcId}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_vpc_getsubnets" "byVpc" {
+  vpc_id = vpc.id
+}
+data "tencentcloud_vpc_getsubnets" "bySubnetId" {
+  subnet_id = subnet.id
+}
+data "tencentcloud_vpc_getsubnets" "byName" {
+  name = subnet.name
+}
+data "tencentcloud_vpc_getsubnets" "byTags" {
+  tags = subnet.tags
+}
+data "tencentcloud_vpc_getsubnets" "byCdcId" {
+  cdc_id = subnetCDC.cdcId
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read:
+  - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+  - [DescribeSubnets](https://www.tencentcloud.com/document/api/215/15784)
 
 
 

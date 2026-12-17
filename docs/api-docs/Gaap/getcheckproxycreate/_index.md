@@ -24,40 +24,132 @@ Use this data source to query detailed information of gaap check proxy create
 <div>
 <pulumi-choosable type="language" values="javascript,typescript">
 
-```
-Example coming soon!
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = tencentcloud.gaap.getCheckProxyCreate({
+    accessRegion: "Guangzhou",
+    realServerRegion: "Beijing",
+    bandwidth: 10,
+    concurrent: 2,
+    ipAddressVersion: "IPv4",
+    networkType: "normal",
+    packageType: "Thunder",
+});
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="python">
 
-```
-Example coming soon!
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+example = tencentcloud.gaap.get_check_proxy_create(access_region="Guangzhou",
+    real_server_region="Beijing",
+    bandwidth=10,
+    concurrent=2,
+    ip_address_version="IPv4",
+    network_type="normal",
+    package_type="Thunder")
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="go">
 
-```
-Example coming soon!
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/gaap"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := gaap.GetCheckProxyCreate(ctx, &gaap.GetCheckProxyCreateArgs{
+			AccessRegion:     "Guangzhou",
+			RealServerRegion: "Beijing",
+			Bandwidth:        10,
+			Concurrent:       2,
+			IpAddressVersion: pulumi.StringRef("IPv4"),
+			NetworkType:      pulumi.StringRef("normal"),
+			PackageType:      pulumi.StringRef("Thunder"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="csharp">
 
-```
-Example coming soon!
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = Tencentcloud.Gaap.GetCheckProxyCreate.Invoke(new()
+    {
+        AccessRegion = "Guangzhou",
+        RealServerRegion = "Beijing",
+        Bandwidth = 10,
+        Concurrent = 2,
+        IpAddressVersion = "IPv4",
+        NetworkType = "normal",
+        PackageType = "Thunder",
+    });
+
+});
 ```
 </pulumi-choosable>
 </div>
 <div>
 <pulumi-choosable type="language" values="java">
 
-```
-Example coming soon!
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Gaap.GaapFunctions;
+import com.pulumi.tencentcloud.Gaap.inputs.GetCheckProxyCreateArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var example = GaapFunctions.getCheckProxyCreate(GetCheckProxyCreateArgs.builder()
+            .accessRegion("Guangzhou")
+            .realServerRegion("Beijing")
+            .bandwidth(10)
+            .concurrent(2)
+            .ipAddressVersion("IPv4")
+            .networkType("normal")
+            .packageType("Thunder")
+            .build());
+
+    }
+}
 ```
 </pulumi-choosable>
 </div>
@@ -66,7 +158,7 @@ Example coming soon!
 
 ```yaml
 variables:
-  checkProxyCreate:
+  example:
     fn::invoke:
       function: tencentcloud:Gaap:getCheckProxyCreate
       arguments:
@@ -77,7 +169,6 @@ variables:
         ipAddressVersion: IPv4
         networkType: normal
         packageType: Thunder
-        http3Supported: 0
 ```
 </pulumi-choosable>
 </div>
@@ -93,7 +184,7 @@ pulumi {
   }
 }
 
-data "tencentcloud_gaap_getcheckproxycreate" "checkProxyCreate" {
+data "tencentcloud_gaap_getcheckproxycreate" "example" {
   access_region      = "Guangzhou"
   real_server_region = "Beijing"
   bandwidth          = 10
@@ -101,7 +192,6 @@ data "tencentcloud_gaap_getcheckproxycreate" "checkProxyCreate" {
   ip_address_version = "IPv4"
   network_type       = "normal"
   package_type       = "Thunder"
-  http3_supported    = 0
 }
 ```
 </pulumi-choosable>

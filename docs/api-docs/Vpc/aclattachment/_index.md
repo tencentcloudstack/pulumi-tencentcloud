@@ -16,6 +16,360 @@ outputs:
 
 Provide a resource to attach an existing subnet to Network ACL.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "vpc",
+});
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "vpc-example",
+    cidrBlock: "10.0.0.0/16",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    vpcId: vpc.id,
+    name: "subnet-example",
+    cidrBlock: "10.0.0.0/16",
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+});
+const example = new tencentcloud.vpc.Acl("example", {
+    vpcId: vpc.id,
+    name: "tf-example",
+    ingresses: [
+        "ACCEPT#192.168.1.0/24#800#TCP",
+        "ACCEPT#192.168.1.0/24#800-900#TCP",
+    ],
+    egresses: [
+        "ACCEPT#192.168.1.0/24#800#TCP",
+        "ACCEPT#192.168.1.0/24#800-900#TCP",
+    ],
+});
+const attachment = new tencentcloud.vpc.AclAttachment("attachment", {
+    aclId: example.id,
+    subnetId: subnet.id,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="vpc-example",
+    cidr_block="10.0.0.0/16")
+subnet = tencentcloud.subnet.Instance("subnet",
+    vpc_id=vpc.id,
+    name="subnet-example",
+    cidr_block="10.0.0.0/16",
+    availability_zone=zones.zones[0].name)
+example = tencentcloud.vpc.Acl("example",
+    vpc_id=vpc.id,
+    name="tf-example",
+    ingresses=[
+        "ACCEPT#192.168.1.0/24#800#TCP",
+        "ACCEPT#192.168.1.0/24#800-900#TCP",
+    ],
+    egresses=[
+        "ACCEPT#192.168.1.0/24#800#TCP",
+        "ACCEPT#192.168.1.0/24#800-900#TCP",
+    ])
+attachment = tencentcloud.vpc.AclAttachment("attachment",
+    acl_id=example.id,
+    subnet_id=subnet.id)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "vpc",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("vpc-example"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			Name:             pulumi.String("subnet-example"),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+		})
+		if err != nil {
+			return err
+		}
+		example, err := vpc.NewAcl(ctx, "example", &vpc.AclArgs{
+			VpcId: vpc2.ID().ToIDOutput().ToStringOutput(),
+			Name:  pulumi.String("tf-example"),
+			Ingresses: pulumi.StringArray{
+				pulumi.String("ACCEPT#192.168.1.0/24#800#TCP"),
+				pulumi.String("ACCEPT#192.168.1.0/24#800-900#TCP"),
+			},
+			Egresses: pulumi.StringArray{
+				pulumi.String("ACCEPT#192.168.1.0/24#800#TCP"),
+				pulumi.String("ACCEPT#192.168.1.0/24#800-900#TCP"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewAclAttachment(ctx, "attachment", &vpc.AclAttachmentArgs{
+			AclId:    example.ID().ToIDOutput().ToStringOutput(),
+			SubnetId: subnet2.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "vpc",
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "vpc-example",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        VpcId = vpc.Id,
+        Name = "subnet-example",
+        CidrBlock = "10.0.0.0/16",
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+    });
+
+    var example = new Tencentcloud.Vpc.Acl("example", new()
+    {
+        VpcId = vpc.Id,
+        Name = "tf-example",
+        Ingresses = new[]
+        {
+            "ACCEPT#192.168.1.0/24#800#TCP",
+            "ACCEPT#192.168.1.0/24#800-900#TCP",
+        },
+        Egresses = new[]
+        {
+            "ACCEPT#192.168.1.0/24#800#TCP",
+            "ACCEPT#192.168.1.0/24#800-900#TCP",
+        },
+    });
+
+    var attachment = new Tencentcloud.Vpc.AclAttachment("attachment", new()
+    {
+        AclId = example.Id,
+        SubnetId = subnet.Id,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Vpc.Acl;
+import com.pulumi.tencentcloud.Vpc.AclArgs;
+import com.pulumi.tencentcloud.Vpc.AclAttachment;
+import com.pulumi.tencentcloud.Vpc.AclAttachmentArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("vpc")
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("vpc-example")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .vpcId(vpc.id())
+            .name("subnet-example")
+            .cidrBlock("10.0.0.0/16")
+            .availabilityZone(zones.zones()[0].name())
+            .build());
+
+        var example = new Acl("example", AclArgs.builder()
+            .vpcId(vpc.id())
+            .name("tf-example")
+            .ingresses(            
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP")
+            .egresses(            
+                "ACCEPT#192.168.1.0/24#800#TCP",
+                "ACCEPT#192.168.1.0/24#800-900#TCP")
+            .build());
+
+        var attachment = new AclAttachment("attachment", AclAttachmentArgs.builder()
+            .aclId(example.id())
+            .subnetId(subnet.id())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: vpc-example
+      cidrBlock: 10.0.0.0/16
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      vpcId: ${vpc.id}
+      name: subnet-example
+      cidrBlock: 10.0.0.0/16
+      availabilityZone: ${zones.zones[0].name}
+  example:
+    type: tencentcloud:Vpc:Acl
+    properties:
+      vpcId: ${vpc.id}
+      name: tf-example
+      ingresses:
+        - ACCEPT#192.168.1.0/24#800#TCP
+        - ACCEPT#192.168.1.0/24#800-900#TCP
+      egresses:
+        - ACCEPT#192.168.1.0/24#800#TCP
+        - ACCEPT#192.168.1.0/24#800-900#TCP
+  attachment:
+    type: tencentcloud:Vpc:AclAttachment
+    properties:
+      aclId: ${example.id}
+      subnetId: ${subnet.id}
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: vpc
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "vpc"
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "vpc-example"
+  cidr_block = "10.0.0.0/16"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  name              = "subnet-example"
+  cidr_block        = "10.0.0.0/16"
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+}
+resource "tencentcloud_vpc_acl" "example" {
+  vpc_id    = tencentcloud_vpc_instance.vpc.id
+  name      = "tf-example"
+  ingresses = ["ACCEPT#192.168.1.0/24#800#TCP", "ACCEPT#192.168.1.0/24#800-900#TCP"]
+  egresses  = ["ACCEPT#192.168.1.0/24#800#TCP", "ACCEPT#192.168.1.0/24#800-900#TCP"]
+}
+resource "tencentcloud_vpc_aclattachment" "attachment" {
+  acl_id    = tencentcloud_vpc_acl.example.id
+  subnet_id = tencentcloud_subnet_instance.subnet.id
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create: [AssociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35623)
+* Read: [DescribeNetworkAcls](https://www.tencentcloud.com/document/api/215/35620)
+* Delete: [DisassociateNetworkAclSubnets](https://www.tencentcloud.com/document/api/215/35619)
 
 
 ## Create AclAttachment Resource {#create}
@@ -906,6 +1260,7 @@ Acl attachment can be imported using the id, e.g.
 ```sh
 $ pulumi import tencentcloud:Vpc/aclAttachment:AclAttachment attachment acl-eotx5qsg#subnet-91x0geu6
 ```
+
 
 
 To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).

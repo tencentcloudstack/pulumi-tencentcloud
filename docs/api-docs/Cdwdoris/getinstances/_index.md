@@ -148,6 +148,261 @@ data "tencentcloud_cdwdoris_getinstances" "example" {
 </div>
 
 
+### Query cdwdoris instances by filter
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+// by instance Id
+const example = tencentcloud.cdwdoris.getInstances({
+    searchInstanceId: "cdwdoris-rhbflamd",
+});
+// by instance name
+const example2 = tencentcloud.cdwdoris.getInstances({
+    searchInstanceName: "tf-example",
+});
+// by instance tags
+const example3 = tencentcloud.cdwdoris.getInstances({
+    searchTags: [{
+        tagKey: "createBy",
+        tagValue: "Terraform",
+        allValue: 0,
+    }],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+# by instance Id
+example = tencentcloud.cdwdoris.get_instances(search_instance_id="cdwdoris-rhbflamd")
+# by instance name
+example2 = tencentcloud.cdwdoris.get_instances(search_instance_name="tf-example")
+# by instance tags
+example3 = tencentcloud.cdwdoris.get_instances(search_tags=[{
+    "tag_key": "createBy",
+    "tag_value": "Terraform",
+    "all_value": 0,
+}])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cdwdoris"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		// by instance Id
+		_, err := cdwdoris.GetInstances(ctx, &cdwdoris.GetInstancesArgs{
+			SearchInstanceId: pulumi.StringRef("cdwdoris-rhbflamd"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// by instance name
+		_, err = cdwdoris.GetInstances(ctx, &cdwdoris.GetInstancesArgs{
+			SearchInstanceName: pulumi.StringRef("tf-example"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// by instance tags
+		_, err = cdwdoris.GetInstances(ctx, &cdwdoris.GetInstancesArgs{
+			SearchTags: []cdwdoris.GetInstancesSearchTag{
+				{
+					TagKey:   pulumi.StringRef("createBy"),
+					TagValue: pulumi.StringRef("Terraform"),
+					AllValue: pulumi.IntRef(0),
+				},
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    // by instance Id
+    var example = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+    {
+        SearchInstanceId = "cdwdoris-rhbflamd",
+    });
+
+    // by instance name
+    var example2 = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+    {
+        SearchInstanceName = "tf-example",
+    });
+
+    // by instance tags
+    var example3 = Tencentcloud.Cdwdoris.GetInstances.Invoke(new()
+    {
+        SearchTags = new[]
+        {
+            new Tencentcloud.Cdwdoris.Inputs.GetInstancesSearchTagInputArgs
+            {
+                TagKey = "createBy",
+                TagValue = "Terraform",
+                AllValue = 0,
+            },
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Cdwdoris.CdwdorisFunctions;
+import com.pulumi.tencentcloud.Cdwdoris.inputs.GetInstancesArgs;
+import com.pulumi.tencentcloud.Cdwdoris.inputs.GetInstancesSearchTagArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        // by instance Id
+        final var example = CdwdorisFunctions.getInstances(GetInstancesArgs.builder()
+            .searchInstanceId("cdwdoris-rhbflamd")
+            .build());
+
+        // by instance name
+        final var example2 = CdwdorisFunctions.getInstances(GetInstancesArgs.builder()
+            .searchInstanceName("tf-example")
+            .build());
+
+        // by instance tags
+        final var example3 = CdwdorisFunctions.getInstances(GetInstancesArgs.builder()
+            .searchTags(GetInstancesSearchTagArgs.builder()
+                .tagKey("createBy")
+                .tagValue("Terraform")
+                .allValue(0)
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  # by instance Id
+  example:
+    fn::invoke:
+      function: tencentcloud:Cdwdoris:getInstances
+      arguments:
+        searchInstanceId: cdwdoris-rhbflamd
+  # by instance name
+  example2:
+    fn::invoke:
+      function: tencentcloud:Cdwdoris:getInstances
+      arguments:
+        searchInstanceName: tf-example
+  # by instance tags
+  example3:
+    fn::invoke:
+      function: tencentcloud:Cdwdoris:getInstances
+      arguments:
+        searchTags:
+          - tagKey: createBy
+            tagValue: Terraform
+            allValue: 0
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_cdwdoris_getinstances" "example" {
+  search_instance_id = "cdwdoris-rhbflamd"
+}
+data "tencentcloud_cdwdoris_getinstances" "example2" {
+  search_instance_name = "tf-example"
+}
+data "tencentcloud_cdwdoris_getinstances" "example3" {
+  search_tags {
+    tag_key   = "createBy"
+    tag_value = "Terraform"
+    all_value = 0
+  }
+}
+
+# by instance Id
+# by instance name
+# by instance tags
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
 
 
 

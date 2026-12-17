@@ -16,6 +16,218 @@ outputs:
 
 Use this data source to query detailed information of cynosdb proxyNode
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const proxyNode = tencentcloud.cynosdb.getProxyNode({
+    orderBy: "CREATETIME",
+    orderByType: "DESC",
+    filters: [{
+        names: ["ClusterId"],
+        values: ["cynosdbmysql-cgd2gpwr"],
+        exactMatch: false,
+        name: "ClusterId",
+    }],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+proxy_node = tencentcloud.cynosdb.get_proxy_node(order_by="CREATETIME",
+    order_by_type="DESC",
+    filters=[{
+        "names": ["ClusterId"],
+        "values": ["cynosdbmysql-cgd2gpwr"],
+        "exact_match": False,
+        "name": "ClusterId",
+    }])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cynosdb"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := cynosdb.GetProxyNode(ctx, &cynosdb.GetProxyNodeArgs{
+			OrderBy:     pulumi.StringRef("CREATETIME"),
+			OrderByType: pulumi.StringRef("DESC"),
+			Filters: []cynosdb.GetProxyNodeFilter{
+				{
+					Names: []string{
+						"ClusterId",
+					},
+					Values: []string{
+						"cynosdbmysql-cgd2gpwr",
+					},
+					ExactMatch: pulumi.BoolRef(false),
+					Name:       pulumi.StringRef("ClusterId"),
+				},
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var proxyNode = Tencentcloud.Cynosdb.GetProxyNode.Invoke(new()
+    {
+        OrderBy = "CREATETIME",
+        OrderByType = "DESC",
+        Filters = new[]
+        {
+            new Tencentcloud.Cynosdb.Inputs.GetProxyNodeFilterInputArgs
+            {
+                Names = new[]
+                {
+                    "ClusterId",
+                },
+                Values = new[]
+                {
+                    "cynosdbmysql-cgd2gpwr",
+                },
+                ExactMatch = false,
+                Name = "ClusterId",
+            },
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Cynosdb.CynosdbFunctions;
+import com.pulumi.tencentcloud.Cynosdb.inputs.GetProxyNodeArgs;
+import com.pulumi.tencentcloud.Cynosdb.inputs.GetProxyNodeFilterArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var proxyNode = CynosdbFunctions.getProxyNode(GetProxyNodeArgs.builder()
+            .orderBy("CREATETIME")
+            .orderByType("DESC")
+            .filters(GetProxyNodeFilterArgs.builder()
+                .names("ClusterId")
+                .values("cynosdbmysql-cgd2gpwr")
+                .exactMatch(false)
+                .name("ClusterId")
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  proxyNode:
+    fn::invoke:
+      function: tencentcloud:Cynosdb:getProxyNode
+      arguments:
+        orderBy: CREATETIME
+        orderByType: DESC
+        filters:
+          - names:
+              - ClusterId
+            values:
+              - cynosdbmysql-cgd2gpwr
+            exactMatch: false
+            name: ClusterId
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_cynosdb_getproxynode" "proxyNode" {
+  order_by      = "CREATETIME"
+  order_by_type = "DESC"
+  filters {
+    names       = ["ClusterId"]
+    values      = ["cynosdbmysql-cgd2gpwr"]
+    exact_match = false
+    name        = "ClusterId"
+  }
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeProxyNodes](https://www.tencentcloud.com/document/api/1098/56557)
 
 
 

@@ -16,6 +16,227 @@ outputs:
 
 Use this data source to query detailed information of DNATs.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+// query by nat gateway id
+const foo = tencentcloud.dnats.getInstance({
+    natId: "nat-xfaq1",
+});
+// query by vpc id
+const foo2 = tencentcloud.dnats.getInstance({
+    vpcId: "vpc-xfqag",
+});
+// query by elastic ip
+const foo3 = tencentcloud.dnats.getInstance({
+    elasticIp: "123.207.115.136",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+# query by nat gateway id
+foo = tencentcloud.dnats.get_instance(nat_id="nat-xfaq1")
+# query by vpc id
+foo2 = tencentcloud.dnats.get_instance(vpc_id="vpc-xfqag")
+# query by elastic ip
+foo3 = tencentcloud.dnats.get_instance(elastic_ip="123.207.115.136")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dnats"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		// query by nat gateway id
+		_, err := dnats.GetInstance(ctx, &dnats.GetInstanceArgs{
+			NatId: pulumi.StringRef("nat-xfaq1"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// query by vpc id
+		_, err = dnats.GetInstance(ctx, &dnats.GetInstanceArgs{
+			VpcId: pulumi.StringRef("vpc-xfqag"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// query by elastic ip
+		_, err = dnats.GetInstance(ctx, &dnats.GetInstanceArgs{
+			ElasticIp: pulumi.StringRef("123.207.115.136"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    // query by nat gateway id
+    var foo = Tencentcloud.Dnats.GetInstance.Invoke(new()
+    {
+        NatId = "nat-xfaq1",
+    });
+
+    // query by vpc id
+    var foo2 = Tencentcloud.Dnats.GetInstance.Invoke(new()
+    {
+        VpcId = "vpc-xfqag",
+    });
+
+    // query by elastic ip
+    var foo3 = Tencentcloud.Dnats.GetInstance.Invoke(new()
+    {
+        ElasticIp = "123.207.115.136",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Dnats.DnatsFunctions;
+import com.pulumi.tencentcloud.Dnats.inputs.GetInstanceArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        // query by nat gateway id
+        final var foo = DnatsFunctions.getInstance(GetInstanceArgs.builder()
+            .natId("nat-xfaq1")
+            .build());
+
+        // query by vpc id
+        final var foo2 = DnatsFunctions.getInstance(GetInstanceArgs.builder()
+            .vpcId("vpc-xfqag")
+            .build());
+
+        // query by elastic ip
+        final var foo3 = DnatsFunctions.getInstance(GetInstanceArgs.builder()
+            .elasticIp("123.207.115.136")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  # query by nat gateway id
+  foo:
+    fn::invoke:
+      function: tencentcloud:Dnats:getInstance
+      arguments:
+        natId: nat-xfaq1
+  # query by vpc id
+  foo2:
+    fn::invoke:
+      function: tencentcloud:Dnats:getInstance
+      arguments:
+        vpcId: vpc-xfqag
+  # query by elastic ip
+  foo3:
+    fn::invoke:
+      function: tencentcloud:Dnats:getInstance
+      arguments:
+        elasticIp: 123.207.115.136
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_dnats_getinstance" "foo" {
+  nat_id = "nat-xfaq1"
+}
+data "tencentcloud_dnats_getinstance" "foo2" {
+  vpc_id = "vpc-xfqag"
+}
+data "tencentcloud_dnats_getinstance" "foo3" {
+  elastic_ip = "123.207.115.136"
+}
+
+# query by nat gateway id
+# query by vpc id
+# query by elastic ip
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeNatGatewayDestinationIpPortTranslationNatRules](https://www.tencentcloud.com/document/api/215/34753)
 
 
 

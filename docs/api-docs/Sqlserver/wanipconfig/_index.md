@@ -18,6 +18,623 @@ Provides a resource to create a sqlserver wan ip config
 
 ## Example Usage
 
+### Open wan ip for SQL instance
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.sqlserver.WanIpConfig("example", {
+    instanceId: "mssql-gy1lc54f",
+    enableWanIp: true,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.sqlserver.WanIpConfig("example",
+    instance_id="mssql-gy1lc54f",
+    enable_wan_ip=True)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := sqlserver.NewWanIpConfig(ctx, "example", &sqlserver.WanIpConfigArgs{
+			InstanceId:  pulumi.String("mssql-gy1lc54f"),
+			EnableWanIp: pulumi.Bool(true),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Sqlserver.WanIpConfig("example", new()
+    {
+        InstanceId = "mssql-gy1lc54f",
+        EnableWanIp = true,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Sqlserver.WanIpConfig;
+import com.pulumi.tencentcloud.Sqlserver.WanIpConfigArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new WanIpConfig("example", WanIpConfigArgs.builder()
+            .instanceId("mssql-gy1lc54f")
+            .enableWanIp(true)
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Sqlserver:WanIpConfig
+    properties:
+      instanceId: mssql-gy1lc54f
+      enableWanIp: true
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_sqlserver_wanipconfig" "example" {
+  instance_id   = "mssql-gy1lc54f"
+  enable_wan_ip = true
+}
+```
+</pulumi-choosable>
+</div>
+
+
+### Close wan ip for SQL instance
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.sqlserver.WanIpConfig("example", {
+    instanceId: "mssql-gy1lc54f",
+    enableWanIp: false,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.sqlserver.WanIpConfig("example",
+    instance_id="mssql-gy1lc54f",
+    enable_wan_ip=False)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := sqlserver.NewWanIpConfig(ctx, "example", &sqlserver.WanIpConfigArgs{
+			InstanceId:  pulumi.String("mssql-gy1lc54f"),
+			EnableWanIp: pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Sqlserver.WanIpConfig("example", new()
+    {
+        InstanceId = "mssql-gy1lc54f",
+        EnableWanIp = false,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Sqlserver.WanIpConfig;
+import com.pulumi.tencentcloud.Sqlserver.WanIpConfigArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new WanIpConfig("example", WanIpConfigArgs.builder()
+            .instanceId("mssql-gy1lc54f")
+            .enableWanIp(false)
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Sqlserver:WanIpConfig
+    properties:
+      instanceId: mssql-gy1lc54f
+      enableWanIp: false
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_sqlserver_wanipconfig" "example" {
+  instance_id   = "mssql-gy1lc54f"
+  enable_wan_ip = false
+}
+```
+</pulumi-choosable>
+</div>
+
+
+### Open wan ip for SQL read only group
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.sqlserver.WanIpConfig("example", {
+    instanceId: "mssql-gy1lc54f",
+    roGroupId: "mssqlrg-hyxotm31",
+    enableWanIp: true,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.sqlserver.WanIpConfig("example",
+    instance_id="mssql-gy1lc54f",
+    ro_group_id="mssqlrg-hyxotm31",
+    enable_wan_ip=True)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := sqlserver.NewWanIpConfig(ctx, "example", &sqlserver.WanIpConfigArgs{
+			InstanceId:  pulumi.String("mssql-gy1lc54f"),
+			RoGroupId:   pulumi.String("mssqlrg-hyxotm31"),
+			EnableWanIp: pulumi.Bool(true),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Sqlserver.WanIpConfig("example", new()
+    {
+        InstanceId = "mssql-gy1lc54f",
+        RoGroupId = "mssqlrg-hyxotm31",
+        EnableWanIp = true,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Sqlserver.WanIpConfig;
+import com.pulumi.tencentcloud.Sqlserver.WanIpConfigArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new WanIpConfig("example", WanIpConfigArgs.builder()
+            .instanceId("mssql-gy1lc54f")
+            .roGroupId("mssqlrg-hyxotm31")
+            .enableWanIp(true)
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Sqlserver:WanIpConfig
+    properties:
+      instanceId: mssql-gy1lc54f
+      roGroupId: mssqlrg-hyxotm31
+      enableWanIp: true
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_sqlserver_wanipconfig" "example" {
+  instance_id   = "mssql-gy1lc54f"
+  ro_group_id   = "mssqlrg-hyxotm31"
+  enable_wan_ip = true
+}
+```
+</pulumi-choosable>
+</div>
+
+
+### Close wan ip for SQL read only group
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.sqlserver.WanIpConfig("example", {
+    instanceId: "mssql-gy1lc54f",
+    roGroupId: "mssqlrg-hyxotm31",
+    enableWanIp: false,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.sqlserver.WanIpConfig("example",
+    instance_id="mssql-gy1lc54f",
+    ro_group_id="mssqlrg-hyxotm31",
+    enable_wan_ip=False)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := sqlserver.NewWanIpConfig(ctx, "example", &sqlserver.WanIpConfigArgs{
+			InstanceId:  pulumi.String("mssql-gy1lc54f"),
+			RoGroupId:   pulumi.String("mssqlrg-hyxotm31"),
+			EnableWanIp: pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Sqlserver.WanIpConfig("example", new()
+    {
+        InstanceId = "mssql-gy1lc54f",
+        RoGroupId = "mssqlrg-hyxotm31",
+        EnableWanIp = false,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Sqlserver.WanIpConfig;
+import com.pulumi.tencentcloud.Sqlserver.WanIpConfigArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new WanIpConfig("example", WanIpConfigArgs.builder()
+            .instanceId("mssql-gy1lc54f")
+            .roGroupId("mssqlrg-hyxotm31")
+            .enableWanIp(false)
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Sqlserver:WanIpConfig
+    properties:
+      instanceId: mssql-gy1lc54f
+      roGroupId: mssqlrg-hyxotm31
+      enableWanIp: false
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_sqlserver_wanipconfig" "example" {
+  instance_id   = "mssql-gy1lc54f"
+  ro_group_id   = "mssqlrg-hyxotm31"
+  enable_wan_ip = false
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create:
+  - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+  - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+  - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
+* Read:
+  - [DescribeDBInstances](https://www.tencentcloud.com/document/api/238/32115)
+  - [DescribeReadOnlyGroupList](https://www.tencentcloud.com/document/api/238/72738)
+* Update:
+  - [DescribeFlowStatus](https://www.tencentcloud.com/document/api/238/32113)
+  - [ModifyCloseWanIp](https://www.tencentcloud.com/document/api/238/72751)
+  - [ModifyOpenWanIp](https://www.tencentcloud.com/document/api/238/72750)
 
 
 

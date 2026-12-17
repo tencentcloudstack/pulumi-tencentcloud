@@ -22,6 +22,476 @@ Provides a CVM instance set resource.
 
 > **NOTE:** After run command `pulumi up`, must wait all cvms is ready, then run command `pulumi preview`, either it will cause state change.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const myFavoriteImage = tencentcloud.images.getInstance({
+    imageTypes: ["PUBLIC_IMAGE"],
+    osName: "Tencent Linux release 3.2 (Final)",
+});
+const myFavoriteInstanceTypes = tencentcloud.instance.getTypes({
+    filters: [{
+        name: "instance-family",
+        values: ["S3"],
+    }],
+    cpuCoreCount: 1,
+    memorySize: 1,
+});
+const myFavoriteZones = tencentcloud.availability.getZonesByProduct({
+    product: "cvm",
+});
+// Create VPC resource
+const app = new tencentcloud.vpc.Instance("app", {
+    cidrBlock: "10.0.0.0/16",
+    name: "awesome_app_vpc",
+});
+const appInstance = new tencentcloud.subnet.Instance("app", {
+    vpcId: app.id,
+    availabilityZone: myFavoriteZones.then(myFavoriteZones => myFavoriteZones.zones?.[0]?.name),
+    name: "awesome_app_subnet",
+    cidrBlock: "10.0.1.0/24",
+});
+// Create 10 CVM instances to host awesome_app
+const myAwesomeApp = new tencentcloud.instance.Set("my_awesome_app", {
+    instanceCount: 10,
+    instanceName: "awesome_app",
+    availabilityZone: myFavoriteZones.then(myFavoriteZones => myFavoriteZones.zones?.[0]?.name),
+    imageId: myFavoriteImage.then(myFavoriteImage => myFavoriteImage.images?.[0]?.imageId),
+    instanceType: myFavoriteInstanceTypes.then(myFavoriteInstanceTypes => myFavoriteInstanceTypes.instanceTypes?.[0]?.instanceType),
+    systemDiskType: "CLOUD_PREMIUM",
+    systemDiskSize: 50,
+    hostname: "user",
+    projectId: 0,
+    vpcId: app.id,
+    subnetId: appInstance.id,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+my_favorite_image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+    os_name="Tencent Linux release 3.2 (Final)")
+my_favorite_instance_types = tencentcloud.instance.get_types(filters=[{
+        "name": "instance-family",
+        "values": ["S3"],
+    }],
+    cpu_core_count=1,
+    memory_size=1)
+my_favorite_zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+# Create VPC resource
+app = tencentcloud.vpc.Instance("app",
+    cidr_block="10.0.0.0/16",
+    name="awesome_app_vpc")
+app_instance = tencentcloud.subnet.Instance("app",
+    vpc_id=app.id,
+    availability_zone=my_favorite_zones.zones[0].name,
+    name="awesome_app_subnet",
+    cidr_block="10.0.1.0/24")
+# Create 10 CVM instances to host awesome_app
+my_awesome_app = tencentcloud.instance.Set("my_awesome_app",
+    instance_count=10,
+    instance_name="awesome_app",
+    availability_zone=my_favorite_zones.zones[0].name,
+    image_id=my_favorite_image.images[0].image_id,
+    instance_type=my_favorite_instance_types.instance_types[0].instance_type,
+    system_disk_type="CLOUD_PREMIUM",
+    system_disk_size=50,
+    hostname="user",
+    project_id=0,
+    vpc_id=app.id,
+    subnet_id=app_instance.id)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		myFavoriteImage, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+			ImageTypes: []string{
+				"PUBLIC_IMAGE",
+			},
+			OsName: pulumi.StringRef("Tencent Linux release 3.2 (Final)"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		myFavoriteInstanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+			Filters: []instance.GetTypesFilter{
+				{
+					Name: "instance-family",
+					Values: []string{
+						"S3",
+					},
+				},
+			},
+			CpuCoreCount: pulumi.IntRef(1),
+			MemorySize:   pulumi.IntRef(1),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		myFavoriteZones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "cvm",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// Create VPC resource
+		app, err := vpc.NewInstance(ctx, "app", &vpc.InstanceArgs{
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+			Name:      pulumi.String("awesome_app_vpc"),
+		})
+		if err != nil {
+			return err
+		}
+		appInstance, err := subnet.NewInstance(ctx, "app", &subnet.InstanceArgs{
+			VpcId:            app.ID().ToIDOutput().ToStringOutput(),
+			AvailabilityZone: pulumi.String(myFavoriteZones.Zones[0].Name),
+			Name:             pulumi.String("awesome_app_subnet"),
+			CidrBlock:        pulumi.String("10.0.1.0/24"),
+		})
+		if err != nil {
+			return err
+		}
+		// Create 10 CVM instances to host awesome_app
+		_, err = instance.NewSet(ctx, "my_awesome_app", &instance.SetArgs{
+			InstanceCount:    pulumi.Int(10),
+			InstanceName:     pulumi.String("awesome_app"),
+			AvailabilityZone: pulumi.String(myFavoriteZones.Zones[0].Name),
+			ImageId:          pulumi.String(myFavoriteImage.Images[0].ImageId),
+			InstanceType:     pulumi.String(myFavoriteInstanceTypes.InstanceTypes[0].InstanceType),
+			SystemDiskType:   pulumi.String("CLOUD_PREMIUM"),
+			SystemDiskSize:   pulumi.Int(50),
+			Hostname:         pulumi.String("user"),
+			ProjectId:        pulumi.Int(0),
+			VpcId:            app.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:         appInstance.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var myFavoriteImage = Tencentcloud.Images.GetInstance.Invoke(new()
+    {
+        ImageTypes = new[]
+        {
+            "PUBLIC_IMAGE",
+        },
+        OsName = "Tencent Linux release 3.2 (Final)",
+    });
+
+    var myFavoriteInstanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    {
+        Filters = new[]
+        {
+            new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+            {
+                Name = "instance-family",
+                Values = new[]
+                {
+                    "S3",
+                },
+            },
+        },
+        CpuCoreCount = 1,
+        MemorySize = 1,
+    });
+
+    var myFavoriteZones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "cvm",
+    });
+
+    // Create VPC resource
+    var app = new Tencentcloud.Vpc.Instance("app", new()
+    {
+        CidrBlock = "10.0.0.0/16",
+        Name = "awesome_app_vpc",
+    });
+
+    var appInstance = new Tencentcloud.Subnet.Instance("app", new()
+    {
+        VpcId = app.Id,
+        AvailabilityZone = myFavoriteZones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        Name = "awesome_app_subnet",
+        CidrBlock = "10.0.1.0/24",
+    });
+
+    // Create 10 CVM instances to host awesome_app
+    var myAwesomeApp = new Tencentcloud.Instance.Set("my_awesome_app", new()
+    {
+        InstanceCount = 10,
+        InstanceName = "awesome_app",
+        AvailabilityZone = myFavoriteZones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        ImageId = myFavoriteImage.Apply(getInstanceResult => getInstanceResult.Images[0]?.ImageId),
+        InstanceType = myFavoriteInstanceTypes.Apply(getTypesResult => getTypesResult.InstanceTypes[0]?.InstanceType),
+        SystemDiskType = "CLOUD_PREMIUM",
+        SystemDiskSize = 50,
+        Hostname = "user",
+        ProjectId = 0,
+        VpcId = app.Id,
+        SubnetId = appInstance.Id,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Images.ImagesFunctions;
+import com.pulumi.tencentcloud.Images.inputs.GetInstanceArgs;
+import com.pulumi.tencentcloud.Instance.InstanceFunctions;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesArgs;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesFilterArgs;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Instance.Set;
+import com.pulumi.tencentcloud.Instance.SetArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var myFavoriteImage = ImagesFunctions.getInstance(GetInstanceArgs.builder()
+            .imageTypes("PUBLIC_IMAGE")
+            .osName("Tencent Linux release 3.2 (Final)")
+            .build());
+
+        final var myFavoriteInstanceTypes = InstanceFunctions.getTypes(GetTypesArgs.builder()
+            .filters(GetTypesFilterArgs.builder()
+                .name("instance-family")
+                .values("S3")
+                .build())
+            .cpuCoreCount(1)
+            .memorySize(1)
+            .build());
+
+        final var myFavoriteZones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("cvm")
+            .build());
+
+        // Create VPC resource
+        var app = new com.pulumi.tencentcloud.Vpc.Instance("app", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .cidrBlock("10.0.0.0/16")
+            .name("awesome_app_vpc")
+            .build());
+
+        var appInstance = new com.pulumi.tencentcloud.Subnet.Instance("appInstance", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .vpcId(app.id())
+            .availabilityZone(myFavoriteZones.zones()[0].name())
+            .name("awesome_app_subnet")
+            .cidrBlock("10.0.1.0/24")
+            .build());
+
+        // Create 10 CVM instances to host awesome_app
+        var myAwesomeApp = new Set("myAwesomeApp", SetArgs.builder()
+            .instanceCount(10)
+            .instanceName("awesome_app")
+            .availabilityZone(myFavoriteZones.zones()[0].name())
+            .imageId(myFavoriteImage.images()[0].imageId())
+            .instanceType(myFavoriteInstanceTypes.instanceTypes()[0].instanceType())
+            .systemDiskType("CLOUD_PREMIUM")
+            .systemDiskSize(50)
+            .hostname("user")
+            .projectId(0)
+            .vpcId(app.id())
+            .subnetId(appInstance.id())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  # Create VPC resource
+  app:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      cidrBlock: 10.0.0.0/16
+      name: awesome_app_vpc
+  appInstance:
+    type: tencentcloud:Subnet:Instance
+    name: app
+    properties:
+      vpcId: ${app.id}
+      availabilityZone: ${myFavoriteZones.zones[0].name}
+      name: awesome_app_subnet
+      cidrBlock: 10.0.1.0/24
+  # Create 10 CVM instances to host awesome_app
+  myAwesomeApp:
+    type: tencentcloud:Instance:Set
+    name: my_awesome_app
+    properties:
+      instanceCount: 10
+      instanceName: awesome_app
+      availabilityZone: ${myFavoriteZones.zones[0].name}
+      imageId: ${myFavoriteImage.images[0].imageId}
+      instanceType: ${myFavoriteInstanceTypes.instanceTypes[0].instanceType}
+      systemDiskType: CLOUD_PREMIUM
+      systemDiskSize: 50
+      hostname: user
+      projectId: 0
+      vpcId: ${app.id}
+      subnetId: ${appInstance.id}
+variables:
+  myFavoriteImage:
+    fn::invoke:
+      function: tencentcloud:Images:getInstance
+      arguments:
+        imageTypes:
+          - PUBLIC_IMAGE
+        osName: Tencent Linux release 3.2 (Final)
+  myFavoriteInstanceTypes:
+    fn::invoke:
+      function: tencentcloud:Instance:getTypes
+      arguments:
+        filters:
+          - name: instance-family
+            values:
+              - S3
+        cpuCoreCount: 1
+        memorySize: 1
+  myFavoriteZones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: cvm
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_images_getinstance" "myFavoriteImage" {
+  image_types = ["PUBLIC_IMAGE"]
+  os_name     = "Tencent Linux release 3.2 (Final)"
+}
+data "tencentcloud_instance_gettypes" "myFavoriteInstanceTypes" {
+  filters {
+    name   = "instance-family"
+    values = ["S3"]
+  }
+  cpu_core_count = 1
+  memory_size    = 1
+}
+data "tencentcloud_availability_getzonesbyproduct" "myFavoriteZones" {
+  product = "cvm"
+}
+
+// Create VPC resource
+resource "tencentcloud_vpc_instance" "app" {
+  cidr_block = "10.0.0.0/16"
+  name       = "awesome_app_vpc"
+}
+resource "tencentcloud_subnet_instance" "app" {
+  vpc_id            = tencentcloud_vpc_instance.app.id
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.myFavoriteZones.zones[0].name
+  name              = "awesome_app_subnet"
+  cidr_block        = "10.0.1.0/24"
+}
+// Create 10 CVM instances to host awesome_app
+resource "tencentcloud_instance_set" "my_awesome_app" {
+  instance_count    = 10
+  instance_name     = "awesome_app"
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.myFavoriteZones.zones[0].name
+  image_id          = data.tencentcloud_images_getinstance.myFavoriteImage.images[0].image_id
+  instance_type     = data.tencentcloud_instance_gettypes.myFavoriteInstanceTypes.instance_types[0].instance_type
+  system_disk_type  = "CLOUD_PREMIUM"
+  system_disk_size  = 50
+  hostname          = "user"
+  project_id        = 0
+  vpc_id            = tencentcloud_vpc_instance.app.id
+  subnet_id         = tencentcloud_subnet_instance.app.id
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create: [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+* Update:
+  - [RunInstances](https://www.tencentcloud.com/document/api/213/33237)
+  - [TerminateInstances](https://www.tencentcloud.com/document/api/213/33234)
 
 
 

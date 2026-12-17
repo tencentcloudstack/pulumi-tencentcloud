@@ -200,8 +200,6 @@ This resource interacts with the following TencentCloud APIs:
 * Update: [UpdateConfigDeliver](https://www.tencentcloud.com/document/api/1164/84990)
 
 
-
-
 ## Create UpdateConfigDeliver Resource {#create}
 
 Resources are created with functions called constructors. To learn more about declaring and configuring resources, see [Resources](/docs/concepts/resources/).
@@ -1647,6 +1645,22 @@ The following state arguments are supported:
 
 
 
+
+
+
+## Import
+
+
+
+Config delivery settings can be imported using the region, e.g.
+
+```sh
+$ pulumi import tencentcloud:Config/updateConfigDeliver:UpdateConfigDeliver example ap-guangzhou
+```
+
+
+
+To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).
 
 
 

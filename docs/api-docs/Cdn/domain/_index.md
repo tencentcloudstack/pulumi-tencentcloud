@@ -18687,6 +18687,14 @@ Domain<wbr>Origin<pulumi-choosable type="language" values="python,go" class="inl
     </dt>
     <dd>Origin-pull protocol configuration. <code>http</code>: forced HTTP origin-pull, <code>follow</code>: protocol follow origin-pull, <code>https</code>: forced HTTPS origin-pull. This only supports origin server port 443 for origin-pull.</dd><dt class="property-optional"
             title="Optional">
+        <span id="pathbasedorigins_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathbasedorigins_csharp" style="color: inherit; text-decoration: inherit;">Path<wbr>Based<wbr>Origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#domainoriginpathbasedorigin">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cdn.<wbr>Inputs.<wbr>Domain<wbr>Origin<wbr>Path<wbr>Based<wbr>Origin&gt;</a></span>
+    </dt>
+    <dd>Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.</dd><dt class="property-optional"
+            title="Optional">
         <span id="pathrules_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathrules_csharp" style="color: inherit; text-decoration: inherit;">Path<wbr>Rules</a>
 </span>
@@ -18772,6 +18780,14 @@ Domain<wbr>Origin<pulumi-choosable type="language" values="python,go" class="inl
         <span class="property-type">string</span>
     </dt>
     <dd>Origin-pull protocol configuration. <code>http</code>: forced HTTP origin-pull, <code>follow</code>: protocol follow origin-pull, <code>https</code>: forced HTTPS origin-pull. This only supports origin server port 443 for origin-pull.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="pathbasedorigins_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathbasedorigins_go" style="color: inherit; text-decoration: inherit;">Path<wbr>Based<wbr>Origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#domainoriginpathbasedorigin">[]Domain<wbr>Origin<wbr>Path<wbr>Based<wbr>Origin</a></span>
+    </dt>
+    <dd>Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.</dd><dt class="property-optional"
             title="Optional">
         <span id="pathrules_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathrules_go" style="color: inherit; text-decoration: inherit;">Path<wbr>Rules</a>
@@ -18859,6 +18875,14 @@ Domain<wbr>Origin<pulumi-choosable type="language" values="python,go" class="inl
     </dt>
     <dd>Origin-pull protocol configuration. <code>http</code>: forced HTTP origin-pull, <code>follow</code>: protocol follow origin-pull, <code>https</code>: forced HTTPS origin-pull. This only supports origin server port 443 for origin-pull.</dd><dt class="property-optional"
             title="Optional">
+        <span id="path_based_origins_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#path_based_origins_hcl" style="color: inherit; text-decoration: inherit;">path_<wbr>based_<wbr>origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#domainoriginpathbasedorigin">list(object)</a></span>
+    </dt>
+    <dd>Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.</dd><dt class="property-optional"
+            title="Optional">
         <span id="path_rules_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#path_rules_hcl" style="color: inherit; text-decoration: inherit;">path_<wbr>rules</a>
 </span>
@@ -18944,6 +18968,14 @@ Domain<wbr>Origin<pulumi-choosable type="language" values="python,go" class="inl
         <span class="property-type">String</span>
     </dt>
     <dd>Origin-pull protocol configuration. <code>http</code>: forced HTTP origin-pull, <code>follow</code>: protocol follow origin-pull, <code>https</code>: forced HTTPS origin-pull. This only supports origin server port 443 for origin-pull.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="pathbasedorigins_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathbasedorigins_java" style="color: inherit; text-decoration: inherit;">path<wbr>Based<wbr>Origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#domainoriginpathbasedorigin">List&lt;Domain<wbr>Origin<wbr>Path<wbr>Based<wbr>Origin&gt;</a></span>
+    </dt>
+    <dd>Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.</dd><dt class="property-optional"
             title="Optional">
         <span id="pathrules_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathrules_java" style="color: inherit; text-decoration: inherit;">path<wbr>Rules</a>
@@ -19031,6 +19063,14 @@ Domain<wbr>Origin<pulumi-choosable type="language" values="python,go" class="inl
     </dt>
     <dd>Origin-pull protocol configuration. <code>http</code>: forced HTTP origin-pull, <code>follow</code>: protocol follow origin-pull, <code>https</code>: forced HTTPS origin-pull. This only supports origin server port 443 for origin-pull.</dd><dt class="property-optional"
             title="Optional">
+        <span id="pathbasedorigins_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathbasedorigins_nodejs" style="color: inherit; text-decoration: inherit;">path<wbr>Based<wbr>Origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#domainoriginpathbasedorigin">Domain<wbr>Origin<wbr>Path<wbr>Based<wbr>Origin[]</a></span>
+    </dt>
+    <dd>Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.</dd><dt class="property-optional"
+            title="Optional">
         <span id="pathrules_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathrules_nodejs" style="color: inherit; text-decoration: inherit;">path<wbr>Rules</a>
 </span>
@@ -19117,6 +19157,14 @@ Domain<wbr>Origin<pulumi-choosable type="language" values="python,go" class="inl
     </dt>
     <dd>Origin-pull protocol configuration. <code>http</code>: forced HTTP origin-pull, <code>follow</code>: protocol follow origin-pull, <code>https</code>: forced HTTPS origin-pull. This only supports origin server port 443 for origin-pull.</dd><dt class="property-optional"
             title="Optional">
+        <span id="path_based_origins_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#path_based_origins_python" style="color: inherit; text-decoration: inherit;">path_<wbr>based_<wbr>origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#domainoriginpathbasedorigin">Sequence[Domain<wbr>Origin<wbr>Path<wbr>Based<wbr>Origin]</a></span>
+    </dt>
+    <dd>Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.</dd><dt class="property-optional"
+            title="Optional">
         <span id="path_rules_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#path_rules_python" style="color: inherit; text-decoration: inherit;">path_<wbr>rules</a>
 </span>
@@ -19202,6 +19250,14 @@ Domain<wbr>Origin<pulumi-choosable type="language" values="python,go" class="inl
         <span class="property-type">String</span>
     </dt>
     <dd>Origin-pull protocol configuration. <code>http</code>: forced HTTP origin-pull, <code>follow</code>: protocol follow origin-pull, <code>https</code>: forced HTTPS origin-pull. This only supports origin server port 443 for origin-pull.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="pathbasedorigins_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathbasedorigins_yaml" style="color: inherit; text-decoration: inherit;">path<wbr>Based<wbr>Origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#domainoriginpathbasedorigin">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Path-based origin routing configuration. Each element configures a rule that routes requests matching the rule to a specified origin server list.</dd><dt class="property-optional"
             title="Optional">
         <span id="pathrules_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#pathrules_yaml" style="color: inherit; text-decoration: inherit;">path<wbr>Rules</a>
@@ -19320,6 +19376,220 @@ Domain<wbr>Origin<wbr>Combine<pulumi-choosable type="language" values="python,go
         <span class="property-type">String</span>
     </dt>
     <dd>Configuration switch, valid values are <code>on</code> and <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="domainoriginpathbasedorigin">
+Domain<wbr>Origin<wbr>Path<wbr>Based<wbr>Origin<pulumi-choosable type="language" values="python,go" class="inline">, Domain<wbr>Origin<wbr>Path<wbr>Based<wbr>Origin<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="origins_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#origins_csharp" style="color: inherit; text-decoration: inherit;">Origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Origin server list, supports domain names or IPv4 addresses.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rulepaths_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rulepaths_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Paths</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Matching content under the corresponding type of <code>ruleType</code>: <code>file</code>: fill in the suffix name, such as jpg, txt, <code>directory</code>: fill in the path, such as /xxx/test/, <code>path</code>: fill in the absolute path, such as /xxx/test.html, <code>index</code>: fill /.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruletype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruletype_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule type. The following types are supported: <code>file</code>: the specified file suffix takes effect, <code>directory</code>: the specified path takes effect, <code>path</code>: specify the absolute path to take effect, <code>index</code>: home page.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="origins_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#origins_go" style="color: inherit; text-decoration: inherit;">Origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Origin server list, supports domain names or IPv4 addresses.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rulepaths_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rulepaths_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Paths</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Matching content under the corresponding type of <code>ruleType</code>: <code>file</code>: fill in the suffix name, such as jpg, txt, <code>directory</code>: fill in the path, such as /xxx/test/, <code>path</code>: fill in the absolute path, such as /xxx/test.html, <code>index</code>: fill /.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruletype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruletype_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule type. The following types are supported: <code>file</code>: the specified file suffix takes effect, <code>directory</code>: the specified path takes effect, <code>path</code>: specify the absolute path to take effect, <code>index</code>: home page.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="origins_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#origins_hcl" style="color: inherit; text-decoration: inherit;">origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Origin server list, supports domain names or IPv4 addresses.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_paths_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_paths_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>paths</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Matching content under the corresponding type of <code>ruleType</code>: <code>file</code>: fill in the suffix name, such as jpg, txt, <code>directory</code>: fill in the path, such as /xxx/test/, <code>path</code>: fill in the absolute path, such as /xxx/test.html, <code>index</code>: fill /.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_type_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule type. The following types are supported: <code>file</code>: the specified file suffix takes effect, <code>directory</code>: the specified path takes effect, <code>path</code>: specify the absolute path to take effect, <code>index</code>: home page.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="origins_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#origins_java" style="color: inherit; text-decoration: inherit;">origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Origin server list, supports domain names or IPv4 addresses.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rulepaths_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rulepaths_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Paths</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Matching content under the corresponding type of <code>ruleType</code>: <code>file</code>: fill in the suffix name, such as jpg, txt, <code>directory</code>: fill in the path, such as /xxx/test/, <code>path</code>: fill in the absolute path, such as /xxx/test.html, <code>index</code>: fill /.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruletype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruletype_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule type. The following types are supported: <code>file</code>: the specified file suffix takes effect, <code>directory</code>: the specified path takes effect, <code>path</code>: specify the absolute path to take effect, <code>index</code>: home page.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="origins_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#origins_nodejs" style="color: inherit; text-decoration: inherit;">origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Origin server list, supports domain names or IPv4 addresses.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rulepaths_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rulepaths_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Paths</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Matching content under the corresponding type of <code>ruleType</code>: <code>file</code>: fill in the suffix name, such as jpg, txt, <code>directory</code>: fill in the path, such as /xxx/test/, <code>path</code>: fill in the absolute path, such as /xxx/test.html, <code>index</code>: fill /.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruletype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruletype_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule type. The following types are supported: <code>file</code>: the specified file suffix takes effect, <code>directory</code>: the specified path takes effect, <code>path</code>: specify the absolute path to take effect, <code>index</code>: home page.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="origins_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#origins_python" style="color: inherit; text-decoration: inherit;">origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Origin server list, supports domain names or IPv4 addresses.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_paths_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_paths_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>paths</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Matching content under the corresponding type of <code>ruleType</code>: <code>file</code>: fill in the suffix name, such as jpg, txt, <code>directory</code>: fill in the path, such as /xxx/test/, <code>path</code>: fill in the absolute path, such as /xxx/test.html, <code>index</code>: fill /.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_type_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Rule type. The following types are supported: <code>file</code>: the specified file suffix takes effect, <code>directory</code>: the specified path takes effect, <code>path</code>: specify the absolute path to take effect, <code>index</code>: home page.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="origins_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#origins_yaml" style="color: inherit; text-decoration: inherit;">origins</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Origin server list, supports domain names or IPv4 addresses.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rulepaths_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rulepaths_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Paths</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Matching content under the corresponding type of <code>ruleType</code>: <code>file</code>: fill in the suffix name, such as jpg, txt, <code>directory</code>: fill in the path, such as /xxx/test/, <code>path</code>: fill in the absolute path, such as /xxx/test.html, <code>index</code>: fill /.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruletype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruletype_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule type. The following types are supported: <code>file</code>: the specified file suffix takes effect, <code>directory</code>: the specified path takes effect, <code>path</code>: specify the absolute path to take effect, <code>index</code>: home page.</dd></dl>
 </pulumi-choosable>
 </div>
 

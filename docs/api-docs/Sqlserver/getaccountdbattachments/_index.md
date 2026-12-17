@@ -16,6 +16,631 @@ outputs:
 
 Use this data source to query the list of SQL Server account DB privileges.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "sqlserver",
+});
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "example-vpc",
+    cidrBlock: "10.0.0.0/16",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+    name: "example-vpc",
+    vpcId: vpc.id,
+    cidrBlock: "10.0.0.0/16",
+    isMulticast: false,
+});
+const securityGroup = new tencentcloud.security.Group("security_group", {
+    name: "example-sg",
+    description: "desc.",
+});
+const example = new tencentcloud.sqlserver.Instance("example", {
+    name: "tf_example_sql",
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+    chargeType: "POSTPAID_BY_HOUR",
+    period: 1,
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    securityGroups: [securityGroup.id],
+    projectId: 0,
+    memory: 2,
+    storage: 20,
+    maintenanceWeekSets: [
+        1,
+        2,
+        3,
+    ],
+    maintenanceStartTime: "01:00",
+    maintenanceTimeSpan: 3,
+    tags: {
+        createBy: "tfExample",
+    },
+});
+const exampleDb = new tencentcloud.sqlserver.Db("example", {
+    instanceId: example.id,
+    name: "tfExampleDb",
+    charset: "Chinese_PRC_BIN",
+    remark: "remark desc.",
+});
+const exampleAccount = new tencentcloud.sqlserver.Account("example", {
+    instanceId: example.id,
+    name: "tf_example_account",
+    password: "PassWord@123",
+    remark: "remark desc.",
+});
+const exampleAccountDbAttachment = new tencentcloud.sqlserver.AccountDbAttachment("example", {
+    instanceId: example.id,
+    accountName: exampleAccount.name,
+    dbName: exampleDb.name,
+    privilege: "ReadWrite",
+});
+const test = tencentcloud.sqlserver.getAccountDbAttachmentsOutput({
+    instanceId: example.id,
+    accountName: exampleAccountDbAttachment.accountName,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zones = tencentcloud.availability.get_zones_by_product(product="sqlserver")
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="example-vpc",
+    cidr_block="10.0.0.0/16")
+subnet = tencentcloud.subnet.Instance("subnet",
+    availability_zone=zones.zones[0].name,
+    name="example-vpc",
+    vpc_id=vpc.id,
+    cidr_block="10.0.0.0/16",
+    is_multicast=False)
+security_group = tencentcloud.security.Group("security_group",
+    name="example-sg",
+    description="desc.")
+example = tencentcloud.sqlserver.Instance("example",
+    name="tf_example_sql",
+    availability_zone=zones.zones[0].name,
+    charge_type="POSTPAID_BY_HOUR",
+    period=1,
+    vpc_id=vpc.id,
+    subnet_id=subnet.id,
+    security_groups=[security_group.id],
+    project_id=0,
+    memory=2,
+    storage=20,
+    maintenance_week_sets=[
+        1,
+        2,
+        3,
+    ],
+    maintenance_start_time="01:00",
+    maintenance_time_span=3,
+    tags={
+        "createBy": "tfExample",
+    })
+example_db = tencentcloud.sqlserver.Db("example",
+    instance_id=example.id,
+    name="tfExampleDb",
+    charset="Chinese_PRC_BIN",
+    remark="remark desc.")
+example_account = tencentcloud.sqlserver.Account("example",
+    instance_id=example.id,
+    name="tf_example_account",
+    password="PassWord@123",
+    remark="remark desc.")
+example_account_db_attachment = tencentcloud.sqlserver.AccountDbAttachment("example",
+    instance_id=example.id,
+    account_name=example_account.name,
+    db_name=example_db.name,
+    privilege="ReadWrite")
+test = tencentcloud.sqlserver.get_account_db_attachments_output(instance_id=example.id,
+    account_name=example_account_db_attachment.account_name)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/sqlserver"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "sqlserver",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("example-vpc"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+			Name:             pulumi.String("example-vpc"),
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			IsMulticast:      pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		securityGroup, err := security.NewGroup(ctx, "security_group", &security.GroupArgs{
+			Name:        pulumi.String("example-sg"),
+			Description: pulumi.String("desc."),
+		})
+		if err != nil {
+			return err
+		}
+		example, err := sqlserver.NewInstance(ctx, "example", &sqlserver.InstanceArgs{
+			Name:             pulumi.String("tf_example_sql"),
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+			ChargeType:       pulumi.String("POSTPAID_BY_HOUR"),
+			Period:           pulumi.Int(1),
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:         subnet2.ID().ToIDOutput().ToStringOutput(),
+			SecurityGroups: pulumi.StringArray{
+				securityGroup.ID().ToIDOutput().ToStringOutput(),
+			},
+			ProjectId: pulumi.Int(0),
+			Memory:    pulumi.Int(2),
+			Storage:   pulumi.Int(20),
+			MaintenanceWeekSets: pulumi.IntArray{
+				pulumi.Int(1),
+				pulumi.Int(2),
+				pulumi.Int(3),
+			},
+			MaintenanceStartTime: pulumi.String("01:00"),
+			MaintenanceTimeSpan:  pulumi.Int(3),
+			Tags: pulumi.StringMap{
+				"createBy": pulumi.String("tfExample"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		exampleDb, err := sqlserver.NewDb(ctx, "example", &sqlserver.DbArgs{
+			InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+			Name:       pulumi.String("tfExampleDb"),
+			Charset:    pulumi.String("Chinese_PRC_BIN"),
+			Remark:     pulumi.String("remark desc."),
+		})
+		if err != nil {
+			return err
+		}
+		exampleAccount, err := sqlserver.NewAccount(ctx, "example", &sqlserver.AccountArgs{
+			InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+			Name:       pulumi.String("tf_example_account"),
+			Password:   pulumi.String("PassWord@123"),
+			Remark:     pulumi.String("remark desc."),
+		})
+		if err != nil {
+			return err
+		}
+		exampleAccountDbAttachment, err := sqlserver.NewAccountDbAttachment(ctx, "example", &sqlserver.AccountDbAttachmentArgs{
+			InstanceId:  example.ID().ToIDOutput().ToStringOutput(),
+			AccountName: exampleAccount.Name,
+			DbName:      exampleDb.Name,
+			Privilege:   pulumi.String("ReadWrite"),
+		})
+		if err != nil {
+			return err
+		}
+		_ = sqlserver.GetAccountDbAttachmentsOutput(ctx, sqlserver.GetAccountDbAttachmentsOutputArgs{
+			InstanceId:  example.ID().ToIDOutput().ToStringOutput(),
+			AccountName: exampleAccountDbAttachment.AccountName,
+		}, nil)
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "sqlserver",
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "example-vpc",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        Name = "example-vpc",
+        VpcId = vpc.Id,
+        CidrBlock = "10.0.0.0/16",
+        IsMulticast = false,
+    });
+
+    var securityGroup = new Tencentcloud.Security.Group("security_group", new()
+    {
+        Name = "example-sg",
+        Description = "desc.",
+    });
+
+    var example = new Tencentcloud.Sqlserver.Instance("example", new()
+    {
+        Name = "tf_example_sql",
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        ChargeType = "POSTPAID_BY_HOUR",
+        Period = 1,
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        SecurityGroups = new[]
+        {
+            securityGroup.Id,
+        },
+        ProjectId = 0,
+        Memory = 2,
+        Storage = 20,
+        MaintenanceWeekSets = new[]
+        {
+            1,
+            2,
+            3,
+        },
+        MaintenanceStartTime = "01:00",
+        MaintenanceTimeSpan = 3,
+        Tags = 
+        {
+            { "createBy", "tfExample" },
+        },
+    });
+
+    var exampleDb = new Tencentcloud.Sqlserver.Db("example", new()
+    {
+        InstanceId = example.Id,
+        Name = "tfExampleDb",
+        Charset = "Chinese_PRC_BIN",
+        Remark = "remark desc.",
+    });
+
+    var exampleAccount = new Tencentcloud.Sqlserver.Account("example", new()
+    {
+        InstanceId = example.Id,
+        Name = "tf_example_account",
+        Password = "PassWord@123",
+        Remark = "remark desc.",
+    });
+
+    var exampleAccountDbAttachment = new Tencentcloud.Sqlserver.AccountDbAttachment("example", new()
+    {
+        InstanceId = example.Id,
+        AccountName = exampleAccount.Name,
+        DbName = exampleDb.Name,
+        Privilege = "ReadWrite",
+    });
+
+    var test = Tencentcloud.Sqlserver.GetAccountDbAttachments.Invoke(new()
+    {
+        InstanceId = example.Id,
+        AccountName = exampleAccountDbAttachment.AccountName,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Security.Group;
+import com.pulumi.tencentcloud.Security.GroupArgs;
+import com.pulumi.tencentcloud.Sqlserver.Db;
+import com.pulumi.tencentcloud.Sqlserver.DbArgs;
+import com.pulumi.tencentcloud.Sqlserver.Account;
+import com.pulumi.tencentcloud.Sqlserver.AccountArgs;
+import com.pulumi.tencentcloud.Sqlserver.AccountDbAttachment;
+import com.pulumi.tencentcloud.Sqlserver.AccountDbAttachmentArgs;
+import com.pulumi.tencentcloud.Sqlserver.SqlserverFunctions;
+import com.pulumi.tencentcloud.Sqlserver.inputs.GetAccountDbAttachmentsArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("sqlserver")
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("example-vpc")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .availabilityZone(zones.zones()[0].name())
+            .name("example-vpc")
+            .vpcId(vpc.id())
+            .cidrBlock("10.0.0.0/16")
+            .isMulticast(false)
+            .build());
+
+        var securityGroup = new Group("securityGroup", GroupArgs.builder()
+            .name("example-sg")
+            .description("desc.")
+            .build());
+
+        var example = new com.pulumi.tencentcloud.Sqlserver.Instance("example", com.pulumi.tencentcloud.Sqlserver.InstanceArgs.builder()
+            .name("tf_example_sql")
+            .availabilityZone(zones.zones()[0].name())
+            .chargeType("POSTPAID_BY_HOUR")
+            .period(1)
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .securityGroups(securityGroup.id())
+            .projectId(0)
+            .memory(2)
+            .storage(20)
+            .maintenanceWeekSets(            
+                1,
+                2,
+                3)
+            .maintenanceStartTime("01:00")
+            .maintenanceTimeSpan(3)
+            .tags(Map.of("createBy", "tfExample"))
+            .build());
+
+        var exampleDb = new Db("exampleDb", DbArgs.builder()
+            .instanceId(example.id())
+            .name("tfExampleDb")
+            .charset("Chinese_PRC_BIN")
+            .remark("remark desc.")
+            .build());
+
+        var exampleAccount = new Account("exampleAccount", AccountArgs.builder()
+            .instanceId(example.id())
+            .name("tf_example_account")
+            .password("PassWord@123")
+            .remark("remark desc.")
+            .build());
+
+        var exampleAccountDbAttachment = new AccountDbAttachment("exampleAccountDbAttachment", AccountDbAttachmentArgs.builder()
+            .instanceId(example.id())
+            .accountName(exampleAccount.name())
+            .dbName(exampleDb.name())
+            .privilege("ReadWrite")
+            .build());
+
+        final var test = SqlserverFunctions.getAccountDbAttachments(GetAccountDbAttachmentsArgs.builder()
+            .instanceId(example.id())
+            .accountName(exampleAccountDbAttachment.accountName())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: example-vpc
+      cidrBlock: 10.0.0.0/16
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      availabilityZone: ${zones.zones[0].name}
+      name: example-vpc
+      vpcId: ${vpc.id}
+      cidrBlock: 10.0.0.0/16
+      isMulticast: false
+  securityGroup:
+    type: tencentcloud:Security:Group
+    name: security_group
+    properties:
+      name: example-sg
+      description: desc.
+  example:
+    type: tencentcloud:Sqlserver:Instance
+    properties:
+      name: tf_example_sql
+      availabilityZone: ${zones.zones[0].name}
+      chargeType: POSTPAID_BY_HOUR
+      period: 1
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      securityGroups:
+        - ${securityGroup.id}
+      projectId: 0
+      memory: 2
+      storage: 20
+      maintenanceWeekSets:
+        - 1
+        - 2
+        - 3
+      maintenanceStartTime: 01:00
+      maintenanceTimeSpan: 3
+      tags:
+        createBy: tfExample
+  exampleDb:
+    type: tencentcloud:Sqlserver:Db
+    name: example
+    properties:
+      instanceId: ${example.id}
+      name: tfExampleDb
+      charset: Chinese_PRC_BIN
+      remark: remark desc.
+  exampleAccount:
+    type: tencentcloud:Sqlserver:Account
+    name: example
+    properties:
+      instanceId: ${example.id}
+      name: tf_example_account
+      password: PassWord@123
+      remark: remark desc.
+  exampleAccountDbAttachment:
+    type: tencentcloud:Sqlserver:AccountDbAttachment
+    name: example
+    properties:
+      instanceId: ${example.id}
+      accountName: ${exampleAccount.name}
+      dbName: ${exampleDb.name}
+      privilege: ReadWrite
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: sqlserver
+  test:
+    fn::invoke:
+      function: tencentcloud:Sqlserver:getAccountDbAttachments
+      arguments:
+        instanceId: ${example.id}
+        accountName: ${exampleAccountDbAttachment.accountName}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "sqlserver"
+}
+data "tencentcloud_sqlserver_getaccountdbattachments" "test" {
+  instance_id  = tencentcloud_sqlserver_instance.example.id
+  account_name = tencentcloud_sqlserver_accountdbattachment.example.account_name
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "example-vpc"
+  cidr_block = "10.0.0.0/16"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+  name              = "example-vpc"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  cidr_block        = "10.0.0.0/16"
+  is_multicast      = false
+}
+resource "tencentcloud_security_group" "security_group" {
+  name        = "example-sg"
+  description = "desc."
+}
+resource "tencentcloud_sqlserver_instance" "example" {
+  name                   = "tf_example_sql"
+  availability_zone      = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+  charge_type            = "POSTPAID_BY_HOUR"
+  period                 = 1
+  vpc_id                 = tencentcloud_vpc_instance.vpc.id
+  subnet_id              = tencentcloud_subnet_instance.subnet.id
+  security_groups        = [tencentcloud_security_group.security_group.id]
+  project_id             = 0
+  memory                 = 2
+  storage                = 20
+  maintenance_week_sets  = [1, 2, 3]
+  maintenance_start_time = "01:00"
+  maintenance_time_span  = 3
+  tags = {
+    "createBy" = "tfExample"
+  }
+}
+resource "tencentcloud_sqlserver_db" "example" {
+  instance_id = tencentcloud_sqlserver_instance.example.id
+  name        = "tfExampleDb"
+  charset     = "Chinese_PRC_BIN"
+  remark      = "remark desc."
+}
+resource "tencentcloud_sqlserver_account" "example" {
+  instance_id = tencentcloud_sqlserver_instance.example.id
+  name        = "tf_example_account"
+  password    = "PassWord@123"
+  remark      = "remark desc."
+}
+resource "tencentcloud_sqlserver_accountdbattachment" "example" {
+  instance_id  = tencentcloud_sqlserver_instance.example.id
+  account_name = tencentcloud_sqlserver_account.example.name
+  db_name      = tencentcloud_sqlserver_db.example.name
+  privilege    = "ReadWrite"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read:
+  - [DescribeAccounts](https://www.tencentcloud.com/document/api/238/32116)
+  - [DescribeDBs](https://www.tencentcloud.com/document/api/238/32114)
 
 
 

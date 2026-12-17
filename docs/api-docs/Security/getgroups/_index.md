@@ -148,6 +148,248 @@ data "tencentcloud_security_getgroups" "example" {
 </div>
 
 
+### Query security groups by filter
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = tencentcloud.security.getGroups({
+    securityGroupId: "sg-e699atb7",
+});
+const example2 = tencentcloud.security.getGroups({
+    name: "tf-example",
+});
+const example3 = tencentcloud.security.getGroups({
+    projectId: 0,
+});
+const example4 = tencentcloud.security.getGroups({
+    tags: {
+        createBy: "Terraform",
+    },
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+example = tencentcloud.security.get_groups(security_group_id="sg-e699atb7")
+example2 = tencentcloud.security.get_groups(name="tf-example")
+example3 = tencentcloud.security.get_groups(project_id=0)
+example4 = tencentcloud.security.get_groups(tags={
+    "createBy": "Terraform",
+})
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/security"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := security.GetGroups(ctx, &security.GetGroupsArgs{
+			SecurityGroupId: pulumi.StringRef("sg-e699atb7"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = security.GetGroups(ctx, &security.GetGroupsArgs{
+			Name: pulumi.StringRef("tf-example"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = security.GetGroups(ctx, &security.GetGroupsArgs{
+			ProjectId: pulumi.IntRef(0),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = security.GetGroups(ctx, &security.GetGroupsArgs{
+			Tags: map[string]string{
+				"createBy": "Terraform",
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = Tencentcloud.Security.GetGroups.Invoke(new()
+    {
+        SecurityGroupId = "sg-e699atb7",
+    });
+
+    var example2 = Tencentcloud.Security.GetGroups.Invoke(new()
+    {
+        Name = "tf-example",
+    });
+
+    var example3 = Tencentcloud.Security.GetGroups.Invoke(new()
+    {
+        ProjectId = 0,
+    });
+
+    var example4 = Tencentcloud.Security.GetGroups.Invoke(new()
+    {
+        Tags = 
+        {
+            { "createBy", "Terraform" },
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Security.SecurityFunctions;
+import com.pulumi.tencentcloud.Security.inputs.GetGroupsArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var example = SecurityFunctions.getGroups(GetGroupsArgs.builder()
+            .securityGroupId("sg-e699atb7")
+            .build());
+
+        final var example2 = SecurityFunctions.getGroups(GetGroupsArgs.builder()
+            .name("tf-example")
+            .build());
+
+        final var example3 = SecurityFunctions.getGroups(GetGroupsArgs.builder()
+            .projectId(0)
+            .build());
+
+        final var example4 = SecurityFunctions.getGroups(GetGroupsArgs.builder()
+            .tags(Map.of("createBy", "Terraform"))
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  example:
+    fn::invoke:
+      function: tencentcloud:Security:getGroups
+      arguments:
+        securityGroupId: sg-e699atb7
+  example2:
+    fn::invoke:
+      function: tencentcloud:Security:getGroups
+      arguments:
+        name: tf-example
+  example3:
+    fn::invoke:
+      function: tencentcloud:Security:getGroups
+      arguments:
+        projectId: 0
+  example4:
+    fn::invoke:
+      function: tencentcloud:Security:getGroups
+      arguments:
+        tags:
+          createBy: Terraform
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_security_getgroups" "example" {
+  security_group_id = "sg-e699atb7"
+}
+data "tencentcloud_security_getgroups" "example2" {
+  name = "tf-example"
+}
+data "tencentcloud_security_getgroups" "example3" {
+  project_id = 0
+}
+data "tencentcloud_security_getgroups" "example4" {
+  tags = {
+    "createBy" = "Terraform"
+  }
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read:
+  - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
+  - [DescribeSecurityGroupAssociationStatistics](https://www.tencentcloud.com/document/api/215/17799)
+  - [DescribeSecurityGroupPolicies](https://www.tencentcloud.com/document/api/215/15804)
+  - [DescribeSecurityGroups](https://www.tencentcloud.com/document/api/215/15808)
 
 
 

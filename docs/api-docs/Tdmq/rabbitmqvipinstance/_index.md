@@ -16,6 +16,518 @@ outputs:
 
 Provides a resource to create a TDMQ rabbitmq vip instance
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "vpc",
+    name: "ap-guangzhou-6",
+});
+// create vpc
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "vpc",
+    cidrBlock: "10.0.0.0/16",
+});
+// create vpc subnet
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    name: "subnet",
+    vpcId: vpc.id,
+    availabilityZone: "ap-guangzhou-6",
+    cidrBlock: "10.0.20.0/28",
+    isMulticast: false,
+});
+// create rabbitmq instance
+const example = new tencentcloud.tdmq.RabbitmqVipInstance("example", {
+    zoneIds: [output(zones.then(zones => zones.zones?.[0]?.id)).apply(x =>Number(x))],
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    clusterName: "tf-example-rabbitmq-vip-instance",
+    nodeSpec: "rabbit-vip-basic-1",
+    nodeNum: 1,
+    storageSize: 200,
+    enableCreateDefaultHaMirrorQueue: false,
+    autoRenewFlag: true,
+    timeSpan: 1,
+});
+// create postpaid rabbitmq instance
+const example2 = new tencentcloud.tdmq.RabbitmqVipInstance("example2", {
+    zoneIds: [output(zones.then(zones => zones.zones?.[0]?.id)).apply(x =>Number(x))],
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    clusterName: "tf-example-rabbitmq-vip-instance",
+    nodeSpec: "rabbit-vip-basic-1",
+    nodeNum: 1,
+    storageSize: 200,
+    enableCreateDefaultHaMirrorQueue: false,
+    autoRenewFlag: true,
+    timeSpan: 1,
+    payMode: 0,
+    clusterVersion: "3.11.8",
+    resourceTags: [{
+        tagKey: "tagKey",
+        tagValue: "tagValue",
+    }],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zones = tencentcloud.availability.get_zones_by_product(product="vpc",
+    name="ap-guangzhou-6")
+# create vpc
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="vpc",
+    cidr_block="10.0.0.0/16")
+# create vpc subnet
+subnet = tencentcloud.subnet.Instance("subnet",
+    name="subnet",
+    vpc_id=vpc.id,
+    availability_zone="ap-guangzhou-6",
+    cidr_block="10.0.20.0/28",
+    is_multicast=False)
+# create rabbitmq instance
+example = tencentcloud.tdmq.RabbitmqVipInstance("example",
+    zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+    vpc_id=vpc.id,
+    subnet_id=subnet.id,
+    cluster_name="tf-example-rabbitmq-vip-instance",
+    node_spec="rabbit-vip-basic-1",
+    node_num=1,
+    storage_size=200,
+    enable_create_default_ha_mirror_queue=False,
+    auto_renew_flag=True,
+    time_span=1)
+# create postpaid rabbitmq instance
+example2 = tencentcloud.tdmq.RabbitmqVipInstance("example2",
+    zone_ids=[output(zones.zones[0].id).apply(lambda x: int(x))],
+    vpc_id=vpc.id,
+    subnet_id=subnet.id,
+    cluster_name="tf-example-rabbitmq-vip-instance",
+    node_spec="rabbit-vip-basic-1",
+    node_num=1,
+    storage_size=200,
+    enable_create_default_ha_mirror_queue=False,
+    auto_renew_flag=True,
+    time_span=1,
+    pay_mode=0,
+    cluster_version="3.11.8",
+    resource_tags=[{
+        "tag_key": "tagKey",
+        "tag_value": "tagValue",
+    }])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/tdmq"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "vpc",
+			Name:    pulumi.StringRef("ap-guangzhou-6"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		// create vpc
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("vpc"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		// create vpc subnet
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			Name:             pulumi.String("subnet"),
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			AvailabilityZone: pulumi.String("ap-guangzhou-6"),
+			CidrBlock:        pulumi.String("10.0.20.0/28"),
+			IsMulticast:      pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		// create rabbitmq instance
+		_, err = tdmq.NewRabbitmqVipInstance(ctx, "example", &tdmq.RabbitmqVipInstanceArgs{
+			ZoneIds: pulumi.IntArray{
+				pulumi.String(zones.Zones[0].Id),
+			},
+			VpcId:                            vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:                         subnet2.ID().ToIDOutput().ToStringOutput(),
+			ClusterName:                      pulumi.String("tf-example-rabbitmq-vip-instance"),
+			NodeSpec:                         pulumi.String("rabbit-vip-basic-1"),
+			NodeNum:                          pulumi.Int(1),
+			StorageSize:                      pulumi.Int(200),
+			EnableCreateDefaultHaMirrorQueue: pulumi.Bool(false),
+			AutoRenewFlag:                    pulumi.Bool(true),
+			TimeSpan:                         pulumi.Int(1),
+		})
+		if err != nil {
+			return err
+		}
+		// create postpaid rabbitmq instance
+		_, err = tdmq.NewRabbitmqVipInstance(ctx, "example2", &tdmq.RabbitmqVipInstanceArgs{
+			ZoneIds: pulumi.IntArray{
+				pulumi.String(zones.Zones[0].Id),
+			},
+			VpcId:                            vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:                         subnet2.ID().ToIDOutput().ToStringOutput(),
+			ClusterName:                      pulumi.String("tf-example-rabbitmq-vip-instance"),
+			NodeSpec:                         pulumi.String("rabbit-vip-basic-1"),
+			NodeNum:                          pulumi.Int(1),
+			StorageSize:                      pulumi.Int(200),
+			EnableCreateDefaultHaMirrorQueue: pulumi.Bool(false),
+			AutoRenewFlag:                    pulumi.Bool(true),
+			TimeSpan:                         pulumi.Int(1),
+			PayMode:                          pulumi.Int(0),
+			ClusterVersion:                   pulumi.String("3.11.8"),
+			ResourceTags: tdmq.RabbitmqVipInstanceResourceTagArray{
+				&tdmq.RabbitmqVipInstanceResourceTagArgs{
+					TagKey:   pulumi.String("tagKey"),
+					TagValue: pulumi.String("tagValue"),
+				},
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "vpc",
+        Name = "ap-guangzhou-6",
+    });
+
+    // create vpc
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "vpc",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    // create vpc subnet
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        Name = "subnet",
+        VpcId = vpc.Id,
+        AvailabilityZone = "ap-guangzhou-6",
+        CidrBlock = "10.0.20.0/28",
+        IsMulticast = false,
+    });
+
+    // create rabbitmq instance
+    var example = new Tencentcloud.Tdmq.RabbitmqVipInstance("example", new()
+    {
+        ZoneIds = new[]
+        {
+            zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Id),
+        },
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        ClusterName = "tf-example-rabbitmq-vip-instance",
+        NodeSpec = "rabbit-vip-basic-1",
+        NodeNum = 1,
+        StorageSize = 200,
+        EnableCreateDefaultHaMirrorQueue = false,
+        AutoRenewFlag = true,
+        TimeSpan = 1,
+    });
+
+    // create postpaid rabbitmq instance
+    var example2 = new Tencentcloud.Tdmq.RabbitmqVipInstance("example2", new()
+    {
+        ZoneIds = new[]
+        {
+            zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Id),
+        },
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        ClusterName = "tf-example-rabbitmq-vip-instance",
+        NodeSpec = "rabbit-vip-basic-1",
+        NodeNum = 1,
+        StorageSize = 200,
+        EnableCreateDefaultHaMirrorQueue = false,
+        AutoRenewFlag = true,
+        TimeSpan = 1,
+        PayMode = 0,
+        ClusterVersion = "3.11.8",
+        ResourceTags = new[]
+        {
+            new Tencentcloud.Tdmq.Inputs.RabbitmqVipInstanceResourceTagArgs
+            {
+                TagKey = "tagKey",
+                TagValue = "tagValue",
+            },
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Tdmq.RabbitmqVipInstance;
+import com.pulumi.tencentcloud.Tdmq.RabbitmqVipInstanceArgs;
+import com.pulumi.tencentcloud.Tdmq.inputs.RabbitmqVipInstanceResourceTagArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("vpc")
+            .name("ap-guangzhou-6")
+            .build());
+
+        // create vpc
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("vpc")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        // create vpc subnet
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .name("subnet")
+            .vpcId(vpc.id())
+            .availabilityZone("ap-guangzhou-6")
+            .cidrBlock("10.0.20.0/28")
+            .isMulticast(false)
+            .build());
+
+        // create rabbitmq instance
+        var example = new RabbitmqVipInstance("example", RabbitmqVipInstanceArgs.builder()
+            .zoneIds(zones.zones()[0].id())
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .clusterName("tf-example-rabbitmq-vip-instance")
+            .nodeSpec("rabbit-vip-basic-1")
+            .nodeNum(1)
+            .storageSize(200)
+            .enableCreateDefaultHaMirrorQueue(false)
+            .autoRenewFlag(true)
+            .timeSpan(1)
+            .build());
+
+        // create postpaid rabbitmq instance
+        var example2 = new RabbitmqVipInstance("example2", RabbitmqVipInstanceArgs.builder()
+            .zoneIds(zones.zones()[0].id())
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .clusterName("tf-example-rabbitmq-vip-instance")
+            .nodeSpec("rabbit-vip-basic-1")
+            .nodeNum(1)
+            .storageSize(200)
+            .enableCreateDefaultHaMirrorQueue(false)
+            .autoRenewFlag(true)
+            .timeSpan(1)
+            .payMode(0)
+            .clusterVersion("3.11.8")
+            .resourceTags(RabbitmqVipInstanceResourceTagArgs.builder()
+                .tagKey("tagKey")
+                .tagValue("tagValue")
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  # create vpc
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: vpc
+      cidrBlock: 10.0.0.0/16
+  # create vpc subnet
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      name: subnet
+      vpcId: ${vpc.id}
+      availabilityZone: ap-guangzhou-6
+      cidrBlock: 10.0.20.0/28
+      isMulticast: false
+  # create rabbitmq instance
+  example:
+    type: tencentcloud:Tdmq:RabbitmqVipInstance
+    properties:
+      zoneIds:
+        - ${zones.zones[0].id}
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      clusterName: tf-example-rabbitmq-vip-instance
+      nodeSpec: rabbit-vip-basic-1
+      nodeNum: 1
+      storageSize: 200
+      enableCreateDefaultHaMirrorQueue: false
+      autoRenewFlag: true
+      timeSpan: 1
+  # create postpaid rabbitmq instance
+  example2:
+    type: tencentcloud:Tdmq:RabbitmqVipInstance
+    properties:
+      zoneIds:
+        - ${zones.zones[0].id}
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      clusterName: tf-example-rabbitmq-vip-instance
+      nodeSpec: rabbit-vip-basic-1
+      nodeNum: 1
+      storageSize: 200
+      enableCreateDefaultHaMirrorQueue: false
+      autoRenewFlag: true
+      timeSpan: 1
+      payMode: 0
+      clusterVersion: 3.11.8
+      resourceTags:
+        - tagKey: tagKey
+          tagValue: tagValue
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: vpc
+        name: ap-guangzhou-6
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "vpc"
+  name    = "ap-guangzhou-6"
+}
+
+# create vpc
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "vpc"
+  cidr_block = "10.0.0.0/16"
+}
+# create vpc subnet
+resource "tencentcloud_subnet_instance" "subnet" {
+  name              = "subnet"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  availability_zone = "ap-guangzhou-6"
+  cidr_block        = "10.0.20.0/28"
+  is_multicast      = false
+}
+# create rabbitmq instance
+resource "tencentcloud_tdmq_rabbitmqvipinstance" "example" {
+  zone_ids                              = [data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].id]
+  vpc_id                                = tencentcloud_vpc_instance.vpc.id
+  subnet_id                             = tencentcloud_subnet_instance.subnet.id
+  cluster_name                          = "tf-example-rabbitmq-vip-instance"
+  node_spec                             = "rabbit-vip-basic-1"
+  node_num                              = 1
+  storage_size                          = 200
+  enable_create_default_ha_mirror_queue = false
+  auto_renew_flag                       = true
+  time_span                             = 1
+}
+# create postpaid rabbitmq instance
+resource "tencentcloud_tdmq_rabbitmqvipinstance" "example2" {
+  zone_ids                              = [data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].id]
+  vpc_id                                = tencentcloud_vpc_instance.vpc.id
+  subnet_id                             = tencentcloud_subnet_instance.subnet.id
+  cluster_name                          = "tf-example-rabbitmq-vip-instance"
+  node_spec                             = "rabbit-vip-basic-1"
+  node_num                              = 1
+  storage_size                          = 200
+  enable_create_default_ha_mirror_queue = false
+  auto_renew_flag                       = true
+  time_span                             = 1
+  pay_mode                              = 0
+  cluster_version                       = "3.11.8"
+  resource_tags {
+    tag_key   = "tagKey"
+    tag_value = "tagValue"
+  }
+}
+```
+</pulumi-choosable>
+</div>
+
+
 ### Enable public network access
 
 <div>

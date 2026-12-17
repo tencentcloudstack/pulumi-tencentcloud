@@ -20,6 +20,937 @@ Provides an eip resource associated with other resource like CVM, ENI and CLB.
 
 ## Example Usage
 
+### Bind elastic public IP By Instance ID
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "cvm",
+});
+const image = tencentcloud.images.getInstance({
+    imageTypes: ["PUBLIC_IMAGE"],
+    imageNameRegex: "Final",
+});
+const instanceTypes = zones.then(zones => tencentcloud.instance.getTypes({
+    filters: [
+        {
+            name: "zone",
+            values: [zones.zones?.[0]?.name],
+        },
+        {
+            name: "instance-family",
+            values: ["S5"],
+        },
+    ],
+    cpuCoreCount: 2,
+    excludeSoldOut: true,
+}));
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "example-vpc",
+    cidrBlock: "10.0.0.0/16",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+    name: "example-vpc",
+    vpcId: vpc.id,
+    cidrBlock: "10.0.0.0/16",
+    isMulticast: false,
+});
+const eip = new tencentcloud.eip.Instance("eip", {
+    name: "example-eip",
+    internetChargeType: "TRAFFIC_POSTPAID_BY_HOUR",
+    type: "EIP",
+});
+const example = new tencentcloud.instance.Instance("example", {
+    instanceName: "example-cvm",
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+    imageId: image.then(image => image.images?.[0]?.imageId),
+    instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+    systemDiskType: "CLOUD_PREMIUM",
+    disableSecurityService: true,
+    disableMonitorService: true,
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+});
+const exampleAssociation = new tencentcloud.eip.Association("example", {
+    eipId: eip.id,
+    instanceId: example.id,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+image = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+    image_name_regex="Final")
+instance_types = tencentcloud.instance.get_types(filters=[
+        {
+            "name": "zone",
+            "values": [zones.zones[0].name],
+        },
+        {
+            "name": "instance-family",
+            "values": ["S5"],
+        },
+    ],
+    cpu_core_count=2,
+    exclude_sold_out=True)
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="example-vpc",
+    cidr_block="10.0.0.0/16")
+subnet = tencentcloud.subnet.Instance("subnet",
+    availability_zone=zones.zones[0].name,
+    name="example-vpc",
+    vpc_id=vpc.id,
+    cidr_block="10.0.0.0/16",
+    is_multicast=False)
+eip = tencentcloud.eip.Instance("eip",
+    name="example-eip",
+    internet_charge_type="TRAFFIC_POSTPAID_BY_HOUR",
+    type="EIP")
+example = tencentcloud.instance.Instance("example",
+    instance_name="example-cvm",
+    availability_zone=zones.zones[0].name,
+    image_id=image.images[0].image_id,
+    instance_type=instance_types.instance_types[0].instance_type,
+    system_disk_type="CLOUD_PREMIUM",
+    disable_security_service=True,
+    disable_monitor_service=True,
+    vpc_id=vpc.id,
+    subnet_id=subnet.id)
+example_association = tencentcloud.eip.Association("example",
+    eip_id=eip.id,
+    instance_id=example.id)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eip"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "cvm",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		image, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+			ImageTypes: []string{
+				"PUBLIC_IMAGE",
+			},
+			ImageNameRegex: pulumi.StringRef("Final"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+			Filters: []instance.GetTypesFilter{
+				{
+					Name: "zone",
+					Values: pulumi.StringArray{
+						zones.Zones[0].Name,
+					},
+				},
+				{
+					Name: "instance-family",
+					Values: []string{
+						"S5",
+					},
+				},
+			},
+			CpuCoreCount:   pulumi.IntRef(2),
+			ExcludeSoldOut: pulumi.BoolRef(true),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("example-vpc"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+			Name:             pulumi.String("example-vpc"),
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			IsMulticast:      pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		eip2, err := eip.NewInstance(ctx, "eip", &eip.InstanceArgs{
+			Name:               pulumi.String("example-eip"),
+			InternetChargeType: pulumi.String("TRAFFIC_POSTPAID_BY_HOUR"),
+			Type:               pulumi.String("EIP"),
+		})
+		if err != nil {
+			return err
+		}
+		example, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+			InstanceName:           pulumi.String("example-cvm"),
+			AvailabilityZone:       pulumi.String(zones.Zones[0].Name),
+			ImageId:                pulumi.String(image.Images[0].ImageId),
+			InstanceType:           pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+			SystemDiskType:         pulumi.String("CLOUD_PREMIUM"),
+			DisableSecurityService: pulumi.Bool(true),
+			DisableMonitorService:  pulumi.Bool(true),
+			VpcId:                  vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:               subnet2.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = eip.NewAssociation(ctx, "example", &eip.AssociationArgs{
+			EipId:      eip2.ID().ToIDOutput().ToStringOutput(),
+			InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "cvm",
+    });
+
+    var image = Tencentcloud.Images.GetInstance.Invoke(new()
+    {
+        ImageTypes = new[]
+        {
+            "PUBLIC_IMAGE",
+        },
+        ImageNameRegex = "Final",
+    });
+
+    var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    {
+        Filters = new[]
+        {
+            new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+            {
+                Name = "zone",
+                Values = new[]
+                {
+                    zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+                },
+            },
+            new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+            {
+                Name = "instance-family",
+                Values = new[]
+                {
+                    "S5",
+                },
+            },
+        },
+        CpuCoreCount = 2,
+        ExcludeSoldOut = true,
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "example-vpc",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        Name = "example-vpc",
+        VpcId = vpc.Id,
+        CidrBlock = "10.0.0.0/16",
+        IsMulticast = false,
+    });
+
+    var eip = new Tencentcloud.Eip.Instance("eip", new()
+    {
+        Name = "example-eip",
+        InternetChargeType = "TRAFFIC_POSTPAID_BY_HOUR",
+        Type = "EIP",
+    });
+
+    var example = new Tencentcloud.Instance.Instance("example", new()
+    {
+        InstanceName = "example-cvm",
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        ImageId = image.Apply(getInstanceResult => getInstanceResult.Images[0]?.ImageId),
+        InstanceType = instanceTypes.Apply(getTypesResult => getTypesResult.InstanceTypes[0]?.InstanceType),
+        SystemDiskType = "CLOUD_PREMIUM",
+        DisableSecurityService = true,
+        DisableMonitorService = true,
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+    });
+
+    var exampleAssociation = new Tencentcloud.Eip.Association("example", new()
+    {
+        EipId = eip.Id,
+        InstanceId = example.Id,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Images.ImagesFunctions;
+import com.pulumi.tencentcloud.Images.inputs.GetInstanceArgs;
+import com.pulumi.tencentcloud.Instance.InstanceFunctions;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesArgs;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesFilterArgs;
+import com.pulumi.tencentcloud.Eip.Association;
+import com.pulumi.tencentcloud.Eip.AssociationArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("cvm")
+            .build());
+
+        final var image = ImagesFunctions.getInstance(GetInstanceArgs.builder()
+            .imageTypes("PUBLIC_IMAGE")
+            .imageNameRegex("Final")
+            .build());
+
+        final var instanceTypes = InstanceFunctions.getTypes(GetTypesArgs.builder()
+            .filters(            
+                GetTypesFilterArgs.builder()
+                    .name("zone")
+                    .values(zones.zones()[0].name())
+                    .build(),
+                GetTypesFilterArgs.builder()
+                    .name("instance-family")
+                    .values("S5")
+                    .build())
+            .cpuCoreCount(2)
+            .excludeSoldOut(true)
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("example-vpc")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .availabilityZone(zones.zones()[0].name())
+            .name("example-vpc")
+            .vpcId(vpc.id())
+            .cidrBlock("10.0.0.0/16")
+            .isMulticast(false)
+            .build());
+
+        var eip = new com.pulumi.tencentcloud.Eip.Instance("eip", com.pulumi.tencentcloud.Eip.InstanceArgs.builder()
+            .name("example-eip")
+            .internetChargeType("TRAFFIC_POSTPAID_BY_HOUR")
+            .type("EIP")
+            .build());
+
+        var example = new com.pulumi.tencentcloud.Instance.Instance("example", com.pulumi.tencentcloud.Instance.InstanceArgs.builder()
+            .instanceName("example-cvm")
+            .availabilityZone(zones.zones()[0].name())
+            .imageId(image.images()[0].imageId())
+            .instanceType(instanceTypes.instanceTypes()[0].instanceType())
+            .systemDiskType("CLOUD_PREMIUM")
+            .disableSecurityService(true)
+            .disableMonitorService(true)
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .build());
+
+        var exampleAssociation = new Association("exampleAssociation", AssociationArgs.builder()
+            .eipId(eip.id())
+            .instanceId(example.id())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: example-vpc
+      cidrBlock: 10.0.0.0/16
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      availabilityZone: ${zones.zones[0].name}
+      name: example-vpc
+      vpcId: ${vpc.id}
+      cidrBlock: 10.0.0.0/16
+      isMulticast: false
+  eip:
+    type: tencentcloud:Eip:Instance
+    properties:
+      name: example-eip
+      internetChargeType: TRAFFIC_POSTPAID_BY_HOUR
+      type: EIP
+  example:
+    type: tencentcloud:Instance:Instance
+    properties:
+      instanceName: example-cvm
+      availabilityZone: ${zones.zones[0].name}
+      imageId: ${image.images[0].imageId}
+      instanceType: ${instanceTypes.instanceTypes[0].instanceType}
+      systemDiskType: CLOUD_PREMIUM
+      disableSecurityService: true
+      disableMonitorService: true
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+  exampleAssociation:
+    type: tencentcloud:Eip:Association
+    name: example
+    properties:
+      eipId: ${eip.id}
+      instanceId: ${example.id}
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: cvm
+  image:
+    fn::invoke:
+      function: tencentcloud:Images:getInstance
+      arguments:
+        imageTypes:
+          - PUBLIC_IMAGE
+        imageNameRegex: Final
+  instanceTypes:
+    fn::invoke:
+      function: tencentcloud:Instance:getTypes
+      arguments:
+        filters:
+          - name: zone
+            values:
+              - ${zones.zones[0].name}
+          - name: instance-family
+            values:
+              - S5
+        cpuCoreCount: 2
+        excludeSoldOut: true
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "cvm"
+}
+data "tencentcloud_images_getinstance" "image" {
+  image_types      = ["PUBLIC_IMAGE"]
+  image_name_regex = "Final"
+}
+data "tencentcloud_instance_gettypes" "instanceTypes" {
+  filters {
+    name   = "zone"
+    values = [data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name]
+  }
+  filters {
+    name   = "instance-family"
+    values = ["S5"]
+  }
+  cpu_core_count   = 2
+  exclude_sold_out = true
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "example-vpc"
+  cidr_block = "10.0.0.0/16"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+  name              = "example-vpc"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  cidr_block        = "10.0.0.0/16"
+  is_multicast      = false
+}
+resource "tencentcloud_eip_instance" "eip" {
+  name                 = "example-eip"
+  internet_charge_type = "TRAFFIC_POSTPAID_BY_HOUR"
+  type                 = "EIP"
+}
+resource "tencentcloud_instance_instance" "example" {
+  instance_name            = "example-cvm"
+  availability_zone        = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+  image_id                 = data.tencentcloud_images_getinstance.image.images[0].image_id
+  instance_type            = data.tencentcloud_instance_gettypes.instanceTypes.instance_types[0].instance_type
+  system_disk_type         = "CLOUD_PREMIUM"
+  disable_security_service = true
+  disable_monitor_service  = true
+  vpc_id                   = tencentcloud_vpc_instance.vpc.id
+  subnet_id                = tencentcloud_subnet_instance.subnet.id
+}
+resource "tencentcloud_eip_association" "example" {
+  eip_id      = tencentcloud_eip_instance.eip.id
+  instance_id = tencentcloud_instance_instance.example.id
+}
+```
+</pulumi-choosable>
+</div>
+
+
+### Bind elastic public IP By elastic network card
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "cvm",
+});
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "example-vpc",
+    cidrBlock: "10.0.0.0/16",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+    name: "example-vpc",
+    vpcId: vpc.id,
+    cidrBlock: "10.0.0.0/16",
+    isMulticast: false,
+});
+const eni = new tencentcloud.eni.Instance("eni", {
+    name: "example-eni",
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    description: "eni desc",
+    ipv4Count: 1,
+});
+const eip = new tencentcloud.eip.Instance("eip", {
+    name: "example-eip",
+    internetChargeType: "TRAFFIC_POSTPAID_BY_HOUR",
+    type: "EIP",
+});
+const example = new tencentcloud.eip.Association("example", {
+    eipId: eip.id,
+    networkInterfaceId: eni.id,
+    privateIp: eni.ipv4Infos[0].ip,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="example-vpc",
+    cidr_block="10.0.0.0/16")
+subnet = tencentcloud.subnet.Instance("subnet",
+    availability_zone=zones.zones[0].name,
+    name="example-vpc",
+    vpc_id=vpc.id,
+    cidr_block="10.0.0.0/16",
+    is_multicast=False)
+eni = tencentcloud.eni.Instance("eni",
+    name="example-eni",
+    vpc_id=vpc.id,
+    subnet_id=subnet.id,
+    description="eni desc",
+    ipv4_count=1)
+eip = tencentcloud.eip.Instance("eip",
+    name="example-eip",
+    internet_charge_type="TRAFFIC_POSTPAID_BY_HOUR",
+    type="EIP")
+example = tencentcloud.eip.Association("example",
+    eip_id=eip.id,
+    network_interface_id=eni.id,
+    private_ip=eni.ipv4_infos[0].ip)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eip"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eni"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "cvm",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("example-vpc"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+			Name:             pulumi.String("example-vpc"),
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			IsMulticast:      pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		eni2, err := eni.NewInstance(ctx, "eni", &eni.InstanceArgs{
+			Name:        pulumi.String("example-eni"),
+			VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:    subnet2.ID().ToIDOutput().ToStringOutput(),
+			Description: pulumi.String("eni desc"),
+			Ipv4Count:   pulumi.Int(1),
+		})
+		if err != nil {
+			return err
+		}
+		eip2, err := eip.NewInstance(ctx, "eip", &eip.InstanceArgs{
+			Name:               pulumi.String("example-eip"),
+			InternetChargeType: pulumi.String("TRAFFIC_POSTPAID_BY_HOUR"),
+			Type:               pulumi.String("EIP"),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = eip.NewAssociation(ctx, "example", &eip.AssociationArgs{
+			EipId:              eip2.ID().ToIDOutput().ToStringOutput(),
+			NetworkInterfaceId: eni2.ID().ToIDOutput().ToStringOutput(),
+			PrivateIp: eni2.Ipv4Infos.ApplyT(func(ipv4Infos []eni.InstanceIpv4Info) (*string, error) {
+				return ipv4Infos[0].Ip, nil
+			}).(pulumi.StringPtrOutput),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "cvm",
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "example-vpc",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        Name = "example-vpc",
+        VpcId = vpc.Id,
+        CidrBlock = "10.0.0.0/16",
+        IsMulticast = false,
+    });
+
+    var eni = new Tencentcloud.Eni.Instance("eni", new()
+    {
+        Name = "example-eni",
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        Description = "eni desc",
+        Ipv4Count = 1,
+    });
+
+    var eip = new Tencentcloud.Eip.Instance("eip", new()
+    {
+        Name = "example-eip",
+        InternetChargeType = "TRAFFIC_POSTPAID_BY_HOUR",
+        Type = "EIP",
+    });
+
+    var example = new Tencentcloud.Eip.Association("example", new()
+    {
+        EipId = eip.Id,
+        NetworkInterfaceId = eni.Id,
+        PrivateIp = eni.Ipv4Infos.Apply(ipv4Infos => ipv4Infos[0].Ip),
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Eip.Association;
+import com.pulumi.tencentcloud.Eip.AssociationArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("cvm")
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("example-vpc")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .availabilityZone(zones.zones()[0].name())
+            .name("example-vpc")
+            .vpcId(vpc.id())
+            .cidrBlock("10.0.0.0/16")
+            .isMulticast(false)
+            .build());
+
+        var eni = new com.pulumi.tencentcloud.Eni.Instance("eni", com.pulumi.tencentcloud.Eni.InstanceArgs.builder()
+            .name("example-eni")
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .description("eni desc")
+            .ipv4Count(1)
+            .build());
+
+        var eip = new com.pulumi.tencentcloud.Eip.Instance("eip", com.pulumi.tencentcloud.Eip.InstanceArgs.builder()
+            .name("example-eip")
+            .internetChargeType("TRAFFIC_POSTPAID_BY_HOUR")
+            .type("EIP")
+            .build());
+
+        var example = new Association("example", AssociationArgs.builder()
+            .eipId(eip.id())
+            .networkInterfaceId(eni.id())
+            .privateIp(eni.ipv4Infos().applyValue(_ipv4Infos -> _ipv4Infos[0].ip()))
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: example-vpc
+      cidrBlock: 10.0.0.0/16
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      availabilityZone: ${zones.zones[0].name}
+      name: example-vpc
+      vpcId: ${vpc.id}
+      cidrBlock: 10.0.0.0/16
+      isMulticast: false
+  eni:
+    type: tencentcloud:Eni:Instance
+    properties:
+      name: example-eni
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      description: eni desc
+      ipv4Count: 1
+  eip:
+    type: tencentcloud:Eip:Instance
+    properties:
+      name: example-eip
+      internetChargeType: TRAFFIC_POSTPAID_BY_HOUR
+      type: EIP
+  example:
+    type: tencentcloud:Eip:Association
+    properties:
+      eipId: ${eip.id}
+      networkInterfaceId: ${eni.id}
+      privateIp: ${eni.ipv4Infos[0].ip}
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: cvm
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "cvm"
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "example-vpc"
+  cidr_block = "10.0.0.0/16"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+  name              = "example-vpc"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  cidr_block        = "10.0.0.0/16"
+  is_multicast      = false
+}
+resource "tencentcloud_eni_instance" "eni" {
+  name        = "example-eni"
+  vpc_id      = tencentcloud_vpc_instance.vpc.id
+  subnet_id   = tencentcloud_subnet_instance.subnet.id
+  description = "eni desc"
+  ipv4_count  = 1
+}
+resource "tencentcloud_eip_instance" "eip" {
+  name                 = "example-eip"
+  internet_charge_type = "TRAFFIC_POSTPAID_BY_HOUR"
+  type                 = "EIP"
+}
+resource "tencentcloud_eip_association" "example" {
+  eip_id               = tencentcloud_eip_instance.eip.id
+  network_interface_id = tencentcloud_eni_instance.eni.id
+  private_ip           = tencentcloud_eni_instance.eni.ipv4_infos[0].ip
+}
+```
+</pulumi-choosable>
+</div>
+
+
 ### Bind elastic public IP By WAF(SaaS)
 
 <div>

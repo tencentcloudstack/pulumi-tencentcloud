@@ -148,6 +148,293 @@ data "tencentcloud_cbs_getsnapshots" "snapshots" {
 </div>
 
 
+### Query snapshots by filters
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const snapshots = tencentcloud.cbs.getSnapshots({
+    snapshotId: "snap-hibh08s3",
+    resultOutputFile: "my_snapshots",
+});
+const snapshots2 = tencentcloud.cbs.getSnapshots({
+    snapshotName: "tf-example",
+});
+const snapshots3 = tencentcloud.cbs.getSnapshots({
+    storageId: "disk-12j0fk1w",
+});
+const snapshots4 = tencentcloud.cbs.getSnapshots({
+    storageUsage: "SYSTEM_DISK",
+});
+const snapshots5 = tencentcloud.cbs.getSnapshots({
+    projectId: "0",
+});
+const snapshots6 = tencentcloud.cbs.getSnapshots({
+    availabilityZone: "ap-guangzhou-4",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+snapshots = tencentcloud.cbs.get_snapshots(snapshot_id="snap-hibh08s3",
+    result_output_file="my_snapshots")
+snapshots2 = tencentcloud.cbs.get_snapshots(snapshot_name="tf-example")
+snapshots3 = tencentcloud.cbs.get_snapshots(storage_id="disk-12j0fk1w")
+snapshots4 = tencentcloud.cbs.get_snapshots(storage_usage="SYSTEM_DISK")
+snapshots5 = tencentcloud.cbs.get_snapshots(project_id="0")
+snapshots6 = tencentcloud.cbs.get_snapshots(availability_zone="ap-guangzhou-4")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cbs"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+			SnapshotId:       pulumi.StringRef("snap-hibh08s3"),
+			ResultOutputFile: pulumi.StringRef("my_snapshots"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+			SnapshotName: pulumi.StringRef("tf-example"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+			StorageId: pulumi.StringRef("disk-12j0fk1w"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+			StorageUsage: pulumi.StringRef("SYSTEM_DISK"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+			ProjectId: pulumi.StringRef("0"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = cbs.GetSnapshots(ctx, &cbs.GetSnapshotsArgs{
+			AvailabilityZone: pulumi.StringRef("ap-guangzhou-4"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var snapshots = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+    {
+        SnapshotId = "snap-hibh08s3",
+        ResultOutputFile = "my_snapshots",
+    });
+
+    var snapshots2 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+    {
+        SnapshotName = "tf-example",
+    });
+
+    var snapshots3 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+    {
+        StorageId = "disk-12j0fk1w",
+    });
+
+    var snapshots4 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+    {
+        StorageUsage = "SYSTEM_DISK",
+    });
+
+    var snapshots5 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+    {
+        ProjectId = "0",
+    });
+
+    var snapshots6 = Tencentcloud.Cbs.GetSnapshots.Invoke(new()
+    {
+        AvailabilityZone = "ap-guangzhou-4",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Cbs.CbsFunctions;
+import com.pulumi.tencentcloud.Cbs.inputs.GetSnapshotsArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var snapshots = CbsFunctions.getSnapshots(GetSnapshotsArgs.builder()
+            .snapshotId("snap-hibh08s3")
+            .resultOutputFile("my_snapshots")
+            .build());
+
+        final var snapshots2 = CbsFunctions.getSnapshots(GetSnapshotsArgs.builder()
+            .snapshotName("tf-example")
+            .build());
+
+        final var snapshots3 = CbsFunctions.getSnapshots(GetSnapshotsArgs.builder()
+            .storageId("disk-12j0fk1w")
+            .build());
+
+        final var snapshots4 = CbsFunctions.getSnapshots(GetSnapshotsArgs.builder()
+            .storageUsage("SYSTEM_DISK")
+            .build());
+
+        final var snapshots5 = CbsFunctions.getSnapshots(GetSnapshotsArgs.builder()
+            .projectId("0")
+            .build());
+
+        final var snapshots6 = CbsFunctions.getSnapshots(GetSnapshotsArgs.builder()
+            .availabilityZone("ap-guangzhou-4")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  snapshots:
+    fn::invoke:
+      function: tencentcloud:Cbs:getSnapshots
+      arguments:
+        snapshotId: snap-hibh08s3
+        resultOutputFile: my_snapshots
+  snapshots2:
+    fn::invoke:
+      function: tencentcloud:Cbs:getSnapshots
+      arguments:
+        snapshotName: tf-example
+  snapshots3:
+    fn::invoke:
+      function: tencentcloud:Cbs:getSnapshots
+      arguments:
+        storageId: disk-12j0fk1w
+  snapshots4:
+    fn::invoke:
+      function: tencentcloud:Cbs:getSnapshots
+      arguments:
+        storageUsage: SYSTEM_DISK
+  snapshots5:
+    fn::invoke:
+      function: tencentcloud:Cbs:getSnapshots
+      arguments:
+        projectId: '0'
+  snapshots6:
+    fn::invoke:
+      function: tencentcloud:Cbs:getSnapshots
+      arguments:
+        availabilityZone: ap-guangzhou-4
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_cbs_getsnapshots" "snapshots" {
+  snapshot_id        = "snap-hibh08s3"
+  result_output_file = "my_snapshots"
+}
+data "tencentcloud_cbs_getsnapshots" "snapshots2" {
+  snapshot_name = "tf-example"
+}
+data "tencentcloud_cbs_getsnapshots" "snapshots3" {
+  storage_id = "disk-12j0fk1w"
+}
+data "tencentcloud_cbs_getsnapshots" "snapshots4" {
+  storage_usage = "SYSTEM_DISK"
+}
+data "tencentcloud_cbs_getsnapshots" "snapshots5" {
+  project_id = "0"
+}
+data "tencentcloud_cbs_getsnapshots" "snapshots6" {
+  availability_zone = "ap-guangzhou-4"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeSnapshots](https://www.tencentcloud.com/document/api/362/15647)
 
 
 

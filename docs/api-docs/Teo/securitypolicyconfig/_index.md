@@ -14877,7 +14877,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Config<wbr>Detect<wbr>Length<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
@@ -14923,7 +14923,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Config<wbr>Detect<wbr>Length<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
@@ -14969,7 +14969,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Config<wbr>Detect<wbr>Length<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="rule_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
@@ -15015,7 +15015,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Config<wbr>Detect<wbr>Length<wbr
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
@@ -15061,7 +15061,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Config<wbr>Detect<wbr>Length<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
@@ -15107,7 +15107,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Config<wbr>Detect<wbr>Length<wbr
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="rule_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
@@ -15153,7 +15153,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Config<wbr>Detect<wbr>Length<wbr
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
@@ -23923,7 +23923,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<pulumi-choosable type="la
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyratelimitingrules">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr>Rules</a></span>
     </dt>
-    <dd>Rate limiting rule configuration.</dd></dl>
+    <dd>Rate limiting rule configuration.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="securityheaderstoorigin_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityheaderstoorigin_csharp" style="color: inherit; text-decoration: inherit;">Security<wbr>Headers<wbr>To<wbr>Origin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicysecurityheaderstoorigin">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Security<wbr>Headers<wbr>To<wbr>Origin</a></span>
+    </dt>
+    <dd>Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -23993,7 +24001,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<pulumi-choosable type="la
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyratelimitingrules">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr>Rules</a></span>
     </dt>
-    <dd>Rate limiting rule configuration.</dd></dl>
+    <dd>Rate limiting rule configuration.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="securityheaderstoorigin_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityheaderstoorigin_go" style="color: inherit; text-decoration: inherit;">Security<wbr>Headers<wbr>To<wbr>Origin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicysecurityheaderstoorigin">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Security<wbr>Headers<wbr>To<wbr>Origin</a></span>
+    </dt>
+    <dd>Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -24063,7 +24079,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<pulumi-choosable type="la
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyratelimitingrules">object</a></span>
     </dt>
-    <dd>Rate limiting rule configuration.</dd></dl>
+    <dd>Rate limiting rule configuration.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="security_headers_to_origin_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_headers_to_origin_hcl" style="color: inherit; text-decoration: inherit;">security_<wbr>headers_<wbr>to_<wbr>origin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicysecurityheaderstoorigin">object</a></span>
+    </dt>
+    <dd>Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -24133,7 +24157,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<pulumi-choosable type="la
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyratelimitingrules">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr>Rules</a></span>
     </dt>
-    <dd>Rate limiting rule configuration.</dd></dl>
+    <dd>Rate limiting rule configuration.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="securityheaderstoorigin_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityheaderstoorigin_java" style="color: inherit; text-decoration: inherit;">security<wbr>Headers<wbr>To<wbr>Origin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicysecurityheaderstoorigin">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Security<wbr>Headers<wbr>To<wbr>Origin</a></span>
+    </dt>
+    <dd>Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -24203,7 +24235,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<pulumi-choosable type="la
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyratelimitingrules">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr>Rules</a></span>
     </dt>
-    <dd>Rate limiting rule configuration.</dd></dl>
+    <dd>Rate limiting rule configuration.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="securityheaderstoorigin_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityheaderstoorigin_nodejs" style="color: inherit; text-decoration: inherit;">security<wbr>Headers<wbr>To<wbr>Origin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicysecurityheaderstoorigin">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Security<wbr>Headers<wbr>To<wbr>Origin</a></span>
+    </dt>
+    <dd>Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -24273,7 +24313,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<pulumi-choosable type="la
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyratelimitingrules">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr>Rules</a></span>
     </dt>
-    <dd>Rate limiting rule configuration.</dd></dl>
+    <dd>Rate limiting rule configuration.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="security_headers_to_origin_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#security_headers_to_origin_python" style="color: inherit; text-decoration: inherit;">security_<wbr>headers_<wbr>to_<wbr>origin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicysecurityheaderstoorigin">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Security<wbr>Headers<wbr>To<wbr>Origin</a></span>
+    </dt>
+    <dd>Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -24343,7 +24391,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<pulumi-choosable type="la
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyratelimitingrules">Property Map</a></span>
     </dt>
-    <dd>Rate limiting rule configuration.</dd></dl>
+    <dd>Rate limiting rule configuration.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="securityheaderstoorigin_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#securityheaderstoorigin_yaml" style="color: inherit; text-decoration: inherit;">security<wbr>Headers<wbr>To<wbr>Origin</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicysecurityheaderstoorigin">Property Map</a></span>
+    </dt>
+    <dd>Security headers carried in origin requests. Once configured, requests will carry the corresponding headers back to the origin.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -52505,6 +52561,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wb
     </dt>
     <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="accountprotectionsettings_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#accountprotectionsettings_csharp" style="color: inherit; text-decoration: inherit;">Account<wbr>Protection<wbr>Settings</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettings">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings</a></span>
+    </dt>
+    <dd>Account protection configuration.</dd><dt class="property-optional"
+            title="Optional">
         <span id="attesterid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_csharp" style="color: inherit; text-decoration: inherit;">Attester<wbr>Id</a>
 </span>
@@ -52574,6 +52638,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wb
         <span class="property-type">string</span>
     </dt>
     <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="accountprotectionsettings_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#accountprotectionsettings_go" style="color: inherit; text-decoration: inherit;">Account<wbr>Protection<wbr>Settings</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettings">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings</a></span>
+    </dt>
+    <dd>Account protection configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="attesterid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_go" style="color: inherit; text-decoration: inherit;">Attester<wbr>Id</a>
@@ -52645,6 +52717,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wb
     </dt>
     <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="account_protection_settings_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#account_protection_settings_hcl" style="color: inherit; text-decoration: inherit;">account_<wbr>protection_<wbr>settings</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettings">object</a></span>
+    </dt>
+    <dd>Account protection configuration.</dd><dt class="property-optional"
+            title="Optional">
         <span id="attester_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attester_id_hcl" style="color: inherit; text-decoration: inherit;">attester_<wbr>id</a>
 </span>
@@ -52714,6 +52794,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wb
         <span class="property-type">String</span>
     </dt>
     <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="accountprotectionsettings_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#accountprotectionsettings_java" style="color: inherit; text-decoration: inherit;">account<wbr>Protection<wbr>Settings</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettings">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings</a></span>
+    </dt>
+    <dd>Account protection configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="attesterid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_java" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
@@ -52785,6 +52873,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wb
     </dt>
     <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="accountprotectionsettings_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#accountprotectionsettings_nodejs" style="color: inherit; text-decoration: inherit;">account<wbr>Protection<wbr>Settings</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettings">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings</a></span>
+    </dt>
+    <dd>Account protection configuration.</dd><dt class="property-optional"
+            title="Optional">
         <span id="attesterid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_nodejs" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
 </span>
@@ -52854,6 +52950,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wb
         <span class="property-type">str</span>
     </dt>
     <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="account_protection_settings_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#account_protection_settings_python" style="color: inherit; text-decoration: inherit;">account_<wbr>protection_<wbr>settings</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettings">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings</a></span>
+    </dt>
+    <dd>Account protection configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="attester_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attester_id_python" style="color: inherit; text-decoration: inherit;">attester_<wbr>id</a>
@@ -52925,6 +53029,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wb
     </dt>
     <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="accountprotectionsettings_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#accountprotectionsettings_yaml" style="color: inherit; text-decoration: inherit;">account<wbr>Protection<wbr>Settings</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettings">Property Map</a></span>
+    </dt>
+    <dd>Account protection configuration.</dd><dt class="property-optional"
+            title="Optional">
         <span id="attesterid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_yaml" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
 </span>
@@ -52964,6 +53076,2910 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wb
         <span class="property-type">Number</span>
     </dt>
     <dd>Rule priority (0-100).</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettings">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_csharp" style="color: inherit; text-decoration: inherit;">Enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether the account protection feature is enabled. Valid values: <code>on</code>, <code>off</code>. Defaults to <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="requestpurpose_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#requestpurpose_csharp" style="color: inherit; text-decoration: inherit;">Request<wbr>Purpose</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The request purpose, used to identify the business operation scenario of the request, e.g. <code>ACCOUNT.LOGIN</code>, <code>ACCOUNT.REGISTER</code>, <code>PAYMENT.MAKE_PAYMENT</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="useridsource_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#useridsource_csharp" style="color: inherit; text-decoration: inherit;">User<wbr>Id<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. <code>http.request.cookies[&quot;key&quot;]</code>, <code>http.request.headers[&quot;key&quot;]</code>, <code>http.request.uri.args[&quot;key&quot;]</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="userriskprofile_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#userriskprofile_csharp" style="color: inherit; text-decoration: inherit;">User<wbr>Risk<wbr>Profile</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofile">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile</a></span>
+    </dt>
+    <dd>User risk level configuration.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_go" style="color: inherit; text-decoration: inherit;">Enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether the account protection feature is enabled. Valid values: <code>on</code>, <code>off</code>. Defaults to <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="requestpurpose_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#requestpurpose_go" style="color: inherit; text-decoration: inherit;">Request<wbr>Purpose</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The request purpose, used to identify the business operation scenario of the request, e.g. <code>ACCOUNT.LOGIN</code>, <code>ACCOUNT.REGISTER</code>, <code>PAYMENT.MAKE_PAYMENT</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="useridsource_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#useridsource_go" style="color: inherit; text-decoration: inherit;">User<wbr>Id<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. <code>http.request.cookies[&quot;key&quot;]</code>, <code>http.request.headers[&quot;key&quot;]</code>, <code>http.request.uri.args[&quot;key&quot;]</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="userriskprofile_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#userriskprofile_go" style="color: inherit; text-decoration: inherit;">User<wbr>Risk<wbr>Profile</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofile">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile</a></span>
+    </dt>
+    <dd>User risk level configuration.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_hcl" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether the account protection feature is enabled. Valid values: <code>on</code>, <code>off</code>. Defaults to <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="request_purpose_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#request_purpose_hcl" style="color: inherit; text-decoration: inherit;">request_<wbr>purpose</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The request purpose, used to identify the business operation scenario of the request, e.g. <code>ACCOUNT.LOGIN</code>, <code>ACCOUNT.REGISTER</code>, <code>PAYMENT.MAKE_PAYMENT</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="user_id_source_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#user_id_source_hcl" style="color: inherit; text-decoration: inherit;">user_<wbr>id_<wbr>source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. <code>http.request.cookies[&quot;key&quot;]</code>, <code>http.request.headers[&quot;key&quot;]</code>, <code>http.request.uri.args[&quot;key&quot;]</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="user_risk_profile_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#user_risk_profile_hcl" style="color: inherit; text-decoration: inherit;">user_<wbr>risk_<wbr>profile</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofile">object</a></span>
+    </dt>
+    <dd>User risk level configuration.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_java" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether the account protection feature is enabled. Valid values: <code>on</code>, <code>off</code>. Defaults to <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="requestpurpose_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#requestpurpose_java" style="color: inherit; text-decoration: inherit;">request<wbr>Purpose</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The request purpose, used to identify the business operation scenario of the request, e.g. <code>ACCOUNT.LOGIN</code>, <code>ACCOUNT.REGISTER</code>, <code>PAYMENT.MAKE_PAYMENT</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="useridsource_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#useridsource_java" style="color: inherit; text-decoration: inherit;">user<wbr>Id<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. <code>http.request.cookies[&quot;key&quot;]</code>, <code>http.request.headers[&quot;key&quot;]</code>, <code>http.request.uri.args[&quot;key&quot;]</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="userriskprofile_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#userriskprofile_java" style="color: inherit; text-decoration: inherit;">user<wbr>Risk<wbr>Profile</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofile">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile</a></span>
+    </dt>
+    <dd>User risk level configuration.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_nodejs" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether the account protection feature is enabled. Valid values: <code>on</code>, <code>off</code>. Defaults to <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="requestpurpose_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#requestpurpose_nodejs" style="color: inherit; text-decoration: inherit;">request<wbr>Purpose</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The request purpose, used to identify the business operation scenario of the request, e.g. <code>ACCOUNT.LOGIN</code>, <code>ACCOUNT.REGISTER</code>, <code>PAYMENT.MAKE_PAYMENT</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="useridsource_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#useridsource_nodejs" style="color: inherit; text-decoration: inherit;">user<wbr>Id<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. <code>http.request.cookies[&quot;key&quot;]</code>, <code>http.request.headers[&quot;key&quot;]</code>, <code>http.request.uri.args[&quot;key&quot;]</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="userriskprofile_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#userriskprofile_nodejs" style="color: inherit; text-decoration: inherit;">user<wbr>Risk<wbr>Profile</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofile">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile</a></span>
+    </dt>
+    <dd>User risk level configuration.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_python" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether the account protection feature is enabled. Valid values: <code>on</code>, <code>off</code>. Defaults to <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="request_purpose_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#request_purpose_python" style="color: inherit; text-decoration: inherit;">request_<wbr>purpose</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The request purpose, used to identify the business operation scenario of the request, e.g. <code>ACCOUNT.LOGIN</code>, <code>ACCOUNT.REGISTER</code>, <code>PAYMENT.MAKE_PAYMENT</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="user_id_source_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#user_id_source_python" style="color: inherit; text-decoration: inherit;">user_<wbr>id_<wbr>source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. <code>http.request.cookies[&quot;key&quot;]</code>, <code>http.request.headers[&quot;key&quot;]</code>, <code>http.request.uri.args[&quot;key&quot;]</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="user_risk_profile_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#user_risk_profile_python" style="color: inherit; text-decoration: inherit;">user_<wbr>risk_<wbr>profile</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofile">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile</a></span>
+    </dt>
+    <dd>User risk level configuration.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_yaml" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether the account protection feature is enabled. Valid values: <code>on</code>, <code>off</code>. Defaults to <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="requestpurpose_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#requestpurpose_yaml" style="color: inherit; text-decoration: inherit;">request<wbr>Purpose</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The request purpose, used to identify the business operation scenario of the request, e.g. <code>ACCOUNT.LOGIN</code>, <code>ACCOUNT.REGISTER</code>, <code>PAYMENT.MAKE_PAYMENT</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="useridsource_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#useridsource_yaml" style="color: inherit; text-decoration: inherit;">user<wbr>Id<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The location of the user identifier in the request source, where key is replaced by the actual parameter name, e.g. <code>http.request.cookies[&quot;key&quot;]</code>, <code>http.request.headers[&quot;key&quot;]</code>, <code>http.request.uri.args[&quot;key&quot;]</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="userriskprofile_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#userriskprofile_yaml" style="color: inherit; text-decoration: inherit;">user<wbr>Risk<wbr>Profile</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofile">Property Map</a></span>
+    </dt>
+    <dd>User risk level configuration.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofile">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="highriskminscore_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskminscore_csharp" style="color: inherit; text-decoration: inherit;">High<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="highriskrequestaction_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskrequestaction_csharp" style="color: inherit; text-decoration: inherit;">High<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestaction">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for high-risk requests. Defaults to <code>Monitor</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskminscore_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskminscore_csharp" style="color: inherit; text-decoration: inherit;">Medium<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskrequestaction_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskrequestaction_csharp" style="color: inherit; text-decoration: inherit;">Medium<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestaction">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for medium-risk requests. Defaults to <code>Monitor</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="highriskminscore_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskminscore_go" style="color: inherit; text-decoration: inherit;">High<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="highriskrequestaction_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskrequestaction_go" style="color: inherit; text-decoration: inherit;">High<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for high-risk requests. Defaults to <code>Monitor</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskminscore_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskminscore_go" style="color: inherit; text-decoration: inherit;">Medium<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskrequestaction_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskrequestaction_go" style="color: inherit; text-decoration: inherit;">Medium<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for medium-risk requests. Defaults to <code>Monitor</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="high_risk_min_score_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#high_risk_min_score_hcl" style="color: inherit; text-decoration: inherit;">high_<wbr>risk_<wbr>min_<wbr>score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="high_risk_request_action_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#high_risk_request_action_hcl" style="color: inherit; text-decoration: inherit;">high_<wbr>risk_<wbr>request_<wbr>action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestaction">object</a></span>
+    </dt>
+    <dd>The handling action for high-risk requests. Defaults to <code>Monitor</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="medium_risk_min_score_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#medium_risk_min_score_hcl" style="color: inherit; text-decoration: inherit;">medium_<wbr>risk_<wbr>min_<wbr>score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="medium_risk_request_action_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#medium_risk_request_action_hcl" style="color: inherit; text-decoration: inherit;">medium_<wbr>risk_<wbr>request_<wbr>action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestaction">object</a></span>
+    </dt>
+    <dd>The handling action for medium-risk requests. Defaults to <code>Monitor</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="highriskminscore_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskminscore_java" style="color: inherit; text-decoration: inherit;">high<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="highriskrequestaction_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskrequestaction_java" style="color: inherit; text-decoration: inherit;">high<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for high-risk requests. Defaults to <code>Monitor</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskminscore_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskminscore_java" style="color: inherit; text-decoration: inherit;">medium<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskrequestaction_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskrequestaction_java" style="color: inherit; text-decoration: inherit;">medium<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for medium-risk requests. Defaults to <code>Monitor</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="highriskminscore_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskminscore_nodejs" style="color: inherit; text-decoration: inherit;">high<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="highriskrequestaction_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskrequestaction_nodejs" style="color: inherit; text-decoration: inherit;">high<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for high-risk requests. Defaults to <code>Monitor</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskminscore_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskminscore_nodejs" style="color: inherit; text-decoration: inherit;">medium<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskrequestaction_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskrequestaction_nodejs" style="color: inherit; text-decoration: inherit;">medium<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for medium-risk requests. Defaults to <code>Monitor</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="high_risk_min_score_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#high_risk_min_score_python" style="color: inherit; text-decoration: inherit;">high_<wbr>risk_<wbr>min_<wbr>score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="high_risk_request_action_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#high_risk_request_action_python" style="color: inherit; text-decoration: inherit;">high_<wbr>risk_<wbr>request_<wbr>action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for high-risk requests. Defaults to <code>Monitor</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="medium_risk_min_score_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#medium_risk_min_score_python" style="color: inherit; text-decoration: inherit;">medium_<wbr>risk_<wbr>min_<wbr>score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="medium_risk_request_action_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#medium_risk_request_action_python" style="color: inherit; text-decoration: inherit;">medium_<wbr>risk_<wbr>request_<wbr>action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action</a></span>
+    </dt>
+    <dd>The handling action for medium-risk requests. Defaults to <code>Monitor</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="highriskminscore_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskminscore_yaml" style="color: inherit; text-decoration: inherit;">high<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>The minimum risk score for a high-risk request. Range [2, 99]. Defaults to 50.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="highriskrequestaction_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#highriskrequestaction_yaml" style="color: inherit; text-decoration: inherit;">high<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestaction">Property Map</a></span>
+    </dt>
+    <dd>The handling action for high-risk requests. Defaults to <code>Monitor</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskminscore_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskminscore_yaml" style="color: inherit; text-decoration: inherit;">medium<wbr>Risk<wbr>Min<wbr>Score</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>The minimum risk score for a medium-risk request. Range [1, 98]. Defaults to 15.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mediumriskrequestaction_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mediumriskrequestaction_yaml" style="color: inherit; text-decoration: inherit;">medium<wbr>Risk<wbr>Request<wbr>Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestaction">Property Map</a></span>
+    </dt>
+    <dd>The handling action for medium-risk requests. Defaults to <code>Monitor</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestaction">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionallowactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionchallengeactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactiondenyactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_csharp" style="color: inherit; text-decoration: inherit;">Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionredirectactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_go" style="color: inherit; text-decoration: inherit;">Allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_go" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_go" style="color: inherit; text-decoration: inherit;">Deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_go" style="color: inherit; text-decoration: inherit;">Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_go" style="color: inherit; text-decoration: inherit;">Redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allow_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allow_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">allow_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionallowactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challenge_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">challenge_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionchallengeactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="deny_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deny_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">deny_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactiondenyactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_hcl" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirect_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">redirect_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionredirectactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_java" style="color: inherit; text-decoration: inherit;">allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_java" style="color: inherit; text-decoration: inherit;">challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_java" style="color: inherit; text-decoration: inherit;">deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_java" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_java" style="color: inherit; text-decoration: inherit;">redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_nodejs" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allow_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allow_action_parameters_python" style="color: inherit; text-decoration: inherit;">allow_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challenge_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_action_parameters_python" style="color: inherit; text-decoration: inherit;">challenge_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="deny_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deny_action_parameters_python" style="color: inherit; text-decoration: inherit;">deny_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_python" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirect_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_action_parameters_python" style="color: inherit; text-decoration: inherit;">redirect_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_yaml" style="color: inherit; text-decoration: inherit;">allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionallowactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_yaml" style="color: inherit; text-decoration: inherit;">challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionchallengeactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_yaml" style="color: inherit; text-decoration: inherit;">deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactiondenyactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_yaml" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_yaml" style="color: inherit; text-decoration: inherit;">redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionredirectactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionallowactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_csharp" style="color: inherit; text-decoration: inherit;">Max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_csharp" style="color: inherit; text-decoration: inherit;">Min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_go" style="color: inherit; text-decoration: inherit;">Max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_go" style="color: inherit; text-decoration: inherit;">Min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="max_delay_time_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#max_delay_time_hcl" style="color: inherit; text-decoration: inherit;">max_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="min_delay_time_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#min_delay_time_hcl" style="color: inherit; text-decoration: inherit;">min_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_java" style="color: inherit; text-decoration: inherit;">max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_java" style="color: inherit; text-decoration: inherit;">min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_nodejs" style="color: inherit; text-decoration: inherit;">max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_nodejs" style="color: inherit; text-decoration: inherit;">min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="max_delay_time_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#max_delay_time_python" style="color: inherit; text-decoration: inherit;">max_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="min_delay_time_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#min_delay_time_python" style="color: inherit; text-decoration: inherit;">min_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_yaml" style="color: inherit; text-decoration: inherit;">max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_yaml" style="color: inherit; text-decoration: inherit;">min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionchallengeactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_csharp" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_csharp" style="color: inherit; text-decoration: inherit;">Attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_csharp" style="color: inherit; text-decoration: inherit;">Interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_go" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_go" style="color: inherit; text-decoration: inherit;">Attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_go" style="color: inherit; text-decoration: inherit;">Interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challenge_option_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_option_hcl" style="color: inherit; text-decoration: inherit;">challenge_<wbr>option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attester_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attester_id_hcl" style="color: inherit; text-decoration: inherit;">attester_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_hcl" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_java" style="color: inherit; text-decoration: inherit;">challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_java" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_java" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_nodejs" style="color: inherit; text-decoration: inherit;">challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_nodejs" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_nodejs" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challenge_option_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_option_python" style="color: inherit; text-decoration: inherit;">challenge_<wbr>option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attester_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attester_id_python" style="color: inherit; text-decoration: inherit;">attester_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_python" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_yaml" style="color: inherit; text-decoration: inherit;">challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_yaml" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_yaml" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactiondenyactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_csharp" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_csharp" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_csharp" style="color: inherit; text-decoration: inherit;">Error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_csharp" style="color: inherit; text-decoration: inherit;">Response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_csharp" style="color: inherit; text-decoration: inherit;">Return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_csharp" style="color: inherit; text-decoration: inherit;">Stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_go" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_go" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_go" style="color: inherit; text-decoration: inherit;">Error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_go" style="color: inherit; text-decoration: inherit;">Response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_go" style="color: inherit; text-decoration: inherit;">Return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_go" style="color: inherit; text-decoration: inherit;">Stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_hcl" style="color: inherit; text-decoration: inherit;">block_<wbr>ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_duration_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_duration_hcl" style="color: inherit; text-decoration: inherit;">block_<wbr>ip_<wbr>duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="error_page_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#error_page_id_hcl" style="color: inherit; text-decoration: inherit;">error_<wbr>page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="response_code_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#response_code_hcl" style="color: inherit; text-decoration: inherit;">response_<wbr>code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="return_custom_page_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#return_custom_page_hcl" style="color: inherit; text-decoration: inherit;">return_<wbr>custom_<wbr>page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_hcl" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_java" style="color: inherit; text-decoration: inherit;">block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_java" style="color: inherit; text-decoration: inherit;">block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_java" style="color: inherit; text-decoration: inherit;">error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_java" style="color: inherit; text-decoration: inherit;">response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_java" style="color: inherit; text-decoration: inherit;">return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_java" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_nodejs" style="color: inherit; text-decoration: inherit;">block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_nodejs" style="color: inherit; text-decoration: inherit;">block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_nodejs" style="color: inherit; text-decoration: inherit;">error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_nodejs" style="color: inherit; text-decoration: inherit;">response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_nodejs" style="color: inherit; text-decoration: inherit;">return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_nodejs" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_python" style="color: inherit; text-decoration: inherit;">block_<wbr>ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_duration_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_duration_python" style="color: inherit; text-decoration: inherit;">block_<wbr>ip_<wbr>duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="error_page_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#error_page_id_python" style="color: inherit; text-decoration: inherit;">error_<wbr>page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="response_code_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#response_code_python" style="color: inherit; text-decoration: inherit;">response_<wbr>code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="return_custom_page_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#return_custom_page_python" style="color: inherit; text-decoration: inherit;">return_<wbr>custom_<wbr>page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_python" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_yaml" style="color: inherit; text-decoration: inherit;">block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_yaml" style="color: inherit; text-decoration: inherit;">block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_yaml" style="color: inherit; text-decoration: inherit;">error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_yaml" style="color: inherit; text-decoration: inherit;">response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_yaml" style="color: inherit; text-decoration: inherit;">return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_yaml" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilehighriskrequestactionredirectactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>High<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_csharp" style="color: inherit; text-decoration: inherit;">Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_go" style="color: inherit; text-decoration: inherit;">Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_hcl" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_java" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_nodejs" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_python" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_yaml" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestaction">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionallowactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionchallengeactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactiondenyactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_csharp" style="color: inherit; text-decoration: inherit;">Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionredirectactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_go" style="color: inherit; text-decoration: inherit;">Allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_go" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_go" style="color: inherit; text-decoration: inherit;">Deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_go" style="color: inherit; text-decoration: inherit;">Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_go" style="color: inherit; text-decoration: inherit;">Redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allow_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allow_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">allow_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionallowactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challenge_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">challenge_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionchallengeactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="deny_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deny_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">deny_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactiondenyactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_hcl" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirect_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">redirect_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionredirectactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_java" style="color: inherit; text-decoration: inherit;">allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_java" style="color: inherit; text-decoration: inherit;">challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_java" style="color: inherit; text-decoration: inherit;">deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_java" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_java" style="color: inherit; text-decoration: inherit;">redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_nodejs" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allow_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allow_action_parameters_python" style="color: inherit; text-decoration: inherit;">allow_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challenge_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_action_parameters_python" style="color: inherit; text-decoration: inherit;">challenge_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="deny_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deny_action_parameters_python" style="color: inherit; text-decoration: inherit;">deny_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_python" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirect_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_action_parameters_python" style="color: inherit; text-decoration: inherit;">redirect_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_yaml" style="color: inherit; text-decoration: inherit;">allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionallowactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_yaml" style="color: inherit; text-decoration: inherit;">challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionchallengeactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_yaml" style="color: inherit; text-decoration: inherit;">deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactiondenyactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_yaml" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Action name. Valid values: <code>Deny</code>, <code>Monitor</code>, <code>Allow</code>, <code>Challenge</code>, <code>Disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_yaml" style="color: inherit; text-decoration: inherit;">redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionredirectactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionallowactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_csharp" style="color: inherit; text-decoration: inherit;">Max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_csharp" style="color: inherit; text-decoration: inherit;">Min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_go" style="color: inherit; text-decoration: inherit;">Max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_go" style="color: inherit; text-decoration: inherit;">Min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="max_delay_time_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#max_delay_time_hcl" style="color: inherit; text-decoration: inherit;">max_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="min_delay_time_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#min_delay_time_hcl" style="color: inherit; text-decoration: inherit;">min_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_java" style="color: inherit; text-decoration: inherit;">max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_java" style="color: inherit; text-decoration: inherit;">min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_nodejs" style="color: inherit; text-decoration: inherit;">max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_nodejs" style="color: inherit; text-decoration: inherit;">min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="max_delay_time_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#max_delay_time_python" style="color: inherit; text-decoration: inherit;">max_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="min_delay_time_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#min_delay_time_python" style="color: inherit; text-decoration: inherit;">min_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_yaml" style="color: inherit; text-decoration: inherit;">max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_yaml" style="color: inherit; text-decoration: inherit;">min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionchallengeactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_csharp" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_csharp" style="color: inherit; text-decoration: inherit;">Attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_csharp" style="color: inherit; text-decoration: inherit;">Interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_go" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_go" style="color: inherit; text-decoration: inherit;">Attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_go" style="color: inherit; text-decoration: inherit;">Interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challenge_option_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_option_hcl" style="color: inherit; text-decoration: inherit;">challenge_<wbr>option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attester_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attester_id_hcl" style="color: inherit; text-decoration: inherit;">attester_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_hcl" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_java" style="color: inherit; text-decoration: inherit;">challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_java" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_java" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_nodejs" style="color: inherit; text-decoration: inherit;">challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_nodejs" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_nodejs" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challenge_option_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_option_python" style="color: inherit; text-decoration: inherit;">challenge_<wbr>option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attester_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attester_id_python" style="color: inherit; text-decoration: inherit;">attester_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_python" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_yaml" style="color: inherit; text-decoration: inherit;">challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_yaml" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_yaml" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactiondenyactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_csharp" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_csharp" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_csharp" style="color: inherit; text-decoration: inherit;">Error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_csharp" style="color: inherit; text-decoration: inherit;">Response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_csharp" style="color: inherit; text-decoration: inherit;">Return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_csharp" style="color: inherit; text-decoration: inherit;">Stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_go" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_go" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_go" style="color: inherit; text-decoration: inherit;">Error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_go" style="color: inherit; text-decoration: inherit;">Response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_go" style="color: inherit; text-decoration: inherit;">Return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_go" style="color: inherit; text-decoration: inherit;">Stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_hcl" style="color: inherit; text-decoration: inherit;">block_<wbr>ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_duration_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_duration_hcl" style="color: inherit; text-decoration: inherit;">block_<wbr>ip_<wbr>duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="error_page_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#error_page_id_hcl" style="color: inherit; text-decoration: inherit;">error_<wbr>page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="response_code_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#response_code_hcl" style="color: inherit; text-decoration: inherit;">response_<wbr>code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="return_custom_page_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#return_custom_page_hcl" style="color: inherit; text-decoration: inherit;">return_<wbr>custom_<wbr>page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_hcl" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_java" style="color: inherit; text-decoration: inherit;">block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_java" style="color: inherit; text-decoration: inherit;">block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_java" style="color: inherit; text-decoration: inherit;">error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_java" style="color: inherit; text-decoration: inherit;">response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_java" style="color: inherit; text-decoration: inherit;">return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_java" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_nodejs" style="color: inherit; text-decoration: inherit;">block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_nodejs" style="color: inherit; text-decoration: inherit;">block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_nodejs" style="color: inherit; text-decoration: inherit;">error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_nodejs" style="color: inherit; text-decoration: inherit;">response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_nodejs" style="color: inherit; text-decoration: inherit;">return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_nodejs" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_python" style="color: inherit; text-decoration: inherit;">block_<wbr>ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_duration_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_duration_python" style="color: inherit; text-decoration: inherit;">block_<wbr>ip_<wbr>duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="error_page_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#error_page_id_python" style="color: inherit; text-decoration: inherit;">error_<wbr>page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="response_code_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#response_code_python" style="color: inherit; text-decoration: inherit;">response_<wbr>code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="return_custom_page_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#return_custom_page_python" style="color: inherit; text-decoration: inherit;">return_<wbr>custom_<wbr>page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_python" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_yaml" style="color: inherit; text-decoration: inherit;">block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_yaml" style="color: inherit; text-decoration: inherit;">block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_yaml" style="color: inherit; text-decoration: inherit;">error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_yaml" style="color: inherit; text-decoration: inherit;">response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_yaml" style="color: inherit; text-decoration: inherit;">return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_yaml" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicybotmanagementclientattestationruleaccountprotectionsettingsuserriskprofilemediumriskrequestactionredirectactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Bot<wbr>Management<wbr>Client<wbr>Attestation<wbr>Rule<wbr>Account<wbr>Protection<wbr>Settings<wbr>User<wbr>Risk<wbr>Profile<wbr>Medium<wbr>Risk<wbr>Request<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_csharp" style="color: inherit; text-decoration: inherit;">Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_go" style="color: inherit; text-decoration: inherit;">Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_hcl" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_java" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_nodejs" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_python" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_yaml" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -65684,6 +68700,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
     </dt>
     <dd>The handling method of adaptive frequency control. When Enabled is on, this field is required. SecurityAction's Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
+        <span id="id_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_csharp" style="color: inherit; text-decoration: inherit;">Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of adaptive frequency control, output only.</dd><dt class="property-optional"
+            title="Optional">
         <span id="sensitivity_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sensitivity_csharp" style="color: inherit; text-decoration: inherit;">Sensitivity</a>
 </span>
@@ -65713,6 +68737,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionadaptivefrequencycontrolaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Adaptive<wbr>Frequency<wbr>Control<wbr>Action</a></span>
     </dt>
     <dd>The handling method of adaptive frequency control. When Enabled is on, this field is required. SecurityAction's Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_go" style="color: inherit; text-decoration: inherit;">Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of adaptive frequency control, output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="sensitivity_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sensitivity_go" style="color: inherit; text-decoration: inherit;">Sensitivity</a>
@@ -65744,6 +68776,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
     </dt>
     <dd>The handling method of adaptive frequency control. When Enabled is on, this field is required. SecurityAction's Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
+        <span id="id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_hcl" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of adaptive frequency control, output only.</dd><dt class="property-optional"
+            title="Optional">
         <span id="sensitivity_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sensitivity_hcl" style="color: inherit; text-decoration: inherit;">sensitivity</a>
 </span>
@@ -65773,6 +68813,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionadaptivefrequencycontrolaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Adaptive<wbr>Frequency<wbr>Control<wbr>Action</a></span>
     </dt>
     <dd>The handling method of adaptive frequency control. When Enabled is on, this field is required. SecurityAction's Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_java" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID of adaptive frequency control, output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="sensitivity_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sensitivity_java" style="color: inherit; text-decoration: inherit;">sensitivity</a>
@@ -65804,6 +68852,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
     </dt>
     <dd>The handling method of adaptive frequency control. When Enabled is on, this field is required. SecurityAction's Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
+        <span id="id_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_nodejs" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of adaptive frequency control, output only.</dd><dt class="property-optional"
+            title="Optional">
         <span id="sensitivity_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sensitivity_nodejs" style="color: inherit; text-decoration: inherit;">sensitivity</a>
 </span>
@@ -65834,6 +68890,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
     </dt>
     <dd>The handling method of adaptive frequency control. When Enabled is on, this field is required. SecurityAction's Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
+        <span id="id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_python" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Rule ID of adaptive frequency control, output only.</dd><dt class="property-optional"
+            title="Optional">
         <span id="sensitivity_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sensitivity_python" style="color: inherit; text-decoration: inherit;">sensitivity</a>
 </span>
@@ -65863,6 +68927,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionadaptivefrequencycontrolaction">Property Map</a></span>
     </dt>
     <dd>The handling method of adaptive frequency control. When Enabled is on, this field is required. SecurityAction's Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_yaml" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID of adaptive frequency control, output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="sensitivity_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sensitivity_yaml" style="color: inherit; text-decoration: inherit;">sensitivity</a>
@@ -67243,7 +70315,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionbandwidthabusedefenseaction">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Bandwidth<wbr>Abuse<wbr>Defense<wbr>Action</a></span>
     </dt>
-    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_csharp" style="color: inherit; text-decoration: inherit;">Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of traffic anti-theft protection, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -67265,7 +70345,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionbandwidthabusedefenseaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Bandwidth<wbr>Abuse<wbr>Defense<wbr>Action</a></span>
     </dt>
-    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_go" style="color: inherit; text-decoration: inherit;">Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of traffic anti-theft protection, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -67287,7 +70375,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionbandwidthabusedefenseaction">object</a></span>
     </dt>
-    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_hcl" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of traffic anti-theft protection, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -67309,7 +70405,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionbandwidthabusedefenseaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Bandwidth<wbr>Abuse<wbr>Defense<wbr>Action</a></span>
     </dt>
-    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_java" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID of traffic anti-theft protection, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -67331,7 +70435,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionbandwidthabusedefenseaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Bandwidth<wbr>Abuse<wbr>Defense<wbr>Action</a></span>
     </dt>
-    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_nodejs" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of traffic anti-theft protection, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -67353,7 +70465,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionbandwidthabusedefenseaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Bandwidth<wbr>Abuse<wbr>Defense<wbr>Action</a></span>
     </dt>
-    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_python" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Rule ID of traffic anti-theft protection, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -67375,7 +70495,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionbandwidthabusedefenseaction">Property Map</a></span>
     </dt>
-    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method for preventing traffic fraud (only applicable to mainland China). When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_yaml" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID of traffic anti-theft protection, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -68748,7 +71876,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionclientfilteringaction">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Client<wbr>Filtering<wbr>Action</a></span>
     </dt>
-    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_csharp" style="color: inherit; text-decoration: inherit;">Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of intelligent client filtering, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -68770,7 +71906,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionclientfilteringaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Client<wbr>Filtering<wbr>Action</a></span>
     </dt>
-    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_go" style="color: inherit; text-decoration: inherit;">Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of intelligent client filtering, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -68792,7 +71936,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionclientfilteringaction">object</a></span>
     </dt>
-    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_hcl" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of intelligent client filtering, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -68814,7 +71966,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionclientfilteringaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Client<wbr>Filtering<wbr>Action</a></span>
     </dt>
-    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_java" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID of intelligent client filtering, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -68836,7 +71996,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionclientfilteringaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Client<wbr>Filtering<wbr>Action</a></span>
     </dt>
-    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_nodejs" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of intelligent client filtering, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -68858,7 +72026,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionclientfilteringaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Client<wbr>Filtering<wbr>Action</a></span>
     </dt>
-    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_python" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Rule ID of intelligent client filtering, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -68880,7 +72056,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionclientfilteringaction">Property Map</a></span>
     </dt>
-    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd></dl>
+    <dd>The method of intelligent client filtering. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted --><!-- raw HTML omitted -->Challenge: Challenge, where ChallengeActionParameters.Name only supports JSChallenge. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_yaml" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID of intelligent client filtering, output only.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -70255,6 +73439,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
     </dt>
     <dd>The handling method of slow attack protection. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
+        <span id="id_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_csharp" style="color: inherit; text-decoration: inherit;">Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of slow attack protection, output only.</dd><dt class="property-optional"
+            title="Optional">
         <span id="minimalrequestbodytransferrate_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#minimalrequestbodytransferrate_csharp" style="color: inherit; text-decoration: inherit;">Minimal<wbr>Request<wbr>Body<wbr>Transfer<wbr>Rate</a>
 </span>
@@ -70292,6 +73484,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionslowattackdefenseaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Slow<wbr>Attack<wbr>Defense<wbr>Action</a></span>
     </dt>
     <dd>The handling method of slow attack protection. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_go" style="color: inherit; text-decoration: inherit;">Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of slow attack protection, output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="minimalrequestbodytransferrate_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#minimalrequestbodytransferrate_go" style="color: inherit; text-decoration: inherit;">Minimal<wbr>Request<wbr>Body<wbr>Transfer<wbr>Rate</a>
@@ -70331,6 +73531,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
     </dt>
     <dd>The handling method of slow attack protection. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
+        <span id="id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_hcl" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of slow attack protection, output only.</dd><dt class="property-optional"
+            title="Optional">
         <span id="minimal_request_body_transfer_rate_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#minimal_request_body_transfer_rate_hcl" style="color: inherit; text-decoration: inherit;">minimal_<wbr>request_<wbr>body_<wbr>transfer_<wbr>rate</a>
 </span>
@@ -70368,6 +73576,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionslowattackdefenseaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Protection<wbr>Slow<wbr>Attack<wbr>Defense<wbr>Action</a></span>
     </dt>
     <dd>The handling method of slow attack protection. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_java" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID of slow attack protection, output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="minimalrequestbodytransferrate_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#minimalrequestbodytransferrate_java" style="color: inherit; text-decoration: inherit;">minimal<wbr>Request<wbr>Body<wbr>Transfer<wbr>Rate</a>
@@ -70407,6 +73623,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
     </dt>
     <dd>The handling method of slow attack protection. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
+        <span id="id_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_nodejs" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID of slow attack protection, output only.</dd><dt class="property-optional"
+            title="Optional">
         <span id="minimalrequestbodytransferrate_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#minimalrequestbodytransferrate_nodejs" style="color: inherit; text-decoration: inherit;">minimal<wbr>Request<wbr>Body<wbr>Transfer<wbr>Rate</a>
 </span>
@@ -70445,6 +73669,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
     </dt>
     <dd>The handling method of slow attack protection. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
+        <span id="id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_python" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Rule ID of slow attack protection, output only.</dd><dt class="property-optional"
+            title="Optional">
         <span id="minimal_request_body_transfer_rate_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#minimal_request_body_transfer_rate_python" style="color: inherit; text-decoration: inherit;">minimal_<wbr>request_<wbr>body_<wbr>transfer_<wbr>rate</a>
 </span>
@@ -70482,6 +73714,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Http<wbr>Ddos<wbr>Pro
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicyhttpddosprotectionslowattackdefenseaction">Property Map</a></span>
     </dt>
     <dd>The handling method of slow attack protection. When Enabled is on, this field is required. SecurityAction Name value supports: <!-- raw HTML omitted -->Monitor: Observe; <!-- raw HTML omitted --><!-- raw HTML omitted -->Deny: Intercept; <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="id_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#id_yaml" style="color: inherit; text-decoration: inherit;">id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID of slow attack protection, output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="minimalrequestbodytransferrate_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#minimalrequestbodytransferrate_yaml" style="color: inherit; text-decoration: inherit;">minimal<wbr>Request<wbr>Body<wbr>Transfer<wbr>Rate</a>
@@ -72242,7 +75482,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Indicates whether the managed rule is enabled. valid values: <!-- raw HTML omitted -->on: enabled. all managed rules take effect as configured;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disabled. all managed rules do not take effect.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="autoupdate_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoupdate_csharp" style="color: inherit; text-decoration: inherit;">Auto<wbr>Update</a>
@@ -72274,7 +75514,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd></dl>
+    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="semanticanalysisrules_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#semanticanalysisrules_csharp" style="color: inherit; text-decoration: inherit;">Semantic<wbr>Analysis<wbr>Rules</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrules">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules</a></span>
+    </dt>
+    <dd>Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -72296,7 +75544,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Indicates whether the managed rule is enabled. valid values: <!-- raw HTML omitted -->on: enabled. all managed rules take effect as configured;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disabled. all managed rules do not take effect.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="autoupdate_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoupdate_go" style="color: inherit; text-decoration: inherit;">Auto<wbr>Update</a>
@@ -72328,7 +75576,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd></dl>
+    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="semanticanalysisrules_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#semanticanalysisrules_go" style="color: inherit; text-decoration: inherit;">Semantic<wbr>Analysis<wbr>Rules</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrules">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules</a></span>
+    </dt>
+    <dd>Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -72350,7 +75606,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Indicates whether the managed rule is enabled. valid values: <!-- raw HTML omitted -->on: enabled. all managed rules take effect as configured;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disabled. all managed rules do not take effect.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="auto_update_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_update_hcl" style="color: inherit; text-decoration: inherit;">auto_<wbr>update</a>
@@ -72382,7 +75638,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd></dl>
+    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="semantic_analysis_rules_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#semantic_analysis_rules_hcl" style="color: inherit; text-decoration: inherit;">semantic_<wbr>analysis_<wbr>rules</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrules">object</a></span>
+    </dt>
+    <dd>Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -72404,7 +75668,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Indicates whether the managed rule is enabled. valid values: <!-- raw HTML omitted -->on: enabled. all managed rules take effect as configured;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disabled. all managed rules do not take effect.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="autoupdate_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoupdate_java" style="color: inherit; text-decoration: inherit;">auto<wbr>Update</a>
@@ -72436,7 +75700,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd></dl>
+    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="semanticanalysisrules_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#semanticanalysisrules_java" style="color: inherit; text-decoration: inherit;">semantic<wbr>Analysis<wbr>Rules</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrules">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules</a></span>
+    </dt>
+    <dd>Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -72458,7 +75730,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Indicates whether the managed rule is enabled. valid values: <!-- raw HTML omitted -->on: enabled. all managed rules take effect as configured;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disabled. all managed rules do not take effect.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="autoupdate_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoupdate_nodejs" style="color: inherit; text-decoration: inherit;">auto<wbr>Update</a>
@@ -72490,7 +75762,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd></dl>
+    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="semanticanalysisrules_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#semanticanalysisrules_nodejs" style="color: inherit; text-decoration: inherit;">semantic<wbr>Analysis<wbr>Rules</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrules">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules</a></span>
+    </dt>
+    <dd>Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -72512,7 +75792,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Indicates whether the managed rule is enabled. valid values: <!-- raw HTML omitted -->on: enabled. all managed rules take effect as configured;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disabled. all managed rules do not take effect.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="auto_update_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_update_python" style="color: inherit; text-decoration: inherit;">auto_<wbr>update</a>
@@ -72544,7 +75824,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd></dl>
+    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="semantic_analysis_rules_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#semantic_analysis_rules_python" style="color: inherit; text-decoration: inherit;">semantic_<wbr>analysis_<wbr>rules</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrules">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules</a></span>
+    </dt>
+    <dd>Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -72566,7 +75854,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Indicates whether the managed rule is enabled. valid values: <!-- raw HTML omitted -->on: enabled. all managed rules take effect as configured;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disabled. all managed rules do not take effect.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="autoupdate_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoupdate_yaml" style="color: inherit; text-decoration: inherit;">auto<wbr>Update</a>
@@ -72598,7 +75886,15 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<pul
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd></dl>
+    <dd>Whether the managed rule semantic analysis option is Enabled is valid only when the Enabled parameter is on. valid values: <!-- raw HTML omitted -->on: enable. perform semantic analysis on requests before processing them;<!-- raw HTML omitted --> <!-- raw HTML omitted -->off: disable. process requests directly without semantic analysis.<!-- raw HTML omitted --> <!-- raw HTML omitted -->default off.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="semanticanalysisrules_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#semanticanalysisrules_yaml" style="color: inherit; text-decoration: inherit;">semantic<wbr>Analysis<wbr>Rules</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrules">Property Map</a></span>
+    </dt>
+    <dd>Semantic analysis rules configuration. Identifies malicious behaviors in requests (such as SQL injection and XSS attacks) and records logs and blocks malicious requests.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -74425,7 +77721,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupmetadata">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Meta<wbr>Data&gt;</a></span>
     </dt>
-    <dd>Managed rule group information, for output only.</dd><dt class="property-optional"
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleactions_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Actions</a>
@@ -74471,7 +77767,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupmetadata">[]Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Meta<wbr>Data</a></span>
     </dt>
-    <dd>Managed rule group information, for output only.</dd><dt class="property-optional"
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleactions_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Actions</a>
@@ -74517,7 +77813,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupmetadata">list(object)</a></span>
     </dt>
-    <dd>Managed rule group information, for output only.</dd><dt class="property-optional"
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="rule_actions_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_actions_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>actions</a>
@@ -74563,7 +77859,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupmetadata">List&lt;Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Meta<wbr>Data&gt;</a></span>
     </dt>
-    <dd>Managed rule group information, for output only.</dd><dt class="property-optional"
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleactions_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Actions</a>
@@ -74609,7 +77905,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupmetadata">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Meta<wbr>Data[]</a></span>
     </dt>
-    <dd>Managed rule group information, for output only.</dd><dt class="property-optional"
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleactions_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Actions</a>
@@ -74655,7 +77951,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupmetadata">Sequence[Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Meta<wbr>Data]</a></span>
     </dt>
-    <dd>Managed rule group information, for output only.</dd><dt class="property-optional"
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="rule_actions_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_actions_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>actions</a>
@@ -74701,7 +77997,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupmetadata">List&lt;Property Map&gt;</a></span>
     </dt>
-    <dd>Managed rule group information, for output only.</dd><dt class="property-optional"
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleactions_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Actions</a>
@@ -75580,7 +78876,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="risklevel_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_csharp" style="color: inherit; text-decoration: inherit;">Risk<wbr>Level</a>
@@ -75588,7 +78884,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Protection level of managed rules. valid values: <!-- raw HTML omitted -->low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.<!-- raw HTML omitted --> <!-- raw HTML omitted -->medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.<!-- raw HTML omitted --> <!-- raw HTML omitted -->high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.<!-- raw HTML omitted --> <!-- raw HTML omitted -->extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
@@ -75612,7 +78908,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;string&gt;</span>
     </dt>
-    <dd>Rule tag. some types of rules do not have tags.</dd></dl>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75626,7 +78922,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="risklevel_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_go" style="color: inherit; text-decoration: inherit;">Risk<wbr>Level</a>
@@ -75634,7 +78930,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Protection level of managed rules. valid values: <!-- raw HTML omitted -->low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.<!-- raw HTML omitted --> <!-- raw HTML omitted -->medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.<!-- raw HTML omitted --> <!-- raw HTML omitted -->high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.<!-- raw HTML omitted --> <!-- raw HTML omitted -->extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
@@ -75658,7 +78954,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">[]string</span>
     </dt>
-    <dd>Rule tag. some types of rules do not have tags.</dd></dl>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75672,7 +78968,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="risk_level_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risk_level_hcl" style="color: inherit; text-decoration: inherit;">risk_<wbr>level</a>
@@ -75680,7 +78976,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Protection level of managed rules. valid values: <!-- raw HTML omitted -->low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.<!-- raw HTML omitted --> <!-- raw HTML omitted -->medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.<!-- raw HTML omitted --> <!-- raw HTML omitted -->high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.<!-- raw HTML omitted --> <!-- raw HTML omitted -->extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
         <span id="rule_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
@@ -75704,7 +79000,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">list(string)</span>
     </dt>
-    <dd>Rule tag. some types of rules do not have tags.</dd></dl>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75718,7 +79014,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="risklevel_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_java" style="color: inherit; text-decoration: inherit;">risk<wbr>Level</a>
@@ -75726,7 +79022,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Protection level of managed rules. valid values: <!-- raw HTML omitted -->low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.<!-- raw HTML omitted --> <!-- raw HTML omitted -->medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.<!-- raw HTML omitted --> <!-- raw HTML omitted -->high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.<!-- raw HTML omitted --> <!-- raw HTML omitted -->extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
@@ -75750,7 +79046,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
-    <dd>Rule tag. some types of rules do not have tags.</dd></dl>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75764,7 +79060,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="risklevel_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_nodejs" style="color: inherit; text-decoration: inherit;">risk<wbr>Level</a>
@@ -75772,7 +79068,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Protection level of managed rules. valid values: <!-- raw HTML omitted -->low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.<!-- raw HTML omitted --> <!-- raw HTML omitted -->medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.<!-- raw HTML omitted --> <!-- raw HTML omitted -->high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.<!-- raw HTML omitted --> <!-- raw HTML omitted -->extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
@@ -75796,7 +79092,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string[]</span>
     </dt>
-    <dd>Rule tag. some types of rules do not have tags.</dd></dl>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75810,7 +79106,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="risk_level_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risk_level_python" style="color: inherit; text-decoration: inherit;">risk_<wbr>level</a>
@@ -75818,7 +79114,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Protection level of managed rules. valid values: <!-- raw HTML omitted -->low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.<!-- raw HTML omitted --> <!-- raw HTML omitted -->medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.<!-- raw HTML omitted --> <!-- raw HTML omitted -->high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.<!-- raw HTML omitted --> <!-- raw HTML omitted -->extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
         <span id="rule_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
@@ -75842,7 +79138,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">Sequence[str]</span>
     </dt>
-    <dd>Rule tag. some types of rules do not have tags.</dd></dl>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75856,7 +79152,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Rule description. Output-only.</dd><dt class="property-optional"
+    <dd>Rule description.</dd><dt class="property-optional"
             title="Optional">
         <span id="risklevel_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_yaml" style="color: inherit; text-decoration: inherit;">risk<wbr>Level</a>
@@ -75864,7 +79160,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Protection level of managed rules. valid values: <!-- raw HTML omitted -->low: low risk. this rule has a relatively low risk and is applicable to access scenarios in a very strict control environment. this level of rule may generate considerable false alarms.<!-- raw HTML omitted --> <!-- raw HTML omitted -->medium: medium risk. this means the risk of this rule is normal and it is suitable for protection scenarios with stricter requirements.<!-- raw HTML omitted --> <!-- raw HTML omitted -->high: high risk. this indicates that the risk of this rule is relatively high and it will not generate false alarms in most scenarios.<!-- raw HTML omitted --> <!-- raw HTML omitted -->extreme: ultra-high risk. this represents that the risk of this rule is extremely high and it will not generate false alarms basically.<!-- raw HTML omitted -->.</dd><dt class="property-optional"
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
             title="Optional">
         <span id="ruleid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
@@ -75888,7 +79184,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
-    <dd>Rule tag. some types of rules do not have tags.</dd></dl>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75906,7 +79202,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupruleactionaction">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Rule<wbr>Action<wbr>Action</a></span>
     </dt>
-    <dd>Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Monitor: observe, do not process the request and record the security event in logs;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Disabled: Disabled, do not scan the request and skip this rule.<!-- raw HTML omitted -->.</dd><dt class="property-required"
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
             title="Required">
         <span id="ruleid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
@@ -75914,7 +79210,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.</dd></dl>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75928,7 +79224,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupruleactionaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Rule<wbr>Action<wbr>Action</a></span>
     </dt>
-    <dd>Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Monitor: observe, do not process the request and record the security event in logs;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Disabled: Disabled, do not scan the request and skip this rule.<!-- raw HTML omitted -->.</dd><dt class="property-required"
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
             title="Required">
         <span id="ruleid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
@@ -75936,7 +79232,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.</dd></dl>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75950,7 +79246,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupruleactionaction">object</a></span>
     </dt>
-    <dd>Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Monitor: observe, do not process the request and record the security event in logs;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Disabled: Disabled, do not scan the request and skip this rule.<!-- raw HTML omitted -->.</dd><dt class="property-required"
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
             title="Required">
         <span id="rule_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
@@ -75958,7 +79254,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.</dd></dl>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75972,7 +79268,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupruleactionaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Rule<wbr>Action<wbr>Action</a></span>
     </dt>
-    <dd>Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Monitor: observe, do not process the request and record the security event in logs;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Disabled: Disabled, do not scan the request and skip this rule.<!-- raw HTML omitted -->.</dd><dt class="property-required"
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
             title="Required">
         <span id="ruleid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
@@ -75980,7 +79276,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.</dd></dl>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -75994,7 +79290,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupruleactionaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Rule<wbr>Action<wbr>Action</a></span>
     </dt>
-    <dd>Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Monitor: observe, do not process the request and record the security event in logs;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Disabled: Disabled, do not scan the request and skip this rule.<!-- raw HTML omitted -->.</dd><dt class="property-required"
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
             title="Required">
         <span id="ruleid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
@@ -76002,7 +79298,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.</dd></dl>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -76016,7 +79312,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupruleactionaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Managed<wbr>Rule<wbr>Group<wbr>Rule<wbr>Action<wbr>Action</a></span>
     </dt>
-    <dd>Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Monitor: observe, do not process the request and record the security event in logs;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Disabled: Disabled, do not scan the request and skip this rule.<!-- raw HTML omitted -->.</dd><dt class="property-required"
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
             title="Required">
         <span id="rule_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
@@ -76024,7 +79320,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.</dd></dl>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -76038,7 +79334,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulesmanagedrulegroupruleactionaction">Property Map</a></span>
     </dt>
-    <dd>Specify the handling action for the managed rule item in RuleId. the Name parameter value of SecurityAction supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Monitor: observe, do not process the request and record the security event in logs;<!-- raw HTML omitted --> <!-- raw HTML omitted -->Disabled: Disabled, do not scan the request and skip this rule.<!-- raw HTML omitted -->.</dd><dt class="property-required"
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
             title="Required">
         <span id="ruleid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
@@ -76046,7 +79342,7 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. refer to product documentation for details.</dd></dl>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -76689,6 +79985,2107 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr
 </pulumi-choosable>
 </div>
 
+<h4 id="securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrules">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_csharp" style="color: inherit; text-decoration: inherit;">Enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="metadatas_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatas_csharp" style="color: inherit; text-decoration: inherit;">Meta<wbr>Datas</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadata">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data&gt;</a></span>
+    </dt>
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleactions_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Actions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleaction">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action&gt;</a></span>
+    </dt>
+    <dd>Specific configuration of rule items under semantic analysis.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_go" style="color: inherit; text-decoration: inherit;">Enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="metadatas_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatas_go" style="color: inherit; text-decoration: inherit;">Meta<wbr>Datas</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadata">[]Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data</a></span>
+    </dt>
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleactions_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Actions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleaction">[]Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action</a></span>
+    </dt>
+    <dd>Specific configuration of rule items under semantic analysis.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_hcl" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="meta_datas_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_datas_hcl" style="color: inherit; text-decoration: inherit;">meta_<wbr>datas</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadata">list(object)</a></span>
+    </dt>
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_actions_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_actions_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>actions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleaction">list(object)</a></span>
+    </dt>
+    <dd>Specific configuration of rule items under semantic analysis.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_java" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="metadatas_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatas_java" style="color: inherit; text-decoration: inherit;">meta<wbr>Datas</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadata">List&lt;Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data&gt;</a></span>
+    </dt>
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleactions_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Actions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleaction">List&lt;Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action&gt;</a></span>
+    </dt>
+    <dd>Specific configuration of rule items under semantic analysis.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_nodejs" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="metadatas_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatas_nodejs" style="color: inherit; text-decoration: inherit;">meta<wbr>Datas</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadata">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data[]</a></span>
+    </dt>
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleactions_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Actions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action[]</a></span>
+    </dt>
+    <dd>Specific configuration of rule items under semantic analysis.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_python" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="meta_datas_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#meta_datas_python" style="color: inherit; text-decoration: inherit;">meta_<wbr>datas</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadata">Sequence[Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data]</a></span>
+    </dt>
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_actions_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_actions_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>actions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleaction">Sequence[Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action]</a></span>
+    </dt>
+    <dd>Specific configuration of rule items under semantic analysis.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="enabled_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enabled_yaml" style="color: inherit; text-decoration: inherit;">enabled</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether the semantic analysis rule is enabled. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="metadatas_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#metadatas_yaml" style="color: inherit; text-decoration: inherit;">meta<wbr>Datas</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadata">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Semantic analysis configuration information, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleactions_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleactions_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Actions</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleaction">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>Specific configuration of rule items under semantic analysis.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadata">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="groupdetail_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupdetail_csharp" style="color: inherit; text-decoration: inherit;">Group<wbr>Detail</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Managed rule group description, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="groupname_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupname_csharp" style="color: inherit; text-decoration: inherit;">Group<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Managed rule group name, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruledetails_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruledetails_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadataruledetail">List&lt;Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data<wbr>Rule<wbr>Detail&gt;</a></span>
+    </dt>
+    <dd>All sub-rule information under the current managed rule group, for output only.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="groupdetail_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupdetail_go" style="color: inherit; text-decoration: inherit;">Group<wbr>Detail</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Managed rule group description, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="groupname_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupname_go" style="color: inherit; text-decoration: inherit;">Group<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Managed rule group name, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruledetails_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruledetails_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadataruledetail">[]Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data<wbr>Rule<wbr>Detail</a></span>
+    </dt>
+    <dd>All sub-rule information under the current managed rule group, for output only.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="group_detail_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#group_detail_hcl" style="color: inherit; text-decoration: inherit;">group_<wbr>detail</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Managed rule group description, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="group_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#group_name_hcl" style="color: inherit; text-decoration: inherit;">group_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Managed rule group name, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_details_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_details_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadataruledetail">list(object)</a></span>
+    </dt>
+    <dd>All sub-rule information under the current managed rule group, for output only.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="groupdetail_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupdetail_java" style="color: inherit; text-decoration: inherit;">group<wbr>Detail</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Managed rule group description, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="groupname_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupname_java" style="color: inherit; text-decoration: inherit;">group<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Managed rule group name, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruledetails_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruledetails_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadataruledetail">List&lt;Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data<wbr>Rule<wbr>Detail&gt;</a></span>
+    </dt>
+    <dd>All sub-rule information under the current managed rule group, for output only.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="groupdetail_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupdetail_nodejs" style="color: inherit; text-decoration: inherit;">group<wbr>Detail</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Managed rule group description, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="groupname_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupname_nodejs" style="color: inherit; text-decoration: inherit;">group<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Managed rule group name, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruledetails_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruledetails_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadataruledetail">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data<wbr>Rule<wbr>Detail[]</a></span>
+    </dt>
+    <dd>All sub-rule information under the current managed rule group, for output only.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="group_detail_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#group_detail_python" style="color: inherit; text-decoration: inherit;">group_<wbr>detail</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Managed rule group description, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="group_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#group_name_python" style="color: inherit; text-decoration: inherit;">group_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Managed rule group name, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_details_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_details_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadataruledetail">Sequence[Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data<wbr>Rule<wbr>Detail]</a></span>
+    </dt>
+    <dd>All sub-rule information under the current managed rule group, for output only.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="groupdetail_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupdetail_yaml" style="color: inherit; text-decoration: inherit;">group<wbr>Detail</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Managed rule group description, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="groupname_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#groupname_yaml" style="color: inherit; text-decoration: inherit;">group<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Managed rule group name, for output only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruledetails_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruledetails_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Details</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadataruledetail">List&lt;Property Map&gt;</a></span>
+    </dt>
+    <dd>All sub-rule information under the current managed rule group, for output only.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesmetadataruledetail">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data<wbr>Rule<wbr>Detail<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Meta<wbr>Data<wbr>Rule<wbr>Detail<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="description_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_csharp" style="color: inherit; text-decoration: inherit;">Description</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="risklevel_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_csharp" style="color: inherit; text-decoration: inherit;">Risk<wbr>Level</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID. Output-only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleversion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleversion_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ownership version.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="tags_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_csharp" style="color: inherit; text-decoration: inherit;">Tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="description_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_go" style="color: inherit; text-decoration: inherit;">Description</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="risklevel_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_go" style="color: inherit; text-decoration: inherit;">Risk<wbr>Level</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID. Output-only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleversion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleversion_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ownership version.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="tags_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_go" style="color: inherit; text-decoration: inherit;">Tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="description_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_hcl" style="color: inherit; text-decoration: inherit;">description</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="risk_level_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risk_level_hcl" style="color: inherit; text-decoration: inherit;">risk_<wbr>level</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID. Output-only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_version_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_version_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ownership version.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="tags_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_hcl" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="description_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_java" style="color: inherit; text-decoration: inherit;">description</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="risklevel_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_java" style="color: inherit; text-decoration: inherit;">risk<wbr>Level</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID. Output-only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleversion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleversion_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ownership version.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="tags_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_java" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="description_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_nodejs" style="color: inherit; text-decoration: inherit;">description</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="risklevel_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_nodejs" style="color: inherit; text-decoration: inherit;">risk<wbr>Level</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ID. Output-only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleversion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleversion_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rule ownership version.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="tags_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_nodejs" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="description_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_python" style="color: inherit; text-decoration: inherit;">description</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Rule description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="risk_level_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risk_level_python" style="color: inherit; text-decoration: inherit;">risk_<wbr>level</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Rule ID. Output-only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rule_version_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_version_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Rule ownership version.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="tags_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_python" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="description_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_yaml" style="color: inherit; text-decoration: inherit;">description</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule description.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="risklevel_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#risklevel_yaml" style="color: inherit; text-decoration: inherit;">risk<wbr>Level</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Protection level of managed rules. Valid values: <!-- raw HTML omitted -->low: low risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->medium: medium risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->high: high risk; <!-- raw HTML omitted --><!-- raw HTML omitted -->extreme: ultra-high risk. <!-- raw HTML omitted -->.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ID. Output-only.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ruleversion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleversion_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rule ownership version.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="tags_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#tags_yaml" style="color: inherit; text-decoration: inherit;">tags</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Rule tag. Some types of rules do not have tags.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleaction">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="action_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#action_csharp" style="color: inherit; text-decoration: inherit;">Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionaction">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action</a></span>
+    </dt>
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
+            title="Required">
+        <span id="ruleid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_csharp" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="action_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#action_go" style="color: inherit; text-decoration: inherit;">Action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action</a></span>
+    </dt>
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
+            title="Required">
+        <span id="ruleid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_go" style="color: inherit; text-decoration: inherit;">Rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="action_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#action_hcl" style="color: inherit; text-decoration: inherit;">action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionaction">object</a></span>
+    </dt>
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
+            title="Required">
+        <span id="rule_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_hcl" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="action_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#action_java" style="color: inherit; text-decoration: inherit;">action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action</a></span>
+    </dt>
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
+            title="Required">
+        <span id="ruleid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_java" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="action_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#action_nodejs" style="color: inherit; text-decoration: inherit;">action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action</a></span>
+    </dt>
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
+            title="Required">
+        <span id="ruleid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_nodejs" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="action_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#action_python" style="color: inherit; text-decoration: inherit;">action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionaction">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action</a></span>
+    </dt>
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
+            title="Required">
+        <span id="rule_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rule_id_python" style="color: inherit; text-decoration: inherit;">rule_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="action_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#action_yaml" style="color: inherit; text-decoration: inherit;">action</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionaction">Property Map</a></span>
+    </dt>
+    <dd>Handling action for the managed rule item in RuleId. SecurityAction's Name value supports: <!-- raw HTML omitted -->Deny: block and respond with an interception page; <!-- raw HTML omitted --><!-- raw HTML omitted -->Monitor: observe, do not process requests and record security events in logs; <!-- raw HTML omitted --><!-- raw HTML omitted -->Disabled: not enabled, do not scan requests and skip this rule. <!-- raw HTML omitted -->.</dd><dt class="property-required"
+            title="Required">
+        <span id="ruleid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ruleid_yaml" style="color: inherit; text-decoration: inherit;">rule<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Specific items under the managed rule group, which are used to rewrite the configuration content of this individual rule item. Refer to product documentation for details.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionaction">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionallowactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionchallengeactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactiondenyactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_csharp" style="color: inherit; text-decoration: inherit;">Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific action of security execution. The values are:</p>
+<!-- raw HTML omitted --></dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_csharp" style="color: inherit; text-decoration: inherit;">Redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionredirectactionparameters">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Teo.<wbr>Inputs.<wbr>Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_go" style="color: inherit; text-decoration: inherit;">Allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_go" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_go" style="color: inherit; text-decoration: inherit;">Deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_go" style="color: inherit; text-decoration: inherit;">Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific action of security execution. The values are:</p>
+<!-- raw HTML omitted --></dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_go" style="color: inherit; text-decoration: inherit;">Redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allow_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allow_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">allow_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionallowactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challenge_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">challenge_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionchallengeactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="deny_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deny_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">deny_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactiondenyactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_hcl" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific action of security execution. The values are:</p>
+<!-- raw HTML omitted --></dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirect_action_parameters_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_action_parameters_hcl" style="color: inherit; text-decoration: inherit;">redirect_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionredirectactionparameters">object</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_java" style="color: inherit; text-decoration: inherit;">allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_java" style="color: inherit; text-decoration: inherit;">challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_java" style="color: inherit; text-decoration: inherit;">deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_java" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The specific action of security execution. The values are:</p>
+<!-- raw HTML omitted --></dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_java" style="color: inherit; text-decoration: inherit;">redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_nodejs" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific action of security execution. The values are:</p>
+<!-- raw HTML omitted --></dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_nodejs" style="color: inherit; text-decoration: inherit;">redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allow_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allow_action_parameters_python" style="color: inherit; text-decoration: inherit;">allow_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionallowactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challenge_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_action_parameters_python" style="color: inherit; text-decoration: inherit;">challenge_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionchallengeactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="deny_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deny_action_parameters_python" style="color: inherit; text-decoration: inherit;">deny_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactiondenyactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_python" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The specific action of security execution. The values are:</p>
+<!-- raw HTML omitted --></dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirect_action_parameters_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirect_action_parameters_python" style="color: inherit; text-decoration: inherit;">redirect_<wbr>action_<wbr>parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionredirectactionparameters">Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="allowactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#allowactionparameters_yaml" style="color: inherit; text-decoration: inherit;">allow<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionallowactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Allow.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="challengeactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeactionparameters_yaml" style="color: inherit; text-decoration: inherit;">challenge<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionchallengeactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Challenge.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="denyactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#denyactionparameters_yaml" style="color: inherit; text-decoration: inherit;">deny<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactiondenyactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Deny.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="name_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_yaml" style="color: inherit; text-decoration: inherit;">name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The specific action of security execution. The values are:</p>
+<!-- raw HTML omitted --></dd><dt class="property-optional"
+            title="Optional">
+        <span id="redirectactionparameters_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#redirectactionparameters_yaml" style="color: inherit; text-decoration: inherit;">redirect<wbr>Action<wbr>Parameters</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionredirectactionparameters">Property Map</a></span>
+    </dt>
+    <dd>Additional parameters when Name is Redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionallowactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Allow<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_csharp" style="color: inherit; text-decoration: inherit;">Max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_csharp" style="color: inherit; text-decoration: inherit;">Min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_go" style="color: inherit; text-decoration: inherit;">Max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_go" style="color: inherit; text-decoration: inherit;">Min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="max_delay_time_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#max_delay_time_hcl" style="color: inherit; text-decoration: inherit;">max_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="min_delay_time_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#min_delay_time_hcl" style="color: inherit; text-decoration: inherit;">min_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_java" style="color: inherit; text-decoration: inherit;">max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_java" style="color: inherit; text-decoration: inherit;">min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_nodejs" style="color: inherit; text-decoration: inherit;">max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_nodejs" style="color: inherit; text-decoration: inherit;">min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="max_delay_time_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#max_delay_time_python" style="color: inherit; text-decoration: inherit;">max_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="min_delay_time_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#min_delay_time_python" style="color: inherit; text-decoration: inherit;">min_<wbr>delay_<wbr>time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="maxdelaytime_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#maxdelaytime_yaml" style="color: inherit; text-decoration: inherit;">max<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Maximum delay response time. Supported unit: seconds, range 5-10.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mindelaytime_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mindelaytime_yaml" style="color: inherit; text-decoration: inherit;">min<wbr>Delay<wbr>Time</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Minimum delay response time. Supported unit: seconds, range 0-5.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionchallengeactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Challenge<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_csharp" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_csharp" style="color: inherit; text-decoration: inherit;">Attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_csharp" style="color: inherit; text-decoration: inherit;">Interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_go" style="color: inherit; text-decoration: inherit;">Challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_go" style="color: inherit; text-decoration: inherit;">Attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_go" style="color: inherit; text-decoration: inherit;">Interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challenge_option_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_option_hcl" style="color: inherit; text-decoration: inherit;">challenge_<wbr>option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attester_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attester_id_hcl" style="color: inherit; text-decoration: inherit;">attester_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_hcl" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_java" style="color: inherit; text-decoration: inherit;">challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_java" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_java" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_nodejs" style="color: inherit; text-decoration: inherit;">challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_nodejs" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_nodejs" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challenge_option_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challenge_option_python" style="color: inherit; text-decoration: inherit;">challenge_<wbr>option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attester_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attester_id_python" style="color: inherit; text-decoration: inherit;">attester_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_python" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="challengeoption_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#challengeoption_yaml" style="color: inherit; text-decoration: inherit;">challenge<wbr>Option</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The specific challenge action to be executed safely. Valid values: <code>InterstitialChallenge</code>, <code>InlineChallenge</code>, <code>JSChallenge</code>, <code>ManagedChallenge</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="attesterid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#attesterid_yaml" style="color: inherit; text-decoration: inherit;">attester<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Client authentication method ID.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="interval_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#interval_yaml" style="color: inherit; text-decoration: inherit;">interval</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The time interval for repeating the challenge.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactiondenyactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Deny<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_csharp" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_csharp" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_csharp" style="color: inherit; text-decoration: inherit;">Error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_csharp" style="color: inherit; text-decoration: inherit;">Response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_csharp" style="color: inherit; text-decoration: inherit;">Return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_csharp" style="color: inherit; text-decoration: inherit;">Stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_go" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_go" style="color: inherit; text-decoration: inherit;">Block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_go" style="color: inherit; text-decoration: inherit;">Error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_go" style="color: inherit; text-decoration: inherit;">Response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_go" style="color: inherit; text-decoration: inherit;">Return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_go" style="color: inherit; text-decoration: inherit;">Stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_hcl" style="color: inherit; text-decoration: inherit;">block_<wbr>ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_duration_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_duration_hcl" style="color: inherit; text-decoration: inherit;">block_<wbr>ip_<wbr>duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="error_page_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#error_page_id_hcl" style="color: inherit; text-decoration: inherit;">error_<wbr>page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="response_code_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#response_code_hcl" style="color: inherit; text-decoration: inherit;">response_<wbr>code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="return_custom_page_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#return_custom_page_hcl" style="color: inherit; text-decoration: inherit;">return_<wbr>custom_<wbr>page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_hcl" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_java" style="color: inherit; text-decoration: inherit;">block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_java" style="color: inherit; text-decoration: inherit;">block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_java" style="color: inherit; text-decoration: inherit;">error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_java" style="color: inherit; text-decoration: inherit;">response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_java" style="color: inherit; text-decoration: inherit;">return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_java" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_nodejs" style="color: inherit; text-decoration: inherit;">block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_nodejs" style="color: inherit; text-decoration: inherit;">block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_nodejs" style="color: inherit; text-decoration: inherit;">error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_nodejs" style="color: inherit; text-decoration: inherit;">response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_nodejs" style="color: inherit; text-decoration: inherit;">return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_nodejs" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_python" style="color: inherit; text-decoration: inherit;">block_<wbr>ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="block_ip_duration_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#block_ip_duration_python" style="color: inherit; text-decoration: inherit;">block_<wbr>ip_<wbr>duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="error_page_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#error_page_id_python" style="color: inherit; text-decoration: inherit;">error_<wbr>page_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="response_code_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#response_code_python" style="color: inherit; text-decoration: inherit;">response_<wbr>code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="return_custom_page_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#return_custom_page_python" style="color: inherit; text-decoration: inherit;">return_<wbr>custom_<wbr>page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_python" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="blockip_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockip_yaml" style="color: inherit; text-decoration: inherit;">block<wbr>Ip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to extend the blocking of source IP. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="blockipduration_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#blockipduration_yaml" style="color: inherit; text-decoration: inherit;">block<wbr>Ip<wbr>Duration</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>IP blocking duration when BlockIP is on.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="errorpageid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#errorpageid_yaml" style="color: inherit; text-decoration: inherit;">error<wbr>Page<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The PageId of the custom page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="responsecode_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#responsecode_yaml" style="color: inherit; text-decoration: inherit;">response<wbr>Code</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Customize the status code of the page.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="returncustompage_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#returncustompage_yaml" style="color: inherit; text-decoration: inherit;">return<wbr>Custom<wbr>Page</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to use custom pages. Valid values: <code>on</code>, <code>off</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="stall_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#stall_yaml" style="color: inherit; text-decoration: inherit;">stall</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Whether to ignore the request source suspension. Valid values: <code>on</code>, <code>off</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicymanagedrulessemanticanalysisrulesruleactionactionredirectactionparameters">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Managed<wbr>Rules<wbr>Semantic<wbr>Analysis<wbr>Rules<wbr>Rule<wbr>Action<wbr>Action<wbr>Redirect<wbr>Action<wbr>Parameters<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_csharp" style="color: inherit; text-decoration: inherit;">Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_go" style="color: inherit; text-decoration: inherit;">Url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_hcl" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_java" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_nodejs" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_python" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-required"
+            title="Required">
+        <span id="url_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#url_yaml" style="color: inherit; text-decoration: inherit;">url</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>The URL to redirect.</dd></dl>
+</pulumi-choosable>
+</div>
+
 <h4 id="securitypolicyconfigsecuritypolicyratelimitingrules">
 Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr>Rules<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr>Rules<wbr>Args</pulumi-choosable>
 </h4>
@@ -76863,6 +82260,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr
     </dt>
     <dd>The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.</dd><dt class="property-optional"
             title="Optional">
+        <span id="mode_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mode_csharp" style="color: inherit; text-decoration: inherit;">Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rate limit mode. Valid values: <!-- raw HTML omitted -->Block: block the access source; <!-- raw HTML omitted --><!-- raw HTML omitted -->Throttle: only dispose of excess requests. <!-- raw HTML omitted -->Defaults to <code>Block</code>.</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_csharp" style="color: inherit; text-decoration: inherit;">Name</a>
 </span>
@@ -76948,6 +82353,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr
         <span class="property-type">int</span>
     </dt>
     <dd>The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mode_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mode_go" style="color: inherit; text-decoration: inherit;">Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rate limit mode. Valid values: <!-- raw HTML omitted -->Block: block the access source; <!-- raw HTML omitted --><!-- raw HTML omitted -->Throttle: only dispose of excess requests. <!-- raw HTML omitted -->Defaults to <code>Block</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="name_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_go" style="color: inherit; text-decoration: inherit;">Name</a>
@@ -77035,6 +82448,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr
     </dt>
     <dd>The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.</dd><dt class="property-optional"
             title="Optional">
+        <span id="mode_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mode_hcl" style="color: inherit; text-decoration: inherit;">mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rate limit mode. Valid values: <!-- raw HTML omitted -->Block: block the access source; <!-- raw HTML omitted --><!-- raw HTML omitted -->Throttle: only dispose of excess requests. <!-- raw HTML omitted -->Defaults to <code>Block</code>.</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_hcl" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -77120,6 +82541,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr
         <span class="property-type">Integer</span>
     </dt>
     <dd>The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mode_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mode_java" style="color: inherit; text-decoration: inherit;">mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rate limit mode. Valid values: <!-- raw HTML omitted -->Block: block the access source; <!-- raw HTML omitted --><!-- raw HTML omitted -->Throttle: only dispose of excess requests. <!-- raw HTML omitted -->Defaults to <code>Block</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="name_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_java" style="color: inherit; text-decoration: inherit;">name</a>
@@ -77207,6 +82636,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr
     </dt>
     <dd>The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.</dd><dt class="property-optional"
             title="Optional">
+        <span id="mode_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mode_nodejs" style="color: inherit; text-decoration: inherit;">mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Rate limit mode. Valid values: <!-- raw HTML omitted -->Block: block the access source; <!-- raw HTML omitted --><!-- raw HTML omitted -->Throttle: only dispose of excess requests. <!-- raw HTML omitted -->Defaults to <code>Block</code>.</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_nodejs" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -77293,6 +82730,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr
     </dt>
     <dd>The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.</dd><dt class="property-optional"
             title="Optional">
+        <span id="mode_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mode_python" style="color: inherit; text-decoration: inherit;">mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Rate limit mode. Valid values: <!-- raw HTML omitted -->Block: block the access source; <!-- raw HTML omitted --><!-- raw HTML omitted -->Throttle: only dispose of excess requests. <!-- raw HTML omitted -->Defaults to <code>Block</code>.</dd><dt class="property-optional"
+            title="Optional">
         <span id="name_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_python" style="color: inherit; text-decoration: inherit;">name</a>
 </span>
@@ -77378,6 +82823,14 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr
         <span class="property-type">Number</span>
     </dt>
     <dd>The cumulative number of interceptions within the time range of the precise rate limit, ranging from 1 to 100000.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="mode_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#mode_yaml" style="color: inherit; text-decoration: inherit;">mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Rate limit mode. Valid values: <!-- raw HTML omitted -->Block: block the access source; <!-- raw HTML omitted --><!-- raw HTML omitted -->Throttle: only dispose of excess requests. <!-- raw HTML omitted -->Defaults to <code>Block</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="name_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#name_yaml" style="color: inherit; text-decoration: inherit;">name</a>
@@ -78741,6 +84194,220 @@ Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Rate<wbr>Limiting<wbr
         <span class="property-type">String</span>
     </dt>
     <dd>Response status code.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<h4 id="securitypolicyconfigsecuritypolicysecurityheaderstoorigin">
+Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Security<wbr>Headers<wbr>To<wbr>Origin<pulumi-choosable type="language" values="python,go" class="inline">, Security<wbr>Policy<wbr>Config<wbr>Security<wbr>Policy<wbr>Security<wbr>Headers<wbr>To<wbr>Origin<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="botidentificationheaders_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botidentificationheaders_csharp" style="color: inherit; text-decoration: inherit;">Bot<wbr>Identification<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Bot identification headers carried in origin requests. Valid values: <code>EO-Bot-Botnet-ID</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="botmanagementheaders_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botmanagementheaders_csharp" style="color: inherit; text-decoration: inherit;">Bot<wbr>Management<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Advanced bot management module identification result headers carried in origin requests. Valid values: <code>EO-Bot-Client-Attestation</code>, <code>EO-Bot-Client-Risk</code>, <code>EO-Bot-Intelligence</code>, <code>EO-Bot-IP-Reputation</code>, <code>EO-Bot-Known-Tool</code>, <code>EO-Bot-Search-Engine</code>, <code>EO-Bot-Source-IDC</code>, <code>EO-Bot-User-Risk</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="clientfingerprintheaders_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clientfingerprintheaders_csharp" style="color: inherit; text-decoration: inherit;">Client<wbr>Fingerprint<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Client fingerprint headers carried in origin requests. Valid values: <code>EO-Bot-Fingerprint</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="botidentificationheaders_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botidentificationheaders_go" style="color: inherit; text-decoration: inherit;">Bot<wbr>Identification<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Bot identification headers carried in origin requests. Valid values: <code>EO-Bot-Botnet-ID</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="botmanagementheaders_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botmanagementheaders_go" style="color: inherit; text-decoration: inherit;">Bot<wbr>Management<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Advanced bot management module identification result headers carried in origin requests. Valid values: <code>EO-Bot-Client-Attestation</code>, <code>EO-Bot-Client-Risk</code>, <code>EO-Bot-Intelligence</code>, <code>EO-Bot-IP-Reputation</code>, <code>EO-Bot-Known-Tool</code>, <code>EO-Bot-Search-Engine</code>, <code>EO-Bot-Source-IDC</code>, <code>EO-Bot-User-Risk</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="clientfingerprintheaders_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clientfingerprintheaders_go" style="color: inherit; text-decoration: inherit;">Client<wbr>Fingerprint<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Client fingerprint headers carried in origin requests. Valid values: <code>EO-Bot-Fingerprint</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="bot_identification_headers_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bot_identification_headers_hcl" style="color: inherit; text-decoration: inherit;">bot_<wbr>identification_<wbr>headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Bot identification headers carried in origin requests. Valid values: <code>EO-Bot-Botnet-ID</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="bot_management_headers_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bot_management_headers_hcl" style="color: inherit; text-decoration: inherit;">bot_<wbr>management_<wbr>headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Advanced bot management module identification result headers carried in origin requests. Valid values: <code>EO-Bot-Client-Attestation</code>, <code>EO-Bot-Client-Risk</code>, <code>EO-Bot-Intelligence</code>, <code>EO-Bot-IP-Reputation</code>, <code>EO-Bot-Known-Tool</code>, <code>EO-Bot-Search-Engine</code>, <code>EO-Bot-Source-IDC</code>, <code>EO-Bot-User-Risk</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="client_fingerprint_headers_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#client_fingerprint_headers_hcl" style="color: inherit; text-decoration: inherit;">client_<wbr>fingerprint_<wbr>headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Client fingerprint headers carried in origin requests. Valid values: <code>EO-Bot-Fingerprint</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="botidentificationheaders_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botidentificationheaders_java" style="color: inherit; text-decoration: inherit;">bot<wbr>Identification<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Bot identification headers carried in origin requests. Valid values: <code>EO-Bot-Botnet-ID</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="botmanagementheaders_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botmanagementheaders_java" style="color: inherit; text-decoration: inherit;">bot<wbr>Management<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Advanced bot management module identification result headers carried in origin requests. Valid values: <code>EO-Bot-Client-Attestation</code>, <code>EO-Bot-Client-Risk</code>, <code>EO-Bot-Intelligence</code>, <code>EO-Bot-IP-Reputation</code>, <code>EO-Bot-Known-Tool</code>, <code>EO-Bot-Search-Engine</code>, <code>EO-Bot-Source-IDC</code>, <code>EO-Bot-User-Risk</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="clientfingerprintheaders_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clientfingerprintheaders_java" style="color: inherit; text-decoration: inherit;">client<wbr>Fingerprint<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Client fingerprint headers carried in origin requests. Valid values: <code>EO-Bot-Fingerprint</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="botidentificationheaders_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botidentificationheaders_nodejs" style="color: inherit; text-decoration: inherit;">bot<wbr>Identification<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Bot identification headers carried in origin requests. Valid values: <code>EO-Bot-Botnet-ID</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="botmanagementheaders_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botmanagementheaders_nodejs" style="color: inherit; text-decoration: inherit;">bot<wbr>Management<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Advanced bot management module identification result headers carried in origin requests. Valid values: <code>EO-Bot-Client-Attestation</code>, <code>EO-Bot-Client-Risk</code>, <code>EO-Bot-Intelligence</code>, <code>EO-Bot-IP-Reputation</code>, <code>EO-Bot-Known-Tool</code>, <code>EO-Bot-Search-Engine</code>, <code>EO-Bot-Source-IDC</code>, <code>EO-Bot-User-Risk</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="clientfingerprintheaders_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clientfingerprintheaders_nodejs" style="color: inherit; text-decoration: inherit;">client<wbr>Fingerprint<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Client fingerprint headers carried in origin requests. Valid values: <code>EO-Bot-Fingerprint</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="bot_identification_headers_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bot_identification_headers_python" style="color: inherit; text-decoration: inherit;">bot_<wbr>identification_<wbr>headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Bot identification headers carried in origin requests. Valid values: <code>EO-Bot-Botnet-ID</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="bot_management_headers_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#bot_management_headers_python" style="color: inherit; text-decoration: inherit;">bot_<wbr>management_<wbr>headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Advanced bot management module identification result headers carried in origin requests. Valid values: <code>EO-Bot-Client-Attestation</code>, <code>EO-Bot-Client-Risk</code>, <code>EO-Bot-Intelligence</code>, <code>EO-Bot-IP-Reputation</code>, <code>EO-Bot-Known-Tool</code>, <code>EO-Bot-Search-Engine</code>, <code>EO-Bot-Source-IDC</code>, <code>EO-Bot-User-Risk</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="client_fingerprint_headers_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#client_fingerprint_headers_python" style="color: inherit; text-decoration: inherit;">client_<wbr>fingerprint_<wbr>headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Client fingerprint headers carried in origin requests. Valid values: <code>EO-Bot-Fingerprint</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="botidentificationheaders_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botidentificationheaders_yaml" style="color: inherit; text-decoration: inherit;">bot<wbr>Identification<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Bot identification headers carried in origin requests. Valid values: <code>EO-Bot-Botnet-ID</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="botmanagementheaders_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#botmanagementheaders_yaml" style="color: inherit; text-decoration: inherit;">bot<wbr>Management<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Advanced bot management module identification result headers carried in origin requests. Valid values: <code>EO-Bot-Client-Attestation</code>, <code>EO-Bot-Client-Risk</code>, <code>EO-Bot-Intelligence</code>, <code>EO-Bot-IP-Reputation</code>, <code>EO-Bot-Known-Tool</code>, <code>EO-Bot-Search-Engine</code>, <code>EO-Bot-Source-IDC</code>, <code>EO-Bot-User-Risk</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="clientfingerprintheaders_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#clientfingerprintheaders_yaml" style="color: inherit; text-decoration: inherit;">client<wbr>Fingerprint<wbr>Headers</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Client fingerprint headers carried in origin requests. Valid values: <code>EO-Bot-Fingerprint</code>.</dd></dl>
 </pulumi-choosable>
 </div>
 

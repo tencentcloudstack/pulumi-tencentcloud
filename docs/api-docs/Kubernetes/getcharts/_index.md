@@ -148,6 +148,165 @@ data "tencentcloud_kubernetes_getcharts" "example" {
 </div>
 
 
+### Query kubernetes charts by filter
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = tencentcloud.kubernetes.getCharts({
+    kind: "network",
+    arch: "amd64",
+    clusterType: "tke",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+example = tencentcloud.kubernetes.get_charts(kind="network",
+    arch="amd64",
+    cluster_type="tke")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/kubernetes"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := kubernetes.GetCharts(ctx, &kubernetes.GetChartsArgs{
+			Kind:        pulumi.StringRef("network"),
+			Arch:        pulumi.StringRef("amd64"),
+			ClusterType: pulumi.StringRef("tke"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = Tencentcloud.Kubernetes.GetCharts.Invoke(new()
+    {
+        Kind = "network",
+        Arch = "amd64",
+        ClusterType = "tke",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Kubernetes.KubernetesFunctions;
+import com.pulumi.tencentcloud.Kubernetes.inputs.GetChartsArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var example = KubernetesFunctions.getCharts(GetChartsArgs.builder()
+            .kind("network")
+            .arch("amd64")
+            .clusterType("tke")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  example:
+    fn::invoke:
+      function: tencentcloud:Kubernetes:getCharts
+      arguments:
+        kind: network
+        arch: amd64
+        clusterType: tke
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_kubernetes_getcharts" "example" {
+  kind         = "network"
+  arch         = "amd64"
+  cluster_type = "tke"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [GetTkeAppChartList](https://www.tencentcloud.com/document/api/457/69893)
 
 
 

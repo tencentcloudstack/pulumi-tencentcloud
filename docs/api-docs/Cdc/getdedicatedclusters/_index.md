@@ -148,6 +148,327 @@ data "tencentcloud_cdc_getdedicatedclusters" "example" {
 </div>
 
 
+### Query dedicated clusters by filters
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = tencentcloud.cdc.getDedicatedClusters({
+    name: "tf-example",
+});
+const example2 = tencentcloud.cdc.getDedicatedClusters({
+    dedicatedClusterIds: [
+        "cluster-aiaui7ei",
+        "cluster-262n63e8",
+    ],
+});
+const example3 = tencentcloud.cdc.getDedicatedClusters({
+    zones: [
+        "ap-guangzhou-2",
+        "ap-guangzhou-6",
+    ],
+});
+const example4 = tencentcloud.cdc.getDedicatedClusters({
+    siteIds: [
+        "site-2qu42ele",
+        "site-fp8gp962",
+    ],
+});
+const example5 = tencentcloud.cdc.getDedicatedClusters({
+    lifecycleStatuses: [
+        "PENDING",
+        "RUNNING",
+    ],
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+example = tencentcloud.cdc.get_dedicated_clusters(name="tf-example")
+example2 = tencentcloud.cdc.get_dedicated_clusters(dedicated_cluster_ids=[
+    "cluster-aiaui7ei",
+    "cluster-262n63e8",
+])
+example3 = tencentcloud.cdc.get_dedicated_clusters(zones=[
+    "ap-guangzhou-2",
+    "ap-guangzhou-6",
+])
+example4 = tencentcloud.cdc.get_dedicated_clusters(site_ids=[
+    "site-2qu42ele",
+    "site-fp8gp962",
+])
+example5 = tencentcloud.cdc.get_dedicated_clusters(lifecycle_statuses=[
+    "PENDING",
+    "RUNNING",
+])
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cdc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+			Name: pulumi.StringRef("tf-example"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+			DedicatedClusterIds: []string{
+				"cluster-aiaui7ei",
+				"cluster-262n63e8",
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+			Zones: []string{
+				"ap-guangzhou-2",
+				"ap-guangzhou-6",
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+			SiteIds: []string{
+				"site-2qu42ele",
+				"site-fp8gp962",
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = cdc.GetDedicatedClusters(ctx, &cdc.GetDedicatedClustersArgs{
+			LifecycleStatuses: []string{
+				"PENDING",
+				"RUNNING",
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+    {
+        Name = "tf-example",
+    });
+
+    var example2 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+    {
+        DedicatedClusterIds = new[]
+        {
+            "cluster-aiaui7ei",
+            "cluster-262n63e8",
+        },
+    });
+
+    var example3 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+    {
+        Zones = new[]
+        {
+            "ap-guangzhou-2",
+            "ap-guangzhou-6",
+        },
+    });
+
+    var example4 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+    {
+        SiteIds = new[]
+        {
+            "site-2qu42ele",
+            "site-fp8gp962",
+        },
+    });
+
+    var example5 = Tencentcloud.Cdc.GetDedicatedClusters.Invoke(new()
+    {
+        LifecycleStatuses = new[]
+        {
+            "PENDING",
+            "RUNNING",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Cdc.CdcFunctions;
+import com.pulumi.tencentcloud.Cdc.inputs.GetDedicatedClustersArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var example = CdcFunctions.getDedicatedClusters(GetDedicatedClustersArgs.builder()
+            .name("tf-example")
+            .build());
+
+        final var example2 = CdcFunctions.getDedicatedClusters(GetDedicatedClustersArgs.builder()
+            .dedicatedClusterIds(            
+                "cluster-aiaui7ei",
+                "cluster-262n63e8")
+            .build());
+
+        final var example3 = CdcFunctions.getDedicatedClusters(GetDedicatedClustersArgs.builder()
+            .zones(            
+                "ap-guangzhou-2",
+                "ap-guangzhou-6")
+            .build());
+
+        final var example4 = CdcFunctions.getDedicatedClusters(GetDedicatedClustersArgs.builder()
+            .siteIds(            
+                "site-2qu42ele",
+                "site-fp8gp962")
+            .build());
+
+        final var example5 = CdcFunctions.getDedicatedClusters(GetDedicatedClustersArgs.builder()
+            .lifecycleStatuses(            
+                "PENDING",
+                "RUNNING")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  example:
+    fn::invoke:
+      function: tencentcloud:Cdc:getDedicatedClusters
+      arguments:
+        name: tf-example
+  example2:
+    fn::invoke:
+      function: tencentcloud:Cdc:getDedicatedClusters
+      arguments:
+        dedicatedClusterIds:
+          - cluster-aiaui7ei
+          - cluster-262n63e8
+  example3:
+    fn::invoke:
+      function: tencentcloud:Cdc:getDedicatedClusters
+      arguments:
+        zones:
+          - ap-guangzhou-2
+          - ap-guangzhou-6
+  example4:
+    fn::invoke:
+      function: tencentcloud:Cdc:getDedicatedClusters
+      arguments:
+        siteIds:
+          - site-2qu42ele
+          - site-fp8gp962
+  example5:
+    fn::invoke:
+      function: tencentcloud:Cdc:getDedicatedClusters
+      arguments:
+        lifecycleStatuses:
+          - PENDING
+          - RUNNING
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_cdc_getdedicatedclusters" "example" {
+  name = "tf-example"
+}
+data "tencentcloud_cdc_getdedicatedclusters" "example2" {
+  dedicated_cluster_ids = ["cluster-aiaui7ei", "cluster-262n63e8"]
+}
+data "tencentcloud_cdc_getdedicatedclusters" "example3" {
+  zones = ["ap-guangzhou-2", "ap-guangzhou-6"]
+}
+data "tencentcloud_cdc_getdedicatedclusters" "example4" {
+  site_ids = ["site-2qu42ele", "site-fp8gp962"]
+}
+data "tencentcloud_cdc_getdedicatedclusters" "example5" {
+  lifecycle_statuses = ["PENDING", "RUNNING"]
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeDedicatedClusters](https://www.tencentcloud.com/document/api/1226/66388)
 
 
 

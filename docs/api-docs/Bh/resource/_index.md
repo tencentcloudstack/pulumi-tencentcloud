@@ -542,22 +542,25 @@ Resources are created with functions called constructors. To learn more about de
 <span class=nd>@overload</span>
 <span class="k">def </span><span class="nx">Resource</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
              <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
-             <span class="nx">resource_edition</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
              <span class="nx">time_span</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+             <span class="nx">time_unit</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
              <span class="nx">vpc_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
              <span class="nx">deploy_region</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
              <span class="nx">deploy_zone</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-             <span class="nx">auto_renew_flag</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
              <span class="nx">vpc_cidr_block</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+             <span class="nx">resource_node</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+             <span class="nx">auto_renew_flag</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+             <span class="nx">subnet_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
              <span class="nx">pay_mode</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
              <span class="nx">cidr_block</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-             <span class="nx">time_unit</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-             <span class="nx">resource_node</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
-             <span class="nx">subnet_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-             <span class="nx">external_access</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+             <span class="nx">resource_edition</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+             <span class="nx">package_ioa_user_count</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
              <span class="nx">share_clb</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
-             <span class="nx">trial</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+             <span class="nx">package_ioa_bandwidth</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+             <span class="nx">ioa_resource</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
              <span class="nx">intranet_access</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+             <span class="nx">trial</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+             <span class="nx">external_access</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
              <span class="nx">client_access</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
              <span class="nx">web_access</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">)</span></code></pre></div>
 </div></pulumi-choosable>
@@ -880,7 +883,31 @@ The Resource resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ioaresource_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ioaresource_csharp" style="color: inherit; text-decoration: inherit;">Ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioabandwidth_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioabandwidth_csharp" style="color: inherit; text-decoration: inherit;">Package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioausercount_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioausercount_csharp" style="color: inherit; text-decoration: inherit;">Package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="shareclb_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#shareclb_csharp" style="color: inherit; text-decoration: inherit;">Share<wbr>Clb</a>
@@ -1030,7 +1057,31 @@ The Resource resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ioaresource_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ioaresource_go" style="color: inherit; text-decoration: inherit;">Ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioabandwidth_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioabandwidth_go" style="color: inherit; text-decoration: inherit;">Package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioausercount_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioausercount_go" style="color: inherit; text-decoration: inherit;">Package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="shareclb_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#shareclb_go" style="color: inherit; text-decoration: inherit;">Share<wbr>Clb</a>
@@ -1180,7 +1231,31 @@ The Resource resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ioa_resource_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ioa_resource_hcl" style="color: inherit; text-decoration: inherit;">ioa_<wbr>resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="package_ioa_bandwidth_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#package_ioa_bandwidth_hcl" style="color: inherit; text-decoration: inherit;">package_<wbr>ioa_<wbr>bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="package_ioa_user_count_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#package_ioa_user_count_hcl" style="color: inherit; text-decoration: inherit;">package_<wbr>ioa_<wbr>user_<wbr>count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="share_clb_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#share_clb_hcl" style="color: inherit; text-decoration: inherit;">share_<wbr>clb</a>
@@ -1330,7 +1405,31 @@ The Resource resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ioaresource_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ioaresource_java" style="color: inherit; text-decoration: inherit;">ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioabandwidth_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioabandwidth_java" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioausercount_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioausercount_java" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="shareclb_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#shareclb_java" style="color: inherit; text-decoration: inherit;">share<wbr>Clb</a>
@@ -1480,7 +1579,31 @@ The Resource resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ioaresource_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ioaresource_nodejs" style="color: inherit; text-decoration: inherit;">ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioabandwidth_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioabandwidth_nodejs" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioausercount_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioausercount_nodejs" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="shareclb_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#shareclb_nodejs" style="color: inherit; text-decoration: inherit;">share<wbr>Clb</a>
@@ -1630,7 +1753,31 @@ The Resource resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ioa_resource_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ioa_resource_python" style="color: inherit; text-decoration: inherit;">ioa_<wbr>resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="package_ioa_bandwidth_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#package_ioa_bandwidth_python" style="color: inherit; text-decoration: inherit;">package_<wbr>ioa_<wbr>bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="package_ioa_user_count_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#package_ioa_user_count_python" style="color: inherit; text-decoration: inherit;">package_<wbr>ioa_<wbr>user_<wbr>count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="share_clb_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#share_clb_python" style="color: inherit; text-decoration: inherit;">share_<wbr>clb</a>
@@ -1780,7 +1927,31 @@ The Resource resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ioaresource_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ioaresource_yaml" style="color: inherit; text-decoration: inherit;">ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioabandwidth_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioabandwidth_yaml" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="packageioausercount_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#packageioausercount_yaml" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="shareclb_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#shareclb_yaml" style="color: inherit; text-decoration: inherit;">share<wbr>Clb</a>
@@ -2109,6 +2280,9 @@ Get an existing Resource resource's state with the given name, ID, and optional 
         <span class="nx">deploy_zone</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">external_access</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">intranet_access</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+        <span class="nx">ioa_resource</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+        <span class="nx">package_ioa_bandwidth</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+        <span class="nx">package_ioa_user_count</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">pay_mode</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">private_ip_sets</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
         <span class="nx">public_ip_sets</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
@@ -2391,7 +2565,31 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_ioaresource_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ioaresource_csharp" style="color: inherit; text-decoration: inherit;">Ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioabandwidth_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioabandwidth_csharp" style="color: inherit; text-decoration: inherit;">Package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioausercount_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioausercount_csharp" style="color: inherit; text-decoration: inherit;">Package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_paymode_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_paymode_csharp" style="color: inherit; text-decoration: inherit;">Pay<wbr>Mode</a>
@@ -2565,7 +2763,31 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_ioaresource_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ioaresource_go" style="color: inherit; text-decoration: inherit;">Ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioabandwidth_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioabandwidth_go" style="color: inherit; text-decoration: inherit;">Package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioausercount_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioausercount_go" style="color: inherit; text-decoration: inherit;">Package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_paymode_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_paymode_go" style="color: inherit; text-decoration: inherit;">Pay<wbr>Mode</a>
@@ -2739,7 +2961,31 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_ioa_resource_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ioa_resource_hcl" style="color: inherit; text-decoration: inherit;">ioa_<wbr>resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_package_ioa_bandwidth_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_package_ioa_bandwidth_hcl" style="color: inherit; text-decoration: inherit;">package_<wbr>ioa_<wbr>bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_package_ioa_user_count_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_package_ioa_user_count_hcl" style="color: inherit; text-decoration: inherit;">package_<wbr>ioa_<wbr>user_<wbr>count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_pay_mode_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_pay_mode_hcl" style="color: inherit; text-decoration: inherit;">pay_<wbr>mode</a>
@@ -2913,7 +3159,31 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_ioaresource_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ioaresource_java" style="color: inherit; text-decoration: inherit;">ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioabandwidth_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioabandwidth_java" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioausercount_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioausercount_java" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_paymode_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_paymode_java" style="color: inherit; text-decoration: inherit;">pay<wbr>Mode</a>
@@ -3087,7 +3357,31 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_ioaresource_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ioaresource_nodejs" style="color: inherit; text-decoration: inherit;">ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioabandwidth_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioabandwidth_nodejs" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioausercount_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioausercount_nodejs" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_paymode_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_paymode_nodejs" style="color: inherit; text-decoration: inherit;">pay<wbr>Mode</a>
@@ -3261,7 +3555,31 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_ioa_resource_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ioa_resource_python" style="color: inherit; text-decoration: inherit;">ioa_<wbr>resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_package_ioa_bandwidth_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_package_ioa_bandwidth_python" style="color: inherit; text-decoration: inherit;">package_<wbr>ioa_<wbr>bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_package_ioa_user_count_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_package_ioa_user_count_python" style="color: inherit; text-decoration: inherit;">package_<wbr>ioa_<wbr>user_<wbr>count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_pay_mode_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_pay_mode_python" style="color: inherit; text-decoration: inherit;">pay_<wbr>mode</a>
@@ -3435,7 +3753,31 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional property-replacement"
+    <dd>0 - Disable internal network access bastion host; 1 - Enable internal network access bastion host.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_ioaresource_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ioaresource_yaml" style="color: inherit; text-decoration: inherit;">ioa<wbr>Resource</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Zero trust bastion host feature package. 0: not enabled; 1: paid edition (includes 20 users / 10Mbps bandwidth).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioabandwidth_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioabandwidth_yaml" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>Bandwidth</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Zero trust bandwidth extension package, 1 package = 4Mbps bandwidth. Value range: [0, 509].</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_packageioausercount_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_packageioausercount_yaml" style="color: inherit; text-decoration: inherit;">package<wbr>Ioa<wbr>User<wbr>Count</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Zero trust user extension package, 1 package = 20 users. Value range: [0, 999].</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_paymode_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_paymode_yaml" style="color: inherit; text-decoration: inherit;">pay<wbr>Mode</a>

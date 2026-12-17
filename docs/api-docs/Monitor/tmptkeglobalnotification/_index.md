@@ -46,21 +46,41 @@ const vpcTwo = tencentcloud.vpc.getSubnets({
 const secondVpcId = vpcTwo.then(vpcTwo => vpcTwo.instanceLists?.[0]?.vpcId);
 const secondSubnetId = vpcTwo.then(vpcTwo => vpcTwo.instanceLists?.[0]?.subnetId);
 const sg = new tencentcloud.security.Group("sg", {name: "tf-example-sg"});
-const sgId = sg.id;
+const sgRule = new tencentcloud.security.GroupRuleSet("sg_rule", {
+    securityGroupId: sg.id,
+    ingresses: [
+        {
+            action: "ACCEPT",
+            cidrBlock: "10.0.0.0/16",
+            protocol: "ALL",
+            port: "ALL",
+        },
+        {
+            action: "ACCEPT",
+            cidrBlock: "172.16.0.0/22",
+            protocol: "ALL",
+            port: "ALL",
+        },
+        {
+            action: "DROP",
+            cidrBlock: "0.0.0.0/0",
+            protocol: "ALL",
+            port: "ALL",
+        },
+    ],
+    egresses: [{
+        action: "ACCEPT",
+        cidrBlock: "172.16.0.0/22",
+        protocol: "ALL",
+        port: "ALL",
+    }],
+});
+const sgId = sgRule.id;
 const _default = tencentcloud.images.getInstance({
     imageTypes: ["PUBLIC_IMAGE"],
     imageNameRegex: "Final",
 });
 const imageId = _default.then(_default => _default.imageId);
-const sgRule = new tencentcloud.index.SecurityGroupLiteRule("sg_rule", {
-    securityGroupId: sg.id,
-    ingresses: [
-        "ACCEPT#10.0.0.0/16#ALL#ALL",
-        "ACCEPT#172.16.0.0/22#ALL#ALL",
-        "DROP#0.0.0.0/0#ALL#ALL",
-    ],
-    egresses: ["ACCEPT#172.16.0.0/22#ALL#ALL"],
-});
 const example = new tencentcloud.kubernetes.Cluster("example", {
     vpcId: firstVpcId,
     clusterCidr: exampleClusterCidr,
@@ -203,18 +223,38 @@ vpc_two = tencentcloud.vpc.get_subnets(is_default=True,
 second_vpc_id = vpc_two.instance_lists[0].vpc_id
 second_subnet_id = vpc_two.instance_lists[0].subnet_id
 sg = tencentcloud.security.Group("sg", name="tf-example-sg")
-sg_id = sg.id
+sg_rule = tencentcloud.security.GroupRuleSet("sg_rule",
+    security_group_id=sg.id,
+    ingresses=[
+        {
+            "action": "ACCEPT",
+            "cidr_block": "10.0.0.0/16",
+            "protocol": "ALL",
+            "port": "ALL",
+        },
+        {
+            "action": "ACCEPT",
+            "cidr_block": "172.16.0.0/22",
+            "protocol": "ALL",
+            "port": "ALL",
+        },
+        {
+            "action": "DROP",
+            "cidr_block": "0.0.0.0/0",
+            "protocol": "ALL",
+            "port": "ALL",
+        },
+    ],
+    egresses=[{
+        "action": "ACCEPT",
+        "cidr_block": "172.16.0.0/22",
+        "protocol": "ALL",
+        "port": "ALL",
+    }])
+sg_id = sg_rule.id
 default = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
     image_name_regex="Final")
 image_id = default.image_id
-sg_rule = tencentcloud.SecurityGroupLiteRule("sg_rule",
-    security_group_id=sg.id,
-    ingresses=[
-        ACCEPT#10.0.0.0/16#ALL#ALL,
-        ACCEPT#172.16.0.0/22#ALL#ALL,
-        DROP#0.0.0.0/0#ALL#ALL,
-    ],
-    egresses=[ACCEPT#172.16.0.0/22#ALL#ALL])
 example = tencentcloud.kubernetes.Cluster("example",
     vpc_id=first_vpc_id,
     cluster_cidr=example_cluster_cidr,
@@ -335,7 +375,6 @@ package main
 import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/kubernetes"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/monitor"
@@ -386,7 +425,41 @@ func main() {
 		if err != nil {
 			return err
 		}
-		sgId := sg.ID()
+		sgRule, err := security.NewGroupRuleSet(ctx, "sg_rule", &security.GroupRuleSetArgs{
+			SecurityGroupId: sg.ID().ToIDOutput().ToStringOutput(),
+			Ingresses: security.GroupRuleSetIngressArray{
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("10.0.0.0/16"),
+					Protocol:  pulumi.String("ALL"),
+					Port:      pulumi.String("ALL"),
+				},
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("172.16.0.0/22"),
+					Protocol:  pulumi.String("ALL"),
+					Port:      pulumi.String("ALL"),
+				},
+				&security.GroupRuleSetIngressArgs{
+					Action:    pulumi.String("DROP"),
+					CidrBlock: pulumi.String("0.0.0.0/0"),
+					Protocol:  pulumi.String("ALL"),
+					Port:      pulumi.String("ALL"),
+				},
+			},
+			Egresses: security.GroupRuleSetEgressArray{
+				&security.GroupRuleSetEgressArgs{
+					Action:    pulumi.String("ACCEPT"),
+					CidrBlock: pulumi.String("172.16.0.0/22"),
+					Protocol:  pulumi.String("ALL"),
+					Port:      pulumi.String("ALL"),
+				},
+			},
+		})
+		if err != nil {
+			return err
+		}
+		sgId := sgRule.ID()
 		_default, err := images.GetInstance(ctx, &images.GetInstanceArgs{
 			ImageTypes: []string{
 				"PUBLIC_IMAGE",
@@ -397,20 +470,6 @@ func main() {
 			return err
 		}
 		imageId := _default.ImageId
-		_, err = tencentcloud.NewSecurityGroupLiteRule(ctx, "sg_rule", &tencentcloud.SecurityGroupLiteRuleArgs{
-			SecurityGroupId: sg.ID(),
-			Ingresses: []string{
-				"ACCEPT#10.0.0.0/16#ALL#ALL",
-				"ACCEPT#172.16.0.0/22#ALL#ALL",
-				"DROP#0.0.0.0/0#ALL#ALL",
-			},
-			Egresses: []string{
-				"ACCEPT#172.16.0.0/22#ALL#ALL",
-			},
-		})
-		if err != nil {
-			return err
-		}
 		example, err := kubernetes.NewCluster(ctx, "example", &kubernetes.ClusterArgs{
 			VpcId:                        pulumi.String(firstVpcId),
 			ClusterCidr:                  pulumi.String(exampleClusterCidr),
@@ -591,7 +650,46 @@ return await Deployment.RunAsync(() =>
         Name = "tf-example-sg",
     });
 
-    var sgId = sg.Id;
+    var sgRule = new Tencentcloud.Security.GroupRuleSet("sg_rule", new()
+    {
+        SecurityGroupId = sg.Id,
+        Ingresses = new[]
+        {
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "10.0.0.0/16",
+                Protocol = "ALL",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "172.16.0.0/22",
+                Protocol = "ALL",
+                Port = "ALL",
+            },
+            new Tencentcloud.Security.Inputs.GroupRuleSetIngressArgs
+            {
+                Action = "DROP",
+                CidrBlock = "0.0.0.0/0",
+                Protocol = "ALL",
+                Port = "ALL",
+            },
+        },
+        Egresses = new[]
+        {
+            new Tencentcloud.Security.Inputs.GroupRuleSetEgressArgs
+            {
+                Action = "ACCEPT",
+                CidrBlock = "172.16.0.0/22",
+                Protocol = "ALL",
+                Port = "ALL",
+            },
+        },
+    });
+
+    var sgId = sgRule.Id;
 
     var @default = Tencentcloud.Images.GetInstance.Invoke(new()
     {
@@ -603,21 +701,6 @@ return await Deployment.RunAsync(() =>
     });
 
     var imageId = @default.Apply(@default => @default.Apply(getInstanceResult => getInstanceResult.ImageId));
-
-    var sgRule = new Tencentcloud.SecurityGroupLiteRule("sg_rule", new()
-    {
-        SecurityGroupId = sg.Id,
-        Ingresses = new[]
-        {
-            "ACCEPT#10.0.0.0/16#ALL#ALL",
-            "ACCEPT#172.16.0.0/22#ALL#ALL",
-            "DROP#0.0.0.0/0#ALL#ALL",
-        },
-        Egresses = new[]
-        {
-            "ACCEPT#172.16.0.0/22#ALL#ALL",
-        },
-    });
 
     var example = new Tencentcloud.Kubernetes.Cluster("example", new()
     {
@@ -777,10 +860,12 @@ import com.pulumi.tencentcloud.Vpc.VpcFunctions;
 import com.pulumi.tencentcloud.Vpc.inputs.GetSubnetsArgs;
 import com.pulumi.tencentcloud.Security.Group;
 import com.pulumi.tencentcloud.Security.GroupArgs;
+import com.pulumi.tencentcloud.Security.GroupRuleSet;
+import com.pulumi.tencentcloud.Security.GroupRuleSetArgs;
+import com.pulumi.tencentcloud.Security.inputs.GroupRuleSetIngressArgs;
+import com.pulumi.tencentcloud.Security.inputs.GroupRuleSetEgressArgs;
 import com.pulumi.tencentcloud.Images.ImagesFunctions;
 import com.pulumi.tencentcloud.Images.inputs.GetInstanceArgs;
-import com.pulumi.tencentcloud.SecurityGroupLiteRule;
-import com.pulumi.tencentcloud.SecurityGroupLiteRuleArgs;
 import com.pulumi.tencentcloud.Kubernetes.Cluster;
 import com.pulumi.tencentcloud.Kubernetes.ClusterArgs;
 import com.pulumi.tencentcloud.Kubernetes.inputs.ClusterWorkerConfigArgs;
@@ -835,7 +920,36 @@ public class App {
             .name("tf-example-sg")
             .build());
 
-        final var sgId = sg.id();
+        var sgRule = new GroupRuleSet("sgRule", GroupRuleSetArgs.builder()
+            .securityGroupId(sg.id())
+            .ingresses(            
+                GroupRuleSetIngressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("10.0.0.0/16")
+                    .protocol("ALL")
+                    .port("ALL")
+                    .build(),
+                GroupRuleSetIngressArgs.builder()
+                    .action("ACCEPT")
+                    .cidrBlock("172.16.0.0/22")
+                    .protocol("ALL")
+                    .port("ALL")
+                    .build(),
+                GroupRuleSetIngressArgs.builder()
+                    .action("DROP")
+                    .cidrBlock("0.0.0.0/0")
+                    .protocol("ALL")
+                    .port("ALL")
+                    .build())
+            .egresses(GroupRuleSetEgressArgs.builder()
+                .action("ACCEPT")
+                .cidrBlock("172.16.0.0/22")
+                .protocol("ALL")
+                .port("ALL")
+                .build())
+            .build());
+
+        final var sgId = sgRule.id();
 
         final var default = ImagesFunctions.getInstance(GetInstanceArgs.builder()
             .imageTypes("PUBLIC_IMAGE")
@@ -843,15 +957,6 @@ public class App {
             .build());
 
         final var imageId = default_.imageId();
-
-        var sgRule = new SecurityGroupLiteRule("sgRule", SecurityGroupLiteRuleArgs.builder()
-            .securityGroupId(sg.id())
-            .ingresses(Arrays.asList(            
-                "ACCEPT#10.0.0.0/16#ALL#ALL",
-                "ACCEPT#172.16.0.0/22#ALL#ALL",
-                "DROP#0.0.0.0/0#ALL#ALL"))
-            .egresses(Arrays.asList("ACCEPT#172.16.0.0/22#ALL#ALL"))
-            .build());
 
         var example = new Cluster("example", ClusterArgs.builder()
             .vpcId(firstVpcId)
@@ -997,16 +1102,28 @@ resources:
     properties:
       name: tf-example-sg
   sgRule:
-    type: tencentcloud:SecurityGroupLiteRule
+    type: tencentcloud:Security:GroupRuleSet
     name: sg_rule
     properties:
       securityGroupId: ${sg.id}
       ingresses:
-        - ACCEPT#10.0.0.0/16#ALL#ALL
-        - ACCEPT#172.16.0.0/22#ALL#ALL
-        - DROP#0.0.0.0/0#ALL#ALL
+        - action: ACCEPT
+          cidrBlock: 10.0.0.0/16
+          protocol: ALL
+          port: ALL
+        - action: ACCEPT
+          cidrBlock: 172.16.0.0/22
+          protocol: ALL
+          port: ALL
+        - action: DROP
+          cidrBlock: 0.0.0.0/0
+          protocol: ALL
+          port: ALL
       egresses:
-        - ACCEPT#172.16.0.0/22#ALL#ALL
+        - action: ACCEPT
+          cidrBlock: 172.16.0.0/22
+          protocol: ALL
+          port: ALL
   example:
     type: tencentcloud:Kubernetes:Cluster
     properties:
@@ -1112,7 +1229,7 @@ variables:
   firstSubnetId: ${vpcOne.instanceLists[0].subnetId}
   secondVpcId: ${vpcTwo.instanceLists[0].vpcId}
   secondSubnetId: ${vpcTwo.instanceLists[0].subnetId}
-  sgId: ${sg.id}
+  sgId: ${sgRule.id}
   imageId: ${default.imageId}
   vpcOne:
     fn::invoke:
@@ -1164,10 +1281,32 @@ data "tencentcloud_images_getinstance" "default" {
 resource "tencentcloud_security_group" "sg" {
   name = "tf-example-sg"
 }
-resource "tencentcloud_securitygroupliterule" "sg_rule" {
+resource "tencentcloud_security_groupruleset" "sg_rule" {
   security_group_id = tencentcloud_security_group.sg.id
-  ingresses         = ["ACCEPT#10.0.0.0/16#ALL#ALL", "ACCEPT#172.16.0.0/22#ALL#ALL", "DROP#0.0.0.0/0#ALL#ALL"]
-  egresses          = ["ACCEPT#172.16.0.0/22#ALL#ALL"]
+  ingresses {
+    action     = "ACCEPT"
+    cidr_block = "10.0.0.0/16"
+    protocol   = "ALL"
+    port       = "ALL"
+  }
+  ingresses {
+    action     = "ACCEPT"
+    cidr_block = "172.16.0.0/22"
+    protocol   = "ALL"
+    port       = "ALL"
+  }
+  ingresses {
+    action     = "DROP"
+    cidr_block = "0.0.0.0/0"
+    protocol   = "ALL"
+    port       = "ALL"
+  }
+  egresses {
+    action     = "ACCEPT"
+    cidr_block = "172.16.0.0/22"
+    protocol   = "ALL"
+    port       = "ALL"
+  }
 }
 resource "tencentcloud_kubernetes_cluster" "example" {
   vpc_id                          = local.firstVpcId
@@ -1301,7 +1440,7 @@ locals {
   secondSubnetId = data.tencentcloud_vpc_getsubnets.vpcTwo.instance_lists[0].subnet_id
 }
 locals {
-  sgId = tencentcloud_security_group.sg.id
+  sgId = tencentcloud_security_groupruleset.sg_rule.id
 }
 locals {
   imageId = data.tencentcloud_images_getinstance.default.image_id

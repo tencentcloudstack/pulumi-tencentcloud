@@ -42,6 +42,10 @@ const example = new tencentcloud.mqtt.AuthorizationPolicy("example", {
     clientId: "client",
     ip: "192.168.1.1",
     remark: "policy remark.",
+    resourceItems: [
+        "home/#",
+        "path/#",
+    ],
 });
 ```
 </pulumi-choosable>
@@ -66,7 +70,11 @@ example = tencentcloud.mqtt.AuthorizationPolicy("example",
     username="*root*",
     client_id="client",
     ip="192.168.1.1",
-    remark="policy remark.")
+    remark="policy remark.",
+    resource_items=[
+        "home/#",
+        "path/#",
+    ])
 ```
 </pulumi-choosable>
 </div>
@@ -97,6 +105,10 @@ func main() {
 			ClientId:      pulumi.String("client"),
 			Ip:            pulumi.String("192.168.1.1"),
 			Remark:        pulumi.String("policy remark."),
+			ResourceItems: pulumi.StringArray{
+				pulumi.String("home/#"),
+				pulumi.String("path/#"),
+			},
 		})
 		if err != nil {
 			return err
@@ -133,6 +145,11 @@ return await Deployment.RunAsync(() =>
         ClientId = "client",
         Ip = "192.168.1.1",
         Remark = "policy remark.",
+        ResourceItems = new[]
+        {
+            "home/#",
+            "path/#",
+        },
     });
 
 });
@@ -177,6 +194,9 @@ public class App {
             .clientId("client")
             .ip("192.168.1.1")
             .remark("policy remark.")
+            .resourceItems(            
+                "home/#",
+                "path/#")
             .build());
 
     }
@@ -205,6 +225,9 @@ resources:
       clientId: client
       ip: 192.168.1.1
       remark: policy remark.
+      resourceItems:
+        - home/#
+        - path/#
 ```
 </pulumi-choosable>
 </div>
@@ -234,6 +257,7 @@ resource "tencentcloud_mqtt_authorizationpolicy" "example" {
   client_id      = "client"
   ip             = "192.168.1.1"
   remark         = "policy remark."
+  resource_items = ["home/#", "path/#"]
 }
 ```
 </pulumi-choosable>
@@ -501,17 +525,18 @@ Resources are created with functions called constructors. To learn more about de
 <span class="k">def </span><span class="nx">AuthorizationPolicy</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
                         <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
                         <span class="nx">policy_version</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+                        <span class="nx">priority</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
                         <span class="nx">effect</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                         <span class="nx">instance_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-                        <span class="nx">policy_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                         <span class="nx">actions</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-                        <span class="nx">priority</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+                        <span class="nx">policy_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                         <span class="nx">qos</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                         <span class="nx">retain</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
-                        <span class="nx">client_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                         <span class="nx">ip</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                         <span class="nx">remark</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                        <span class="nx">resource_items</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
                         <span class="nx">resources</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                        <span class="nx">client_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                         <span class="nx">username</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">)</span></code></pre></div>
 </div></pulumi-choosable>
 </div>
@@ -803,6 +828,14 @@ The AuthorizationPolicy resource accepts the following [input](/docs/intro/conce
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
             title="Optional">
+        <span id="resourceitems_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceitems_csharp" style="color: inherit; text-decoration: inherit;">Resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
+            title="Optional">
         <span id="resources_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resources_csharp" style="color: inherit; text-decoration: inherit;">Resources</a>
 </span>
@@ -912,6 +945,14 @@ The AuthorizationPolicy resource accepts the following [input](/docs/intro/conce
         <span class="property-type">string</span>
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="resourceitems_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceitems_go" style="color: inherit; text-decoration: inherit;">Resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
             title="Optional">
         <span id="resources_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resources_go" style="color: inherit; text-decoration: inherit;">Resources</a>
@@ -1023,6 +1064,14 @@ The AuthorizationPolicy resource accepts the following [input](/docs/intro/conce
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
             title="Optional">
+        <span id="resource_items_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resource_items_hcl" style="color: inherit; text-decoration: inherit;">resource_<wbr>items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
+            title="Optional">
         <span id="resources_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resources_hcl" style="color: inherit; text-decoration: inherit;">resources</a>
 </span>
@@ -1132,6 +1181,14 @@ The AuthorizationPolicy resource accepts the following [input](/docs/intro/conce
         <span class="property-type">String</span>
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="resourceitems_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceitems_java" style="color: inherit; text-decoration: inherit;">resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
             title="Optional">
         <span id="resources_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resources_java" style="color: inherit; text-decoration: inherit;">resources</a>
@@ -1243,6 +1300,14 @@ The AuthorizationPolicy resource accepts the following [input](/docs/intro/conce
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
             title="Optional">
+        <span id="resourceitems_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceitems_nodejs" style="color: inherit; text-decoration: inherit;">resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
+            title="Optional">
         <span id="resources_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resources_nodejs" style="color: inherit; text-decoration: inherit;">resources</a>
 </span>
@@ -1353,6 +1418,14 @@ The AuthorizationPolicy resource accepts the following [input](/docs/intro/conce
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
             title="Optional">
+        <span id="resource_items_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resource_items_python" style="color: inherit; text-decoration: inherit;">resource_<wbr>items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
+            title="Optional">
         <span id="resources_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resources_python" style="color: inherit; text-decoration: inherit;">resources</a>
 </span>
@@ -1462,6 +1535,14 @@ The AuthorizationPolicy resource accepts the following [input](/docs/intro/conce
         <span class="property-type">String</span>
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="resourceitems_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resourceitems_yaml" style="color: inherit; text-decoration: inherit;">resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
             title="Optional">
         <span id="resources_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#resources_yaml" style="color: inherit; text-decoration: inherit;">resources</a>
@@ -1674,6 +1755,7 @@ Get an existing AuthorizationPolicy resource's state with the given name, ID, an
         <span class="nx">priority</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">qos</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">remark</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">resource_items</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
         <span class="nx">resources</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">retain</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">username</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">) -&gt;</span> AuthorizationPolicy</code></pre></div>
@@ -1979,6 +2061,14 @@ The following state arguments are supported:
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_resourceitems_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resourceitems_csharp" style="color: inherit; text-decoration: inherit;">Resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_resources_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resources_csharp" style="color: inherit; text-decoration: inherit;">Resources</a>
 </span>
@@ -2096,6 +2186,14 @@ The following state arguments are supported:
         <span class="property-type">string</span>
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_resourceitems_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resourceitems_go" style="color: inherit; text-decoration: inherit;">Resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_resources_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resources_go" style="color: inherit; text-decoration: inherit;">Resources</a>
@@ -2215,6 +2313,14 @@ The following state arguments are supported:
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_resource_items_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resource_items_hcl" style="color: inherit; text-decoration: inherit;">resource_<wbr>items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_resources_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resources_hcl" style="color: inherit; text-decoration: inherit;">resources</a>
 </span>
@@ -2332,6 +2438,14 @@ The following state arguments are supported:
         <span class="property-type">String</span>
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_resourceitems_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resourceitems_java" style="color: inherit; text-decoration: inherit;">resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_resources_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resources_java" style="color: inherit; text-decoration: inherit;">resources</a>
@@ -2451,6 +2565,14 @@ The following state arguments are supported:
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_resourceitems_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resourceitems_nodejs" style="color: inherit; text-decoration: inherit;">resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_resources_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resources_nodejs" style="color: inherit; text-decoration: inherit;">resources</a>
 </span>
@@ -2569,6 +2691,14 @@ The following state arguments are supported:
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_resource_items_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resource_items_python" style="color: inherit; text-decoration: inherit;">resource_<wbr>items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_resources_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resources_python" style="color: inherit; text-decoration: inherit;">resources</a>
 </span>
@@ -2686,6 +2816,14 @@ The following state arguments are supported:
         <span class="property-type">String</span>
     </dt>
     <dd>Remarks, up to 128 characters.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_resourceitems_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resourceitems_yaml" style="color: inherit; text-decoration: inherit;">resource<wbr>Items</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Authorization resources, supports function expressions.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_resources_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_resources_yaml" style="color: inherit; text-decoration: inherit;">resources</a>

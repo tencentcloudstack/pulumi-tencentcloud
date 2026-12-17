@@ -764,6 +764,304 @@ resource "tencentcloud_mysql_instance" "example" {
 </div>
 
 
+### Create a three node instance
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.mysql.Instance("example", {
+    internetService: 1,
+    engineVersion: "5.7",
+    chargeType: "POSTPAID",
+    rootPassword: "PassWord123",
+    slaveDeployMode: 1,
+    availabilityZone: zones.zones[0].name,
+    firstSlaveZone: zones.zones[1].name,
+    secondSlaveZone: zones.zones[1].name,
+    slaveSyncMode: 1,
+    instanceName: "tf-example-mysql",
+    memSize: 4000,
+    volumeSize: 200,
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    intranetPort: 3306,
+    securityGroups: [securityGroup.id],
+    tags: {
+        name: "test",
+    },
+    parameters: {
+        character_set_server: "utf8",
+        max_connections: "1000",
+    },
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.mysql.Instance("example",
+    internet_service=1,
+    engine_version="5.7",
+    charge_type="POSTPAID",
+    root_password="PassWord123",
+    slave_deploy_mode=1,
+    availability_zone=zones["zones"][0]["name"],
+    first_slave_zone=zones["zones"][1]["name"],
+    second_slave_zone=zones["zones"][1]["name"],
+    slave_sync_mode=1,
+    instance_name="tf-example-mysql",
+    mem_size=4000,
+    volume_size=200,
+    vpc_id=vpc["id"],
+    subnet_id=subnet["id"],
+    intranet_port=3306,
+    security_groups=[security_group["id"]],
+    tags={
+        "name": "test",
+    },
+    parameters={
+        "character_set_server": "utf8",
+        "max_connections": "1000",
+    })
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/mysql"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := mysql.NewInstance(ctx, "example", &mysql.InstanceArgs{
+			InternetService:  pulumi.Int(1),
+			EngineVersion:    pulumi.String("5.7"),
+			ChargeType:       pulumi.String("POSTPAID"),
+			RootPassword:     pulumi.String("PassWord123"),
+			SlaveDeployMode:  pulumi.Int(1),
+			AvailabilityZone: pulumi.Any(zones.Zones[0].Name),
+			FirstSlaveZone:   pulumi.Any(zones.Zones[1].Name),
+			SecondSlaveZone:  pulumi.Any(zones.Zones[1].Name),
+			SlaveSyncMode:    pulumi.Int(1),
+			InstanceName:     pulumi.String("tf-example-mysql"),
+			MemSize:          pulumi.Int(4000),
+			VolumeSize:       pulumi.Int(200),
+			VpcId:            pulumi.Any(vpc.Id),
+			SubnetId:         pulumi.Any(subnet.Id),
+			IntranetPort:     pulumi.Int(3306),
+			SecurityGroups: pulumi.StringArray{
+				securityGroup.Id,
+			},
+			Tags: pulumi.StringMap{
+				"name": pulumi.String("test"),
+			},
+			Parameters: pulumi.StringMap{
+				"character_set_server": pulumi.String("utf8"),
+				"max_connections":      pulumi.String("1000"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Mysql.Instance("example", new()
+    {
+        InternetService = 1,
+        EngineVersion = "5.7",
+        ChargeType = "POSTPAID",
+        RootPassword = "PassWord123",
+        SlaveDeployMode = 1,
+        AvailabilityZone = zones.Zones[0].Name,
+        FirstSlaveZone = zones.Zones[1].Name,
+        SecondSlaveZone = zones.Zones[1].Name,
+        SlaveSyncMode = 1,
+        InstanceName = "tf-example-mysql",
+        MemSize = 4000,
+        VolumeSize = 200,
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        IntranetPort = 3306,
+        SecurityGroups = new[]
+        {
+            securityGroup.Id,
+        },
+        Tags = 
+        {
+            { "name", "test" },
+        },
+        Parameters = 
+        {
+            { "character_set_server", "utf8" },
+            { "max_connections", "1000" },
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Mysql.Instance;
+import com.pulumi.tencentcloud.Mysql.InstanceArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new Instance("example", InstanceArgs.builder()
+            .internetService(1)
+            .engineVersion("5.7")
+            .chargeType("POSTPAID")
+            .rootPassword("PassWord123")
+            .slaveDeployMode(1)
+            .availabilityZone(zones.zones()[0].name())
+            .firstSlaveZone(zones.zones()[1].name())
+            .secondSlaveZone(zones.zones()[1].name())
+            .slaveSyncMode(1)
+            .instanceName("tf-example-mysql")
+            .memSize(4000)
+            .volumeSize(200)
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .intranetPort(3306)
+            .securityGroups(securityGroup.id())
+            .tags(Map.of("name", "test"))
+            .parameters(Map.ofEntries(
+                Map.entry("character_set_server", "utf8"),
+                Map.entry("max_connections", "1000")
+            ))
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Mysql:Instance
+    properties:
+      internetService: 1
+      engineVersion: '5.7'
+      chargeType: POSTPAID
+      rootPassword: PassWord123
+      slaveDeployMode: 1
+      availabilityZone: ${zones.zones[0].name}
+      firstSlaveZone: ${zones.zones[1].name}
+      secondSlaveZone: ${zones.zones[1].name}
+      slaveSyncMode: 1
+      instanceName: tf-example-mysql
+      memSize: 4000
+      volumeSize: 200
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      intranetPort: 3306
+      securityGroups:
+        - ${securityGroup.id}
+      tags:
+        name: test
+      parameters:
+        character_set_server: utf8
+        max_connections: '1000'
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_mysql_instance" "example" {
+  internet_service  = 1
+  engine_version    = "5.7"
+  charge_type       = "POSTPAID"
+  root_password     = "PassWord123"
+  slave_deploy_mode = 1
+  availability_zone = zones.zones[0].name
+  first_slave_zone  = zones.zones[1].name
+  second_slave_zone = zones.zones[1].name
+  slave_sync_mode   = 1
+  instance_name     = "tf-example-mysql"
+  mem_size          = 4000
+  volume_size       = 200
+  vpc_id            = vpc.id
+  subnet_id         = subnet.id
+  intranet_port     = 3306
+  security_groups   = [securityGroup.id]
+  tags = {
+    "name" = "test"
+  }
+  parameters = {
+    "character_set_server" = "utf8"
+    "max_connections"      = "1000"
+  }
+}
+```
+</pulumi-choosable>
+</div>
+
+
 ### Create instance by custom clusterTopology
 
 <div>

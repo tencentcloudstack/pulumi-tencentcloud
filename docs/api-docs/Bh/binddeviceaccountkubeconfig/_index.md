@@ -22,6 +22,193 @@ Provides a resource to bind a kubeconfig credential to an existing BH (Bastion H
 
 > **NOTE — Delete is a no-op:** The BH service does not provide an unbind API. `terraform destroy` removes the resource from local state but does NOT remove the kubeconfig binding on the backend. Manage with care.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as std from "@pulumi/std";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.bh.BindDeviceAccountKubeconfig("example", {
+    accountId: 12345,
+    kubeconfig: std.file({
+        input: "kubeconfig.yaml",
+    }).then(invoke => invoke.result),
+    manageDimension: 1,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_std as std
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.bh.BindDeviceAccountKubeconfig("example",
+    account_id=12345,
+    kubeconfig=std.file(input="kubeconfig.yaml").result,
+    manage_dimension=1)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi-std/sdk/v2/go/std"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/bh"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		invokeFile, err := std.File(ctx, &std.FileArgs{
+			Input: "kubeconfig.yaml",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = bh.NewBindDeviceAccountKubeconfig(ctx, "example", &bh.BindDeviceAccountKubeconfigArgs{
+			AccountId:       pulumi.Int(12345),
+			Kubeconfig:      pulumi.String(invokeFile.Result),
+			ManageDimension: pulumi.Int(1),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Std = Pulumi.Std;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Bh.BindDeviceAccountKubeconfig("example", new()
+    {
+        AccountId = 12345,
+        Kubeconfig = Std.File.Invoke(new()
+        {
+            Input = "kubeconfig.yaml",
+        }).Apply(invoke => invoke.Result),
+        ManageDimension = 1,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Bh.BindDeviceAccountKubeconfig;
+import com.pulumi.tencentcloud.Bh.BindDeviceAccountKubeconfigArgs;
+import com.pulumi.std.StdFunctions;
+import com.pulumi.std.inputs.FileArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new BindDeviceAccountKubeconfig("example", BindDeviceAccountKubeconfigArgs.builder()
+            .accountId(12345)
+            .kubeconfig(StdFunctions.file(FileArgs.builder()
+                .input("kubeconfig.yaml")
+                .build()).result())
+            .manageDimension(1)
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Bh:BindDeviceAccountKubeconfig
+    properties:
+      accountId: 12345
+      kubeconfig:
+        fn::invoke:
+          function: std:file
+          arguments:
+            input: kubeconfig.yaml
+          return: result
+      manageDimension: 1
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    std = {
+      source = "pulumi/std"
+    }
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_bh_binddeviceaccountkubeconfig" "example" {
+  account_id       = 12345
+  kubeconfig       = file("kubeconfig.yaml")
+  manage_dimension = 1
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&type=document&lang=en)
+* Update: [BindDeviceAccountKubeconfig](https://www.tencentcloud.com/search/?wd=BindDeviceAccountKubeconfig&type=document&lang=en)
 
 
 

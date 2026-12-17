@@ -410,7 +410,9 @@ This resource interacts with the following TencentCloud APIs:
   - [DescribeTransparentDataEncryptionStatus](https://www.tencentcloud.com/search/?wd=DescribeTransparentDataEncryptionStatus&type=document&lang=en)
 * Update:
   - [AssignProject](https://www.tencentcloud.com/document/api/240/34705)
+  - [DescribeAsyncRequestInfo](https://www.tencentcloud.com/document/api/240/37921)
   - [DescribeDBInstanceDeal](https://www.tencentcloud.com/document/api/240/37330)
+  - [ModifyDBInstanceNetworkAddress](https://www.tencentcloud.com/document/api/240/46544)
   - [ModifyDBInstanceSecurityGroup](https://www.tencentcloud.com/document/api/240/45894)
   - [ModifyDBInstanceSpec](https://www.tencentcloud.com/document/api/240/34699)
   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
@@ -809,7 +811,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;string&gt;</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_csharp" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
@@ -825,7 +827,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Dictionary&lt;string, string&gt;</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_csharp" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
@@ -980,7 +982,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">[]string</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_go" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
@@ -996,7 +998,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">map[string]string</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_go" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
@@ -1151,7 +1153,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">list(string)</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnet_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_id_hcl" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
@@ -1167,7 +1169,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">map(string)</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpc_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpc_id_hcl" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
@@ -1322,7 +1324,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_java" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -1338,7 +1340,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Map&lt;String,String&gt;</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_java" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -1493,7 +1495,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">string[]</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_nodejs" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -1509,7 +1511,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">{[key: string]: string}</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_nodejs" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -1664,7 +1666,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Sequence[str]</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnet_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnet_id_python" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
@@ -1680,7 +1682,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Mapping[str, str]</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpc_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpc_id_python" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
@@ -1835,7 +1837,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
-    <dd>ID of the security group.</dd><dt class="property-optional property-replacement"
+    <dd>ID of the security group.</dd><dt class="property-optional"
             title="Optional">
         <span id="subnetid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#subnetid_yaml" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -1851,7 +1853,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Map&lt;String&gt;</span>
     </dt>
-    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional property-replacement"
+    <dd>The tags of the Mongodb. Key name <code>project</code> is system reserved and can't be used.</dd><dt class="property-optional"
             title="Optional">
         <span id="vpcid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vpcid_yaml" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -2728,7 +2730,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_csharp" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
@@ -2760,7 +2762,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_csharp" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
@@ -2947,7 +2949,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_go" style="color: inherit; text-decoration: inherit;">Subnet<wbr>Id</a>
@@ -2979,7 +2981,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_go" style="color: inherit; text-decoration: inherit;">Vpc<wbr>Id</a>
@@ -3166,7 +3168,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnet_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnet_id_hcl" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
@@ -3198,7 +3200,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpc_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpc_id_hcl" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
@@ -3385,7 +3387,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_java" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -3417,7 +3419,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_java" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -3604,7 +3606,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_nodejs" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -3636,7 +3638,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_nodejs" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>
@@ -3823,7 +3825,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnet_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnet_id_python" style="color: inherit; text-decoration: inherit;">subnet_<wbr>id</a>
@@ -3855,7 +3857,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpc_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpc_id_python" style="color: inherit; text-decoration: inherit;">vpc_<wbr>id</a>
@@ -4042,7 +4044,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional property-replacement"
+    <dd>Status of the Mongodb instance, and available values include pending initialization(expressed with 0),  processing(expressed with 1), running(expressed with 2) and expired(expressed with -2).</dd><dt class="property-optional"
             title="Optional">
         <span id="state_subnetid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_subnetid_yaml" style="color: inherit; text-decoration: inherit;">subnet<wbr>Id</a>
@@ -4074,7 +4076,7 @@ Note: Adjusting the number of nodes and slices does not support changes within t
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional property-replacement"
+    <dd>Disk size. The minimum value is 25, and unit is GB. Memory and volume must be upgraded or degraded simultaneously.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_vpcid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_vpcid_yaml" style="color: inherit; text-decoration: inherit;">vpc<wbr>Id</a>

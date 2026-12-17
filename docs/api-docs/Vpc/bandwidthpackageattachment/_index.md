@@ -16,6 +16,428 @@ outputs:
 
 Provides a resource to create a vpc bandwidthPackageAttachment
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "vpc",
+});
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "vpc-example",
+    cidrBlock: "10.0.0.0/16",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    vpcId: vpc.id,
+    name: "subnet-example",
+    cidrBlock: "10.0.0.0/16",
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+});
+const example = new tencentcloud.vpc.BandwidthPackage("example", {
+    networkType: "BGP",
+    chargeType: "TOP5_POSTPAID_BY_MONTH",
+    bandwidthPackageName: "tf-example",
+    tags: {
+        createdBy: "terraform",
+    },
+});
+const exampleInstance = new tencentcloud.clb.Instance("example", {
+    networkType: "INTERNAL",
+    clbName: "tf-example",
+    projectId: 0,
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    tags: {
+        createdBy: "terraform",
+    },
+});
+const attachment = new tencentcloud.vpc.BandwidthPackageAttachment("attachment", {
+    resourceId: exampleInstance.id,
+    bandwidthPackageId: example.id,
+    networkType: "BGP",
+    resourceType: "LoadBalance",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+zones = tencentcloud.availability.get_zones_by_product(product="vpc")
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="vpc-example",
+    cidr_block="10.0.0.0/16")
+subnet = tencentcloud.subnet.Instance("subnet",
+    vpc_id=vpc.id,
+    name="subnet-example",
+    cidr_block="10.0.0.0/16",
+    availability_zone=zones.zones[0].name)
+example = tencentcloud.vpc.BandwidthPackage("example",
+    network_type="BGP",
+    charge_type="TOP5_POSTPAID_BY_MONTH",
+    bandwidth_package_name="tf-example",
+    tags={
+        "createdBy": "terraform",
+    })
+example_instance = tencentcloud.clb.Instance("example",
+    network_type="INTERNAL",
+    clb_name="tf-example",
+    project_id=0,
+    vpc_id=vpc.id,
+    subnet_id=subnet.id,
+    tags={
+        "createdBy": "terraform",
+    })
+attachment = tencentcloud.vpc.BandwidthPackageAttachment("attachment",
+    resource_id=example_instance.id,
+    bandwidth_package_id=example.id,
+    network_type="BGP",
+    resource_type="LoadBalance")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/clb"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "vpc",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("vpc-example"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			Name:             pulumi.String("subnet-example"),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			AvailabilityZone: pulumi.String(zones.Zones[0].Name),
+		})
+		if err != nil {
+			return err
+		}
+		example, err := vpc.NewBandwidthPackage(ctx, "example", &vpc.BandwidthPackageArgs{
+			NetworkType:          pulumi.String("BGP"),
+			ChargeType:           pulumi.String("TOP5_POSTPAID_BY_MONTH"),
+			BandwidthPackageName: pulumi.String("tf-example"),
+			Tags: pulumi.StringMap{
+				"createdBy": pulumi.String("terraform"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		exampleInstance, err := clb.NewInstance(ctx, "example", &clb.InstanceArgs{
+			NetworkType: pulumi.String("INTERNAL"),
+			ClbName:     pulumi.String("tf-example"),
+			ProjectId:   pulumi.Int(0),
+			VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:    subnet2.ID().ToIDOutput().ToStringOutput(),
+			Tags: pulumi.StringMap{
+				"createdBy": pulumi.String("terraform"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		_, err = vpc.NewBandwidthPackageAttachment(ctx, "attachment", &vpc.BandwidthPackageAttachmentArgs{
+			ResourceId:         exampleInstance.ID().ToIDOutput().ToStringOutput(),
+			BandwidthPackageId: example.ID().ToIDOutput().ToStringOutput(),
+			NetworkType:        pulumi.String("BGP"),
+			ResourceType:       pulumi.String("LoadBalance"),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "vpc",
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "vpc-example",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        VpcId = vpc.Id,
+        Name = "subnet-example",
+        CidrBlock = "10.0.0.0/16",
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+    });
+
+    var example = new Tencentcloud.Vpc.BandwidthPackage("example", new()
+    {
+        NetworkType = "BGP",
+        ChargeType = "TOP5_POSTPAID_BY_MONTH",
+        BandwidthPackageName = "tf-example",
+        Tags = 
+        {
+            { "createdBy", "terraform" },
+        },
+    });
+
+    var exampleInstance = new Tencentcloud.Clb.Instance("example", new()
+    {
+        NetworkType = "INTERNAL",
+        ClbName = "tf-example",
+        ProjectId = 0,
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        Tags = 
+        {
+            { "createdBy", "terraform" },
+        },
+    });
+
+    var attachment = new Tencentcloud.Vpc.BandwidthPackageAttachment("attachment", new()
+    {
+        ResourceId = exampleInstance.Id,
+        BandwidthPackageId = example.Id,
+        NetworkType = "BGP",
+        ResourceType = "LoadBalance",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Vpc.BandwidthPackage;
+import com.pulumi.tencentcloud.Vpc.BandwidthPackageArgs;
+import com.pulumi.tencentcloud.Vpc.BandwidthPackageAttachment;
+import com.pulumi.tencentcloud.Vpc.BandwidthPackageAttachmentArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("vpc")
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("vpc-example")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .vpcId(vpc.id())
+            .name("subnet-example")
+            .cidrBlock("10.0.0.0/16")
+            .availabilityZone(zones.zones()[0].name())
+            .build());
+
+        var example = new BandwidthPackage("example", BandwidthPackageArgs.builder()
+            .networkType("BGP")
+            .chargeType("TOP5_POSTPAID_BY_MONTH")
+            .bandwidthPackageName("tf-example")
+            .tags(Map.of("createdBy", "terraform"))
+            .build());
+
+        var exampleInstance = new com.pulumi.tencentcloud.Clb.Instance("exampleInstance", com.pulumi.tencentcloud.Clb.InstanceArgs.builder()
+            .networkType("INTERNAL")
+            .clbName("tf-example")
+            .projectId(0)
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .tags(Map.of("createdBy", "terraform"))
+            .build());
+
+        var attachment = new BandwidthPackageAttachment("attachment", BandwidthPackageAttachmentArgs.builder()
+            .resourceId(exampleInstance.id())
+            .bandwidthPackageId(example.id())
+            .networkType("BGP")
+            .resourceType("LoadBalance")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: vpc-example
+      cidrBlock: 10.0.0.0/16
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      vpcId: ${vpc.id}
+      name: subnet-example
+      cidrBlock: 10.0.0.0/16
+      availabilityZone: ${zones.zones[0].name}
+  example:
+    type: tencentcloud:Vpc:BandwidthPackage
+    properties:
+      networkType: BGP
+      chargeType: TOP5_POSTPAID_BY_MONTH
+      bandwidthPackageName: tf-example
+      tags:
+        createdBy: terraform
+  exampleInstance:
+    type: tencentcloud:Clb:Instance
+    name: example
+    properties:
+      networkType: INTERNAL
+      clbName: tf-example
+      projectId: 0
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      tags:
+        createdBy: terraform
+  attachment:
+    type: tencentcloud:Vpc:BandwidthPackageAttachment
+    properties:
+      resourceId: ${exampleInstance.id}
+      bandwidthPackageId: ${example.id}
+      networkType: BGP
+      resourceType: LoadBalance
+variables:
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: vpc
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "vpc"
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "vpc-example"
+  cidr_block = "10.0.0.0/16"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  name              = "subnet-example"
+  cidr_block        = "10.0.0.0/16"
+  availability_zone = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+}
+resource "tencentcloud_vpc_bandwidthpackage" "example" {
+  network_type           = "BGP"
+  charge_type            = "TOP5_POSTPAID_BY_MONTH"
+  bandwidth_package_name = "tf-example"
+  tags = {
+    "createdBy" = "terraform"
+  }
+}
+resource "tencentcloud_clb_instance" "example" {
+  network_type = "INTERNAL"
+  clb_name     = "tf-example"
+  project_id   = 0
+  vpc_id       = tencentcloud_vpc_instance.vpc.id
+  subnet_id    = tencentcloud_subnet_instance.subnet.id
+  tags = {
+    "createdBy" = "terraform"
+  }
+}
+resource "tencentcloud_vpc_bandwidthpackageattachment" "attachment" {
+  resource_id          = tencentcloud_clb_instance.example.id
+  bandwidth_package_id = tencentcloud_vpc_bandwidthpackage.example.id
+  network_type         = "BGP"
+  resource_type        = "LoadBalance"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create: [AddBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36923)
+* Read: [DescribeBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/38516)
+* Delete: [RemoveBandwidthPackageResources](https://www.tencentcloud.com/document/api/215/36917)
 
 
 

@@ -18,6 +18,8 @@ Provides a resource to create a CLS ckafka consumer
 
 ## Example Usage
 
+### Create a Ckafka delivery task
+
 <div>
 <pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
 </div>
@@ -312,6 +314,331 @@ resource "tencentcloud_cls_ckafkaconsumer" "example" {
 </div>
 
 
+### Create a cross-account Ckafka delivery task
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.cls.CkafkaConsumer("example", {
+    compression: 2,
+    dslFilter: "log_keep(op_str_eq(v(\"type\"), \"kibana_stats\"))",
+    externalId: "hello123",
+    needContent: true,
+    roleArn: "qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka",
+    topicId: "0c68cdff-cb95-4deb-876a-46d805a7a1fc",
+    advancedConfig: {
+        partitionFields: ["test"],
+        partitionHashStatus: true,
+    },
+    ckafka: {
+        instanceId: "ckafka-5k7vmdzo",
+        topicName: "tf-test",
+    },
+    content: {
+        autoConvertNumber: true,
+        enableTag: true,
+        jsonType: 0,
+        metaFields: [
+            "__FILENAME__",
+            "__HOSTNAME__",
+            "__SOURCE__",
+            "__TIMESTAMP__",
+        ],
+        tagJsonNotTiled: true,
+        timestampAccuracy: 2,
+    },
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.cls.CkafkaConsumer("example",
+    compression=2,
+    dsl_filter="log_keep(op_str_eq(v(\"type\"), \"kibana_stats\"))",
+    external_id="hello123",
+    need_content=True,
+    role_arn="qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka",
+    topic_id="0c68cdff-cb95-4deb-876a-46d805a7a1fc",
+    advanced_config={
+        "partition_fields": ["test"],
+        "partition_hash_status": True,
+    },
+    ckafka={
+        "instance_id": "ckafka-5k7vmdzo",
+        "topic_name": "tf-test",
+    },
+    content={
+        "auto_convert_number": True,
+        "enable_tag": True,
+        "json_type": 0,
+        "meta_fields": [
+            "__FILENAME__",
+            "__HOSTNAME__",
+            "__SOURCE__",
+            "__TIMESTAMP__",
+        ],
+        "tag_json_not_tiled": True,
+        "timestamp_accuracy": 2,
+    })
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cls"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := cls.NewCkafkaConsumer(ctx, "example", &cls.CkafkaConsumerArgs{
+			Compression: pulumi.Int(2),
+			DslFilter:   pulumi.String("log_keep(op_str_eq(v(\"type\"), \"kibana_stats\"))"),
+			ExternalId:  pulumi.String("hello123"),
+			NeedContent: pulumi.Bool(true),
+			RoleArn:     pulumi.String("qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka"),
+			TopicId:     pulumi.String("0c68cdff-cb95-4deb-876a-46d805a7a1fc"),
+			AdvancedConfig: &cls.CkafkaConsumerAdvancedConfigArgs{
+				PartitionFields: pulumi.StringArray{
+					pulumi.String("test"),
+				},
+				PartitionHashStatus: pulumi.Bool(true),
+			},
+			Ckafka: &cls.CkafkaConsumerCkafkaArgs{
+				InstanceId: pulumi.String("ckafka-5k7vmdzo"),
+				TopicName:  pulumi.String("tf-test"),
+			},
+			Content: &cls.CkafkaConsumerContentArgs{
+				AutoConvertNumber: pulumi.Bool(true),
+				EnableTag:         pulumi.Bool(true),
+				JsonType:          pulumi.Int(0),
+				MetaFields: pulumi.StringArray{
+					pulumi.String("__FILENAME__"),
+					pulumi.String("__HOSTNAME__"),
+					pulumi.String("__SOURCE__"),
+					pulumi.String("__TIMESTAMP__"),
+				},
+				TagJsonNotTiled:   pulumi.Bool(true),
+				TimestampAccuracy: pulumi.Int(2),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Cls.CkafkaConsumer("example", new()
+    {
+        Compression = 2,
+        DslFilter = "log_keep(op_str_eq(v(\"type\"), \"kibana_stats\"))",
+        ExternalId = "hello123",
+        NeedContent = true,
+        RoleArn = "qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka",
+        TopicId = "0c68cdff-cb95-4deb-876a-46d805a7a1fc",
+        AdvancedConfig = new Tencentcloud.Cls.Inputs.CkafkaConsumerAdvancedConfigArgs
+        {
+            PartitionFields = new[]
+            {
+                "test",
+            },
+            PartitionHashStatus = true,
+        },
+        Ckafka = new Tencentcloud.Cls.Inputs.CkafkaConsumerCkafkaArgs
+        {
+            InstanceId = "ckafka-5k7vmdzo",
+            TopicName = "tf-test",
+        },
+        Content = new Tencentcloud.Cls.Inputs.CkafkaConsumerContentArgs
+        {
+            AutoConvertNumber = true,
+            EnableTag = true,
+            JsonType = 0,
+            MetaFields = new[]
+            {
+                "__FILENAME__",
+                "__HOSTNAME__",
+                "__SOURCE__",
+                "__TIMESTAMP__",
+            },
+            TagJsonNotTiled = true,
+            TimestampAccuracy = 2,
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Cls.CkafkaConsumer;
+import com.pulumi.tencentcloud.Cls.CkafkaConsumerArgs;
+import com.pulumi.tencentcloud.Cls.inputs.CkafkaConsumerAdvancedConfigArgs;
+import com.pulumi.tencentcloud.Cls.inputs.CkafkaConsumerCkafkaArgs;
+import com.pulumi.tencentcloud.Cls.inputs.CkafkaConsumerContentArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new CkafkaConsumer("example", CkafkaConsumerArgs.builder()
+            .compression(2)
+            .dslFilter("log_keep(op_str_eq(v(\"type\"), \"kibana_stats\"))")
+            .externalId("hello123")
+            .needContent(true)
+            .roleArn("qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka")
+            .topicId("0c68cdff-cb95-4deb-876a-46d805a7a1fc")
+            .advancedConfig(CkafkaConsumerAdvancedConfigArgs.builder()
+                .partitionFields("test")
+                .partitionHashStatus(true)
+                .build())
+            .ckafka(CkafkaConsumerCkafkaArgs.builder()
+                .instanceId("ckafka-5k7vmdzo")
+                .topicName("tf-test")
+                .build())
+            .content(CkafkaConsumerContentArgs.builder()
+                .autoConvertNumber(true)
+                .enableTag(true)
+                .jsonType(0)
+                .metaFields(                
+                    "__FILENAME__",
+                    "__HOSTNAME__",
+                    "__SOURCE__",
+                    "__TIMESTAMP__")
+                .tagJsonNotTiled(true)
+                .timestampAccuracy(2)
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Cls:CkafkaConsumer
+    properties:
+      compression: 2
+      dslFilter: log_keep(op_str_eq(v("type"), "kibana_stats"))
+      externalId: hello123
+      needContent: true
+      roleArn: qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka
+      topicId: 0c68cdff-cb95-4deb-876a-46d805a7a1fc
+      advancedConfig:
+        partitionFields:
+          - test
+        partitionHashStatus: true
+      ckafka:
+        instanceId: ckafka-5k7vmdzo
+        topicName: tf-test
+      content:
+        autoConvertNumber: true
+        enableTag: true
+        jsonType: 0
+        metaFields:
+          - __FILENAME__
+          - __HOSTNAME__
+          - __SOURCE__
+          - __TIMESTAMP__
+        tagJsonNotTiled: true
+        timestampAccuracy: 2
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_cls_ckafkaconsumer" "example" {
+  compression  = 2
+  dsl_filter   = "log_keep(op_str_eq(v(\"type\"), \"kibana_stats\"))"
+  external_id  = "hello123"
+  need_content = true
+  role_arn     = "qcs::cam::uin/100022770164:roleName/uinA_writeCLS_to_CKafka"
+  topic_id     = "0c68cdff-cb95-4deb-876a-46d805a7a1fc"
+  advanced_config = {
+    partition_fields      = ["test"]
+    partition_hash_status = true
+  }
+  ckafka = {
+    instance_id = "ckafka-5k7vmdzo"
+    topic_name  = "tf-test"
+  }
+  content = {
+    auto_convert_number = true
+    enable_tag          = true
+    json_type           = 0
+    meta_fields         = ["__FILENAME__", "__HOSTNAME__", "__SOURCE__", "__TIMESTAMP__"]
+    tag_json_not_tiled  = true
+    timestamp_accuracy  = 2
+  }
+}
+```
+</pulumi-choosable>
+</div>
+
+
 ## API Reference
 
 This resource interacts with the following TencentCloud APIs:
@@ -349,10 +676,14 @@ Resources are created with functions called constructors. To learn more about de
 <span class="k">def </span><span class="nx">CkafkaConsumer</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
                    <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
                    <span class="nx">topic_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                   <span class="nx">advanced_config</span><span class="p">:</span> <span class="nx">Optional[CkafkaConsumerAdvancedConfigArgs]</span> = None<span class="p">,</span>
                    <span class="nx">ckafka</span><span class="p">:</span> <span class="nx">Optional[CkafkaConsumerCkafkaArgs]</span> = None<span class="p">,</span>
                    <span class="nx">compression</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
                    <span class="nx">content</span><span class="p">:</span> <span class="nx">Optional[CkafkaConsumerContentArgs]</span> = None<span class="p">,</span>
-                   <span class="nx">need_content</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">)</span></code></pre></div>
+                   <span class="nx">dsl_filter</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                   <span class="nx">external_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                   <span class="nx">need_content</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
+                   <span class="nx">role_arn</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">)</span></code></pre></div>
 </div></pulumi-choosable>
 </div>
 
@@ -563,6 +894,14 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
     </dt>
     <dd>topic id.</dd><dt class="property-optional"
             title="Optional">
+        <span id="advancedconfig_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#advancedconfig_csharp" style="color: inherit; text-decoration: inherit;">Advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cls.<wbr>Inputs.<wbr>Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
+            title="Optional">
         <span id="ckafka_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ckafka_csharp" style="color: inherit; text-decoration: inherit;">Ckafka</a>
 </span>
@@ -587,13 +926,37 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="dslfilter_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dslfilter_csharp" style="color: inherit; text-decoration: inherit;">Dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="externalid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#externalid_csharp" style="color: inherit; text-decoration: inherit;">External<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="needcontent_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#needcontent_csharp" style="color: inherit; text-decoration: inherit;">Need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">bool</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd></dl>
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rolearn_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rolearn_csharp" style="color: inherit; text-decoration: inherit;">Role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -608,6 +971,14 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
         <span class="property-type">string</span>
     </dt>
     <dd>topic id.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="advancedconfig_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#advancedconfig_go" style="color: inherit; text-decoration: inherit;">Advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config<wbr>Args</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="ckafka_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ckafka_go" style="color: inherit; text-decoration: inherit;">Ckafka</a>
@@ -633,13 +1004,37 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="dslfilter_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dslfilter_go" style="color: inherit; text-decoration: inherit;">Dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="externalid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#externalid_go" style="color: inherit; text-decoration: inherit;">External<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="needcontent_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#needcontent_go" style="color: inherit; text-decoration: inherit;">Need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">bool</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd></dl>
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rolearn_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rolearn_go" style="color: inherit; text-decoration: inherit;">Role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -654,6 +1049,14 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
         <span class="property-type">string</span>
     </dt>
     <dd>topic id.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="advanced_config_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#advanced_config_hcl" style="color: inherit; text-decoration: inherit;">advanced_<wbr>config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">object</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="ckafka_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ckafka_hcl" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -679,13 +1082,37 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="dsl_filter_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dsl_filter_hcl" style="color: inherit; text-decoration: inherit;">dsl_<wbr>filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="external_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#external_id_hcl" style="color: inherit; text-decoration: inherit;">external_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="need_content_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#need_content_hcl" style="color: inherit; text-decoration: inherit;">need_<wbr>content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">bool</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd></dl>
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="role_arn_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#role_arn_hcl" style="color: inherit; text-decoration: inherit;">role_<wbr>arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -700,6 +1127,14 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
         <span class="property-type">String</span>
     </dt>
     <dd>topic id.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="advancedconfig_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#advancedconfig_java" style="color: inherit; text-decoration: inherit;">advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="ckafka_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ckafka_java" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -725,13 +1160,37 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="dslfilter_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dslfilter_java" style="color: inherit; text-decoration: inherit;">dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="externalid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#externalid_java" style="color: inherit; text-decoration: inherit;">external<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="needcontent_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#needcontent_java" style="color: inherit; text-decoration: inherit;">need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">Boolean</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd></dl>
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rolearn_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rolearn_java" style="color: inherit; text-decoration: inherit;">role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -746,6 +1205,14 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
         <span class="property-type">string</span>
     </dt>
     <dd>topic id.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="advancedconfig_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#advancedconfig_nodejs" style="color: inherit; text-decoration: inherit;">advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="ckafka_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ckafka_nodejs" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -771,13 +1238,37 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="dslfilter_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dslfilter_nodejs" style="color: inherit; text-decoration: inherit;">dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="externalid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#externalid_nodejs" style="color: inherit; text-decoration: inherit;">external<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="needcontent_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#needcontent_nodejs" style="color: inherit; text-decoration: inherit;">need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">boolean</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd></dl>
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rolearn_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rolearn_nodejs" style="color: inherit; text-decoration: inherit;">role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -792,6 +1283,14 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
         <span class="property-type">str</span>
     </dt>
     <dd>topic id.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="advanced_config_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#advanced_config_python" style="color: inherit; text-decoration: inherit;">advanced_<wbr>config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config<wbr>Args</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="ckafka_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ckafka_python" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -817,13 +1316,37 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="dsl_filter_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dsl_filter_python" style="color: inherit; text-decoration: inherit;">dsl_<wbr>filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="external_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#external_id_python" style="color: inherit; text-decoration: inherit;">external_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="need_content_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#need_content_python" style="color: inherit; text-decoration: inherit;">need_<wbr>content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">bool</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd></dl>
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="role_arn_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#role_arn_python" style="color: inherit; text-decoration: inherit;">role_<wbr>arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -838,6 +1361,14 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
         <span class="property-type">String</span>
     </dt>
     <dd>topic id.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="advancedconfig_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#advancedconfig_yaml" style="color: inherit; text-decoration: inherit;">advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Property Map</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="ckafka_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ckafka_yaml" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -863,13 +1394,37 @@ The CkafkaConsumer resource accepts the following [input](/docs/intro/concepts/i
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="dslfilter_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#dslfilter_yaml" style="color: inherit; text-decoration: inherit;">dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="externalid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#externalid_yaml" style="color: inherit; text-decoration: inherit;">external<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="needcontent_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#needcontent_yaml" style="color: inherit; text-decoration: inherit;">need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">Boolean</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd></dl>
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="rolearn_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#rolearn_yaml" style="color: inherit; text-decoration: inherit;">role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -999,10 +1554,14 @@ Get an existing CkafkaConsumer resource's state with the given name, ID, and opt
 <span class="k">def </span><span class="nf">get</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">id</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
+        <span class="nx">advanced_config</span><span class="p">:</span> <span class="nx">Optional[CkafkaConsumerAdvancedConfigArgs]</span> = None<span class="p">,</span>
         <span class="nx">ckafka</span><span class="p">:</span> <span class="nx">Optional[CkafkaConsumerCkafkaArgs]</span> = None<span class="p">,</span>
         <span class="nx">compression</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">content</span><span class="p">:</span> <span class="nx">Optional[CkafkaConsumerContentArgs]</span> = None<span class="p">,</span>
+        <span class="nx">dsl_filter</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">external_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">need_content</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
+        <span class="nx">role_arn</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">topic_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">) -&gt;</span> CkafkaConsumer</code></pre></div>
 </div></pulumi-choosable>
 </div>
@@ -1218,6 +1777,14 @@ The following state arguments are supported:
 <pulumi-choosable type="language" values="csharp">
 <dl class="resources-properties"><dt class="property-optional"
             title="Optional">
+        <span id="state_advancedconfig_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_advancedconfig_csharp" style="color: inherit; text-decoration: inherit;">Advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cls.<wbr>Inputs.<wbr>Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_ckafka_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ckafka_csharp" style="color: inherit; text-decoration: inherit;">Ckafka</a>
 </span>
@@ -1242,13 +1809,37 @@ The following state arguments are supported:
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dslfilter_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dslfilter_csharp" style="color: inherit; text-decoration: inherit;">Dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_externalid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_externalid_csharp" style="color: inherit; text-decoration: inherit;">External<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_needcontent_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_needcontent_csharp" style="color: inherit; text-decoration: inherit;">Need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">bool</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional property-replacement"
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_rolearn_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_rolearn_csharp" style="color: inherit; text-decoration: inherit;">Role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topicid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_csharp" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
@@ -1263,6 +1854,14 @@ The following state arguments are supported:
 <div>
 <pulumi-choosable type="language" values="go">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_advancedconfig_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_advancedconfig_go" style="color: inherit; text-decoration: inherit;">Advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config<wbr>Args</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_ckafka_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ckafka_go" style="color: inherit; text-decoration: inherit;">Ckafka</a>
@@ -1288,13 +1887,37 @@ The following state arguments are supported:
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dslfilter_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dslfilter_go" style="color: inherit; text-decoration: inherit;">Dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_externalid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_externalid_go" style="color: inherit; text-decoration: inherit;">External<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_needcontent_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_needcontent_go" style="color: inherit; text-decoration: inherit;">Need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">bool</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional property-replacement"
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_rolearn_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_rolearn_go" style="color: inherit; text-decoration: inherit;">Role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topicid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_go" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
@@ -1309,6 +1932,14 @@ The following state arguments are supported:
 <div>
 <pulumi-choosable type="language" values="hcl">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_advanced_config_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_advanced_config_hcl" style="color: inherit; text-decoration: inherit;">advanced_<wbr>config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">object</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_ckafka_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ckafka_hcl" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -1334,13 +1965,37 @@ The following state arguments are supported:
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dsl_filter_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dsl_filter_hcl" style="color: inherit; text-decoration: inherit;">dsl_<wbr>filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_external_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_external_id_hcl" style="color: inherit; text-decoration: inherit;">external_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_need_content_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_need_content_hcl" style="color: inherit; text-decoration: inherit;">need_<wbr>content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">bool</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional property-replacement"
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_role_arn_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_role_arn_hcl" style="color: inherit; text-decoration: inherit;">role_<wbr>arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topic_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topic_id_hcl" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
@@ -1355,6 +2010,14 @@ The following state arguments are supported:
 <div>
 <pulumi-choosable type="language" values="java">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_advancedconfig_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_advancedconfig_java" style="color: inherit; text-decoration: inherit;">advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_ckafka_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ckafka_java" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -1380,13 +2043,37 @@ The following state arguments are supported:
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dslfilter_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dslfilter_java" style="color: inherit; text-decoration: inherit;">dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_externalid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_externalid_java" style="color: inherit; text-decoration: inherit;">external<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_needcontent_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_needcontent_java" style="color: inherit; text-decoration: inherit;">need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">Boolean</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional property-replacement"
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_rolearn_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_rolearn_java" style="color: inherit; text-decoration: inherit;">role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topicid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_java" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
@@ -1401,6 +2088,14 @@ The following state arguments are supported:
 <div>
 <pulumi-choosable type="language" values="javascript,typescript">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_advancedconfig_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_advancedconfig_nodejs" style="color: inherit; text-decoration: inherit;">advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_ckafka_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ckafka_nodejs" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -1426,13 +2121,37 @@ The following state arguments are supported:
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dslfilter_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dslfilter_nodejs" style="color: inherit; text-decoration: inherit;">dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_externalid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_externalid_nodejs" style="color: inherit; text-decoration: inherit;">external<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_needcontent_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_needcontent_nodejs" style="color: inherit; text-decoration: inherit;">need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">boolean</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional property-replacement"
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_rolearn_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_rolearn_nodejs" style="color: inherit; text-decoration: inherit;">role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topicid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_nodejs" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
@@ -1447,6 +2166,14 @@ The following state arguments are supported:
 <div>
 <pulumi-choosable type="language" values="python">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_advanced_config_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_advanced_config_python" style="color: inherit; text-decoration: inherit;">advanced_<wbr>config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config<wbr>Args</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_ckafka_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ckafka_python" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -1472,13 +2199,37 @@ The following state arguments are supported:
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dsl_filter_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dsl_filter_python" style="color: inherit; text-decoration: inherit;">dsl_<wbr>filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_external_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_external_id_python" style="color: inherit; text-decoration: inherit;">external_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_need_content_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_need_content_python" style="color: inherit; text-decoration: inherit;">need_<wbr>content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">bool</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional property-replacement"
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_role_arn_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_role_arn_python" style="color: inherit; text-decoration: inherit;">role_<wbr>arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topic_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topic_id_python" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
@@ -1493,6 +2244,14 @@ The following state arguments are supported:
 <div>
 <pulumi-choosable type="language" values="yaml">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_advancedconfig_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_advancedconfig_yaml" style="color: inherit; text-decoration: inherit;">advanced<wbr>Config</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type"><a href="#ckafkaconsumeradvancedconfig">Property Map</a></span>
+    </dt>
+    <dd>advanced configuration.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_ckafka_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ckafka_yaml" style="color: inherit; text-decoration: inherit;">ckafka</a>
@@ -1518,13 +2277,37 @@ The following state arguments are supported:
     </dt>
     <dd>metadata information.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_dslfilter_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_dslfilter_yaml" style="color: inherit; text-decoration: inherit;">dsl<wbr>Filter</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>log pre-filtering - pre-filter the raw data written to ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_externalid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_externalid_yaml" style="color: inherit; text-decoration: inherit;">external<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>external id for cross-account delivery.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_needcontent_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_needcontent_yaml" style="color: inherit; text-decoration: inherit;">need<wbr>Content</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">Boolean</span>
     </dt>
-    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional property-replacement"
+    <dd>whether to deliver the metadata information of the log.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_rolearn_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_rolearn_yaml" style="color: inherit; text-decoration: inherit;">role<wbr>Arn</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>role access description name for cross-account delivery.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_topicid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_topicid_yaml" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
@@ -1547,6 +2330,164 @@ The following state arguments are supported:
 
 
 
+<h4 id="ckafkaconsumeradvancedconfig">
+Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config<pulumi-choosable type="language" values="python,go" class="inline">, Ckafka<wbr>Consumer<wbr>Advanced<wbr>Config<wbr>Args</pulumi-choosable>
+</h4>
+
+<div>
+<pulumi-choosable type="language" values="csharp">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="partitionfields_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionfields_csharp" style="color: inherit; text-decoration: inherit;">Partition<wbr>Fields</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>list of fields used to calculate hash. Supports up to 5 fields.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitionhashstatus_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionhashstatus_csharp" style="color: inherit; text-decoration: inherit;">Partition<wbr>Hash<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: <code>false</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="go">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="partitionfields_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionfields_go" style="color: inherit; text-decoration: inherit;">Partition<wbr>Fields</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>list of fields used to calculate hash. Supports up to 5 fields.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitionhashstatus_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionhashstatus_go" style="color: inherit; text-decoration: inherit;">Partition<wbr>Hash<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: <code>false</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="hcl">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="partition_fields_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partition_fields_hcl" style="color: inherit; text-decoration: inherit;">partition_<wbr>fields</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>list of fields used to calculate hash. Supports up to 5 fields.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partition_hash_status_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partition_hash_status_hcl" style="color: inherit; text-decoration: inherit;">partition_<wbr>hash_<wbr>status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: <code>false</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="java">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="partitionfields_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionfields_java" style="color: inherit; text-decoration: inherit;">partition<wbr>Fields</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>list of fields used to calculate hash. Supports up to 5 fields.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitionhashstatus_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionhashstatus_java" style="color: inherit; text-decoration: inherit;">partition<wbr>Hash<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: <code>false</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="partitionfields_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionfields_nodejs" style="color: inherit; text-decoration: inherit;">partition<wbr>Fields</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>list of fields used to calculate hash. Supports up to 5 fields.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitionhashstatus_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionhashstatus_nodejs" style="color: inherit; text-decoration: inherit;">partition<wbr>Hash<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: <code>false</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="python">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="partition_fields_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partition_fields_python" style="color: inherit; text-decoration: inherit;">partition_<wbr>fields</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>list of fields used to calculate hash. Supports up to 5 fields.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partition_hash_status_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partition_hash_status_python" style="color: inherit; text-decoration: inherit;">partition_<wbr>hash_<wbr>status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: <code>false</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
+<div>
+<pulumi-choosable type="language" values="yaml">
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="partitionfields_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionfields_yaml" style="color: inherit; text-decoration: inherit;">partition<wbr>Fields</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>list of fields used to calculate hash. Supports up to 5 fields.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="partitionhashstatus_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#partitionhashstatus_yaml" style="color: inherit; text-decoration: inherit;">partition<wbr>Hash<wbr>Status</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>whether to deliver messages with the same hash value of fields to the same ckafka partition. Default value: <code>false</code>.</dd></dl>
+</pulumi-choosable>
+</div>
+
 <h4 id="ckafkaconsumerckafka">
 Ckafka<wbr>Consumer<wbr>Ckafka<pulumi-choosable type="language" values="python,go" class="inline">, Ckafka<wbr>Consumer<wbr>Ckafka<wbr>Args</pulumi-choosable>
 </h4>
@@ -1563,45 +2504,45 @@ Ckafka<wbr>Consumer<wbr>Ckafka<pulumi-choosable type="language" values="python,g
     </dt>
     <dd>instance id.</dd><dt class="property-required"
             title="Required">
-        <span id="instancename_csharp">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Name</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">string</span>
-    </dt>
-    <dd>instance name.</dd><dt class="property-required"
-            title="Required">
-        <span id="topicid_csharp">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_csharp" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">string</span>
-    </dt>
-    <dd>topic id of ckafka.</dd><dt class="property-required"
-            title="Required">
         <span id="topicname_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicname_csharp" style="color: inherit; text-decoration: inherit;">Topic<wbr>Name</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>topic name of ckafka.</dd><dt class="property-required"
-            title="Required">
+    <dd>topic name of ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="instancename_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>instance name.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_csharp" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vip_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vip_csharp" style="color: inherit; text-decoration: inherit;">Vip</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>vip.</dd><dt class="property-required"
-            title="Required">
+    <dd>vip.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vport_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vport_csharp" style="color: inherit; text-decoration: inherit;">Vport</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>vport.</dd></dl>
+    <dd>vport.If the delivery task is created using a Role ARN, this field can be left empty.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1617,45 +2558,45 @@ Ckafka<wbr>Consumer<wbr>Ckafka<pulumi-choosable type="language" values="python,g
     </dt>
     <dd>instance id.</dd><dt class="property-required"
             title="Required">
-        <span id="instancename_go">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Name</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">string</span>
-    </dt>
-    <dd>instance name.</dd><dt class="property-required"
-            title="Required">
-        <span id="topicid_go">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_go" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">string</span>
-    </dt>
-    <dd>topic id of ckafka.</dd><dt class="property-required"
-            title="Required">
         <span id="topicname_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicname_go" style="color: inherit; text-decoration: inherit;">Topic<wbr>Name</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>topic name of ckafka.</dd><dt class="property-required"
-            title="Required">
+    <dd>topic name of ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="instancename_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>instance name.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_go" style="color: inherit; text-decoration: inherit;">Topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vip_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vip_go" style="color: inherit; text-decoration: inherit;">Vip</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>vip.</dd><dt class="property-required"
-            title="Required">
+    <dd>vip.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vport_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vport_go" style="color: inherit; text-decoration: inherit;">Vport</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>vport.</dd></dl>
+    <dd>vport.If the delivery task is created using a Role ARN, this field can be left empty.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1671,45 +2612,45 @@ Ckafka<wbr>Consumer<wbr>Ckafka<pulumi-choosable type="language" values="python,g
     </dt>
     <dd>instance id.</dd><dt class="property-required"
             title="Required">
-        <span id="instance_name_hcl">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_name_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>name</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">string</span>
-    </dt>
-    <dd>instance name.</dd><dt class="property-required"
-            title="Required">
-        <span id="topic_id_hcl">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_id_hcl" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">string</span>
-    </dt>
-    <dd>topic id of ckafka.</dd><dt class="property-required"
-            title="Required">
         <span id="topic_name_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_name_hcl" style="color: inherit; text-decoration: inherit;">topic_<wbr>name</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>topic name of ckafka.</dd><dt class="property-required"
-            title="Required">
+    <dd>topic name of ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="instance_name_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_name_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>instance name.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topic_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_id_hcl" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vip_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vip_hcl" style="color: inherit; text-decoration: inherit;">vip</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>vip.</dd><dt class="property-required"
-            title="Required">
+    <dd>vip.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vport_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vport_hcl" style="color: inherit; text-decoration: inherit;">vport</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>vport.</dd></dl>
+    <dd>vport.If the delivery task is created using a Role ARN, this field can be left empty.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1725,45 +2666,45 @@ Ckafka<wbr>Consumer<wbr>Ckafka<pulumi-choosable type="language" values="python,g
     </dt>
     <dd>instance id.</dd><dt class="property-required"
             title="Required">
-        <span id="instancename_java">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Name</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">String</span>
-    </dt>
-    <dd>instance name.</dd><dt class="property-required"
-            title="Required">
-        <span id="topicid_java">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_java" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">String</span>
-    </dt>
-    <dd>topic id of ckafka.</dd><dt class="property-required"
-            title="Required">
         <span id="topicname_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicname_java" style="color: inherit; text-decoration: inherit;">topic<wbr>Name</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>topic name of ckafka.</dd><dt class="property-required"
-            title="Required">
+    <dd>topic name of ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="instancename_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>instance name.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_java" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vip_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vip_java" style="color: inherit; text-decoration: inherit;">vip</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>vip.</dd><dt class="property-required"
-            title="Required">
+    <dd>vip.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vport_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vport_java" style="color: inherit; text-decoration: inherit;">vport</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>vport.</dd></dl>
+    <dd>vport.If the delivery task is created using a Role ARN, this field can be left empty.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1779,45 +2720,45 @@ Ckafka<wbr>Consumer<wbr>Ckafka<pulumi-choosable type="language" values="python,g
     </dt>
     <dd>instance id.</dd><dt class="property-required"
             title="Required">
-        <span id="instancename_nodejs">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Name</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">string</span>
-    </dt>
-    <dd>instance name.</dd><dt class="property-required"
-            title="Required">
-        <span id="topicid_nodejs">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_nodejs" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">string</span>
-    </dt>
-    <dd>topic id of ckafka.</dd><dt class="property-required"
-            title="Required">
         <span id="topicname_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicname_nodejs" style="color: inherit; text-decoration: inherit;">topic<wbr>Name</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>topic name of ckafka.</dd><dt class="property-required"
-            title="Required">
+    <dd>topic name of ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="instancename_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>instance name.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_nodejs" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vip_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vip_nodejs" style="color: inherit; text-decoration: inherit;">vip</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>vip.</dd><dt class="property-required"
-            title="Required">
+    <dd>vip.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vport_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vport_nodejs" style="color: inherit; text-decoration: inherit;">vport</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>vport.</dd></dl>
+    <dd>vport.If the delivery task is created using a Role ARN, this field can be left empty.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1833,45 +2774,45 @@ Ckafka<wbr>Consumer<wbr>Ckafka<pulumi-choosable type="language" values="python,g
     </dt>
     <dd>instance id.</dd><dt class="property-required"
             title="Required">
-        <span id="instance_name_python">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_name_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>name</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">str</span>
-    </dt>
-    <dd>instance name.</dd><dt class="property-required"
-            title="Required">
-        <span id="topic_id_python">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_id_python" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">str</span>
-    </dt>
-    <dd>topic id of ckafka.</dd><dt class="property-required"
-            title="Required">
         <span id="topic_name_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_name_python" style="color: inherit; text-decoration: inherit;">topic_<wbr>name</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>topic name of ckafka.</dd><dt class="property-required"
-            title="Required">
+    <dd>topic name of ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="instance_name_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_name_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>instance name.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topic_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topic_id_python" style="color: inherit; text-decoration: inherit;">topic_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vip_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vip_python" style="color: inherit; text-decoration: inherit;">vip</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>vip.</dd><dt class="property-required"
-            title="Required">
+    <dd>vip.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vport_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vport_python" style="color: inherit; text-decoration: inherit;">vport</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>vport.</dd></dl>
+    <dd>vport.If the delivery task is created using a Role ARN, this field can be left empty.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1887,45 +2828,45 @@ Ckafka<wbr>Consumer<wbr>Ckafka<pulumi-choosable type="language" values="python,g
     </dt>
     <dd>instance id.</dd><dt class="property-required"
             title="Required">
-        <span id="instancename_yaml">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Name</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">String</span>
-    </dt>
-    <dd>instance name.</dd><dt class="property-required"
-            title="Required">
-        <span id="topicid_yaml">
-<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_yaml" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
-</span>
-        <span class="property-indicator"></span>
-        <span class="property-type">String</span>
-    </dt>
-    <dd>topic id of ckafka.</dd><dt class="property-required"
-            title="Required">
         <span id="topicname_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicname_yaml" style="color: inherit; text-decoration: inherit;">topic<wbr>Name</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>topic name of ckafka.</dd><dt class="property-required"
-            title="Required">
+    <dd>topic name of ckafka.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="instancename_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instancename_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Name</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>instance name.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="topicid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#topicid_yaml" style="color: inherit; text-decoration: inherit;">topic<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>topic id of ckafka. If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vip_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vip_yaml" style="color: inherit; text-decoration: inherit;">vip</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>vip.</dd><dt class="property-required"
-            title="Required">
+    <dd>vip.If the delivery task is created using a Role ARN, this field can be left empty.</dd><dt class="property-optional"
+            title="Optional">
         <span id="vport_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#vport_yaml" style="color: inherit; text-decoration: inherit;">vport</a>
 </span>
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>vport.</dd></dl>
+    <dd>vport.If the delivery task is created using a Role ARN, this field can be left empty.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1952,6 +2893,14 @@ Ckafka<wbr>Consumer<wbr>Content<pulumi-choosable type="language" values="python,
         <span class="property-type">List&lt;string&gt;</span>
     </dt>
     <dd>metadata info list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autoconvertnumber_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoconvertnumber_csharp" style="color: inherit; text-decoration: inherit;">Auto<wbr>Convert<wbr>Number</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>whether to automatically convert numeric strings (such as <code>123</code>) in the first-level values of the JSON structure to numeric types (int / float). Default value: <code>false</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="jsontype_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jsontype_csharp" style="color: inherit; text-decoration: inherit;">Json<wbr>Type</a>
@@ -1999,6 +2948,14 @@ Ckafka<wbr>Consumer<wbr>Content<pulumi-choosable type="language" values="python,
     </dt>
     <dd>metadata info list.</dd><dt class="property-optional"
             title="Optional">
+        <span id="autoconvertnumber_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoconvertnumber_go" style="color: inherit; text-decoration: inherit;">Auto<wbr>Convert<wbr>Number</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>whether to automatically convert numeric strings (such as <code>123</code>) in the first-level values of the JSON structure to numeric types (int / float). Default value: <code>false</code>.</dd><dt class="property-optional"
+            title="Optional">
         <span id="jsontype_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jsontype_go" style="color: inherit; text-decoration: inherit;">Json<wbr>Type</a>
 </span>
@@ -2044,6 +3001,14 @@ Ckafka<wbr>Consumer<wbr>Content<pulumi-choosable type="language" values="python,
         <span class="property-type">list(string)</span>
     </dt>
     <dd>metadata info list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="auto_convert_number_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_convert_number_hcl" style="color: inherit; text-decoration: inherit;">auto_<wbr>convert_<wbr>number</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>whether to automatically convert numeric strings (such as <code>123</code>) in the first-level values of the JSON structure to numeric types (int / float). Default value: <code>false</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="json_type_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#json_type_hcl" style="color: inherit; text-decoration: inherit;">json_<wbr>type</a>
@@ -2091,6 +3056,14 @@ Ckafka<wbr>Consumer<wbr>Content<pulumi-choosable type="language" values="python,
     </dt>
     <dd>metadata info list.</dd><dt class="property-optional"
             title="Optional">
+        <span id="autoconvertnumber_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoconvertnumber_java" style="color: inherit; text-decoration: inherit;">auto<wbr>Convert<wbr>Number</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>whether to automatically convert numeric strings (such as <code>123</code>) in the first-level values of the JSON structure to numeric types (int / float). Default value: <code>false</code>.</dd><dt class="property-optional"
+            title="Optional">
         <span id="jsontype_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jsontype_java" style="color: inherit; text-decoration: inherit;">json<wbr>Type</a>
 </span>
@@ -2136,6 +3109,14 @@ Ckafka<wbr>Consumer<wbr>Content<pulumi-choosable type="language" values="python,
         <span class="property-type">string[]</span>
     </dt>
     <dd>metadata info list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autoconvertnumber_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoconvertnumber_nodejs" style="color: inherit; text-decoration: inherit;">auto<wbr>Convert<wbr>Number</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">boolean</span>
+    </dt>
+    <dd>whether to automatically convert numeric strings (such as <code>123</code>) in the first-level values of the JSON structure to numeric types (int / float). Default value: <code>false</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="jsontype_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jsontype_nodejs" style="color: inherit; text-decoration: inherit;">json<wbr>Type</a>
@@ -2183,6 +3164,14 @@ Ckafka<wbr>Consumer<wbr>Content<pulumi-choosable type="language" values="python,
     </dt>
     <dd>metadata info list.</dd><dt class="property-optional"
             title="Optional">
+        <span id="auto_convert_number_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_convert_number_python" style="color: inherit; text-decoration: inherit;">auto_<wbr>convert_<wbr>number</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">bool</span>
+    </dt>
+    <dd>whether to automatically convert numeric strings (such as <code>123</code>) in the first-level values of the JSON structure to numeric types (int / float). Default value: <code>false</code>.</dd><dt class="property-optional"
+            title="Optional">
         <span id="json_type_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#json_type_python" style="color: inherit; text-decoration: inherit;">json_<wbr>type</a>
 </span>
@@ -2228,6 +3217,14 @@ Ckafka<wbr>Consumer<wbr>Content<pulumi-choosable type="language" values="python,
         <span class="property-type">List&lt;String&gt;</span>
     </dt>
     <dd>metadata info list.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autoconvertnumber_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autoconvertnumber_yaml" style="color: inherit; text-decoration: inherit;">auto<wbr>Convert<wbr>Number</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Boolean</span>
+    </dt>
+    <dd>whether to automatically convert numeric strings (such as <code>123</code>) in the first-level values of the JSON structure to numeric types (int / float). Default value: <code>false</code>.</dd><dt class="property-optional"
             title="Optional">
         <span id="jsontype_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#jsontype_yaml" style="color: inherit; text-decoration: inherit;">json<wbr>Type</a>

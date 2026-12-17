@@ -16,6 +16,545 @@ outputs:
 
 Provides a resource to detailed information of attached backend server to an ENI.
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const images = tencentcloud.images.getInstance({
+    imageTypes: ["PUBLIC_IMAGE"],
+    osName: "centos",
+});
+const instanceTypes = tencentcloud.instance.getTypes({
+    filters: [{
+        name: "instance-family",
+        values: ["S3"],
+    }],
+    cpuCoreCount: 1,
+    memorySize: 1,
+});
+const zones = tencentcloud.availability.getZonesByProduct({
+    product: "cvm",
+});
+const vpc = new tencentcloud.vpc.Instance("vpc", {
+    name: "ci-test-eni-vpc",
+    cidrBlock: "10.0.0.0/16",
+});
+const subnet = new tencentcloud.subnet.Instance("subnet", {
+    availabilityZone: "ap-guangzhou-3",
+    name: "ci-test-eni-subnet",
+    vpcId: vpc.id,
+    cidrBlock: "10.0.0.0/16",
+    isMulticast: false,
+});
+const eni = new tencentcloud.eni.Instance("eni", {
+    name: "ci-test-eni",
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+    description: "eni desc",
+    ipv4Count: 1,
+});
+const example = new tencentcloud.instance.Instance("example", {
+    instanceName: "ci-test-eni-attach",
+    availabilityZone: zones.then(zones => zones.zones?.[0]?.name),
+    imageId: images.then(images => images.images?.[0]?.imageId),
+    instanceType: instanceTypes.then(instanceTypes => instanceTypes.instanceTypes?.[0]?.instanceType),
+    systemDiskType: "CLOUD_PREMIUM",
+    disableSecurityService: true,
+    disableMonitorService: true,
+    vpcId: vpc.id,
+    subnetId: subnet.id,
+});
+const exampleAttachment = new tencentcloud.eni.Attachment("example", {
+    eniId: eni.id,
+    instanceId: example.id,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+import tencentcloud_iac_pulumi as tencentcloud
+
+images = tencentcloud.images.get_instance(image_types=["PUBLIC_IMAGE"],
+    os_name="centos")
+instance_types = tencentcloud.instance.get_types(filters=[{
+        "name": "instance-family",
+        "values": ["S3"],
+    }],
+    cpu_core_count=1,
+    memory_size=1)
+zones = tencentcloud.availability.get_zones_by_product(product="cvm")
+vpc = tencentcloud.vpc.Instance("vpc",
+    name="ci-test-eni-vpc",
+    cidr_block="10.0.0.0/16")
+subnet = tencentcloud.subnet.Instance("subnet",
+    availability_zone="ap-guangzhou-3",
+    name="ci-test-eni-subnet",
+    vpc_id=vpc.id,
+    cidr_block="10.0.0.0/16",
+    is_multicast=False)
+eni = tencentcloud.eni.Instance("eni",
+    name="ci-test-eni",
+    vpc_id=vpc.id,
+    subnet_id=subnet.id,
+    description="eni desc",
+    ipv4_count=1)
+example = tencentcloud.instance.Instance("example",
+    instance_name="ci-test-eni-attach",
+    availability_zone=zones.zones[0].name,
+    image_id=images.images[0].image_id,
+    instance_type=instance_types.instance_types[0].instance_type,
+    system_disk_type="CLOUD_PREMIUM",
+    disable_security_service=True,
+    disable_monitor_service=True,
+    vpc_id=vpc.id,
+    subnet_id=subnet.id)
+example_attachment = tencentcloud.eni.Attachment("example",
+    eni_id=eni.id,
+    instance_id=example.id)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/availability"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/eni"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/images"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/instance"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		images2, err := images.GetInstance(ctx, &images.GetInstanceArgs{
+			ImageTypes: []string{
+				"PUBLIC_IMAGE",
+			},
+			OsName: pulumi.StringRef("centos"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		instanceTypes, err := instance.GetTypes(ctx, &instance.GetTypesArgs{
+			Filters: []instance.GetTypesFilter{
+				{
+					Name: "instance-family",
+					Values: []string{
+						"S3",
+					},
+				},
+			},
+			CpuCoreCount: pulumi.IntRef(1),
+			MemorySize:   pulumi.IntRef(1),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		zones, err := availability.GetZonesByProduct(ctx, &availability.GetZonesByProductArgs{
+			Product: "cvm",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		vpc2, err := vpc.NewInstance(ctx, "vpc", &vpc.InstanceArgs{
+			Name:      pulumi.String("ci-test-eni-vpc"),
+			CidrBlock: pulumi.String("10.0.0.0/16"),
+		})
+		if err != nil {
+			return err
+		}
+		subnet2, err := subnet.NewInstance(ctx, "subnet", &subnet.InstanceArgs{
+			AvailabilityZone: pulumi.String("ap-guangzhou-3"),
+			Name:             pulumi.String("ci-test-eni-subnet"),
+			VpcId:            vpc2.ID().ToIDOutput().ToStringOutput(),
+			CidrBlock:        pulumi.String("10.0.0.0/16"),
+			IsMulticast:      pulumi.Bool(false),
+		})
+		if err != nil {
+			return err
+		}
+		eni2, err := eni.NewInstance(ctx, "eni", &eni.InstanceArgs{
+			Name:        pulumi.String("ci-test-eni"),
+			VpcId:       vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:    subnet2.ID().ToIDOutput().ToStringOutput(),
+			Description: pulumi.String("eni desc"),
+			Ipv4Count:   pulumi.Int(1),
+		})
+		if err != nil {
+			return err
+		}
+		example, err := instance.NewInstance(ctx, "example", &instance.InstanceArgs{
+			InstanceName:           pulumi.String("ci-test-eni-attach"),
+			AvailabilityZone:       pulumi.String(zones.Zones[0].Name),
+			ImageId:                pulumi.String(images2.Images[0].ImageId),
+			InstanceType:           pulumi.String(instanceTypes.InstanceTypes[0].InstanceType),
+			SystemDiskType:         pulumi.String("CLOUD_PREMIUM"),
+			DisableSecurityService: pulumi.Bool(true),
+			DisableMonitorService:  pulumi.Bool(true),
+			VpcId:                  vpc2.ID().ToIDOutput().ToStringOutput(),
+			SubnetId:               subnet2.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		_, err = eni.NewAttachment(ctx, "example", &eni.AttachmentArgs{
+			EniId:      eni2.ID().ToIDOutput().ToStringOutput(),
+			InstanceId: example.ID().ToIDOutput().ToStringOutput(),
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var images = Tencentcloud.Images.GetInstance.Invoke(new()
+    {
+        ImageTypes = new[]
+        {
+            "PUBLIC_IMAGE",
+        },
+        OsName = "centos",
+    });
+
+    var instanceTypes = Tencentcloud.Instance.GetTypes.Invoke(new()
+    {
+        Filters = new[]
+        {
+            new Tencentcloud.Instance.Inputs.GetTypesFilterInputArgs
+            {
+                Name = "instance-family",
+                Values = new[]
+                {
+                    "S3",
+                },
+            },
+        },
+        CpuCoreCount = 1,
+        MemorySize = 1,
+    });
+
+    var zones = Tencentcloud.Availability.GetZonesByProduct.Invoke(new()
+    {
+        Product = "cvm",
+    });
+
+    var vpc = new Tencentcloud.Vpc.Instance("vpc", new()
+    {
+        Name = "ci-test-eni-vpc",
+        CidrBlock = "10.0.0.0/16",
+    });
+
+    var subnet = new Tencentcloud.Subnet.Instance("subnet", new()
+    {
+        AvailabilityZone = "ap-guangzhou-3",
+        Name = "ci-test-eni-subnet",
+        VpcId = vpc.Id,
+        CidrBlock = "10.0.0.0/16",
+        IsMulticast = false,
+    });
+
+    var eni = new Tencentcloud.Eni.Instance("eni", new()
+    {
+        Name = "ci-test-eni",
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+        Description = "eni desc",
+        Ipv4Count = 1,
+    });
+
+    var example = new Tencentcloud.Instance.Instance("example", new()
+    {
+        InstanceName = "ci-test-eni-attach",
+        AvailabilityZone = zones.Apply(getZonesByProductResult => getZonesByProductResult.Zones[0]?.Name),
+        ImageId = images.Apply(getInstanceResult => getInstanceResult.Images[0]?.ImageId),
+        InstanceType = instanceTypes.Apply(getTypesResult => getTypesResult.InstanceTypes[0]?.InstanceType),
+        SystemDiskType = "CLOUD_PREMIUM",
+        DisableSecurityService = true,
+        DisableMonitorService = true,
+        VpcId = vpc.Id,
+        SubnetId = subnet.Id,
+    });
+
+    var exampleAttachment = new Tencentcloud.Eni.Attachment("example", new()
+    {
+        EniId = eni.Id,
+        InstanceId = example.Id,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Images.ImagesFunctions;
+import com.pulumi.tencentcloud.Images.inputs.GetInstanceArgs;
+import com.pulumi.tencentcloud.Instance.InstanceFunctions;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesArgs;
+import com.pulumi.tencentcloud.Instance.inputs.GetTypesFilterArgs;
+import com.pulumi.tencentcloud.Availability.AvailabilityFunctions;
+import com.pulumi.tencentcloud.Availability.inputs.GetZonesByProductArgs;
+import com.pulumi.tencentcloud.Eni.Attachment;
+import com.pulumi.tencentcloud.Eni.AttachmentArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var images = ImagesFunctions.getInstance(GetInstanceArgs.builder()
+            .imageTypes("PUBLIC_IMAGE")
+            .osName("centos")
+            .build());
+
+        final var instanceTypes = InstanceFunctions.getTypes(GetTypesArgs.builder()
+            .filters(GetTypesFilterArgs.builder()
+                .name("instance-family")
+                .values("S3")
+                .build())
+            .cpuCoreCount(1)
+            .memorySize(1)
+            .build());
+
+        final var zones = AvailabilityFunctions.getZonesByProduct(GetZonesByProductArgs.builder()
+            .product("cvm")
+            .build());
+
+        var vpc = new com.pulumi.tencentcloud.Vpc.Instance("vpc", com.pulumi.tencentcloud.Vpc.InstanceArgs.builder()
+            .name("ci-test-eni-vpc")
+            .cidrBlock("10.0.0.0/16")
+            .build());
+
+        var subnet = new com.pulumi.tencentcloud.Subnet.Instance("subnet", com.pulumi.tencentcloud.Subnet.InstanceArgs.builder()
+            .availabilityZone("ap-guangzhou-3")
+            .name("ci-test-eni-subnet")
+            .vpcId(vpc.id())
+            .cidrBlock("10.0.0.0/16")
+            .isMulticast(false)
+            .build());
+
+        var eni = new com.pulumi.tencentcloud.Eni.Instance("eni", com.pulumi.tencentcloud.Eni.InstanceArgs.builder()
+            .name("ci-test-eni")
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .description("eni desc")
+            .ipv4Count(1)
+            .build());
+
+        var example = new com.pulumi.tencentcloud.Instance.Instance("example", com.pulumi.tencentcloud.Instance.InstanceArgs.builder()
+            .instanceName("ci-test-eni-attach")
+            .availabilityZone(zones.zones()[0].name())
+            .imageId(images.images()[0].imageId())
+            .instanceType(instanceTypes.instanceTypes()[0].instanceType())
+            .systemDiskType("CLOUD_PREMIUM")
+            .disableSecurityService(true)
+            .disableMonitorService(true)
+            .vpcId(vpc.id())
+            .subnetId(subnet.id())
+            .build());
+
+        var exampleAttachment = new Attachment("exampleAttachment", AttachmentArgs.builder()
+            .eniId(eni.id())
+            .instanceId(example.id())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  vpc:
+    type: tencentcloud:Vpc:Instance
+    properties:
+      name: ci-test-eni-vpc
+      cidrBlock: 10.0.0.0/16
+  subnet:
+    type: tencentcloud:Subnet:Instance
+    properties:
+      availabilityZone: ap-guangzhou-3
+      name: ci-test-eni-subnet
+      vpcId: ${vpc.id}
+      cidrBlock: 10.0.0.0/16
+      isMulticast: false
+  eni:
+    type: tencentcloud:Eni:Instance
+    properties:
+      name: ci-test-eni
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+      description: eni desc
+      ipv4Count: 1
+  example:
+    type: tencentcloud:Instance:Instance
+    properties:
+      instanceName: ci-test-eni-attach
+      availabilityZone: ${zones.zones[0].name}
+      imageId: ${images.images[0].imageId}
+      instanceType: ${instanceTypes.instanceTypes[0].instanceType}
+      systemDiskType: CLOUD_PREMIUM
+      disableSecurityService: true
+      disableMonitorService: true
+      vpcId: ${vpc.id}
+      subnetId: ${subnet.id}
+  exampleAttachment:
+    type: tencentcloud:Eni:Attachment
+    name: example
+    properties:
+      eniId: ${eni.id}
+      instanceId: ${example.id}
+variables:
+  images:
+    fn::invoke:
+      function: tencentcloud:Images:getInstance
+      arguments:
+        imageTypes:
+          - PUBLIC_IMAGE
+        osName: centos
+  instanceTypes:
+    fn::invoke:
+      function: tencentcloud:Instance:getTypes
+      arguments:
+        filters:
+          - name: instance-family
+            values:
+              - S3
+        cpuCoreCount: 1
+        memorySize: 1
+  zones:
+    fn::invoke:
+      function: tencentcloud:Availability:getZonesByProduct
+      arguments:
+        product: cvm
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_images_getinstance" "images" {
+  image_types = ["PUBLIC_IMAGE"]
+  os_name     = "centos"
+}
+data "tencentcloud_instance_gettypes" "instanceTypes" {
+  filters {
+    name   = "instance-family"
+    values = ["S3"]
+  }
+  cpu_core_count = 1
+  memory_size    = 1
+}
+data "tencentcloud_availability_getzonesbyproduct" "zones" {
+  product = "cvm"
+}
+
+resource "tencentcloud_vpc_instance" "vpc" {
+  name       = "ci-test-eni-vpc"
+  cidr_block = "10.0.0.0/16"
+}
+resource "tencentcloud_subnet_instance" "subnet" {
+  availability_zone = "ap-guangzhou-3"
+  name              = "ci-test-eni-subnet"
+  vpc_id            = tencentcloud_vpc_instance.vpc.id
+  cidr_block        = "10.0.0.0/16"
+  is_multicast      = false
+}
+resource "tencentcloud_eni_instance" "eni" {
+  name        = "ci-test-eni"
+  vpc_id      = tencentcloud_vpc_instance.vpc.id
+  subnet_id   = tencentcloud_subnet_instance.subnet.id
+  description = "eni desc"
+  ipv4_count  = 1
+}
+resource "tencentcloud_instance_instance" "example" {
+  instance_name            = "ci-test-eni-attach"
+  availability_zone        = data.tencentcloud_availability_getzonesbyproduct.zones.zones[0].name
+  image_id                 = data.tencentcloud_images_getinstance.images.images[0].image_id
+  instance_type            = data.tencentcloud_instance_gettypes.instanceTypes.instance_types[0].instance_type
+  system_disk_type         = "CLOUD_PREMIUM"
+  disable_security_service = true
+  disable_monitor_service  = true
+  vpc_id                   = tencentcloud_vpc_instance.vpc.id
+  subnet_id                = tencentcloud_subnet_instance.subnet.id
+}
+resource "tencentcloud_eni_attachment" "example" {
+  eni_id      = tencentcloud_eni_instance.eni.id
+  instance_id = tencentcloud_instance_instance.example.id
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This resource interacts with the following TencentCloud APIs:
+
+* Create:
+  - [AttachNetworkInterface](https://www.tencentcloud.com/document/api/215/15819)
+  - [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+* Read: [DescribeNetworkInterfaces](https://www.tencentcloud.com/document/api/215/15817)
+* Delete: [DetachNetworkInterface](https://www.tencentcloud.com/document/api/215/15816)
 
 
 ## Create Attachment Resource {#create}
@@ -906,6 +1445,7 @@ ENI attachment can be imported using the id, e.g.
 ```sh
 $ pulumi import tencentcloud:Eni/attachment:Attachment example eni-gtlvkjvz+ins-0h3a5new
 ```
+
 
 
 To learn more about importing existing cloud resources, see [Importing resources](/docs/using-pulumi/adopting-pulumi/import/).

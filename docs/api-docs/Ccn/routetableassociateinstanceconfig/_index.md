@@ -62,7 +62,7 @@ const exampleRouteTable = new tencentcloud.ccn.RouteTable("example", {
     description: "desc.",
 });
 // attachment instance
-const attachment = new tencentcloud.index.CcnAttachment("attachment", {
+const attachment = new tencentcloud.ccn.AttachmentV2("attachment", {
     ccnId: example.id,
     instanceId: vpc.id,
     instanceType: "VPC",
@@ -88,7 +88,6 @@ const exampleRouteTableAssociateInstanceConfig = new tencentcloud.ccn.RouteTable
 
 ```python
 import pulumi
-import pulumi_tencentcloud as tencentcloud
 import tencentcloud_iac_pulumi as tencentcloud
 
 config = pulumi.Config()
@@ -125,10 +124,10 @@ example_route_table = tencentcloud.ccn.RouteTable("example",
     name="tf-example",
     description="desc.")
 # attachment instance
-attachment = tencentcloud.CcnAttachment("attachment",
+attachment = tencentcloud.ccn.AttachmentV2("attachment",
     ccn_id=example.id,
     instance_id=vpc.id,
-    instance_type=VPC,
+    instance_type="VPC",
     instance_region=region,
     route_table_id=example_route_table.id)
 # route table associate instance
@@ -152,7 +151,6 @@ package main
 import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ccn"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/subnet"
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/vpc"
@@ -212,12 +210,12 @@ func main() {
 			return err
 		}
 		// attachment instance
-		attachment, err := tencentcloud.NewCcnAttachment(ctx, "attachment", &tencentcloud.CcnAttachmentArgs{
-			CcnId:          example.ID(),
-			InstanceId:     vpc2.ID(),
-			InstanceType:   "VPC",
-			InstanceRegion: region,
-			RouteTableId:   exampleRouteTable.ID(),
+		attachment, err := ccn.NewAttachmentV2(ctx, "attachment", &ccn.AttachmentV2Args{
+			CcnId:          example.ID().ToIDOutput().ToStringOutput(),
+			InstanceId:     vpc2.ID().ToIDOutput().ToStringOutput(),
+			InstanceType:   pulumi.String("VPC"),
+			InstanceRegion: pulumi.String(region),
+			RouteTableId:   exampleRouteTable.ID().ToIDOutput().ToStringOutput(),
 		})
 		if err != nil {
 			return err
@@ -298,7 +296,7 @@ return await Deployment.RunAsync(() =>
     });
 
     // attachment instance
-    var attachment = new Tencentcloud.CcnAttachment("attachment", new()
+    var attachment = new Tencentcloud.Ccn.AttachmentV2("attachment", new()
     {
         CcnId = example.Id,
         InstanceId = vpc.Id,
@@ -343,8 +341,8 @@ import com.pulumi.Pulumi;
 import com.pulumi.core.Output;
 import com.pulumi.tencentcloud.Ccn.RouteTable;
 import com.pulumi.tencentcloud.Ccn.RouteTableArgs;
-import com.pulumi.tencentcloud.CcnAttachment;
-import com.pulumi.tencentcloud.CcnAttachmentArgs;
+import com.pulumi.tencentcloud.Ccn.AttachmentV2;
+import com.pulumi.tencentcloud.Ccn.AttachmentV2Args;
 import com.pulumi.tencentcloud.Ccn.RouteTableAssociateInstanceConfig;
 import com.pulumi.tencentcloud.Ccn.RouteTableAssociateInstanceConfigArgs;
 import com.pulumi.tencentcloud.Ccn.inputs.RouteTableAssociateInstanceConfigInstanceArgs;
@@ -398,7 +396,7 @@ public class App {
             .build());
 
         // attachment instance
-        var attachment = new CcnAttachment("attachment", CcnAttachmentArgs.builder()
+        var attachment = new AttachmentV2("attachment", AttachmentV2Args.builder()
             .ccnId(example.id())
             .instanceId(vpc.id())
             .instanceType("VPC")
@@ -471,7 +469,7 @@ resources:
       description: desc.
   # attachment instance
   attachment:
-    type: tencentcloud:CcnAttachment
+    type: tencentcloud:Ccn:AttachmentV2
     properties:
       ccnId: ${example.id}
       instanceId: ${vpc.id}
@@ -537,7 +535,7 @@ resource "tencentcloud_ccn_routetable" "example" {
   description = "desc."
 }
 # attachment instance
-resource "tencentcloud_ccnattachment" "attachment" {
+resource "tencentcloud_ccn_attachmentv2" "attachment" {
   ccn_id          = tencentcloud_ccn_instance.example.id
   instance_id     = tencentcloud_vpc_instance.vpc.id
   instance_type   = "VPC"
@@ -546,7 +544,7 @@ resource "tencentcloud_ccnattachment" "attachment" {
 }
 # route table associate instance
 resource "tencentcloud_ccn_routetableassociateinstanceconfig" "example" {
-  depends_on     = [tencentcloud_ccnattachment.attachment]
+  depends_on     = [tencentcloud_ccn_attachmentv2.attachment]
   ccn_id         = tencentcloud_ccn_instance.example.id
   route_table_id = tencentcloud_ccn_routetable.example.id
   instances {

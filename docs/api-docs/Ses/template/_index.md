@@ -18,6 +18,168 @@ Provides a resource to create a ses template.
 
 ## Example Usage
 
+### Create a ses text template
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const example = new tencentcloud.ses.Template("example", {
+    templateName: "tf_example_ses_temp",
+    templateContent: {
+        text: "example for the ses template",
+    },
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import tencentcloud_iac_pulumi as tencentcloud
+
+example = tencentcloud.ses.Template("example",
+    template_name="tf_example_ses_temp",
+    template_content={
+        "text": "example for the ses template",
+    })
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/ses"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := ses.NewTemplate(ctx, "example", &ses.TemplateArgs{
+			TemplateName: pulumi.String("tf_example_ses_temp"),
+			TemplateContent: &ses.TemplateTemplateContentArgs{
+				Text: pulumi.String("example for the ses template"),
+			},
+		})
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var example = new Tencentcloud.Ses.Template("example", new()
+    {
+        TemplateName = "tf_example_ses_temp",
+        TemplateContent = new Tencentcloud.Ses.Inputs.TemplateTemplateContentArgs
+        {
+            Text = "example for the ses template",
+        },
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Ses.Template;
+import com.pulumi.tencentcloud.Ses.TemplateArgs;
+import com.pulumi.tencentcloud.Ses.inputs.TemplateTemplateContentArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        var example = new Template("example", TemplateArgs.builder()
+            .templateName("tf_example_ses_temp")
+            .templateContent(TemplateTemplateContentArgs.builder()
+                .text("example for the ses template")
+                .build())
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+resources:
+  example:
+    type: tencentcloud:Ses:Template
+    properties:
+      templateName: tf_example_ses_temp
+      templateContent:
+        text: example for the ses template
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+resource "tencentcloud_ses_template" "example" {
+  template_name = "tf_example_ses_temp"
+  template_content = {
+    text = "example for the ses template"
+  }
+}
+```
+</pulumi-choosable>
+</div>
+
+
 ### Create a ses html template
 
 <div>
@@ -1345,6 +1507,7 @@ Template<wbr>Template<wbr>Content<pulumi-choosable type="language" values="pytho
 
 
 ses template can be imported using the id, e.g.
+
 ```sh
 $ pulumi import tencentcloud:Ses/template:Template example template_id
 ```

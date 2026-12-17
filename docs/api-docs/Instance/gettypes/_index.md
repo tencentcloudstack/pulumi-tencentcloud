@@ -715,7 +715,7 @@ const localDisk = tencentcloud.instance.getTypes({
     availabilityZone: "ap-guangzhou-6",
     cpuCoreCount: 4,
 });
-export const localDiskTypes = localDisk.then(localDisk => .filter(instance => instance.localDiskTypeList.length > 0).map(instance => (instance.localDiskTypeList)));
+export const localDiskTypes = localDisk.then(localDisk => .filter(instance => instance.localDiskTypeLists.length > 0).map(instance => (instance.localDiskTypeLists)));
 ```
 </pulumi-choosable>
 </div>
@@ -728,7 +728,7 @@ import pulumi_tencentcloud as tencentcloud
 
 local_disk = tencentcloud.instance.get_types(availability_zone="ap-guangzhou-6",
     cpu_core_count=4)
-pulumi.export("localDiskTypes", [instance.local_disk_type_list for instance in local_disk.instance_types if len(instance.local_disk_type_list) > 0])
+pulumi.export("localDiskTypes", [instance.local_disk_type_lists for instance in local_disk.instance_types if len(instance.local_disk_type_lists) > 0])
 ```
 </pulumi-choosable>
 </div>
@@ -759,9 +759,9 @@ return await Deployment.RunAsync(() =>
 
     return new Dictionary<string, object?>
     {
-        ["localDiskTypes"] = .Where(instance => instance.LocalDiskTypeList.Length > 0).Select(instance => 
+        ["localDiskTypes"] = .Where(instance => instance.LocalDiskTypeLists.Length > 0).Select(instance => 
         {
-            return instance.LocalDiskTypeList;
+            return instance.LocalDiskTypeLists;
         }).ToList(),
     };
 });
@@ -802,7 +802,7 @@ data "tencentcloud_instance_gettypes" "localDisk" {
 }
 
 output "localDiskTypes" {
-  value = [for instance in data.tencentcloud_instance_gettypes.localDisk.instance_types : instance.localDiskTypeList if length(instance.localDiskTypeList) > 0]
+  value = [for instance in data.tencentcloud_instance_gettypes.localDisk.instance_types : instance.localDiskTypeLists if length(instance.localDiskTypeLists) > 0]
 }
 ```
 </pulumi-choosable>
@@ -828,7 +828,7 @@ const withPricing = tencentcloud.instance.getTypes({
 });
 export const pricingInfo = withPricing.then(withPricing => .map(instance => ({
     type: instance.instanceType,
-    price: instance.price.length > 0 ? instance.price[0] : null,
+    prices: instance.prices.length > 0 ? instance.prices?.[0] : null,
 })));
 ```
 </pulumi-choosable>
@@ -845,7 +845,7 @@ with_pricing = tencentcloud.instance.get_types(availability_zone="ap-guangzhou-6
     memory_size=4)
 pulumi.export("pricingInfo", [{
     "type": instance.instance_type,
-    "price": instance.price[0] if len(instance.price) > 0 else None,
+    "prices": instance.prices[0] if len(instance.prices) > 0 else None,
 } for instance in with_pricing.instance_types])
 ```
 </pulumi-choosable>
@@ -883,7 +883,7 @@ return await Deployment.RunAsync(() =>
             return 
             {
                 { "type", instance.InstanceType },
-                { "price", instance.Price.Length > 0 ? instance.Price[0] : null },
+                { "prices", instance.Prices.Length > 0 ? instance.Prices[0] : null },
             };
         }).ToList(),
     };
@@ -927,8 +927,8 @@ data "tencentcloud_instance_gettypes" "withPricing" {
 
 output "pricingInfo" {
   value = [for instance in data.tencentcloud_instance_gettypes.withPricing.instance_types : {
-    "type"  = instance.instanceType
-    "price" = length(instance.price) > 0 ? instance.price[0] : null
+    "type"   = instance.instanceType
+    "prices" = length(instance.prices) > 0 ? instance.prices[0] : null
   } ]
 }
 ```

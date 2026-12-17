@@ -16,6 +16,300 @@ outputs:
 
 Use this data source to query detailed information of dcdb instances
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const instances1 = tencentcloud.dcdb.getInstances({
+    instanceIds: ["your_dcdb_instance1_id"],
+    searchName: "instancename",
+    searchKey: "search_key",
+    projectIds: [0],
+    exclusterType: 0,
+    isFilterExcluster: true,
+    isFilterVpc: true,
+    vpcId: "your_vpc_id",
+    subnetId: "your_subnet_id",
+});
+const instances2 = tencentcloud.dcdb.getInstances({
+    instanceIds: ["your_dcdb_instance2_id"],
+});
+const instances3 = tencentcloud.dcdb.getInstances({
+    searchName: "instancename",
+    searchKey: "instances3",
+    isFilterExcluster: false,
+    exclusterType: 2,
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+instances1 = tencentcloud.dcdb.get_instances(instance_ids=["your_dcdb_instance1_id"],
+    search_name="instancename",
+    search_key="search_key",
+    project_ids=[0],
+    excluster_type=0,
+    is_filter_excluster=True,
+    is_filter_vpc=True,
+    vpc_id="your_vpc_id",
+    subnet_id="your_subnet_id")
+instances2 = tencentcloud.dcdb.get_instances(instance_ids=["your_dcdb_instance2_id"])
+instances3 = tencentcloud.dcdb.get_instances(search_name="instancename",
+    search_key="instances3",
+    is_filter_excluster=False,
+    excluster_type=2)
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/dcdb"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := dcdb.GetInstances(ctx, &dcdb.GetInstancesArgs{
+			InstanceIds: []string{
+				"your_dcdb_instance1_id",
+			},
+			SearchName: pulumi.StringRef("instancename"),
+			SearchKey:  pulumi.StringRef("search_key"),
+			ProjectIds: []int{
+				0,
+			},
+			ExclusterType:     pulumi.IntRef(0),
+			IsFilterExcluster: pulumi.BoolRef(true),
+			IsFilterVpc:       pulumi.BoolRef(true),
+			VpcId:             pulumi.StringRef("your_vpc_id"),
+			SubnetId:          pulumi.StringRef("your_subnet_id"),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = dcdb.GetInstances(ctx, &dcdb.GetInstancesArgs{
+			InstanceIds: []string{
+				"your_dcdb_instance2_id",
+			},
+		}, nil)
+		if err != nil {
+			return err
+		}
+		_, err = dcdb.GetInstances(ctx, &dcdb.GetInstancesArgs{
+			SearchName:        pulumi.StringRef("instancename"),
+			SearchKey:         pulumi.StringRef("instances3"),
+			IsFilterExcluster: pulumi.BoolRef(false),
+			ExclusterType:     pulumi.IntRef(2),
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var instances1 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+    {
+        InstanceIds = new[]
+        {
+            "your_dcdb_instance1_id",
+        },
+        SearchName = "instancename",
+        SearchKey = "search_key",
+        ProjectIds = new[]
+        {
+            0,
+        },
+        ExclusterType = 0,
+        IsFilterExcluster = true,
+        IsFilterVpc = true,
+        VpcId = "your_vpc_id",
+        SubnetId = "your_subnet_id",
+    });
+
+    var instances2 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+    {
+        InstanceIds = new[]
+        {
+            "your_dcdb_instance2_id",
+        },
+    });
+
+    var instances3 = Tencentcloud.Dcdb.GetInstances.Invoke(new()
+    {
+        SearchName = "instancename",
+        SearchKey = "instances3",
+        IsFilterExcluster = false,
+        ExclusterType = 2,
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Dcdb.DcdbFunctions;
+import com.pulumi.tencentcloud.Dcdb.inputs.GetInstancesArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var instances1 = DcdbFunctions.getInstances(GetInstancesArgs.builder()
+            .instanceIds("your_dcdb_instance1_id")
+            .searchName("instancename")
+            .searchKey("search_key")
+            .projectIds(0)
+            .exclusterType(0)
+            .isFilterExcluster(true)
+            .isFilterVpc(true)
+            .vpcId("your_vpc_id")
+            .subnetId("your_subnet_id")
+            .build());
+
+        final var instances2 = DcdbFunctions.getInstances(GetInstancesArgs.builder()
+            .instanceIds("your_dcdb_instance2_id")
+            .build());
+
+        final var instances3 = DcdbFunctions.getInstances(GetInstancesArgs.builder()
+            .searchName("instancename")
+            .searchKey("instances3")
+            .isFilterExcluster(false)
+            .exclusterType(2)
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  instances1:
+    fn::invoke:
+      function: tencentcloud:Dcdb:getInstances
+      arguments:
+        instanceIds:
+          - your_dcdb_instance1_id
+        searchName: instancename
+        searchKey: search_key
+        projectIds:
+          - 0
+        exclusterType: 0
+        isFilterExcluster: true
+        isFilterVpc: true
+        vpcId: your_vpc_id
+        subnetId: your_subnet_id
+  instances2:
+    fn::invoke:
+      function: tencentcloud:Dcdb:getInstances
+      arguments:
+        instanceIds:
+          - your_dcdb_instance2_id
+  instances3:
+    fn::invoke:
+      function: tencentcloud:Dcdb:getInstances
+      arguments:
+        searchName: instancename
+        searchKey: instances3
+        isFilterExcluster: false
+        exclusterType: 2
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_dcdb_getinstances" "instances1" {
+  instance_ids        = ["your_dcdb_instance1_id"]
+  search_name         = "instancename"
+  search_key          = "search_key"
+  project_ids         = [0]
+  excluster_type      = 0
+  is_filter_excluster = true
+  is_filter_vpc       = true
+  vpc_id              = "your_vpc_id"
+  subnet_id           = "your_subnet_id"
+}
+data "tencentcloud_dcdb_getinstances" "instances2" {
+  instance_ids = ["your_dcdb_instance2_id"]
+}
+data "tencentcloud_dcdb_getinstances" "instances3" {
+  search_name         = "instancename"
+  search_key          = "instances3"
+  is_filter_excluster = false
+  excluster_type      = 2
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeDCDBInstances](https://www.tencentcloud.com/document/api/1042/34442)
 
 
 

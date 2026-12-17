@@ -20,12 +20,17 @@ Explore the resources and functions of the tencentcloud.Fwm module.
     <li><a href="cfwmanagedconfig/" title="CfwManagedConfig">CfwManagedConfig</a></li>
     <li><a href="cfwshareroleconfig/" title="CfwShareRoleConfig">CfwShareRoleConfig</a></li>
     <li><a href="edgeaclrule/" title="EdgeAclRule">EdgeAclRule</a></li>
+    <li><a href="edgeaclruleorderconfig/" title="EdgeAclRuleOrderConfig">EdgeAclRuleOrderConfig</a></li>
     <li><a href="membergroupconfig/" title="MemberGroupConfig">MemberGroupConfig</a></li>
     <li><a href="nataclrule/" title="NatAclRule">NatAclRule</a></li>
+    <li><a href="nataclruleorderconfig/" title="NatAclRuleOrderConfig">NatAclRuleOrderConfig</a></li>
     <li><a href="rulegroup/" title="RuleGroup">RuleGroup</a></li>
     <li><a href="securitygrouprule/" title="SecurityGroupRule">SecurityGroupRule</a></li>
+    <li><a href="securitygroupruleorderconfig/" title="SecurityGroupRuleOrderConfig">SecurityGroupRuleOrderConfig</a></li>
     <li><a href="strategy/" title="Strategy">Strategy</a></li>
+    <li><a href="strategyorderconfig/" title="StrategyOrderConfig">StrategyOrderConfig</a></li>
     <li><a href="vpcaclrule/" title="VpcAclRule">VpcAclRule</a></li>
+    <li><a href="vpcaclruleorderconfig/" title="VpcAclRuleOrderConfig">VpcAclRuleOrderConfig</a></li>
 </ul>
 
 <h2 id="package-details">Package Details</h2>
@@ -37,6 +42,6 @@ Explore the resources and functions of the tencentcloud.Fwm module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.0</dd>
+	<dd>0.3.1</dd>
 </dl>
 

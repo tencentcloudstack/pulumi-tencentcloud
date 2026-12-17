@@ -16,6 +16,7 @@ Explore the resources and functions of the tencentcloud.Oceanus module.
 
 <h2 id="resources">Resources</h2>
 <ul class="api">
+    <li><a href="cluster/" title="Cluster">Cluster</a></li>
     <li><a href="folder/" title="Folder">Folder</a></li>
     <li><a href="job/" title="Job">Job</a></li>
     <li><a href="jobconfig/" title="JobConfig">JobConfig</a></li>
@@ -52,6 +53,6 @@ Explore the resources and functions of the tencentcloud.Oceanus module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.0</dd>
+	<dd>0.3.1</dd>
 </dl>
 

@@ -16,7 +16,20 @@ Explore the resources and functions of the tencentcloud.Tdmysql module.
 
 <h2 id="resources">Resources</h2>
 <ul class="api">
+    <li><a href="cloneinstance/" title="CloneInstance">CloneInstance</a></li>
     <li><a href="dbinstance/" title="DbInstance">DbInstance</a></li>
+    <li><a href="dbsbackup/" title="DbsBackup">DbsBackup</a></li>
+    <li><a href="dbsbackuppolicyconfig/" title="DbsBackupPolicyConfig">DbsBackupPolicyConfig</a></li>
+    <li><a href="standbydbinstance/" title="StandbyDbInstance">StandbyDbInstance</a></li>
+    <li><a href="user/" title="User">User</a></li>
+    <li><a href="userprivilegeconfig/" title="UserPrivilegeConfig">UserPrivilegeConfig</a></li>
+</ul>
+
+<h2 id="functions">Functions</h2>
+<ul class="api">
+    <li><a href="getdbengines/" title="GetDbEngines">GetDbEngines</a></li>
+    <li><a href="getsaleinfo/" title="GetSaleInfo">GetSaleInfo</a></li>
+    <li><a href="getspecs/" title="GetSpecs">GetSpecs</a></li>
 </ul>
 
 <h2 id="package-details">Package Details</h2>
@@ -28,6 +41,6 @@ Explore the resources and functions of the tencentcloud.Tdmysql module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.0</dd>
+	<dd>0.3.1</dd>
 </dl>
 

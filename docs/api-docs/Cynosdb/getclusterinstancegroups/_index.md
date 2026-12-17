@@ -16,6 +16,151 @@ outputs:
 
 Use this data source to query detailed information of cynosdb clusterInstanceGroups
 
+## Example Usage
+
+<div>
+<pulumi-chooser type="language" options="csharp,go,typescript,python,yaml,java,hcl"></pulumi-chooser>
+</div>
+<div>
+<pulumi-choosable type="language" values="javascript,typescript">
+
+```typescript
+import * as pulumi from "@pulumi/pulumi";
+import * as tencentcloud from "@tencentcloud_iac/pulumi";
+
+const clusterInstanceGroups = tencentcloud.cynosdb.getClusterInstanceGroups({
+    clusterId: "cynosdbmysql-xxxxxx",
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="python">
+
+```python
+import pulumi
+import pulumi_tencentcloud as tencentcloud
+
+cluster_instance_groups = tencentcloud.cynosdb.get_cluster_instance_groups(cluster_id="cynosdbmysql-xxxxxx")
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="go">
+
+```go
+package main
+
+import (
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/cynosdb"
+)
+
+func main() {
+	pulumi.Run(func(ctx *pulumi.Context) error {
+		_, err := cynosdb.GetClusterInstanceGroups(ctx, &cynosdb.GetClusterInstanceGroupsArgs{
+			ClusterId: "cynosdbmysql-xxxxxx",
+		}, nil)
+		if err != nil {
+			return err
+		}
+		return nil
+	})
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="csharp">
+
+```csharp
+using System.Collections.Generic;
+using System.Linq;
+using Pulumi;
+using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+
+return await Deployment.RunAsync(() => 
+{
+    var clusterInstanceGroups = Tencentcloud.Cynosdb.GetClusterInstanceGroups.Invoke(new()
+    {
+        ClusterId = "cynosdbmysql-xxxxxx",
+    });
+
+});
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="java">
+
+```java
+package generated_program;
+
+import com.pulumi.Context;
+import com.pulumi.Pulumi;
+import com.pulumi.core.Output;
+import com.pulumi.tencentcloud.Cynosdb.CynosdbFunctions;
+import com.pulumi.tencentcloud.Cynosdb.inputs.GetClusterInstanceGroupsArgs;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Map;
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+
+public class App {
+    public static void main(String[] args) {
+        Pulumi.run(App::stack);
+    }
+
+    public static void stack(Context ctx) {
+        final var clusterInstanceGroups = CynosdbFunctions.getClusterInstanceGroups(GetClusterInstanceGroupsArgs.builder()
+            .clusterId("cynosdbmysql-xxxxxx")
+            .build());
+
+    }
+}
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="yaml">
+
+```yaml
+variables:
+  clusterInstanceGroups:
+    fn::invoke:
+      function: tencentcloud:Cynosdb:getClusterInstanceGroups
+      arguments:
+        clusterId: cynosdbmysql-xxxxxx
+```
+</pulumi-choosable>
+</div>
+<div>
+<pulumi-choosable type="language" values="hcl">
+
+```hcl
+pulumi {
+  required_providers {
+    tencentcloud = {
+      source = "pulumi/tencentcloud"
+    }
+  }
+}
+
+data "tencentcloud_cynosdb_getclusterinstancegroups" "clusterInstanceGroups" {
+  cluster_id = "cynosdbmysql-xxxxxx"
+}
+```
+</pulumi-choosable>
+</div>
+
+
+## API Reference
+
+This data source queries the following TencentCloud APIs:
+
+* Read: [DescribeClusterInstanceGrps](https://www.tencentcloud.com/document/api/1098/40751)
 
 
 
