@@ -101,7 +101,7 @@ const exampleInstance = new tencentcloud.redis.Instance("example", {
 });
 const exampleSsl = new tencentcloud.redis.Ssl("example", {
     instanceId: exampleInstance.id,
-    sslConfig: "disabled",
+    sslConfig: "enabled",
 });
 ```
 </pulumi-choosable>
@@ -181,7 +181,7 @@ example_instance = tencentcloud.redis.Instance("example",
     security_groups=[example.id])
 example_ssl = tencentcloud.redis.Ssl("example",
     instance_id=example_instance.id,
-    ssl_config="disabled")
+    ssl_config="enabled")
 ```
 </pulumi-choosable>
 </div>
@@ -296,7 +296,7 @@ func main() {
 		}
 		_, err = redis.NewSsl(ctx, "example", &redis.SslArgs{
 			InstanceId: exampleInstance.ID().ToIDOutput().ToStringOutput(),
-			SslConfig:  pulumi.String("disabled"),
+			SslConfig:  pulumi.String("enabled"),
 		})
 		if err != nil {
 			return err
@@ -417,7 +417,7 @@ return await Deployment.RunAsync(() =>
     var exampleSsl = new Tencentcloud.Redis.Ssl("example", new()
     {
         InstanceId = exampleInstance.Id,
-        SslConfig = "disabled",
+        SslConfig = "enabled",
     });
 
 });
@@ -535,7 +535,7 @@ public class App {
 
         var exampleSsl = new Ssl("exampleSsl", SslArgs.builder()
             .instanceId(exampleInstance.id())
-            .sslConfig("disabled")
+            .sslConfig("enabled")
             .build());
 
     }
@@ -616,7 +616,7 @@ resources:
     name: example
     properties:
       instanceId: ${exampleInstance.id}
-      sslConfig: disabled
+      sslConfig: enabled
 variables:
   zone:
     fn::invoke:
@@ -711,7 +711,7 @@ resource "tencentcloud_redis_instance" "example" {
 }
 resource "tencentcloud_redis_ssl" "example" {
   instance_id = tencentcloud_redis_instance.example.id
-  ssl_config  = "disabled"
+  ssl_config  = "enabled"
 }
 ```
 </pulumi-choosable>
@@ -760,7 +760,12 @@ Resources are created with functions called constructors. To learn more about de
 <span class="k">def </span><span class="nx">Ssl</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
         <span class="nx">instance_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-        <span class="nx">ssl_config</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">)</span></code></pre></div>
+        <span class="nx">ssl_config</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">address_type</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+        <span class="nx">cert_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">cert_source</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+        <span class="nx">encryption_mode</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">ssl_min_version</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">)</span></code></pre></div>
 </div></pulumi-choosable>
 </div>
 
@@ -961,7 +966,7 @@ The Ssl resource accepts the following [input](/docs/intro/concepts/inputs-outpu
 
 <div>
 <pulumi-choosable type="language" values="csharp">
-<dl class="resources-properties"><dt class="property-required"
+<dl class="resources-properties"><dt class="property-required property-replacement"
             title="Required">
         <span id="instanceid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceid_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Id</a>
@@ -977,13 +982,53 @@ The Ssl resource accepts the following [input](/docs/intro/concepts/inputs-outpu
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="addresstype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#addresstype_csharp" style="color: inherit; text-decoration: inherit;">Address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certid_csharp" style="color: inherit; text-decoration: inherit;">Cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certsource_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certsource_csharp" style="color: inherit; text-decoration: inherit;">Cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryptionmode_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryptionmode_csharp" style="color: inherit; text-decoration: inherit;">Encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="sslminversion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sslminversion_csharp" style="color: inherit; text-decoration: inherit;">Ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="go">
-<dl class="resources-properties"><dt class="property-required"
+<dl class="resources-properties"><dt class="property-required property-replacement"
             title="Required">
         <span id="instanceid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceid_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Id</a>
@@ -999,13 +1044,53 @@ The Ssl resource accepts the following [input](/docs/intro/concepts/inputs-outpu
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="addresstype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#addresstype_go" style="color: inherit; text-decoration: inherit;">Address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certid_go" style="color: inherit; text-decoration: inherit;">Cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certsource_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certsource_go" style="color: inherit; text-decoration: inherit;">Cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryptionmode_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryptionmode_go" style="color: inherit; text-decoration: inherit;">Encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="sslminversion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sslminversion_go" style="color: inherit; text-decoration: inherit;">Ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="hcl">
-<dl class="resources-properties"><dt class="property-required"
+<dl class="resources-properties"><dt class="property-required property-replacement"
             title="Required">
         <span id="instance_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_id_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>id</a>
@@ -1021,13 +1106,53 @@ The Ssl resource accepts the following [input](/docs/intro/concepts/inputs-outpu
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="address_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#address_type_hcl" style="color: inherit; text-decoration: inherit;">address_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="cert_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cert_id_hcl" style="color: inherit; text-decoration: inherit;">cert_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="cert_source_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cert_source_hcl" style="color: inherit; text-decoration: inherit;">cert_<wbr>source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryption_mode_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryption_mode_hcl" style="color: inherit; text-decoration: inherit;">encryption_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ssl_min_version_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ssl_min_version_hcl" style="color: inherit; text-decoration: inherit;">ssl_<wbr>min_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="java">
-<dl class="resources-properties"><dt class="property-required"
+<dl class="resources-properties"><dt class="property-required property-replacement"
             title="Required">
         <span id="instanceid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceid_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Id</a>
@@ -1043,13 +1168,53 @@ The Ssl resource accepts the following [input](/docs/intro/concepts/inputs-outpu
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="addresstype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#addresstype_java" style="color: inherit; text-decoration: inherit;">address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certid_java" style="color: inherit; text-decoration: inherit;">cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certsource_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certsource_java" style="color: inherit; text-decoration: inherit;">cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryptionmode_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryptionmode_java" style="color: inherit; text-decoration: inherit;">encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="sslminversion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sslminversion_java" style="color: inherit; text-decoration: inherit;">ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="javascript,typescript">
-<dl class="resources-properties"><dt class="property-required"
+<dl class="resources-properties"><dt class="property-required property-replacement"
             title="Required">
         <span id="instanceid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceid_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Id</a>
@@ -1065,13 +1230,53 @@ The Ssl resource accepts the following [input](/docs/intro/concepts/inputs-outpu
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="addresstype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#addresstype_nodejs" style="color: inherit; text-decoration: inherit;">address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certid_nodejs" style="color: inherit; text-decoration: inherit;">cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certsource_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certsource_nodejs" style="color: inherit; text-decoration: inherit;">cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryptionmode_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryptionmode_nodejs" style="color: inherit; text-decoration: inherit;">encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="sslminversion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sslminversion_nodejs" style="color: inherit; text-decoration: inherit;">ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="python">
-<dl class="resources-properties"><dt class="property-required"
+<dl class="resources-properties"><dt class="property-required property-replacement"
             title="Required">
         <span id="instance_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instance_id_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>id</a>
@@ -1087,13 +1292,53 @@ The Ssl resource accepts the following [input](/docs/intro/concepts/inputs-outpu
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="address_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#address_type_python" style="color: inherit; text-decoration: inherit;">address_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="cert_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cert_id_python" style="color: inherit; text-decoration: inherit;">cert_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="cert_source_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#cert_source_python" style="color: inherit; text-decoration: inherit;">cert_<wbr>source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryption_mode_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryption_mode_python" style="color: inherit; text-decoration: inherit;">encryption_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="ssl_min_version_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ssl_min_version_python" style="color: inherit; text-decoration: inherit;">ssl_<wbr>min_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="yaml">
-<dl class="resources-properties"><dt class="property-required"
+<dl class="resources-properties"><dt class="property-required property-replacement"
             title="Required">
         <span id="instanceid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#instanceid_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Id</a>
@@ -1109,7 +1354,47 @@ The Ssl resource accepts the following [input](/docs/intro/concepts/inputs-outpu
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="addresstype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#addresstype_yaml" style="color: inherit; text-decoration: inherit;">address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certid_yaml" style="color: inherit; text-decoration: inherit;">cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="certsource_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#certsource_yaml" style="color: inherit; text-decoration: inherit;">cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="encryptionmode_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#encryptionmode_yaml" style="color: inherit; text-decoration: inherit;">encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="sslminversion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#sslminversion_yaml" style="color: inherit; text-decoration: inherit;">ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1239,8 +1524,13 @@ Get an existing Ssl resource's state with the given name, ID, and optional extra
 <span class="k">def </span><span class="nf">get</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">id</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
+        <span class="nx">address_type</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+        <span class="nx">cert_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">cert_source</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+        <span class="nx">encryption_mode</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">instance_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-        <span class="nx">ssl_config</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">) -&gt;</span> Ssl</code></pre></div>
+        <span class="nx">ssl_config</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">ssl_min_version</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">) -&gt;</span> Ssl</code></pre></div>
 </div></pulumi-choosable>
 </div>
 
@@ -1455,6 +1745,38 @@ The following state arguments are supported:
 <pulumi-choosable type="language" values="csharp">
 <dl class="resources-properties"><dt class="property-optional"
             title="Optional">
+        <span id="state_addresstype_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_addresstype_csharp" style="color: inherit; text-decoration: inherit;">Address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certid_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certid_csharp" style="color: inherit; text-decoration: inherit;">Cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certsource_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certsource_csharp" style="color: inherit; text-decoration: inherit;">Cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_encryptionmode_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_encryptionmode_csharp" style="color: inherit; text-decoration: inherit;">Encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional property-replacement"
+            title="Optional">
         <span id="state_instanceid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_instanceid_csharp" style="color: inherit; text-decoration: inherit;">Instance<wbr>Id</a>
 </span>
@@ -1469,13 +1791,53 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_sslminversion_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_sslminversion_csharp" style="color: inherit; text-decoration: inherit;">Ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="go">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_addresstype_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_addresstype_go" style="color: inherit; text-decoration: inherit;">Address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certid_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certid_go" style="color: inherit; text-decoration: inherit;">Cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certsource_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certsource_go" style="color: inherit; text-decoration: inherit;">Cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_encryptionmode_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_encryptionmode_go" style="color: inherit; text-decoration: inherit;">Encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_instanceid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_instanceid_go" style="color: inherit; text-decoration: inherit;">Instance<wbr>Id</a>
@@ -1491,13 +1853,53 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_sslminversion_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_sslminversion_go" style="color: inherit; text-decoration: inherit;">Ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="hcl">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_address_type_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_address_type_hcl" style="color: inherit; text-decoration: inherit;">address_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_cert_id_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cert_id_hcl" style="color: inherit; text-decoration: inherit;">cert_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_cert_source_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cert_source_hcl" style="color: inherit; text-decoration: inherit;">cert_<wbr>source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_encryption_mode_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_encryption_mode_hcl" style="color: inherit; text-decoration: inherit;">encryption_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_instance_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_instance_id_hcl" style="color: inherit; text-decoration: inherit;">instance_<wbr>id</a>
@@ -1513,13 +1915,53 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_ssl_min_version_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ssl_min_version_hcl" style="color: inherit; text-decoration: inherit;">ssl_<wbr>min_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="java">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_addresstype_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_addresstype_java" style="color: inherit; text-decoration: inherit;">address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certid_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certid_java" style="color: inherit; text-decoration: inherit;">cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certsource_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certsource_java" style="color: inherit; text-decoration: inherit;">cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_encryptionmode_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_encryptionmode_java" style="color: inherit; text-decoration: inherit;">encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_instanceid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_instanceid_java" style="color: inherit; text-decoration: inherit;">instance<wbr>Id</a>
@@ -1535,13 +1977,53 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_sslminversion_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_sslminversion_java" style="color: inherit; text-decoration: inherit;">ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="javascript,typescript">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_addresstype_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_addresstype_nodejs" style="color: inherit; text-decoration: inherit;">address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certid_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certid_nodejs" style="color: inherit; text-decoration: inherit;">cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certsource_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certsource_nodejs" style="color: inherit; text-decoration: inherit;">cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_encryptionmode_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_encryptionmode_nodejs" style="color: inherit; text-decoration: inherit;">encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_instanceid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_instanceid_nodejs" style="color: inherit; text-decoration: inherit;">instance<wbr>Id</a>
@@ -1557,13 +2039,53 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_sslminversion_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_sslminversion_nodejs" style="color: inherit; text-decoration: inherit;">ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="python">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_address_type_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_address_type_python" style="color: inherit; text-decoration: inherit;">address_<wbr>type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_cert_id_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cert_id_python" style="color: inherit; text-decoration: inherit;">cert_<wbr>id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_cert_source_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cert_source_python" style="color: inherit; text-decoration: inherit;">cert_<wbr>source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_encryption_mode_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_encryption_mode_python" style="color: inherit; text-decoration: inherit;">encryption_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_instance_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_instance_id_python" style="color: inherit; text-decoration: inherit;">instance_<wbr>id</a>
@@ -1579,13 +2101,53 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_ssl_min_version_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ssl_min_version_python" style="color: inherit; text-decoration: inherit;">ssl_<wbr>min_<wbr>version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 
 <div>
 <pulumi-choosable type="language" values="yaml">
 <dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_addresstype_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_addresstype_yaml" style="color: inherit; text-decoration: inherit;">address<wbr>Type</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certid_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certid_yaml" style="color: inherit; text-decoration: inherit;">cert<wbr>Id</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Certificate ID of the SSL certificate service. Required when CertSource=1.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_certsource_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_certsource_yaml" style="color: inherit; text-decoration: inherit;">cert<wbr>Source</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_encryptionmode_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_encryptionmode_yaml" style="color: inherit; text-decoration: inherit;">encryption<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_instanceid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_instanceid_yaml" style="color: inherit; text-decoration: inherit;">instance<wbr>Id</a>
@@ -1601,7 +2163,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd></dl>
+    <dd>The SSL configuration status of the instance: <code>enabled</code>,<code>disabled</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_sslminversion_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_sslminversion_yaml" style="color: inherit; text-decoration: inherit;">ssl<wbr>Min<wbr>Version</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.</dd></dl>
 </pulumi-choosable>
 </div>
 </pulumi-choosable>

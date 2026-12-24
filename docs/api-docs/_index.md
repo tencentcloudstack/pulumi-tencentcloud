@@ -54,6 +54,7 @@ A Pulumi package for creating and managing Tencent Cloud resources.
     <li><a href="classic/" title="Classic">Classic</a></li>
     <li><a href="clb/" title="Clb">Clb</a></li>
     <li><a href="clickhouse/" title="Clickhouse">Clickhouse</a></li>
+    <li><a href="cloudaudit/" title="Cloudaudit">Cloudaudit</a></li>
     <li><a href="cls/" title="Cls">Cls</a></li>
     <li><a href="config/" title="Config">Config</a></li>
     <li><a href="controlcenter/" title="Controlcenter">Controlcenter</a></li>
@@ -163,6 +164,7 @@ A Pulumi package for creating and managing Tencent Cloud resources.
     <li><a href="tem/" title="Tem">Tem</a></li>
     <li><a href="teo/" title="Teo">Teo</a></li>
     <li><a href="thpc/" title="Thpc">Thpc</a></li>
+    <li><a href="tione/" title="Tione">Tione</a></li>
     <li><a href="tokenhub/" title="Tokenhub">Tokenhub</a></li>
     <li><a href="trocket/" title="Trocket">Trocket</a></li>
     <li><a href="tse/" title="Tse">Tse</a></li>
@@ -192,6 +194,6 @@ A Pulumi package for creating and managing Tencent Cloud resources.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.1</dd>
+	<dd>0.3.2</dd>
 </dl>
 

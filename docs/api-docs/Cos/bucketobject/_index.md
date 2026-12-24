@@ -362,13 +362,6 @@ resource "tencentcloud_cos_bucketobject" "myobject" {
 </div>
 
 
-## API Reference
-
-This resource interacts with the following TencentCloud APIs:
-
-* Create: [GetSecretValue](https://www.tencentcloud.com/document/api/1078/38649)
-* Update: [GetSecretValue](https://www.tencentcloud.com/document/api/1078/38649)
-
 
 
 ## Create BucketObject Resource {#create}

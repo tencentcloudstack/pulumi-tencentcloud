@@ -52,6 +52,7 @@ Explore the resources and functions of the tencentcloud.Teo module.
     <li><a href="l7accrulev2/" title="L7AccRuleV2">L7AccRuleV2</a></li>
     <li><a href="l7accsetting/" title="L7AccSetting">L7AccSetting</a></li>
     <li><a href="loadbalancer/" title="LoadBalancer">LoadBalancer</a></li>
+    <li><a href="logstore/" title="LogStore">LogStore</a></li>
     <li><a href="multipathgateway/" title="MultiPathGateway">MultiPathGateway</a></li>
     <li><a href="multipathgatewayline/" title="MultiPathGatewayLine">MultiPathGatewayLine</a></li>
     <li><a href="multipathgatewaysecretkey/" title="MultiPathGatewaySecretKey">MultiPathGatewaySecretKey</a></li>
@@ -110,6 +111,6 @@ Explore the resources and functions of the tencentcloud.Teo module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.1</dd>
+	<dd>0.3.2</dd>
 </dl>
 

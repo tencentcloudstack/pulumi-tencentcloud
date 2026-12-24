@@ -41,6 +41,7 @@ Explore the resources and functions of the tencentcloud.Wedata module.
     <li><a href="reruntriggerworkflowrunasync/" title="RerunTriggerWorkflowRunAsync">RerunTriggerWorkflowRunAsync</a></li>
     <li><a href="resourcefile/" title="ResourceFile">ResourceFile</a></li>
     <li><a href="resourcefolder/" title="ResourceFolder">ResourceFolder</a></li>
+    <li><a href="resourcegroup/" title="ResourceGroup">ResourceGroup</a></li>
     <li><a href="resourcegrouptoprojectattachment/" title="ResourceGroupToProjectAttachment">ResourceGroupToProjectAttachment</a></li>
     <li><a href="ruletemplate/" title="RuleTemplate">RuleTemplate</a></li>
     <li><a href="runsqlscriptoperation/" title="RunSqlScriptOperation">RunSqlScriptOperation</a></li>
@@ -134,6 +135,6 @@ Explore the resources and functions of the tencentcloud.Wedata module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.1</dd>
+	<dd>0.3.2</dd>
 </dl>
 
