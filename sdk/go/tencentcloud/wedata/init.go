@@ -71,6 +71,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ResourceFile{}
 	case "tencentcloud:Wedata/resourceFolder:ResourceFolder":
 		r = &ResourceFolder{}
+	case "tencentcloud:Wedata/resourceGroup:ResourceGroup":
+		r = &ResourceGroup{}
 	case "tencentcloud:Wedata/resourceGroupToProjectAttachment:ResourceGroupToProjectAttachment":
 		r = &ResourceGroupToProjectAttachment{}
 	case "tencentcloud:Wedata/ruleTemplate:RuleTemplate":
@@ -245,6 +247,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Wedata/resourceFolder",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Wedata/resourceGroup",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

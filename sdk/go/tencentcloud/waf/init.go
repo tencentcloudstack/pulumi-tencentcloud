@@ -43,6 +43,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AttackWhiteRule{}
 	case "tencentcloud:Waf/autoDenyRules:AutoDenyRules":
 		r = &AutoDenyRules{}
+	case "tencentcloud:Waf/blockPage:BlockPage":
+		r = &BlockPage{}
 	case "tencentcloud:Waf/botIdRule:BotIdRule":
 		r = &BotIdRule{}
 	case "tencentcloud:Waf/botSceneStatusConfig:BotSceneStatusConfig":
@@ -89,6 +91,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ProtectionMode{}
 	case "tencentcloud:Waf/rateLimit:RateLimit":
 		r = &RateLimit{}
+	case "tencentcloud:Waf/responsePage:ResponsePage":
+		r = &ResponsePage{}
 	case "tencentcloud:Waf/saasDomain:SaasDomain":
 		r = &SaasDomain{}
 	case "tencentcloud:Waf/saasInstance:SaasInstance":
@@ -163,6 +167,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Waf/autoDenyRules",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Waf/blockPage",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -278,6 +287,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Waf/rateLimit",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Waf/responsePage",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

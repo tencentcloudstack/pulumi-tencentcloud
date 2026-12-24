@@ -86,7 +86,7 @@ import * as utilities from "../utilities";
  * });
  * const exampleSsl = new tencentcloud.redis.Ssl("example", {
  *     instanceId: exampleInstance.id,
- *     sslConfig: "disabled",
+ *     sslConfig: "enabled",
  * });
  * ```
  *
@@ -141,6 +141,22 @@ export class Ssl extends pulumi.CustomResource {
     }
 
     /**
+     * SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+     */
+    declare public readonly addressType: pulumi.Output<number>;
+    /**
+     * Certificate ID of the SSL certificate service. Required when CertSource=1.
+     */
+    declare public readonly certId: pulumi.Output<string>;
+    /**
+     * Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+     */
+    declare public readonly certSource: pulumi.Output<number>;
+    /**
+     * Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+     */
+    declare public readonly encryptionMode: pulumi.Output<string>;
+    /**
      * The ID of instance.
      */
     declare public readonly instanceId: pulumi.Output<string>;
@@ -148,6 +164,10 @@ export class Ssl extends pulumi.CustomResource {
      * The SSL configuration status of the instance: `enabled`,`disabled`.
      */
     declare public readonly sslConfig: pulumi.Output<string>;
+    /**
+     * Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+     */
+    declare public readonly sslMinVersion: pulumi.Output<string>;
 
     /**
      * Create a Ssl resource with the given unique name, arguments, and options.
@@ -162,8 +182,13 @@ export class Ssl extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as SslState | undefined;
+            resourceInputs["addressType"] = state?.addressType;
+            resourceInputs["certId"] = state?.certId;
+            resourceInputs["certSource"] = state?.certSource;
+            resourceInputs["encryptionMode"] = state?.encryptionMode;
             resourceInputs["instanceId"] = state?.instanceId;
             resourceInputs["sslConfig"] = state?.sslConfig;
+            resourceInputs["sslMinVersion"] = state?.sslMinVersion;
         } else {
             const args = argsOrState as SslArgs | undefined;
             if (args?.instanceId === undefined && !opts.urn) {
@@ -172,8 +197,13 @@ export class Ssl extends pulumi.CustomResource {
             if (args?.sslConfig === undefined && !opts.urn) {
                 throw new Error("Missing required property 'sslConfig'");
             }
+            resourceInputs["addressType"] = args?.addressType;
+            resourceInputs["certId"] = args?.certId;
+            resourceInputs["certSource"] = args?.certSource;
+            resourceInputs["encryptionMode"] = args?.encryptionMode;
             resourceInputs["instanceId"] = args?.instanceId;
             resourceInputs["sslConfig"] = args?.sslConfig;
+            resourceInputs["sslMinVersion"] = args?.sslMinVersion;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Ssl.__pulumiType, name, resourceInputs, opts);
@@ -185,6 +215,22 @@ export class Ssl extends pulumi.CustomResource {
  */
 export interface SslState {
     /**
+     * SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+     */
+    addressType?: pulumi.Input<number | undefined>;
+    /**
+     * Certificate ID of the SSL certificate service. Required when CertSource=1.
+     */
+    certId?: pulumi.Input<string | undefined>;
+    /**
+     * Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+     */
+    certSource?: pulumi.Input<number | undefined>;
+    /**
+     * Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+     */
+    encryptionMode?: pulumi.Input<string | undefined>;
+    /**
      * The ID of instance.
      */
     instanceId?: pulumi.Input<string | undefined>;
@@ -192,12 +238,32 @@ export interface SslState {
      * The SSL configuration status of the instance: `enabled`,`disabled`.
      */
     sslConfig?: pulumi.Input<string | undefined>;
+    /**
+     * Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+     */
+    sslMinVersion?: pulumi.Input<string | undefined>;
 }
 
 /**
  * The set of arguments for constructing a Ssl resource.
  */
 export interface SslArgs {
+    /**
+     * SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+     */
+    addressType?: pulumi.Input<number | undefined>;
+    /**
+     * Certificate ID of the SSL certificate service. Required when CertSource=1.
+     */
+    certId?: pulumi.Input<string | undefined>;
+    /**
+     * Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+     */
+    certSource?: pulumi.Input<number | undefined>;
+    /**
+     * Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+     */
+    encryptionMode?: pulumi.Input<string | undefined>;
     /**
      * The ID of instance.
      */
@@ -206,4 +272,8 @@ export interface SslArgs {
      * The SSL configuration status of the instance: `enabled`,`disabled`.
      */
     sslConfig: pulumi.Input<string>;
+    /**
+     * Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+     */
+    sslMinVersion?: pulumi.Input<string | undefined>;
 }

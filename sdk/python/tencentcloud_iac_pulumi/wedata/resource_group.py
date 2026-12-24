@@ -3,7 +3,7 @@
 
 import builtins as _builtins
 import sys
-from typing import Union, overload
+from typing import Optional, Union, overload
 
 import pulumi
 import pulumi.runtime
@@ -16,25 +16,22 @@ from .. import _utilities
 from . import outputs
 from ._inputs import *
 
-__all__ = ["ResourceGroup", "ResourceGroupArgs"]
-
+__all__ = ['ResourceGroup', 'ResourceGroupArgs']
 
 @pulumi.input_type
 class ResourceGroupArgs:
-    def __init__(
-        __self__,
-        *,
-        auto_renew_enabled: pulumi.Input[_builtins.bool],
-        purchase_period: pulumi.Input[_builtins.int],
-        resource_region: pulumi.Input[_builtins.str],
-        subnet: pulumi.Input[_builtins.str],
-        type: pulumi.Input["ResourceGroupTypeArgs"],
-        vpc_id: pulumi.Input[_builtins.str],
-        associated_project_id: pulumi.Input[_builtins.str] | None = None,
-        name: pulumi.Input[_builtins.str] | None = None
-    ):
+    def __init__(__self__, *,
+                 auto_renew_enabled: pulumi.Input[_builtins.bool],
+                 purchase_period: pulumi.Input[_builtins.int],
+                 resource_region: pulumi.Input[_builtins.str],
+                 subnet: pulumi.Input[_builtins.str],
+                 type: pulumi.Input['ResourceGroupTypeArgs'],
+                 vpc_id: pulumi.Input[_builtins.str],
+                 associated_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ResourceGroup resource.
+
         :param pulumi.Input[_builtins.bool] auto_renew_enabled: Whether auto-renewal is enabled.
         :param pulumi.Input[_builtins.int] purchase_period: Purchase duration, in months.
         :param pulumi.Input[_builtins.str] resource_region: Resource purchase region.
@@ -105,14 +102,14 @@ class ResourceGroupArgs:
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Input["ResourceGroupTypeArgs"]:
+    def type(self) -> pulumi.Input['ResourceGroupTypeArgs']:
         """
         Information about the activated resource group.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: pulumi.Input["ResourceGroupTypeArgs"]):
+    def type(self, value: pulumi.Input['ResourceGroupTypeArgs']):
         pulumi.set(self, "type", value)
 
     @_builtins.property
@@ -129,46 +126,44 @@ class ResourceGroupArgs:
 
     @_builtins.property
     @pulumi.getter(name="associatedProjectId")
-    def associated_project_id(self) -> pulumi.Input[_builtins.str] | None:
+    def associated_project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Associated project space project ID.
         """
         return pulumi.get(self, "associated_project_id")
 
     @associated_project_id.setter
-    def associated_project_id(self, value: pulumi.Input[_builtins.str] | None):
+    def associated_project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "associated_project_id", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str] | None:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Resource group name. The name for creating a general resource group must start with a letter, can contain letters, numbers, underscores (_), and up to 64 characters.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[_builtins.str] | None):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
 
 @pulumi.input_type
 class _ResourceGroupState:
-    def __init__(
-        __self__,
-        *,
-        associated_project_id: pulumi.Input[_builtins.str] | None = None,
-        auto_renew_enabled: pulumi.Input[_builtins.bool] | None = None,
-        name: pulumi.Input[_builtins.str] | None = None,
-        purchase_period: pulumi.Input[_builtins.int] | None = None,
-        resource_group_id: pulumi.Input[_builtins.str] | None = None,
-        resource_region: pulumi.Input[_builtins.str] | None = None,
-        subnet: pulumi.Input[_builtins.str] | None = None,
-        type: pulumi.Input["ResourceGroupTypeArgs"] | None = None,
-        vpc_id: pulumi.Input[_builtins.str] | None = None
-    ):
+    def __init__(__self__, *,
+                 associated_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 auto_renew_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 purchase_period: pulumi.Input[Optional[_builtins.int]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional['ResourceGroupTypeArgs']] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering ResourceGroup resources.
+
         :param pulumi.Input[_builtins.str] associated_project_id: Associated project space project ID.
         :param pulumi.Input[_builtins.bool] auto_renew_enabled: Whether auto-renewal is enabled.
         :param pulumi.Input[_builtins.str] name: Resource group name. The name for creating a general resource group must start with a letter, can contain letters, numbers, underscores (_), and up to 64 characters.
@@ -200,130 +195,128 @@ class _ResourceGroupState:
 
     @_builtins.property
     @pulumi.getter(name="associatedProjectId")
-    def associated_project_id(self) -> pulumi.Input[_builtins.str] | None:
+    def associated_project_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Associated project space project ID.
         """
         return pulumi.get(self, "associated_project_id")
 
     @associated_project_id.setter
-    def associated_project_id(self, value: pulumi.Input[_builtins.str] | None):
+    def associated_project_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "associated_project_id", value)
 
     @_builtins.property
     @pulumi.getter(name="autoRenewEnabled")
-    def auto_renew_enabled(self) -> pulumi.Input[_builtins.bool] | None:
+    def auto_renew_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether auto-renewal is enabled.
         """
         return pulumi.get(self, "auto_renew_enabled")
 
     @auto_renew_enabled.setter
-    def auto_renew_enabled(self, value: pulumi.Input[_builtins.bool] | None):
+    def auto_renew_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "auto_renew_enabled", value)
 
     @_builtins.property
     @pulumi.getter
-    def name(self) -> pulumi.Input[_builtins.str] | None:
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Resource group name. The name for creating a general resource group must start with a letter, can contain letters, numbers, underscores (_), and up to 64 characters.
         """
         return pulumi.get(self, "name")
 
     @name.setter
-    def name(self, value: pulumi.Input[_builtins.str] | None):
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
     @_builtins.property
     @pulumi.getter(name="purchasePeriod")
-    def purchase_period(self) -> pulumi.Input[_builtins.int] | None:
+    def purchase_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         Purchase duration, in months.
         """
         return pulumi.get(self, "purchase_period")
 
     @purchase_period.setter
-    def purchase_period(self, value: pulumi.Input[_builtins.int] | None):
+    def purchase_period(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "purchase_period", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceGroupId")
-    def resource_group_id(self) -> pulumi.Input[_builtins.str] | None:
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Resource group ID.
         """
         return pulumi.get(self, "resource_group_id")
 
     @resource_group_id.setter
-    def resource_group_id(self, value: pulumi.Input[_builtins.str] | None):
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_group_id", value)
 
     @_builtins.property
     @pulumi.getter(name="resourceRegion")
-    def resource_region(self) -> pulumi.Input[_builtins.str] | None:
+    def resource_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Resource purchase region.
         """
         return pulumi.get(self, "resource_region")
 
     @resource_region.setter
-    def resource_region(self, value: pulumi.Input[_builtins.str] | None):
+    def resource_region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "resource_region", value)
 
     @_builtins.property
     @pulumi.getter
-    def subnet(self) -> pulumi.Input[_builtins.str] | None:
+    def subnet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Subnet.
         """
         return pulumi.get(self, "subnet")
 
     @subnet.setter
-    def subnet(self, value: pulumi.Input[_builtins.str] | None):
+    def subnet(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "subnet", value)
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Input["ResourceGroupTypeArgs"] | None:
+    def type(self) -> pulumi.Input[Optional['ResourceGroupTypeArgs']]:
         """
         Information about the activated resource group.
         """
         return pulumi.get(self, "type")
 
     @type.setter
-    def type(self, value: pulumi.Input["ResourceGroupTypeArgs"] | None):
+    def type(self, value: pulumi.Input[Optional['ResourceGroupTypeArgs']]):
         pulumi.set(self, "type", value)
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
-    def vpc_id(self) -> pulumi.Input[_builtins.str] | None:
+    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         VPC ID.
         """
         return pulumi.get(self, "vpc_id")
 
     @vpc_id.setter
-    def vpc_id(self, value: pulumi.Input[_builtins.str] | None):
+    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "vpc_id", value)
 
 
 @pulumi.type_token("tencentcloud:Wedata/resourceGroup:ResourceGroup")
 class ResourceGroup(pulumi.CustomResource):
     @overload
-    def __init__(
-        __self__,
-        resource_name: str,
-        opts: pulumi.ResourceOptions | None = None,
-        associated_project_id: pulumi.Input[_builtins.str] | None = None,
-        auto_renew_enabled: pulumi.Input[_builtins.bool] | None = None,
-        name: pulumi.Input[_builtins.str] | None = None,
-        purchase_period: pulumi.Input[_builtins.int] | None = None,
-        resource_region: pulumi.Input[_builtins.str] | None = None,
-        subnet: pulumi.Input[_builtins.str] | None = None,
-        type: pulumi.Input[Union["ResourceGroupTypeArgs", "ResourceGroupTypeArgsDict"]] | None = None,
-        vpc_id: pulumi.Input[_builtins.str] | None = None,
-        __props__=None,
-    ):
+    def __init__(__self__,
+                 resource_name: str,
+                 opts: Optional[pulumi.ResourceOptions] = None,
+                 associated_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 auto_renew_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 purchase_period: pulumi.Input[Optional[_builtins.int]] = None,
+                 resource_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[Union['ResourceGroupTypeArgs', 'ResourceGroupTypeArgsDict']]] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 __props__=None):
         """
         Provides a resource to create a WeData resource group
 
@@ -354,6 +347,16 @@ class ResourceGroup(pulumi.CustomResource):
             subnet="subnet-fz7rw5zq",
             resource_region="ap-beijing-fsi")
         ```
+
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateResourceGroup](https://www.tencentcloud.com/document/api/1174/77856)
+        * Read: [ListResourceGroups](https://www.tencentcloud.com/document/api/1174/77852)
+        * Update: [UpdateResourceGroup](https://www.tencentcloud.com/document/api/1174/77851)
+        * Delete: [DeleteResourceGroup](https://www.tencentcloud.com/document/api/1174/77855)
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -366,14 +369,12 @@ class ResourceGroup(pulumi.CustomResource):
         :param pulumi.Input[Union['ResourceGroupTypeArgs', 'ResourceGroupTypeArgsDict']] type: Information about the activated resource group.
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID.
         """
-
+        ...
     @overload
-    def __init__(
-        __self__,
-        resource_name: str,
-        args: ResourceGroupArgs,
-        opts: pulumi.ResourceOptions | None = None,
-    ):
+    def __init__(__self__,
+                 resource_name: str,
+                 args: ResourceGroupArgs,
+                 opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a resource to create a WeData resource group
 
@@ -405,46 +406,46 @@ class ResourceGroup(pulumi.CustomResource):
             resource_region="ap-beijing-fsi")
         ```
 
+        ## API Reference
+
+        This resource interacts with the following TencentCloud APIs:
+
+        * Create: [CreateResourceGroup](https://www.tencentcloud.com/document/api/1174/77856)
+        * Read: [ListResourceGroups](https://www.tencentcloud.com/document/api/1174/77852)
+        * Update: [UpdateResourceGroup](https://www.tencentcloud.com/document/api/1174/77851)
+        * Delete: [DeleteResourceGroup](https://www.tencentcloud.com/document/api/1174/77855)
+
+
         :param str resource_name: The name of the resource.
         :param ResourceGroupArgs args: The arguments to use to populate this resource's properties.
         :param pulumi.ResourceOptions opts: Options for the resource.
         """
-
+        ...
     def __init__(__self__, resource_name: str, *args, **kwargs):
-        resource_args, opts = _utilities.get_resource_args_opts(
-            ResourceGroupArgs, pulumi.ResourceOptions, *args, **kwargs
-        )
+        resource_args, opts = _utilities.get_resource_args_opts(ResourceGroupArgs, pulumi.ResourceOptions, *args, **kwargs)
         if resource_args is not None:
             __self__._internal_init(resource_name, opts, **resource_args.__dict__)
         else:
             __self__._internal_init(resource_name, *args, **kwargs)
 
-    def _internal_init(
-        __self__,
-        resource_name: str,
-        opts: pulumi.ResourceOptions | None = None,
-        associated_project_id: pulumi.Input[_builtins.str] | None = None,
-        auto_renew_enabled: pulumi.Input[_builtins.bool] | None = None,
-        name: pulumi.Input[_builtins.str] | None = None,
-        purchase_period: pulumi.Input[_builtins.int] | None = None,
-        resource_region: pulumi.Input[_builtins.str] | None = None,
-        subnet: pulumi.Input[_builtins.str] | None = None,
-        type: pulumi.Input[Union["ResourceGroupTypeArgs", "ResourceGroupTypeArgsDict"]] | None = None,
-        vpc_id: pulumi.Input[_builtins.str] | None = None,
-        __props__=None,
-    ):
-        opts = pulumi.ResourceOptions.merge(
-            _utilities.get_resource_opts_defaults(), opts
-        )
+    def _internal_init(__self__,
+                 resource_name: str,
+                 opts: Optional[pulumi.ResourceOptions] = None,
+                 associated_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 auto_renew_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 purchase_period: pulumi.Input[Optional[_builtins.int]] = None,
+                 resource_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 subnet: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[Union['ResourceGroupTypeArgs', 'ResourceGroupTypeArgsDict']]] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 __props__=None):
+        opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
-            raise TypeError(
-                "Expected resource options to be a ResourceOptions instance"
-            )
+            raise TypeError('Expected resource options to be a ResourceOptions instance')
         if opts.id is None:
             if __props__ is not None:
-                raise TypeError(
-                    "__props__ is only valid when passed in combination with a valid opts.id to get an existing resource"
-                )
+                raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ResourceGroupArgs.__new__(ResourceGroupArgs)
 
             __props__.__dict__["associated_project_id"] = associated_project_id
@@ -468,28 +469,25 @@ class ResourceGroup(pulumi.CustomResource):
                 raise TypeError("Missing required property 'vpc_id'")
             __props__.__dict__["vpc_id"] = vpc_id
             __props__.__dict__["resource_group_id"] = None
-        super().__init__(
-            "tencentcloud:Wedata/resourceGroup:ResourceGroup",
+        super(ResourceGroup, __self__).__init__(
+            'tencentcloud:Wedata/resourceGroup:ResourceGroup',
             resource_name,
             __props__,
-            opts,
-        )
+            opts)
 
     @staticmethod
-    def get(
-        resource_name: str,
-        id: pulumi.Input[str],
-        opts: pulumi.ResourceOptions | None = None,
-        associated_project_id: pulumi.Input[_builtins.str] | None = None,
-        auto_renew_enabled: pulumi.Input[_builtins.bool] | None = None,
-        name: pulumi.Input[_builtins.str] | None = None,
-        purchase_period: pulumi.Input[_builtins.int] | None = None,
-        resource_group_id: pulumi.Input[_builtins.str] | None = None,
-        resource_region: pulumi.Input[_builtins.str] | None = None,
-        subnet: pulumi.Input[_builtins.str] | None = None,
-        type: pulumi.Input[Union["ResourceGroupTypeArgs", "ResourceGroupTypeArgsDict"]] | None = None,
-        vpc_id: pulumi.Input[_builtins.str] | None = None,
-    ) -> "ResourceGroup":
+    def get(resource_name: str,
+            id: pulumi.Input[str],
+            opts: Optional[pulumi.ResourceOptions] = None,
+            associated_project_id: pulumi.Input[Optional[_builtins.str]] = None,
+            auto_renew_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+            name: pulumi.Input[Optional[_builtins.str]] = None,
+            purchase_period: pulumi.Input[Optional[_builtins.int]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_region: pulumi.Input[Optional[_builtins.str]] = None,
+            subnet: pulumi.Input[Optional[_builtins.str]] = None,
+            type: pulumi.Input[Optional[Union['ResourceGroupTypeArgs', 'ResourceGroupTypeArgsDict']]] = None,
+            vpc_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'ResourceGroup':
         """
         Get an existing ResourceGroup resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -524,7 +522,7 @@ class ResourceGroup(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="associatedProjectId")
-    def associated_project_id(self) -> pulumi.Output[_builtins.str | None]:
+    def associated_project_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         Associated project space project ID.
         """
@@ -580,7 +578,7 @@ class ResourceGroup(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def type(self) -> pulumi.Output["outputs.ResourceGroupType"]:
+    def type(self) -> pulumi.Output['outputs.ResourceGroupType']:
         """
         Information about the activated resource group.
         """
@@ -593,3 +591,4 @@ class ResourceGroup(pulumi.CustomResource):
         VPC ID.
         """
         return pulumi.get(self, "vpc_id")
+

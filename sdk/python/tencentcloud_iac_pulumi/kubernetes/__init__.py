@@ -36,6 +36,7 @@ from .get_upgrade_task_detail import *
 from .get_upgrade_tasks import *
 from .global_maintenance_window_and_exclusion import *
 from .health_check_policy import *
+from .image_cache import *
 from .log_config import *
 from .native_node_pool import *
 from .node_pool import *

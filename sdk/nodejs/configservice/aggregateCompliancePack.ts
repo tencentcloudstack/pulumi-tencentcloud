@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * Provides a resource to create a Config aggregate (account group) compliance pack.
  *
+ * > **Note:** `accountGroupId` is immutable: changing it forces resource replacement. The `managedRuleIdentifier` and per-rule `compliancePackId` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -111,8 +113,6 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import tencentcloud:Config/aggregateCompliancePack:AggregateCompliancePack example ca-Zp9EiU7Pa4Vy0lFFm8XM#cp-VNsYhja10ewnInqtc0qp
  * ```
- *
- * > `accountGroupId` is immutable: changing it forces resource replacement. The `managedRuleIdentifier` and per-rule `compliancePackId` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
  */
 export class AggregateCompliancePack extends pulumi.CustomResource {
     /**

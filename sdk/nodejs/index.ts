@@ -48,6 +48,7 @@ import * as ckafka from "./ckafka";
 import * as classic from "./classic";
 import * as clb from "./clb";
 import * as clickhouse from "./clickhouse";
+import * as cloudaudit from "./cloudaudit";
 import * as cls from "./cls";
 import * as config from "./config";
 import * as configservice from "./configservice";
@@ -158,6 +159,7 @@ import * as tdmysql from "./tdmysql";
 import * as tem from "./tem";
 import * as teo from "./teo";
 import * as thpc from "./thpc";
+import * as tione from "./tione";
 import * as tokenhub from "./tokenhub";
 import * as trocket from "./trocket";
 import * as tse from "./tse";
@@ -212,6 +214,7 @@ export {
     classic,
     clb,
     clickhouse,
+    cloudaudit,
     cls,
     config,
     configservice,
@@ -322,6 +325,7 @@ export {
     tem,
     teo,
     thpc,
+    tione,
     tokenhub,
     trocket,
     tse,

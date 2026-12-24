@@ -27,6 +27,7 @@ Explore the resources and functions of the tencentcloud.Waf module.
     <li><a href="apisecsensitivewhiterule/" title="ApiSecSensitiveWhiteRule">ApiSecSensitiveWhiteRule</a></li>
     <li><a href="attackwhiterule/" title="AttackWhiteRule">AttackWhiteRule</a></li>
     <li><a href="autodenyrules/" title="AutoDenyRules">AutoDenyRules</a></li>
+    <li><a href="blockpage/" title="BlockPage">BlockPage</a></li>
     <li><a href="botidrule/" title="BotIdRule">BotIdRule</a></li>
     <li><a href="botscenestatusconfig/" title="BotSceneStatusConfig">BotSceneStatusConfig</a></li>
     <li><a href="botsceneucbrule/" title="BotSceneUcbRule">BotSceneUcbRule</a></li>
@@ -50,6 +51,7 @@ Explore the resources and functions of the tencentcloud.Waf module.
     <li><a href="owaspwhiterule/" title="OwaspWhiteRule">OwaspWhiteRule</a></li>
     <li><a href="protectionmode/" title="ProtectionMode">ProtectionMode</a></li>
     <li><a href="ratelimit/" title="RateLimit">RateLimit</a></li>
+    <li><a href="responsepage/" title="ResponsePage">ResponsePage</a></li>
     <li><a href="saasdomain/" title="SaasDomain">SaasDomain</a></li>
     <li><a href="saasinstance/" title="SaasInstance">SaasInstance</a></li>
     <li><a href="wafobject/" title="WafObject">WafObject</a></li>
@@ -63,6 +65,7 @@ Explore the resources and functions of the tencentcloud.Waf module.
     <li><a href="getattackoverview/" title="GetAttackOverview">GetAttackOverview</a></li>
     <li><a href="getattacktotalcount/" title="GetAttackTotalCount">GetAttackTotalCount</a></li>
     <li><a href="getciphers/" title="GetCiphers">GetCiphers</a></li>
+    <li><a href="getcustompagerule/" title="GetCustomPageRule">GetCustomPageRule</a></li>
     <li><a href="getdomains/" title="GetDomains">GetDomains</a></li>
     <li><a href="getfinddomains/" title="GetFindDomains">GetFindDomains</a></li>
     <li><a href="getinstanceqpslimit/" title="GetInstanceQpsLimit">GetInstanceQpsLimit</a></li>
@@ -84,6 +87,6 @@ Explore the resources and functions of the tencentcloud.Waf module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.1</dd>
+	<dd>0.3.2</dd>
 </dl>
 

@@ -85,6 +85,7 @@ from .quality_rule_group import *
 from .rerun_trigger_workflow_run_async import *
 from .resource_file import *
 from .resource_folder import *
+from .resource_group import *
 from .resource_group_to_project_attachment import *
 from .rule_template import *
 from .run_sql_script_operation import *

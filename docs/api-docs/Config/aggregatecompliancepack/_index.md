@@ -2,7 +2,7 @@
 ---
 title: "AggregateCompliancePack"
 title_tag: "tencentcloud.Config.AggregateCompliancePack"
-meta_desc: "Provides a resource to create a Config aggregate (account group) compliance pack."
+meta_desc: "Provides a resource to create a Config aggregate (account group) compliance pack. Note: accountGroupId is immutable: changing it forces resource."
 layout: api
 no_edit_this_page: true
 outputs:
@@ -15,6 +15,8 @@ outputs:
 <!-- Do not edit by hand unless you're certain you know what you are doing! -->
 
 Provides a resource to create a Config aggregate (account group) compliance pack.
+
+> **Note:** `accountGroupId` is immutable: changing it forces resource replacement. The `managedRuleIdentifier` and per-rule `compliancePackId` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
 
 ## Example Usage
 
@@ -2954,8 +2956,6 @@ Config aggregate compliance pack can be imported using the composite id, e.g. `a
 ```sh
 $ pulumi import tencentcloud:Config/aggregateCompliancePack:AggregateCompliancePack example ca-Zp9EiU7Pa4Vy0lFFm8XM#cp-VNsYhja10ewnInqtc0qp
 ```
-
-> `accountGroupId` is immutable: changing it forces resource replacement. The `managedRuleIdentifier` and per-rule `compliancePackId` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
 
 
 

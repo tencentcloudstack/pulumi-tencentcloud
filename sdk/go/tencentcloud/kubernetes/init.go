@@ -57,6 +57,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &GlobalMaintenanceWindowAndExclusion{}
 	case "tencentcloud:Kubernetes/healthCheckPolicy:HealthCheckPolicy":
 		r = &HealthCheckPolicy{}
+	case "tencentcloud:Kubernetes/imageCache:ImageCache":
+		r = &ImageCache{}
 	case "tencentcloud:Kubernetes/logConfig:LogConfig":
 		r = &LogConfig{}
 	case "tencentcloud:Kubernetes/nativeNodePool:NativeNodePool":
@@ -172,6 +174,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Kubernetes/healthCheckPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Kubernetes/imageCache",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

@@ -41,6 +41,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &RenewInstance{}
 	case "tencentcloud:Ckafka/route:Route":
 		r = &Route{}
+	case "tencentcloud:Ckafka/systemMaintenanceTimeConfig:SystemMaintenanceTimeConfig":
+		r = &SystemMaintenanceTimeConfig{}
 	case "tencentcloud:Ckafka/topic:Topic":
 		r = &Topic{}
 	case "tencentcloud:Ckafka/user:User":
@@ -106,6 +108,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Ckafka/route",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Ckafka/systemMaintenanceTimeConfig",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

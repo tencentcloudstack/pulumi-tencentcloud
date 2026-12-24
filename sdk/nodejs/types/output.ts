@@ -11513,6 +11513,75 @@ export namespace Cetcd {
         version: string;
     }
 
+    export interface GetInstancesEtcd {
+        /**
+         * Deletion protection. true enables deletion protection; false disables it. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        deletionProtection: boolean;
+        /**
+         * Instance description. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        description: string;
+        /**
+         * Public access endpoint. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        endpoint: string;
+        /**
+         * Instance ID.
+         */
+        instanceId: string;
+        /**
+         * etcd member information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        members: outputs.Cetcd.GetInstancesEtcdMember[];
+        /**
+         * Instance name.
+         */
+        name: string;
+        /**
+         * Instance status.
+         */
+        status: string;
+        /**
+         * etcd version.
+         */
+        version: string;
+        /**
+         * VPC ID of the instance.
+         */
+        vpcId: string;
+    }
+
+    export interface GetInstancesEtcdMember {
+        /**
+         * Instance name.
+         */
+        name: string;
+        /**
+         * Instance status.
+         */
+        status: string;
+        /**
+         * etcd version.
+         */
+        version: string;
+        /**
+         * Availability zone.
+         */
+        zone: string;
+    }
+
+    export interface GetInstancesFilter {
+        /**
+         * Property name. When multiple filters are specified, the relationship between filters is logical AND.
+         */
+        name: string;
+        /**
+         * Property values. When the same filter has multiple values, the relationship between the values under the same filter is logical OR.
+         */
+        values: string[];
+    }
+
     export interface GetRegionsRegion {
         /**
          * Region alias. Note: this field may return null, indicating that no valid values can be obtained.
@@ -11538,6 +11607,13 @@ export namespace Cetcd {
          * Region status. Note: this field may return null, indicating that no valid values can be obtained.
          */
         status: string;
+    }
+
+    export interface GetRpcMethodListMethodList {
+        /**
+         * Method name.
+         */
+        name: string;
     }
 
 }
@@ -24120,7 +24196,7 @@ export namespace Cls {
         /**
          * Alarm escalate interval in minutes. Range: [1, 14400].
          */
-        interval?: number;
+        interval: number;
         /**
          * Notice receivers for this rule.
          */
@@ -24132,7 +24208,7 @@ export namespace Cls {
         /**
          * Alarm escalate condition. 1: unclaimed and unresolved (default); 2: unresolved.
          */
-        type?: number;
+        type: number;
         /**
          * Web callbacks for this rule.
          */
@@ -24147,7 +24223,7 @@ export namespace Cls {
         /**
          * Escalate interval in minutes. Range: [1, 14400].
          */
-        interval?: number;
+        interval: number;
         /**
          * Notice receivers for this escalation level.
          */
@@ -24155,7 +24231,7 @@ export namespace Cls {
         /**
          * Escalate condition. 1: unclaimed and unresolved (default); 2: unresolved.
          */
-        type?: number;
+        type: number;
         /**
          * Web callbacks for this escalation level.
          */
@@ -56533,6 +56609,89 @@ export namespace Kubernetes {
          * Health check rule details.
          */
         name: string;
+    }
+
+    export interface ImageCacheAutoCreateEipAttribute {
+        /**
+         * Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+         */
+        deletePolicy: string;
+        /**
+         * Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        internetMaxBandwidthOut?: number;
+        /**
+         * EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+         */
+        internetServiceProvider?: string;
+    }
+
+    export interface ImageCacheEvent {
+        /**
+         * Time the event first occurred.
+         */
+        firstTimestamp: string;
+        /**
+         * ID of the image cache the event belongs to.
+         */
+        imageCacheId: string;
+        /**
+         * Time the event last occurred.
+         */
+        lastTimestamp: string;
+        /**
+         * Detailed message of the event.
+         */
+        message: string;
+        /**
+         * Short reason of the event.
+         */
+        reason: string;
+        /**
+         * Event type, `Normal` or `Warning`.
+         */
+        type: string;
+    }
+
+    export interface ImageCacheImageRegistryCredential {
+        /**
+         * Name of the image registry credential.
+         */
+        name?: string;
+        /**
+         * Password.
+         */
+        password?: string;
+        /**
+         * Address of the image registry.
+         */
+        server?: string;
+        /**
+         * User name.
+         */
+        username?: string;
+    }
+
+    export interface ImageCacheTag {
+        /**
+         * Tag key.
+         */
+        key?: string;
+        /**
+         * Tag value.
+         */
+        value?: string;
+    }
+
+    export interface ImageCacheTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after creation. Default is `30m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after an in-place update. Default is `30m`.
+         */
+        update?: string;
     }
 
     export interface NativeNodePoolAnnotation {
@@ -122254,6 +122413,1999 @@ export namespace Thpc {
 
 }
 
+export namespace Tione {
+    export interface ExportTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous export creation task. Default is `15m`.
+         */
+        create?: string;
+    }
+
+    export interface GetBillingResourceGroupFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetBillingResourceGroupInstanceSet {
+        /**
+         * Whether to enable auto-renewal. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        autoRenew: boolean;
+        /**
+         * Auto-renewal flag. Valid values: NOTIFY_AND_MANUAL_RENEW (manual renewal with expiration notification), NOTIFY_AND_AUTO_RENEW (auto-renewal with expiration notification), DISABLE_NOTIFY_AND_MANUAL_RENEW (manual renewal without expiration notification). Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        autoRenewFlag: string;
+        /**
+         * Available resources of the node. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        availableResource: outputs.Tione.GetBillingResourceGroupInstanceSetAvailableResource;
+        /**
+         * Creation time. Note: Beijing time, e.g., 2021-12-01 12:00:00. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        createTime: string;
+        /**
+         * Managed CVM ID.
+         */
+        cvmInstanceId: string;
+        /**
+         * CVM instance type. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cvmInstanceType: string;
+        /**
+         * Deployment failure error code. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        errCode: string;
+        /**
+         * Deployment failure error message. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        errMsg: string;
+        /**
+         * Expiration time. Note: Beijing time, e.g., 2021-12-11 12:00:00. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        expireTime: string;
+        /**
+         * Resource group node ID.
+         */
+        instanceId: string;
+        /**
+         * IP address of the resource group node. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        instanceIp: string;
+        /**
+         * Name of the resource group node. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        instanceName: string;
+        /**
+         * Node status. Valid values: DEPLOYING (deploying), RUNNING (running), DEPLOY_FAILED (deployment failed), RELEASING (releasing), RELEASED (released), EXCEPTION (exception), DEBT_OR_EXPIRED (overdue or expired). Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        instanceStatus: string;
+        /**
+         * Whether the node is isolated.
+         */
+        isolated: boolean;
+        /**
+         * Repair task information.
+         */
+        repairTaskInfo: outputs.Tione.GetBillingResourceGroupInstanceSetRepairTaskInfo;
+        /**
+         * Billing item alias.
+         */
+        specAlias: string;
+        /**
+         * Billing item feature list. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        specFeatures: string[];
+        /**
+         * Billing item ID.
+         */
+        specId: string;
+        /**
+         * Creator.
+         */
+        subUin: string;
+        /**
+         * Total resources of the node. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        totalResource: outputs.Tione.GetBillingResourceGroupInstanceSetTotalResource;
+        /**
+         * Used resources of the node. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        usedResource: outputs.Tione.GetBillingResourceGroupInstanceSetUsedResource;
+        /**
+         * Availability zone name of the node.
+         */
+        zoneName: string;
+    }
+
+    export interface GetBillingResourceGroupInstanceSetAvailableResource {
+        /**
+         * Processor resource, in 1/1000 cores.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cpu: number;
+        /**
+         * Data disk size (GB).
+         */
+        dataDisk: number;
+        /**
+         * Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableRdma: boolean;
+        /**
+         * Number of GPU card resources, in 0.01 units of GpuType.Gpu=100 indicates the use of "1" GPU card. However, this "1" card could refer to a virtualized 1/4 card or a full physical card, depending on the instance type.Example 1: If the instance type includes 1 virtual GPU card, and each virtual GPU card corresponds to 1/4 of a physical T4 card, then GpuType=T4, Gpu=100, and RealGpu=25.Example 2: If the instance type includes 4 full GPU cards, and each card corresponds to 1 physical T4 card, then GpuType=T4, Gpu=400, and RealGpu=400.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpu: number;
+        /**
+         * GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpuType: string;
+        /**
+         * Memory resource, in MB.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        memory: number;
+        /**
+         * RDMA. Value range: [0, 99].
+         */
+        rdma: number;
+        /**
+         * RDMA number.
+         */
+        rdmaNumber: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+         */
+        realGpu: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+         */
+        realGpuDetailSets: outputs.Tione.GetBillingResourceGroupInstanceSetAvailableResourceRealGpuDetailSet[];
+        /**
+         * Root disk size (GB).
+         */
+        rootDisk: number;
+    }
+
+    export interface GetBillingResourceGroupInstanceSetAvailableResourceRealGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: number;
+    }
+
+    export interface GetBillingResourceGroupInstanceSetRepairTaskInfo {
+        /**
+         * Creation time. Note: Beijing time, e.g., 2021-12-01 12:00:00. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        createTime: string;
+        /**
+         * Product type. Valid values: CVM (cloud server), CDH (dedicated host), CPM2.0 (bare metal cloud server).
+         */
+        product: string;
+        /**
+         * Task details.
+         */
+        taskDetail: string;
+        /**
+         * Repair task ID.
+         */
+        taskId: string;
+        /**
+         * Task type ID. Valid values: 101: instance running hidden risk; 102: instance running exception; 103: instance disk exception; 104: instance network connection exception; 105: instance running warning; 106: instance disk warning; 107: instance maintenance upgrade.
+         */
+        taskTypeId: number;
+        /**
+         * Chinese name of the task type.
+         */
+        taskTypeName: string;
+    }
+
+    export interface GetBillingResourceGroupInstanceSetTotalResource {
+        /**
+         * Processor resource, in 1/1000 cores.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cpu: number;
+        /**
+         * Data disk size (GB).
+         */
+        dataDisk: number;
+        /**
+         * Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableRdma: boolean;
+        /**
+         * Number of GPU card resources, in 0.01 units of GpuType.Gpu=100 indicates the use of "1" GPU card. However, this "1" card could refer to a virtualized 1/4 card or a full physical card, depending on the instance type.Example 1: If the instance type includes 1 virtual GPU card, and each virtual GPU card corresponds to 1/4 of a physical T4 card, then GpuType=T4, Gpu=100, and RealGpu=25.Example 2: If the instance type includes 4 full GPU cards, and each card corresponds to 1 physical T4 card, then GpuType=T4, Gpu=400, and RealGpu=400.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpu: number;
+        /**
+         * GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpuType: string;
+        /**
+         * Memory resource, in MB.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        memory: number;
+        /**
+         * RDMA. Value range: [0, 99].
+         */
+        rdma: number;
+        /**
+         * RDMA number.
+         */
+        rdmaNumber: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+         */
+        realGpu: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+         */
+        realGpuDetailSets: outputs.Tione.GetBillingResourceGroupInstanceSetTotalResourceRealGpuDetailSet[];
+        /**
+         * Root disk size (GB).
+         */
+        rootDisk: number;
+    }
+
+    export interface GetBillingResourceGroupInstanceSetTotalResourceRealGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: number;
+    }
+
+    export interface GetBillingResourceGroupInstanceSetUsedResource {
+        /**
+         * Processor resource, in 1/1000 cores.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cpu: number;
+        /**
+         * Data disk size (GB).
+         */
+        dataDisk: number;
+        /**
+         * Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableRdma: boolean;
+        /**
+         * Number of GPU card resources, in 0.01 units of GpuType.Gpu=100 indicates the use of "1" GPU card. However, this "1" card could refer to a virtualized 1/4 card or a full physical card, depending on the instance type.Example 1: If the instance type includes 1 virtual GPU card, and each virtual GPU card corresponds to 1/4 of a physical T4 card, then GpuType=T4, Gpu=100, and RealGpu=25.Example 2: If the instance type includes 4 full GPU cards, and each card corresponds to 1 physical T4 card, then GpuType=T4, Gpu=400, and RealGpu=400.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpu: number;
+        /**
+         * GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpuType: string;
+        /**
+         * Memory resource, in MB.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        memory: number;
+        /**
+         * RDMA. Value range: [0, 99].
+         */
+        rdma: number;
+        /**
+         * RDMA number.
+         */
+        rdmaNumber: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+         */
+        realGpu: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+         */
+        realGpuDetailSets: outputs.Tione.GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSet[];
+        /**
+         * Root disk size (GB).
+         */
+        rootDisk: number;
+    }
+
+    export interface GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: number;
+    }
+
+    export interface GetEventsEvent {
+        /**
+         * Number of times the event occurred. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        count: number;
+        /**
+         * Time when the event first occurred. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        firstTimestamp: string;
+        /**
+         * ID of the data source, a random token.
+         */
+        id: string;
+        /**
+         * Time when the event last occurred. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        lastTimestamp: string;
+        /**
+         * Specific information of the event. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        message: string;
+        /**
+         * Type of the resource associated with the event. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        resourceKind: string;
+        /**
+         * Name of the resource associated with the event. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        resourceName: string;
+        /**
+         * Type of the event. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        type: string;
+    }
+
+    export interface GetEventsFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetImagesFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetImagesPresetImageList {
+        /**
+         * Applicable modules.
+         */
+        applicableModuleLists: string[];
+        /**
+         * Chip types.
+         */
+        chipTypeLists: string[];
+        /**
+         * Runtime library version.
+         */
+        computeLibVersion: string;
+        /**
+         * Entry time. Format: YYYY-MM-DDThh:mm:ssZ.
+         */
+        createTime: string;
+        /**
+         * Image description.
+         */
+        description: string;
+        /**
+         * Extended attributes.
+         */
+        extraAttributeLists: outputs.Tione.GetImagesPresetImageListExtraAttributeList[];
+        /**
+         * Framework name.
+         */
+        framework: string;
+        /**
+         * Framework version.
+         */
+        frameworkVersion: string;
+        /**
+         * Image ID.
+         */
+        imageId: string;
+        /**
+         * Name of the image.
+         */
+        imageName: string;
+        /**
+         * Image repository name.
+         */
+        imageRepo: string;
+        /**
+         * Size of the image.
+         */
+        imageSize: string;
+        /**
+         * Image tag.
+         */
+        imageTag: string;
+        /**
+         * Image type. Valid values: TCR: TCR-type image.
+         */
+        imageType: string;
+        /**
+         * Image URL address.
+         */
+        imageUrl: string;
+        /**
+         * Whether it is the latest stable version.
+         */
+        isLatestStable: boolean;
+        /**
+         * Operating system.
+         */
+        os: string;
+        /**
+         * Python version.
+         */
+        pythonVersion: string;
+        /**
+         * Runtime library list.
+         */
+        runtimeLibLists: outputs.Tione.GetImagesPresetImageListRuntimeLibList[];
+        /**
+         * Usage scenario.
+         */
+        scenario: string;
+        /**
+         * Whether distributed deployment is supported.
+         */
+        supportDistributedDeploy: boolean;
+        /**
+         * List of supported GPUs.
+         */
+        supportGpuLists: string[];
+        /**
+         * Update time. Format: YYYY-MM-DDThh:mm:ssZ.
+         */
+        updateTime: string;
+        /**
+         * Image version number (internal).
+         */
+        version: number;
+    }
+
+    export interface GetImagesPresetImageListExtraAttributeList {
+        /**
+         * Attribute key. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        key: string;
+        /**
+         * When it is 'List', the attribute value takes Values; otherwise, it takes Value. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        type: string;
+        /**
+         * Attribute value. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        value: string;
+        /**
+         * Attribute value list. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        values: string[];
+    }
+
+    export interface GetImagesPresetImageListRuntimeLibList {
+        /**
+         * Runtime library name.
+         */
+        name: string;
+        /**
+         * Image version number (internal).
+         */
+        version: string;
+    }
+
+    export interface GetLogsContent {
+        /**
+         * ID of the data source, a random token.
+         */
+        id: string;
+        /**
+         * Content of a single log. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        message: string;
+        /**
+         * ID of the log reporting request packet.
+         */
+        pkgId: string;
+        /**
+         * ID of the log within the request packet.
+         */
+        pkgLogId: string;
+        /**
+         * Pod name, that is, the Pod of the service to query; it corresponds to the Service parameter, and the way to obtain PodName differs by Service type, as follows: Service type TRAIN: call the [DescribeTrainingTaskPods](https://cloud.tencent.com/document/product/851/75088) API to query the training task pod list; PodName is Response.PodNames in the API return value. Service type NOTEBOOK: call the [DescribeNotebook](https://cloud.tencent.com/document/product/851/95662) API to query Notebook details; PodName is Response.NotebookDetail.PodName in the API return value. Service type INFER: call the [DescribeModelService](https://cloud.tencent.com/document/product/851/82287) API to query single service details; PodName is Response.Service.ServiceInfo.PodInfos in the API return value. Service type BATCH: call the [DescribeBatchTask](https://cloud.tencent.com/document/product/851/80180) API to query batch task details; PodName is Response.BatchTaskDetail. PodList in the API return value. Note: The ending wildcard * is supported.
+         */
+        podName: string;
+        /**
+         * Timestamp of the log (time string in RFC3339 format). Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        timestamp: string;
+    }
+
+    export interface GetLogsFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetNotebooksFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetNotebooksNotebookSet {
+        /**
+         * AppId.
+         */
+        appId: string;
+        /**
+         * Whether to enable automatic termination.
+         */
+        autoStopping: boolean;
+        /**
+         * Automatic stop time.
+         */
+        automaticStopTime: number;
+        /**
+         * Billing amount information, e.g. 2.00 CNY/hour (for postpaid).
+         */
+        billingInfos: string[];
+        /**
+         * Billing status.
+         */
+        chargeStatus: string;
+        /**
+         * Billing mode.
+         */
+        chargeType: string;
+        /**
+         * Creation time.
+         */
+        createTime: string;
+        /**
+         * Description.
+         */
+        description: string;
+        /**
+         * End time.
+         */
+        endTime: string;
+        /**
+         * Container service exposed port configuration.
+         */
+        exposePortConfig: outputs.Tione.GetNotebooksNotebookSetExposePortConfig;
+        /**
+         * Failure reason.
+         */
+        failureReason: string;
+        /**
+         * ID of the data source, a random token.
+         */
+        id: string;
+        /**
+         * Postpaid resource specification name.
+         */
+        instanceTypeAlias: string;
+        /**
+         * Operator information.
+         */
+        latestOperatorInfo: outputs.Tione.GetNotebooksNotebookSetLatestOperatorInfo;
+        /**
+         * Notebook information.
+         */
+        message: string;
+        /**
+         * Notebook name.
+         */
+        name: string;
+        /**
+         * Pod name.
+         */
+        podName: string;
+        /**
+         * Resource configuration.
+         */
+        resourceConf: outputs.Tione.GetNotebooksNotebookSetResourceConf;
+        /**
+         * Prepaid resource group.
+         */
+        resourceGroupId: string;
+        /**
+         * Prepaid dedicated resource group.
+         */
+        resourceGroupInstanceId: string;
+        /**
+         * Prepaid resource group name.
+         */
+        resourceGroupName: string;
+        /**
+         * Running time.
+         */
+        runtimeInSeconds: number;
+        /**
+         * SSH configuration.
+         */
+        sshConfig: outputs.Tione.GetNotebooksNotebookSetSshConfig;
+        /**
+         * Start time.
+         */
+        startTime: string;
+        /**
+         * Status.
+         */
+        status: string;
+        /**
+         * Sub-user ID.
+         */
+        subUin: string;
+        /**
+         * Sub-user name.
+         */
+        subUinName: string;
+        /**
+         * Tag configuration.
+         */
+        tags: outputs.Tione.GetNotebooksNotebookSetTag[];
+        /**
+         * Update time.
+         */
+        updateTime: string;
+        /**
+         * Notebook user type.
+         */
+        userTypes: string[];
+        /**
+         * Storage volume size.
+         */
+        volumeSizeInGb: number;
+        /**
+         * CFS storage configuration.
+         */
+        volumeSourceCfs: outputs.Tione.GetNotebooksNotebookSetVolumeSourceCfs;
+        /**
+         * GooseFS storage configuration.
+         */
+        volumeSourceGooseFs: outputs.Tione.GetNotebooksNotebookSetVolumeSourceGooseFs;
+        /**
+         * Storage type. Valid values: FREE: free storage for prepaid; CLOUD_PREMIUM: high-performance cloud disk; CLOUD_SSD: SSD cloud disk; CFS: CFS storage, including NFS and turbo.
+         */
+        volumeSourceType: string;
+    }
+
+    export interface GetNotebooksNotebookSetExposePortConfig {
+        /**
+         * CLB domain.
+         */
+        clbHost: string;
+        /**
+         * CLB ID.
+         */
+        clbId: string;
+        /**
+         * Whether to enable exposing container service ports.
+         */
+        enable: boolean;
+        /**
+         * VPC ID.
+         */
+        vpcId: string;
+    }
+
+    export interface GetNotebooksNotebookSetLatestOperatorInfo {
+        /**
+         * Whether it is a platform operation.
+         */
+        isPlatformOperator: boolean;
+        /**
+         * Operation type.
+         */
+        operationType: string;
+        /**
+         * Sub-user ID.
+         */
+        subUin: string;
+        /**
+         * Sub-user name.
+         */
+        subUinName: string;
+    }
+
+    export interface GetNotebooksNotebookSetResourceConf {
+        /**
+         * CPU processor resource, in units of 1/1000 core (for prepaid).
+         */
+        cpu: number;
+        /**
+         * GPU card resource, in units of 1/100 card; for example, when GpuType=T4, 1 GPU = 1/100 T4 card (for prepaid).
+         */
+        gpu: number;
+        /**
+         * GpuType card type. Refer to the corresponding card type on the resource group, e.g. H800, A800, A100, T4, P4, V100 (for prepaid).
+         */
+        gpuType: string;
+        /**
+         * Compute specification (for postpaid). Valid values: TI.S.LARGE.POST: 4C8G; TI.S.2XLARGE16.POST: 8C16G; TI.S.2XLARGE32.POST: 8C32G; TI.S.4XLARGE32.POST: 16C32G; TI.S.4XLARGE64.POST: 16C64G; TI.S.6XLARGE48.POST: 24C48G; TI.S.6XLARGE96.POST: 24C96G; TI.S.8XLARGE64.POST: 32C64G; TI.S.8XLARGE128.POST: 32C128G; TI.GN10.2XLARGE40.POST: 8C40G V100*1; TI.GN10.5XLARGE80.POST: 18C80G V100*2; TI.GN10.10XLARGE160.POST: 32C160G V100*4; TI.GN10.20XLARGE320.POST: 72C320G V100*8; TI.GN7.8XLARGE128.POST: 32C128G T4*1; TI.GN7.10XLARGE160.POST: 40C160G T4*2; TI.GN7.20XLARGE320.POST: 80C320G T4*4. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        instanceType: string;
+        /**
+         * Memory resource, in units of 1M (for prepaid).
+         */
+        memory: number;
+    }
+
+    export interface GetNotebooksNotebookSetSshConfig {
+        /**
+         * Whether to disable shared public network access for SSH. Takes effect only when SSHConfig.Enable is true. false or not specified means using the shared public network entry; true means enabling only task SSH without applying for a shared public network entry. Default: false.
+         */
+        disableSharedPublicAccess: boolean;
+        /**
+         * Whether to enable exposing container service ports.
+         */
+        enable: boolean;
+        /**
+         * Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        isAddressChanged: boolean;
+        /**
+         * Login command. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        loginCommand: string;
+        /**
+         * Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        podSshInfo: outputs.Tione.GetNotebooksNotebookSetSshConfigPodSshInfo;
+        /**
+         * Port number. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        port: number;
+        /**
+         * Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        publicKey: string;
+    }
+
+    export interface GetNotebooksNotebookSetSshConfigPodSshInfo {
+        /**
+         * IP address of the Pod.
+         */
+        host: string;
+        /**
+         * Login command. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        loginCommand: string;
+        /**
+         * Port number. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        port: number;
+    }
+
+    export interface GetNotebooksNotebookSetTag {
+        /**
+         * Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagKey: string;
+        /**
+         * Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagValue: string;
+    }
+
+    export interface GetNotebooksNotebookSetVolumeSourceCfs {
+        /**
+         * ID of the data source, a random token.
+         */
+        id: string;
+        /**
+         * Whether the storage is platform preset.
+         */
+        isPresetStorage: boolean;
+        /**
+         * Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        mountType: string;
+        /**
+         * Storage path.
+         */
+        path: string;
+        /**
+         * Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        protocol: string;
+    }
+
+    export interface GetNotebooksNotebookSetVolumeSourceGooseFs {
+        /**
+         * GooseFS FUSE, supports user-defined configuration; the input format is parameter names separated by spaces.
+         */
+        fuseOptions: string;
+        /**
+         * ID of the data source, a random token.
+         */
+        id: string;
+        /**
+         * Mount parameters of the client, comma-separated parameter names.
+         */
+        mountOptions: string;
+        /**
+         * GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        nameSpace: string;
+        /**
+         * Storage path.
+         */
+        path: string;
+        /**
+         * GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        type: string;
+    }
+
+    export interface GetNotebooksTagFilter {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Multiple tag values.
+         */
+        tagValues?: string[];
+    }
+
+    export interface GetTrainingTasksFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetTrainingTasksTagFilter {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Multiple tag values.
+         */
+        tagValues?: string[];
+    }
+
+    export interface GetTrainingTasksTrainingTaskSet {
+        /**
+         * Task AppId.
+         */
+        appId: string;
+        /**
+         * Billing amount information, e.g., 2.00 CNY/hour (pay-as-you-go).
+         */
+        billingInfo: string;
+        /**
+         * Callback URL. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        callbackUrl: string;
+        /**
+         * Billing status, e.g., BILLING (billing in progress), ARREARS_STOP (stopped due to arrears), NOT_BILLING (not billed).
+         */
+        chargeStatus: string;
+        /**
+         * Billing mode.
+         */
+        chargeType: string;
+        /**
+         * Creation time.
+         */
+        createTime: string;
+        /**
+         * Training end time. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        endTime: string;
+        /**
+         * Environment variables.
+         */
+        envs: outputs.Tione.GetTrainingTasksTrainingTaskSetEnv[];
+        /**
+         * Failure reason. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        failureReason: string;
+        /**
+         * Framework runtime environment. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        frameworkEnvironment: string;
+        /**
+         * Framework name. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        frameworkName: string;
+        /**
+         * Training framework version. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        frameworkVersion: string;
+        /**
+         * ID of the data source, a random token.
+         */
+        id: string;
+        /**
+         * Custom image information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageInfo: outputs.Tione.GetTrainingTasksTrainingTaskSetImageInfo;
+        /**
+         * Operator information.
+         */
+        latestOperatorInfo: outputs.Tione.GetTrainingTasksTrainingTaskSetLatestOperatorInfo;
+        /**
+         * Task message. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        message: string;
+        /**
+         * Training task name.
+         */
+        name: string;
+        /**
+         * Training output.
+         */
+        output: outputs.Tione.GetTrainingTasksTrainingTaskSetOutput;
+        /**
+         * Resource configuration.
+         */
+        resourceConfigInfos: outputs.Tione.GetTrainingTasksTrainingTaskSetResourceConfigInfo[];
+        /**
+         * Dedicated resource group for prepaid billing. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        resourceGroupId: string;
+        /**
+         * Dedicated resource group name for prepaid billing.
+         */
+        resourceGroupName: string;
+        /**
+         * Runtime in seconds. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        runtimeInSeconds: number;
+        /**
+         * Training start time. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        startTime: string;
+        /**
+         * Task status. Valid values: SUBMITTING (submitting), PENDING (waiting in queue), STARTING (starting), RUNNING (running), STOPPING (stopping), STOPPED (stopped), FAILED (failed), SUCCEED (completed), SUBMIT_FAILED (submission failed).
+         */
+        status: string;
+        /**
+         * Task sub-account UIN information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        subUin: string;
+        /**
+         * Task creator name. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        subUinName: string;
+        /**
+         * Tag configuration. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tags: outputs.Tione.GetTrainingTasksTrainingTaskSetTag[];
+        /**
+         * Training mode, e.g., PS_WORKER, DDP, MPI, HOROVOD. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        trainingMode: string;
+        /**
+         * Update time.
+         */
+        updateTime: string;
+    }
+
+    export interface GetTrainingTasksTrainingTaskSetEnv {
+        /**
+         * Whether it is invisible to the outside. When true, the Value of this environment variable is a sensitive value.
+         */
+        isPrivate: boolean;
+        /**
+         * Training task name.
+         */
+        name: string;
+        /**
+         * Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: string;
+    }
+
+    export interface GetTrainingTasksTrainingTaskSetImageInfo {
+        /**
+         * Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        allowSaveAllContent: boolean;
+        /**
+         * Image name.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageName: string;
+        /**
+         * Username and password information of the image repository (required only when ImageType is CUSTOM for a third-party image). Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageSecret: outputs.Tione.GetTrainingTasksTrainingTaskSetImageInfoImageSecret;
+        /**
+         * Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+         */
+        imageType: string;
+        /**
+         * Image address.
+         */
+        imageUrl: string;
+        /**
+         * Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryId: string;
+        /**
+         * Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryRegion: string;
+        /**
+         * Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        supportDataPipeline: boolean;
+    }
+
+    export interface GetTrainingTasksTrainingTaskSetImageInfoImageSecret {
+        /**
+         * KMS public key ID used to encrypt the password. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        keyId: string;
+        /**
+         * Password, base64 encoded; when keyId is not empty, the password is encrypted. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        password: string;
+        /**
+         * User credential ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        secretId: string;
+        /**
+         * Username. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        username: string;
+    }
+
+    export interface GetTrainingTasksTrainingTaskSetLatestOperatorInfo {
+        /**
+         * Whether the operation is performed by the platform.
+         */
+        isPlatformOperator: boolean;
+        /**
+         * Operation type.
+         */
+        operationType: string;
+        /**
+         * Task sub-account UIN information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        subUin: string;
+        /**
+         * Task creator name. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        subUinName: string;
+    }
+
+    export interface GetTrainingTasksTrainingTaskSetOutput {
+        /**
+         * Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        bucket: string;
+        /**
+         * Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+         */
+        mountParams: string;
+        /**
+         * Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        paths: string[];
+        /**
+         * Region.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        region: string;
+    }
+
+    export interface GetTrainingTasksTrainingTaskSetResourceConfigInfo {
+        /**
+         * Number of CPU cores, which is required to be configured when resource groups are used. Unit: 1/1000, where 1000 represents 1 core.
+         */
+        cpu: number;
+        /**
+         * Number of GPU cards, which is required to be configured when resource groups are used. Unit: 1/100, where 100 represents 1 card.
+         */
+        gpu: number;
+        /**
+         * GPU card type, which is required to be configured when resource groups are used.
+         */
+        gpuType: string;
+        /**
+         * Number of compute nodes.
+         */
+        instanceNum: number;
+        /**
+         * CVM instance specification ID. CVM instance specification (for postpaid billing). Valid values: TI.S.LARGE.POST: 4C8G TI.S.2XLARGE16.POST: 8C16G TI.S.2XLARGE32.POST: 8C32G TI.S.4XLARGE32.POST: 16C32G TI.S.4XLARGE64.POST: 16C64G TI.S.6XLARGE48.POST: 24C48G TI.S.6XLARGE96.POST: 24C96G TI.S.8XLARGE64.POST: 32C64G TI.S.8XLARGE128.POST: 32C128G TI.GN10.2XLARGE40.POST: 8C40G V100*1 TI.GN10.5XLARGE80.POST: 18C80G V100*2 TI.GN10.10XLARGE160.POST: 32C160G V100*4 TI.GN10.20XLARGE320.POST: 72C320G V100*8 TI.GN7.8XLARGE128.POST: 32C128G T4*1 TI.GN7.10XLARGE160.POST: 40C160G T4*2 TI.GN7.20XLARGE320.POST: 80C32.
+         */
+        instanceType: string;
+        /**
+         * CVM instance specification name. CVM instance specification (for postpaid billing). Valid values: 4C8G 8C16G 8C32G 16C32G 6C64G 24C48G 24C96G 32C64G 32C128G 8C40G V100*1 8C80G V100*2 32C160G V100*4 72C320G V100*8 32C128G T4*1 40C160G T4*2 80C32.
+         */
+        instanceTypeAlias: string;
+        /**
+         * Memory size, in MB. This parameter needs to be configured when resource groups are used.
+         */
+        memory: number;
+        /**
+         * RDMA configuration. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        rdmaConfig: outputs.Tione.GetTrainingTasksTrainingTaskSetResourceConfigInfoRdmaConfig;
+        /**
+         * Role. For example, PS, WORKER, DRIVER, and EXECUTOR.
+         */
+        role: string;
+    }
+
+    export interface GetTrainingTasksTrainingTaskSetResourceConfigInfoRdmaConfig {
+        /**
+         * Whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enable: boolean;
+    }
+
+    export interface GetTrainingTasksTrainingTaskSetTag {
+        /**
+         * Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagKey: string;
+        /**
+         * Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagValue: string;
+    }
+
+    export interface ModelServiceCronScaleJob {
+        /**
+         * Exception periods, defined by Cron expressions, during which tasks are not executed. Up to 3 Cron expressions are supported.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        excludeDates?: string[];
+        /**
+         * Maximum target.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        maxReplicas?: number;
+        /**
+         * Minimum target.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        minReplicas?: number;
+        /**
+         * Scheduled task name.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name?: string;
+        /**
+         * Cron expression, which identifies the task execution time, and is accurate to minutes.
+         */
+        schedule: string;
+        /**
+         * Number of target instances.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        targetReplicas?: number;
+    }
+
+    export interface ModelServiceEnv {
+        /**
+         * Whether it is invisible to the outside. When true, the Value of this environment variable is a sensitive value.
+         */
+        isPrivate?: boolean;
+        /**
+         * Environment variable key.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name?: string;
+        /**
+         * Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value?: string;
+    }
+
+    export interface ModelServiceGatewayConfig {
+        /**
+         * Gateway type.
+         */
+        gatewayType?: string;
+        /**
+         * Header field name used for consistent hashing.
+         */
+        hashHeaderKey?: string;
+        /**
+         * Gateway scheduling algorithm, such as round-robin and consistent hashing.
+         */
+        schedulingAlgorithm?: string;
+    }
+
+    export interface ModelServiceGatewayLogConfig {
+        /**
+         * Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        logsetId: string;
+        /**
+         * Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        topicId: string;
+    }
+
+    export interface ModelServiceHealthProbe {
+        /**
+         * Liveness probe.
+         */
+        livenessProbe?: outputs.Tione.ModelServiceHealthProbeLivenessProbe;
+        /**
+         * Readiness probe.
+         */
+        readinessProbe?: outputs.Tione.ModelServiceHealthProbeReadinessProbe;
+        /**
+         * Startup probe.
+         */
+        startupProbe?: outputs.Tione.ModelServiceHealthProbeStartupProbe;
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbe {
+        /**
+         * Number of acknowledged failed detections.
+         */
+        failureThreshold?: number;
+        /**
+         * Delay in waiting for a service startup.
+         */
+        initialDelaySeconds?: number;
+        /**
+         * Polling check interval.
+         */
+        periodSeconds?: number;
+        /**
+         * Probe action.
+         */
+        probeAction?: outputs.Tione.ModelServiceHealthProbeLivenessProbeProbeAction;
+        /**
+         * Number of acknowledged successful detections. The default values for readiness, liveness, and startup statuses are 3, 1, and 1.
+         */
+        successThreshold?: number;
+        /**
+         * Check timeout duration.
+         */
+        timeoutSeconds?: number;
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbeProbeAction {
+        /**
+         * Probe type. The default value is HTTPGet. Valid values: HTTPGet, Exec, and TCPSocket.
+         */
+        actionType?: string;
+        /**
+         * Executes check command action.
+         */
+        exec?: outputs.Tione.ModelServiceHealthProbeLivenessProbeProbeActionExec;
+        /**
+         * HTTP GET action.
+         */
+        httpGet?: outputs.Tione.ModelServiceHealthProbeLivenessProbeProbeActionHttpGet;
+        /**
+         * TCP Socket check action.
+         */
+        tcpSocket?: outputs.Tione.ModelServiceHealthProbeLivenessProbeProbeActionTcpSocket;
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbeProbeActionExec {
+        /**
+         * Execution command list.
+         */
+        commands?: string[];
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbeProbeActionHttpGet {
+        /**
+         * HTTP path.
+         */
+        path?: string;
+        /**
+         * Called port.
+         */
+        port?: number;
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbeProbeActionTcpSocket {
+        /**
+         * Called port.
+         */
+        port?: number;
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbe {
+        /**
+         * Number of acknowledged failed detections.
+         */
+        failureThreshold?: number;
+        /**
+         * Delay in waiting for a service startup.
+         */
+        initialDelaySeconds?: number;
+        /**
+         * Polling check interval.
+         */
+        periodSeconds?: number;
+        /**
+         * Probe action.
+         */
+        probeAction?: outputs.Tione.ModelServiceHealthProbeReadinessProbeProbeAction;
+        /**
+         * Number of acknowledged successful detections. The default values for readiness, liveness, and startup statuses are 3, 1, and 1.
+         */
+        successThreshold?: number;
+        /**
+         * Check timeout duration.
+         */
+        timeoutSeconds?: number;
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbeProbeAction {
+        /**
+         * Probe type. The default value is HTTPGet. Valid values: HTTPGet, Exec, and TCPSocket.
+         */
+        actionType?: string;
+        /**
+         * Executes check command action.
+         */
+        exec?: outputs.Tione.ModelServiceHealthProbeReadinessProbeProbeActionExec;
+        /**
+         * HTTP GET action.
+         */
+        httpGet?: outputs.Tione.ModelServiceHealthProbeReadinessProbeProbeActionHttpGet;
+        /**
+         * TCP Socket check action.
+         */
+        tcpSocket?: outputs.Tione.ModelServiceHealthProbeReadinessProbeProbeActionTcpSocket;
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbeProbeActionExec {
+        /**
+         * Execution command list.
+         */
+        commands?: string[];
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbeProbeActionHttpGet {
+        /**
+         * HTTP path.
+         */
+        path?: string;
+        /**
+         * Called port.
+         */
+        port?: number;
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbeProbeActionTcpSocket {
+        /**
+         * Called port.
+         */
+        port?: number;
+    }
+
+    export interface ModelServiceHealthProbeStartupProbe {
+        /**
+         * Number of acknowledged failed detections.
+         */
+        failureThreshold?: number;
+        /**
+         * Delay in waiting for a service startup.
+         */
+        initialDelaySeconds?: number;
+        /**
+         * Polling check interval.
+         */
+        periodSeconds?: number;
+        /**
+         * Probe action.
+         */
+        probeAction?: outputs.Tione.ModelServiceHealthProbeStartupProbeProbeAction;
+        /**
+         * Number of acknowledged successful detections. The default values for readiness, liveness, and startup statuses are 3, 1, and 1.
+         */
+        successThreshold?: number;
+        /**
+         * Check timeout duration.
+         */
+        timeoutSeconds?: number;
+    }
+
+    export interface ModelServiceHealthProbeStartupProbeProbeAction {
+        /**
+         * Probe type. The default value is HTTPGet. Valid values: HTTPGet, Exec, and TCPSocket.
+         */
+        actionType?: string;
+        /**
+         * Executes check command action.
+         */
+        exec?: outputs.Tione.ModelServiceHealthProbeStartupProbeProbeActionExec;
+        /**
+         * HTTP GET action.
+         */
+        httpGet?: outputs.Tione.ModelServiceHealthProbeStartupProbeProbeActionHttpGet;
+        /**
+         * TCP Socket check action.
+         */
+        tcpSocket?: outputs.Tione.ModelServiceHealthProbeStartupProbeProbeActionTcpSocket;
+    }
+
+    export interface ModelServiceHealthProbeStartupProbeProbeActionExec {
+        /**
+         * Execution command list.
+         */
+        commands?: string[];
+    }
+
+    export interface ModelServiceHealthProbeStartupProbeProbeActionHttpGet {
+        /**
+         * HTTP path.
+         */
+        path?: string;
+        /**
+         * Called port.
+         */
+        port?: number;
+    }
+
+    export interface ModelServiceHealthProbeStartupProbeProbeActionTcpSocket {
+        /**
+         * Called port.
+         */
+        port?: number;
+    }
+
+    export interface ModelServiceHorizontalPodAutoscaler {
+        /**
+         * Supported."gpu-util": GPU utilization; value range: 10-100. "cpu-util": CPU utilization; value range: 10-100. "memory-util": memory utilization; value range: 10-100. "service-qps": the QPS value of single instances; value range: 1-5000."concurrency-util": the number of concurrent requests of single instances. Value range: 1-100000.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        hpaMetrics: outputs.Tione.ModelServiceHorizontalPodAutoscalerHpaMetric[];
+        /**
+         * Maximum number of instances.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        maxReplicas: number;
+        /**
+         * Minimum number of instances.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        minReplicas: number;
+        /**
+         * Scale-in cooldown period, in seconds.
+         */
+        scaleDownStabilizationWindowSeconds?: number;
+        /**
+         * Scale-out cooldown period, in seconds.
+         */
+        scaleUpStabilizationWindowSeconds?: number;
+    }
+
+    export interface ModelServiceHorizontalPodAutoscalerHpaMetric {
+        /**
+         * Metric name.
+         */
+        name: string;
+        /**
+         * Metric value.
+         */
+        value: number;
+    }
+
+    export interface ModelServiceImageInfo {
+        /**
+         * Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        allowSaveAllContent?: boolean;
+        /**
+         * Image name.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageName?: string;
+        /**
+         * Username and password information of the image repository (required only when ImageType is CUSTOM for a third-party image). Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageSecret?: outputs.Tione.ModelServiceImageInfoImageSecret;
+        /**
+         * Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+         */
+        imageType: string;
+        /**
+         * Image address.
+         */
+        imageUrl: string;
+        /**
+         * Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryId?: string;
+        /**
+         * Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryRegion?: string;
+        /**
+         * Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        supportDataPipeline?: boolean;
+    }
+
+    export interface ModelServiceImageInfoImageSecret {
+        /**
+         * KMS public key ID used to encrypt the password. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        keyId?: string;
+        /**
+         * Password, base64 encoded; when keyId is not empty, the password is encrypted. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        password?: string;
+        /**
+         * User credential ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        secretId?: string;
+        /**
+         * Username. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        username?: string;
+    }
+
+    export interface ModelServiceLogConfig {
+        /**
+         * Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        logsetId: string;
+        /**
+         * Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        topicId: string;
+    }
+
+    export interface ModelServiceModelInfo {
+        /**
+         * Algorithm framework corresponding to the model (reserved field).Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        algorithmFramework?: string;
+        /**
+         * COS path information.
+         */
+        cosPathInfo?: outputs.Tione.ModelServiceModelInfoCosPathInfo;
+        /**
+         * GooseFSx configuration. This parameter takes effect if ModelSource is GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gooseFsx?: outputs.Tione.ModelServiceModelInfoGooseFsx;
+        /**
+         * Whether it is a private LLM.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        isPrivateModel?: boolean;
+        /**
+         * Model category. Valid values: MultiModal (multi-modal) and LLM (text LLM).
+         */
+        modelCategory?: string;
+        /**
+         * Model format.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        modelFormat?: string;
+        /**
+         * Model ID.
+         */
+        modelId?: string;
+        /**
+         * Model name.
+         */
+        modelName?: string;
+        /**
+         * Model source.
+         */
+        modelSource?: string;
+        /**
+         * Default: NORMAL; accelerated model: ACCELERATE; automatic learning model: AUTO_ML.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        modelType?: string;
+        /**
+         * Model version.
+         */
+        modelVersion?: string;
+        /**
+         * The model version ID is returned by the DescribeTrainingModelVersion API when querying the model.Enter the task ID of the Automated Machine Learning (AutoML) model.
+         */
+        modelVersionId: string;
+        /**
+         * Data source configurations.
+         */
+        publicDataSource?: outputs.Tione.ModelServiceModelInfoPublicDataSource;
+    }
+
+    export interface ModelServiceModelInfoCosPathInfo {
+        /**
+         * Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        bucket: string;
+        /**
+         * Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+         */
+        mountParams?: string;
+        /**
+         * Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        paths: string[];
+        /**
+         * Region.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        region: string;
+    }
+
+    export interface ModelServiceModelInfoGooseFsx {
+        /**
+         * GooseFSx instance ID.
+         */
+        id?: string;
+        /**
+         * Path to mount the GooseFSx instance.
+         */
+        path?: string;
+    }
+
+    export interface ModelServiceModelInfoPublicDataSource {
+        /**
+         * Data source ID.
+         */
+        dataSourceId?: string;
+        /**
+         * Relative subpath to the data source.
+         */
+        subPath?: string;
+    }
+
+    export interface ModelServiceResourceSupplyAttribute {
+        /**
+         * Cluster type. Enumeration values: DEFAULT: default cluster; THIRD: third-party cluster. Default value: DEFAULT.
+         */
+        clusterType: string;
+        /**
+         * Resource supply type. TIDE: tide; SPOT: spot; empty: regular pay-as-you-go.
+         */
+        supplyType: string;
+    }
+
+    export interface ModelServiceResources {
+        /**
+         * Processor resource, in 1/1000 cores.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cpu: number;
+        /**
+         * Data disk size (GB).
+         */
+        dataDisk?: number;
+        /**
+         * Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableRdma?: boolean;
+        /**
+         * Number of GPU card resources, in 0.01 units of GpuType.Gpu=100 indicates the use of "1" GPU card. However, this "1" card could refer to a virtualized 1/4 card or a full physical card, depending on the instance type.Example 1: If the instance type includes 1 virtual GPU card, and each virtual GPU card corresponds to 1/4 of a physical T4 card, then GpuType=T4, Gpu=100, and RealGpu=25.Example 2: If the instance type includes 4 full GPU cards, and each card corresponds to 1 physical T4 card, then GpuType=T4, Gpu=400, and RealGpu=400.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpu?: number;
+        /**
+         * GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpuType?: string;
+        /**
+         * Memory resource, in MB.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        memory: number;
+        /**
+         * RDMA. Value range: [0, 99].
+         */
+        rdma?: number;
+        /**
+         * RDMA number.
+         */
+        rdmaNumber?: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+         */
+        realGpu: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+         */
+        realGpuDetailSets: outputs.Tione.ModelServiceResourcesRealGpuDetailSet[];
+        /**
+         * Root disk size (GB).
+         */
+        rootDisk?: number;
+    }
+
+    export interface ModelServiceResourcesRealGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: number;
+    }
+
+    export interface ModelServiceRollingUpdate {
+        /**
+         * Maximum number of new instances during rolling updates.
+         */
+        maxSurge?: outputs.Tione.ModelServiceRollingUpdateMaxSurge;
+        /**
+         * Maximum unavailability for rolling updates.
+         */
+        maxUnavailable?: outputs.Tione.ModelServiceRollingUpdateMaxUnavailable;
+    }
+
+    export interface ModelServiceRollingUpdateMaxSurge {
+        /**
+         * Valid values: Num and Percent, which indicate quantity and percentage respectively. The default value is Num.
+         */
+        type?: string;
+        /**
+         * Numeric value.
+         */
+        value?: number;
+    }
+
+    export interface ModelServiceRollingUpdateMaxUnavailable {
+        /**
+         * Valid values: Num and Percent, which indicate quantity and percentage respectively. The default value is Num.
+         */
+        type?: string;
+        /**
+         * Numeric value.
+         */
+        value?: number;
+    }
+
+    export interface ModelServiceScheduledAction {
+        /**
+         * Whether to stop the service on schedule. Valid values: true and false. If the value is true, ScheduleStopTime is required. If the value is false, ScheduleStopTime does not take effect.
+         */
+        scheduleStop?: boolean;
+        /**
+         * Time to execute the scheduled stop. Format: "2022-01-26T19:46:22+08:00".
+         */
+        scheduleStopTime?: string;
+    }
+
+    export interface ModelServiceServiceEip {
+        /**
+         * Whether to enable access from the TI-ONE private network to external resources.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableEip?: boolean;
+        /**
+         * User subnet ID.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        subnetId?: string;
+        /**
+         * User VPC ID.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        vpcId?: string;
+    }
+
+    export interface ModelServiceServiceLimit {
+        /**
+         * Whether to enable the maximum concurrency quantity limit for a single instance. Valid values: true and false. If the value is true, InstanceReqLimit is required. If the value is false, InstanceReqLimit does not take effect.
+         */
+        enableInstanceReqLimit?: boolean;
+        /**
+         * Whether to enable throttling and speed limit at the instance level. Valid values: true and false. If the value is true, InstanceRpsLimit is required. If the value is false, InstanceRpsLimit does not take effect.
+         */
+        enableInstanceRpsLimit?: boolean;
+        /**
+         * Maximum concurrency for each service instance.
+         */
+        instanceReqLimit?: number;
+        /**
+         * Speed limit for the requests per second (RPS) of each service instance. 0 indicates no throttling.
+         */
+        instanceRpsLimit?: number;
+    }
+
+    export interface ModelServiceSidecar {
+        /**
+         * Image information.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageInfo?: outputs.Tione.ModelServiceSidecarImageInfo;
+    }
+
+    export interface ModelServiceSidecarImageInfo {
+        /**
+         * Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        allowSaveAllContent?: boolean;
+        /**
+         * Image name.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageName?: string;
+        /**
+         * Username and password information of the image repository (required only when ImageType is CUSTOM for a third-party image). Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageSecret?: outputs.Tione.ModelServiceSidecarImageInfoImageSecret;
+        /**
+         * Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+         */
+        imageType: string;
+        /**
+         * Image address.
+         */
+        imageUrl: string;
+        /**
+         * Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryId?: string;
+        /**
+         * Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryRegion?: string;
+        /**
+         * Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        supportDataPipeline?: boolean;
+    }
+
+    export interface ModelServiceSidecarImageInfoImageSecret {
+        /**
+         * KMS public key ID used to encrypt the password. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        keyId?: string;
+        /**
+         * Password, base64 encoded; when keyId is not empty, the password is encrypted. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        password?: string;
+        /**
+         * User credential ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        secretId?: string;
+        /**
+         * Username. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        username?: string;
+    }
+
+    export interface ModelServiceTag {
+        /**
+         * Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagKey: string;
+        /**
+         * Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagValue: string;
+    }
+
+    export interface ModelServiceTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+         */
+        update?: string;
+    }
+
+    export interface ModelServiceVolumeMount {
+        /**
+         * Cloud File Storage (CFS) configuration information.
+         */
+        cfsConfig?: outputs.Tione.ModelServiceVolumeMountCfsConfig;
+        /**
+         * Mounting path in the custom container.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        mountPath?: string;
+        /**
+         * Data source configurations.
+         */
+        publicDataSource?: outputs.Tione.ModelServiceVolumeMountPublicDataSource;
+        /**
+         * Mounting source type. Valid values: CFS and COS. The default value is CFS.
+         */
+        volumeSourceType?: string;
+    }
+
+    export interface ModelServiceVolumeMountCfsConfig {
+        /**
+         * CFS instance ID.
+         */
+        id: string;
+        /**
+         * Whether it is platform preset storage.
+         */
+        isPresetStorage?: boolean;
+        /**
+         * Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        mountType?: string;
+        /**
+         * Storage path.
+         */
+        path: string;
+        /**
+         * Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        protocol?: string;
+    }
+
+    export interface ModelServiceVolumeMountPublicDataSource {
+        /**
+         * Data source ID.
+         */
+        dataSourceId?: string;
+        /**
+         * Relative subpath to the data source.
+         */
+        subPath?: string;
+    }
+
+}
+
 export namespace Tokenhub {
     export interface ApiKeyBinding {
         /**
@@ -130310,6 +132462,32 @@ export namespace Waf {
         matchParams?: string;
     }
 
+    export interface BlockPageCustomHeader {
+        /**
+         * Key information of the custom header.
+         */
+        key?: string;
+        /**
+         * Custom header type. Valid values: default (built-in) and custom (custom).
+         */
+        type?: string;
+        /**
+         * Value information of the custom header.
+         */
+        value?: string;
+    }
+
+    export interface BlockPageTag {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Tag value.
+         */
+        tagValue?: string;
+    }
+
     export interface BotIdRuleData {
         /**
          * Action configuration.
@@ -130888,6 +133066,40 @@ export namespace Waf {
          * TLS version IDNote: This field may return null, indicating that a valid value cannot be obtained.
          */
         versionId: number;
+    }
+
+    export interface GetCustomPageRuleFilter {
+        /**
+         * Exact search or not.
+         */
+        exactMatch: boolean;
+        /**
+         * Field name; Filter Filter the sub-order number (value) by DealName.
+         */
+        name: string;
+        /**
+         * Values after filtering.
+         */
+        values: string[];
+    }
+
+    export interface GetCustomPageRuleRuleList {
+        /**
+         * Domain.
+         */
+        domain: string;
+        /**
+         * Rule ID. If it is empty, the rule applies to the entire domain.
+         */
+        ruleId: string;
+        /**
+         * Scene ID. For a bot custom rule, the scene ID is returned for redirected query.
+         */
+        sceneId: string;
+        /**
+         * Module that the rule belongs to. Valid values: domain, bot, api_limit, applet, acl, cc.
+         */
+        type: string;
     }
 
     export interface GetDomainsDomain {
@@ -131758,6 +133970,32 @@ export namespace Waf {
          * URL path.
          */
         url?: string;
+    }
+
+    export interface ResponsePageCustomHeader {
+        /**
+         * Key information of the custom header.
+         */
+        key?: string;
+        /**
+         * Custom header type. Valid values: `default` (built-in), `custom` (custom).
+         */
+        type?: string;
+        /**
+         * Value information of the custom header.
+         */
+        value?: string;
+    }
+
+    export interface ResponsePageTag {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Tag value.
+         */
+        tagValue?: string;
     }
 
     export interface SaasDomainPort {
@@ -139853,6 +142091,99 @@ export namespace Wedata {
         paramValue?: string;
     }
 
+    export interface ResourceGroupType {
+        /**
+         * Data service resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+         *
+         * - dsT (Test specification)
+         * - dsS (Basic specification)
+         * - dsM (Popular specification)
+         * - dsL (Professional specification).
+         */
+        dataService?: outputs.Wedata.ResourceGroupTypeDataService;
+        /**
+         * Integration resource group, subdivided into real-time resource group and offline resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+         */
+        integration?: outputs.Wedata.ResourceGroupTypeIntegration;
+        /**
+         * Resource group type.
+         *
+         * - Schedule --- Scheduling resource group
+         * - Integration --- Integration resource group
+         * - DataService -- Data service resource group.
+         */
+        resourceGroupType: string;
+        /**
+         * Scheduling resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+         *
+         * - sTest (Test specification)
+         * - sSmall (Basic specification)
+         * - sMedium (Popular specification)
+         * - sLarge (Professional specification).
+         */
+        schedule?: outputs.Wedata.ResourceGroupTypeSchedule;
+    }
+
+    export interface ResourceGroupTypeDataService {
+        /**
+         * Quantity.
+         */
+        number: number;
+        /**
+         * Resource group specification.
+         */
+        specification: string;
+    }
+
+    export interface ResourceGroupTypeIntegration {
+        /**
+         * Offline integration resource group.
+         *
+         * - integrated (Offline data synchronization - 8C16G)
+         * - i16 (Offline data synchronization - 8C32G).
+         */
+        offlineDataSync?: outputs.Wedata.ResourceGroupTypeIntegrationOfflineDataSync;
+        /**
+         * Real-time integration resource group.
+         *
+         * - i32c (Real-time data synchronization - 16C64G).
+         */
+        realTimeDataSync?: outputs.Wedata.ResourceGroupTypeIntegrationRealTimeDataSync;
+    }
+
+    export interface ResourceGroupTypeIntegrationOfflineDataSync {
+        /**
+         * Quantity.
+         */
+        number: number;
+        /**
+         * Resource group specification.
+         */
+        specification: string;
+    }
+
+    export interface ResourceGroupTypeIntegrationRealTimeDataSync {
+        /**
+         * Quantity.
+         */
+        number: number;
+        /**
+         * Resource group specification.
+         */
+        specification: string;
+    }
+
+    export interface ResourceGroupTypeSchedule {
+        /**
+         * Quantity.
+         */
+        number: number;
+        /**
+         * Resource group specification.
+         */
+        specification: string;
+    }
+
     export interface SqlScriptScriptConfig {
         /**
          * Advanced settings, execution configuration parameters, map-json String,String. Encoded in Base64.
@@ -141302,6 +143633,256 @@ export namespace configservice {
         value: string;
     }
 
+    export interface AggregateConfigRuleConfigRule {
+        /**
+         * Account group ID. The aggregate rule is created under this account group.
+         */
+        accountGroupId: string;
+        /**
+         * Account group name.
+         */
+        accountGroupName: string;
+        /**
+         * Non-compliance annotation.
+         */
+        annotations: outputs.configservice.AggregateConfigRuleConfigRuleAnnotation[];
+        /**
+         * Compliance pack ID.
+         */
+        compliancePackId: string;
+        /**
+         * Compliance pack name.
+         */
+        compliancePackName: string;
+        /**
+         * Compliance result.
+         */
+        complianceResult: string;
+        /**
+         * Rule ID.
+         */
+        configRuleId: string;
+        /**
+         * Last rule evaluation time.
+         */
+        configRuleInvokedTime: string;
+        /**
+         * Creation time.
+         */
+        createTime: string;
+        /**
+         * Rule description.
+         */
+        description: string;
+        /**
+         * Resource ID list excluded from rule evaluation.
+         */
+        excludeResourceIdsScopes: string[];
+        /**
+         * Rule template identifier. For system preset rules use the identifier name; for custom rules use the cloud function ARN (region:functionName).
+         */
+        identifier: string;
+        /**
+         * Rule template type. Valid values: `SYSTEM` (system preset), `CUSTOMIZE` (custom).
+         */
+        identifierType: string;
+        /**
+         * Rule input parameter list.
+         */
+        inputParameters: outputs.configservice.AggregateConfigRuleConfigRuleInputParameter[];
+        /**
+         * Rule labels.
+         */
+        labels: string[];
+        /**
+         * Managed parameter detail.
+         */
+        manageInputParameters: outputs.configservice.AggregateConfigRuleConfigRuleManageInputParameter[];
+        /**
+         * Trigger types supported by preset rules.
+         */
+        manageTriggerTypes: string[];
+        /**
+         * Region scope.
+         */
+        regionsScopes: string[];
+        /**
+         * List of supported resource types (e.g. QCS::CAM::User). The rule only applies to resources of the specified types.
+         */
+        resourceTypes: string[];
+        /**
+         * Risk level. Valid values: `1` (high risk), `2` (medium risk), `3` (low risk).
+         */
+        riskLevel: number;
+        /**
+         * Rule name.
+         */
+        ruleName: string;
+        /**
+         * Rule owner user ID.
+         */
+        ruleOwnerId: number;
+        /**
+         * Corresponding cloud function.
+         */
+        serviceFunction: string;
+        /**
+         * Rule trigger conditions.
+         */
+        sourceConditions: outputs.configservice.AggregateConfigRuleConfigRuleSourceCondition[];
+        /**
+         * Rule status. ACTIVE: enabled, NO_ACTIVE: stopped.
+         */
+        status: string;
+        /**
+         * Tag scope list; the rule only applies to resources with the specified tags.
+         */
+        tagsScopes: outputs.configservice.AggregateConfigRuleConfigRuleTagsScope[];
+        /**
+         * Trigger type list, up to 2 entries.
+         */
+        triggerTypes: outputs.configservice.AggregateConfigRuleConfigRuleTriggerType[];
+    }
+
+    export interface AggregateConfigRuleConfigRuleAnnotation {
+        /**
+         * Current resource configuration.
+         */
+        configuration: string;
+        /**
+         * Expected resource configuration.
+         */
+        desiredValue: string;
+        /**
+         * Operator.
+         */
+        operator: string;
+        /**
+         * JSON path of the configuration property.
+         */
+        property: string;
+    }
+
+    export interface AggregateConfigRuleConfigRuleInputParameter {
+        /**
+         * Parameter key.
+         */
+        parameterKey: string;
+        /**
+         * Parameter type: `Require` or `Optional`.
+         */
+        type: string;
+        /**
+         * Parameter value.
+         */
+        value: string;
+    }
+
+    export interface AggregateConfigRuleConfigRuleManageInputParameter {
+        /**
+         * Default value.
+         */
+        defaultValue: string;
+        /**
+         * Rule description.
+         */
+        description: string;
+        /**
+         * Parameter key.
+         */
+        parameterKey: string;
+        /**
+         * Parameter type.
+         */
+        type: string;
+        /**
+         * Value type.
+         */
+        valueType: string;
+    }
+
+    export interface AggregateConfigRuleConfigRuleSourceCondition {
+        /**
+         * Expected resource configuration.
+         */
+        desiredValue: string;
+        /**
+         * Condition when empty.
+         */
+        emptyAs: string;
+        /**
+         * Operator.
+         */
+        operator: string;
+        /**
+         * Whether required.
+         */
+        required: boolean;
+        /**
+         * Configuration path.
+         */
+        selectPath: string;
+    }
+
+    export interface AggregateConfigRuleConfigRuleTagsScope {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
+    }
+
+    export interface AggregateConfigRuleConfigRuleTriggerType {
+        /**
+         * Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+         */
+        maximumExecutionFrequency: string;
+        /**
+         * Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+         */
+        messageType: string;
+    }
+
+    export interface AggregateConfigRuleInputParameter {
+        /**
+         * Parameter key.
+         */
+        parameterKey: string;
+        /**
+         * Parameter type: `Require` or `Optional`.
+         */
+        type?: string;
+        /**
+         * Parameter value.
+         */
+        value?: string;
+    }
+
+    export interface AggregateConfigRuleTagsScope {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Tag value.
+         */
+        tagValue?: string;
+    }
+
+    export interface AggregateConfigRuleTriggerType {
+        /**
+         * Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+         */
+        maximumExecutionFrequency?: string;
+        /**
+         * Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+         */
+        messageType: string;
+    }
+
     export interface AggregatorAggregatorAccount {
         /**
          * Member account name.
@@ -141369,6 +143950,382 @@ export namespace configservice {
          * Parameter value.
          */
         value?: string;
+    }
+
+    export interface GetAggregateConfigRuleEvaluationResultsItem {
+        /**
+         * Assessment result.
+         */
+        annotation: outputs.configservice.GetAggregateConfigRuleEvaluationResultsItemAnnotation;
+        /**
+         * Compliance package ID.
+         */
+        compliancePackId: string;
+        /**
+         * Evaluation result. Valid values: COMPLIANT and NON_COMPLIANT.
+         */
+        complianceType: string;
+        /**
+         * Rule ID.
+         */
+        configRuleId: string;
+        /**
+         * Evaluation initiation time.
+         */
+        configRuleInvokedTime: string;
+        /**
+         * Rule name.
+         */
+        configRuleName: string;
+        /**
+         * Rule initiation type.
+         */
+        invokingEventMessageType: string;
+        /**
+         * Resource ID.
+         */
+        resourceId: string;
+        /**
+         * Resource name.
+         */
+        resourceName: string;
+        /**
+         * Resource owner ID.
+         */
+        resourceOwnerId: number;
+        /**
+         * Resource owner user name.
+         */
+        resourceOwnerName: string;
+        /**
+         * Resource region.
+         */
+        resourceRegion: string;
+        /**
+         * Type.
+         */
+        resourceType: string;
+        /**
+         * Actual evaluation time.
+         */
+        resultRecordedTime: string;
+        /**
+         * Risk level.
+         */
+        riskLevel: number;
+    }
+
+    export interface GetAggregateConfigRuleEvaluationResultsItemAnnotation {
+        /**
+         * Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+         */
+        configuration: string;
+        /**
+         * Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+         */
+        desiredValue: string;
+        /**
+         * Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+         */
+        operator: string;
+        /**
+         * JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+         */
+        property: string;
+    }
+
+    export interface GetAggregateConfigRuleResourceEvaluationResultsItem {
+        /**
+         * Compliance details.
+         */
+        annotation: outputs.configservice.GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation;
+        /**
+         * Resource ID.
+         */
+        resourceId: string;
+        /**
+         * Resource name.
+         */
+        resourceName: string;
+        /**
+         * Resource region.
+         */
+        resourceRegion: string;
+        /**
+         * Resource tag.
+         */
+        resourceTags: outputs.configservice.GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag[];
+        /**
+         * Resource type.
+         */
+        resourceType: string;
+        /**
+         * Rule description.
+         */
+        ruleDescription: string;
+        /**
+         * Rule ID.
+         */
+        ruleId: string;
+        /**
+         * Rule ID.
+         */
+        ruleIdentifier: string;
+        /**
+         * Rule name.
+         */
+        ruleName: string;
+        /**
+         * Account to which the rule belongs.
+         */
+        ruleOwnerId: number;
+        /**
+         * Rule risk level.
+         */
+        ruleRiskLevel: number;
+    }
+
+    export interface GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation {
+        /**
+         * Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+         */
+        configuration: string;
+        /**
+         * Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+         */
+        desiredValue: string;
+        /**
+         * Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+         */
+        operator: string;
+        /**
+         * JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+         */
+        property: string;
+    }
+
+    export interface GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
+    }
+
+    export interface GetAggregateConfigRulesItem {
+        /**
+         * Account group ID.
+         */
+        accountGroupId: string;
+        /**
+         * Account group name.
+         */
+        accountGroupName: string;
+        /**
+         * ["",""].
+         */
+        annotation: outputs.configservice.GetAggregateConfigRulesItemAnnotation;
+        /**
+         * Compliance package ID.
+         */
+        compliancePackId: string;
+        /**
+         * Compliance package name.
+         */
+        compliancePackName: string;
+        /**
+         * Evaluation results.
+         */
+        complianceResult: string;
+        /**
+         * Rule ID.
+         */
+        configRuleId: string;
+        /**
+         * Rule evaluation time Format: YYYY-MM-DD h:i:s.
+         */
+        configRuleInvokedTime: string;
+        /**
+         * Creation time. Format: YYYY-MM-DD h:i:s.
+         */
+        createTime: string;
+        /**
+         * Rule description.
+         */
+        description: string;
+        /**
+         * The rule is invalid for the specified resource ID, meaning that evaluation will not be performed on this resource.
+         */
+        excludeResourceIdsScopes: string[];
+        /**
+         * Rule ID.
+         */
+        identifier: string;
+        /**
+         * CUSTOMIZE: custom rule SYSTEM: managed rule.
+         */
+        identifierType: string;
+        /**
+         * Rule parameters.
+         */
+        inputParameters: outputs.configservice.GetAggregateConfigRulesItemInputParameter[];
+        /**
+         * Rule tags.
+         */
+        labels: string[];
+        /**
+         * Parameter details.
+         */
+        manageInputParameters: outputs.configservice.GetAggregateConfigRulesItemManageInputParameter[];
+        /**
+         * Trigger methods supported by preset rules. ScheduledNotification: periodic trigger ConfigurationItemChangeNotification: Triggered by a change.
+         */
+        manageTriggerTypes: string[];
+        /**
+         * Associated regions.
+         */
+        regionsScopes: string[];
+        /**
+         * Resource types supported by the rule. The rule applies only to resources of the specified resource types.
+         */
+        resourceTypes: string[];
+        /**
+         * Risk level. Valid values: 1: high-risk 2: medium-risk 3: low risk.
+         */
+        riskLevel: number;
+        /**
+         * Rule name.
+         */
+        ruleName: string;
+        /**
+         * ID of the account to which the rule belongs.
+         */
+        ruleOwnerId: number;
+        /**
+         * Function corresponding to the rule.
+         */
+        serviceFunction: string;
+        /**
+         * Rule trigger condition.
+         */
+        sourceConditions: outputs.configservice.GetAggregateConfigRulesItemSourceCondition[];
+        /**
+         * ACTIVE: enable NO_ACTIVE: Disabled.
+         */
+        status: string;
+        /**
+         * Associated tag.
+         */
+        tagsScopes: outputs.configservice.GetAggregateConfigRulesItemTagsScope[];
+        /**
+         * Trigger Type ScheduledNotification: periodic trigger. ConfigurationItemChangeNotification: Triggered by a change.
+         */
+        triggerTypes: outputs.configservice.GetAggregateConfigRulesItemTriggerType[];
+    }
+
+    export interface GetAggregateConfigRulesItemAnnotation {
+        /**
+         * Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+         */
+        configuration: string;
+        /**
+         * Expected value.
+         */
+        desiredValue: string;
+        /**
+         * Operator.
+         */
+        operator: string;
+        /**
+         * JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+         */
+        property: string;
+    }
+
+    export interface GetAggregateConfigRulesItemInputParameter {
+        /**
+         * Parameter name.
+         */
+        parameterKey: string;
+        /**
+         * Parameter type. Valid values: Require (required) and Optional (optional).
+         */
+        type: string;
+        /**
+         * Parameter value.
+         */
+        value: string;
+    }
+
+    export interface GetAggregateConfigRulesItemManageInputParameter {
+        /**
+         * Default value.
+         */
+        defaultValue: string;
+        /**
+         * Rule description.
+         */
+        description: string;
+        /**
+         * Parameter name.
+         */
+        parameterKey: string;
+        /**
+         * Parameter type. Valid values: Require (required) and Optional (optional).
+         */
+        type: string;
+        /**
+         * Value type. Valid values: Integer and String.
+         */
+        valueType: string;
+    }
+
+    export interface GetAggregateConfigRulesItemSourceCondition {
+        /**
+         * Expected value.
+         */
+        desiredValue: string;
+        /**
+         * Compliance status when the condition is empty. Valid values: COMPLIANT, NON_COMPLIANT, and NOT_APPLICABLE.
+         */
+        emptyAs: string;
+        /**
+         * Operator.
+         */
+        operator: string;
+        /**
+         * Whether it is mandatory.
+         */
+        required: boolean;
+        /**
+         * Configuration path.
+         */
+        selectPath: string;
+    }
+
+    export interface GetAggregateConfigRulesItemTagsScope {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
+    }
+
+    export interface GetAggregateConfigRulesItemTriggerType {
+        /**
+         * Triggering time period.
+         */
+        maximumExecutionFrequency: string;
+        /**
+         * Trigger Type.
+         */
+        messageType: string;
     }
 
     export interface GetCompliancePacksCompliancePackList {

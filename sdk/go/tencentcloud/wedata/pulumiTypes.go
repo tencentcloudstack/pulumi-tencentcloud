@@ -14910,6 +14910,1060 @@ func (o RerunTriggerWorkflowRunAsyncAdvancedParamArrayOutput) Index(i pulumi.Int
 	}).(RerunTriggerWorkflowRunAsyncAdvancedParamOutput)
 }
 
+type ResourceGroupType struct {
+	// Data service resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+	//
+	// - dsT (Test specification)
+	// - dsS (Basic specification)
+	// - dsM (Popular specification)
+	// - dsL (Professional specification).
+	DataService *ResourceGroupTypeDataService `pulumi:"dataService"`
+	// Integration resource group, subdivided into real-time resource group and offline resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+	Integration *ResourceGroupTypeIntegration `pulumi:"integration"`
+	// Resource group type.
+	//
+	// - Schedule --- Scheduling resource group
+	// - Integration --- Integration resource group
+	// - DataService -- Data service resource group.
+	ResourceGroupType string `pulumi:"resourceGroupType"`
+	// Scheduling resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+	//
+	// - sTest (Test specification)
+	// - sSmall (Basic specification)
+	// - sMedium (Popular specification)
+	// - sLarge (Professional specification).
+	Schedule *ResourceGroupTypeSchedule `pulumi:"schedule"`
+}
+
+// ResourceGroupTypeInput is an input type that accepts ResourceGroupTypeArgs and ResourceGroupTypeOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeInput` via:
+//
+//	ResourceGroupTypeArgs{...}
+type ResourceGroupTypeInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeOutput() ResourceGroupTypeOutput
+	ToResourceGroupTypeOutputWithContext(context.Context) ResourceGroupTypeOutput
+}
+
+type ResourceGroupTypeArgs struct {
+	// Data service resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+	//
+	// - dsT (Test specification)
+	// - dsS (Basic specification)
+	// - dsM (Popular specification)
+	// - dsL (Professional specification).
+	DataService ResourceGroupTypeDataServicePtrInput `pulumi:"dataService"`
+	// Integration resource group, subdivided into real-time resource group and offline resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+	Integration ResourceGroupTypeIntegrationPtrInput `pulumi:"integration"`
+	// Resource group type.
+	//
+	// - Schedule --- Scheduling resource group
+	// - Integration --- Integration resource group
+	// - DataService -- Data service resource group.
+	ResourceGroupType pulumi.StringInput `pulumi:"resourceGroupType"`
+	// Scheduling resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+	//
+	// - sTest (Test specification)
+	// - sSmall (Basic specification)
+	// - sMedium (Popular specification)
+	// - sLarge (Professional specification).
+	Schedule ResourceGroupTypeSchedulePtrInput `pulumi:"schedule"`
+}
+
+func (ResourceGroupTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupType)(nil)).Elem()
+}
+
+func (i ResourceGroupTypeArgs) ToResourceGroupTypeOutput() ResourceGroupTypeOutput {
+	return i.ToResourceGroupTypeOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeArgs) ToResourceGroupTypeOutputWithContext(ctx context.Context) ResourceGroupTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeOutput)
+}
+
+func (i ResourceGroupTypeArgs) ToResourceGroupTypePtrOutput() ResourceGroupTypePtrOutput {
+	return i.ToResourceGroupTypePtrOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeArgs) ToResourceGroupTypePtrOutputWithContext(ctx context.Context) ResourceGroupTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeOutput).ToResourceGroupTypePtrOutputWithContext(ctx)
+}
+
+// ResourceGroupTypePtrInput is an input type that accepts ResourceGroupTypeArgs, ResourceGroupTypePtr and ResourceGroupTypePtrOutput values.
+// You can construct a concrete instance of `ResourceGroupTypePtrInput` via:
+//
+//	        ResourceGroupTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResourceGroupTypePtrInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypePtrOutput() ResourceGroupTypePtrOutput
+	ToResourceGroupTypePtrOutputWithContext(context.Context) ResourceGroupTypePtrOutput
+}
+
+type resourceGroupTypePtrType ResourceGroupTypeArgs
+
+func ResourceGroupTypePtr(v *ResourceGroupTypeArgs) ResourceGroupTypePtrInput {
+	return (*resourceGroupTypePtrType)(v)
+}
+
+func (*resourceGroupTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupType)(nil)).Elem()
+}
+
+func (i *resourceGroupTypePtrType) ToResourceGroupTypePtrOutput() ResourceGroupTypePtrOutput {
+	return i.ToResourceGroupTypePtrOutputWithContext(context.Background())
+}
+
+func (i *resourceGroupTypePtrType) ToResourceGroupTypePtrOutputWithContext(ctx context.Context) ResourceGroupTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypePtrOutput)
+}
+
+type ResourceGroupTypeOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupType)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeOutput) ToResourceGroupTypeOutput() ResourceGroupTypeOutput {
+	return o
+}
+
+func (o ResourceGroupTypeOutput) ToResourceGroupTypeOutputWithContext(ctx context.Context) ResourceGroupTypeOutput {
+	return o
+}
+
+func (o ResourceGroupTypeOutput) ToResourceGroupTypePtrOutput() ResourceGroupTypePtrOutput {
+	return o.ToResourceGroupTypePtrOutputWithContext(context.Background())
+}
+
+func (o ResourceGroupTypeOutput) ToResourceGroupTypePtrOutputWithContext(ctx context.Context) ResourceGroupTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResourceGroupType) *ResourceGroupType {
+		return &v
+	}).(ResourceGroupTypePtrOutput)
+}
+
+// Data service resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+//
+// - dsT (Test specification)
+// - dsS (Basic specification)
+// - dsM (Popular specification)
+// - dsL (Professional specification).
+func (o ResourceGroupTypeOutput) DataService() ResourceGroupTypeDataServicePtrOutput {
+	return o.ApplyT(func(v ResourceGroupType) *ResourceGroupTypeDataService { return v.DataService }).(ResourceGroupTypeDataServicePtrOutput)
+}
+
+// Integration resource group, subdivided into real-time resource group and offline resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+func (o ResourceGroupTypeOutput) Integration() ResourceGroupTypeIntegrationPtrOutput {
+	return o.ApplyT(func(v ResourceGroupType) *ResourceGroupTypeIntegration { return v.Integration }).(ResourceGroupTypeIntegrationPtrOutput)
+}
+
+// Resource group type.
+//
+// - Schedule --- Scheduling resource group
+// - Integration --- Integration resource group
+// - DataService -- Data service resource group.
+func (o ResourceGroupTypeOutput) ResourceGroupType() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceGroupType) string { return v.ResourceGroupType }).(pulumi.StringOutput)
+}
+
+// Scheduling resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+//
+// - sTest (Test specification)
+// - sSmall (Basic specification)
+// - sMedium (Popular specification)
+// - sLarge (Professional specification).
+func (o ResourceGroupTypeOutput) Schedule() ResourceGroupTypeSchedulePtrOutput {
+	return o.ApplyT(func(v ResourceGroupType) *ResourceGroupTypeSchedule { return v.Schedule }).(ResourceGroupTypeSchedulePtrOutput)
+}
+
+type ResourceGroupTypePtrOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupType)(nil)).Elem()
+}
+
+func (o ResourceGroupTypePtrOutput) ToResourceGroupTypePtrOutput() ResourceGroupTypePtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypePtrOutput) ToResourceGroupTypePtrOutputWithContext(ctx context.Context) ResourceGroupTypePtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypePtrOutput) Elem() ResourceGroupTypeOutput {
+	return o.ApplyT(func(v *ResourceGroupType) ResourceGroupType {
+		if v != nil {
+			return *v
+		}
+		var ret ResourceGroupType
+		return ret
+	}).(ResourceGroupTypeOutput)
+}
+
+// Data service resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+//
+// - dsT (Test specification)
+// - dsS (Basic specification)
+// - dsM (Popular specification)
+// - dsL (Professional specification).
+func (o ResourceGroupTypePtrOutput) DataService() ResourceGroupTypeDataServicePtrOutput {
+	return o.ApplyT(func(v *ResourceGroupType) *ResourceGroupTypeDataService {
+		if v == nil {
+			return nil
+		}
+		return v.DataService
+	}).(ResourceGroupTypeDataServicePtrOutput)
+}
+
+// Integration resource group, subdivided into real-time resource group and offline resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+func (o ResourceGroupTypePtrOutput) Integration() ResourceGroupTypeIntegrationPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupType) *ResourceGroupTypeIntegration {
+		if v == nil {
+			return nil
+		}
+		return v.Integration
+	}).(ResourceGroupTypeIntegrationPtrOutput)
+}
+
+// Resource group type.
+//
+// - Schedule --- Scheduling resource group
+// - Integration --- Integration resource group
+// - DataService -- Data service resource group.
+func (o ResourceGroupTypePtrOutput) ResourceGroupType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ResourceGroupType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Scheduling resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+//
+// - sTest (Test specification)
+// - sSmall (Basic specification)
+// - sMedium (Popular specification)
+// - sLarge (Professional specification).
+func (o ResourceGroupTypePtrOutput) Schedule() ResourceGroupTypeSchedulePtrOutput {
+	return o.ApplyT(func(v *ResourceGroupType) *ResourceGroupTypeSchedule {
+		if v == nil {
+			return nil
+		}
+		return v.Schedule
+	}).(ResourceGroupTypeSchedulePtrOutput)
+}
+
+type ResourceGroupTypeDataService struct {
+	// Quantity.
+	Number int `pulumi:"number"`
+	// Resource group specification.
+	Specification string `pulumi:"specification"`
+}
+
+// ResourceGroupTypeDataServiceInput is an input type that accepts ResourceGroupTypeDataServiceArgs and ResourceGroupTypeDataServiceOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeDataServiceInput` via:
+//
+//	ResourceGroupTypeDataServiceArgs{...}
+type ResourceGroupTypeDataServiceInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeDataServiceOutput() ResourceGroupTypeDataServiceOutput
+	ToResourceGroupTypeDataServiceOutputWithContext(context.Context) ResourceGroupTypeDataServiceOutput
+}
+
+type ResourceGroupTypeDataServiceArgs struct {
+	// Quantity.
+	Number pulumi.IntInput `pulumi:"number"`
+	// Resource group specification.
+	Specification pulumi.StringInput `pulumi:"specification"`
+}
+
+func (ResourceGroupTypeDataServiceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeDataService)(nil)).Elem()
+}
+
+func (i ResourceGroupTypeDataServiceArgs) ToResourceGroupTypeDataServiceOutput() ResourceGroupTypeDataServiceOutput {
+	return i.ToResourceGroupTypeDataServiceOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeDataServiceArgs) ToResourceGroupTypeDataServiceOutputWithContext(ctx context.Context) ResourceGroupTypeDataServiceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeDataServiceOutput)
+}
+
+func (i ResourceGroupTypeDataServiceArgs) ToResourceGroupTypeDataServicePtrOutput() ResourceGroupTypeDataServicePtrOutput {
+	return i.ToResourceGroupTypeDataServicePtrOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeDataServiceArgs) ToResourceGroupTypeDataServicePtrOutputWithContext(ctx context.Context) ResourceGroupTypeDataServicePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeDataServiceOutput).ToResourceGroupTypeDataServicePtrOutputWithContext(ctx)
+}
+
+// ResourceGroupTypeDataServicePtrInput is an input type that accepts ResourceGroupTypeDataServiceArgs, ResourceGroupTypeDataServicePtr and ResourceGroupTypeDataServicePtrOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeDataServicePtrInput` via:
+//
+//	        ResourceGroupTypeDataServiceArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResourceGroupTypeDataServicePtrInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeDataServicePtrOutput() ResourceGroupTypeDataServicePtrOutput
+	ToResourceGroupTypeDataServicePtrOutputWithContext(context.Context) ResourceGroupTypeDataServicePtrOutput
+}
+
+type resourceGroupTypeDataServicePtrType ResourceGroupTypeDataServiceArgs
+
+func ResourceGroupTypeDataServicePtr(v *ResourceGroupTypeDataServiceArgs) ResourceGroupTypeDataServicePtrInput {
+	return (*resourceGroupTypeDataServicePtrType)(v)
+}
+
+func (*resourceGroupTypeDataServicePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeDataService)(nil)).Elem()
+}
+
+func (i *resourceGroupTypeDataServicePtrType) ToResourceGroupTypeDataServicePtrOutput() ResourceGroupTypeDataServicePtrOutput {
+	return i.ToResourceGroupTypeDataServicePtrOutputWithContext(context.Background())
+}
+
+func (i *resourceGroupTypeDataServicePtrType) ToResourceGroupTypeDataServicePtrOutputWithContext(ctx context.Context) ResourceGroupTypeDataServicePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeDataServicePtrOutput)
+}
+
+type ResourceGroupTypeDataServiceOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeDataServiceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeDataService)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeDataServiceOutput) ToResourceGroupTypeDataServiceOutput() ResourceGroupTypeDataServiceOutput {
+	return o
+}
+
+func (o ResourceGroupTypeDataServiceOutput) ToResourceGroupTypeDataServiceOutputWithContext(ctx context.Context) ResourceGroupTypeDataServiceOutput {
+	return o
+}
+
+func (o ResourceGroupTypeDataServiceOutput) ToResourceGroupTypeDataServicePtrOutput() ResourceGroupTypeDataServicePtrOutput {
+	return o.ToResourceGroupTypeDataServicePtrOutputWithContext(context.Background())
+}
+
+func (o ResourceGroupTypeDataServiceOutput) ToResourceGroupTypeDataServicePtrOutputWithContext(ctx context.Context) ResourceGroupTypeDataServicePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResourceGroupTypeDataService) *ResourceGroupTypeDataService {
+		return &v
+	}).(ResourceGroupTypeDataServicePtrOutput)
+}
+
+// Quantity.
+func (o ResourceGroupTypeDataServiceOutput) Number() pulumi.IntOutput {
+	return o.ApplyT(func(v ResourceGroupTypeDataService) int { return v.Number }).(pulumi.IntOutput)
+}
+
+// Resource group specification.
+func (o ResourceGroupTypeDataServiceOutput) Specification() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceGroupTypeDataService) string { return v.Specification }).(pulumi.StringOutput)
+}
+
+type ResourceGroupTypeDataServicePtrOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeDataServicePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeDataService)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeDataServicePtrOutput) ToResourceGroupTypeDataServicePtrOutput() ResourceGroupTypeDataServicePtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeDataServicePtrOutput) ToResourceGroupTypeDataServicePtrOutputWithContext(ctx context.Context) ResourceGroupTypeDataServicePtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeDataServicePtrOutput) Elem() ResourceGroupTypeDataServiceOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeDataService) ResourceGroupTypeDataService {
+		if v != nil {
+			return *v
+		}
+		var ret ResourceGroupTypeDataService
+		return ret
+	}).(ResourceGroupTypeDataServiceOutput)
+}
+
+// Quantity.
+func (o ResourceGroupTypeDataServicePtrOutput) Number() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeDataService) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Number
+	}).(pulumi.IntPtrOutput)
+}
+
+// Resource group specification.
+func (o ResourceGroupTypeDataServicePtrOutput) Specification() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeDataService) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Specification
+	}).(pulumi.StringPtrOutput)
+}
+
+type ResourceGroupTypeIntegration struct {
+	// Offline integration resource group.
+	//
+	// - integrated (Offline data synchronization - 8C16G)
+	// - i16 (Offline data synchronization - 8C32G).
+	OfflineDataSync *ResourceGroupTypeIntegrationOfflineDataSync `pulumi:"offlineDataSync"`
+	// Real-time integration resource group.
+	//
+	// - i32c (Real-time data synchronization - 16C64G).
+	RealTimeDataSync *ResourceGroupTypeIntegrationRealTimeDataSync `pulumi:"realTimeDataSync"`
+}
+
+// ResourceGroupTypeIntegrationInput is an input type that accepts ResourceGroupTypeIntegrationArgs and ResourceGroupTypeIntegrationOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeIntegrationInput` via:
+//
+//	ResourceGroupTypeIntegrationArgs{...}
+type ResourceGroupTypeIntegrationInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeIntegrationOutput() ResourceGroupTypeIntegrationOutput
+	ToResourceGroupTypeIntegrationOutputWithContext(context.Context) ResourceGroupTypeIntegrationOutput
+}
+
+type ResourceGroupTypeIntegrationArgs struct {
+	// Offline integration resource group.
+	//
+	// - integrated (Offline data synchronization - 8C16G)
+	// - i16 (Offline data synchronization - 8C32G).
+	OfflineDataSync ResourceGroupTypeIntegrationOfflineDataSyncPtrInput `pulumi:"offlineDataSync"`
+	// Real-time integration resource group.
+	//
+	// - i32c (Real-time data synchronization - 16C64G).
+	RealTimeDataSync ResourceGroupTypeIntegrationRealTimeDataSyncPtrInput `pulumi:"realTimeDataSync"`
+}
+
+func (ResourceGroupTypeIntegrationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeIntegration)(nil)).Elem()
+}
+
+func (i ResourceGroupTypeIntegrationArgs) ToResourceGroupTypeIntegrationOutput() ResourceGroupTypeIntegrationOutput {
+	return i.ToResourceGroupTypeIntegrationOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeIntegrationArgs) ToResourceGroupTypeIntegrationOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeIntegrationOutput)
+}
+
+func (i ResourceGroupTypeIntegrationArgs) ToResourceGroupTypeIntegrationPtrOutput() ResourceGroupTypeIntegrationPtrOutput {
+	return i.ToResourceGroupTypeIntegrationPtrOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeIntegrationArgs) ToResourceGroupTypeIntegrationPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeIntegrationOutput).ToResourceGroupTypeIntegrationPtrOutputWithContext(ctx)
+}
+
+// ResourceGroupTypeIntegrationPtrInput is an input type that accepts ResourceGroupTypeIntegrationArgs, ResourceGroupTypeIntegrationPtr and ResourceGroupTypeIntegrationPtrOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeIntegrationPtrInput` via:
+//
+//	        ResourceGroupTypeIntegrationArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResourceGroupTypeIntegrationPtrInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeIntegrationPtrOutput() ResourceGroupTypeIntegrationPtrOutput
+	ToResourceGroupTypeIntegrationPtrOutputWithContext(context.Context) ResourceGroupTypeIntegrationPtrOutput
+}
+
+type resourceGroupTypeIntegrationPtrType ResourceGroupTypeIntegrationArgs
+
+func ResourceGroupTypeIntegrationPtr(v *ResourceGroupTypeIntegrationArgs) ResourceGroupTypeIntegrationPtrInput {
+	return (*resourceGroupTypeIntegrationPtrType)(v)
+}
+
+func (*resourceGroupTypeIntegrationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeIntegration)(nil)).Elem()
+}
+
+func (i *resourceGroupTypeIntegrationPtrType) ToResourceGroupTypeIntegrationPtrOutput() ResourceGroupTypeIntegrationPtrOutput {
+	return i.ToResourceGroupTypeIntegrationPtrOutputWithContext(context.Background())
+}
+
+func (i *resourceGroupTypeIntegrationPtrType) ToResourceGroupTypeIntegrationPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeIntegrationPtrOutput)
+}
+
+type ResourceGroupTypeIntegrationOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeIntegrationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeIntegration)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeIntegrationOutput) ToResourceGroupTypeIntegrationOutput() ResourceGroupTypeIntegrationOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationOutput) ToResourceGroupTypeIntegrationOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationOutput) ToResourceGroupTypeIntegrationPtrOutput() ResourceGroupTypeIntegrationPtrOutput {
+	return o.ToResourceGroupTypeIntegrationPtrOutputWithContext(context.Background())
+}
+
+func (o ResourceGroupTypeIntegrationOutput) ToResourceGroupTypeIntegrationPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResourceGroupTypeIntegration) *ResourceGroupTypeIntegration {
+		return &v
+	}).(ResourceGroupTypeIntegrationPtrOutput)
+}
+
+// Offline integration resource group.
+//
+// - integrated (Offline data synchronization - 8C16G)
+// - i16 (Offline data synchronization - 8C32G).
+func (o ResourceGroupTypeIntegrationOutput) OfflineDataSync() ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return o.ApplyT(func(v ResourceGroupTypeIntegration) *ResourceGroupTypeIntegrationOfflineDataSync {
+		return v.OfflineDataSync
+	}).(ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput)
+}
+
+// Real-time integration resource group.
+//
+// - i32c (Real-time data synchronization - 16C64G).
+func (o ResourceGroupTypeIntegrationOutput) RealTimeDataSync() ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return o.ApplyT(func(v ResourceGroupTypeIntegration) *ResourceGroupTypeIntegrationRealTimeDataSync {
+		return v.RealTimeDataSync
+	}).(ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput)
+}
+
+type ResourceGroupTypeIntegrationPtrOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeIntegrationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeIntegration)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeIntegrationPtrOutput) ToResourceGroupTypeIntegrationPtrOutput() ResourceGroupTypeIntegrationPtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationPtrOutput) ToResourceGroupTypeIntegrationPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationPtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationPtrOutput) Elem() ResourceGroupTypeIntegrationOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeIntegration) ResourceGroupTypeIntegration {
+		if v != nil {
+			return *v
+		}
+		var ret ResourceGroupTypeIntegration
+		return ret
+	}).(ResourceGroupTypeIntegrationOutput)
+}
+
+// Offline integration resource group.
+//
+// - integrated (Offline data synchronization - 8C16G)
+// - i16 (Offline data synchronization - 8C32G).
+func (o ResourceGroupTypeIntegrationPtrOutput) OfflineDataSync() ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeIntegration) *ResourceGroupTypeIntegrationOfflineDataSync {
+		if v == nil {
+			return nil
+		}
+		return v.OfflineDataSync
+	}).(ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput)
+}
+
+// Real-time integration resource group.
+//
+// - i32c (Real-time data synchronization - 16C64G).
+func (o ResourceGroupTypeIntegrationPtrOutput) RealTimeDataSync() ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeIntegration) *ResourceGroupTypeIntegrationRealTimeDataSync {
+		if v == nil {
+			return nil
+		}
+		return v.RealTimeDataSync
+	}).(ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput)
+}
+
+type ResourceGroupTypeIntegrationOfflineDataSync struct {
+	// Quantity.
+	Number int `pulumi:"number"`
+	// Resource group specification.
+	Specification string `pulumi:"specification"`
+}
+
+// ResourceGroupTypeIntegrationOfflineDataSyncInput is an input type that accepts ResourceGroupTypeIntegrationOfflineDataSyncArgs and ResourceGroupTypeIntegrationOfflineDataSyncOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeIntegrationOfflineDataSyncInput` via:
+//
+//	ResourceGroupTypeIntegrationOfflineDataSyncArgs{...}
+type ResourceGroupTypeIntegrationOfflineDataSyncInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeIntegrationOfflineDataSyncOutput() ResourceGroupTypeIntegrationOfflineDataSyncOutput
+	ToResourceGroupTypeIntegrationOfflineDataSyncOutputWithContext(context.Context) ResourceGroupTypeIntegrationOfflineDataSyncOutput
+}
+
+type ResourceGroupTypeIntegrationOfflineDataSyncArgs struct {
+	// Quantity.
+	Number pulumi.IntInput `pulumi:"number"`
+	// Resource group specification.
+	Specification pulumi.StringInput `pulumi:"specification"`
+}
+
+func (ResourceGroupTypeIntegrationOfflineDataSyncArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeIntegrationOfflineDataSync)(nil)).Elem()
+}
+
+func (i ResourceGroupTypeIntegrationOfflineDataSyncArgs) ToResourceGroupTypeIntegrationOfflineDataSyncOutput() ResourceGroupTypeIntegrationOfflineDataSyncOutput {
+	return i.ToResourceGroupTypeIntegrationOfflineDataSyncOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeIntegrationOfflineDataSyncArgs) ToResourceGroupTypeIntegrationOfflineDataSyncOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationOfflineDataSyncOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeIntegrationOfflineDataSyncOutput)
+}
+
+func (i ResourceGroupTypeIntegrationOfflineDataSyncArgs) ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutput() ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return i.ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeIntegrationOfflineDataSyncArgs) ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeIntegrationOfflineDataSyncOutput).ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutputWithContext(ctx)
+}
+
+// ResourceGroupTypeIntegrationOfflineDataSyncPtrInput is an input type that accepts ResourceGroupTypeIntegrationOfflineDataSyncArgs, ResourceGroupTypeIntegrationOfflineDataSyncPtr and ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeIntegrationOfflineDataSyncPtrInput` via:
+//
+//	        ResourceGroupTypeIntegrationOfflineDataSyncArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResourceGroupTypeIntegrationOfflineDataSyncPtrInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutput() ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput
+	ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutputWithContext(context.Context) ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput
+}
+
+type resourceGroupTypeIntegrationOfflineDataSyncPtrType ResourceGroupTypeIntegrationOfflineDataSyncArgs
+
+func ResourceGroupTypeIntegrationOfflineDataSyncPtr(v *ResourceGroupTypeIntegrationOfflineDataSyncArgs) ResourceGroupTypeIntegrationOfflineDataSyncPtrInput {
+	return (*resourceGroupTypeIntegrationOfflineDataSyncPtrType)(v)
+}
+
+func (*resourceGroupTypeIntegrationOfflineDataSyncPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeIntegrationOfflineDataSync)(nil)).Elem()
+}
+
+func (i *resourceGroupTypeIntegrationOfflineDataSyncPtrType) ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutput() ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return i.ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutputWithContext(context.Background())
+}
+
+func (i *resourceGroupTypeIntegrationOfflineDataSyncPtrType) ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput)
+}
+
+type ResourceGroupTypeIntegrationOfflineDataSyncOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeIntegrationOfflineDataSyncOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeIntegrationOfflineDataSync)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeIntegrationOfflineDataSyncOutput) ToResourceGroupTypeIntegrationOfflineDataSyncOutput() ResourceGroupTypeIntegrationOfflineDataSyncOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationOfflineDataSyncOutput) ToResourceGroupTypeIntegrationOfflineDataSyncOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationOfflineDataSyncOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationOfflineDataSyncOutput) ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutput() ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return o.ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutputWithContext(context.Background())
+}
+
+func (o ResourceGroupTypeIntegrationOfflineDataSyncOutput) ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResourceGroupTypeIntegrationOfflineDataSync) *ResourceGroupTypeIntegrationOfflineDataSync {
+		return &v
+	}).(ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput)
+}
+
+// Quantity.
+func (o ResourceGroupTypeIntegrationOfflineDataSyncOutput) Number() pulumi.IntOutput {
+	return o.ApplyT(func(v ResourceGroupTypeIntegrationOfflineDataSync) int { return v.Number }).(pulumi.IntOutput)
+}
+
+// Resource group specification.
+func (o ResourceGroupTypeIntegrationOfflineDataSyncOutput) Specification() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceGroupTypeIntegrationOfflineDataSync) string { return v.Specification }).(pulumi.StringOutput)
+}
+
+type ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeIntegrationOfflineDataSync)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput) ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutput() ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput) ToResourceGroupTypeIntegrationOfflineDataSyncPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput) Elem() ResourceGroupTypeIntegrationOfflineDataSyncOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeIntegrationOfflineDataSync) ResourceGroupTypeIntegrationOfflineDataSync {
+		if v != nil {
+			return *v
+		}
+		var ret ResourceGroupTypeIntegrationOfflineDataSync
+		return ret
+	}).(ResourceGroupTypeIntegrationOfflineDataSyncOutput)
+}
+
+// Quantity.
+func (o ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput) Number() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeIntegrationOfflineDataSync) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Number
+	}).(pulumi.IntPtrOutput)
+}
+
+// Resource group specification.
+func (o ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput) Specification() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeIntegrationOfflineDataSync) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Specification
+	}).(pulumi.StringPtrOutput)
+}
+
+type ResourceGroupTypeIntegrationRealTimeDataSync struct {
+	// Quantity.
+	Number int `pulumi:"number"`
+	// Resource group specification.
+	Specification string `pulumi:"specification"`
+}
+
+// ResourceGroupTypeIntegrationRealTimeDataSyncInput is an input type that accepts ResourceGroupTypeIntegrationRealTimeDataSyncArgs and ResourceGroupTypeIntegrationRealTimeDataSyncOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeIntegrationRealTimeDataSyncInput` via:
+//
+//	ResourceGroupTypeIntegrationRealTimeDataSyncArgs{...}
+type ResourceGroupTypeIntegrationRealTimeDataSyncInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeIntegrationRealTimeDataSyncOutput() ResourceGroupTypeIntegrationRealTimeDataSyncOutput
+	ToResourceGroupTypeIntegrationRealTimeDataSyncOutputWithContext(context.Context) ResourceGroupTypeIntegrationRealTimeDataSyncOutput
+}
+
+type ResourceGroupTypeIntegrationRealTimeDataSyncArgs struct {
+	// Quantity.
+	Number pulumi.IntInput `pulumi:"number"`
+	// Resource group specification.
+	Specification pulumi.StringInput `pulumi:"specification"`
+}
+
+func (ResourceGroupTypeIntegrationRealTimeDataSyncArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeIntegrationRealTimeDataSync)(nil)).Elem()
+}
+
+func (i ResourceGroupTypeIntegrationRealTimeDataSyncArgs) ToResourceGroupTypeIntegrationRealTimeDataSyncOutput() ResourceGroupTypeIntegrationRealTimeDataSyncOutput {
+	return i.ToResourceGroupTypeIntegrationRealTimeDataSyncOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeIntegrationRealTimeDataSyncArgs) ToResourceGroupTypeIntegrationRealTimeDataSyncOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationRealTimeDataSyncOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeIntegrationRealTimeDataSyncOutput)
+}
+
+func (i ResourceGroupTypeIntegrationRealTimeDataSyncArgs) ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput() ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return i.ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeIntegrationRealTimeDataSyncArgs) ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeIntegrationRealTimeDataSyncOutput).ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutputWithContext(ctx)
+}
+
+// ResourceGroupTypeIntegrationRealTimeDataSyncPtrInput is an input type that accepts ResourceGroupTypeIntegrationRealTimeDataSyncArgs, ResourceGroupTypeIntegrationRealTimeDataSyncPtr and ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeIntegrationRealTimeDataSyncPtrInput` via:
+//
+//	        ResourceGroupTypeIntegrationRealTimeDataSyncArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResourceGroupTypeIntegrationRealTimeDataSyncPtrInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput() ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput
+	ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutputWithContext(context.Context) ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput
+}
+
+type resourceGroupTypeIntegrationRealTimeDataSyncPtrType ResourceGroupTypeIntegrationRealTimeDataSyncArgs
+
+func ResourceGroupTypeIntegrationRealTimeDataSyncPtr(v *ResourceGroupTypeIntegrationRealTimeDataSyncArgs) ResourceGroupTypeIntegrationRealTimeDataSyncPtrInput {
+	return (*resourceGroupTypeIntegrationRealTimeDataSyncPtrType)(v)
+}
+
+func (*resourceGroupTypeIntegrationRealTimeDataSyncPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeIntegrationRealTimeDataSync)(nil)).Elem()
+}
+
+func (i *resourceGroupTypeIntegrationRealTimeDataSyncPtrType) ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput() ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return i.ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutputWithContext(context.Background())
+}
+
+func (i *resourceGroupTypeIntegrationRealTimeDataSyncPtrType) ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput)
+}
+
+type ResourceGroupTypeIntegrationRealTimeDataSyncOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeIntegrationRealTimeDataSyncOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeIntegrationRealTimeDataSync)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncOutput) ToResourceGroupTypeIntegrationRealTimeDataSyncOutput() ResourceGroupTypeIntegrationRealTimeDataSyncOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncOutput) ToResourceGroupTypeIntegrationRealTimeDataSyncOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationRealTimeDataSyncOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncOutput) ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput() ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return o.ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutputWithContext(context.Background())
+}
+
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncOutput) ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResourceGroupTypeIntegrationRealTimeDataSync) *ResourceGroupTypeIntegrationRealTimeDataSync {
+		return &v
+	}).(ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput)
+}
+
+// Quantity.
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncOutput) Number() pulumi.IntOutput {
+	return o.ApplyT(func(v ResourceGroupTypeIntegrationRealTimeDataSync) int { return v.Number }).(pulumi.IntOutput)
+}
+
+// Resource group specification.
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncOutput) Specification() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceGroupTypeIntegrationRealTimeDataSync) string { return v.Specification }).(pulumi.StringOutput)
+}
+
+type ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeIntegrationRealTimeDataSync)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput) ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput() ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput) ToResourceGroupTypeIntegrationRealTimeDataSyncPtrOutputWithContext(ctx context.Context) ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput) Elem() ResourceGroupTypeIntegrationRealTimeDataSyncOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeIntegrationRealTimeDataSync) ResourceGroupTypeIntegrationRealTimeDataSync {
+		if v != nil {
+			return *v
+		}
+		var ret ResourceGroupTypeIntegrationRealTimeDataSync
+		return ret
+	}).(ResourceGroupTypeIntegrationRealTimeDataSyncOutput)
+}
+
+// Quantity.
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput) Number() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeIntegrationRealTimeDataSync) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Number
+	}).(pulumi.IntPtrOutput)
+}
+
+// Resource group specification.
+func (o ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput) Specification() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeIntegrationRealTimeDataSync) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Specification
+	}).(pulumi.StringPtrOutput)
+}
+
+type ResourceGroupTypeSchedule struct {
+	// Quantity.
+	Number int `pulumi:"number"`
+	// Resource group specification.
+	Specification string `pulumi:"specification"`
+}
+
+// ResourceGroupTypeScheduleInput is an input type that accepts ResourceGroupTypeScheduleArgs and ResourceGroupTypeScheduleOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeScheduleInput` via:
+//
+//	ResourceGroupTypeScheduleArgs{...}
+type ResourceGroupTypeScheduleInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeScheduleOutput() ResourceGroupTypeScheduleOutput
+	ToResourceGroupTypeScheduleOutputWithContext(context.Context) ResourceGroupTypeScheduleOutput
+}
+
+type ResourceGroupTypeScheduleArgs struct {
+	// Quantity.
+	Number pulumi.IntInput `pulumi:"number"`
+	// Resource group specification.
+	Specification pulumi.StringInput `pulumi:"specification"`
+}
+
+func (ResourceGroupTypeScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeSchedule)(nil)).Elem()
+}
+
+func (i ResourceGroupTypeScheduleArgs) ToResourceGroupTypeScheduleOutput() ResourceGroupTypeScheduleOutput {
+	return i.ToResourceGroupTypeScheduleOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeScheduleArgs) ToResourceGroupTypeScheduleOutputWithContext(ctx context.Context) ResourceGroupTypeScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeScheduleOutput)
+}
+
+func (i ResourceGroupTypeScheduleArgs) ToResourceGroupTypeSchedulePtrOutput() ResourceGroupTypeSchedulePtrOutput {
+	return i.ToResourceGroupTypeSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i ResourceGroupTypeScheduleArgs) ToResourceGroupTypeSchedulePtrOutputWithContext(ctx context.Context) ResourceGroupTypeSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeScheduleOutput).ToResourceGroupTypeSchedulePtrOutputWithContext(ctx)
+}
+
+// ResourceGroupTypeSchedulePtrInput is an input type that accepts ResourceGroupTypeScheduleArgs, ResourceGroupTypeSchedulePtr and ResourceGroupTypeSchedulePtrOutput values.
+// You can construct a concrete instance of `ResourceGroupTypeSchedulePtrInput` via:
+//
+//	        ResourceGroupTypeScheduleArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResourceGroupTypeSchedulePtrInput interface {
+	pulumi.Input
+
+	ToResourceGroupTypeSchedulePtrOutput() ResourceGroupTypeSchedulePtrOutput
+	ToResourceGroupTypeSchedulePtrOutputWithContext(context.Context) ResourceGroupTypeSchedulePtrOutput
+}
+
+type resourceGroupTypeSchedulePtrType ResourceGroupTypeScheduleArgs
+
+func ResourceGroupTypeSchedulePtr(v *ResourceGroupTypeScheduleArgs) ResourceGroupTypeSchedulePtrInput {
+	return (*resourceGroupTypeSchedulePtrType)(v)
+}
+
+func (*resourceGroupTypeSchedulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeSchedule)(nil)).Elem()
+}
+
+func (i *resourceGroupTypeSchedulePtrType) ToResourceGroupTypeSchedulePtrOutput() ResourceGroupTypeSchedulePtrOutput {
+	return i.ToResourceGroupTypeSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i *resourceGroupTypeSchedulePtrType) ToResourceGroupTypeSchedulePtrOutputWithContext(ctx context.Context) ResourceGroupTypeSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceGroupTypeSchedulePtrOutput)
+}
+
+type ResourceGroupTypeScheduleOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceGroupTypeSchedule)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeScheduleOutput) ToResourceGroupTypeScheduleOutput() ResourceGroupTypeScheduleOutput {
+	return o
+}
+
+func (o ResourceGroupTypeScheduleOutput) ToResourceGroupTypeScheduleOutputWithContext(ctx context.Context) ResourceGroupTypeScheduleOutput {
+	return o
+}
+
+func (o ResourceGroupTypeScheduleOutput) ToResourceGroupTypeSchedulePtrOutput() ResourceGroupTypeSchedulePtrOutput {
+	return o.ToResourceGroupTypeSchedulePtrOutputWithContext(context.Background())
+}
+
+func (o ResourceGroupTypeScheduleOutput) ToResourceGroupTypeSchedulePtrOutputWithContext(ctx context.Context) ResourceGroupTypeSchedulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResourceGroupTypeSchedule) *ResourceGroupTypeSchedule {
+		return &v
+	}).(ResourceGroupTypeSchedulePtrOutput)
+}
+
+// Quantity.
+func (o ResourceGroupTypeScheduleOutput) Number() pulumi.IntOutput {
+	return o.ApplyT(func(v ResourceGroupTypeSchedule) int { return v.Number }).(pulumi.IntOutput)
+}
+
+// Resource group specification.
+func (o ResourceGroupTypeScheduleOutput) Specification() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceGroupTypeSchedule) string { return v.Specification }).(pulumi.StringOutput)
+}
+
+type ResourceGroupTypeSchedulePtrOutput struct{ *pulumi.OutputState }
+
+func (ResourceGroupTypeSchedulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResourceGroupTypeSchedule)(nil)).Elem()
+}
+
+func (o ResourceGroupTypeSchedulePtrOutput) ToResourceGroupTypeSchedulePtrOutput() ResourceGroupTypeSchedulePtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeSchedulePtrOutput) ToResourceGroupTypeSchedulePtrOutputWithContext(ctx context.Context) ResourceGroupTypeSchedulePtrOutput {
+	return o
+}
+
+func (o ResourceGroupTypeSchedulePtrOutput) Elem() ResourceGroupTypeScheduleOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeSchedule) ResourceGroupTypeSchedule {
+		if v != nil {
+			return *v
+		}
+		var ret ResourceGroupTypeSchedule
+		return ret
+	}).(ResourceGroupTypeScheduleOutput)
+}
+
+// Quantity.
+func (o ResourceGroupTypeSchedulePtrOutput) Number() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeSchedule) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Number
+	}).(pulumi.IntPtrOutput)
+}
+
+// Resource group specification.
+func (o ResourceGroupTypeSchedulePtrOutput) Specification() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResourceGroupTypeSchedule) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Specification
+	}).(pulumi.StringPtrOutput)
+}
+
 type SqlScriptScriptConfig struct {
 	// Advanced settings, execution configuration parameters, map-json String,String. Encoded in Base64.
 	AdvanceConfig *string `pulumi:"advanceConfig"`
@@ -49779,6 +50833,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*QualityRuleGroupRuleGroupExecStrategyBoListTaskArrayInput)(nil)).Elem(), QualityRuleGroupRuleGroupExecStrategyBoListTaskArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RerunTriggerWorkflowRunAsyncAdvancedParamInput)(nil)).Elem(), RerunTriggerWorkflowRunAsyncAdvancedParamArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RerunTriggerWorkflowRunAsyncAdvancedParamArrayInput)(nil)).Elem(), RerunTriggerWorkflowRunAsyncAdvancedParamArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeInput)(nil)).Elem(), ResourceGroupTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypePtrInput)(nil)).Elem(), ResourceGroupTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeDataServiceInput)(nil)).Elem(), ResourceGroupTypeDataServiceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeDataServicePtrInput)(nil)).Elem(), ResourceGroupTypeDataServiceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeIntegrationInput)(nil)).Elem(), ResourceGroupTypeIntegrationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeIntegrationPtrInput)(nil)).Elem(), ResourceGroupTypeIntegrationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeIntegrationOfflineDataSyncInput)(nil)).Elem(), ResourceGroupTypeIntegrationOfflineDataSyncArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeIntegrationOfflineDataSyncPtrInput)(nil)).Elem(), ResourceGroupTypeIntegrationOfflineDataSyncArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeIntegrationRealTimeDataSyncInput)(nil)).Elem(), ResourceGroupTypeIntegrationRealTimeDataSyncArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeIntegrationRealTimeDataSyncPtrInput)(nil)).Elem(), ResourceGroupTypeIntegrationRealTimeDataSyncArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeScheduleInput)(nil)).Elem(), ResourceGroupTypeScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceGroupTypeSchedulePtrInput)(nil)).Elem(), ResourceGroupTypeScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SqlScriptScriptConfigInput)(nil)).Elem(), SqlScriptScriptConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SqlScriptScriptConfigPtrInput)(nil)).Elem(), SqlScriptScriptConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskRerunInstanceAsyncRedefineParamListInput)(nil)).Elem(), TaskRerunInstanceAsyncRedefineParamListArgs{})
@@ -50337,6 +51403,18 @@ func init() {
 	pulumi.RegisterOutputType(QualityRuleGroupRuleGroupExecStrategyBoListTaskArrayOutput{})
 	pulumi.RegisterOutputType(RerunTriggerWorkflowRunAsyncAdvancedParamOutput{})
 	pulumi.RegisterOutputType(RerunTriggerWorkflowRunAsyncAdvancedParamArrayOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypePtrOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeDataServiceOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeDataServicePtrOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeIntegrationOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeIntegrationPtrOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeIntegrationOfflineDataSyncOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeIntegrationOfflineDataSyncPtrOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeIntegrationRealTimeDataSyncOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeIntegrationRealTimeDataSyncPtrOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeScheduleOutput{})
+	pulumi.RegisterOutputType(ResourceGroupTypeSchedulePtrOutput{})
 	pulumi.RegisterOutputType(SqlScriptScriptConfigOutput{})
 	pulumi.RegisterOutputType(SqlScriptScriptConfigPtrOutput{})
 	pulumi.RegisterOutputType(TaskRerunInstanceAsyncRedefineParamListOutput{})

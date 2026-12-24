@@ -13,6 +13,8 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.ConfigService
     /// <summary>
     /// Provides a resource to create a Config aggregate (account group) compliance pack.
     /// 
+    /// &gt; **Note:** `AccountGroupId` is immutable: changing it forces resource replacement. The `ManagedRuleIdentifier` and per-rule `CompliancePackId` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -136,8 +138,6 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.ConfigService
     /// ```sh
     /// $ pulumi import tencentcloud:Config/aggregateCompliancePack:AggregateCompliancePack example ca-Zp9EiU7Pa4Vy0lFFm8XM#cp-VNsYhja10ewnInqtc0qp
     /// ```
-    /// 
-    /// &gt; `AccountGroupId` is immutable: changing it forces resource replacement. The `ManagedRuleIdentifier` and per-rule `CompliancePackId` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Config/aggregateCompliancePack:AggregateCompliancePack")]
     public partial class AggregateCompliancePack : global::Pulumi.CustomResource

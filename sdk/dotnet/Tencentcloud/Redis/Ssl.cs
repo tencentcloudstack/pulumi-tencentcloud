@@ -122,7 +122,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     ///     var exampleSsl = new Tencentcloud.Redis.Ssl("example", new()
     ///     {
     ///         InstanceId = exampleInstance.Id,
-    ///         SslConfig = "disabled",
+    ///         SslConfig = "enabled",
     ///     });
     /// 
     /// });
@@ -154,6 +154,30 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     public partial class Ssl : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        /// </summary>
+        [Output("addressType")]
+        public Output<int> AddressType { get; private set; } = null!;
+
+        /// <summary>
+        /// Certificate ID of the SSL certificate service. Required when CertSource=1.
+        /// </summary>
+        [Output("certId")]
+        public Output<string> CertId { get; private set; } = null!;
+
+        /// <summary>
+        /// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        /// </summary>
+        [Output("certSource")]
+        public Output<int> CertSource { get; private set; } = null!;
+
+        /// <summary>
+        /// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+        /// </summary>
+        [Output("encryptionMode")]
+        public Output<string> EncryptionMode { get; private set; } = null!;
+
+        /// <summary>
         /// The ID of instance.
         /// </summary>
         [Output("instanceId")]
@@ -164,6 +188,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
         /// </summary>
         [Output("sslConfig")]
         public Output<string> SslConfig { get; private set; } = null!;
+
+        /// <summary>
+        /// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+        /// </summary>
+        [Output("sslMinVersion")]
+        public Output<string> SslMinVersion { get; private set; } = null!;
 
 
         /// <summary>
@@ -213,6 +243,30 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
     public sealed class SslArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        /// </summary>
+        [Input("addressType")]
+        public Input<int>? AddressType { get; set; }
+
+        /// <summary>
+        /// Certificate ID of the SSL certificate service. Required when CertSource=1.
+        /// </summary>
+        [Input("certId")]
+        public Input<string>? CertId { get; set; }
+
+        /// <summary>
+        /// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        /// </summary>
+        [Input("certSource")]
+        public Input<int>? CertSource { get; set; }
+
+        /// <summary>
+        /// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+        /// </summary>
+        [Input("encryptionMode")]
+        public Input<string>? EncryptionMode { get; set; }
+
+        /// <summary>
         /// The ID of instance.
         /// </summary>
         [Input("instanceId", required: true)]
@@ -224,6 +278,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
         [Input("sslConfig", required: true)]
         public Input<string> SslConfig { get; set; } = null!;
 
+        /// <summary>
+        /// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+        /// </summary>
+        [Input("sslMinVersion")]
+        public Input<string>? SslMinVersion { get; set; }
+
         public SslArgs()
         {
         }
@@ -232,6 +292,30 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
 
     public sealed class SslState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        /// </summary>
+        [Input("addressType")]
+        public Input<int>? AddressType { get; set; }
+
+        /// <summary>
+        /// Certificate ID of the SSL certificate service. Required when CertSource=1.
+        /// </summary>
+        [Input("certId")]
+        public Input<string>? CertId { get; set; }
+
+        /// <summary>
+        /// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        /// </summary>
+        [Input("certSource")]
+        public Input<int>? CertSource { get; set; }
+
+        /// <summary>
+        /// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+        /// </summary>
+        [Input("encryptionMode")]
+        public Input<string>? EncryptionMode { get; set; }
+
         /// <summary>
         /// The ID of instance.
         /// </summary>
@@ -243,6 +327,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Redis
         /// </summary>
         [Input("sslConfig")]
         public Input<string>? SslConfig { get; set; }
+
+        /// <summary>
+        /// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+        /// </summary>
+        [Input("sslMinVersion")]
+        public Input<string>? SslMinVersion { get; set; }
 
         public SslState()
         {

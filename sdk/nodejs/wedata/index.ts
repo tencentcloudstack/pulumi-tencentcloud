@@ -415,6 +415,11 @@ export type ResourceFolder = import("./resourceFolder").ResourceFolder;
 export const ResourceFolder: typeof import("./resourceFolder").ResourceFolder = null as any;
 utilities.lazyLoad(exports, ["ResourceFolder"], () => require("./resourceFolder"));
 
+export { ResourceGroupArgs, ResourceGroupState } from "./resourceGroup";
+export type ResourceGroup = import("./resourceGroup").ResourceGroup;
+export const ResourceGroup: typeof import("./resourceGroup").ResourceGroup = null as any;
+utilities.lazyLoad(exports, ["ResourceGroup"], () => require("./resourceGroup"));
+
 export { ResourceGroupToProjectAttachmentArgs, ResourceGroupToProjectAttachmentState } from "./resourceGroupToProjectAttachment";
 export type ResourceGroupToProjectAttachment = import("./resourceGroupToProjectAttachment").ResourceGroupToProjectAttachment;
 export const ResourceGroupToProjectAttachment: typeof import("./resourceGroupToProjectAttachment").ResourceGroupToProjectAttachment = null as any;
@@ -575,6 +580,8 @@ const _module = {
                 return new ResourceFile(name, <any>undefined, { urn })
             case "tencentcloud:Wedata/resourceFolder:ResourceFolder":
                 return new ResourceFolder(name, <any>undefined, { urn })
+            case "tencentcloud:Wedata/resourceGroup:ResourceGroup":
+                return new ResourceGroup(name, <any>undefined, { urn })
             case "tencentcloud:Wedata/resourceGroupToProjectAttachment:ResourceGroupToProjectAttachment":
                 return new ResourceGroupToProjectAttachment(name, <any>undefined, { urn })
             case "tencentcloud:Wedata/ruleTemplate:RuleTemplate":
@@ -643,6 +650,7 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Wedata/qualityRuleGroup",
 pulumi.runtime.registerResourceModule("tencentcloud", "Wedata/rerunTriggerWorkflowRunAsync", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Wedata/resourceFile", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Wedata/resourceFolder", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Wedata/resourceGroup", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Wedata/resourceGroupToProjectAttachment", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Wedata/ruleTemplate", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Wedata/runSqlScriptOperation", _module)

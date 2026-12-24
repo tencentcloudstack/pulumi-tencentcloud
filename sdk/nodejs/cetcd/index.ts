@@ -9,6 +9,11 @@ export const getAvailableVersions: typeof import("./getAvailableVersions").getAv
 export const getAvailableVersionsOutput: typeof import("./getAvailableVersions").getAvailableVersionsOutput = null as any;
 utilities.lazyLoad(exports, ["getAvailableVersions","getAvailableVersionsOutput"], () => require("./getAvailableVersions"));
 
+export { GetInstancesArgs, GetInstancesResult, GetInstancesOutputArgs } from "./getInstances";
+export const getInstances: typeof import("./getInstances").getInstances = null as any;
+export const getInstancesOutput: typeof import("./getInstances").getInstancesOutput = null as any;
+utilities.lazyLoad(exports, ["getInstances","getInstancesOutput"], () => require("./getInstances"));
+
 export { GetQuotaResult } from "./getQuota";
 export const getQuota: typeof import("./getQuota").getQuota = null as any;
 export const getQuotaOutput: typeof import("./getQuota").getQuotaOutput = null as any;
@@ -18,4 +23,9 @@ export { GetRegionsResult } from "./getRegions";
 export const getRegions: typeof import("./getRegions").getRegions = null as any;
 export const getRegionsOutput: typeof import("./getRegions").getRegionsOutput = null as any;
 utilities.lazyLoad(exports, ["getRegions","getRegionsOutput"], () => require("./getRegions"));
+
+export { GetRpcMethodListArgs, GetRpcMethodListResult, GetRpcMethodListOutputArgs } from "./getRpcMethodList";
+export const getRpcMethodList: typeof import("./getRpcMethodList").getRpcMethodList = null as any;
+export const getRpcMethodListOutput: typeof import("./getRpcMethodList").getRpcMethodListOutput = null as any;
+utilities.lazyLoad(exports, ["getRpcMethodList","getRpcMethodListOutput"], () => require("./getRpcMethodList"));
 

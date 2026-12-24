@@ -34,6 +34,7 @@ Explore the resources and functions of the tencentcloud.Kubernetes module.
     <li><a href="encryptionprotection/" title="EncryptionProtection">EncryptionProtection</a></li>
     <li><a href="globalmaintenancewindowandexclusion/" title="GlobalMaintenanceWindowAndExclusion">GlobalMaintenanceWindowAndExclusion</a></li>
     <li><a href="healthcheckpolicy/" title="HealthCheckPolicy">HealthCheckPolicy</a></li>
+    <li><a href="imagecache/" title="ImageCache">ImageCache</a></li>
     <li><a href="logconfig/" title="LogConfig">LogConfig</a></li>
     <li><a href="nativenodepool/" title="NativeNodePool">NativeNodePool</a></li>
     <li><a href="nodepool/" title="NodePool">NodePool</a></li>
@@ -71,6 +72,6 @@ Explore the resources and functions of the tencentcloud.Kubernetes module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.1</dd>
+	<dd>0.3.2</dd>
 </dl>
 

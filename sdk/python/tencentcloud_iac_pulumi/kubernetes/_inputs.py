@@ -125,6 +125,16 @@ __all__ = [
     'GlobalMaintenanceWindowAndExclusionExclusionArgsDict',
     'HealthCheckPolicyRuleArgs',
     'HealthCheckPolicyRuleArgsDict',
+    'ImageCacheAutoCreateEipAttributeArgs',
+    'ImageCacheAutoCreateEipAttributeArgsDict',
+    'ImageCacheEventArgs',
+    'ImageCacheEventArgsDict',
+    'ImageCacheImageRegistryCredentialArgs',
+    'ImageCacheImageRegistryCredentialArgsDict',
+    'ImageCacheTagArgs',
+    'ImageCacheTagArgsDict',
+    'ImageCacheTimeoutsArgs',
+    'ImageCacheTimeoutsArgsDict',
     'NativeNodePoolAnnotationArgs',
     'NativeNodePoolAnnotationArgsDict',
     'NativeNodePoolLabelArgs',
@@ -6016,6 +6026,390 @@ class HealthCheckPolicyRuleArgs:
     @name.setter
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
+
+
+class ImageCacheAutoCreateEipAttributeArgsDict(TypedDict):
+    delete_policy: pulumi.Input[_builtins.str]
+    """
+    Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+    """
+    internet_max_bandwidth_out: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+    """
+    internet_service_provider: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+    """
+
+@pulumi.input_type
+class ImageCacheAutoCreateEipAttributeArgs:
+    def __init__(__self__, *,
+                 delete_policy: pulumi.Input[_builtins.str],
+                 internet_max_bandwidth_out: pulumi.Input[Optional[_builtins.int]] = None,
+                 internet_service_provider: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] delete_policy: Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+        :param pulumi.Input[_builtins.str] internet_service_provider: EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+        """
+        pulumi.set(__self__, "delete_policy", delete_policy)
+        if internet_max_bandwidth_out is not None:
+            pulumi.set(__self__, "internet_max_bandwidth_out", internet_max_bandwidth_out)
+        if internet_service_provider is not None:
+            pulumi.set(__self__, "internet_service_provider", internet_service_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="deletePolicy")
+    def delete_policy(self) -> pulumi.Input[_builtins.str]:
+        """
+        Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+        """
+        return pulumi.get(self, "delete_policy")
+
+    @delete_policy.setter
+    def delete_policy(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "delete_policy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="internetMaxBandwidthOut")
+    def internet_max_bandwidth_out(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+        """
+        return pulumi.get(self, "internet_max_bandwidth_out")
+
+    @internet_max_bandwidth_out.setter
+    def internet_max_bandwidth_out(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "internet_max_bandwidth_out", value)
+
+    @_builtins.property
+    @pulumi.getter(name="internetServiceProvider")
+    def internet_service_provider(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+        """
+        return pulumi.get(self, "internet_service_provider")
+
+    @internet_service_provider.setter
+    def internet_service_provider(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "internet_service_provider", value)
+
+
+class ImageCacheEventArgsDict(TypedDict):
+    first_timestamp: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Time the event first occurred.
+    """
+    image_cache_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ID of the image cache the event belongs to.
+    """
+    last_timestamp: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Time the event last occurred.
+    """
+    message: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Detailed message of the event.
+    """
+    reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Short reason of the event.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Event type, `Normal` or `Warning`.
+    """
+
+@pulumi.input_type
+class ImageCacheEventArgs:
+    def __init__(__self__, *,
+                 first_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
+                 image_cache_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 last_timestamp: pulumi.Input[Optional[_builtins.str]] = None,
+                 message: pulumi.Input[Optional[_builtins.str]] = None,
+                 reason: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] first_timestamp: Time the event first occurred.
+        :param pulumi.Input[_builtins.str] image_cache_id: ID of the image cache the event belongs to.
+        :param pulumi.Input[_builtins.str] last_timestamp: Time the event last occurred.
+        :param pulumi.Input[_builtins.str] message: Detailed message of the event.
+        :param pulumi.Input[_builtins.str] reason: Short reason of the event.
+        :param pulumi.Input[_builtins.str] type: Event type, `Normal` or `Warning`.
+        """
+        if first_timestamp is not None:
+            pulumi.set(__self__, "first_timestamp", first_timestamp)
+        if image_cache_id is not None:
+            pulumi.set(__self__, "image_cache_id", image_cache_id)
+        if last_timestamp is not None:
+            pulumi.set(__self__, "last_timestamp", last_timestamp)
+        if message is not None:
+            pulumi.set(__self__, "message", message)
+        if reason is not None:
+            pulumi.set(__self__, "reason", reason)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="firstTimestamp")
+    def first_timestamp(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time the event first occurred.
+        """
+        return pulumi.get(self, "first_timestamp")
+
+    @first_timestamp.setter
+    def first_timestamp(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "first_timestamp", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageCacheId")
+    def image_cache_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ID of the image cache the event belongs to.
+        """
+        return pulumi.get(self, "image_cache_id")
+
+    @image_cache_id.setter
+    def image_cache_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "image_cache_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastTimestamp")
+    def last_timestamp(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Time the event last occurred.
+        """
+        return pulumi.get(self, "last_timestamp")
+
+    @last_timestamp.setter
+    def last_timestamp(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "last_timestamp", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Detailed message of the event.
+        """
+        return pulumi.get(self, "message")
+
+    @message.setter
+    def message(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "message", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Short reason of the event.
+        """
+        return pulumi.get(self, "reason")
+
+    @reason.setter
+    def reason(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "reason", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Event type, `Normal` or `Warning`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class ImageCacheImageRegistryCredentialArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Name of the image registry credential.
+    """
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Password.
+    """
+    server: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Address of the image registry.
+    """
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    User name.
+    """
+
+@pulumi.input_type
+class ImageCacheImageRegistryCredentialArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 server: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Name of the image registry credential.
+        :param pulumi.Input[_builtins.str] password: Password.
+        :param pulumi.Input[_builtins.str] server: Address of the image registry.
+        :param pulumi.Input[_builtins.str] username: User name.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if server is not None:
+            pulumi.set(__self__, "server", server)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Name of the image registry credential.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Password.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def server(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Address of the image registry.
+        """
+        return pulumi.get(self, "server")
+
+    @server.setter
+    def server(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "server", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        User name.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "username", value)
+
+
+class ImageCacheTagArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag key.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag value.
+    """
+
+@pulumi.input_type
+class ImageCacheTagArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Tag key.
+        :param pulumi.Input[_builtins.str] value: Tag value.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class ImageCacheTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after creation. Default is `30m`.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after an in-place update. Default is `30m`.
+    """
+
+@pulumi.input_type
+class ImageCacheTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after creation. Default is `30m`.
+        :param pulumi.Input[_builtins.str] update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after an in-place update. Default is `30m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after creation. Default is `30m`.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after an in-place update. Default is `30m`.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
 
 
 class NativeNodePoolAnnotationArgsDict(TypedDict):

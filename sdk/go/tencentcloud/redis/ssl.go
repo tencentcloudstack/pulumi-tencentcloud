@@ -126,7 +126,7 @@ import (
 //			}
 //			_, err = redis.NewSsl(ctx, "example", &redis.SslArgs{
 //				InstanceId: exampleInstance.ID().ToIDOutput().ToStringOutput(),
-//				SslConfig:  pulumi.String("disabled"),
+//				SslConfig:  pulumi.String("enabled"),
 //			})
 //			if err != nil {
 //				return err
@@ -162,10 +162,20 @@ import (
 type Ssl struct {
 	pulumi.CustomResourceState
 
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	AddressType pulumi.IntOutput `pulumi:"addressType"`
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	CertId pulumi.StringOutput `pulumi:"certId"`
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	CertSource pulumi.IntOutput `pulumi:"certSource"`
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	EncryptionMode pulumi.StringOutput `pulumi:"encryptionMode"`
 	// The ID of instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The SSL configuration status of the instance: `enabled`,`disabled`.
 	SslConfig pulumi.StringOutput `pulumi:"sslConfig"`
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	SslMinVersion pulumi.StringOutput `pulumi:"sslMinVersion"`
 }
 
 // NewSsl registers a new resource with the given unique name, arguments, and options.
@@ -204,17 +214,37 @@ func GetSsl(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Ssl resources.
 type sslState struct {
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	AddressType *int `pulumi:"addressType"`
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	CertId *string `pulumi:"certId"`
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	CertSource *int `pulumi:"certSource"`
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	EncryptionMode *string `pulumi:"encryptionMode"`
 	// The ID of instance.
 	InstanceId *string `pulumi:"instanceId"`
 	// The SSL configuration status of the instance: `enabled`,`disabled`.
 	SslConfig *string `pulumi:"sslConfig"`
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	SslMinVersion *string `pulumi:"sslMinVersion"`
 }
 
 type SslState struct {
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	AddressType pulumi.IntPtrInput
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	CertId pulumi.StringPtrInput
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	CertSource pulumi.IntPtrInput
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	EncryptionMode pulumi.StringPtrInput
 	// The ID of instance.
 	InstanceId pulumi.StringPtrInput
 	// The SSL configuration status of the instance: `enabled`,`disabled`.
 	SslConfig pulumi.StringPtrInput
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	SslMinVersion pulumi.StringPtrInput
 }
 
 func (SslState) ElementType() reflect.Type {
@@ -222,18 +252,38 @@ func (SslState) ElementType() reflect.Type {
 }
 
 type sslArgs struct {
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	AddressType *int `pulumi:"addressType"`
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	CertId *string `pulumi:"certId"`
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	CertSource *int `pulumi:"certSource"`
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	EncryptionMode *string `pulumi:"encryptionMode"`
 	// The ID of instance.
 	InstanceId string `pulumi:"instanceId"`
 	// The SSL configuration status of the instance: `enabled`,`disabled`.
 	SslConfig string `pulumi:"sslConfig"`
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	SslMinVersion *string `pulumi:"sslMinVersion"`
 }
 
 // The set of arguments for constructing a Ssl resource.
 type SslArgs struct {
+	// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+	AddressType pulumi.IntPtrInput
+	// Certificate ID of the SSL certificate service. Required when CertSource=1.
+	CertId pulumi.StringPtrInput
+	// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+	CertSource pulumi.IntPtrInput
+	// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+	EncryptionMode pulumi.StringPtrInput
 	// The ID of instance.
 	InstanceId pulumi.StringInput
 	// The SSL configuration status of the instance: `enabled`,`disabled`.
 	SslConfig pulumi.StringInput
+	// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+	SslMinVersion pulumi.StringPtrInput
 }
 
 func (SslArgs) ElementType() reflect.Type {
@@ -323,6 +373,26 @@ func (o SslOutput) ToSslOutputWithContext(ctx context.Context) SslOutput {
 	return o
 }
 
+// SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+func (o SslOutput) AddressType() pulumi.IntOutput {
+	return o.ApplyT(func(v *Ssl) pulumi.IntOutput { return v.AddressType }).(pulumi.IntOutput)
+}
+
+// Certificate ID of the SSL certificate service. Required when CertSource=1.
+func (o SslOutput) CertId() pulumi.StringOutput {
+	return o.ApplyT(func(v *Ssl) pulumi.StringOutput { return v.CertId }).(pulumi.StringOutput)
+}
+
+// Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+func (o SslOutput) CertSource() pulumi.IntOutput {
+	return o.ApplyT(func(v *Ssl) pulumi.IntOutput { return v.CertSource }).(pulumi.IntOutput)
+}
+
+// Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+func (o SslOutput) EncryptionMode() pulumi.StringOutput {
+	return o.ApplyT(func(v *Ssl) pulumi.StringOutput { return v.EncryptionMode }).(pulumi.StringOutput)
+}
+
 // The ID of instance.
 func (o SslOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Ssl) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
@@ -331,6 +401,11 @@ func (o SslOutput) InstanceId() pulumi.StringOutput {
 // The SSL configuration status of the instance: `enabled`,`disabled`.
 func (o SslOutput) SslConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v *Ssl) pulumi.StringOutput { return v.SslConfig }).(pulumi.StringOutput)
+}
+
+// Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+func (o SslOutput) SslMinVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v *Ssl) pulumi.StringOutput { return v.SslMinVersion }).(pulumi.StringOutput)
 }
 
 type SslArrayOutput struct{ *pulumi.OutputState }

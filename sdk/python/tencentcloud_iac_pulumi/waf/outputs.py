@@ -27,6 +27,8 @@ __all__ = [
     'ApiSecSensitiveWhiteRuleApiNameOpApiNameMethod',
     'ApiSecSensitiveWhiteRuleWhiteField',
     'AttackWhiteRuleRule',
+    'BlockPageCustomHeader',
+    'BlockPageTag',
     'BotIdRuleData',
     'BotSceneUcbRuleRule',
     'BotSceneUcbRuleRuleActionList',
@@ -49,6 +51,8 @@ __all__ = [
     'GetAttackLogHistogramDataResult',
     'GetAttackLogListDataResult',
     'GetCiphersCipherResult',
+    'GetCustomPageRuleFilterResult',
+    'GetCustomPageRuleRuleListResult',
     'GetDomainsDomainLoadBalancerSetResult',
     'GetDomainsDomainPortResult',
     'GetDomainsDomainResult',
@@ -83,6 +87,8 @@ __all__ = [
     'RateLimitPostParamsName',
     'RateLimitPostParamsValue',
     'RateLimitRedirectInfo',
+    'ResponsePageCustomHeader',
+    'ResponsePageTag',
     'SaasDomainPort',
 ]
 
@@ -823,6 +829,99 @@ class AttackWhiteRuleRule(dict):
         Matching params.
         """
         return pulumi.get(self, "match_params")
+
+
+@pulumi.output_type
+class BlockPageCustomHeader(dict):
+    def __init__(__self__, *,
+                 key: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: Key information of the custom header.
+        :param _builtins.str type: Custom header type. Valid values: default (built-in) and custom (custom).
+        :param _builtins.str value: Value information of the custom header.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        Key information of the custom header.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Custom header type. Valid values: default (built-in) and custom (custom).
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Value information of the custom header.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class BlockPageTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BlockPageTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BlockPageTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BlockPageTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: Optional[_builtins.str] = None,
+                 tag_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> Optional[_builtins.str]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> Optional[_builtins.str]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
 
 
 @pulumi.output_type
@@ -3892,6 +3991,99 @@ class RateLimitRedirectInfo(dict):
 
 
 @pulumi.output_type
+class ResponsePageCustomHeader(dict):
+    def __init__(__self__, *,
+                 key: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str key: Key information of the custom header.
+        :param _builtins.str type: Custom header type. Valid values: `default` (built-in), `custom` (custom).
+        :param _builtins.str value: Value information of the custom header.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        Key information of the custom header.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Custom header type. Valid values: `default` (built-in), `custom` (custom).
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Value information of the custom header.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class ResponsePageTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ResponsePageTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ResponsePageTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ResponsePageTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: Optional[_builtins.str] = None,
+                 tag_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> Optional[_builtins.str]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> Optional[_builtins.str]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
 class SaasDomainPort(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -4093,6 +4285,97 @@ class GetCiphersCipherResult(dict):
         TLS version IDNote: This field may return null, indicating that a valid value cannot be obtained.
         """
         return pulumi.get(self, "version_id")
+
+
+@pulumi.output_type
+class GetCustomPageRuleFilterResult(dict):
+    def __init__(__self__, *,
+                 exact_match: _builtins.bool,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.bool exact_match: Exact search or not.
+        :param _builtins.str name: Field name; Filter Filter the sub-order number (value) by DealName.
+        :param Sequence[_builtins.str] values: Values after filtering.
+        """
+        pulumi.set(__self__, "exact_match", exact_match)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter(name="exactMatch")
+    def exact_match(self) -> _builtins.bool:
+        """
+        Exact search or not.
+        """
+        return pulumi.get(self, "exact_match")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Field name; Filter Filter the sub-order number (value) by DealName.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Values after filtering.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetCustomPageRuleRuleListResult(dict):
+    def __init__(__self__, *,
+                 domain: _builtins.str,
+                 rule_id: _builtins.str,
+                 scene_id: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str domain: Domain.
+        :param _builtins.str rule_id: Rule ID. If it is empty, the rule applies to the entire domain.
+        :param _builtins.str scene_id: Scene ID. For a bot custom rule, the scene ID is returned for redirected query.
+        :param _builtins.str type: Module that the rule belongs to. Valid values: domain, bot, api_limit, applet, acl, cc.
+        """
+        pulumi.set(__self__, "domain", domain)
+        pulumi.set(__self__, "rule_id", rule_id)
+        pulumi.set(__self__, "scene_id", scene_id)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def domain(self) -> _builtins.str:
+        """
+        Domain.
+        """
+        return pulumi.get(self, "domain")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> _builtins.str:
+        """
+        Rule ID. If it is empty, the rule applies to the entire domain.
+        """
+        return pulumi.get(self, "rule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneId")
+    def scene_id(self) -> _builtins.str:
+        """
+        Scene ID. For a bot custom rule, the scene ID is returned for redirected query.
+        """
+        return pulumi.get(self, "scene_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Module that the rule belongs to. Valid values: domain, bot, api_limit, applet, acl, cc.
+        """
+        return pulumi.get(self, "type")
 
 
 @pulumi.output_type

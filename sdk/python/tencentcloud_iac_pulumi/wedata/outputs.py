@@ -265,6 +265,12 @@ __all__ = [
     'QualityRuleGroupRuleGroupExecStrategyBoListGroupConfig',
     'QualityRuleGroupRuleGroupExecStrategyBoListTask',
     'RerunTriggerWorkflowRunAsyncAdvancedParam',
+    'ResourceGroupType',
+    'ResourceGroupTypeDataService',
+    'ResourceGroupTypeIntegration',
+    'ResourceGroupTypeIntegrationOfflineDataSync',
+    'ResourceGroupTypeIntegrationRealTimeDataSync',
+    'ResourceGroupTypeSchedule',
     'SqlScriptScriptConfig',
     'TaskRerunInstanceAsyncRedefineParamList',
     'TaskTaskBaseAttribute',
@@ -7780,6 +7786,283 @@ class RerunTriggerWorkflowRunAsyncAdvancedParam(dict):
         Parameter value.
         """
         return pulumi.get(self, "param_value")
+
+
+@pulumi.output_type
+class ResourceGroupType(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "resourceGroupType":
+            suggest = "resource_group_type"
+        elif key == "dataService":
+            suggest = "data_service"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ResourceGroupType. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ResourceGroupType.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ResourceGroupType.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 resource_group_type: _builtins.str,
+                 data_service: Optional['outputs.ResourceGroupTypeDataService'] = None,
+                 integration: Optional['outputs.ResourceGroupTypeIntegration'] = None,
+                 schedule: Optional['outputs.ResourceGroupTypeSchedule'] = None):
+        """
+        :param _builtins.str resource_group_type: Resource group type.
+               
+               - Schedule --- Scheduling resource group
+               - Integration --- Integration resource group
+               - DataService -- Data service resource group.
+        :param 'ResourceGroupTypeDataServiceArgs' data_service: Data service resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+               
+               - ds_t (Test specification)
+               - ds_s (Basic specification)
+               - ds_m (Popular specification)
+               - ds_l (Professional specification).
+        :param 'ResourceGroupTypeIntegrationArgs' integration: Integration resource group, subdivided into real-time resource group and offline resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+        :param 'ResourceGroupTypeScheduleArgs' schedule: Scheduling resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+               
+               - s_test (Test specification)
+               - s_small (Basic specification)
+               - s_medium (Popular specification)
+               - s_large (Professional specification).
+        """
+        pulumi.set(__self__, "resource_group_type", resource_group_type)
+        if data_service is not None:
+            pulumi.set(__self__, "data_service", data_service)
+        if integration is not None:
+            pulumi.set(__self__, "integration", integration)
+        if schedule is not None:
+            pulumi.set(__self__, "schedule", schedule)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupType")
+    def resource_group_type(self) -> _builtins.str:
+        """
+        Resource group type.
+
+        - Schedule --- Scheduling resource group
+        - Integration --- Integration resource group
+        - DataService -- Data service resource group.
+        """
+        return pulumi.get(self, "resource_group_type")
+
+    @_builtins.property
+    @pulumi.getter(name="dataService")
+    def data_service(self) -> Optional['outputs.ResourceGroupTypeDataService']:
+        """
+        Data service resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+
+        - ds_t (Test specification)
+        - ds_s (Basic specification)
+        - ds_m (Popular specification)
+        - ds_l (Professional specification).
+        """
+        return pulumi.get(self, "data_service")
+
+    @_builtins.property
+    @pulumi.getter
+    def integration(self) -> Optional['outputs.ResourceGroupTypeIntegration']:
+        """
+        Integration resource group, subdivided into real-time resource group and offline resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+        """
+        return pulumi.get(self, "integration")
+
+    @_builtins.property
+    @pulumi.getter
+    def schedule(self) -> Optional['outputs.ResourceGroupTypeSchedule']:
+        """
+        Scheduling resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+
+        - s_test (Test specification)
+        - s_small (Basic specification)
+        - s_medium (Popular specification)
+        - s_large (Professional specification).
+        """
+        return pulumi.get(self, "schedule")
+
+
+@pulumi.output_type
+class ResourceGroupTypeDataService(dict):
+    def __init__(__self__, *,
+                 number: _builtins.int,
+                 specification: _builtins.str):
+        """
+        :param _builtins.int number: Quantity.
+        :param _builtins.str specification: Resource group specification.
+        """
+        pulumi.set(__self__, "number", number)
+        pulumi.set(__self__, "specification", specification)
+
+    @_builtins.property
+    @pulumi.getter
+    def number(self) -> _builtins.int:
+        """
+        Quantity.
+        """
+        return pulumi.get(self, "number")
+
+    @_builtins.property
+    @pulumi.getter
+    def specification(self) -> _builtins.str:
+        """
+        Resource group specification.
+        """
+        return pulumi.get(self, "specification")
+
+
+@pulumi.output_type
+class ResourceGroupTypeIntegration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "offlineDataSync":
+            suggest = "offline_data_sync"
+        elif key == "realTimeDataSync":
+            suggest = "real_time_data_sync"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ResourceGroupTypeIntegration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ResourceGroupTypeIntegration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ResourceGroupTypeIntegration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 offline_data_sync: Optional['outputs.ResourceGroupTypeIntegrationOfflineDataSync'] = None,
+                 real_time_data_sync: Optional['outputs.ResourceGroupTypeIntegrationRealTimeDataSync'] = None):
+        """
+        :param 'ResourceGroupTypeIntegrationOfflineDataSyncArgs' offline_data_sync: Offline integration resource group.
+               
+               - integrated (Offline data synchronization - 8C16G)
+               - i16 (Offline data synchronization - 8C32G).
+        :param 'ResourceGroupTypeIntegrationRealTimeDataSyncArgs' real_time_data_sync: Real-time integration resource group.
+               
+               - i32c (Real-time data synchronization - 16C64G).
+        """
+        if offline_data_sync is not None:
+            pulumi.set(__self__, "offline_data_sync", offline_data_sync)
+        if real_time_data_sync is not None:
+            pulumi.set(__self__, "real_time_data_sync", real_time_data_sync)
+
+    @_builtins.property
+    @pulumi.getter(name="offlineDataSync")
+    def offline_data_sync(self) -> Optional['outputs.ResourceGroupTypeIntegrationOfflineDataSync']:
+        """
+        Offline integration resource group.
+
+        - integrated (Offline data synchronization - 8C16G)
+        - i16 (Offline data synchronization - 8C32G).
+        """
+        return pulumi.get(self, "offline_data_sync")
+
+    @_builtins.property
+    @pulumi.getter(name="realTimeDataSync")
+    def real_time_data_sync(self) -> Optional['outputs.ResourceGroupTypeIntegrationRealTimeDataSync']:
+        """
+        Real-time integration resource group.
+
+        - i32c (Real-time data synchronization - 16C64G).
+        """
+        return pulumi.get(self, "real_time_data_sync")
+
+
+@pulumi.output_type
+class ResourceGroupTypeIntegrationOfflineDataSync(dict):
+    def __init__(__self__, *,
+                 number: _builtins.int,
+                 specification: _builtins.str):
+        """
+        :param _builtins.int number: Quantity.
+        :param _builtins.str specification: Resource group specification.
+        """
+        pulumi.set(__self__, "number", number)
+        pulumi.set(__self__, "specification", specification)
+
+    @_builtins.property
+    @pulumi.getter
+    def number(self) -> _builtins.int:
+        """
+        Quantity.
+        """
+        return pulumi.get(self, "number")
+
+    @_builtins.property
+    @pulumi.getter
+    def specification(self) -> _builtins.str:
+        """
+        Resource group specification.
+        """
+        return pulumi.get(self, "specification")
+
+
+@pulumi.output_type
+class ResourceGroupTypeIntegrationRealTimeDataSync(dict):
+    def __init__(__self__, *,
+                 number: _builtins.int,
+                 specification: _builtins.str):
+        """
+        :param _builtins.int number: Quantity.
+        :param _builtins.str specification: Resource group specification.
+        """
+        pulumi.set(__self__, "number", number)
+        pulumi.set(__self__, "specification", specification)
+
+    @_builtins.property
+    @pulumi.getter
+    def number(self) -> _builtins.int:
+        """
+        Quantity.
+        """
+        return pulumi.get(self, "number")
+
+    @_builtins.property
+    @pulumi.getter
+    def specification(self) -> _builtins.str:
+        """
+        Resource group specification.
+        """
+        return pulumi.get(self, "specification")
+
+
+@pulumi.output_type
+class ResourceGroupTypeSchedule(dict):
+    def __init__(__self__, *,
+                 number: _builtins.int,
+                 specification: _builtins.str):
+        """
+        :param _builtins.int number: Quantity.
+        :param _builtins.str specification: Resource group specification.
+        """
+        pulumi.set(__self__, "number", number)
+        pulumi.set(__self__, "specification", specification)
+
+    @_builtins.property
+    @pulumi.getter
+    def number(self) -> _builtins.int:
+        """
+        Quantity.
+        """
+        return pulumi.get(self, "number")
+
+    @_builtins.property
+    @pulumi.getter
+    def specification(self) -> _builtins.str:
+        """
+        Resource group specification.
+        """
+        return pulumi.get(self, "specification")
 
 
 @pulumi.output_type

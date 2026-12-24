@@ -10,6 +10,11 @@ export type AggregateCompliancePack = import("./aggregateCompliancePack").Aggreg
 export const AggregateCompliancePack: typeof import("./aggregateCompliancePack").AggregateCompliancePack = null as any;
 utilities.lazyLoad(exports, ["AggregateCompliancePack"], () => require("./aggregateCompliancePack"));
 
+export { AggregateConfigRuleArgs, AggregateConfigRuleState } from "./aggregateConfigRule";
+export type AggregateConfigRule = import("./aggregateConfigRule").AggregateConfigRule;
+export const AggregateConfigRule: typeof import("./aggregateConfigRule").AggregateConfigRule = null as any;
+utilities.lazyLoad(exports, ["AggregateConfigRule"], () => require("./aggregateConfigRule"));
+
 export { AggregatorArgs, AggregatorState } from "./aggregator";
 export type Aggregator = import("./aggregator").Aggregator;
 export const Aggregator: typeof import("./aggregator").Aggregator = null as any;
@@ -29,6 +34,21 @@ export { DeliverConfigArgs, DeliverConfigState } from "./deliverConfig";
 export type DeliverConfig = import("./deliverConfig").DeliverConfig;
 export const DeliverConfig: typeof import("./deliverConfig").DeliverConfig = null as any;
 utilities.lazyLoad(exports, ["DeliverConfig"], () => require("./deliverConfig"));
+
+export { GetAggregateConfigRuleEvaluationResultsArgs, GetAggregateConfigRuleEvaluationResultsResult, GetAggregateConfigRuleEvaluationResultsOutputArgs } from "./getAggregateConfigRuleEvaluationResults";
+export const getAggregateConfigRuleEvaluationResults: typeof import("./getAggregateConfigRuleEvaluationResults").getAggregateConfigRuleEvaluationResults = null as any;
+export const getAggregateConfigRuleEvaluationResultsOutput: typeof import("./getAggregateConfigRuleEvaluationResults").getAggregateConfigRuleEvaluationResultsOutput = null as any;
+utilities.lazyLoad(exports, ["getAggregateConfigRuleEvaluationResults","getAggregateConfigRuleEvaluationResultsOutput"], () => require("./getAggregateConfigRuleEvaluationResults"));
+
+export { GetAggregateConfigRuleResourceEvaluationResultsArgs, GetAggregateConfigRuleResourceEvaluationResultsResult, GetAggregateConfigRuleResourceEvaluationResultsOutputArgs } from "./getAggregateConfigRuleResourceEvaluationResults";
+export const getAggregateConfigRuleResourceEvaluationResults: typeof import("./getAggregateConfigRuleResourceEvaluationResults").getAggregateConfigRuleResourceEvaluationResults = null as any;
+export const getAggregateConfigRuleResourceEvaluationResultsOutput: typeof import("./getAggregateConfigRuleResourceEvaluationResults").getAggregateConfigRuleResourceEvaluationResultsOutput = null as any;
+utilities.lazyLoad(exports, ["getAggregateConfigRuleResourceEvaluationResults","getAggregateConfigRuleResourceEvaluationResultsOutput"], () => require("./getAggregateConfigRuleResourceEvaluationResults"));
+
+export { GetAggregateConfigRulesArgs, GetAggregateConfigRulesResult, GetAggregateConfigRulesOutputArgs } from "./getAggregateConfigRules";
+export const getAggregateConfigRules: typeof import("./getAggregateConfigRules").getAggregateConfigRules = null as any;
+export const getAggregateConfigRulesOutput: typeof import("./getAggregateConfigRules").getAggregateConfigRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getAggregateConfigRules","getAggregateConfigRulesOutput"], () => require("./getAggregateConfigRules"));
 
 export { GetCompliancePacksArgs, GetCompliancePacksResult, GetCompliancePacksOutputArgs } from "./getCompliancePacks";
 export const getCompliancePacks: typeof import("./getCompliancePacks").getCompliancePacks = null as any;
@@ -107,6 +127,8 @@ const _module = {
         switch (type) {
             case "tencentcloud:Config/aggregateCompliancePack:AggregateCompliancePack":
                 return new AggregateCompliancePack(name, <any>undefined, { urn })
+            case "tencentcloud:Config/aggregateConfigRule:AggregateConfigRule":
+                return new AggregateConfigRule(name, <any>undefined, { urn })
             case "tencentcloud:Config/aggregator:Aggregator":
                 return new Aggregator(name, <any>undefined, { urn })
             case "tencentcloud:Config/alarmPolicy:AlarmPolicy":
@@ -133,6 +155,7 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("tencentcloud", "Config/aggregateCompliancePack", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Config/aggregateConfigRule", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Config/aggregator", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Config/alarmPolicy", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Config/compliancePack", _module)

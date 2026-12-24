@@ -39,6 +39,10 @@ __all__ = [
     'ApiSecSensitiveWhiteRuleWhiteFieldArgsDict',
     'AttackWhiteRuleRuleArgs',
     'AttackWhiteRuleRuleArgsDict',
+    'BlockPageCustomHeaderArgs',
+    'BlockPageCustomHeaderArgsDict',
+    'BlockPageTagArgs',
+    'BlockPageTagArgsDict',
     'BotIdRuleDataArgs',
     'BotIdRuleDataArgsDict',
     'BotSceneUcbRuleRuleActionListArgs',
@@ -77,6 +81,8 @@ __all__ = [
     'CustomWhiteRuleJobDateTimeTimedArgsDict',
     'CustomWhiteRuleStrategyArgs',
     'CustomWhiteRuleStrategyArgsDict',
+    'GetCustomPageRuleFilterArgs',
+    'GetCustomPageRuleFilterArgsDict',
     'GetOwaspRuleTypesFilterArgs',
     'GetOwaspRuleTypesFilterArgsDict',
     'GetOwaspRulesFilterArgs',
@@ -123,6 +129,10 @@ __all__ = [
     'RateLimitPostParamsValueArgsDict',
     'RateLimitRedirectInfoArgs',
     'RateLimitRedirectInfoArgsDict',
+    'ResponsePageCustomHeaderArgs',
+    'ResponsePageCustomHeaderArgsDict',
+    'ResponsePageTagArgs',
+    'ResponsePageTagArgsDict',
     'SaasDomainPortArgs',
     'SaasDomainPortArgsDict',
 ]
@@ -1083,6 +1093,124 @@ class AttackWhiteRuleRuleArgs:
     @match_params.setter
     def match_params(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "match_params", value)
+
+
+class BlockPageCustomHeaderArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Key information of the custom header.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom header type. Valid values: default (built-in) and custom (custom).
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Value information of the custom header.
+    """
+
+@pulumi.input_type
+class BlockPageCustomHeaderArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Key information of the custom header.
+        :param pulumi.Input[_builtins.str] type: Custom header type. Valid values: default (built-in) and custom (custom).
+        :param pulumi.Input[_builtins.str] value: Value information of the custom header.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Key information of the custom header.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom header type. Valid values: default (built-in) and custom (custom).
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Value information of the custom header.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class BlockPageTagArgsDict(TypedDict):
+    tag_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag key.
+    """
+    tag_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag value.
+    """
+
+@pulumi.input_type
+class BlockPageTagArgs:
+    def __init__(__self__, *,
+                 tag_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 tag_value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] tag_key: Tag key.
+        :param pulumi.Input[_builtins.str] tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @tag_key.setter
+    def tag_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tag_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+    @tag_value.setter
+    def tag_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tag_value", value)
 
 
 class BotIdRuleDataArgsDict(TypedDict):
@@ -5113,6 +5241,124 @@ class RateLimitRedirectInfoArgs:
         pulumi.set(self, "url", value)
 
 
+class ResponsePageCustomHeaderArgsDict(TypedDict):
+    key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Key information of the custom header.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom header type. Valid values: `default` (built-in), `custom` (custom).
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Value information of the custom header.
+    """
+
+@pulumi.input_type
+class ResponsePageCustomHeaderArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: Key information of the custom header.
+        :param pulumi.Input[_builtins.str] type: Custom header type. Valid values: `default` (built-in), `custom` (custom).
+        :param pulumi.Input[_builtins.str] value: Value information of the custom header.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Key information of the custom header.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom header type. Valid values: `default` (built-in), `custom` (custom).
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Value information of the custom header.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class ResponsePageTagArgsDict(TypedDict):
+    tag_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag key.
+    """
+    tag_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Tag value.
+    """
+
+@pulumi.input_type
+class ResponsePageTagArgs:
+    def __init__(__self__, *,
+                 tag_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 tag_value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] tag_key: Tag key.
+        :param pulumi.Input[_builtins.str] tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @tag_key.setter
+    def tag_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tag_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+    @tag_value.setter
+    def tag_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tag_value", value)
+
+
 class SaasDomainPortArgsDict(TypedDict):
     port: pulumi.Input[_builtins.str]
     """
@@ -5216,6 +5462,72 @@ class SaasDomainPortArgs:
     @nginx_server_id.setter
     def nginx_server_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "nginx_server_id", value)
+
+
+class GetCustomPageRuleFilterArgsDict(TypedDict):
+    exact_match: _builtins.bool
+    """
+    Exact search or not.
+    """
+    name: _builtins.str
+    """
+    Field name; Filter Filter the sub-order number (value) by DealName.
+    """
+    values: Sequence[_builtins.str]
+    """
+    Values after filtering.
+    """
+
+@pulumi.input_type
+class GetCustomPageRuleFilterArgs:
+    def __init__(__self__, *,
+                 exact_match: _builtins.bool,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.bool exact_match: Exact search or not.
+        :param _builtins.str name: Field name; Filter Filter the sub-order number (value) by DealName.
+        :param Sequence[_builtins.str] values: Values after filtering.
+        """
+        pulumi.set(__self__, "exact_match", exact_match)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter(name="exactMatch")
+    def exact_match(self) -> _builtins.bool:
+        """
+        Exact search or not.
+        """
+        return pulumi.get(self, "exact_match")
+
+    @exact_match.setter
+    def exact_match(self, value: _builtins.bool):
+        pulumi.set(self, "exact_match", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Field name; Filter Filter the sub-order number (value) by DealName.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: _builtins.str):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Values after filtering.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: Sequence[_builtins.str]):
+        pulumi.set(self, "values", value)
 
 
 class GetOwaspRuleTypesFilterArgsDict(TypedDict):

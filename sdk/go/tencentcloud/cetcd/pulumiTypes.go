@@ -128,6 +128,405 @@ func (o GetAvailableVersionsVersionArrayOutput) Index(i pulumi.IntInput) GetAvai
 	}).(GetAvailableVersionsVersionOutput)
 }
 
+type GetInstancesEtcd struct {
+	// Deletion protection. true enables deletion protection; false disables it. Note: This field may return null, indicating that no valid values can be obtained.
+	DeletionProtection bool `pulumi:"deletionProtection"`
+	// Instance description. Note: This field may return null, indicating that no valid values can be obtained.
+	Description string `pulumi:"description"`
+	// Public access endpoint. Note: This field may return null, indicating that no valid values can be obtained.
+	Endpoint string `pulumi:"endpoint"`
+	// Instance ID.
+	InstanceId string `pulumi:"instanceId"`
+	// etcd member information. Note: This field may return null, indicating that no valid values can be obtained.
+	Members []GetInstancesEtcdMember `pulumi:"members"`
+	// Instance name.
+	Name string `pulumi:"name"`
+	// Instance status.
+	Status string `pulumi:"status"`
+	// etcd version.
+	Version string `pulumi:"version"`
+	// VPC ID of the instance.
+	VpcId string `pulumi:"vpcId"`
+}
+
+// GetInstancesEtcdInput is an input type that accepts GetInstancesEtcdArgs and GetInstancesEtcdOutput values.
+// You can construct a concrete instance of `GetInstancesEtcdInput` via:
+//
+//	GetInstancesEtcdArgs{...}
+type GetInstancesEtcdInput interface {
+	pulumi.Input
+
+	ToGetInstancesEtcdOutput() GetInstancesEtcdOutput
+	ToGetInstancesEtcdOutputWithContext(context.Context) GetInstancesEtcdOutput
+}
+
+type GetInstancesEtcdArgs struct {
+	// Deletion protection. true enables deletion protection; false disables it. Note: This field may return null, indicating that no valid values can be obtained.
+	DeletionProtection pulumi.BoolInput `pulumi:"deletionProtection"`
+	// Instance description. Note: This field may return null, indicating that no valid values can be obtained.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Public access endpoint. Note: This field may return null, indicating that no valid values can be obtained.
+	Endpoint pulumi.StringInput `pulumi:"endpoint"`
+	// Instance ID.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// etcd member information. Note: This field may return null, indicating that no valid values can be obtained.
+	Members GetInstancesEtcdMemberArrayInput `pulumi:"members"`
+	// Instance name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Instance status.
+	Status pulumi.StringInput `pulumi:"status"`
+	// etcd version.
+	Version pulumi.StringInput `pulumi:"version"`
+	// VPC ID of the instance.
+	VpcId pulumi.StringInput `pulumi:"vpcId"`
+}
+
+func (GetInstancesEtcdArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesEtcd)(nil)).Elem()
+}
+
+func (i GetInstancesEtcdArgs) ToGetInstancesEtcdOutput() GetInstancesEtcdOutput {
+	return i.ToGetInstancesEtcdOutputWithContext(context.Background())
+}
+
+func (i GetInstancesEtcdArgs) ToGetInstancesEtcdOutputWithContext(ctx context.Context) GetInstancesEtcdOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesEtcdOutput)
+}
+
+// GetInstancesEtcdArrayInput is an input type that accepts GetInstancesEtcdArray and GetInstancesEtcdArrayOutput values.
+// You can construct a concrete instance of `GetInstancesEtcdArrayInput` via:
+//
+//	GetInstancesEtcdArray{ GetInstancesEtcdArgs{...} }
+type GetInstancesEtcdArrayInput interface {
+	pulumi.Input
+
+	ToGetInstancesEtcdArrayOutput() GetInstancesEtcdArrayOutput
+	ToGetInstancesEtcdArrayOutputWithContext(context.Context) GetInstancesEtcdArrayOutput
+}
+
+type GetInstancesEtcdArray []GetInstancesEtcdInput
+
+func (GetInstancesEtcdArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesEtcd)(nil)).Elem()
+}
+
+func (i GetInstancesEtcdArray) ToGetInstancesEtcdArrayOutput() GetInstancesEtcdArrayOutput {
+	return i.ToGetInstancesEtcdArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstancesEtcdArray) ToGetInstancesEtcdArrayOutputWithContext(ctx context.Context) GetInstancesEtcdArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesEtcdArrayOutput)
+}
+
+type GetInstancesEtcdOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesEtcdOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesEtcd)(nil)).Elem()
+}
+
+func (o GetInstancesEtcdOutput) ToGetInstancesEtcdOutput() GetInstancesEtcdOutput {
+	return o
+}
+
+func (o GetInstancesEtcdOutput) ToGetInstancesEtcdOutputWithContext(ctx context.Context) GetInstancesEtcdOutput {
+	return o
+}
+
+// Deletion protection. true enables deletion protection; false disables it. Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetInstancesEtcdOutput) DeletionProtection() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetInstancesEtcd) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
+}
+
+// Instance description. Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetInstancesEtcdOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcd) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Public access endpoint. Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetInstancesEtcdOutput) Endpoint() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcd) string { return v.Endpoint }).(pulumi.StringOutput)
+}
+
+// Instance ID.
+func (o GetInstancesEtcdOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcd) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// etcd member information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetInstancesEtcdOutput) Members() GetInstancesEtcdMemberArrayOutput {
+	return o.ApplyT(func(v GetInstancesEtcd) []GetInstancesEtcdMember { return v.Members }).(GetInstancesEtcdMemberArrayOutput)
+}
+
+// Instance name.
+func (o GetInstancesEtcdOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcd) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Instance status.
+func (o GetInstancesEtcdOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcd) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// etcd version.
+func (o GetInstancesEtcdOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcd) string { return v.Version }).(pulumi.StringOutput)
+}
+
+// VPC ID of the instance.
+func (o GetInstancesEtcdOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcd) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+type GetInstancesEtcdArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesEtcdArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesEtcd)(nil)).Elem()
+}
+
+func (o GetInstancesEtcdArrayOutput) ToGetInstancesEtcdArrayOutput() GetInstancesEtcdArrayOutput {
+	return o
+}
+
+func (o GetInstancesEtcdArrayOutput) ToGetInstancesEtcdArrayOutputWithContext(ctx context.Context) GetInstancesEtcdArrayOutput {
+	return o
+}
+
+func (o GetInstancesEtcdArrayOutput) Index(i pulumi.IntInput) GetInstancesEtcdOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstancesEtcd {
+		return vs[0].([]GetInstancesEtcd)[vs[1].(int)]
+	}).(GetInstancesEtcdOutput)
+}
+
+type GetInstancesEtcdMember struct {
+	// Instance name.
+	Name string `pulumi:"name"`
+	// Instance status.
+	Status string `pulumi:"status"`
+	// etcd version.
+	Version string `pulumi:"version"`
+	// Availability zone.
+	Zone string `pulumi:"zone"`
+}
+
+// GetInstancesEtcdMemberInput is an input type that accepts GetInstancesEtcdMemberArgs and GetInstancesEtcdMemberOutput values.
+// You can construct a concrete instance of `GetInstancesEtcdMemberInput` via:
+//
+//	GetInstancesEtcdMemberArgs{...}
+type GetInstancesEtcdMemberInput interface {
+	pulumi.Input
+
+	ToGetInstancesEtcdMemberOutput() GetInstancesEtcdMemberOutput
+	ToGetInstancesEtcdMemberOutputWithContext(context.Context) GetInstancesEtcdMemberOutput
+}
+
+type GetInstancesEtcdMemberArgs struct {
+	// Instance name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Instance status.
+	Status pulumi.StringInput `pulumi:"status"`
+	// etcd version.
+	Version pulumi.StringInput `pulumi:"version"`
+	// Availability zone.
+	Zone pulumi.StringInput `pulumi:"zone"`
+}
+
+func (GetInstancesEtcdMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesEtcdMember)(nil)).Elem()
+}
+
+func (i GetInstancesEtcdMemberArgs) ToGetInstancesEtcdMemberOutput() GetInstancesEtcdMemberOutput {
+	return i.ToGetInstancesEtcdMemberOutputWithContext(context.Background())
+}
+
+func (i GetInstancesEtcdMemberArgs) ToGetInstancesEtcdMemberOutputWithContext(ctx context.Context) GetInstancesEtcdMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesEtcdMemberOutput)
+}
+
+// GetInstancesEtcdMemberArrayInput is an input type that accepts GetInstancesEtcdMemberArray and GetInstancesEtcdMemberArrayOutput values.
+// You can construct a concrete instance of `GetInstancesEtcdMemberArrayInput` via:
+//
+//	GetInstancesEtcdMemberArray{ GetInstancesEtcdMemberArgs{...} }
+type GetInstancesEtcdMemberArrayInput interface {
+	pulumi.Input
+
+	ToGetInstancesEtcdMemberArrayOutput() GetInstancesEtcdMemberArrayOutput
+	ToGetInstancesEtcdMemberArrayOutputWithContext(context.Context) GetInstancesEtcdMemberArrayOutput
+}
+
+type GetInstancesEtcdMemberArray []GetInstancesEtcdMemberInput
+
+func (GetInstancesEtcdMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesEtcdMember)(nil)).Elem()
+}
+
+func (i GetInstancesEtcdMemberArray) ToGetInstancesEtcdMemberArrayOutput() GetInstancesEtcdMemberArrayOutput {
+	return i.ToGetInstancesEtcdMemberArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstancesEtcdMemberArray) ToGetInstancesEtcdMemberArrayOutputWithContext(ctx context.Context) GetInstancesEtcdMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesEtcdMemberArrayOutput)
+}
+
+type GetInstancesEtcdMemberOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesEtcdMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesEtcdMember)(nil)).Elem()
+}
+
+func (o GetInstancesEtcdMemberOutput) ToGetInstancesEtcdMemberOutput() GetInstancesEtcdMemberOutput {
+	return o
+}
+
+func (o GetInstancesEtcdMemberOutput) ToGetInstancesEtcdMemberOutputWithContext(ctx context.Context) GetInstancesEtcdMemberOutput {
+	return o
+}
+
+// Instance name.
+func (o GetInstancesEtcdMemberOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcdMember) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Instance status.
+func (o GetInstancesEtcdMemberOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcdMember) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// etcd version.
+func (o GetInstancesEtcdMemberOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcdMember) string { return v.Version }).(pulumi.StringOutput)
+}
+
+// Availability zone.
+func (o GetInstancesEtcdMemberOutput) Zone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesEtcdMember) string { return v.Zone }).(pulumi.StringOutput)
+}
+
+type GetInstancesEtcdMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesEtcdMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesEtcdMember)(nil)).Elem()
+}
+
+func (o GetInstancesEtcdMemberArrayOutput) ToGetInstancesEtcdMemberArrayOutput() GetInstancesEtcdMemberArrayOutput {
+	return o
+}
+
+func (o GetInstancesEtcdMemberArrayOutput) ToGetInstancesEtcdMemberArrayOutputWithContext(ctx context.Context) GetInstancesEtcdMemberArrayOutput {
+	return o
+}
+
+func (o GetInstancesEtcdMemberArrayOutput) Index(i pulumi.IntInput) GetInstancesEtcdMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstancesEtcdMember {
+		return vs[0].([]GetInstancesEtcdMember)[vs[1].(int)]
+	}).(GetInstancesEtcdMemberOutput)
+}
+
+type GetInstancesFilter struct {
+	// Property name. When multiple filters are specified, the relationship between filters is logical AND.
+	Name string `pulumi:"name"`
+	// Property values. When the same filter has multiple values, the relationship between the values under the same filter is logical OR.
+	Values []string `pulumi:"values"`
+}
+
+// GetInstancesFilterInput is an input type that accepts GetInstancesFilterArgs and GetInstancesFilterOutput values.
+// You can construct a concrete instance of `GetInstancesFilterInput` via:
+//
+//	GetInstancesFilterArgs{...}
+type GetInstancesFilterInput interface {
+	pulumi.Input
+
+	ToGetInstancesFilterOutput() GetInstancesFilterOutput
+	ToGetInstancesFilterOutputWithContext(context.Context) GetInstancesFilterOutput
+}
+
+type GetInstancesFilterArgs struct {
+	// Property name. When multiple filters are specified, the relationship between filters is logical AND.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Property values. When the same filter has multiple values, the relationship between the values under the same filter is logical OR.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetInstancesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesFilter)(nil)).Elem()
+}
+
+func (i GetInstancesFilterArgs) ToGetInstancesFilterOutput() GetInstancesFilterOutput {
+	return i.ToGetInstancesFilterOutputWithContext(context.Background())
+}
+
+func (i GetInstancesFilterArgs) ToGetInstancesFilterOutputWithContext(ctx context.Context) GetInstancesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesFilterOutput)
+}
+
+// GetInstancesFilterArrayInput is an input type that accepts GetInstancesFilterArray and GetInstancesFilterArrayOutput values.
+// You can construct a concrete instance of `GetInstancesFilterArrayInput` via:
+//
+//	GetInstancesFilterArray{ GetInstancesFilterArgs{...} }
+type GetInstancesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetInstancesFilterArrayOutput() GetInstancesFilterArrayOutput
+	ToGetInstancesFilterArrayOutputWithContext(context.Context) GetInstancesFilterArrayOutput
+}
+
+type GetInstancesFilterArray []GetInstancesFilterInput
+
+func (GetInstancesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesFilter)(nil)).Elem()
+}
+
+func (i GetInstancesFilterArray) ToGetInstancesFilterArrayOutput() GetInstancesFilterArrayOutput {
+	return i.ToGetInstancesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetInstancesFilterArray) ToGetInstancesFilterArrayOutputWithContext(ctx context.Context) GetInstancesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetInstancesFilterArrayOutput)
+}
+
+type GetInstancesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetInstancesFilter)(nil)).Elem()
+}
+
+func (o GetInstancesFilterOutput) ToGetInstancesFilterOutput() GetInstancesFilterOutput {
+	return o
+}
+
+func (o GetInstancesFilterOutput) ToGetInstancesFilterOutputWithContext(ctx context.Context) GetInstancesFilterOutput {
+	return o
+}
+
+// Property name. When multiple filters are specified, the relationship between filters is logical AND.
+func (o GetInstancesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Property values. When the same filter has multiple values, the relationship between the values under the same filter is logical OR.
+func (o GetInstancesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetInstancesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetInstancesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetInstancesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetInstancesFilter)(nil)).Elem()
+}
+
+func (o GetInstancesFilterArrayOutput) ToGetInstancesFilterArrayOutput() GetInstancesFilterArrayOutput {
+	return o
+}
+
+func (o GetInstancesFilterArrayOutput) ToGetInstancesFilterArrayOutputWithContext(ctx context.Context) GetInstancesFilterArrayOutput {
+	return o
+}
+
+func (o GetInstancesFilterArrayOutput) Index(i pulumi.IntInput) GetInstancesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetInstancesFilter {
+		return vs[0].([]GetInstancesFilter)[vs[1].(int)]
+	}).(GetInstancesFilterOutput)
+}
+
 type GetRegionsRegion struct {
 	// Region alias. Note: this field may return null, indicating that no valid values can be obtained.
 	Alias string `pulumi:"alias"`
@@ -270,13 +669,126 @@ func (o GetRegionsRegionArrayOutput) Index(i pulumi.IntInput) GetRegionsRegionOu
 	}).(GetRegionsRegionOutput)
 }
 
+type GetRpcMethodListMethodList struct {
+	// Method name.
+	Name string `pulumi:"name"`
+}
+
+// GetRpcMethodListMethodListInput is an input type that accepts GetRpcMethodListMethodListArgs and GetRpcMethodListMethodListOutput values.
+// You can construct a concrete instance of `GetRpcMethodListMethodListInput` via:
+//
+//	GetRpcMethodListMethodListArgs{...}
+type GetRpcMethodListMethodListInput interface {
+	pulumi.Input
+
+	ToGetRpcMethodListMethodListOutput() GetRpcMethodListMethodListOutput
+	ToGetRpcMethodListMethodListOutputWithContext(context.Context) GetRpcMethodListMethodListOutput
+}
+
+type GetRpcMethodListMethodListArgs struct {
+	// Method name.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetRpcMethodListMethodListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRpcMethodListMethodList)(nil)).Elem()
+}
+
+func (i GetRpcMethodListMethodListArgs) ToGetRpcMethodListMethodListOutput() GetRpcMethodListMethodListOutput {
+	return i.ToGetRpcMethodListMethodListOutputWithContext(context.Background())
+}
+
+func (i GetRpcMethodListMethodListArgs) ToGetRpcMethodListMethodListOutputWithContext(ctx context.Context) GetRpcMethodListMethodListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRpcMethodListMethodListOutput)
+}
+
+// GetRpcMethodListMethodListArrayInput is an input type that accepts GetRpcMethodListMethodListArray and GetRpcMethodListMethodListArrayOutput values.
+// You can construct a concrete instance of `GetRpcMethodListMethodListArrayInput` via:
+//
+//	GetRpcMethodListMethodListArray{ GetRpcMethodListMethodListArgs{...} }
+type GetRpcMethodListMethodListArrayInput interface {
+	pulumi.Input
+
+	ToGetRpcMethodListMethodListArrayOutput() GetRpcMethodListMethodListArrayOutput
+	ToGetRpcMethodListMethodListArrayOutputWithContext(context.Context) GetRpcMethodListMethodListArrayOutput
+}
+
+type GetRpcMethodListMethodListArray []GetRpcMethodListMethodListInput
+
+func (GetRpcMethodListMethodListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRpcMethodListMethodList)(nil)).Elem()
+}
+
+func (i GetRpcMethodListMethodListArray) ToGetRpcMethodListMethodListArrayOutput() GetRpcMethodListMethodListArrayOutput {
+	return i.ToGetRpcMethodListMethodListArrayOutputWithContext(context.Background())
+}
+
+func (i GetRpcMethodListMethodListArray) ToGetRpcMethodListMethodListArrayOutputWithContext(ctx context.Context) GetRpcMethodListMethodListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetRpcMethodListMethodListArrayOutput)
+}
+
+type GetRpcMethodListMethodListOutput struct{ *pulumi.OutputState }
+
+func (GetRpcMethodListMethodListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetRpcMethodListMethodList)(nil)).Elem()
+}
+
+func (o GetRpcMethodListMethodListOutput) ToGetRpcMethodListMethodListOutput() GetRpcMethodListMethodListOutput {
+	return o
+}
+
+func (o GetRpcMethodListMethodListOutput) ToGetRpcMethodListMethodListOutputWithContext(ctx context.Context) GetRpcMethodListMethodListOutput {
+	return o
+}
+
+// Method name.
+func (o GetRpcMethodListMethodListOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetRpcMethodListMethodList) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetRpcMethodListMethodListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetRpcMethodListMethodListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetRpcMethodListMethodList)(nil)).Elem()
+}
+
+func (o GetRpcMethodListMethodListArrayOutput) ToGetRpcMethodListMethodListArrayOutput() GetRpcMethodListMethodListArrayOutput {
+	return o
+}
+
+func (o GetRpcMethodListMethodListArrayOutput) ToGetRpcMethodListMethodListArrayOutputWithContext(ctx context.Context) GetRpcMethodListMethodListArrayOutput {
+	return o
+}
+
+func (o GetRpcMethodListMethodListArrayOutput) Index(i pulumi.IntInput) GetRpcMethodListMethodListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetRpcMethodListMethodList {
+		return vs[0].([]GetRpcMethodListMethodList)[vs[1].(int)]
+	}).(GetRpcMethodListMethodListOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAvailableVersionsVersionInput)(nil)).Elem(), GetAvailableVersionsVersionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAvailableVersionsVersionArrayInput)(nil)).Elem(), GetAvailableVersionsVersionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesEtcdInput)(nil)).Elem(), GetInstancesEtcdArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesEtcdArrayInput)(nil)).Elem(), GetInstancesEtcdArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesEtcdMemberInput)(nil)).Elem(), GetInstancesEtcdMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesEtcdMemberArrayInput)(nil)).Elem(), GetInstancesEtcdMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesFilterInput)(nil)).Elem(), GetInstancesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesFilterArrayInput)(nil)).Elem(), GetInstancesFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegionsRegionInput)(nil)).Elem(), GetRegionsRegionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegionsRegionArrayInput)(nil)).Elem(), GetRegionsRegionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRpcMethodListMethodListInput)(nil)).Elem(), GetRpcMethodListMethodListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetRpcMethodListMethodListArrayInput)(nil)).Elem(), GetRpcMethodListMethodListArray{})
 	pulumi.RegisterOutputType(GetAvailableVersionsVersionOutput{})
 	pulumi.RegisterOutputType(GetAvailableVersionsVersionArrayOutput{})
+	pulumi.RegisterOutputType(GetInstancesEtcdOutput{})
+	pulumi.RegisterOutputType(GetInstancesEtcdArrayOutput{})
+	pulumi.RegisterOutputType(GetInstancesEtcdMemberOutput{})
+	pulumi.RegisterOutputType(GetInstancesEtcdMemberArrayOutput{})
+	pulumi.RegisterOutputType(GetInstancesFilterOutput{})
+	pulumi.RegisterOutputType(GetInstancesFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetRegionsRegionOutput{})
 	pulumi.RegisterOutputType(GetRegionsRegionArrayOutput{})
+	pulumi.RegisterOutputType(GetRpcMethodListMethodListOutput{})
+	pulumi.RegisterOutputType(GetRpcMethodListMethodListArrayOutput{})
 }

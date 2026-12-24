@@ -9013,6 +9013,709 @@ func (o HealthCheckPolicyRuleArrayOutput) Index(i pulumi.IntInput) HealthCheckPo
 	}).(HealthCheckPolicyRuleOutput)
 }
 
+type ImageCacheAutoCreateEipAttribute struct {
+	// Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+	DeletePolicy string `pulumi:"deletePolicy"`
+	// Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+	InternetMaxBandwidthOut *int `pulumi:"internetMaxBandwidthOut"`
+	// EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+	InternetServiceProvider *string `pulumi:"internetServiceProvider"`
+}
+
+// ImageCacheAutoCreateEipAttributeInput is an input type that accepts ImageCacheAutoCreateEipAttributeArgs and ImageCacheAutoCreateEipAttributeOutput values.
+// You can construct a concrete instance of `ImageCacheAutoCreateEipAttributeInput` via:
+//
+//	ImageCacheAutoCreateEipAttributeArgs{...}
+type ImageCacheAutoCreateEipAttributeInput interface {
+	pulumi.Input
+
+	ToImageCacheAutoCreateEipAttributeOutput() ImageCacheAutoCreateEipAttributeOutput
+	ToImageCacheAutoCreateEipAttributeOutputWithContext(context.Context) ImageCacheAutoCreateEipAttributeOutput
+}
+
+type ImageCacheAutoCreateEipAttributeArgs struct {
+	// Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+	DeletePolicy pulumi.StringInput `pulumi:"deletePolicy"`
+	// Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+	InternetMaxBandwidthOut pulumi.IntPtrInput `pulumi:"internetMaxBandwidthOut"`
+	// EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+	InternetServiceProvider pulumi.StringPtrInput `pulumi:"internetServiceProvider"`
+}
+
+func (ImageCacheAutoCreateEipAttributeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheAutoCreateEipAttribute)(nil)).Elem()
+}
+
+func (i ImageCacheAutoCreateEipAttributeArgs) ToImageCacheAutoCreateEipAttributeOutput() ImageCacheAutoCreateEipAttributeOutput {
+	return i.ToImageCacheAutoCreateEipAttributeOutputWithContext(context.Background())
+}
+
+func (i ImageCacheAutoCreateEipAttributeArgs) ToImageCacheAutoCreateEipAttributeOutputWithContext(ctx context.Context) ImageCacheAutoCreateEipAttributeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheAutoCreateEipAttributeOutput)
+}
+
+func (i ImageCacheAutoCreateEipAttributeArgs) ToImageCacheAutoCreateEipAttributePtrOutput() ImageCacheAutoCreateEipAttributePtrOutput {
+	return i.ToImageCacheAutoCreateEipAttributePtrOutputWithContext(context.Background())
+}
+
+func (i ImageCacheAutoCreateEipAttributeArgs) ToImageCacheAutoCreateEipAttributePtrOutputWithContext(ctx context.Context) ImageCacheAutoCreateEipAttributePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheAutoCreateEipAttributeOutput).ToImageCacheAutoCreateEipAttributePtrOutputWithContext(ctx)
+}
+
+// ImageCacheAutoCreateEipAttributePtrInput is an input type that accepts ImageCacheAutoCreateEipAttributeArgs, ImageCacheAutoCreateEipAttributePtr and ImageCacheAutoCreateEipAttributePtrOutput values.
+// You can construct a concrete instance of `ImageCacheAutoCreateEipAttributePtrInput` via:
+//
+//	        ImageCacheAutoCreateEipAttributeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImageCacheAutoCreateEipAttributePtrInput interface {
+	pulumi.Input
+
+	ToImageCacheAutoCreateEipAttributePtrOutput() ImageCacheAutoCreateEipAttributePtrOutput
+	ToImageCacheAutoCreateEipAttributePtrOutputWithContext(context.Context) ImageCacheAutoCreateEipAttributePtrOutput
+}
+
+type imageCacheAutoCreateEipAttributePtrType ImageCacheAutoCreateEipAttributeArgs
+
+func ImageCacheAutoCreateEipAttributePtr(v *ImageCacheAutoCreateEipAttributeArgs) ImageCacheAutoCreateEipAttributePtrInput {
+	return (*imageCacheAutoCreateEipAttributePtrType)(v)
+}
+
+func (*imageCacheAutoCreateEipAttributePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImageCacheAutoCreateEipAttribute)(nil)).Elem()
+}
+
+func (i *imageCacheAutoCreateEipAttributePtrType) ToImageCacheAutoCreateEipAttributePtrOutput() ImageCacheAutoCreateEipAttributePtrOutput {
+	return i.ToImageCacheAutoCreateEipAttributePtrOutputWithContext(context.Background())
+}
+
+func (i *imageCacheAutoCreateEipAttributePtrType) ToImageCacheAutoCreateEipAttributePtrOutputWithContext(ctx context.Context) ImageCacheAutoCreateEipAttributePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheAutoCreateEipAttributePtrOutput)
+}
+
+type ImageCacheAutoCreateEipAttributeOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheAutoCreateEipAttributeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheAutoCreateEipAttribute)(nil)).Elem()
+}
+
+func (o ImageCacheAutoCreateEipAttributeOutput) ToImageCacheAutoCreateEipAttributeOutput() ImageCacheAutoCreateEipAttributeOutput {
+	return o
+}
+
+func (o ImageCacheAutoCreateEipAttributeOutput) ToImageCacheAutoCreateEipAttributeOutputWithContext(ctx context.Context) ImageCacheAutoCreateEipAttributeOutput {
+	return o
+}
+
+func (o ImageCacheAutoCreateEipAttributeOutput) ToImageCacheAutoCreateEipAttributePtrOutput() ImageCacheAutoCreateEipAttributePtrOutput {
+	return o.ToImageCacheAutoCreateEipAttributePtrOutputWithContext(context.Background())
+}
+
+func (o ImageCacheAutoCreateEipAttributeOutput) ToImageCacheAutoCreateEipAttributePtrOutputWithContext(ctx context.Context) ImageCacheAutoCreateEipAttributePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImageCacheAutoCreateEipAttribute) *ImageCacheAutoCreateEipAttribute {
+		return &v
+	}).(ImageCacheAutoCreateEipAttributePtrOutput)
+}
+
+// Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+func (o ImageCacheAutoCreateEipAttributeOutput) DeletePolicy() pulumi.StringOutput {
+	return o.ApplyT(func(v ImageCacheAutoCreateEipAttribute) string { return v.DeletePolicy }).(pulumi.StringOutput)
+}
+
+// Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+func (o ImageCacheAutoCreateEipAttributeOutput) InternetMaxBandwidthOut() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ImageCacheAutoCreateEipAttribute) *int { return v.InternetMaxBandwidthOut }).(pulumi.IntPtrOutput)
+}
+
+// EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+func (o ImageCacheAutoCreateEipAttributeOutput) InternetServiceProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheAutoCreateEipAttribute) *string { return v.InternetServiceProvider }).(pulumi.StringPtrOutput)
+}
+
+type ImageCacheAutoCreateEipAttributePtrOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheAutoCreateEipAttributePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImageCacheAutoCreateEipAttribute)(nil)).Elem()
+}
+
+func (o ImageCacheAutoCreateEipAttributePtrOutput) ToImageCacheAutoCreateEipAttributePtrOutput() ImageCacheAutoCreateEipAttributePtrOutput {
+	return o
+}
+
+func (o ImageCacheAutoCreateEipAttributePtrOutput) ToImageCacheAutoCreateEipAttributePtrOutputWithContext(ctx context.Context) ImageCacheAutoCreateEipAttributePtrOutput {
+	return o
+}
+
+func (o ImageCacheAutoCreateEipAttributePtrOutput) Elem() ImageCacheAutoCreateEipAttributeOutput {
+	return o.ApplyT(func(v *ImageCacheAutoCreateEipAttribute) ImageCacheAutoCreateEipAttribute {
+		if v != nil {
+			return *v
+		}
+		var ret ImageCacheAutoCreateEipAttribute
+		return ret
+	}).(ImageCacheAutoCreateEipAttributeOutput)
+}
+
+// Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+func (o ImageCacheAutoCreateEipAttributePtrOutput) DeletePolicy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ImageCacheAutoCreateEipAttribute) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.DeletePolicy
+	}).(pulumi.StringPtrOutput)
+}
+
+// Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+func (o ImageCacheAutoCreateEipAttributePtrOutput) InternetMaxBandwidthOut() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ImageCacheAutoCreateEipAttribute) *int {
+		if v == nil {
+			return nil
+		}
+		return v.InternetMaxBandwidthOut
+	}).(pulumi.IntPtrOutput)
+}
+
+// EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+func (o ImageCacheAutoCreateEipAttributePtrOutput) InternetServiceProvider() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ImageCacheAutoCreateEipAttribute) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InternetServiceProvider
+	}).(pulumi.StringPtrOutput)
+}
+
+type ImageCacheEvent struct {
+	// Time the event first occurred.
+	FirstTimestamp *string `pulumi:"firstTimestamp"`
+	// ID of the image cache the event belongs to.
+	ImageCacheId *string `pulumi:"imageCacheId"`
+	// Time the event last occurred.
+	LastTimestamp *string `pulumi:"lastTimestamp"`
+	// Detailed message of the event.
+	Message *string `pulumi:"message"`
+	// Short reason of the event.
+	Reason *string `pulumi:"reason"`
+	// Event type, `Normal` or `Warning`.
+	Type *string `pulumi:"type"`
+}
+
+// ImageCacheEventInput is an input type that accepts ImageCacheEventArgs and ImageCacheEventOutput values.
+// You can construct a concrete instance of `ImageCacheEventInput` via:
+//
+//	ImageCacheEventArgs{...}
+type ImageCacheEventInput interface {
+	pulumi.Input
+
+	ToImageCacheEventOutput() ImageCacheEventOutput
+	ToImageCacheEventOutputWithContext(context.Context) ImageCacheEventOutput
+}
+
+type ImageCacheEventArgs struct {
+	// Time the event first occurred.
+	FirstTimestamp pulumi.StringPtrInput `pulumi:"firstTimestamp"`
+	// ID of the image cache the event belongs to.
+	ImageCacheId pulumi.StringPtrInput `pulumi:"imageCacheId"`
+	// Time the event last occurred.
+	LastTimestamp pulumi.StringPtrInput `pulumi:"lastTimestamp"`
+	// Detailed message of the event.
+	Message pulumi.StringPtrInput `pulumi:"message"`
+	// Short reason of the event.
+	Reason pulumi.StringPtrInput `pulumi:"reason"`
+	// Event type, `Normal` or `Warning`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (ImageCacheEventArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheEvent)(nil)).Elem()
+}
+
+func (i ImageCacheEventArgs) ToImageCacheEventOutput() ImageCacheEventOutput {
+	return i.ToImageCacheEventOutputWithContext(context.Background())
+}
+
+func (i ImageCacheEventArgs) ToImageCacheEventOutputWithContext(ctx context.Context) ImageCacheEventOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheEventOutput)
+}
+
+// ImageCacheEventArrayInput is an input type that accepts ImageCacheEventArray and ImageCacheEventArrayOutput values.
+// You can construct a concrete instance of `ImageCacheEventArrayInput` via:
+//
+//	ImageCacheEventArray{ ImageCacheEventArgs{...} }
+type ImageCacheEventArrayInput interface {
+	pulumi.Input
+
+	ToImageCacheEventArrayOutput() ImageCacheEventArrayOutput
+	ToImageCacheEventArrayOutputWithContext(context.Context) ImageCacheEventArrayOutput
+}
+
+type ImageCacheEventArray []ImageCacheEventInput
+
+func (ImageCacheEventArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ImageCacheEvent)(nil)).Elem()
+}
+
+func (i ImageCacheEventArray) ToImageCacheEventArrayOutput() ImageCacheEventArrayOutput {
+	return i.ToImageCacheEventArrayOutputWithContext(context.Background())
+}
+
+func (i ImageCacheEventArray) ToImageCacheEventArrayOutputWithContext(ctx context.Context) ImageCacheEventArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheEventArrayOutput)
+}
+
+type ImageCacheEventOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheEventOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheEvent)(nil)).Elem()
+}
+
+func (o ImageCacheEventOutput) ToImageCacheEventOutput() ImageCacheEventOutput {
+	return o
+}
+
+func (o ImageCacheEventOutput) ToImageCacheEventOutputWithContext(ctx context.Context) ImageCacheEventOutput {
+	return o
+}
+
+// Time the event first occurred.
+func (o ImageCacheEventOutput) FirstTimestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheEvent) *string { return v.FirstTimestamp }).(pulumi.StringPtrOutput)
+}
+
+// ID of the image cache the event belongs to.
+func (o ImageCacheEventOutput) ImageCacheId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheEvent) *string { return v.ImageCacheId }).(pulumi.StringPtrOutput)
+}
+
+// Time the event last occurred.
+func (o ImageCacheEventOutput) LastTimestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheEvent) *string { return v.LastTimestamp }).(pulumi.StringPtrOutput)
+}
+
+// Detailed message of the event.
+func (o ImageCacheEventOutput) Message() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheEvent) *string { return v.Message }).(pulumi.StringPtrOutput)
+}
+
+// Short reason of the event.
+func (o ImageCacheEventOutput) Reason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheEvent) *string { return v.Reason }).(pulumi.StringPtrOutput)
+}
+
+// Event type, `Normal` or `Warning`.
+func (o ImageCacheEventOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheEvent) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type ImageCacheEventArrayOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheEventArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ImageCacheEvent)(nil)).Elem()
+}
+
+func (o ImageCacheEventArrayOutput) ToImageCacheEventArrayOutput() ImageCacheEventArrayOutput {
+	return o
+}
+
+func (o ImageCacheEventArrayOutput) ToImageCacheEventArrayOutputWithContext(ctx context.Context) ImageCacheEventArrayOutput {
+	return o
+}
+
+func (o ImageCacheEventArrayOutput) Index(i pulumi.IntInput) ImageCacheEventOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ImageCacheEvent {
+		return vs[0].([]ImageCacheEvent)[vs[1].(int)]
+	}).(ImageCacheEventOutput)
+}
+
+type ImageCacheImageRegistryCredential struct {
+	// Name of the image registry credential.
+	Name *string `pulumi:"name"`
+	// Password.
+	Password *string `pulumi:"password"`
+	// Address of the image registry.
+	Server *string `pulumi:"server"`
+	// User name.
+	Username *string `pulumi:"username"`
+}
+
+// ImageCacheImageRegistryCredentialInput is an input type that accepts ImageCacheImageRegistryCredentialArgs and ImageCacheImageRegistryCredentialOutput values.
+// You can construct a concrete instance of `ImageCacheImageRegistryCredentialInput` via:
+//
+//	ImageCacheImageRegistryCredentialArgs{...}
+type ImageCacheImageRegistryCredentialInput interface {
+	pulumi.Input
+
+	ToImageCacheImageRegistryCredentialOutput() ImageCacheImageRegistryCredentialOutput
+	ToImageCacheImageRegistryCredentialOutputWithContext(context.Context) ImageCacheImageRegistryCredentialOutput
+}
+
+type ImageCacheImageRegistryCredentialArgs struct {
+	// Name of the image registry credential.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Password.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// Address of the image registry.
+	Server pulumi.StringPtrInput `pulumi:"server"`
+	// User name.
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (ImageCacheImageRegistryCredentialArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheImageRegistryCredential)(nil)).Elem()
+}
+
+func (i ImageCacheImageRegistryCredentialArgs) ToImageCacheImageRegistryCredentialOutput() ImageCacheImageRegistryCredentialOutput {
+	return i.ToImageCacheImageRegistryCredentialOutputWithContext(context.Background())
+}
+
+func (i ImageCacheImageRegistryCredentialArgs) ToImageCacheImageRegistryCredentialOutputWithContext(ctx context.Context) ImageCacheImageRegistryCredentialOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheImageRegistryCredentialOutput)
+}
+
+// ImageCacheImageRegistryCredentialArrayInput is an input type that accepts ImageCacheImageRegistryCredentialArray and ImageCacheImageRegistryCredentialArrayOutput values.
+// You can construct a concrete instance of `ImageCacheImageRegistryCredentialArrayInput` via:
+//
+//	ImageCacheImageRegistryCredentialArray{ ImageCacheImageRegistryCredentialArgs{...} }
+type ImageCacheImageRegistryCredentialArrayInput interface {
+	pulumi.Input
+
+	ToImageCacheImageRegistryCredentialArrayOutput() ImageCacheImageRegistryCredentialArrayOutput
+	ToImageCacheImageRegistryCredentialArrayOutputWithContext(context.Context) ImageCacheImageRegistryCredentialArrayOutput
+}
+
+type ImageCacheImageRegistryCredentialArray []ImageCacheImageRegistryCredentialInput
+
+func (ImageCacheImageRegistryCredentialArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ImageCacheImageRegistryCredential)(nil)).Elem()
+}
+
+func (i ImageCacheImageRegistryCredentialArray) ToImageCacheImageRegistryCredentialArrayOutput() ImageCacheImageRegistryCredentialArrayOutput {
+	return i.ToImageCacheImageRegistryCredentialArrayOutputWithContext(context.Background())
+}
+
+func (i ImageCacheImageRegistryCredentialArray) ToImageCacheImageRegistryCredentialArrayOutputWithContext(ctx context.Context) ImageCacheImageRegistryCredentialArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheImageRegistryCredentialArrayOutput)
+}
+
+type ImageCacheImageRegistryCredentialOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheImageRegistryCredentialOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheImageRegistryCredential)(nil)).Elem()
+}
+
+func (o ImageCacheImageRegistryCredentialOutput) ToImageCacheImageRegistryCredentialOutput() ImageCacheImageRegistryCredentialOutput {
+	return o
+}
+
+func (o ImageCacheImageRegistryCredentialOutput) ToImageCacheImageRegistryCredentialOutputWithContext(ctx context.Context) ImageCacheImageRegistryCredentialOutput {
+	return o
+}
+
+// Name of the image registry credential.
+func (o ImageCacheImageRegistryCredentialOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheImageRegistryCredential) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Password.
+func (o ImageCacheImageRegistryCredentialOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheImageRegistryCredential) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Address of the image registry.
+func (o ImageCacheImageRegistryCredentialOutput) Server() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheImageRegistryCredential) *string { return v.Server }).(pulumi.StringPtrOutput)
+}
+
+// User name.
+func (o ImageCacheImageRegistryCredentialOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheImageRegistryCredential) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type ImageCacheImageRegistryCredentialArrayOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheImageRegistryCredentialArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ImageCacheImageRegistryCredential)(nil)).Elem()
+}
+
+func (o ImageCacheImageRegistryCredentialArrayOutput) ToImageCacheImageRegistryCredentialArrayOutput() ImageCacheImageRegistryCredentialArrayOutput {
+	return o
+}
+
+func (o ImageCacheImageRegistryCredentialArrayOutput) ToImageCacheImageRegistryCredentialArrayOutputWithContext(ctx context.Context) ImageCacheImageRegistryCredentialArrayOutput {
+	return o
+}
+
+func (o ImageCacheImageRegistryCredentialArrayOutput) Index(i pulumi.IntInput) ImageCacheImageRegistryCredentialOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ImageCacheImageRegistryCredential {
+		return vs[0].([]ImageCacheImageRegistryCredential)[vs[1].(int)]
+	}).(ImageCacheImageRegistryCredentialOutput)
+}
+
+type ImageCacheTag struct {
+	// Tag key.
+	Key *string `pulumi:"key"`
+	// Tag value.
+	Value *string `pulumi:"value"`
+}
+
+// ImageCacheTagInput is an input type that accepts ImageCacheTagArgs and ImageCacheTagOutput values.
+// You can construct a concrete instance of `ImageCacheTagInput` via:
+//
+//	ImageCacheTagArgs{...}
+type ImageCacheTagInput interface {
+	pulumi.Input
+
+	ToImageCacheTagOutput() ImageCacheTagOutput
+	ToImageCacheTagOutputWithContext(context.Context) ImageCacheTagOutput
+}
+
+type ImageCacheTagArgs struct {
+	// Tag key.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Tag value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (ImageCacheTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheTag)(nil)).Elem()
+}
+
+func (i ImageCacheTagArgs) ToImageCacheTagOutput() ImageCacheTagOutput {
+	return i.ToImageCacheTagOutputWithContext(context.Background())
+}
+
+func (i ImageCacheTagArgs) ToImageCacheTagOutputWithContext(ctx context.Context) ImageCacheTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheTagOutput)
+}
+
+// ImageCacheTagArrayInput is an input type that accepts ImageCacheTagArray and ImageCacheTagArrayOutput values.
+// You can construct a concrete instance of `ImageCacheTagArrayInput` via:
+//
+//	ImageCacheTagArray{ ImageCacheTagArgs{...} }
+type ImageCacheTagArrayInput interface {
+	pulumi.Input
+
+	ToImageCacheTagArrayOutput() ImageCacheTagArrayOutput
+	ToImageCacheTagArrayOutputWithContext(context.Context) ImageCacheTagArrayOutput
+}
+
+type ImageCacheTagArray []ImageCacheTagInput
+
+func (ImageCacheTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ImageCacheTag)(nil)).Elem()
+}
+
+func (i ImageCacheTagArray) ToImageCacheTagArrayOutput() ImageCacheTagArrayOutput {
+	return i.ToImageCacheTagArrayOutputWithContext(context.Background())
+}
+
+func (i ImageCacheTagArray) ToImageCacheTagArrayOutputWithContext(ctx context.Context) ImageCacheTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheTagArrayOutput)
+}
+
+type ImageCacheTagOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheTag)(nil)).Elem()
+}
+
+func (o ImageCacheTagOutput) ToImageCacheTagOutput() ImageCacheTagOutput {
+	return o
+}
+
+func (o ImageCacheTagOutput) ToImageCacheTagOutputWithContext(ctx context.Context) ImageCacheTagOutput {
+	return o
+}
+
+// Tag key.
+func (o ImageCacheTagOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheTag) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Tag value.
+func (o ImageCacheTagOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheTag) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type ImageCacheTagArrayOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ImageCacheTag)(nil)).Elem()
+}
+
+func (o ImageCacheTagArrayOutput) ToImageCacheTagArrayOutput() ImageCacheTagArrayOutput {
+	return o
+}
+
+func (o ImageCacheTagArrayOutput) ToImageCacheTagArrayOutputWithContext(ctx context.Context) ImageCacheTagArrayOutput {
+	return o
+}
+
+func (o ImageCacheTagArrayOutput) Index(i pulumi.IntInput) ImageCacheTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ImageCacheTag {
+		return vs[0].([]ImageCacheTag)[vs[1].(int)]
+	}).(ImageCacheTagOutput)
+}
+
+type ImageCacheTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after creation. Default is `30m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after an in-place update. Default is `30m`.
+	Update *string `pulumi:"update"`
+}
+
+// ImageCacheTimeoutsInput is an input type that accepts ImageCacheTimeoutsArgs and ImageCacheTimeoutsOutput values.
+// You can construct a concrete instance of `ImageCacheTimeoutsInput` via:
+//
+//	ImageCacheTimeoutsArgs{...}
+type ImageCacheTimeoutsInput interface {
+	pulumi.Input
+
+	ToImageCacheTimeoutsOutput() ImageCacheTimeoutsOutput
+	ToImageCacheTimeoutsOutputWithContext(context.Context) ImageCacheTimeoutsOutput
+}
+
+type ImageCacheTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after creation. Default is `30m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after an in-place update. Default is `30m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ImageCacheTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheTimeouts)(nil)).Elem()
+}
+
+func (i ImageCacheTimeoutsArgs) ToImageCacheTimeoutsOutput() ImageCacheTimeoutsOutput {
+	return i.ToImageCacheTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ImageCacheTimeoutsArgs) ToImageCacheTimeoutsOutputWithContext(ctx context.Context) ImageCacheTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheTimeoutsOutput)
+}
+
+func (i ImageCacheTimeoutsArgs) ToImageCacheTimeoutsPtrOutput() ImageCacheTimeoutsPtrOutput {
+	return i.ToImageCacheTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ImageCacheTimeoutsArgs) ToImageCacheTimeoutsPtrOutputWithContext(ctx context.Context) ImageCacheTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheTimeoutsOutput).ToImageCacheTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ImageCacheTimeoutsPtrInput is an input type that accepts ImageCacheTimeoutsArgs, ImageCacheTimeoutsPtr and ImageCacheTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ImageCacheTimeoutsPtrInput` via:
+//
+//	        ImageCacheTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ImageCacheTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToImageCacheTimeoutsPtrOutput() ImageCacheTimeoutsPtrOutput
+	ToImageCacheTimeoutsPtrOutputWithContext(context.Context) ImageCacheTimeoutsPtrOutput
+}
+
+type imageCacheTimeoutsPtrType ImageCacheTimeoutsArgs
+
+func ImageCacheTimeoutsPtr(v *ImageCacheTimeoutsArgs) ImageCacheTimeoutsPtrInput {
+	return (*imageCacheTimeoutsPtrType)(v)
+}
+
+func (*imageCacheTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImageCacheTimeouts)(nil)).Elem()
+}
+
+func (i *imageCacheTimeoutsPtrType) ToImageCacheTimeoutsPtrOutput() ImageCacheTimeoutsPtrOutput {
+	return i.ToImageCacheTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *imageCacheTimeoutsPtrType) ToImageCacheTimeoutsPtrOutputWithContext(ctx context.Context) ImageCacheTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ImageCacheTimeoutsPtrOutput)
+}
+
+type ImageCacheTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ImageCacheTimeouts)(nil)).Elem()
+}
+
+func (o ImageCacheTimeoutsOutput) ToImageCacheTimeoutsOutput() ImageCacheTimeoutsOutput {
+	return o
+}
+
+func (o ImageCacheTimeoutsOutput) ToImageCacheTimeoutsOutputWithContext(ctx context.Context) ImageCacheTimeoutsOutput {
+	return o
+}
+
+func (o ImageCacheTimeoutsOutput) ToImageCacheTimeoutsPtrOutput() ImageCacheTimeoutsPtrOutput {
+	return o.ToImageCacheTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ImageCacheTimeoutsOutput) ToImageCacheTimeoutsPtrOutputWithContext(ctx context.Context) ImageCacheTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ImageCacheTimeouts) *ImageCacheTimeouts {
+		return &v
+	}).(ImageCacheTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after creation. Default is `30m`.
+func (o ImageCacheTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after an in-place update. Default is `30m`.
+func (o ImageCacheTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ImageCacheTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ImageCacheTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ImageCacheTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ImageCacheTimeouts)(nil)).Elem()
+}
+
+func (o ImageCacheTimeoutsPtrOutput) ToImageCacheTimeoutsPtrOutput() ImageCacheTimeoutsPtrOutput {
+	return o
+}
+
+func (o ImageCacheTimeoutsPtrOutput) ToImageCacheTimeoutsPtrOutputWithContext(ctx context.Context) ImageCacheTimeoutsPtrOutput {
+	return o
+}
+
+func (o ImageCacheTimeoutsPtrOutput) Elem() ImageCacheTimeoutsOutput {
+	return o.ApplyT(func(v *ImageCacheTimeouts) ImageCacheTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ImageCacheTimeouts
+		return ret
+	}).(ImageCacheTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after creation. Default is `30m`.
+func (o ImageCacheTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ImageCacheTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after an in-place update. Default is `30m`.
+func (o ImageCacheTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ImageCacheTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type NativeNodePoolAnnotation struct {
 	// Name in the map table.
 	Name string `pulumi:"name"`
@@ -23455,6 +24158,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GlobalMaintenanceWindowAndExclusionExclusionArrayInput)(nil)).Elem(), GlobalMaintenanceWindowAndExclusionExclusionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HealthCheckPolicyRuleInput)(nil)).Elem(), HealthCheckPolicyRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HealthCheckPolicyRuleArrayInput)(nil)).Elem(), HealthCheckPolicyRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheAutoCreateEipAttributeInput)(nil)).Elem(), ImageCacheAutoCreateEipAttributeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheAutoCreateEipAttributePtrInput)(nil)).Elem(), ImageCacheAutoCreateEipAttributeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheEventInput)(nil)).Elem(), ImageCacheEventArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheEventArrayInput)(nil)).Elem(), ImageCacheEventArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheImageRegistryCredentialInput)(nil)).Elem(), ImageCacheImageRegistryCredentialArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheImageRegistryCredentialArrayInput)(nil)).Elem(), ImageCacheImageRegistryCredentialArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheTagInput)(nil)).Elem(), ImageCacheTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheTagArrayInput)(nil)).Elem(), ImageCacheTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheTimeoutsInput)(nil)).Elem(), ImageCacheTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ImageCacheTimeoutsPtrInput)(nil)).Elem(), ImageCacheTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolAnnotationInput)(nil)).Elem(), NativeNodePoolAnnotationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolAnnotationArrayInput)(nil)).Elem(), NativeNodePoolAnnotationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NativeNodePoolLabelInput)(nil)).Elem(), NativeNodePoolLabelArgs{})
@@ -23743,6 +24456,16 @@ func init() {
 	pulumi.RegisterOutputType(GlobalMaintenanceWindowAndExclusionExclusionArrayOutput{})
 	pulumi.RegisterOutputType(HealthCheckPolicyRuleOutput{})
 	pulumi.RegisterOutputType(HealthCheckPolicyRuleArrayOutput{})
+	pulumi.RegisterOutputType(ImageCacheAutoCreateEipAttributeOutput{})
+	pulumi.RegisterOutputType(ImageCacheAutoCreateEipAttributePtrOutput{})
+	pulumi.RegisterOutputType(ImageCacheEventOutput{})
+	pulumi.RegisterOutputType(ImageCacheEventArrayOutput{})
+	pulumi.RegisterOutputType(ImageCacheImageRegistryCredentialOutput{})
+	pulumi.RegisterOutputType(ImageCacheImageRegistryCredentialArrayOutput{})
+	pulumi.RegisterOutputType(ImageCacheTagOutput{})
+	pulumi.RegisterOutputType(ImageCacheTagArrayOutput{})
+	pulumi.RegisterOutputType(ImageCacheTimeoutsOutput{})
+	pulumi.RegisterOutputType(ImageCacheTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(NativeNodePoolAnnotationOutput{})
 	pulumi.RegisterOutputType(NativeNodePoolAnnotationArrayOutput{})
 	pulumi.RegisterOutputType(NativeNodePoolLabelOutput{})

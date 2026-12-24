@@ -2,6 +2,7 @@ package info
 
 import (
 	"context"
+	"sort"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -27,8 +28,40 @@ type DataSourceOutput struct {
 
 type FilterFunc func(resource string) bool
 
+var skippedResources = map[string]struct{}{
+	"tencentcloud_audit": {},
+}
+
 func skipResource(resource string, filter FilterFunc) bool {
 	return filter(resource)
+}
+
+// GetIgnoredMappings returns upstream Terraform resources and data sources that
+// are intentionally not exposed in the Pulumi provider: deprecated entries or
+// explicitly skipped resources. Passing these to tfbridge.ProviderInfo.IgnoreMappings
+// keeps tfgen from reporting them as missing provider mappings.
+func GetIgnoredMappings() []string {
+	p := tencentcloud.Provider()
+	ignored := make(map[string]struct{})
+	for name, res := range p.ResourcesMap {
+		if res.DeprecationMessage != "" {
+			ignored[name] = struct{}{}
+		}
+	}
+	for name, ds := range p.DataSourcesMap {
+		if ds.DeprecationMessage != "" {
+			ignored[name] = struct{}{}
+		}
+	}
+	for name := range skippedResources {
+		ignored[name] = struct{}{}
+	}
+	names := make([]string, 0, len(ignored))
+	for name := range ignored {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	return names
 }
 
 func GetResourceOutput() []*ResourceOutput {
@@ -36,9 +69,6 @@ func GetResourceOutput() []*ResourceOutput {
 	resourceOutputs := make([]*ResourceOutput, 0, len(p.ResourcesMap))
 
 	// skip the resources whose document cannot be generated correctly
-	skippedResources := map[string]struct{}{
-		"tencentcloud_audit": {},
-	}
 	skipFilter := func(resource string) bool {
 		_, exists := skippedResources[resource]
 		return exists
@@ -157,10 +187,6 @@ func GetResourceInfo(mainPkg string) map[string]*tfbridge.ResourceInfo {
 	outputs := GetResourceOutput()
 	for i := range outputs {
 		item := outputs[i]
-		if item.Key == "tencentcloud_wedata_resource_group" {
-			continue
-		}
-
 		if item.Key == "tencentcloud_wedata_data_source" {
 			info[item.Key] = &tfbridge.ResourceInfo{
 				Tok: tfbridge.MakeResource(mainPkg, item.Module, "WeDataDataSource"),
@@ -192,6 +218,21 @@ func GetResourceInfo(mainPkg string) map[string]*tfbridge.ResourceInfo {
 				}
 			}
 			info[item.Key].Fields = fields
+		}
+
+		if item.Key == "tencentcloud_wedata_resource_group" {
+			if info[item.Key].Fields == nil {
+				info[item.Key].Fields = map[string]*tfbridge.SchemaInfo{}
+			}
+			// ResourceGroupType.resourceGroupType conflicts with the enclosing
+			// C# type name (CS0542), so give the nested property a distinct name.
+			info[item.Key].Fields["type"] = &tfbridge.SchemaInfo{
+				Elem: &tfbridge.SchemaInfo{
+					Fields: map[string]*tfbridge.SchemaInfo{
+						"resource_group_type": {CSharpName: "ResourceGroupTypeValue"},
+					},
+				},
+			}
 		}
 	}
 	return info

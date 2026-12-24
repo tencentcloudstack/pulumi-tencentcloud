@@ -17,12 +17,34 @@ else:
 __all__ = [
     'AggregateCompliancePackConfigRule',
     'AggregateCompliancePackConfigRuleInputParameter',
+    'AggregateConfigRuleConfigRule',
+    'AggregateConfigRuleConfigRuleAnnotation',
+    'AggregateConfigRuleConfigRuleInputParameter',
+    'AggregateConfigRuleConfigRuleManageInputParameter',
+    'AggregateConfigRuleConfigRuleSourceCondition',
+    'AggregateConfigRuleConfigRuleTagsScope',
+    'AggregateConfigRuleConfigRuleTriggerType',
+    'AggregateConfigRuleInputParameter',
+    'AggregateConfigRuleTagsScope',
+    'AggregateConfigRuleTriggerType',
     'AggregatorAggregatorAccount',
     'AssumeRole',
     'AssumeRoleWithSaml',
     'AssumeRoleWithWebIdentity',
     'CompliancePackConfigRule',
     'CompliancePackConfigRuleInputParameter',
+    'GetAggregateConfigRuleEvaluationResultsItemAnnotationResult',
+    'GetAggregateConfigRuleEvaluationResultsItemResult',
+    'GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationResult',
+    'GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagResult',
+    'GetAggregateConfigRuleResourceEvaluationResultsItemResult',
+    'GetAggregateConfigRulesItemAnnotationResult',
+    'GetAggregateConfigRulesItemInputParameterResult',
+    'GetAggregateConfigRulesItemManageInputParameterResult',
+    'GetAggregateConfigRulesItemResult',
+    'GetAggregateConfigRulesItemSourceConditionResult',
+    'GetAggregateConfigRulesItemTagsScopeResult',
+    'GetAggregateConfigRulesItemTriggerTypeResult',
     'GetCompliancePacksCompliancePackListResult',
     'GetDiscoveredResourcesFilterResult',
     'GetDiscoveredResourcesResourceListResult',
@@ -225,6 +247,962 @@ class AggregateCompliancePackConfigRuleInputParameter(dict):
         Parameter value.
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class AggregateConfigRuleConfigRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accountGroupId":
+            suggest = "account_group_id"
+        elif key == "accountGroupName":
+            suggest = "account_group_name"
+        elif key == "compliancePackId":
+            suggest = "compliance_pack_id"
+        elif key == "compliancePackName":
+            suggest = "compliance_pack_name"
+        elif key == "complianceResult":
+            suggest = "compliance_result"
+        elif key == "configRuleId":
+            suggest = "config_rule_id"
+        elif key == "configRuleInvokedTime":
+            suggest = "config_rule_invoked_time"
+        elif key == "createTime":
+            suggest = "create_time"
+        elif key == "excludeResourceIdsScopes":
+            suggest = "exclude_resource_ids_scopes"
+        elif key == "identifierType":
+            suggest = "identifier_type"
+        elif key == "inputParameters":
+            suggest = "input_parameters"
+        elif key == "manageInputParameters":
+            suggest = "manage_input_parameters"
+        elif key == "manageTriggerTypes":
+            suggest = "manage_trigger_types"
+        elif key == "regionsScopes":
+            suggest = "regions_scopes"
+        elif key == "resourceTypes":
+            suggest = "resource_types"
+        elif key == "riskLevel":
+            suggest = "risk_level"
+        elif key == "ruleName":
+            suggest = "rule_name"
+        elif key == "ruleOwnerId":
+            suggest = "rule_owner_id"
+        elif key == "serviceFunction":
+            suggest = "service_function"
+        elif key == "sourceConditions":
+            suggest = "source_conditions"
+        elif key == "tagsScopes":
+            suggest = "tags_scopes"
+        elif key == "triggerTypes":
+            suggest = "trigger_types"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleConfigRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleConfigRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleConfigRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 account_group_id: Optional[_builtins.str] = None,
+                 account_group_name: Optional[_builtins.str] = None,
+                 annotations: Optional[Sequence['outputs.AggregateConfigRuleConfigRuleAnnotation']] = None,
+                 compliance_pack_id: Optional[_builtins.str] = None,
+                 compliance_pack_name: Optional[_builtins.str] = None,
+                 compliance_result: Optional[_builtins.str] = None,
+                 config_rule_id: Optional[_builtins.str] = None,
+                 config_rule_invoked_time: Optional[_builtins.str] = None,
+                 create_time: Optional[_builtins.str] = None,
+                 description: Optional[_builtins.str] = None,
+                 exclude_resource_ids_scopes: Optional[Sequence[_builtins.str]] = None,
+                 identifier: Optional[_builtins.str] = None,
+                 identifier_type: Optional[_builtins.str] = None,
+                 input_parameters: Optional[Sequence['outputs.AggregateConfigRuleConfigRuleInputParameter']] = None,
+                 labels: Optional[Sequence[_builtins.str]] = None,
+                 manage_input_parameters: Optional[Sequence['outputs.AggregateConfigRuleConfigRuleManageInputParameter']] = None,
+                 manage_trigger_types: Optional[Sequence[_builtins.str]] = None,
+                 regions_scopes: Optional[Sequence[_builtins.str]] = None,
+                 resource_types: Optional[Sequence[_builtins.str]] = None,
+                 risk_level: Optional[_builtins.int] = None,
+                 rule_name: Optional[_builtins.str] = None,
+                 rule_owner_id: Optional[_builtins.int] = None,
+                 service_function: Optional[_builtins.str] = None,
+                 source_conditions: Optional[Sequence['outputs.AggregateConfigRuleConfigRuleSourceCondition']] = None,
+                 status: Optional[_builtins.str] = None,
+                 tags_scopes: Optional[Sequence['outputs.AggregateConfigRuleConfigRuleTagsScope']] = None,
+                 trigger_types: Optional[Sequence['outputs.AggregateConfigRuleConfigRuleTriggerType']] = None):
+        """
+        :param _builtins.str account_group_id: Account group ID. The aggregate rule is created under this account group.
+        :param _builtins.str account_group_name: Account group name.
+        :param Sequence['AggregateConfigRuleConfigRuleAnnotationArgs'] annotations: Non-compliance annotation.
+        :param _builtins.str compliance_pack_id: Compliance pack ID.
+        :param _builtins.str compliance_pack_name: Compliance pack name.
+        :param _builtins.str compliance_result: Compliance result.
+        :param _builtins.str config_rule_id: Rule ID.
+        :param _builtins.str config_rule_invoked_time: Last rule evaluation time.
+        :param _builtins.str create_time: Creation time.
+        :param _builtins.str description: Rule description.
+        :param Sequence[_builtins.str] exclude_resource_ids_scopes: Resource ID list excluded from rule evaluation.
+        :param _builtins.str identifier: Rule template identifier. For system preset rules use the identifier name; for custom rules use the cloud function ARN (region:functionName).
+        :param _builtins.str identifier_type: Rule template type. Valid values: `SYSTEM` (system preset), `CUSTOMIZE` (custom).
+        :param Sequence['AggregateConfigRuleConfigRuleInputParameterArgs'] input_parameters: Rule input parameter list.
+        :param Sequence[_builtins.str] labels: Rule labels.
+        :param Sequence['AggregateConfigRuleConfigRuleManageInputParameterArgs'] manage_input_parameters: Managed parameter detail.
+        :param Sequence[_builtins.str] manage_trigger_types: Trigger types supported by preset rules.
+        :param Sequence[_builtins.str] regions_scopes: Region scope.
+        :param Sequence[_builtins.str] resource_types: List of supported resource types (e.g. QCS::CAM::User). The rule only applies to resources of the specified types.
+        :param _builtins.int risk_level: Risk level. Valid values: `1` (high risk), `2` (medium risk), `3` (low risk).
+        :param _builtins.str rule_name: Rule name.
+        :param _builtins.int rule_owner_id: Rule owner user ID.
+        :param _builtins.str service_function: Corresponding cloud function.
+        :param Sequence['AggregateConfigRuleConfigRuleSourceConditionArgs'] source_conditions: Rule trigger conditions.
+        :param _builtins.str status: Rule status. ACTIVE: enabled, NO_ACTIVE: stopped.
+        :param Sequence['AggregateConfigRuleConfigRuleTagsScopeArgs'] tags_scopes: Tag scope list; the rule only applies to resources with the specified tags.
+        :param Sequence['AggregateConfigRuleConfigRuleTriggerTypeArgs'] trigger_types: Trigger type list, up to 2 entries.
+        """
+        if account_group_id is not None:
+            pulumi.set(__self__, "account_group_id", account_group_id)
+        if account_group_name is not None:
+            pulumi.set(__self__, "account_group_name", account_group_name)
+        if annotations is not None:
+            pulumi.set(__self__, "annotations", annotations)
+        if compliance_pack_id is not None:
+            pulumi.set(__self__, "compliance_pack_id", compliance_pack_id)
+        if compliance_pack_name is not None:
+            pulumi.set(__self__, "compliance_pack_name", compliance_pack_name)
+        if compliance_result is not None:
+            pulumi.set(__self__, "compliance_result", compliance_result)
+        if config_rule_id is not None:
+            pulumi.set(__self__, "config_rule_id", config_rule_id)
+        if config_rule_invoked_time is not None:
+            pulumi.set(__self__, "config_rule_invoked_time", config_rule_invoked_time)
+        if create_time is not None:
+            pulumi.set(__self__, "create_time", create_time)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if exclude_resource_ids_scopes is not None:
+            pulumi.set(__self__, "exclude_resource_ids_scopes", exclude_resource_ids_scopes)
+        if identifier is not None:
+            pulumi.set(__self__, "identifier", identifier)
+        if identifier_type is not None:
+            pulumi.set(__self__, "identifier_type", identifier_type)
+        if input_parameters is not None:
+            pulumi.set(__self__, "input_parameters", input_parameters)
+        if labels is not None:
+            pulumi.set(__self__, "labels", labels)
+        if manage_input_parameters is not None:
+            pulumi.set(__self__, "manage_input_parameters", manage_input_parameters)
+        if manage_trigger_types is not None:
+            pulumi.set(__self__, "manage_trigger_types", manage_trigger_types)
+        if regions_scopes is not None:
+            pulumi.set(__self__, "regions_scopes", regions_scopes)
+        if resource_types is not None:
+            pulumi.set(__self__, "resource_types", resource_types)
+        if risk_level is not None:
+            pulumi.set(__self__, "risk_level", risk_level)
+        if rule_name is not None:
+            pulumi.set(__self__, "rule_name", rule_name)
+        if rule_owner_id is not None:
+            pulumi.set(__self__, "rule_owner_id", rule_owner_id)
+        if service_function is not None:
+            pulumi.set(__self__, "service_function", service_function)
+        if source_conditions is not None:
+            pulumi.set(__self__, "source_conditions", source_conditions)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if tags_scopes is not None:
+            pulumi.set(__self__, "tags_scopes", tags_scopes)
+        if trigger_types is not None:
+            pulumi.set(__self__, "trigger_types", trigger_types)
+
+    @_builtins.property
+    @pulumi.getter(name="accountGroupId")
+    def account_group_id(self) -> Optional[_builtins.str]:
+        """
+        Account group ID. The aggregate rule is created under this account group.
+        """
+        return pulumi.get(self, "account_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="accountGroupName")
+    def account_group_name(self) -> Optional[_builtins.str]:
+        """
+        Account group name.
+        """
+        return pulumi.get(self, "account_group_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def annotations(self) -> Optional[Sequence['outputs.AggregateConfigRuleConfigRuleAnnotation']]:
+        """
+        Non-compliance annotation.
+        """
+        return pulumi.get(self, "annotations")
+
+    @_builtins.property
+    @pulumi.getter(name="compliancePackId")
+    def compliance_pack_id(self) -> Optional[_builtins.str]:
+        """
+        Compliance pack ID.
+        """
+        return pulumi.get(self, "compliance_pack_id")
+
+    @_builtins.property
+    @pulumi.getter(name="compliancePackName")
+    def compliance_pack_name(self) -> Optional[_builtins.str]:
+        """
+        Compliance pack name.
+        """
+        return pulumi.get(self, "compliance_pack_name")
+
+    @_builtins.property
+    @pulumi.getter(name="complianceResult")
+    def compliance_result(self) -> Optional[_builtins.str]:
+        """
+        Compliance result.
+        """
+        return pulumi.get(self, "compliance_result")
+
+    @_builtins.property
+    @pulumi.getter(name="configRuleId")
+    def config_rule_id(self) -> Optional[_builtins.str]:
+        """
+        Rule ID.
+        """
+        return pulumi.get(self, "config_rule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="configRuleInvokedTime")
+    def config_rule_invoked_time(self) -> Optional[_builtins.str]:
+        """
+        Last rule evaluation time.
+        """
+        return pulumi.get(self, "config_rule_invoked_time")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> Optional[_builtins.str]:
+        """
+        Creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Rule description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="excludeResourceIdsScopes")
+    def exclude_resource_ids_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Resource ID list excluded from rule evaluation.
+        """
+        return pulumi.get(self, "exclude_resource_ids_scopes")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> Optional[_builtins.str]:
+        """
+        Rule template identifier. For system preset rules use the identifier name; for custom rules use the cloud function ARN (region:functionName).
+        """
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="identifierType")
+    def identifier_type(self) -> Optional[_builtins.str]:
+        """
+        Rule template type. Valid values: `SYSTEM` (system preset), `CUSTOMIZE` (custom).
+        """
+        return pulumi.get(self, "identifier_type")
+
+    @_builtins.property
+    @pulumi.getter(name="inputParameters")
+    def input_parameters(self) -> Optional[Sequence['outputs.AggregateConfigRuleConfigRuleInputParameter']]:
+        """
+        Rule input parameter list.
+        """
+        return pulumi.get(self, "input_parameters")
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Rule labels.
+        """
+        return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter(name="manageInputParameters")
+    def manage_input_parameters(self) -> Optional[Sequence['outputs.AggregateConfigRuleConfigRuleManageInputParameter']]:
+        """
+        Managed parameter detail.
+        """
+        return pulumi.get(self, "manage_input_parameters")
+
+    @_builtins.property
+    @pulumi.getter(name="manageTriggerTypes")
+    def manage_trigger_types(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Trigger types supported by preset rules.
+        """
+        return pulumi.get(self, "manage_trigger_types")
+
+    @_builtins.property
+    @pulumi.getter(name="regionsScopes")
+    def regions_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Region scope.
+        """
+        return pulumi.get(self, "regions_scopes")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceTypes")
+    def resource_types(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        List of supported resource types (e.g. QCS::CAM::User). The rule only applies to resources of the specified types.
+        """
+        return pulumi.get(self, "resource_types")
+
+    @_builtins.property
+    @pulumi.getter(name="riskLevel")
+    def risk_level(self) -> Optional[_builtins.int]:
+        """
+        Risk level. Valid values: `1` (high risk), `2` (medium risk), `3` (low risk).
+        """
+        return pulumi.get(self, "risk_level")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleName")
+    def rule_name(self) -> Optional[_builtins.str]:
+        """
+        Rule name.
+        """
+        return pulumi.get(self, "rule_name")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleOwnerId")
+    def rule_owner_id(self) -> Optional[_builtins.int]:
+        """
+        Rule owner user ID.
+        """
+        return pulumi.get(self, "rule_owner_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceFunction")
+    def service_function(self) -> Optional[_builtins.str]:
+        """
+        Corresponding cloud function.
+        """
+        return pulumi.get(self, "service_function")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceConditions")
+    def source_conditions(self) -> Optional[Sequence['outputs.AggregateConfigRuleConfigRuleSourceCondition']]:
+        """
+        Rule trigger conditions.
+        """
+        return pulumi.get(self, "source_conditions")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        Rule status. ACTIVE: enabled, NO_ACTIVE: stopped.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="tagsScopes")
+    def tags_scopes(self) -> Optional[Sequence['outputs.AggregateConfigRuleConfigRuleTagsScope']]:
+        """
+        Tag scope list; the rule only applies to resources with the specified tags.
+        """
+        return pulumi.get(self, "tags_scopes")
+
+    @_builtins.property
+    @pulumi.getter(name="triggerTypes")
+    def trigger_types(self) -> Optional[Sequence['outputs.AggregateConfigRuleConfigRuleTriggerType']]:
+        """
+        Trigger type list, up to 2 entries.
+        """
+        return pulumi.get(self, "trigger_types")
+
+
+@pulumi.output_type
+class AggregateConfigRuleConfigRuleAnnotation(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "desiredValue":
+            suggest = "desired_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleConfigRuleAnnotation. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleConfigRuleAnnotation.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleConfigRuleAnnotation.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 configuration: Optional[_builtins.str] = None,
+                 desired_value: Optional[_builtins.str] = None,
+                 operator: Optional[_builtins.str] = None,
+                 property: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str configuration: Current resource configuration.
+        :param _builtins.str desired_value: Expected resource configuration.
+        :param _builtins.str operator: Operator.
+        :param _builtins.str property: JSON path of the configuration property.
+        """
+        if configuration is not None:
+            pulumi.set(__self__, "configuration", configuration)
+        if desired_value is not None:
+            pulumi.set(__self__, "desired_value", desired_value)
+        if operator is not None:
+            pulumi.set(__self__, "operator", operator)
+        if property is not None:
+            pulumi.set(__self__, "property", property)
+
+    @_builtins.property
+    @pulumi.getter
+    def configuration(self) -> Optional[_builtins.str]:
+        """
+        Current resource configuration.
+        """
+        return pulumi.get(self, "configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="desiredValue")
+    def desired_value(self) -> Optional[_builtins.str]:
+        """
+        Expected resource configuration.
+        """
+        return pulumi.get(self, "desired_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> Optional[_builtins.str]:
+        """
+        Operator.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def property(self) -> Optional[_builtins.str]:
+        """
+        JSON path of the configuration property.
+        """
+        return pulumi.get(self, "property")
+
+
+@pulumi.output_type
+class AggregateConfigRuleConfigRuleInputParameter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "parameterKey":
+            suggest = "parameter_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleConfigRuleInputParameter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleConfigRuleInputParameter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleConfigRuleInputParameter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 parameter_key: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str parameter_key: Parameter key.
+        :param _builtins.str type: Parameter type: `Require` or `Optional`.
+        :param _builtins.str value: Parameter value.
+        """
+        if parameter_key is not None:
+            pulumi.set(__self__, "parameter_key", parameter_key)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterKey")
+    def parameter_key(self) -> Optional[_builtins.str]:
+        """
+        Parameter key.
+        """
+        return pulumi.get(self, "parameter_key")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Parameter type: `Require` or `Optional`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Parameter value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class AggregateConfigRuleConfigRuleManageInputParameter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "defaultValue":
+            suggest = "default_value"
+        elif key == "parameterKey":
+            suggest = "parameter_key"
+        elif key == "valueType":
+            suggest = "value_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleConfigRuleManageInputParameter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleConfigRuleManageInputParameter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleConfigRuleManageInputParameter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 default_value: Optional[_builtins.str] = None,
+                 description: Optional[_builtins.str] = None,
+                 parameter_key: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 value_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str default_value: Default value.
+        :param _builtins.str description: Rule description.
+        :param _builtins.str parameter_key: Parameter key.
+        :param _builtins.str type: Parameter type.
+        :param _builtins.str value_type: Value type.
+        """
+        if default_value is not None:
+            pulumi.set(__self__, "default_value", default_value)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if parameter_key is not None:
+            pulumi.set(__self__, "parameter_key", parameter_key)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value_type is not None:
+            pulumi.set(__self__, "value_type", value_type)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> Optional[_builtins.str]:
+        """
+        Default value.
+        """
+        return pulumi.get(self, "default_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> Optional[_builtins.str]:
+        """
+        Rule description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="parameterKey")
+    def parameter_key(self) -> Optional[_builtins.str]:
+        """
+        Parameter key.
+        """
+        return pulumi.get(self, "parameter_key")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Parameter type.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="valueType")
+    def value_type(self) -> Optional[_builtins.str]:
+        """
+        Value type.
+        """
+        return pulumi.get(self, "value_type")
+
+
+@pulumi.output_type
+class AggregateConfigRuleConfigRuleSourceCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "desiredValue":
+            suggest = "desired_value"
+        elif key == "emptyAs":
+            suggest = "empty_as"
+        elif key == "selectPath":
+            suggest = "select_path"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleConfigRuleSourceCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleConfigRuleSourceCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleConfigRuleSourceCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 desired_value: Optional[_builtins.str] = None,
+                 empty_as: Optional[_builtins.str] = None,
+                 operator: Optional[_builtins.str] = None,
+                 required: Optional[_builtins.bool] = None,
+                 select_path: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str desired_value: Expected resource configuration.
+        :param _builtins.str empty_as: Condition when empty.
+        :param _builtins.str operator: Operator.
+        :param _builtins.bool required: Whether required.
+        :param _builtins.str select_path: Configuration path.
+        """
+        if desired_value is not None:
+            pulumi.set(__self__, "desired_value", desired_value)
+        if empty_as is not None:
+            pulumi.set(__self__, "empty_as", empty_as)
+        if operator is not None:
+            pulumi.set(__self__, "operator", operator)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+        if select_path is not None:
+            pulumi.set(__self__, "select_path", select_path)
+
+    @_builtins.property
+    @pulumi.getter(name="desiredValue")
+    def desired_value(self) -> Optional[_builtins.str]:
+        """
+        Expected resource configuration.
+        """
+        return pulumi.get(self, "desired_value")
+
+    @_builtins.property
+    @pulumi.getter(name="emptyAs")
+    def empty_as(self) -> Optional[_builtins.str]:
+        """
+        Condition when empty.
+        """
+        return pulumi.get(self, "empty_as")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> Optional[_builtins.str]:
+        """
+        Operator.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> Optional[_builtins.bool]:
+        """
+        Whether required.
+        """
+        return pulumi.get(self, "required")
+
+    @_builtins.property
+    @pulumi.getter(name="selectPath")
+    def select_path(self) -> Optional[_builtins.str]:
+        """
+        Configuration path.
+        """
+        return pulumi.get(self, "select_path")
+
+
+@pulumi.output_type
+class AggregateConfigRuleConfigRuleTagsScope(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleConfigRuleTagsScope. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleConfigRuleTagsScope.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleConfigRuleTagsScope.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: Optional[_builtins.str] = None,
+                 tag_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> Optional[_builtins.str]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> Optional[_builtins.str]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class AggregateConfigRuleConfigRuleTriggerType(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maximumExecutionFrequency":
+            suggest = "maximum_execution_frequency"
+        elif key == "messageType":
+            suggest = "message_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleConfigRuleTriggerType. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleConfigRuleTriggerType.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleConfigRuleTriggerType.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 maximum_execution_frequency: Optional[_builtins.str] = None,
+                 message_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str maximum_execution_frequency: Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+        :param _builtins.str message_type: Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+        """
+        if maximum_execution_frequency is not None:
+            pulumi.set(__self__, "maximum_execution_frequency", maximum_execution_frequency)
+        if message_type is not None:
+            pulumi.set(__self__, "message_type", message_type)
+
+    @_builtins.property
+    @pulumi.getter(name="maximumExecutionFrequency")
+    def maximum_execution_frequency(self) -> Optional[_builtins.str]:
+        """
+        Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+        """
+        return pulumi.get(self, "maximum_execution_frequency")
+
+    @_builtins.property
+    @pulumi.getter(name="messageType")
+    def message_type(self) -> Optional[_builtins.str]:
+        """
+        Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+        """
+        return pulumi.get(self, "message_type")
+
+
+@pulumi.output_type
+class AggregateConfigRuleInputParameter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "parameterKey":
+            suggest = "parameter_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleInputParameter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleInputParameter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleInputParameter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 parameter_key: _builtins.str,
+                 type: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str parameter_key: Parameter key.
+        :param _builtins.str type: Parameter type: `Require` or `Optional`.
+        :param _builtins.str value: Parameter value.
+        """
+        pulumi.set(__self__, "parameter_key", parameter_key)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterKey")
+    def parameter_key(self) -> _builtins.str:
+        """
+        Parameter key.
+        """
+        return pulumi.get(self, "parameter_key")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Parameter type: `Require` or `Optional`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Parameter value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class AggregateConfigRuleTagsScope(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleTagsScope. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleTagsScope.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleTagsScope.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: Optional[_builtins.str] = None,
+                 tag_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_value is not None:
+            pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> Optional[_builtins.str]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> Optional[_builtins.str]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class AggregateConfigRuleTriggerType(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "messageType":
+            suggest = "message_type"
+        elif key == "maximumExecutionFrequency":
+            suggest = "maximum_execution_frequency"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AggregateConfigRuleTriggerType. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AggregateConfigRuleTriggerType.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AggregateConfigRuleTriggerType.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 message_type: _builtins.str,
+                 maximum_execution_frequency: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str message_type: Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+        :param _builtins.str maximum_execution_frequency: Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+        """
+        pulumi.set(__self__, "message_type", message_type)
+        if maximum_execution_frequency is not None:
+            pulumi.set(__self__, "maximum_execution_frequency", maximum_execution_frequency)
+
+    @_builtins.property
+    @pulumi.getter(name="messageType")
+    def message_type(self) -> _builtins.str:
+        """
+        Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+        """
+        return pulumi.get(self, "message_type")
+
+    @_builtins.property
+    @pulumi.getter(name="maximumExecutionFrequency")
+    def maximum_execution_frequency(self) -> Optional[_builtins.str]:
+        """
+        Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+        """
+        return pulumi.get(self, "maximum_execution_frequency")
 
 
 @pulumi.output_type
@@ -643,6 +1621,1025 @@ class RuleTriggerType(dict):
         Maximum execution frequency (only for ScheduledNotification). e.g. TwentyFour_Hours.
         """
         return pulumi.get(self, "maximum_execution_frequency")
+
+
+@pulumi.output_type
+class GetAggregateConfigRuleEvaluationResultsItemResult(dict):
+    def __init__(__self__, *,
+                 annotation: 'outputs.GetAggregateConfigRuleEvaluationResultsItemAnnotationResult',
+                 compliance_pack_id: _builtins.str,
+                 compliance_type: _builtins.str,
+                 config_rule_id: _builtins.str,
+                 config_rule_invoked_time: _builtins.str,
+                 config_rule_name: _builtins.str,
+                 invoking_event_message_type: _builtins.str,
+                 resource_id: _builtins.str,
+                 resource_name: _builtins.str,
+                 resource_owner_id: _builtins.int,
+                 resource_owner_name: _builtins.str,
+                 resource_region: _builtins.str,
+                 resource_type: _builtins.str,
+                 result_recorded_time: _builtins.str,
+                 risk_level: _builtins.int):
+        """
+        :param 'GetAggregateConfigRuleEvaluationResultsItemAnnotationArgs' annotation: Assessment result.
+        :param _builtins.str compliance_pack_id: Compliance package ID.
+        :param _builtins.str compliance_type: Evaluation result. Valid values: COMPLIANT and NON_COMPLIANT.
+        :param _builtins.str config_rule_id: Rule ID.
+        :param _builtins.str config_rule_invoked_time: Evaluation initiation time.
+        :param _builtins.str config_rule_name: Rule name.
+        :param _builtins.str invoking_event_message_type: Rule initiation type.
+        :param _builtins.str resource_id: Resource ID.
+        :param _builtins.str resource_name: Resource name.
+        :param _builtins.int resource_owner_id: Resource owner ID.
+        :param _builtins.str resource_owner_name: Resource owner user name.
+        :param _builtins.str resource_region: Resource region.
+        :param _builtins.str resource_type: Type.
+        :param _builtins.str result_recorded_time: Actual evaluation time.
+        :param _builtins.int risk_level: Risk level.
+        """
+        pulumi.set(__self__, "annotation", annotation)
+        pulumi.set(__self__, "compliance_pack_id", compliance_pack_id)
+        pulumi.set(__self__, "compliance_type", compliance_type)
+        pulumi.set(__self__, "config_rule_id", config_rule_id)
+        pulumi.set(__self__, "config_rule_invoked_time", config_rule_invoked_time)
+        pulumi.set(__self__, "config_rule_name", config_rule_name)
+        pulumi.set(__self__, "invoking_event_message_type", invoking_event_message_type)
+        pulumi.set(__self__, "resource_id", resource_id)
+        pulumi.set(__self__, "resource_name", resource_name)
+        pulumi.set(__self__, "resource_owner_id", resource_owner_id)
+        pulumi.set(__self__, "resource_owner_name", resource_owner_name)
+        pulumi.set(__self__, "resource_region", resource_region)
+        pulumi.set(__self__, "resource_type", resource_type)
+        pulumi.set(__self__, "result_recorded_time", result_recorded_time)
+        pulumi.set(__self__, "risk_level", risk_level)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotation(self) -> 'outputs.GetAggregateConfigRuleEvaluationResultsItemAnnotationResult':
+        """
+        Assessment result.
+        """
+        return pulumi.get(self, "annotation")
+
+    @_builtins.property
+    @pulumi.getter(name="compliancePackId")
+    def compliance_pack_id(self) -> _builtins.str:
+        """
+        Compliance package ID.
+        """
+        return pulumi.get(self, "compliance_pack_id")
+
+    @_builtins.property
+    @pulumi.getter(name="complianceType")
+    def compliance_type(self) -> _builtins.str:
+        """
+        Evaluation result. Valid values: COMPLIANT and NON_COMPLIANT.
+        """
+        return pulumi.get(self, "compliance_type")
+
+    @_builtins.property
+    @pulumi.getter(name="configRuleId")
+    def config_rule_id(self) -> _builtins.str:
+        """
+        Rule ID.
+        """
+        return pulumi.get(self, "config_rule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="configRuleInvokedTime")
+    def config_rule_invoked_time(self) -> _builtins.str:
+        """
+        Evaluation initiation time.
+        """
+        return pulumi.get(self, "config_rule_invoked_time")
+
+    @_builtins.property
+    @pulumi.getter(name="configRuleName")
+    def config_rule_name(self) -> _builtins.str:
+        """
+        Rule name.
+        """
+        return pulumi.get(self, "config_rule_name")
+
+    @_builtins.property
+    @pulumi.getter(name="invokingEventMessageType")
+    def invoking_event_message_type(self) -> _builtins.str:
+        """
+        Rule initiation type.
+        """
+        return pulumi.get(self, "invoking_event_message_type")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> _builtins.str:
+        """
+        Resource ID.
+        """
+        return pulumi.get(self, "resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceName")
+    def resource_name(self) -> _builtins.str:
+        """
+        Resource name.
+        """
+        return pulumi.get(self, "resource_name")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceOwnerId")
+    def resource_owner_id(self) -> _builtins.int:
+        """
+        Resource owner ID.
+        """
+        return pulumi.get(self, "resource_owner_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceOwnerName")
+    def resource_owner_name(self) -> _builtins.str:
+        """
+        Resource owner user name.
+        """
+        return pulumi.get(self, "resource_owner_name")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceRegion")
+    def resource_region(self) -> _builtins.str:
+        """
+        Resource region.
+        """
+        return pulumi.get(self, "resource_region")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> _builtins.str:
+        """
+        Type.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @_builtins.property
+    @pulumi.getter(name="resultRecordedTime")
+    def result_recorded_time(self) -> _builtins.str:
+        """
+        Actual evaluation time.
+        """
+        return pulumi.get(self, "result_recorded_time")
+
+    @_builtins.property
+    @pulumi.getter(name="riskLevel")
+    def risk_level(self) -> _builtins.int:
+        """
+        Risk level.
+        """
+        return pulumi.get(self, "risk_level")
+
+
+@pulumi.output_type
+class GetAggregateConfigRuleEvaluationResultsItemAnnotationResult(dict):
+    def __init__(__self__, *,
+                 configuration: _builtins.str,
+                 desired_value: _builtins.str,
+                 operator: _builtins.str,
+                 property: _builtins.str):
+        """
+        :param _builtins.str configuration: Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+        :param _builtins.str desired_value: Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+        :param _builtins.str operator: Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+        :param _builtins.str property: JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+        """
+        pulumi.set(__self__, "configuration", configuration)
+        pulumi.set(__self__, "desired_value", desired_value)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "property", property)
+
+    @_builtins.property
+    @pulumi.getter
+    def configuration(self) -> _builtins.str:
+        """
+        Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+        """
+        return pulumi.get(self, "configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="desiredValue")
+    def desired_value(self) -> _builtins.str:
+        """
+        Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+        """
+        return pulumi.get(self, "desired_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def property(self) -> _builtins.str:
+        """
+        JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+        """
+        return pulumi.get(self, "property")
+
+
+@pulumi.output_type
+class GetAggregateConfigRuleResourceEvaluationResultsItemResult(dict):
+    def __init__(__self__, *,
+                 annotation: 'outputs.GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationResult',
+                 resource_id: _builtins.str,
+                 resource_name: _builtins.str,
+                 resource_region: _builtins.str,
+                 resource_tags: Sequence['outputs.GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagResult'],
+                 resource_type: _builtins.str,
+                 rule_description: _builtins.str,
+                 rule_id: _builtins.str,
+                 rule_identifier: _builtins.str,
+                 rule_name: _builtins.str,
+                 rule_owner_id: _builtins.int,
+                 rule_risk_level: _builtins.int):
+        """
+        :param 'GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationArgs' annotation: Compliance details.
+        :param _builtins.str resource_id: Resource ID.
+        :param _builtins.str resource_name: Resource name.
+        :param _builtins.str resource_region: Resource region.
+        :param Sequence['GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArgs'] resource_tags: Resource tag.
+        :param _builtins.str resource_type: Resource type.
+        :param _builtins.str rule_description: Rule description.
+        :param _builtins.str rule_id: Rule ID.
+        :param _builtins.str rule_identifier: Rule ID.
+        :param _builtins.str rule_name: Rule name.
+        :param _builtins.int rule_owner_id: Account to which the rule belongs.
+        :param _builtins.int rule_risk_level: Rule risk level.
+        """
+        pulumi.set(__self__, "annotation", annotation)
+        pulumi.set(__self__, "resource_id", resource_id)
+        pulumi.set(__self__, "resource_name", resource_name)
+        pulumi.set(__self__, "resource_region", resource_region)
+        pulumi.set(__self__, "resource_tags", resource_tags)
+        pulumi.set(__self__, "resource_type", resource_type)
+        pulumi.set(__self__, "rule_description", rule_description)
+        pulumi.set(__self__, "rule_id", rule_id)
+        pulumi.set(__self__, "rule_identifier", rule_identifier)
+        pulumi.set(__self__, "rule_name", rule_name)
+        pulumi.set(__self__, "rule_owner_id", rule_owner_id)
+        pulumi.set(__self__, "rule_risk_level", rule_risk_level)
+
+    @_builtins.property
+    @pulumi.getter
+    def annotation(self) -> 'outputs.GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationResult':
+        """
+        Compliance details.
+        """
+        return pulumi.get(self, "annotation")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> _builtins.str:
+        """
+        Resource ID.
+        """
+        return pulumi.get(self, "resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceName")
+    def resource_name(self) -> _builtins.str:
+        """
+        Resource name.
+        """
+        return pulumi.get(self, "resource_name")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceRegion")
+    def resource_region(self) -> _builtins.str:
+        """
+        Resource region.
+        """
+        return pulumi.get(self, "resource_region")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceTags")
+    def resource_tags(self) -> Sequence['outputs.GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagResult']:
+        """
+        Resource tag.
+        """
+        return pulumi.get(self, "resource_tags")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> _builtins.str:
+        """
+        Resource type.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleDescription")
+    def rule_description(self) -> _builtins.str:
+        """
+        Rule description.
+        """
+        return pulumi.get(self, "rule_description")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> _builtins.str:
+        """
+        Rule ID.
+        """
+        return pulumi.get(self, "rule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleIdentifier")
+    def rule_identifier(self) -> _builtins.str:
+        """
+        Rule ID.
+        """
+        return pulumi.get(self, "rule_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleName")
+    def rule_name(self) -> _builtins.str:
+        """
+        Rule name.
+        """
+        return pulumi.get(self, "rule_name")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleOwnerId")
+    def rule_owner_id(self) -> _builtins.int:
+        """
+        Account to which the rule belongs.
+        """
+        return pulumi.get(self, "rule_owner_id")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleRiskLevel")
+    def rule_risk_level(self) -> _builtins.int:
+        """
+        Rule risk level.
+        """
+        return pulumi.get(self, "rule_risk_level")
+
+
+@pulumi.output_type
+class GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationResult(dict):
+    def __init__(__self__, *,
+                 configuration: _builtins.str,
+                 desired_value: _builtins.str,
+                 operator: _builtins.str,
+                 property: _builtins.str):
+        """
+        :param _builtins.str configuration: Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+        :param _builtins.str desired_value: Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+        :param _builtins.str operator: Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+        :param _builtins.str property: JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+        """
+        pulumi.set(__self__, "configuration", configuration)
+        pulumi.set(__self__, "desired_value", desired_value)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "property", property)
+
+    @_builtins.property
+    @pulumi.getter
+    def configuration(self) -> _builtins.str:
+        """
+        Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+        """
+        return pulumi.get(self, "configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="desiredValue")
+    def desired_value(self) -> _builtins.str:
+        """
+        Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+        """
+        return pulumi.get(self, "desired_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def property(self) -> _builtins.str:
+        """
+        JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+        """
+        return pulumi.get(self, "property")
+
+
+@pulumi.output_type
+class GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagResult(dict):
+    def __init__(__self__, *,
+                 tag_key: _builtins.str,
+                 tag_value: _builtins.str):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class GetAggregateConfigRulesItemResult(dict):
+    def __init__(__self__, *,
+                 account_group_id: _builtins.str,
+                 account_group_name: _builtins.str,
+                 annotation: 'outputs.GetAggregateConfigRulesItemAnnotationResult',
+                 compliance_pack_id: _builtins.str,
+                 compliance_pack_name: _builtins.str,
+                 compliance_result: _builtins.str,
+                 config_rule_id: _builtins.str,
+                 config_rule_invoked_time: _builtins.str,
+                 create_time: _builtins.str,
+                 description: _builtins.str,
+                 exclude_resource_ids_scopes: Sequence[_builtins.str],
+                 identifier: _builtins.str,
+                 identifier_type: _builtins.str,
+                 input_parameters: Sequence['outputs.GetAggregateConfigRulesItemInputParameterResult'],
+                 labels: Sequence[_builtins.str],
+                 manage_input_parameters: Sequence['outputs.GetAggregateConfigRulesItemManageInputParameterResult'],
+                 manage_trigger_types: Sequence[_builtins.str],
+                 regions_scopes: Sequence[_builtins.str],
+                 resource_types: Sequence[_builtins.str],
+                 risk_level: _builtins.int,
+                 rule_name: _builtins.str,
+                 rule_owner_id: _builtins.int,
+                 service_function: _builtins.str,
+                 source_conditions: Sequence['outputs.GetAggregateConfigRulesItemSourceConditionResult'],
+                 status: _builtins.str,
+                 tags_scopes: Sequence['outputs.GetAggregateConfigRulesItemTagsScopeResult'],
+                 trigger_types: Sequence['outputs.GetAggregateConfigRulesItemTriggerTypeResult']):
+        """
+        :param _builtins.str account_group_id: Account group ID.
+        :param _builtins.str account_group_name: Account group name.
+        :param 'GetAggregateConfigRulesItemAnnotationArgs' annotation: ["",""].
+        :param _builtins.str compliance_pack_id: Compliance package ID.
+        :param _builtins.str compliance_pack_name: Compliance package name.
+        :param _builtins.str compliance_result: Evaluation results.
+        :param _builtins.str config_rule_id: Rule ID.
+        :param _builtins.str config_rule_invoked_time: Rule evaluation time Format: YYYY-MM-DD h:i:s.
+        :param _builtins.str create_time: Creation time. Format: YYYY-MM-DD h:i:s.
+        :param _builtins.str description: Rule description.
+        :param Sequence[_builtins.str] exclude_resource_ids_scopes: The rule is invalid for the specified resource ID, meaning that evaluation will not be performed on this resource.
+        :param _builtins.str identifier: Rule ID.
+        :param _builtins.str identifier_type: CUSTOMIZE: custom rule SYSTEM: managed rule.
+        :param Sequence['GetAggregateConfigRulesItemInputParameterArgs'] input_parameters: Rule parameters.
+        :param Sequence[_builtins.str] labels: Rule tags.
+        :param Sequence['GetAggregateConfigRulesItemManageInputParameterArgs'] manage_input_parameters: Parameter details.
+        :param Sequence[_builtins.str] manage_trigger_types: Trigger methods supported by preset rules. ScheduledNotification: periodic trigger ConfigurationItemChangeNotification: Triggered by a change.
+        :param Sequence[_builtins.str] regions_scopes: Associated regions.
+        :param Sequence[_builtins.str] resource_types: Resource types supported by the rule. The rule applies only to resources of the specified resource types.
+        :param _builtins.int risk_level: Risk level. Valid values: 1: high-risk 2: medium-risk 3: low risk.
+        :param _builtins.str rule_name: Rule name.
+        :param _builtins.int rule_owner_id: ID of the account to which the rule belongs.
+        :param _builtins.str service_function: Function corresponding to the rule.
+        :param Sequence['GetAggregateConfigRulesItemSourceConditionArgs'] source_conditions: Rule trigger condition.
+        :param _builtins.str status: ACTIVE: enable NO_ACTIVE: Disabled.
+        :param Sequence['GetAggregateConfigRulesItemTagsScopeArgs'] tags_scopes: Associated tag.
+        :param Sequence['GetAggregateConfigRulesItemTriggerTypeArgs'] trigger_types: Trigger Type ScheduledNotification: periodic trigger. ConfigurationItemChangeNotification: Triggered by a change.
+        """
+        pulumi.set(__self__, "account_group_id", account_group_id)
+        pulumi.set(__self__, "account_group_name", account_group_name)
+        pulumi.set(__self__, "annotation", annotation)
+        pulumi.set(__self__, "compliance_pack_id", compliance_pack_id)
+        pulumi.set(__self__, "compliance_pack_name", compliance_pack_name)
+        pulumi.set(__self__, "compliance_result", compliance_result)
+        pulumi.set(__self__, "config_rule_id", config_rule_id)
+        pulumi.set(__self__, "config_rule_invoked_time", config_rule_invoked_time)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "exclude_resource_ids_scopes", exclude_resource_ids_scopes)
+        pulumi.set(__self__, "identifier", identifier)
+        pulumi.set(__self__, "identifier_type", identifier_type)
+        pulumi.set(__self__, "input_parameters", input_parameters)
+        pulumi.set(__self__, "labels", labels)
+        pulumi.set(__self__, "manage_input_parameters", manage_input_parameters)
+        pulumi.set(__self__, "manage_trigger_types", manage_trigger_types)
+        pulumi.set(__self__, "regions_scopes", regions_scopes)
+        pulumi.set(__self__, "resource_types", resource_types)
+        pulumi.set(__self__, "risk_level", risk_level)
+        pulumi.set(__self__, "rule_name", rule_name)
+        pulumi.set(__self__, "rule_owner_id", rule_owner_id)
+        pulumi.set(__self__, "service_function", service_function)
+        pulumi.set(__self__, "source_conditions", source_conditions)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "tags_scopes", tags_scopes)
+        pulumi.set(__self__, "trigger_types", trigger_types)
+
+    @_builtins.property
+    @pulumi.getter(name="accountGroupId")
+    def account_group_id(self) -> _builtins.str:
+        """
+        Account group ID.
+        """
+        return pulumi.get(self, "account_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="accountGroupName")
+    def account_group_name(self) -> _builtins.str:
+        """
+        Account group name.
+        """
+        return pulumi.get(self, "account_group_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def annotation(self) -> 'outputs.GetAggregateConfigRulesItemAnnotationResult':
+        """
+        ["",""].
+        """
+        return pulumi.get(self, "annotation")
+
+    @_builtins.property
+    @pulumi.getter(name="compliancePackId")
+    def compliance_pack_id(self) -> _builtins.str:
+        """
+        Compliance package ID.
+        """
+        return pulumi.get(self, "compliance_pack_id")
+
+    @_builtins.property
+    @pulumi.getter(name="compliancePackName")
+    def compliance_pack_name(self) -> _builtins.str:
+        """
+        Compliance package name.
+        """
+        return pulumi.get(self, "compliance_pack_name")
+
+    @_builtins.property
+    @pulumi.getter(name="complianceResult")
+    def compliance_result(self) -> _builtins.str:
+        """
+        Evaluation results.
+        """
+        return pulumi.get(self, "compliance_result")
+
+    @_builtins.property
+    @pulumi.getter(name="configRuleId")
+    def config_rule_id(self) -> _builtins.str:
+        """
+        Rule ID.
+        """
+        return pulumi.get(self, "config_rule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="configRuleInvokedTime")
+    def config_rule_invoked_time(self) -> _builtins.str:
+        """
+        Rule evaluation time Format: YYYY-MM-DD h:i:s.
+        """
+        return pulumi.get(self, "config_rule_invoked_time")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        Creation time. Format: YYYY-MM-DD h:i:s.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Rule description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="excludeResourceIdsScopes")
+    def exclude_resource_ids_scopes(self) -> Sequence[_builtins.str]:
+        """
+        The rule is invalid for the specified resource ID, meaning that evaluation will not be performed on this resource.
+        """
+        return pulumi.get(self, "exclude_resource_ids_scopes")
+
+    @_builtins.property
+    @pulumi.getter
+    def identifier(self) -> _builtins.str:
+        """
+        Rule ID.
+        """
+        return pulumi.get(self, "identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="identifierType")
+    def identifier_type(self) -> _builtins.str:
+        """
+        CUSTOMIZE: custom rule SYSTEM: managed rule.
+        """
+        return pulumi.get(self, "identifier_type")
+
+    @_builtins.property
+    @pulumi.getter(name="inputParameters")
+    def input_parameters(self) -> Sequence['outputs.GetAggregateConfigRulesItemInputParameterResult']:
+        """
+        Rule parameters.
+        """
+        return pulumi.get(self, "input_parameters")
+
+    @_builtins.property
+    @pulumi.getter
+    def labels(self) -> Sequence[_builtins.str]:
+        """
+        Rule tags.
+        """
+        return pulumi.get(self, "labels")
+
+    @_builtins.property
+    @pulumi.getter(name="manageInputParameters")
+    def manage_input_parameters(self) -> Sequence['outputs.GetAggregateConfigRulesItemManageInputParameterResult']:
+        """
+        Parameter details.
+        """
+        return pulumi.get(self, "manage_input_parameters")
+
+    @_builtins.property
+    @pulumi.getter(name="manageTriggerTypes")
+    def manage_trigger_types(self) -> Sequence[_builtins.str]:
+        """
+        Trigger methods supported by preset rules. ScheduledNotification: periodic trigger ConfigurationItemChangeNotification: Triggered by a change.
+        """
+        return pulumi.get(self, "manage_trigger_types")
+
+    @_builtins.property
+    @pulumi.getter(name="regionsScopes")
+    def regions_scopes(self) -> Sequence[_builtins.str]:
+        """
+        Associated regions.
+        """
+        return pulumi.get(self, "regions_scopes")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceTypes")
+    def resource_types(self) -> Sequence[_builtins.str]:
+        """
+        Resource types supported by the rule. The rule applies only to resources of the specified resource types.
+        """
+        return pulumi.get(self, "resource_types")
+
+    @_builtins.property
+    @pulumi.getter(name="riskLevel")
+    def risk_level(self) -> _builtins.int:
+        """
+        Risk level. Valid values: 1: high-risk 2: medium-risk 3: low risk.
+        """
+        return pulumi.get(self, "risk_level")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleName")
+    def rule_name(self) -> _builtins.str:
+        """
+        Rule name.
+        """
+        return pulumi.get(self, "rule_name")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleOwnerId")
+    def rule_owner_id(self) -> _builtins.int:
+        """
+        ID of the account to which the rule belongs.
+        """
+        return pulumi.get(self, "rule_owner_id")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceFunction")
+    def service_function(self) -> _builtins.str:
+        """
+        Function corresponding to the rule.
+        """
+        return pulumi.get(self, "service_function")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceConditions")
+    def source_conditions(self) -> Sequence['outputs.GetAggregateConfigRulesItemSourceConditionResult']:
+        """
+        Rule trigger condition.
+        """
+        return pulumi.get(self, "source_conditions")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        ACTIVE: enable NO_ACTIVE: Disabled.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="tagsScopes")
+    def tags_scopes(self) -> Sequence['outputs.GetAggregateConfigRulesItemTagsScopeResult']:
+        """
+        Associated tag.
+        """
+        return pulumi.get(self, "tags_scopes")
+
+    @_builtins.property
+    @pulumi.getter(name="triggerTypes")
+    def trigger_types(self) -> Sequence['outputs.GetAggregateConfigRulesItemTriggerTypeResult']:
+        """
+        Trigger Type ScheduledNotification: periodic trigger. ConfigurationItemChangeNotification: Triggered by a change.
+        """
+        return pulumi.get(self, "trigger_types")
+
+
+@pulumi.output_type
+class GetAggregateConfigRulesItemAnnotationResult(dict):
+    def __init__(__self__, *,
+                 configuration: _builtins.str,
+                 desired_value: _builtins.str,
+                 operator: _builtins.str,
+                 property: _builtins.str):
+        """
+        :param _builtins.str configuration: Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+        :param _builtins.str desired_value: Expected value.
+        :param _builtins.str operator: Operator.
+        :param _builtins.str property: JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+        """
+        pulumi.set(__self__, "configuration", configuration)
+        pulumi.set(__self__, "desired_value", desired_value)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "property", property)
+
+    @_builtins.property
+    @pulumi.getter
+    def configuration(self) -> _builtins.str:
+        """
+        Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+        """
+        return pulumi.get(self, "configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="desiredValue")
+    def desired_value(self) -> _builtins.str:
+        """
+        Expected value.
+        """
+        return pulumi.get(self, "desired_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        Operator.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def property(self) -> _builtins.str:
+        """
+        JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+        """
+        return pulumi.get(self, "property")
+
+
+@pulumi.output_type
+class GetAggregateConfigRulesItemInputParameterResult(dict):
+    def __init__(__self__, *,
+                 parameter_key: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str parameter_key: Parameter name.
+        :param _builtins.str type: Parameter type. Valid values: Require (required) and Optional (optional).
+        :param _builtins.str value: Parameter value.
+        """
+        pulumi.set(__self__, "parameter_key", parameter_key)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterKey")
+    def parameter_key(self) -> _builtins.str:
+        """
+        Parameter name.
+        """
+        return pulumi.get(self, "parameter_key")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Parameter type. Valid values: Require (required) and Optional (optional).
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Parameter value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetAggregateConfigRulesItemManageInputParameterResult(dict):
+    def __init__(__self__, *,
+                 default_value: _builtins.str,
+                 description: _builtins.str,
+                 parameter_key: _builtins.str,
+                 type: _builtins.str,
+                 value_type: _builtins.str):
+        """
+        :param _builtins.str default_value: Default value.
+        :param _builtins.str description: Rule description.
+        :param _builtins.str parameter_key: Parameter name.
+        :param _builtins.str type: Parameter type. Valid values: Require (required) and Optional (optional).
+        :param _builtins.str value_type: Value type. Valid values: Integer and String.
+        """
+        pulumi.set(__self__, "default_value", default_value)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "parameter_key", parameter_key)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value_type", value_type)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> _builtins.str:
+        """
+        Default value.
+        """
+        return pulumi.get(self, "default_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Rule description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="parameterKey")
+    def parameter_key(self) -> _builtins.str:
+        """
+        Parameter name.
+        """
+        return pulumi.get(self, "parameter_key")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Parameter type. Valid values: Require (required) and Optional (optional).
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="valueType")
+    def value_type(self) -> _builtins.str:
+        """
+        Value type. Valid values: Integer and String.
+        """
+        return pulumi.get(self, "value_type")
+
+
+@pulumi.output_type
+class GetAggregateConfigRulesItemSourceConditionResult(dict):
+    def __init__(__self__, *,
+                 desired_value: _builtins.str,
+                 empty_as: _builtins.str,
+                 operator: _builtins.str,
+                 required: _builtins.bool,
+                 select_path: _builtins.str):
+        """
+        :param _builtins.str desired_value: Expected value.
+        :param _builtins.str empty_as: Compliance status when the condition is empty. Valid values: COMPLIANT, NON_COMPLIANT, and NOT_APPLICABLE.
+        :param _builtins.str operator: Operator.
+        :param _builtins.bool required: Whether it is mandatory.
+        :param _builtins.str select_path: Configuration path.
+        """
+        pulumi.set(__self__, "desired_value", desired_value)
+        pulumi.set(__self__, "empty_as", empty_as)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "required", required)
+        pulumi.set(__self__, "select_path", select_path)
+
+    @_builtins.property
+    @pulumi.getter(name="desiredValue")
+    def desired_value(self) -> _builtins.str:
+        """
+        Expected value.
+        """
+        return pulumi.get(self, "desired_value")
+
+    @_builtins.property
+    @pulumi.getter(name="emptyAs")
+    def empty_as(self) -> _builtins.str:
+        """
+        Compliance status when the condition is empty. Valid values: COMPLIANT, NON_COMPLIANT, and NOT_APPLICABLE.
+        """
+        return pulumi.get(self, "empty_as")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        Operator.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> _builtins.bool:
+        """
+        Whether it is mandatory.
+        """
+        return pulumi.get(self, "required")
+
+    @_builtins.property
+    @pulumi.getter(name="selectPath")
+    def select_path(self) -> _builtins.str:
+        """
+        Configuration path.
+        """
+        return pulumi.get(self, "select_path")
+
+
+@pulumi.output_type
+class GetAggregateConfigRulesItemTagsScopeResult(dict):
+    def __init__(__self__, *,
+                 tag_key: _builtins.str,
+                 tag_value: _builtins.str):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class GetAggregateConfigRulesItemTriggerTypeResult(dict):
+    def __init__(__self__, *,
+                 maximum_execution_frequency: _builtins.str,
+                 message_type: _builtins.str):
+        """
+        :param _builtins.str maximum_execution_frequency: Triggering time period.
+        :param _builtins.str message_type: Trigger Type.
+        """
+        pulumi.set(__self__, "maximum_execution_frequency", maximum_execution_frequency)
+        pulumi.set(__self__, "message_type", message_type)
+
+    @_builtins.property
+    @pulumi.getter(name="maximumExecutionFrequency")
+    def maximum_execution_frequency(self) -> _builtins.str:
+        """
+        Triggering time period.
+        """
+        return pulumi.get(self, "maximum_execution_frequency")
+
+    @_builtins.property
+    @pulumi.getter(name="messageType")
+    def message_type(self) -> _builtins.str:
+        """
+        Trigger Type.
+        """
+        return pulumi.get(self, "message_type")
 
 
 @pulumi.output_type

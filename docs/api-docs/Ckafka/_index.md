@@ -26,6 +26,7 @@ Explore the resources and functions of the tencentcloud.Ckafka module.
     <li><a href="instance/" title="Instance">Instance</a></li>
     <li><a href="renewinstance/" title="RenewInstance">RenewInstance</a></li>
     <li><a href="route/" title="Route">Route</a></li>
+    <li><a href="systemmaintenancetimeconfig/" title="SystemMaintenanceTimeConfig">SystemMaintenanceTimeConfig</a></li>
     <li><a href="topic/" title="Topic">Topic</a></li>
     <li><a href="user/" title="User">User</a></li>
 </ul>
@@ -63,6 +64,6 @@ Explore the resources and functions of the tencentcloud.Ckafka module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.1</dd>
+	<dd>0.3.2</dd>
 </dl>
 

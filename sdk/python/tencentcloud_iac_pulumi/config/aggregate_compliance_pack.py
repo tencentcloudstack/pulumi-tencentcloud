@@ -273,6 +273,8 @@ class AggregateCompliancePack(pulumi.CustomResource):
         """
         Provides a resource to create a Config aggregate (account group) compliance pack.
 
+        > **Note:** `account_group_id` is immutable: changing it forces resource replacement. The `managed_rule_identifier` and per-rule `compliance_pack_id` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
+
         ## Example Usage
 
         ```python
@@ -374,8 +376,6 @@ class AggregateCompliancePack(pulumi.CustomResource):
         ```sh
         $ pulumi import tencentcloud:Config/aggregateCompliancePack:AggregateCompliancePack example ca-Zp9EiU7Pa4Vy0lFFm8XM#cp-VNsYhja10ewnInqtc0qp
         ```
-
-        > `account_group_id` is immutable: changing it forces resource replacement. The `managed_rule_identifier` and per-rule `compliance_pack_id` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
 
 
         :param str resource_name: The name of the resource.
@@ -396,6 +396,8 @@ class AggregateCompliancePack(pulumi.CustomResource):
         """
         Provides a resource to create a Config aggregate (account group) compliance pack.
 
+        > **Note:** `account_group_id` is immutable: changing it forces resource replacement. The `managed_rule_identifier` and per-rule `compliance_pack_id` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
+
         ## Example Usage
 
         ```python
@@ -497,8 +499,6 @@ class AggregateCompliancePack(pulumi.CustomResource):
         ```sh
         $ pulumi import tencentcloud:Config/aggregateCompliancePack:AggregateCompliancePack example ca-Zp9EiU7Pa4Vy0lFFm8XM#cp-VNsYhja10ewnInqtc0qp
         ```
-
-        > `account_group_id` is immutable: changing it forces resource replacement. The `managed_rule_identifier` and per-rule `compliance_pack_id` fields are not echoed back by the Describe API, so drift detection for those fields is limited; their values are preserved from the Terraform configuration on read.
 
 
         :param str resource_name: The name of the resource.

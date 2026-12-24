@@ -17,6 +17,7 @@ Explore the resources and functions of the tencentcloud.Config module.
 <h2 id="resources">Resources</h2>
 <ul class="api">
     <li><a href="aggregatecompliancepack/" title="AggregateCompliancePack">AggregateCompliancePack</a></li>
+    <li><a href="aggregateconfigrule/" title="AggregateConfigRule">AggregateConfigRule</a></li>
     <li><a href="aggregator/" title="Aggregator">Aggregator</a></li>
     <li><a href="alarmpolicy/" title="AlarmPolicy">AlarmPolicy</a></li>
     <li><a href="compliancepack/" title="CompliancePack">CompliancePack</a></li>
@@ -31,6 +32,9 @@ Explore the resources and functions of the tencentcloud.Config module.
 
 <h2 id="functions">Functions</h2>
 <ul class="api">
+    <li><a href="getaggregateconfigruleevaluationresults/" title="GetAggregateConfigRuleEvaluationResults">GetAggregateConfigRuleEvaluationResults</a></li>
+    <li><a href="getaggregateconfigruleresourceevaluationresults/" title="GetAggregateConfigRuleResourceEvaluationResults">GetAggregateConfigRuleResourceEvaluationResults</a></li>
+    <li><a href="getaggregateconfigrules/" title="GetAggregateConfigRules">GetAggregateConfigRules</a></li>
     <li><a href="getcompliancepacks/" title="GetCompliancePacks">GetCompliancePacks</a></li>
     <li><a href="getdiscoveredresources/" title="GetDiscoveredResources">GetDiscoveredResources</a></li>
     <li><a href="getlistaggregatecompliancepacks/" title="GetListAggregateCompliancePacks">GetListAggregateCompliancePacks</a></li>
@@ -50,6 +54,6 @@ Explore the resources and functions of the tencentcloud.Config module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.1</dd>
+	<dd>0.3.2</dd>
 </dl>
 

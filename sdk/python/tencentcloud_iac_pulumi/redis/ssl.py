@@ -20,15 +20,35 @@ __all__ = ['Ssl', 'SslArgs']
 class SslArgs:
     def __init__(__self__, *,
                  instance_id: pulumi.Input[_builtins.str],
-                 ssl_config: pulumi.Input[_builtins.str]):
+                 ssl_config: pulumi.Input[_builtins.str],
+                 address_type: pulumi.Input[Optional[_builtins.int]] = None,
+                 cert_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cert_source: pulumi.Input[Optional[_builtins.int]] = None,
+                 encryption_mode: pulumi.Input[Optional[_builtins.str]] = None,
+                 ssl_min_version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Ssl resource.
 
         :param pulumi.Input[_builtins.str] instance_id: The ID of instance.
         :param pulumi.Input[_builtins.str] ssl_config: The SSL configuration status of the instance: `enabled`,`disabled`.
+        :param pulumi.Input[_builtins.int] address_type: SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        :param pulumi.Input[_builtins.str] cert_id: Certificate ID of the SSL certificate service. Required when CertSource=1.
+        :param pulumi.Input[_builtins.int] cert_source: Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        :param pulumi.Input[_builtins.str] encryption_mode: Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+        :param pulumi.Input[_builtins.str] ssl_min_version: Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "ssl_config", ssl_config)
+        if address_type is not None:
+            pulumi.set(__self__, "address_type", address_type)
+        if cert_id is not None:
+            pulumi.set(__self__, "cert_id", cert_id)
+        if cert_source is not None:
+            pulumi.set(__self__, "cert_source", cert_source)
+        if encryption_mode is not None:
+            pulumi.set(__self__, "encryption_mode", encryption_mode)
+        if ssl_min_version is not None:
+            pulumi.set(__self__, "ssl_min_version", ssl_min_version)
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
@@ -54,22 +74,150 @@ class SslArgs:
     def ssl_config(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "ssl_config", value)
 
+    @_builtins.property
+    @pulumi.getter(name="addressType")
+    def address_type(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        """
+        return pulumi.get(self, "address_type")
+
+    @address_type.setter
+    def address_type(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "address_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="certId")
+    def cert_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Certificate ID of the SSL certificate service. Required when CertSource=1.
+        """
+        return pulumi.get(self, "cert_id")
+
+    @cert_id.setter
+    def cert_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cert_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="certSource")
+    def cert_source(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        """
+        return pulumi.get(self, "cert_source")
+
+    @cert_source.setter
+    def cert_source(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "cert_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionMode")
+    def encryption_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+        """
+        return pulumi.get(self, "encryption_mode")
+
+    @encryption_mode.setter
+    def encryption_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "encryption_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sslMinVersion")
+    def ssl_min_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+        """
+        return pulumi.get(self, "ssl_min_version")
+
+    @ssl_min_version.setter
+    def ssl_min_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ssl_min_version", value)
+
 
 @pulumi.input_type
 class _SslState:
     def __init__(__self__, *,
+                 address_type: pulumi.Input[Optional[_builtins.int]] = None,
+                 cert_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cert_source: pulumi.Input[Optional[_builtins.int]] = None,
+                 encryption_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 ssl_config: pulumi.Input[Optional[_builtins.str]] = None):
+                 ssl_config: pulumi.Input[Optional[_builtins.str]] = None,
+                 ssl_min_version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Ssl resources.
 
+        :param pulumi.Input[_builtins.int] address_type: SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        :param pulumi.Input[_builtins.str] cert_id: Certificate ID of the SSL certificate service. Required when CertSource=1.
+        :param pulumi.Input[_builtins.int] cert_source: Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        :param pulumi.Input[_builtins.str] encryption_mode: Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
         :param pulumi.Input[_builtins.str] instance_id: The ID of instance.
         :param pulumi.Input[_builtins.str] ssl_config: The SSL configuration status of the instance: `enabled`,`disabled`.
+        :param pulumi.Input[_builtins.str] ssl_min_version: Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
         """
+        if address_type is not None:
+            pulumi.set(__self__, "address_type", address_type)
+        if cert_id is not None:
+            pulumi.set(__self__, "cert_id", cert_id)
+        if cert_source is not None:
+            pulumi.set(__self__, "cert_source", cert_source)
+        if encryption_mode is not None:
+            pulumi.set(__self__, "encryption_mode", encryption_mode)
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
         if ssl_config is not None:
             pulumi.set(__self__, "ssl_config", ssl_config)
+        if ssl_min_version is not None:
+            pulumi.set(__self__, "ssl_min_version", ssl_min_version)
+
+    @_builtins.property
+    @pulumi.getter(name="addressType")
+    def address_type(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        """
+        return pulumi.get(self, "address_type")
+
+    @address_type.setter
+    def address_type(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "address_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="certId")
+    def cert_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Certificate ID of the SSL certificate service. Required when CertSource=1.
+        """
+        return pulumi.get(self, "cert_id")
+
+    @cert_id.setter
+    def cert_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cert_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="certSource")
+    def cert_source(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        """
+        return pulumi.get(self, "cert_source")
+
+    @cert_source.setter
+    def cert_source(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "cert_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionMode")
+    def encryption_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+        """
+        return pulumi.get(self, "encryption_mode")
+
+    @encryption_mode.setter
+    def encryption_mode(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "encryption_mode", value)
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
@@ -95,6 +243,18 @@ class _SslState:
     def ssl_config(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ssl_config", value)
 
+    @_builtins.property
+    @pulumi.getter(name="sslMinVersion")
+    def ssl_min_version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+        """
+        return pulumi.get(self, "ssl_min_version")
+
+    @ssl_min_version.setter
+    def ssl_min_version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ssl_min_version", value)
+
 
 @pulumi.type_token("tencentcloud:Redis/ssl:Ssl")
 class Ssl(pulumi.CustomResource):
@@ -102,8 +262,13 @@ class Ssl(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 address_type: pulumi.Input[Optional[_builtins.int]] = None,
+                 cert_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cert_source: pulumi.Input[Optional[_builtins.int]] = None,
+                 encryption_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_config: pulumi.Input[Optional[_builtins.str]] = None,
+                 ssl_min_version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a resource to create a redis ssl
@@ -182,7 +347,7 @@ class Ssl(pulumi.CustomResource):
             security_groups=[example.id])
         example_ssl = tencentcloud.redis.Ssl("example",
             instance_id=example_instance.id,
-            ssl_config="disabled")
+            ssl_config="enabled")
         ```
 
         ## API Reference
@@ -210,8 +375,13 @@ class Ssl(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] address_type: SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        :param pulumi.Input[_builtins.str] cert_id: Certificate ID of the SSL certificate service. Required when CertSource=1.
+        :param pulumi.Input[_builtins.int] cert_source: Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        :param pulumi.Input[_builtins.str] encryption_mode: Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
         :param pulumi.Input[_builtins.str] instance_id: The ID of instance.
         :param pulumi.Input[_builtins.str] ssl_config: The SSL configuration status of the instance: `enabled`,`disabled`.
+        :param pulumi.Input[_builtins.str] ssl_min_version: Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
         """
         ...
     @overload
@@ -296,7 +466,7 @@ class Ssl(pulumi.CustomResource):
             security_groups=[example.id])
         example_ssl = tencentcloud.redis.Ssl("example",
             instance_id=example_instance.id,
-            ssl_config="disabled")
+            ssl_config="enabled")
         ```
 
         ## API Reference
@@ -337,8 +507,13 @@ class Ssl(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 address_type: pulumi.Input[Optional[_builtins.int]] = None,
+                 cert_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 cert_source: pulumi.Input[Optional[_builtins.int]] = None,
+                 encryption_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_config: pulumi.Input[Optional[_builtins.str]] = None,
+                 ssl_min_version: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -348,12 +523,17 @@ class Ssl(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = SslArgs.__new__(SslArgs)
 
+            __props__.__dict__["address_type"] = address_type
+            __props__.__dict__["cert_id"] = cert_id
+            __props__.__dict__["cert_source"] = cert_source
+            __props__.__dict__["encryption_mode"] = encryption_mode
             if instance_id is None and not opts.urn:
                 raise TypeError("Missing required property 'instance_id'")
             __props__.__dict__["instance_id"] = instance_id
             if ssl_config is None and not opts.urn:
                 raise TypeError("Missing required property 'ssl_config'")
             __props__.__dict__["ssl_config"] = ssl_config
+            __props__.__dict__["ssl_min_version"] = ssl_min_version
         super(Ssl, __self__).__init__(
             'tencentcloud:Redis/ssl:Ssl',
             resource_name,
@@ -364,8 +544,13 @@ class Ssl(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            address_type: pulumi.Input[Optional[_builtins.int]] = None,
+            cert_id: pulumi.Input[Optional[_builtins.str]] = None,
+            cert_source: pulumi.Input[Optional[_builtins.int]] = None,
+            encryption_mode: pulumi.Input[Optional[_builtins.str]] = None,
             instance_id: pulumi.Input[Optional[_builtins.str]] = None,
-            ssl_config: pulumi.Input[Optional[_builtins.str]] = None) -> 'Ssl':
+            ssl_config: pulumi.Input[Optional[_builtins.str]] = None,
+            ssl_min_version: pulumi.Input[Optional[_builtins.str]] = None) -> 'Ssl':
         """
         Get an existing Ssl resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -373,16 +558,58 @@ class Ssl(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] address_type: SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        :param pulumi.Input[_builtins.str] cert_id: Certificate ID of the SSL certificate service. Required when CertSource=1.
+        :param pulumi.Input[_builtins.int] cert_source: Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        :param pulumi.Input[_builtins.str] encryption_mode: Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
         :param pulumi.Input[_builtins.str] instance_id: The ID of instance.
         :param pulumi.Input[_builtins.str] ssl_config: The SSL configuration status of the instance: `enabled`,`disabled`.
+        :param pulumi.Input[_builtins.str] ssl_min_version: Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _SslState.__new__(_SslState)
 
+        __props__.__dict__["address_type"] = address_type
+        __props__.__dict__["cert_id"] = cert_id
+        __props__.__dict__["cert_source"] = cert_source
+        __props__.__dict__["encryption_mode"] = encryption_mode
         __props__.__dict__["instance_id"] = instance_id
         __props__.__dict__["ssl_config"] = ssl_config
+        __props__.__dict__["ssl_min_version"] = ssl_min_version
         return Ssl(resource_name, opts=opts, __props__=__props__)
+
+    @_builtins.property
+    @pulumi.getter(name="addressType")
+    def address_type(self) -> pulumi.Output[_builtins.int]:
+        """
+        SSL address type. Enumeration values: 0: Unlimited.; 1: Private IPv4 address.; 2: Private IPv6 address.; 3: Public network.; -1: Unspecified. Default value: 0.
+        """
+        return pulumi.get(self, "address_type")
+
+    @_builtins.property
+    @pulumi.getter(name="certId")
+    def cert_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        Certificate ID of the SSL certificate service. Required when CertSource=1.
+        """
+        return pulumi.get(self, "cert_id")
+
+    @_builtins.property
+    @pulumi.getter(name="certSource")
+    def cert_source(self) -> pulumi.Output[_builtins.int]:
+        """
+        Key type. Enumeration values: 0: Tencent Cloud provides; 1: User-defined certificate Default value: 0.
+        """
+        return pulumi.get(self, "cert_source")
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionMode")
+    def encryption_mode(self) -> pulumi.Output[_builtins.str]:
+        """
+        Target encryption mode Enumeration values: required: Enforced encryption; flexible: Compatible mode Default value: flexible.
+        """
+        return pulumi.get(self, "encryption_mode")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
@@ -399,4 +626,12 @@ class Ssl(pulumi.CustomResource):
         The SSL configuration status of the instance: `enabled`,`disabled`.
         """
         return pulumi.get(self, "ssl_config")
+
+    @_builtins.property
+    @pulumi.getter(name="sslMinVersion")
+    def ssl_min_version(self) -> pulumi.Output[_builtins.str]:
+        """
+        Min TLS version Enumeration values: TLSv1.0: TLSv1.0; TLSv1.1: TLSv1.1; TLSv1.2: TLSv1.2.
+        """
+        return pulumi.get(self, "ssl_min_version")
 

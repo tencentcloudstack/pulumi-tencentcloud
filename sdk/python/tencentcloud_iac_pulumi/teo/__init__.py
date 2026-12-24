@@ -61,6 +61,7 @@ from .l7_acc_rule_priority_operation import *
 from .l7_acc_rule_v2 import *
 from .l7_acc_setting import *
 from .load_balancer import *
+from .log_store import *
 from .multi_path_gateway import *
 from .multi_path_gateway_line import *
 from .multi_path_gateway_secret_key import *

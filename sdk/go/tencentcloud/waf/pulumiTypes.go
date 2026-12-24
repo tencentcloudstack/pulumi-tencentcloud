@@ -1468,6 +1468,227 @@ func (o AttackWhiteRuleRuleArrayOutput) Index(i pulumi.IntInput) AttackWhiteRule
 	}).(AttackWhiteRuleRuleOutput)
 }
 
+type BlockPageCustomHeader struct {
+	// Key information of the custom header.
+	Key *string `pulumi:"key"`
+	// Custom header type. Valid values: default (built-in) and custom (custom).
+	Type *string `pulumi:"type"`
+	// Value information of the custom header.
+	Value *string `pulumi:"value"`
+}
+
+// BlockPageCustomHeaderInput is an input type that accepts BlockPageCustomHeaderArgs and BlockPageCustomHeaderOutput values.
+// You can construct a concrete instance of `BlockPageCustomHeaderInput` via:
+//
+//	BlockPageCustomHeaderArgs{...}
+type BlockPageCustomHeaderInput interface {
+	pulumi.Input
+
+	ToBlockPageCustomHeaderOutput() BlockPageCustomHeaderOutput
+	ToBlockPageCustomHeaderOutputWithContext(context.Context) BlockPageCustomHeaderOutput
+}
+
+type BlockPageCustomHeaderArgs struct {
+	// Key information of the custom header.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Custom header type. Valid values: default (built-in) and custom (custom).
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Value information of the custom header.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (BlockPageCustomHeaderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BlockPageCustomHeader)(nil)).Elem()
+}
+
+func (i BlockPageCustomHeaderArgs) ToBlockPageCustomHeaderOutput() BlockPageCustomHeaderOutput {
+	return i.ToBlockPageCustomHeaderOutputWithContext(context.Background())
+}
+
+func (i BlockPageCustomHeaderArgs) ToBlockPageCustomHeaderOutputWithContext(ctx context.Context) BlockPageCustomHeaderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BlockPageCustomHeaderOutput)
+}
+
+// BlockPageCustomHeaderArrayInput is an input type that accepts BlockPageCustomHeaderArray and BlockPageCustomHeaderArrayOutput values.
+// You can construct a concrete instance of `BlockPageCustomHeaderArrayInput` via:
+//
+//	BlockPageCustomHeaderArray{ BlockPageCustomHeaderArgs{...} }
+type BlockPageCustomHeaderArrayInput interface {
+	pulumi.Input
+
+	ToBlockPageCustomHeaderArrayOutput() BlockPageCustomHeaderArrayOutput
+	ToBlockPageCustomHeaderArrayOutputWithContext(context.Context) BlockPageCustomHeaderArrayOutput
+}
+
+type BlockPageCustomHeaderArray []BlockPageCustomHeaderInput
+
+func (BlockPageCustomHeaderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BlockPageCustomHeader)(nil)).Elem()
+}
+
+func (i BlockPageCustomHeaderArray) ToBlockPageCustomHeaderArrayOutput() BlockPageCustomHeaderArrayOutput {
+	return i.ToBlockPageCustomHeaderArrayOutputWithContext(context.Background())
+}
+
+func (i BlockPageCustomHeaderArray) ToBlockPageCustomHeaderArrayOutputWithContext(ctx context.Context) BlockPageCustomHeaderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BlockPageCustomHeaderArrayOutput)
+}
+
+type BlockPageCustomHeaderOutput struct{ *pulumi.OutputState }
+
+func (BlockPageCustomHeaderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BlockPageCustomHeader)(nil)).Elem()
+}
+
+func (o BlockPageCustomHeaderOutput) ToBlockPageCustomHeaderOutput() BlockPageCustomHeaderOutput {
+	return o
+}
+
+func (o BlockPageCustomHeaderOutput) ToBlockPageCustomHeaderOutputWithContext(ctx context.Context) BlockPageCustomHeaderOutput {
+	return o
+}
+
+// Key information of the custom header.
+func (o BlockPageCustomHeaderOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BlockPageCustomHeader) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Custom header type. Valid values: default (built-in) and custom (custom).
+func (o BlockPageCustomHeaderOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BlockPageCustomHeader) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Value information of the custom header.
+func (o BlockPageCustomHeaderOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BlockPageCustomHeader) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type BlockPageCustomHeaderArrayOutput struct{ *pulumi.OutputState }
+
+func (BlockPageCustomHeaderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BlockPageCustomHeader)(nil)).Elem()
+}
+
+func (o BlockPageCustomHeaderArrayOutput) ToBlockPageCustomHeaderArrayOutput() BlockPageCustomHeaderArrayOutput {
+	return o
+}
+
+func (o BlockPageCustomHeaderArrayOutput) ToBlockPageCustomHeaderArrayOutputWithContext(ctx context.Context) BlockPageCustomHeaderArrayOutput {
+	return o
+}
+
+func (o BlockPageCustomHeaderArrayOutput) Index(i pulumi.IntInput) BlockPageCustomHeaderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BlockPageCustomHeader {
+		return vs[0].([]BlockPageCustomHeader)[vs[1].(int)]
+	}).(BlockPageCustomHeaderOutput)
+}
+
+type BlockPageTag struct {
+	// Tag key.
+	TagKey *string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue *string `pulumi:"tagValue"`
+}
+
+// BlockPageTagInput is an input type that accepts BlockPageTagArgs and BlockPageTagOutput values.
+// You can construct a concrete instance of `BlockPageTagInput` via:
+//
+//	BlockPageTagArgs{...}
+type BlockPageTagInput interface {
+	pulumi.Input
+
+	ToBlockPageTagOutput() BlockPageTagOutput
+	ToBlockPageTagOutputWithContext(context.Context) BlockPageTagOutput
+}
+
+type BlockPageTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringPtrInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringPtrInput `pulumi:"tagValue"`
+}
+
+func (BlockPageTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BlockPageTag)(nil)).Elem()
+}
+
+func (i BlockPageTagArgs) ToBlockPageTagOutput() BlockPageTagOutput {
+	return i.ToBlockPageTagOutputWithContext(context.Background())
+}
+
+func (i BlockPageTagArgs) ToBlockPageTagOutputWithContext(ctx context.Context) BlockPageTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BlockPageTagOutput)
+}
+
+// BlockPageTagArrayInput is an input type that accepts BlockPageTagArray and BlockPageTagArrayOutput values.
+// You can construct a concrete instance of `BlockPageTagArrayInput` via:
+//
+//	BlockPageTagArray{ BlockPageTagArgs{...} }
+type BlockPageTagArrayInput interface {
+	pulumi.Input
+
+	ToBlockPageTagArrayOutput() BlockPageTagArrayOutput
+	ToBlockPageTagArrayOutputWithContext(context.Context) BlockPageTagArrayOutput
+}
+
+type BlockPageTagArray []BlockPageTagInput
+
+func (BlockPageTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BlockPageTag)(nil)).Elem()
+}
+
+func (i BlockPageTagArray) ToBlockPageTagArrayOutput() BlockPageTagArrayOutput {
+	return i.ToBlockPageTagArrayOutputWithContext(context.Background())
+}
+
+func (i BlockPageTagArray) ToBlockPageTagArrayOutputWithContext(ctx context.Context) BlockPageTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BlockPageTagArrayOutput)
+}
+
+type BlockPageTagOutput struct{ *pulumi.OutputState }
+
+func (BlockPageTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BlockPageTag)(nil)).Elem()
+}
+
+func (o BlockPageTagOutput) ToBlockPageTagOutput() BlockPageTagOutput {
+	return o
+}
+
+func (o BlockPageTagOutput) ToBlockPageTagOutputWithContext(ctx context.Context) BlockPageTagOutput {
+	return o
+}
+
+// Tag key.
+func (o BlockPageTagOutput) TagKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BlockPageTag) *string { return v.TagKey }).(pulumi.StringPtrOutput)
+}
+
+// Tag value.
+func (o BlockPageTagOutput) TagValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BlockPageTag) *string { return v.TagValue }).(pulumi.StringPtrOutput)
+}
+
+type BlockPageTagArrayOutput struct{ *pulumi.OutputState }
+
+func (BlockPageTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]BlockPageTag)(nil)).Elem()
+}
+
+func (o BlockPageTagArrayOutput) ToBlockPageTagArrayOutput() BlockPageTagArrayOutput {
+	return o
+}
+
+func (o BlockPageTagArrayOutput) ToBlockPageTagArrayOutputWithContext(ctx context.Context) BlockPageTagArrayOutput {
+	return o
+}
+
+func (o BlockPageTagArrayOutput) Index(i pulumi.IntInput) BlockPageTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) BlockPageTag {
+		return vs[0].([]BlockPageTag)[vs[1].(int)]
+	}).(BlockPageTagOutput)
+}
+
 type BotIdRuleData struct {
 	// Action configuration.
 	Action string `pulumi:"action"`
@@ -8129,6 +8350,227 @@ func (o RateLimitRedirectInfoPtrOutput) Url() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type ResponsePageCustomHeader struct {
+	// Key information of the custom header.
+	Key *string `pulumi:"key"`
+	// Custom header type. Valid values: `default` (built-in), `custom` (custom).
+	Type *string `pulumi:"type"`
+	// Value information of the custom header.
+	Value *string `pulumi:"value"`
+}
+
+// ResponsePageCustomHeaderInput is an input type that accepts ResponsePageCustomHeaderArgs and ResponsePageCustomHeaderOutput values.
+// You can construct a concrete instance of `ResponsePageCustomHeaderInput` via:
+//
+//	ResponsePageCustomHeaderArgs{...}
+type ResponsePageCustomHeaderInput interface {
+	pulumi.Input
+
+	ToResponsePageCustomHeaderOutput() ResponsePageCustomHeaderOutput
+	ToResponsePageCustomHeaderOutputWithContext(context.Context) ResponsePageCustomHeaderOutput
+}
+
+type ResponsePageCustomHeaderArgs struct {
+	// Key information of the custom header.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Custom header type. Valid values: `default` (built-in), `custom` (custom).
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Value information of the custom header.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (ResponsePageCustomHeaderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponsePageCustomHeader)(nil)).Elem()
+}
+
+func (i ResponsePageCustomHeaderArgs) ToResponsePageCustomHeaderOutput() ResponsePageCustomHeaderOutput {
+	return i.ToResponsePageCustomHeaderOutputWithContext(context.Background())
+}
+
+func (i ResponsePageCustomHeaderArgs) ToResponsePageCustomHeaderOutputWithContext(ctx context.Context) ResponsePageCustomHeaderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponsePageCustomHeaderOutput)
+}
+
+// ResponsePageCustomHeaderArrayInput is an input type that accepts ResponsePageCustomHeaderArray and ResponsePageCustomHeaderArrayOutput values.
+// You can construct a concrete instance of `ResponsePageCustomHeaderArrayInput` via:
+//
+//	ResponsePageCustomHeaderArray{ ResponsePageCustomHeaderArgs{...} }
+type ResponsePageCustomHeaderArrayInput interface {
+	pulumi.Input
+
+	ToResponsePageCustomHeaderArrayOutput() ResponsePageCustomHeaderArrayOutput
+	ToResponsePageCustomHeaderArrayOutputWithContext(context.Context) ResponsePageCustomHeaderArrayOutput
+}
+
+type ResponsePageCustomHeaderArray []ResponsePageCustomHeaderInput
+
+func (ResponsePageCustomHeaderArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponsePageCustomHeader)(nil)).Elem()
+}
+
+func (i ResponsePageCustomHeaderArray) ToResponsePageCustomHeaderArrayOutput() ResponsePageCustomHeaderArrayOutput {
+	return i.ToResponsePageCustomHeaderArrayOutputWithContext(context.Background())
+}
+
+func (i ResponsePageCustomHeaderArray) ToResponsePageCustomHeaderArrayOutputWithContext(ctx context.Context) ResponsePageCustomHeaderArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponsePageCustomHeaderArrayOutput)
+}
+
+type ResponsePageCustomHeaderOutput struct{ *pulumi.OutputState }
+
+func (ResponsePageCustomHeaderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponsePageCustomHeader)(nil)).Elem()
+}
+
+func (o ResponsePageCustomHeaderOutput) ToResponsePageCustomHeaderOutput() ResponsePageCustomHeaderOutput {
+	return o
+}
+
+func (o ResponsePageCustomHeaderOutput) ToResponsePageCustomHeaderOutputWithContext(ctx context.Context) ResponsePageCustomHeaderOutput {
+	return o
+}
+
+// Key information of the custom header.
+func (o ResponsePageCustomHeaderOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponsePageCustomHeader) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Custom header type. Valid values: `default` (built-in), `custom` (custom).
+func (o ResponsePageCustomHeaderOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponsePageCustomHeader) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Value information of the custom header.
+func (o ResponsePageCustomHeaderOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponsePageCustomHeader) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type ResponsePageCustomHeaderArrayOutput struct{ *pulumi.OutputState }
+
+func (ResponsePageCustomHeaderArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponsePageCustomHeader)(nil)).Elem()
+}
+
+func (o ResponsePageCustomHeaderArrayOutput) ToResponsePageCustomHeaderArrayOutput() ResponsePageCustomHeaderArrayOutput {
+	return o
+}
+
+func (o ResponsePageCustomHeaderArrayOutput) ToResponsePageCustomHeaderArrayOutputWithContext(ctx context.Context) ResponsePageCustomHeaderArrayOutput {
+	return o
+}
+
+func (o ResponsePageCustomHeaderArrayOutput) Index(i pulumi.IntInput) ResponsePageCustomHeaderOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResponsePageCustomHeader {
+		return vs[0].([]ResponsePageCustomHeader)[vs[1].(int)]
+	}).(ResponsePageCustomHeaderOutput)
+}
+
+type ResponsePageTag struct {
+	// Tag key.
+	TagKey *string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue *string `pulumi:"tagValue"`
+}
+
+// ResponsePageTagInput is an input type that accepts ResponsePageTagArgs and ResponsePageTagOutput values.
+// You can construct a concrete instance of `ResponsePageTagInput` via:
+//
+//	ResponsePageTagArgs{...}
+type ResponsePageTagInput interface {
+	pulumi.Input
+
+	ToResponsePageTagOutput() ResponsePageTagOutput
+	ToResponsePageTagOutputWithContext(context.Context) ResponsePageTagOutput
+}
+
+type ResponsePageTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringPtrInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringPtrInput `pulumi:"tagValue"`
+}
+
+func (ResponsePageTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponsePageTag)(nil)).Elem()
+}
+
+func (i ResponsePageTagArgs) ToResponsePageTagOutput() ResponsePageTagOutput {
+	return i.ToResponsePageTagOutputWithContext(context.Background())
+}
+
+func (i ResponsePageTagArgs) ToResponsePageTagOutputWithContext(ctx context.Context) ResponsePageTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponsePageTagOutput)
+}
+
+// ResponsePageTagArrayInput is an input type that accepts ResponsePageTagArray and ResponsePageTagArrayOutput values.
+// You can construct a concrete instance of `ResponsePageTagArrayInput` via:
+//
+//	ResponsePageTagArray{ ResponsePageTagArgs{...} }
+type ResponsePageTagArrayInput interface {
+	pulumi.Input
+
+	ToResponsePageTagArrayOutput() ResponsePageTagArrayOutput
+	ToResponsePageTagArrayOutputWithContext(context.Context) ResponsePageTagArrayOutput
+}
+
+type ResponsePageTagArray []ResponsePageTagInput
+
+func (ResponsePageTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponsePageTag)(nil)).Elem()
+}
+
+func (i ResponsePageTagArray) ToResponsePageTagArrayOutput() ResponsePageTagArrayOutput {
+	return i.ToResponsePageTagArrayOutputWithContext(context.Background())
+}
+
+func (i ResponsePageTagArray) ToResponsePageTagArrayOutputWithContext(ctx context.Context) ResponsePageTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponsePageTagArrayOutput)
+}
+
+type ResponsePageTagOutput struct{ *pulumi.OutputState }
+
+func (ResponsePageTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponsePageTag)(nil)).Elem()
+}
+
+func (o ResponsePageTagOutput) ToResponsePageTagOutput() ResponsePageTagOutput {
+	return o
+}
+
+func (o ResponsePageTagOutput) ToResponsePageTagOutputWithContext(ctx context.Context) ResponsePageTagOutput {
+	return o
+}
+
+// Tag key.
+func (o ResponsePageTagOutput) TagKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponsePageTag) *string { return v.TagKey }).(pulumi.StringPtrOutput)
+}
+
+// Tag value.
+func (o ResponsePageTagOutput) TagValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponsePageTag) *string { return v.TagValue }).(pulumi.StringPtrOutput)
+}
+
+type ResponsePageTagArrayOutput struct{ *pulumi.OutputState }
+
+func (ResponsePageTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponsePageTag)(nil)).Elem()
+}
+
+func (o ResponsePageTagArrayOutput) ToResponsePageTagArrayOutput() ResponsePageTagArrayOutput {
+	return o
+}
+
+func (o ResponsePageTagArrayOutput) ToResponsePageTagArrayOutputWithContext(ctx context.Context) ResponsePageTagArrayOutput {
+	return o
+}
+
+func (o ResponsePageTagArrayOutput) Index(i pulumi.IntInput) ResponsePageTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResponsePageTag {
+		return vs[0].([]ResponsePageTag)[vs[1].(int)]
+	}).(ResponsePageTagOutput)
+}
+
 type SaasDomainPort struct {
 	// Nginx server ID.
 	NginxServerId *string `pulumi:"nginxServerId"`
@@ -8605,6 +9047,245 @@ func (o GetCiphersCipherArrayOutput) Index(i pulumi.IntInput) GetCiphersCipherOu
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCiphersCipher {
 		return vs[0].([]GetCiphersCipher)[vs[1].(int)]
 	}).(GetCiphersCipherOutput)
+}
+
+type GetCustomPageRuleFilter struct {
+	// Exact search or not.
+	ExactMatch bool `pulumi:"exactMatch"`
+	// Field name; Filter Filter the sub-order number (value) by DealName.
+	Name string `pulumi:"name"`
+	// Values after filtering.
+	Values []string `pulumi:"values"`
+}
+
+// GetCustomPageRuleFilterInput is an input type that accepts GetCustomPageRuleFilterArgs and GetCustomPageRuleFilterOutput values.
+// You can construct a concrete instance of `GetCustomPageRuleFilterInput` via:
+//
+//	GetCustomPageRuleFilterArgs{...}
+type GetCustomPageRuleFilterInput interface {
+	pulumi.Input
+
+	ToGetCustomPageRuleFilterOutput() GetCustomPageRuleFilterOutput
+	ToGetCustomPageRuleFilterOutputWithContext(context.Context) GetCustomPageRuleFilterOutput
+}
+
+type GetCustomPageRuleFilterArgs struct {
+	// Exact search or not.
+	ExactMatch pulumi.BoolInput `pulumi:"exactMatch"`
+	// Field name; Filter Filter the sub-order number (value) by DealName.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Values after filtering.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetCustomPageRuleFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomPageRuleFilter)(nil)).Elem()
+}
+
+func (i GetCustomPageRuleFilterArgs) ToGetCustomPageRuleFilterOutput() GetCustomPageRuleFilterOutput {
+	return i.ToGetCustomPageRuleFilterOutputWithContext(context.Background())
+}
+
+func (i GetCustomPageRuleFilterArgs) ToGetCustomPageRuleFilterOutputWithContext(ctx context.Context) GetCustomPageRuleFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomPageRuleFilterOutput)
+}
+
+// GetCustomPageRuleFilterArrayInput is an input type that accepts GetCustomPageRuleFilterArray and GetCustomPageRuleFilterArrayOutput values.
+// You can construct a concrete instance of `GetCustomPageRuleFilterArrayInput` via:
+//
+//	GetCustomPageRuleFilterArray{ GetCustomPageRuleFilterArgs{...} }
+type GetCustomPageRuleFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomPageRuleFilterArrayOutput() GetCustomPageRuleFilterArrayOutput
+	ToGetCustomPageRuleFilterArrayOutputWithContext(context.Context) GetCustomPageRuleFilterArrayOutput
+}
+
+type GetCustomPageRuleFilterArray []GetCustomPageRuleFilterInput
+
+func (GetCustomPageRuleFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomPageRuleFilter)(nil)).Elem()
+}
+
+func (i GetCustomPageRuleFilterArray) ToGetCustomPageRuleFilterArrayOutput() GetCustomPageRuleFilterArrayOutput {
+	return i.ToGetCustomPageRuleFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomPageRuleFilterArray) ToGetCustomPageRuleFilterArrayOutputWithContext(ctx context.Context) GetCustomPageRuleFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomPageRuleFilterArrayOutput)
+}
+
+type GetCustomPageRuleFilterOutput struct{ *pulumi.OutputState }
+
+func (GetCustomPageRuleFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomPageRuleFilter)(nil)).Elem()
+}
+
+func (o GetCustomPageRuleFilterOutput) ToGetCustomPageRuleFilterOutput() GetCustomPageRuleFilterOutput {
+	return o
+}
+
+func (o GetCustomPageRuleFilterOutput) ToGetCustomPageRuleFilterOutputWithContext(ctx context.Context) GetCustomPageRuleFilterOutput {
+	return o
+}
+
+// Exact search or not.
+func (o GetCustomPageRuleFilterOutput) ExactMatch() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetCustomPageRuleFilter) bool { return v.ExactMatch }).(pulumi.BoolOutput)
+}
+
+// Field name; Filter Filter the sub-order number (value) by DealName.
+func (o GetCustomPageRuleFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomPageRuleFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Values after filtering.
+func (o GetCustomPageRuleFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetCustomPageRuleFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetCustomPageRuleFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomPageRuleFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomPageRuleFilter)(nil)).Elem()
+}
+
+func (o GetCustomPageRuleFilterArrayOutput) ToGetCustomPageRuleFilterArrayOutput() GetCustomPageRuleFilterArrayOutput {
+	return o
+}
+
+func (o GetCustomPageRuleFilterArrayOutput) ToGetCustomPageRuleFilterArrayOutputWithContext(ctx context.Context) GetCustomPageRuleFilterArrayOutput {
+	return o
+}
+
+func (o GetCustomPageRuleFilterArrayOutput) Index(i pulumi.IntInput) GetCustomPageRuleFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomPageRuleFilter {
+		return vs[0].([]GetCustomPageRuleFilter)[vs[1].(int)]
+	}).(GetCustomPageRuleFilterOutput)
+}
+
+type GetCustomPageRuleRuleList struct {
+	// Domain.
+	Domain string `pulumi:"domain"`
+	// Rule ID. If it is empty, the rule applies to the entire domain.
+	RuleId string `pulumi:"ruleId"`
+	// Scene ID. For a bot custom rule, the scene ID is returned for redirected query.
+	SceneId string `pulumi:"sceneId"`
+	// Module that the rule belongs to. Valid values: domain, bot, api_limit, applet, acl, cc.
+	Type string `pulumi:"type"`
+}
+
+// GetCustomPageRuleRuleListInput is an input type that accepts GetCustomPageRuleRuleListArgs and GetCustomPageRuleRuleListOutput values.
+// You can construct a concrete instance of `GetCustomPageRuleRuleListInput` via:
+//
+//	GetCustomPageRuleRuleListArgs{...}
+type GetCustomPageRuleRuleListInput interface {
+	pulumi.Input
+
+	ToGetCustomPageRuleRuleListOutput() GetCustomPageRuleRuleListOutput
+	ToGetCustomPageRuleRuleListOutputWithContext(context.Context) GetCustomPageRuleRuleListOutput
+}
+
+type GetCustomPageRuleRuleListArgs struct {
+	// Domain.
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// Rule ID. If it is empty, the rule applies to the entire domain.
+	RuleId pulumi.StringInput `pulumi:"ruleId"`
+	// Scene ID. For a bot custom rule, the scene ID is returned for redirected query.
+	SceneId pulumi.StringInput `pulumi:"sceneId"`
+	// Module that the rule belongs to. Valid values: domain, bot, api_limit, applet, acl, cc.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (GetCustomPageRuleRuleListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomPageRuleRuleList)(nil)).Elem()
+}
+
+func (i GetCustomPageRuleRuleListArgs) ToGetCustomPageRuleRuleListOutput() GetCustomPageRuleRuleListOutput {
+	return i.ToGetCustomPageRuleRuleListOutputWithContext(context.Background())
+}
+
+func (i GetCustomPageRuleRuleListArgs) ToGetCustomPageRuleRuleListOutputWithContext(ctx context.Context) GetCustomPageRuleRuleListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomPageRuleRuleListOutput)
+}
+
+// GetCustomPageRuleRuleListArrayInput is an input type that accepts GetCustomPageRuleRuleListArray and GetCustomPageRuleRuleListArrayOutput values.
+// You can construct a concrete instance of `GetCustomPageRuleRuleListArrayInput` via:
+//
+//	GetCustomPageRuleRuleListArray{ GetCustomPageRuleRuleListArgs{...} }
+type GetCustomPageRuleRuleListArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomPageRuleRuleListArrayOutput() GetCustomPageRuleRuleListArrayOutput
+	ToGetCustomPageRuleRuleListArrayOutputWithContext(context.Context) GetCustomPageRuleRuleListArrayOutput
+}
+
+type GetCustomPageRuleRuleListArray []GetCustomPageRuleRuleListInput
+
+func (GetCustomPageRuleRuleListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomPageRuleRuleList)(nil)).Elem()
+}
+
+func (i GetCustomPageRuleRuleListArray) ToGetCustomPageRuleRuleListArrayOutput() GetCustomPageRuleRuleListArrayOutput {
+	return i.ToGetCustomPageRuleRuleListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomPageRuleRuleListArray) ToGetCustomPageRuleRuleListArrayOutputWithContext(ctx context.Context) GetCustomPageRuleRuleListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomPageRuleRuleListArrayOutput)
+}
+
+type GetCustomPageRuleRuleListOutput struct{ *pulumi.OutputState }
+
+func (GetCustomPageRuleRuleListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomPageRuleRuleList)(nil)).Elem()
+}
+
+func (o GetCustomPageRuleRuleListOutput) ToGetCustomPageRuleRuleListOutput() GetCustomPageRuleRuleListOutput {
+	return o
+}
+
+func (o GetCustomPageRuleRuleListOutput) ToGetCustomPageRuleRuleListOutputWithContext(ctx context.Context) GetCustomPageRuleRuleListOutput {
+	return o
+}
+
+// Domain.
+func (o GetCustomPageRuleRuleListOutput) Domain() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomPageRuleRuleList) string { return v.Domain }).(pulumi.StringOutput)
+}
+
+// Rule ID. If it is empty, the rule applies to the entire domain.
+func (o GetCustomPageRuleRuleListOutput) RuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomPageRuleRuleList) string { return v.RuleId }).(pulumi.StringOutput)
+}
+
+// Scene ID. For a bot custom rule, the scene ID is returned for redirected query.
+func (o GetCustomPageRuleRuleListOutput) SceneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomPageRuleRuleList) string { return v.SceneId }).(pulumi.StringOutput)
+}
+
+// Module that the rule belongs to. Valid values: domain, bot, api_limit, applet, acl, cc.
+func (o GetCustomPageRuleRuleListOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomPageRuleRuleList) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type GetCustomPageRuleRuleListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomPageRuleRuleListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomPageRuleRuleList)(nil)).Elem()
+}
+
+func (o GetCustomPageRuleRuleListArrayOutput) ToGetCustomPageRuleRuleListArrayOutput() GetCustomPageRuleRuleListArrayOutput {
+	return o
+}
+
+func (o GetCustomPageRuleRuleListArrayOutput) ToGetCustomPageRuleRuleListArrayOutputWithContext(ctx context.Context) GetCustomPageRuleRuleListArrayOutput {
+	return o
+}
+
+func (o GetCustomPageRuleRuleListArrayOutput) Index(i pulumi.IntInput) GetCustomPageRuleRuleListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomPageRuleRuleList {
+		return vs[0].([]GetCustomPageRuleRuleList)[vs[1].(int)]
+	}).(GetCustomPageRuleRuleListOutput)
 }
 
 type GetDomainsDomain struct {
@@ -10799,6 +11480,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ApiSecSensitiveWhiteRuleWhiteFieldArrayInput)(nil)).Elem(), ApiSecSensitiveWhiteRuleWhiteFieldArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AttackWhiteRuleRuleInput)(nil)).Elem(), AttackWhiteRuleRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AttackWhiteRuleRuleArrayInput)(nil)).Elem(), AttackWhiteRuleRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BlockPageCustomHeaderInput)(nil)).Elem(), BlockPageCustomHeaderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BlockPageCustomHeaderArrayInput)(nil)).Elem(), BlockPageCustomHeaderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BlockPageTagInput)(nil)).Elem(), BlockPageTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BlockPageTagArrayInput)(nil)).Elem(), BlockPageTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BotIdRuleDataInput)(nil)).Elem(), BotIdRuleDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BotIdRuleDataArrayInput)(nil)).Elem(), BotIdRuleDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BotSceneUcbRuleRuleInput)(nil)).Elem(), BotSceneUcbRuleRuleArgs{})
@@ -10879,6 +11564,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RateLimitPostParamsValuePtrInput)(nil)).Elem(), RateLimitPostParamsValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RateLimitRedirectInfoInput)(nil)).Elem(), RateLimitRedirectInfoArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RateLimitRedirectInfoPtrInput)(nil)).Elem(), RateLimitRedirectInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponsePageCustomHeaderInput)(nil)).Elem(), ResponsePageCustomHeaderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponsePageCustomHeaderArrayInput)(nil)).Elem(), ResponsePageCustomHeaderArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponsePageTagInput)(nil)).Elem(), ResponsePageTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponsePageTagArrayInput)(nil)).Elem(), ResponsePageTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SaasDomainPortInput)(nil)).Elem(), SaasDomainPortArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SaasDomainPortArrayInput)(nil)).Elem(), SaasDomainPortArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAttackLogHistogramDataInput)(nil)).Elem(), GetAttackLogHistogramDataArgs{})
@@ -10887,6 +11576,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAttackLogListDataArrayInput)(nil)).Elem(), GetAttackLogListDataArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCiphersCipherInput)(nil)).Elem(), GetCiphersCipherArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCiphersCipherArrayInput)(nil)).Elem(), GetCiphersCipherArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomPageRuleFilterInput)(nil)).Elem(), GetCustomPageRuleFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomPageRuleFilterArrayInput)(nil)).Elem(), GetCustomPageRuleFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomPageRuleRuleListInput)(nil)).Elem(), GetCustomPageRuleRuleListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomPageRuleRuleListArrayInput)(nil)).Elem(), GetCustomPageRuleRuleListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDomainsDomainInput)(nil)).Elem(), GetDomainsDomainArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDomainsDomainArrayInput)(nil)).Elem(), GetDomainsDomainArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDomainsDomainLoadBalancerSetInput)(nil)).Elem(), GetDomainsDomainLoadBalancerSetArgs{})
@@ -10937,6 +11630,10 @@ func init() {
 	pulumi.RegisterOutputType(ApiSecSensitiveWhiteRuleWhiteFieldArrayOutput{})
 	pulumi.RegisterOutputType(AttackWhiteRuleRuleOutput{})
 	pulumi.RegisterOutputType(AttackWhiteRuleRuleArrayOutput{})
+	pulumi.RegisterOutputType(BlockPageCustomHeaderOutput{})
+	pulumi.RegisterOutputType(BlockPageCustomHeaderArrayOutput{})
+	pulumi.RegisterOutputType(BlockPageTagOutput{})
+	pulumi.RegisterOutputType(BlockPageTagArrayOutput{})
 	pulumi.RegisterOutputType(BotIdRuleDataOutput{})
 	pulumi.RegisterOutputType(BotIdRuleDataArrayOutput{})
 	pulumi.RegisterOutputType(BotSceneUcbRuleRuleOutput{})
@@ -11017,6 +11714,10 @@ func init() {
 	pulumi.RegisterOutputType(RateLimitPostParamsValuePtrOutput{})
 	pulumi.RegisterOutputType(RateLimitRedirectInfoOutput{})
 	pulumi.RegisterOutputType(RateLimitRedirectInfoPtrOutput{})
+	pulumi.RegisterOutputType(ResponsePageCustomHeaderOutput{})
+	pulumi.RegisterOutputType(ResponsePageCustomHeaderArrayOutput{})
+	pulumi.RegisterOutputType(ResponsePageTagOutput{})
+	pulumi.RegisterOutputType(ResponsePageTagArrayOutput{})
 	pulumi.RegisterOutputType(SaasDomainPortOutput{})
 	pulumi.RegisterOutputType(SaasDomainPortArrayOutput{})
 	pulumi.RegisterOutputType(GetAttackLogHistogramDataOutput{})
@@ -11025,6 +11726,10 @@ func init() {
 	pulumi.RegisterOutputType(GetAttackLogListDataArrayOutput{})
 	pulumi.RegisterOutputType(GetCiphersCipherOutput{})
 	pulumi.RegisterOutputType(GetCiphersCipherArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomPageRuleFilterOutput{})
+	pulumi.RegisterOutputType(GetCustomPageRuleFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomPageRuleRuleListOutput{})
+	pulumi.RegisterOutputType(GetCustomPageRuleRuleListArrayOutput{})
 	pulumi.RegisterOutputType(GetDomainsDomainOutput{})
 	pulumi.RegisterOutputType(GetDomainsDomainArrayOutput{})
 	pulumi.RegisterOutputType(GetDomainsDomainLoadBalancerSetOutput{})

@@ -45,10 +45,9 @@ import * as utilities from "../utilities";
  * * Read: [DescribeApiKey](https://www.tencentcloud.com/document/api/1300/81370)
  * * Update:
  *   - [DescribeApiKey](https://www.tencentcloud.com/document/api/1300/81370)
- *   - [ModifyApiKeyBindings](https://www.tencentcloud.com/search/?wd=ModifyApiKeyBindings&type=document&lang=en)
+ *   - [ModifyApiKeyBindings](https://www.tencentcloud.com/document/api/1300/87278)
  *   - [ModifyApiKeyInfo](https://www.tencentcloud.com/document/api/1300/81294)
  *   - [ModifyApiKeyStatus](https://www.tencentcloud.com/document/api/1300/81293)
- *   - [Send](https://www.tencentcloud.com/search/?wd=Send&type=document&lang=en)
  * * Delete: [DeleteApiKey](https://www.tencentcloud.com/document/api/1300/81295)
  *
  * ## Import
