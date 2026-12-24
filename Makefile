@@ -46,7 +46,7 @@ prepare::
 		find ./ ! -path './.git/*' -type f -exec sed -i '' 's/[a]bc/${ORG}/g' {} \; &> /dev/null; \
 	fi
 
-.PHONY: development provider build_sdks build_nodejs build_dotnet build_go build_python cleanup
+.PHONY: development provider build_sdks build_nodejs build_dotnet build_go build_python cleanup changelog
 
 development:: install_plugins provider lint_provider build_sdks install_sdks cleanup # Build the provider & SDKs for a development environment
 
@@ -110,6 +110,9 @@ build_go:: install_plugins tfgen # build the go sdk
 
 lint_provider:: provider # lint the provider code
 	cd provider && golangci-lint run -c ../.golangci.yml
+
+changelog:: # generate CHANGELOG.md from release tags >= 0.3.0, newest first (use TAG=latest or TAG=vX.Y.Z)
+	python3 scripts/generate_changelog.py $(if $(TAG),--tag "$(TAG)",) --output CHANGELOG.md
 
 cleanup:: # cleans up the temporary directory
 	rm -r $(WORKING_DIR)/bin
