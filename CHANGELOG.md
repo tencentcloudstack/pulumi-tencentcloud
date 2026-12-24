@@ -1,6 +1,40 @@
 CHANGELOG
 =========
 
+## 0.3.2(December 24, 2026)
+
+* update terraform provider from v1.83.50 to v1.83.51
+
+FEATURES:
+
+* **New Resource:** `tencentcloud:Ckafka/systemMaintenanceTimeConfig:SystemMaintenanceTimeConfig`
+* **New Resource:** `tencentcloud:Config/aggregateConfigRule:AggregateConfigRule`
+* **New Resource:** `tencentcloud:Kubernetes/imageCache:ImageCache`
+* **New Resource:** `tencentcloud:Teo/logStore:LogStore`
+* **New Resource:** `tencentcloud:Tione/export:Export`
+* **New Resource:** `tencentcloud:Tione/modelService:ModelService`
+* **New Resource:** `tencentcloud:Waf/blockPage:BlockPage`
+* **New Resource:** `tencentcloud:Waf/responsePage:ResponsePage`
+* **New Resource:** `tencentcloud:Wedata/resourceGroup:ResourceGroup`
+* **New Data Source:** `Cetcd/getInstances:getInstances`
+* **New Data Source:** `Cetcd/getRpcMethodList:getRpcMethodList`
+* **New Data Source:** `Cloudaudit/getAudit:getAudit`
+* **New Data Source:** `Config/getAggregateConfigRuleEvaluationResults:getAggregateConfigRuleEvaluationResults`
+* **New Data Source:** `Config/getAggregateConfigRuleResourceEvaluationResults:getAggregateConfigRuleResourceEvaluationResults`
+* **New Data Source:** `Config/getAggregateConfigRules:getAggregateConfigRules`
+* **New Data Source:** `Tione/getBillingResourceGroup:getBillingResourceGroup`
+* **New Data Source:** `Tione/getEvents:getEvents`
+* **New Data Source:** `Tione/getImages:getImages`
+* **New Data Source:** `Tione/getLogs:getLogs`
+* **New Data Source:** `Tione/getNotebooks:getNotebooks`
+* **New Data Source:** `Tione/getTrainingTasks:getTrainingTasks`
+* **New Data Source:** `Waf/getCustomPageRule:getCustomPageRule`
+
+ENHANCEMENTS:
+
+* resource/Cls/alarmNotice:AlarmNotice: update params
+* resource/Redis/ssl:Ssl: add new params, update params
+
 ## 0.3.1(December 17, 2026)
 
 * update terraform provider from v1.83.42 to v1.83.50
