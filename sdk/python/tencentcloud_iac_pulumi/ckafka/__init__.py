@@ -33,5 +33,6 @@ from .get_zone import *
 from .instance import *
 from .renew_instance import *
 from .route import *
+from .system_maintenance_time_config import *
 from .topic import *
 from .user import *

@@ -39,15 +39,15 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
     /// 
     /// * Create:
     ///   - [CloseSSL](https://www.tencentcloud.com/document/api/1098/69801)
-    ///   - [DescribeSSLStatus](https://www.tencentcloud.com/search/?wd=DescribeSSLStatus&amp;type=document&amp;lang=en)
+    ///   - [DescribeSSLStatus](https://www.tencentcloud.com/document/api/1098/87195)
     ///   - [DescribeTasks](https://www.tencentcloud.com/document/api/1098/74199)
-    ///   - [OpenSSL](https://www.tencentcloud.com/search/?wd=OpenSSL&amp;type=document&amp;lang=en)
-    /// * Read: [DescribeSSLStatus](https://www.tencentcloud.com/search/?wd=DescribeSSLStatus&amp;type=document&amp;lang=en)
+    ///   - [OpenSSL](https://www.tencentcloud.com/document/api/1098/87193)
+    /// * Read: [DescribeSSLStatus](https://www.tencentcloud.com/document/api/1098/87195)
     /// * Update:
     ///   - [CloseSSL](https://www.tencentcloud.com/document/api/1098/69801)
-    ///   - [DescribeSSLStatus](https://www.tencentcloud.com/search/?wd=DescribeSSLStatus&amp;type=document&amp;lang=en)
+    ///   - [DescribeSSLStatus](https://www.tencentcloud.com/document/api/1098/87195)
     ///   - [DescribeTasks](https://www.tencentcloud.com/document/api/1098/74199)
-    ///   - [OpenSSL](https://www.tencentcloud.com/search/?wd=OpenSSL&amp;type=document&amp;lang=en)
+    ///   - [OpenSSL](https://www.tencentcloud.com/document/api/1098/87193)
     /// 
     /// ## Import
     /// 

@@ -81,7 +81,6 @@ import * as utilities from "../utilities";
  * * Create: [ReplaceCcnRouteTableInputPolicys](https://www.tencentcloud.com/search/?wd=ReplaceCcnRouteTableInputPolicys&type=document&lang=en)
  * * Read: [DescribeCcnRouteTableInputPolicys](https://www.tencentcloud.com/search/?wd=DescribeCcnRouteTableInputPolicys&type=document&lang=en)
  * * Update: [ReplaceCcnRouteTableInputPolicys](https://www.tencentcloud.com/search/?wd=ReplaceCcnRouteTableInputPolicys&type=document&lang=en)
- * * Delete: [Send](https://www.tencentcloud.com/search/?wd=Send&type=document&lang=en)
  *
  * ## Import
  *

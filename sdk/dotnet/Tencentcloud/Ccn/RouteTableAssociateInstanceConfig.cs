@@ -104,7 +104,6 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ccn
     /// This resource interacts with the following TencentCloud APIs:
     /// 
     /// * Create: [AssociateInstancesToCcnRouteTable](https://www.tencentcloud.com/search/?wd=AssociateInstancesToCcnRouteTable&amp;type=document&amp;lang=en)
-    /// * Read: [Send](https://www.tencentcloud.com/search/?wd=Send&amp;type=document&amp;lang=en)
     /// * Update: [AssociateInstancesToCcnRouteTable](https://www.tencentcloud.com/search/?wd=AssociateInstancesToCcnRouteTable&amp;type=document&amp;lang=en)
     /// 
     /// ## Import

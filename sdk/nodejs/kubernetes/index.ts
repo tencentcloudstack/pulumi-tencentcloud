@@ -170,6 +170,11 @@ export type HealthCheckPolicy = import("./healthCheckPolicy").HealthCheckPolicy;
 export const HealthCheckPolicy: typeof import("./healthCheckPolicy").HealthCheckPolicy = null as any;
 utilities.lazyLoad(exports, ["HealthCheckPolicy"], () => require("./healthCheckPolicy"));
 
+export { ImageCacheArgs, ImageCacheState } from "./imageCache";
+export type ImageCache = import("./imageCache").ImageCache;
+export const ImageCache: typeof import("./imageCache").ImageCache = null as any;
+utilities.lazyLoad(exports, ["ImageCache"], () => require("./imageCache"));
+
 export { LogConfigArgs, LogConfigState } from "./logConfig";
 export type LogConfig = import("./logConfig").LogConfig;
 export const LogConfig: typeof import("./logConfig").LogConfig = null as any;
@@ -246,6 +251,8 @@ const _module = {
                 return new GlobalMaintenanceWindowAndExclusion(name, <any>undefined, { urn })
             case "tencentcloud:Kubernetes/healthCheckPolicy:HealthCheckPolicy":
                 return new HealthCheckPolicy(name, <any>undefined, { urn })
+            case "tencentcloud:Kubernetes/imageCache:ImageCache":
+                return new ImageCache(name, <any>undefined, { urn })
             case "tencentcloud:Kubernetes/logConfig:LogConfig":
                 return new LogConfig(name, <any>undefined, { urn })
             case "tencentcloud:Kubernetes/nativeNodePool:NativeNodePool":
@@ -283,6 +290,7 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Kubernetes/controlPlaneLo
 pulumi.runtime.registerResourceModule("tencentcloud", "Kubernetes/encryptionProtection", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Kubernetes/globalMaintenanceWindowAndExclusion", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Kubernetes/healthCheckPolicy", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Kubernetes/imageCache", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Kubernetes/logConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Kubernetes/nativeNodePool", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Kubernetes/nodePool", _module)

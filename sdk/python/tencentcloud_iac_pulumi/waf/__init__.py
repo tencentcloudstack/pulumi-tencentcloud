@@ -14,6 +14,7 @@ from .api_sec_sensitive_scene_rule import *
 from .api_sec_sensitive_white_rule import *
 from .attack_white_rule import *
 from .auto_deny_rules import *
+from .block_page import *
 from .bot_id_rule import *
 from .bot_scene_status_config import *
 from .bot_scene_ucb_rule import *
@@ -31,6 +32,7 @@ from .get_attack_log_list import *
 from .get_attack_overview import *
 from .get_attack_total_count import *
 from .get_ciphers import *
+from .get_custom_page_rule import *
 from .get_domains import *
 from .get_find_domains import *
 from .get_instance_qps_limit import *
@@ -52,6 +54,7 @@ from .owasp_rule_type_config import *
 from .owasp_white_rule import *
 from .protection_mode import *
 from .rate_limit import *
+from .response_page import *
 from .saas_domain import *
 from .saas_instance import *
 from .waf_object import *

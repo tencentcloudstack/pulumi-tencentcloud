@@ -295,6 +295,11 @@ export type LoadBalancer = import("./loadBalancer").LoadBalancer;
 export const LoadBalancer: typeof import("./loadBalancer").LoadBalancer = null as any;
 utilities.lazyLoad(exports, ["LoadBalancer"], () => require("./loadBalancer"));
 
+export { LogStoreArgs, LogStoreState } from "./logStore";
+export type LogStore = import("./logStore").LogStore;
+export const LogStore: typeof import("./logStore").LogStore = null as any;
+utilities.lazyLoad(exports, ["LogStore"], () => require("./logStore"));
+
 export { MultiPathGatewayArgs, MultiPathGatewayState } from "./multiPathGateway";
 export type MultiPathGateway = import("./multiPathGateway").MultiPathGateway;
 export const MultiPathGateway: typeof import("./multiPathGateway").MultiPathGateway = null as any;
@@ -477,6 +482,8 @@ const _module = {
                 return new L7AccSetting(name, <any>undefined, { urn })
             case "tencentcloud:Teo/loadBalancer:LoadBalancer":
                 return new LoadBalancer(name, <any>undefined, { urn })
+            case "tencentcloud:Teo/logStore:LogStore":
+                return new LogStore(name, <any>undefined, { urn })
             case "tencentcloud:Teo/multiPathGateway:MultiPathGateway":
                 return new MultiPathGateway(name, <any>undefined, { urn })
             case "tencentcloud:Teo/multiPathGatewayLine:MultiPathGatewayLine":
@@ -560,6 +567,7 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Teo/l7AccRulePriorityOper
 pulumi.runtime.registerResourceModule("tencentcloud", "Teo/l7AccRuleV2", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Teo/l7AccSetting", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Teo/loadBalancer", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Teo/logStore", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Teo/multiPathGateway", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Teo/multiPathGatewayLine", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Teo/multiPathGatewaySecretKey", _module)

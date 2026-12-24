@@ -4,7 +4,7 @@ go 1.25.11
 
 require (
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.137.0
-	github.com/tencentcloudstack/terraform-provider-tencentcloud v1.83.50
+	github.com/tencentcloudstack/terraform-provider-tencentcloud v1.83.51
 )
 
 require (
@@ -235,11 +235,11 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cfw v1.3.112 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/chdfs v1.1.0 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/ciam v1.0.695 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/ckafka v1.3.180 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/ckafka v1.3.238 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/clb v1.3.173 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cloudaudit v1.3.40 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cloudaudit v1.3.202 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cls v1.3.212 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.231 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.238 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/config v1.3.176 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/controlcenter v1.1.51 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/csip v1.3.213 // indirect
@@ -302,8 +302,9 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tdmq v1.3.131 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tdmysql v1.3.211 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tem v1.1.0 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/teo v1.3.209 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/teo v1.3.234 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/thpc v1.1.0 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tione v1.3.235 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tke v1.3.221 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tokenhub v1.3.228 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/trocket v1.3.129 // indirect
@@ -313,7 +314,7 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/vdb v1.3.121 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/vod v1.3.211 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/vpc v1.3.188 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/waf v1.3.230 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/waf v1.3.235 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/wedata v1.3.170 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/wss v1.0.199 // indirect
 	github.com/tencentyun/cos-go-sdk-v5 v0.7.77 // indirect

@@ -125,8 +125,9 @@ func Provider() tfbridge.ProviderInfo {
 				},
 			},
 		},
-		Resources:   info.GetResourceInfo(mainPkg),
-		DataSources: info.GetDataSourceInfo(mainPkg),
+		Resources:      info.GetResourceInfo(mainPkg),
+		DataSources:    info.GetDataSourceInfo(mainPkg),
+		IgnoreMappings: info.GetIgnoredMappings(),
 		JavaScript: &tfbridge.JavaScriptInfo{
 			Dependencies: map[string]string{
 				"@pulumi/pulumi": "^3.0.0",

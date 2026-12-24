@@ -5054,6 +5054,28 @@ export namespace Cdwpg {
 }
 
 export namespace Cetcd {
+    export interface GetInstancesFilter {
+        /**
+         * Property name. When multiple filters are specified, the relationship between filters is logical AND.
+         */
+        name: string;
+        /**
+         * Property values. When the same filter has multiple values, the relationship between the values under the same filter is logical OR.
+         */
+        values: string[];
+    }
+
+    export interface GetInstancesFilterArgs {
+        /**
+         * Property name. When multiple filters are specified, the relationship between filters is logical AND.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Property values. When the same filter has multiple values, the relationship between the values under the same filter is logical OR.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
 }
 
 export namespace Cfs {
@@ -25361,6 +25383,89 @@ export namespace Kubernetes {
          * Health check rule details.
          */
         name: pulumi.Input<string>;
+    }
+
+    export interface ImageCacheAutoCreateEipAttribute {
+        /**
+         * Whether the EIP is released after the container instance is deleted. `Never` means it is not released; any other value, including an empty string, means it is released.
+         */
+        deletePolicy: pulumi.Input<string>;
+        /**
+         * Upper limit of the EIP outbound bandwidth in Mbps. Note: this field may return null, indicating that no valid value can be obtained.
+         */
+        internetMaxBandwidthOut?: pulumi.Input<number | undefined>;
+        /**
+         * EIP line type. Default value: `BGP`. Optional values for users who have been whitelisted for static single-line IPs: `CMCC` (China Mobile), `CTCC` (China Telecom), `CUCC` (China Unicom). Note: static single-line IPs are supported in only some regions.
+         */
+        internetServiceProvider?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ImageCacheEvent {
+        /**
+         * Time the event first occurred.
+         */
+        firstTimestamp?: pulumi.Input<string | undefined>;
+        /**
+         * ID of the image cache the event belongs to.
+         */
+        imageCacheId?: pulumi.Input<string | undefined>;
+        /**
+         * Time the event last occurred.
+         */
+        lastTimestamp?: pulumi.Input<string | undefined>;
+        /**
+         * Detailed message of the event.
+         */
+        message?: pulumi.Input<string | undefined>;
+        /**
+         * Short reason of the event.
+         */
+        reason?: pulumi.Input<string | undefined>;
+        /**
+         * Event type, `Normal` or `Warning`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ImageCacheImageRegistryCredential {
+        /**
+         * Name of the image registry credential.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Password.
+         */
+        password?: pulumi.Input<string | undefined>;
+        /**
+         * Address of the image registry.
+         */
+        server?: pulumi.Input<string | undefined>;
+        /**
+         * User name.
+         */
+        username?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ImageCacheTag {
+        /**
+         * Tag key.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Tag value.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ImageCacheTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after creation. Default is `30m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the image cache to become Ready after an in-place update. Default is `30m`.
+         */
+        update?: pulumi.Input<string | undefined>;
     }
 
     export interface NativeNodePoolAnnotation {
@@ -71266,6 +71371,1061 @@ export namespace Thpc {
     }
 }
 
+export namespace Tione {
+    export interface ExportTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous export creation task. Default is `15m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetBillingResourceGroupFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetBillingResourceGroupFilterArgs {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field values.
+         */
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetEventsFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetEventsFilterArgs {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field values.
+         */
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetImagesFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetImagesFilterArgs {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field values.
+         */
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetLogsFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetLogsFilterArgs {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field values.
+         */
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetNotebooksFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetNotebooksFilterArgs {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field values.
+         */
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetNotebooksTagFilter {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Multiple tag values.
+         */
+        tagValues?: string[];
+    }
+
+    export interface GetNotebooksTagFilterArgs {
+        /**
+         * Tag key.
+         */
+        tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * Multiple tag values.
+         */
+        tagValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetTrainingTasksFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetTrainingTasksFilterArgs {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter field values.
+         */
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface GetTrainingTasksTagFilter {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Multiple tag values.
+         */
+        tagValues?: string[];
+    }
+
+    export interface GetTrainingTasksTagFilterArgs {
+        /**
+         * Tag key.
+         */
+        tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * Multiple tag values.
+         */
+        tagValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface ModelServiceCronScaleJob {
+        /**
+         * Exception periods, defined by Cron expressions, during which tasks are not executed. Up to 3 Cron expressions are supported.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        excludeDates?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Maximum target.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        maxReplicas?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum target.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        minReplicas?: pulumi.Input<number | undefined>;
+        /**
+         * Scheduled task name.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Cron expression, which identifies the task execution time, and is accurate to minutes.
+         */
+        schedule: pulumi.Input<string>;
+        /**
+         * Number of target instances.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        targetReplicas?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceEnv {
+        /**
+         * Whether it is invisible to the outside. When true, the Value of this environment variable is a sensitive value.
+         */
+        isPrivate?: pulumi.Input<boolean | undefined>;
+        /**
+         * Environment variable key.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceGatewayConfig {
+        /**
+         * Gateway type.
+         */
+        gatewayType?: pulumi.Input<string | undefined>;
+        /**
+         * Header field name used for consistent hashing.
+         */
+        hashHeaderKey?: pulumi.Input<string | undefined>;
+        /**
+         * Gateway scheduling algorithm, such as round-robin and consistent hashing.
+         */
+        schedulingAlgorithm?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceGatewayLogConfig {
+        /**
+         * Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        logsetId: pulumi.Input<string>;
+        /**
+         * Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        topicId: pulumi.Input<string>;
+    }
+
+    export interface ModelServiceHealthProbe {
+        /**
+         * Liveness probe.
+         */
+        livenessProbe?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeLivenessProbe | undefined>;
+        /**
+         * Readiness probe.
+         */
+        readinessProbe?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeReadinessProbe | undefined>;
+        /**
+         * Startup probe.
+         */
+        startupProbe?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeStartupProbe | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbe {
+        /**
+         * Number of acknowledged failed detections.
+         */
+        failureThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Delay in waiting for a service startup.
+         */
+        initialDelaySeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Polling check interval.
+         */
+        periodSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Probe action.
+         */
+        probeAction?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeLivenessProbeProbeAction | undefined>;
+        /**
+         * Number of acknowledged successful detections. The default values for readiness, liveness, and startup statuses are 3, 1, and 1.
+         */
+        successThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Check timeout duration.
+         */
+        timeoutSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbeProbeAction {
+        /**
+         * Probe type. The default value is HTTPGet. Valid values: HTTPGet, Exec, and TCPSocket.
+         */
+        actionType?: pulumi.Input<string | undefined>;
+        /**
+         * Executes check command action.
+         */
+        exec?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeLivenessProbeProbeActionExec | undefined>;
+        /**
+         * HTTP GET action.
+         */
+        httpGet?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeLivenessProbeProbeActionHttpGet | undefined>;
+        /**
+         * TCP Socket check action.
+         */
+        tcpSocket?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeLivenessProbeProbeActionTcpSocket | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbeProbeActionExec {
+        /**
+         * Execution command list.
+         */
+        commands?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbeProbeActionHttpGet {
+        /**
+         * HTTP path.
+         */
+        path?: pulumi.Input<string | undefined>;
+        /**
+         * Called port.
+         */
+        port?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeLivenessProbeProbeActionTcpSocket {
+        /**
+         * Called port.
+         */
+        port?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbe {
+        /**
+         * Number of acknowledged failed detections.
+         */
+        failureThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Delay in waiting for a service startup.
+         */
+        initialDelaySeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Polling check interval.
+         */
+        periodSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Probe action.
+         */
+        probeAction?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeReadinessProbeProbeAction | undefined>;
+        /**
+         * Number of acknowledged successful detections. The default values for readiness, liveness, and startup statuses are 3, 1, and 1.
+         */
+        successThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Check timeout duration.
+         */
+        timeoutSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbeProbeAction {
+        /**
+         * Probe type. The default value is HTTPGet. Valid values: HTTPGet, Exec, and TCPSocket.
+         */
+        actionType?: pulumi.Input<string | undefined>;
+        /**
+         * Executes check command action.
+         */
+        exec?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeReadinessProbeProbeActionExec | undefined>;
+        /**
+         * HTTP GET action.
+         */
+        httpGet?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeReadinessProbeProbeActionHttpGet | undefined>;
+        /**
+         * TCP Socket check action.
+         */
+        tcpSocket?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeReadinessProbeProbeActionTcpSocket | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbeProbeActionExec {
+        /**
+         * Execution command list.
+         */
+        commands?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbeProbeActionHttpGet {
+        /**
+         * HTTP path.
+         */
+        path?: pulumi.Input<string | undefined>;
+        /**
+         * Called port.
+         */
+        port?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeReadinessProbeProbeActionTcpSocket {
+        /**
+         * Called port.
+         */
+        port?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeStartupProbe {
+        /**
+         * Number of acknowledged failed detections.
+         */
+        failureThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Delay in waiting for a service startup.
+         */
+        initialDelaySeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Polling check interval.
+         */
+        periodSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Probe action.
+         */
+        probeAction?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeStartupProbeProbeAction | undefined>;
+        /**
+         * Number of acknowledged successful detections. The default values for readiness, liveness, and startup statuses are 3, 1, and 1.
+         */
+        successThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Check timeout duration.
+         */
+        timeoutSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeStartupProbeProbeAction {
+        /**
+         * Probe type. The default value is HTTPGet. Valid values: HTTPGet, Exec, and TCPSocket.
+         */
+        actionType?: pulumi.Input<string | undefined>;
+        /**
+         * Executes check command action.
+         */
+        exec?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeStartupProbeProbeActionExec | undefined>;
+        /**
+         * HTTP GET action.
+         */
+        httpGet?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeStartupProbeProbeActionHttpGet | undefined>;
+        /**
+         * TCP Socket check action.
+         */
+        tcpSocket?: pulumi.Input<inputs.Tione.ModelServiceHealthProbeStartupProbeProbeActionTcpSocket | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeStartupProbeProbeActionExec {
+        /**
+         * Execution command list.
+         */
+        commands?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeStartupProbeProbeActionHttpGet {
+        /**
+         * HTTP path.
+         */
+        path?: pulumi.Input<string | undefined>;
+        /**
+         * Called port.
+         */
+        port?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHealthProbeStartupProbeProbeActionTcpSocket {
+        /**
+         * Called port.
+         */
+        port?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHorizontalPodAutoscaler {
+        /**
+         * Supported."gpu-util": GPU utilization; value range: 10-100. "cpu-util": CPU utilization; value range: 10-100. "memory-util": memory utilization; value range: 10-100. "service-qps": the QPS value of single instances; value range: 1-5000."concurrency-util": the number of concurrent requests of single instances. Value range: 1-100000.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        hpaMetrics: pulumi.Input<pulumi.Input<inputs.Tione.ModelServiceHorizontalPodAutoscalerHpaMetric>[]>;
+        /**
+         * Maximum number of instances.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        maxReplicas: pulumi.Input<number>;
+        /**
+         * Minimum number of instances.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        minReplicas: pulumi.Input<number>;
+        /**
+         * Scale-in cooldown period, in seconds.
+         */
+        scaleDownStabilizationWindowSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Scale-out cooldown period, in seconds.
+         */
+        scaleUpStabilizationWindowSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceHorizontalPodAutoscalerHpaMetric {
+        /**
+         * Metric name.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Metric value.
+         */
+        value: pulumi.Input<number>;
+    }
+
+    export interface ModelServiceImageInfo {
+        /**
+         * Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        allowSaveAllContent?: pulumi.Input<boolean | undefined>;
+        /**
+         * Image name.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageName?: pulumi.Input<string | undefined>;
+        /**
+         * Username and password information of the image repository (required only when ImageType is CUSTOM for a third-party image). Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageSecret?: pulumi.Input<inputs.Tione.ModelServiceImageInfoImageSecret | undefined>;
+        /**
+         * Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+         */
+        imageType: pulumi.Input<string>;
+        /**
+         * Image address.
+         */
+        imageUrl: pulumi.Input<string>;
+        /**
+         * Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryId?: pulumi.Input<string | undefined>;
+        /**
+         * Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryRegion?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        supportDataPipeline?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface ModelServiceImageInfoImageSecret {
+        /**
+         * KMS public key ID used to encrypt the password. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        keyId?: pulumi.Input<string | undefined>;
+        /**
+         * Password, base64 encoded; when keyId is not empty, the password is encrypted. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        password?: pulumi.Input<string | undefined>;
+        /**
+         * User credential ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        secretId?: pulumi.Input<string | undefined>;
+        /**
+         * Username. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        username?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceLogConfig {
+        /**
+         * Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        logsetId: pulumi.Input<string>;
+        /**
+         * Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        topicId: pulumi.Input<string>;
+    }
+
+    export interface ModelServiceModelInfo {
+        /**
+         * Algorithm framework corresponding to the model (reserved field).Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        algorithmFramework?: pulumi.Input<string | undefined>;
+        /**
+         * COS path information.
+         */
+        cosPathInfo?: pulumi.Input<inputs.Tione.ModelServiceModelInfoCosPathInfo | undefined>;
+        /**
+         * GooseFSx configuration. This parameter takes effect if ModelSource is GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gooseFsx?: pulumi.Input<inputs.Tione.ModelServiceModelInfoGooseFsx | undefined>;
+        /**
+         * Whether it is a private LLM.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        isPrivateModel?: pulumi.Input<boolean | undefined>;
+        /**
+         * Model category. Valid values: MultiModal (multi-modal) and LLM (text LLM).
+         */
+        modelCategory?: pulumi.Input<string | undefined>;
+        /**
+         * Model format.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        modelFormat?: pulumi.Input<string | undefined>;
+        /**
+         * Model ID.
+         */
+        modelId?: pulumi.Input<string | undefined>;
+        /**
+         * Model name.
+         */
+        modelName?: pulumi.Input<string | undefined>;
+        /**
+         * Model source.
+         */
+        modelSource?: pulumi.Input<string | undefined>;
+        /**
+         * Default: NORMAL; accelerated model: ACCELERATE; automatic learning model: AUTO_ML.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        modelType?: pulumi.Input<string | undefined>;
+        /**
+         * Model version.
+         */
+        modelVersion?: pulumi.Input<string | undefined>;
+        /**
+         * The model version ID is returned by the DescribeTrainingModelVersion API when querying the model.Enter the task ID of the Automated Machine Learning (AutoML) model.
+         */
+        modelVersionId: pulumi.Input<string>;
+        /**
+         * Data source configurations.
+         */
+        publicDataSource?: pulumi.Input<inputs.Tione.ModelServiceModelInfoPublicDataSource | undefined>;
+    }
+
+    export interface ModelServiceModelInfoCosPathInfo {
+        /**
+         * Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        bucket: pulumi.Input<string>;
+        /**
+         * Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+         */
+        mountParams?: pulumi.Input<string | undefined>;
+        /**
+         * Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        paths: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * Region.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        region: pulumi.Input<string>;
+    }
+
+    export interface ModelServiceModelInfoGooseFsx {
+        /**
+         * GooseFSx instance ID.
+         */
+        id?: pulumi.Input<string | undefined>;
+        /**
+         * Path to mount the GooseFSx instance.
+         */
+        path?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceModelInfoPublicDataSource {
+        /**
+         * Data source ID.
+         */
+        dataSourceId?: pulumi.Input<string | undefined>;
+        /**
+         * Relative subpath to the data source.
+         */
+        subPath?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceResourceSupplyAttribute {
+        /**
+         * Cluster type. Enumeration values: DEFAULT: default cluster; THIRD: third-party cluster. Default value: DEFAULT.
+         */
+        clusterType?: pulumi.Input<string | undefined>;
+        /**
+         * Resource supply type. TIDE: tide; SPOT: spot; empty: regular pay-as-you-go.
+         */
+        supplyType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceResources {
+        /**
+         * Processor resource, in 1/1000 cores.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cpu: pulumi.Input<number>;
+        /**
+         * Data disk size (GB).
+         */
+        dataDisk?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableRdma?: pulumi.Input<boolean | undefined>;
+        /**
+         * Number of GPU card resources, in 0.01 units of GpuType.Gpu=100 indicates the use of "1" GPU card. However, this "1" card could refer to a virtualized 1/4 card or a full physical card, depending on the instance type.Example 1: If the instance type includes 1 virtual GPU card, and each virtual GPU card corresponds to 1/4 of a physical T4 card, then GpuType=T4, Gpu=100, and RealGpu=25.Example 2: If the instance type includes 4 full GPU cards, and each card corresponds to 1 physical T4 card, then GpuType=T4, Gpu=400, and RealGpu=400.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpu?: pulumi.Input<number | undefined>;
+        /**
+         * GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpuType?: pulumi.Input<string | undefined>;
+        /**
+         * Memory resource, in MB.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        memory: pulumi.Input<number>;
+        /**
+         * RDMA. Value range: [0, 99].
+         */
+        rdma?: pulumi.Input<number | undefined>;
+        /**
+         * RDMA number.
+         */
+        rdmaNumber?: pulumi.Input<number | undefined>;
+        /**
+         * It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+         */
+        realGpu?: pulumi.Input<number | undefined>;
+        /**
+         * It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+         */
+        realGpuDetailSets?: pulumi.Input<pulumi.Input<inputs.Tione.ModelServiceResourcesRealGpuDetailSet>[] | undefined>;
+        /**
+         * Root disk size (GB).
+         */
+        rootDisk?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceResourcesRealGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceRollingUpdate {
+        /**
+         * Maximum number of new instances during rolling updates.
+         */
+        maxSurge?: pulumi.Input<inputs.Tione.ModelServiceRollingUpdateMaxSurge | undefined>;
+        /**
+         * Maximum unavailability for rolling updates.
+         */
+        maxUnavailable?: pulumi.Input<inputs.Tione.ModelServiceRollingUpdateMaxUnavailable | undefined>;
+    }
+
+    export interface ModelServiceRollingUpdateMaxSurge {
+        /**
+         * Valid values: Num and Percent, which indicate quantity and percentage respectively. The default value is Num.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Numeric value.
+         */
+        value?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceRollingUpdateMaxUnavailable {
+        /**
+         * Valid values: Num and Percent, which indicate quantity and percentage respectively. The default value is Num.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Numeric value.
+         */
+        value?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceScheduledAction {
+        /**
+         * Whether to stop the service on schedule. Valid values: true and false. If the value is true, ScheduleStopTime is required. If the value is false, ScheduleStopTime does not take effect.
+         */
+        scheduleStop?: pulumi.Input<boolean | undefined>;
+        /**
+         * Time to execute the scheduled stop. Format: "2022-01-26T19:46:22+08:00".
+         */
+        scheduleStopTime?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceServiceEip {
+        /**
+         * Whether to enable access from the TI-ONE private network to external resources.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableEip?: pulumi.Input<boolean | undefined>;
+        /**
+         * User subnet ID.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        subnetId?: pulumi.Input<string | undefined>;
+        /**
+         * User VPC ID.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        vpcId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceServiceLimit {
+        /**
+         * Whether to enable the maximum concurrency quantity limit for a single instance. Valid values: true and false. If the value is true, InstanceReqLimit is required. If the value is false, InstanceReqLimit does not take effect.
+         */
+        enableInstanceReqLimit?: pulumi.Input<boolean | undefined>;
+        /**
+         * Whether to enable throttling and speed limit at the instance level. Valid values: true and false. If the value is true, InstanceRpsLimit is required. If the value is false, InstanceRpsLimit does not take effect.
+         */
+        enableInstanceRpsLimit?: pulumi.Input<boolean | undefined>;
+        /**
+         * Maximum concurrency for each service instance.
+         */
+        instanceReqLimit?: pulumi.Input<number | undefined>;
+        /**
+         * Speed limit for the requests per second (RPS) of each service instance. 0 indicates no throttling.
+         */
+        instanceRpsLimit?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ModelServiceSidecar {
+        /**
+         * Image information.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageInfo?: pulumi.Input<inputs.Tione.ModelServiceSidecarImageInfo | undefined>;
+    }
+
+    export interface ModelServiceSidecarImageInfo {
+        /**
+         * Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        allowSaveAllContent?: pulumi.Input<boolean | undefined>;
+        /**
+         * Image name.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageName?: pulumi.Input<string | undefined>;
+        /**
+         * Username and password information of the image repository (required only when ImageType is CUSTOM for a third-party image). Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageSecret?: pulumi.Input<inputs.Tione.ModelServiceSidecarImageInfoImageSecret | undefined>;
+        /**
+         * Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+         */
+        imageType: pulumi.Input<string>;
+        /**
+         * Image address.
+         */
+        imageUrl: pulumi.Input<string>;
+        /**
+         * Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryId?: pulumi.Input<string | undefined>;
+        /**
+         * Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryRegion?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        supportDataPipeline?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface ModelServiceSidecarImageInfoImageSecret {
+        /**
+         * KMS public key ID used to encrypt the password. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        keyId?: pulumi.Input<string | undefined>;
+        /**
+         * Password, base64 encoded; when keyId is not empty, the password is encrypted. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        password?: pulumi.Input<string | undefined>;
+        /**
+         * User credential ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        secretId?: pulumi.Input<string | undefined>;
+        /**
+         * Username. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        username?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceTag {
+        /**
+         * Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagKey: pulumi.Input<string>;
+        /**
+         * Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagValue: pulumi.Input<string>;
+    }
+
+    export interface ModelServiceTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceVolumeMount {
+        /**
+         * Cloud File Storage (CFS) configuration information.
+         */
+        cfsConfig?: pulumi.Input<inputs.Tione.ModelServiceVolumeMountCfsConfig | undefined>;
+        /**
+         * Mounting path in the custom container.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        mountPath?: pulumi.Input<string | undefined>;
+        /**
+         * Data source configurations.
+         */
+        publicDataSource?: pulumi.Input<inputs.Tione.ModelServiceVolumeMountPublicDataSource | undefined>;
+        /**
+         * Mounting source type. Valid values: CFS and COS. The default value is CFS.
+         */
+        volumeSourceType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceVolumeMountCfsConfig {
+        /**
+         * CFS instance ID.
+         */
+        id: pulumi.Input<string>;
+        /**
+         * Whether it is platform preset storage.
+         */
+        isPresetStorage?: pulumi.Input<boolean | undefined>;
+        /**
+         * Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        mountType?: pulumi.Input<string | undefined>;
+        /**
+         * Storage path.
+         */
+        path: pulumi.Input<string>;
+        /**
+         * Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        protocol?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ModelServiceVolumeMountPublicDataSource {
+        /**
+         * Data source ID.
+         */
+        dataSourceId?: pulumi.Input<string | undefined>;
+        /**
+         * Relative subpath to the data source.
+         */
+        subPath?: pulumi.Input<string | undefined>;
+    }
+}
+
 export namespace Tokenhub {
     export interface ApiKeyBinding {
         /**
@@ -74315,6 +75475,32 @@ export namespace Waf {
         matchParams?: pulumi.Input<string | undefined>;
     }
 
+    export interface BlockPageCustomHeader {
+        /**
+         * Key information of the custom header.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Custom header type. Valid values: default (built-in) and custom (custom).
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Value information of the custom header.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BlockPageTag {
+        /**
+         * Tag key.
+         */
+        tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * Tag value.
+         */
+        tagValue?: pulumi.Input<string | undefined>;
+    }
+
     export interface BotIdRuleData {
         /**
          * Action configuration.
@@ -74850,6 +76036,36 @@ export namespace Waf {
         field: pulumi.Input<string>;
     }
 
+    export interface GetCustomPageRuleFilter {
+        /**
+         * Exact search or not.
+         */
+        exactMatch: boolean;
+        /**
+         * Field name; Filter Filter the sub-order number (value) by DealName.
+         */
+        name: string;
+        /**
+         * Values after filtering.
+         */
+        values: string[];
+    }
+
+    export interface GetCustomPageRuleFilterArgs {
+        /**
+         * Exact search or not.
+         */
+        exactMatch: pulumi.Input<boolean>;
+        /**
+         * Field name; Filter Filter the sub-order number (value) by DealName.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Values after filtering.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
     export interface GetOwaspRuleTypesFilter {
         /**
          * Exact search or not.
@@ -75289,6 +76505,32 @@ export namespace Waf {
          * URL path.
          */
         url?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ResponsePageCustomHeader {
+        /**
+         * Key information of the custom header.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * Custom header type. Valid values: `default` (built-in), `custom` (custom).
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Value information of the custom header.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ResponsePageTag {
+        /**
+         * Tag key.
+         */
+        tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * Tag value.
+         */
+        tagValue?: pulumi.Input<string | undefined>;
     }
 
     export interface SaasDomainPort {
@@ -77647,6 +78889,99 @@ export namespace Wedata {
         paramValue?: pulumi.Input<string | undefined>;
     }
 
+    export interface ResourceGroupType {
+        /**
+         * Data service resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+         *
+         * - dsT (Test specification)
+         * - dsS (Basic specification)
+         * - dsM (Popular specification)
+         * - dsL (Professional specification).
+         */
+        dataService?: pulumi.Input<inputs.Wedata.ResourceGroupTypeDataService | undefined>;
+        /**
+         * Integration resource group, subdivided into real-time resource group and offline resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+         */
+        integration?: pulumi.Input<inputs.Wedata.ResourceGroupTypeIntegration | undefined>;
+        /**
+         * Resource group type.
+         *
+         * - Schedule --- Scheduling resource group
+         * - Integration --- Integration resource group
+         * - DataService -- Data service resource group.
+         */
+        resourceGroupType: pulumi.Input<string>;
+        /**
+         * Scheduling resource group (Integration, scheduling, and data service resource groups cannot be purchased simultaneously).
+         *
+         * - sTest (Test specification)
+         * - sSmall (Basic specification)
+         * - sMedium (Popular specification)
+         * - sLarge (Professional specification).
+         */
+        schedule?: pulumi.Input<inputs.Wedata.ResourceGroupTypeSchedule | undefined>;
+    }
+
+    export interface ResourceGroupTypeDataService {
+        /**
+         * Quantity.
+         */
+        number: pulumi.Input<number>;
+        /**
+         * Resource group specification.
+         */
+        specification: pulumi.Input<string>;
+    }
+
+    export interface ResourceGroupTypeIntegration {
+        /**
+         * Offline integration resource group.
+         *
+         * - integrated (Offline data synchronization - 8C16G)
+         * - i16 (Offline data synchronization - 8C32G).
+         */
+        offlineDataSync?: pulumi.Input<inputs.Wedata.ResourceGroupTypeIntegrationOfflineDataSync | undefined>;
+        /**
+         * Real-time integration resource group.
+         *
+         * - i32c (Real-time data synchronization - 16C64G).
+         */
+        realTimeDataSync?: pulumi.Input<inputs.Wedata.ResourceGroupTypeIntegrationRealTimeDataSync | undefined>;
+    }
+
+    export interface ResourceGroupTypeIntegrationOfflineDataSync {
+        /**
+         * Quantity.
+         */
+        number: pulumi.Input<number>;
+        /**
+         * Resource group specification.
+         */
+        specification: pulumi.Input<string>;
+    }
+
+    export interface ResourceGroupTypeIntegrationRealTimeDataSync {
+        /**
+         * Quantity.
+         */
+        number: pulumi.Input<number>;
+        /**
+         * Resource group specification.
+         */
+        specification: pulumi.Input<string>;
+    }
+
+    export interface ResourceGroupTypeSchedule {
+        /**
+         * Quantity.
+         */
+        number: pulumi.Input<number>;
+        /**
+         * Resource group specification.
+         */
+        specification: pulumi.Input<string>;
+    }
+
     export interface SqlScriptScriptConfig {
         /**
          * Advanced settings, execution configuration parameters, map-json String,String. Encoded in Base64.
@@ -78734,6 +80069,256 @@ export namespace configservice {
          * Parameter value.
          */
         value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AggregateConfigRuleConfigRule {
+        /**
+         * Account group ID. The aggregate rule is created under this account group.
+         */
+        accountGroupId?: pulumi.Input<string | undefined>;
+        /**
+         * Account group name.
+         */
+        accountGroupName?: pulumi.Input<string | undefined>;
+        /**
+         * Non-compliance annotation.
+         */
+        annotations?: pulumi.Input<pulumi.Input<inputs.configservice.AggregateConfigRuleConfigRuleAnnotation>[] | undefined>;
+        /**
+         * Compliance pack ID.
+         */
+        compliancePackId?: pulumi.Input<string | undefined>;
+        /**
+         * Compliance pack name.
+         */
+        compliancePackName?: pulumi.Input<string | undefined>;
+        /**
+         * Compliance result.
+         */
+        complianceResult?: pulumi.Input<string | undefined>;
+        /**
+         * Rule ID.
+         */
+        configRuleId?: pulumi.Input<string | undefined>;
+        /**
+         * Last rule evaluation time.
+         */
+        configRuleInvokedTime?: pulumi.Input<string | undefined>;
+        /**
+         * Creation time.
+         */
+        createTime?: pulumi.Input<string | undefined>;
+        /**
+         * Rule description.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * Resource ID list excluded from rule evaluation.
+         */
+        excludeResourceIdsScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Rule template identifier. For system preset rules use the identifier name; for custom rules use the cloud function ARN (region:functionName).
+         */
+        identifier?: pulumi.Input<string | undefined>;
+        /**
+         * Rule template type. Valid values: `SYSTEM` (system preset), `CUSTOMIZE` (custom).
+         */
+        identifierType?: pulumi.Input<string | undefined>;
+        /**
+         * Rule input parameter list.
+         */
+        inputParameters?: pulumi.Input<pulumi.Input<inputs.configservice.AggregateConfigRuleConfigRuleInputParameter>[] | undefined>;
+        /**
+         * Rule labels.
+         */
+        labels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Managed parameter detail.
+         */
+        manageInputParameters?: pulumi.Input<pulumi.Input<inputs.configservice.AggregateConfigRuleConfigRuleManageInputParameter>[] | undefined>;
+        /**
+         * Trigger types supported by preset rules.
+         */
+        manageTriggerTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Region scope.
+         */
+        regionsScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * List of supported resource types (e.g. QCS::CAM::User). The rule only applies to resources of the specified types.
+         */
+        resourceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Risk level. Valid values: `1` (high risk), `2` (medium risk), `3` (low risk).
+         */
+        riskLevel?: pulumi.Input<number | undefined>;
+        /**
+         * Rule name.
+         */
+        ruleName?: pulumi.Input<string | undefined>;
+        /**
+         * Rule owner user ID.
+         */
+        ruleOwnerId?: pulumi.Input<number | undefined>;
+        /**
+         * Corresponding cloud function.
+         */
+        serviceFunction?: pulumi.Input<string | undefined>;
+        /**
+         * Rule trigger conditions.
+         */
+        sourceConditions?: pulumi.Input<pulumi.Input<inputs.configservice.AggregateConfigRuleConfigRuleSourceCondition>[] | undefined>;
+        /**
+         * Rule status. ACTIVE: enabled, NO_ACTIVE: stopped.
+         */
+        status?: pulumi.Input<string | undefined>;
+        /**
+         * Tag scope list; the rule only applies to resources with the specified tags.
+         */
+        tagsScopes?: pulumi.Input<pulumi.Input<inputs.configservice.AggregateConfigRuleConfigRuleTagsScope>[] | undefined>;
+        /**
+         * Trigger type list, up to 2 entries.
+         */
+        triggerTypes?: pulumi.Input<pulumi.Input<inputs.configservice.AggregateConfigRuleConfigRuleTriggerType>[] | undefined>;
+    }
+
+    export interface AggregateConfigRuleConfigRuleAnnotation {
+        /**
+         * Current resource configuration.
+         */
+        configuration?: pulumi.Input<string | undefined>;
+        /**
+         * Expected resource configuration.
+         */
+        desiredValue?: pulumi.Input<string | undefined>;
+        /**
+         * Operator.
+         */
+        operator?: pulumi.Input<string | undefined>;
+        /**
+         * JSON path of the configuration property.
+         */
+        property?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AggregateConfigRuleConfigRuleInputParameter {
+        /**
+         * Parameter key.
+         */
+        parameterKey?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter type: `Require` or `Optional`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter value.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AggregateConfigRuleConfigRuleManageInputParameter {
+        /**
+         * Default value.
+         */
+        defaultValue?: pulumi.Input<string | undefined>;
+        /**
+         * Rule description.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter key.
+         */
+        parameterKey?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter type.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Value type.
+         */
+        valueType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AggregateConfigRuleConfigRuleSourceCondition {
+        /**
+         * Expected resource configuration.
+         */
+        desiredValue?: pulumi.Input<string | undefined>;
+        /**
+         * Condition when empty.
+         */
+        emptyAs?: pulumi.Input<string | undefined>;
+        /**
+         * Operator.
+         */
+        operator?: pulumi.Input<string | undefined>;
+        /**
+         * Whether required.
+         */
+        required?: pulumi.Input<boolean | undefined>;
+        /**
+         * Configuration path.
+         */
+        selectPath?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AggregateConfigRuleConfigRuleTagsScope {
+        /**
+         * Tag key.
+         */
+        tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * Tag value.
+         */
+        tagValue?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AggregateConfigRuleConfigRuleTriggerType {
+        /**
+         * Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+         */
+        maximumExecutionFrequency?: pulumi.Input<string | undefined>;
+        /**
+         * Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+         */
+        messageType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AggregateConfigRuleInputParameter {
+        /**
+         * Parameter key.
+         */
+        parameterKey: pulumi.Input<string>;
+        /**
+         * Parameter type: `Require` or `Optional`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter value.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AggregateConfigRuleTagsScope {
+        /**
+         * Tag key.
+         */
+        tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * Tag value.
+         */
+        tagValue?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AggregateConfigRuleTriggerType {
+        /**
+         * Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+         */
+        maximumExecutionFrequency?: pulumi.Input<string | undefined>;
+        /**
+         * Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+         */
+        messageType: pulumi.Input<string>;
     }
 
     export interface AggregatorAggregatorAccount {

@@ -290,6 +290,1689 @@ func (o AggregateCompliancePackConfigRuleInputParameterArrayOutput) Index(i pulu
 	}).(AggregateCompliancePackConfigRuleInputParameterOutput)
 }
 
+type AggregateConfigRuleConfigRule struct {
+	// Account group ID. The aggregate rule is created under this account group.
+	AccountGroupId *string `pulumi:"accountGroupId"`
+	// Account group name.
+	AccountGroupName *string `pulumi:"accountGroupName"`
+	// Non-compliance annotation.
+	Annotations []AggregateConfigRuleConfigRuleAnnotation `pulumi:"annotations"`
+	// Compliance pack ID.
+	CompliancePackId *string `pulumi:"compliancePackId"`
+	// Compliance pack name.
+	CompliancePackName *string `pulumi:"compliancePackName"`
+	// Compliance result.
+	ComplianceResult *string `pulumi:"complianceResult"`
+	// Rule ID.
+	ConfigRuleId *string `pulumi:"configRuleId"`
+	// Last rule evaluation time.
+	ConfigRuleInvokedTime *string `pulumi:"configRuleInvokedTime"`
+	// Creation time.
+	CreateTime *string `pulumi:"createTime"`
+	// Rule description.
+	Description *string `pulumi:"description"`
+	// Resource ID list excluded from rule evaluation.
+	ExcludeResourceIdsScopes []string `pulumi:"excludeResourceIdsScopes"`
+	// Rule template identifier. For system preset rules use the identifier name; for custom rules use the cloud function ARN (region:functionName).
+	Identifier *string `pulumi:"identifier"`
+	// Rule template type. Valid values: `SYSTEM` (system preset), `CUSTOMIZE` (custom).
+	IdentifierType *string `pulumi:"identifierType"`
+	// Rule input parameter list.
+	InputParameters []AggregateConfigRuleConfigRuleInputParameter `pulumi:"inputParameters"`
+	// Rule labels.
+	Labels []string `pulumi:"labels"`
+	// Managed parameter detail.
+	ManageInputParameters []AggregateConfigRuleConfigRuleManageInputParameter `pulumi:"manageInputParameters"`
+	// Trigger types supported by preset rules.
+	ManageTriggerTypes []string `pulumi:"manageTriggerTypes"`
+	// Region scope.
+	RegionsScopes []string `pulumi:"regionsScopes"`
+	// List of supported resource types (e.g. QCS::CAM::User). The rule only applies to resources of the specified types.
+	ResourceTypes []string `pulumi:"resourceTypes"`
+	// Risk level. Valid values: `1` (high risk), `2` (medium risk), `3` (low risk).
+	RiskLevel *int `pulumi:"riskLevel"`
+	// Rule name.
+	RuleName *string `pulumi:"ruleName"`
+	// Rule owner user ID.
+	RuleOwnerId *int `pulumi:"ruleOwnerId"`
+	// Corresponding cloud function.
+	ServiceFunction *string `pulumi:"serviceFunction"`
+	// Rule trigger conditions.
+	SourceConditions []AggregateConfigRuleConfigRuleSourceCondition `pulumi:"sourceConditions"`
+	// Rule status. ACTIVE: enabled, NO_ACTIVE: stopped.
+	Status *string `pulumi:"status"`
+	// Tag scope list; the rule only applies to resources with the specified tags.
+	TagsScopes []AggregateConfigRuleConfigRuleTagsScope `pulumi:"tagsScopes"`
+	// Trigger type list, up to 2 entries.
+	TriggerTypes []AggregateConfigRuleConfigRuleTriggerType `pulumi:"triggerTypes"`
+}
+
+// AggregateConfigRuleConfigRuleInput is an input type that accepts AggregateConfigRuleConfigRuleArgs and AggregateConfigRuleConfigRuleOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleInput` via:
+//
+//	AggregateConfigRuleConfigRuleArgs{...}
+type AggregateConfigRuleConfigRuleInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleOutput() AggregateConfigRuleConfigRuleOutput
+	ToAggregateConfigRuleConfigRuleOutputWithContext(context.Context) AggregateConfigRuleConfigRuleOutput
+}
+
+type AggregateConfigRuleConfigRuleArgs struct {
+	// Account group ID. The aggregate rule is created under this account group.
+	AccountGroupId pulumi.StringPtrInput `pulumi:"accountGroupId"`
+	// Account group name.
+	AccountGroupName pulumi.StringPtrInput `pulumi:"accountGroupName"`
+	// Non-compliance annotation.
+	Annotations AggregateConfigRuleConfigRuleAnnotationArrayInput `pulumi:"annotations"`
+	// Compliance pack ID.
+	CompliancePackId pulumi.StringPtrInput `pulumi:"compliancePackId"`
+	// Compliance pack name.
+	CompliancePackName pulumi.StringPtrInput `pulumi:"compliancePackName"`
+	// Compliance result.
+	ComplianceResult pulumi.StringPtrInput `pulumi:"complianceResult"`
+	// Rule ID.
+	ConfigRuleId pulumi.StringPtrInput `pulumi:"configRuleId"`
+	// Last rule evaluation time.
+	ConfigRuleInvokedTime pulumi.StringPtrInput `pulumi:"configRuleInvokedTime"`
+	// Creation time.
+	CreateTime pulumi.StringPtrInput `pulumi:"createTime"`
+	// Rule description.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Resource ID list excluded from rule evaluation.
+	ExcludeResourceIdsScopes pulumi.StringArrayInput `pulumi:"excludeResourceIdsScopes"`
+	// Rule template identifier. For system preset rules use the identifier name; for custom rules use the cloud function ARN (region:functionName).
+	Identifier pulumi.StringPtrInput `pulumi:"identifier"`
+	// Rule template type. Valid values: `SYSTEM` (system preset), `CUSTOMIZE` (custom).
+	IdentifierType pulumi.StringPtrInput `pulumi:"identifierType"`
+	// Rule input parameter list.
+	InputParameters AggregateConfigRuleConfigRuleInputParameterArrayInput `pulumi:"inputParameters"`
+	// Rule labels.
+	Labels pulumi.StringArrayInput `pulumi:"labels"`
+	// Managed parameter detail.
+	ManageInputParameters AggregateConfigRuleConfigRuleManageInputParameterArrayInput `pulumi:"manageInputParameters"`
+	// Trigger types supported by preset rules.
+	ManageTriggerTypes pulumi.StringArrayInput `pulumi:"manageTriggerTypes"`
+	// Region scope.
+	RegionsScopes pulumi.StringArrayInput `pulumi:"regionsScopes"`
+	// List of supported resource types (e.g. QCS::CAM::User). The rule only applies to resources of the specified types.
+	ResourceTypes pulumi.StringArrayInput `pulumi:"resourceTypes"`
+	// Risk level. Valid values: `1` (high risk), `2` (medium risk), `3` (low risk).
+	RiskLevel pulumi.IntPtrInput `pulumi:"riskLevel"`
+	// Rule name.
+	RuleName pulumi.StringPtrInput `pulumi:"ruleName"`
+	// Rule owner user ID.
+	RuleOwnerId pulumi.IntPtrInput `pulumi:"ruleOwnerId"`
+	// Corresponding cloud function.
+	ServiceFunction pulumi.StringPtrInput `pulumi:"serviceFunction"`
+	// Rule trigger conditions.
+	SourceConditions AggregateConfigRuleConfigRuleSourceConditionArrayInput `pulumi:"sourceConditions"`
+	// Rule status. ACTIVE: enabled, NO_ACTIVE: stopped.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+	// Tag scope list; the rule only applies to resources with the specified tags.
+	TagsScopes AggregateConfigRuleConfigRuleTagsScopeArrayInput `pulumi:"tagsScopes"`
+	// Trigger type list, up to 2 entries.
+	TriggerTypes AggregateConfigRuleConfigRuleTriggerTypeArrayInput `pulumi:"triggerTypes"`
+}
+
+func (AggregateConfigRuleConfigRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRule)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleArgs) ToAggregateConfigRuleConfigRuleOutput() AggregateConfigRuleConfigRuleOutput {
+	return i.ToAggregateConfigRuleConfigRuleOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleArgs) ToAggregateConfigRuleConfigRuleOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleOutput)
+}
+
+func (i AggregateConfigRuleConfigRuleArgs) ToAggregateConfigRuleConfigRulePtrOutput() AggregateConfigRuleConfigRulePtrOutput {
+	return i.ToAggregateConfigRuleConfigRulePtrOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleArgs) ToAggregateConfigRuleConfigRulePtrOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleOutput).ToAggregateConfigRuleConfigRulePtrOutputWithContext(ctx)
+}
+
+// AggregateConfigRuleConfigRulePtrInput is an input type that accepts AggregateConfigRuleConfigRuleArgs, AggregateConfigRuleConfigRulePtr and AggregateConfigRuleConfigRulePtrOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRulePtrInput` via:
+//
+//	        AggregateConfigRuleConfigRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AggregateConfigRuleConfigRulePtrInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRulePtrOutput() AggregateConfigRuleConfigRulePtrOutput
+	ToAggregateConfigRuleConfigRulePtrOutputWithContext(context.Context) AggregateConfigRuleConfigRulePtrOutput
+}
+
+type aggregateConfigRuleConfigRulePtrType AggregateConfigRuleConfigRuleArgs
+
+func AggregateConfigRuleConfigRulePtr(v *AggregateConfigRuleConfigRuleArgs) AggregateConfigRuleConfigRulePtrInput {
+	return (*aggregateConfigRuleConfigRulePtrType)(v)
+}
+
+func (*aggregateConfigRuleConfigRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AggregateConfigRuleConfigRule)(nil)).Elem()
+}
+
+func (i *aggregateConfigRuleConfigRulePtrType) ToAggregateConfigRuleConfigRulePtrOutput() AggregateConfigRuleConfigRulePtrOutput {
+	return i.ToAggregateConfigRuleConfigRulePtrOutputWithContext(context.Background())
+}
+
+func (i *aggregateConfigRuleConfigRulePtrType) ToAggregateConfigRuleConfigRulePtrOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRulePtrOutput)
+}
+
+type AggregateConfigRuleConfigRuleOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRule)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleOutput) ToAggregateConfigRuleConfigRuleOutput() AggregateConfigRuleConfigRuleOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleOutput) ToAggregateConfigRuleConfigRuleOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleOutput) ToAggregateConfigRuleConfigRulePtrOutput() AggregateConfigRuleConfigRulePtrOutput {
+	return o.ToAggregateConfigRuleConfigRulePtrOutputWithContext(context.Background())
+}
+
+func (o AggregateConfigRuleConfigRuleOutput) ToAggregateConfigRuleConfigRulePtrOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AggregateConfigRuleConfigRule) *AggregateConfigRuleConfigRule {
+		return &v
+	}).(AggregateConfigRuleConfigRulePtrOutput)
+}
+
+// Account group ID. The aggregate rule is created under this account group.
+func (o AggregateConfigRuleConfigRuleOutput) AccountGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.AccountGroupId }).(pulumi.StringPtrOutput)
+}
+
+// Account group name.
+func (o AggregateConfigRuleConfigRuleOutput) AccountGroupName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.AccountGroupName }).(pulumi.StringPtrOutput)
+}
+
+// Non-compliance annotation.
+func (o AggregateConfigRuleConfigRuleOutput) Annotations() AggregateConfigRuleConfigRuleAnnotationArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleAnnotation { return v.Annotations }).(AggregateConfigRuleConfigRuleAnnotationArrayOutput)
+}
+
+// Compliance pack ID.
+func (o AggregateConfigRuleConfigRuleOutput) CompliancePackId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.CompliancePackId }).(pulumi.StringPtrOutput)
+}
+
+// Compliance pack name.
+func (o AggregateConfigRuleConfigRuleOutput) CompliancePackName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.CompliancePackName }).(pulumi.StringPtrOutput)
+}
+
+// Compliance result.
+func (o AggregateConfigRuleConfigRuleOutput) ComplianceResult() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.ComplianceResult }).(pulumi.StringPtrOutput)
+}
+
+// Rule ID.
+func (o AggregateConfigRuleConfigRuleOutput) ConfigRuleId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.ConfigRuleId }).(pulumi.StringPtrOutput)
+}
+
+// Last rule evaluation time.
+func (o AggregateConfigRuleConfigRuleOutput) ConfigRuleInvokedTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.ConfigRuleInvokedTime }).(pulumi.StringPtrOutput)
+}
+
+// Creation time.
+func (o AggregateConfigRuleConfigRuleOutput) CreateTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.CreateTime }).(pulumi.StringPtrOutput)
+}
+
+// Rule description.
+func (o AggregateConfigRuleConfigRuleOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Resource ID list excluded from rule evaluation.
+func (o AggregateConfigRuleConfigRuleOutput) ExcludeResourceIdsScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []string { return v.ExcludeResourceIdsScopes }).(pulumi.StringArrayOutput)
+}
+
+// Rule template identifier. For system preset rules use the identifier name; for custom rules use the cloud function ARN (region:functionName).
+func (o AggregateConfigRuleConfigRuleOutput) Identifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.Identifier }).(pulumi.StringPtrOutput)
+}
+
+// Rule template type. Valid values: `SYSTEM` (system preset), `CUSTOMIZE` (custom).
+func (o AggregateConfigRuleConfigRuleOutput) IdentifierType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.IdentifierType }).(pulumi.StringPtrOutput)
+}
+
+// Rule input parameter list.
+func (o AggregateConfigRuleConfigRuleOutput) InputParameters() AggregateConfigRuleConfigRuleInputParameterArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleInputParameter {
+		return v.InputParameters
+	}).(AggregateConfigRuleConfigRuleInputParameterArrayOutput)
+}
+
+// Rule labels.
+func (o AggregateConfigRuleConfigRuleOutput) Labels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []string { return v.Labels }).(pulumi.StringArrayOutput)
+}
+
+// Managed parameter detail.
+func (o AggregateConfigRuleConfigRuleOutput) ManageInputParameters() AggregateConfigRuleConfigRuleManageInputParameterArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleManageInputParameter {
+		return v.ManageInputParameters
+	}).(AggregateConfigRuleConfigRuleManageInputParameterArrayOutput)
+}
+
+// Trigger types supported by preset rules.
+func (o AggregateConfigRuleConfigRuleOutput) ManageTriggerTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []string { return v.ManageTriggerTypes }).(pulumi.StringArrayOutput)
+}
+
+// Region scope.
+func (o AggregateConfigRuleConfigRuleOutput) RegionsScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []string { return v.RegionsScopes }).(pulumi.StringArrayOutput)
+}
+
+// List of supported resource types (e.g. QCS::CAM::User). The rule only applies to resources of the specified types.
+func (o AggregateConfigRuleConfigRuleOutput) ResourceTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []string { return v.ResourceTypes }).(pulumi.StringArrayOutput)
+}
+
+// Risk level. Valid values: `1` (high risk), `2` (medium risk), `3` (low risk).
+func (o AggregateConfigRuleConfigRuleOutput) RiskLevel() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *int { return v.RiskLevel }).(pulumi.IntPtrOutput)
+}
+
+// Rule name.
+func (o AggregateConfigRuleConfigRuleOutput) RuleName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.RuleName }).(pulumi.StringPtrOutput)
+}
+
+// Rule owner user ID.
+func (o AggregateConfigRuleConfigRuleOutput) RuleOwnerId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *int { return v.RuleOwnerId }).(pulumi.IntPtrOutput)
+}
+
+// Corresponding cloud function.
+func (o AggregateConfigRuleConfigRuleOutput) ServiceFunction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.ServiceFunction }).(pulumi.StringPtrOutput)
+}
+
+// Rule trigger conditions.
+func (o AggregateConfigRuleConfigRuleOutput) SourceConditions() AggregateConfigRuleConfigRuleSourceConditionArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleSourceCondition {
+		return v.SourceConditions
+	}).(AggregateConfigRuleConfigRuleSourceConditionArrayOutput)
+}
+
+// Rule status. ACTIVE: enabled, NO_ACTIVE: stopped.
+func (o AggregateConfigRuleConfigRuleOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// Tag scope list; the rule only applies to resources with the specified tags.
+func (o AggregateConfigRuleConfigRuleOutput) TagsScopes() AggregateConfigRuleConfigRuleTagsScopeArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleTagsScope { return v.TagsScopes }).(AggregateConfigRuleConfigRuleTagsScopeArrayOutput)
+}
+
+// Trigger type list, up to 2 entries.
+func (o AggregateConfigRuleConfigRuleOutput) TriggerTypes() AggregateConfigRuleConfigRuleTriggerTypeArrayOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleTriggerType {
+		return v.TriggerTypes
+	}).(AggregateConfigRuleConfigRuleTriggerTypeArrayOutput)
+}
+
+type AggregateConfigRuleConfigRulePtrOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AggregateConfigRuleConfigRule)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRulePtrOutput) ToAggregateConfigRuleConfigRulePtrOutput() AggregateConfigRuleConfigRulePtrOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRulePtrOutput) ToAggregateConfigRuleConfigRulePtrOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRulePtrOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRulePtrOutput) Elem() AggregateConfigRuleConfigRuleOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) AggregateConfigRuleConfigRule {
+		if v != nil {
+			return *v
+		}
+		var ret AggregateConfigRuleConfigRule
+		return ret
+	}).(AggregateConfigRuleConfigRuleOutput)
+}
+
+// Account group ID. The aggregate rule is created under this account group.
+func (o AggregateConfigRuleConfigRulePtrOutput) AccountGroupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AccountGroupId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Account group name.
+func (o AggregateConfigRuleConfigRulePtrOutput) AccountGroupName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AccountGroupName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Non-compliance annotation.
+func (o AggregateConfigRuleConfigRulePtrOutput) Annotations() AggregateConfigRuleConfigRuleAnnotationArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleAnnotation {
+		if v == nil {
+			return nil
+		}
+		return v.Annotations
+	}).(AggregateConfigRuleConfigRuleAnnotationArrayOutput)
+}
+
+// Compliance pack ID.
+func (o AggregateConfigRuleConfigRulePtrOutput) CompliancePackId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CompliancePackId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Compliance pack name.
+func (o AggregateConfigRuleConfigRulePtrOutput) CompliancePackName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CompliancePackName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Compliance result.
+func (o AggregateConfigRuleConfigRulePtrOutput) ComplianceResult() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ComplianceResult
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule ID.
+func (o AggregateConfigRuleConfigRulePtrOutput) ConfigRuleId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ConfigRuleId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Last rule evaluation time.
+func (o AggregateConfigRuleConfigRulePtrOutput) ConfigRuleInvokedTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ConfigRuleInvokedTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Creation time.
+func (o AggregateConfigRuleConfigRulePtrOutput) CreateTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CreateTime
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule description.
+func (o AggregateConfigRuleConfigRulePtrOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Description
+	}).(pulumi.StringPtrOutput)
+}
+
+// Resource ID list excluded from rule evaluation.
+func (o AggregateConfigRuleConfigRulePtrOutput) ExcludeResourceIdsScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ExcludeResourceIdsScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Rule template identifier. For system preset rules use the identifier name; for custom rules use the cloud function ARN (region:functionName).
+func (o AggregateConfigRuleConfigRulePtrOutput) Identifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Identifier
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule template type. Valid values: `SYSTEM` (system preset), `CUSTOMIZE` (custom).
+func (o AggregateConfigRuleConfigRulePtrOutput) IdentifierType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IdentifierType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule input parameter list.
+func (o AggregateConfigRuleConfigRulePtrOutput) InputParameters() AggregateConfigRuleConfigRuleInputParameterArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleInputParameter {
+		if v == nil {
+			return nil
+		}
+		return v.InputParameters
+	}).(AggregateConfigRuleConfigRuleInputParameterArrayOutput)
+}
+
+// Rule labels.
+func (o AggregateConfigRuleConfigRulePtrOutput) Labels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Labels
+	}).(pulumi.StringArrayOutput)
+}
+
+// Managed parameter detail.
+func (o AggregateConfigRuleConfigRulePtrOutput) ManageInputParameters() AggregateConfigRuleConfigRuleManageInputParameterArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleManageInputParameter {
+		if v == nil {
+			return nil
+		}
+		return v.ManageInputParameters
+	}).(AggregateConfigRuleConfigRuleManageInputParameterArrayOutput)
+}
+
+// Trigger types supported by preset rules.
+func (o AggregateConfigRuleConfigRulePtrOutput) ManageTriggerTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ManageTriggerTypes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Region scope.
+func (o AggregateConfigRuleConfigRulePtrOutput) RegionsScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.RegionsScopes
+	}).(pulumi.StringArrayOutput)
+}
+
+// List of supported resource types (e.g. QCS::CAM::User). The rule only applies to resources of the specified types.
+func (o AggregateConfigRuleConfigRulePtrOutput) ResourceTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceTypes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Risk level. Valid values: `1` (high risk), `2` (medium risk), `3` (low risk).
+func (o AggregateConfigRuleConfigRulePtrOutput) RiskLevel() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RiskLevel
+	}).(pulumi.IntPtrOutput)
+}
+
+// Rule name.
+func (o AggregateConfigRuleConfigRulePtrOutput) RuleName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RuleName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule owner user ID.
+func (o AggregateConfigRuleConfigRulePtrOutput) RuleOwnerId() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RuleOwnerId
+	}).(pulumi.IntPtrOutput)
+}
+
+// Corresponding cloud function.
+func (o AggregateConfigRuleConfigRulePtrOutput) ServiceFunction() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ServiceFunction
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rule trigger conditions.
+func (o AggregateConfigRuleConfigRulePtrOutput) SourceConditions() AggregateConfigRuleConfigRuleSourceConditionArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleSourceCondition {
+		if v == nil {
+			return nil
+		}
+		return v.SourceConditions
+	}).(AggregateConfigRuleConfigRuleSourceConditionArrayOutput)
+}
+
+// Rule status. ACTIVE: enabled, NO_ACTIVE: stopped.
+func (o AggregateConfigRuleConfigRulePtrOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(pulumi.StringPtrOutput)
+}
+
+// Tag scope list; the rule only applies to resources with the specified tags.
+func (o AggregateConfigRuleConfigRulePtrOutput) TagsScopes() AggregateConfigRuleConfigRuleTagsScopeArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleTagsScope {
+		if v == nil {
+			return nil
+		}
+		return v.TagsScopes
+	}).(AggregateConfigRuleConfigRuleTagsScopeArrayOutput)
+}
+
+// Trigger type list, up to 2 entries.
+func (o AggregateConfigRuleConfigRulePtrOutput) TriggerTypes() AggregateConfigRuleConfigRuleTriggerTypeArrayOutput {
+	return o.ApplyT(func(v *AggregateConfigRuleConfigRule) []AggregateConfigRuleConfigRuleTriggerType {
+		if v == nil {
+			return nil
+		}
+		return v.TriggerTypes
+	}).(AggregateConfigRuleConfigRuleTriggerTypeArrayOutput)
+}
+
+type AggregateConfigRuleConfigRuleAnnotation struct {
+	// Current resource configuration.
+	Configuration *string `pulumi:"configuration"`
+	// Expected resource configuration.
+	DesiredValue *string `pulumi:"desiredValue"`
+	// Operator.
+	Operator *string `pulumi:"operator"`
+	// JSON path of the configuration property.
+	Property *string `pulumi:"property"`
+}
+
+// AggregateConfigRuleConfigRuleAnnotationInput is an input type that accepts AggregateConfigRuleConfigRuleAnnotationArgs and AggregateConfigRuleConfigRuleAnnotationOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleAnnotationInput` via:
+//
+//	AggregateConfigRuleConfigRuleAnnotationArgs{...}
+type AggregateConfigRuleConfigRuleAnnotationInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleAnnotationOutput() AggregateConfigRuleConfigRuleAnnotationOutput
+	ToAggregateConfigRuleConfigRuleAnnotationOutputWithContext(context.Context) AggregateConfigRuleConfigRuleAnnotationOutput
+}
+
+type AggregateConfigRuleConfigRuleAnnotationArgs struct {
+	// Current resource configuration.
+	Configuration pulumi.StringPtrInput `pulumi:"configuration"`
+	// Expected resource configuration.
+	DesiredValue pulumi.StringPtrInput `pulumi:"desiredValue"`
+	// Operator.
+	Operator pulumi.StringPtrInput `pulumi:"operator"`
+	// JSON path of the configuration property.
+	Property pulumi.StringPtrInput `pulumi:"property"`
+}
+
+func (AggregateConfigRuleConfigRuleAnnotationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleAnnotation)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleAnnotationArgs) ToAggregateConfigRuleConfigRuleAnnotationOutput() AggregateConfigRuleConfigRuleAnnotationOutput {
+	return i.ToAggregateConfigRuleConfigRuleAnnotationOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleAnnotationArgs) ToAggregateConfigRuleConfigRuleAnnotationOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleAnnotationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleAnnotationOutput)
+}
+
+// AggregateConfigRuleConfigRuleAnnotationArrayInput is an input type that accepts AggregateConfigRuleConfigRuleAnnotationArray and AggregateConfigRuleConfigRuleAnnotationArrayOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleAnnotationArrayInput` via:
+//
+//	AggregateConfigRuleConfigRuleAnnotationArray{ AggregateConfigRuleConfigRuleAnnotationArgs{...} }
+type AggregateConfigRuleConfigRuleAnnotationArrayInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleAnnotationArrayOutput() AggregateConfigRuleConfigRuleAnnotationArrayOutput
+	ToAggregateConfigRuleConfigRuleAnnotationArrayOutputWithContext(context.Context) AggregateConfigRuleConfigRuleAnnotationArrayOutput
+}
+
+type AggregateConfigRuleConfigRuleAnnotationArray []AggregateConfigRuleConfigRuleAnnotationInput
+
+func (AggregateConfigRuleConfigRuleAnnotationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleAnnotation)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleAnnotationArray) ToAggregateConfigRuleConfigRuleAnnotationArrayOutput() AggregateConfigRuleConfigRuleAnnotationArrayOutput {
+	return i.ToAggregateConfigRuleConfigRuleAnnotationArrayOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleAnnotationArray) ToAggregateConfigRuleConfigRuleAnnotationArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleAnnotationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleAnnotationArrayOutput)
+}
+
+type AggregateConfigRuleConfigRuleAnnotationOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleAnnotationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleAnnotation)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleAnnotationOutput) ToAggregateConfigRuleConfigRuleAnnotationOutput() AggregateConfigRuleConfigRuleAnnotationOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleAnnotationOutput) ToAggregateConfigRuleConfigRuleAnnotationOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleAnnotationOutput {
+	return o
+}
+
+// Current resource configuration.
+func (o AggregateConfigRuleConfigRuleAnnotationOutput) Configuration() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleAnnotation) *string { return v.Configuration }).(pulumi.StringPtrOutput)
+}
+
+// Expected resource configuration.
+func (o AggregateConfigRuleConfigRuleAnnotationOutput) DesiredValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleAnnotation) *string { return v.DesiredValue }).(pulumi.StringPtrOutput)
+}
+
+// Operator.
+func (o AggregateConfigRuleConfigRuleAnnotationOutput) Operator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleAnnotation) *string { return v.Operator }).(pulumi.StringPtrOutput)
+}
+
+// JSON path of the configuration property.
+func (o AggregateConfigRuleConfigRuleAnnotationOutput) Property() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleAnnotation) *string { return v.Property }).(pulumi.StringPtrOutput)
+}
+
+type AggregateConfigRuleConfigRuleAnnotationArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleAnnotationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleAnnotation)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleAnnotationArrayOutput) ToAggregateConfigRuleConfigRuleAnnotationArrayOutput() AggregateConfigRuleConfigRuleAnnotationArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleAnnotationArrayOutput) ToAggregateConfigRuleConfigRuleAnnotationArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleAnnotationArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleAnnotationArrayOutput) Index(i pulumi.IntInput) AggregateConfigRuleConfigRuleAnnotationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregateConfigRuleConfigRuleAnnotation {
+		return vs[0].([]AggregateConfigRuleConfigRuleAnnotation)[vs[1].(int)]
+	}).(AggregateConfigRuleConfigRuleAnnotationOutput)
+}
+
+type AggregateConfigRuleConfigRuleInputParameter struct {
+	// Parameter key.
+	ParameterKey *string `pulumi:"parameterKey"`
+	// Parameter type: `Require` or `Optional`.
+	Type *string `pulumi:"type"`
+	// Parameter value.
+	Value *string `pulumi:"value"`
+}
+
+// AggregateConfigRuleConfigRuleInputParameterInput is an input type that accepts AggregateConfigRuleConfigRuleInputParameterArgs and AggregateConfigRuleConfigRuleInputParameterOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleInputParameterInput` via:
+//
+//	AggregateConfigRuleConfigRuleInputParameterArgs{...}
+type AggregateConfigRuleConfigRuleInputParameterInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleInputParameterOutput() AggregateConfigRuleConfigRuleInputParameterOutput
+	ToAggregateConfigRuleConfigRuleInputParameterOutputWithContext(context.Context) AggregateConfigRuleConfigRuleInputParameterOutput
+}
+
+type AggregateConfigRuleConfigRuleInputParameterArgs struct {
+	// Parameter key.
+	ParameterKey pulumi.StringPtrInput `pulumi:"parameterKey"`
+	// Parameter type: `Require` or `Optional`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Parameter value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (AggregateConfigRuleConfigRuleInputParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleInputParameter)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleInputParameterArgs) ToAggregateConfigRuleConfigRuleInputParameterOutput() AggregateConfigRuleConfigRuleInputParameterOutput {
+	return i.ToAggregateConfigRuleConfigRuleInputParameterOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleInputParameterArgs) ToAggregateConfigRuleConfigRuleInputParameterOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleInputParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleInputParameterOutput)
+}
+
+// AggregateConfigRuleConfigRuleInputParameterArrayInput is an input type that accepts AggregateConfigRuleConfigRuleInputParameterArray and AggregateConfigRuleConfigRuleInputParameterArrayOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleInputParameterArrayInput` via:
+//
+//	AggregateConfigRuleConfigRuleInputParameterArray{ AggregateConfigRuleConfigRuleInputParameterArgs{...} }
+type AggregateConfigRuleConfigRuleInputParameterArrayInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleInputParameterArrayOutput() AggregateConfigRuleConfigRuleInputParameterArrayOutput
+	ToAggregateConfigRuleConfigRuleInputParameterArrayOutputWithContext(context.Context) AggregateConfigRuleConfigRuleInputParameterArrayOutput
+}
+
+type AggregateConfigRuleConfigRuleInputParameterArray []AggregateConfigRuleConfigRuleInputParameterInput
+
+func (AggregateConfigRuleConfigRuleInputParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleInputParameter)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleInputParameterArray) ToAggregateConfigRuleConfigRuleInputParameterArrayOutput() AggregateConfigRuleConfigRuleInputParameterArrayOutput {
+	return i.ToAggregateConfigRuleConfigRuleInputParameterArrayOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleInputParameterArray) ToAggregateConfigRuleConfigRuleInputParameterArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleInputParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleInputParameterArrayOutput)
+}
+
+type AggregateConfigRuleConfigRuleInputParameterOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleInputParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleInputParameter)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleInputParameterOutput) ToAggregateConfigRuleConfigRuleInputParameterOutput() AggregateConfigRuleConfigRuleInputParameterOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleInputParameterOutput) ToAggregateConfigRuleConfigRuleInputParameterOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleInputParameterOutput {
+	return o
+}
+
+// Parameter key.
+func (o AggregateConfigRuleConfigRuleInputParameterOutput) ParameterKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleInputParameter) *string { return v.ParameterKey }).(pulumi.StringPtrOutput)
+}
+
+// Parameter type: `Require` or `Optional`.
+func (o AggregateConfigRuleConfigRuleInputParameterOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleInputParameter) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Parameter value.
+func (o AggregateConfigRuleConfigRuleInputParameterOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleInputParameter) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type AggregateConfigRuleConfigRuleInputParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleInputParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleInputParameter)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleInputParameterArrayOutput) ToAggregateConfigRuleConfigRuleInputParameterArrayOutput() AggregateConfigRuleConfigRuleInputParameterArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleInputParameterArrayOutput) ToAggregateConfigRuleConfigRuleInputParameterArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleInputParameterArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleInputParameterArrayOutput) Index(i pulumi.IntInput) AggregateConfigRuleConfigRuleInputParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregateConfigRuleConfigRuleInputParameter {
+		return vs[0].([]AggregateConfigRuleConfigRuleInputParameter)[vs[1].(int)]
+	}).(AggregateConfigRuleConfigRuleInputParameterOutput)
+}
+
+type AggregateConfigRuleConfigRuleManageInputParameter struct {
+	// Default value.
+	DefaultValue *string `pulumi:"defaultValue"`
+	// Rule description.
+	Description *string `pulumi:"description"`
+	// Parameter key.
+	ParameterKey *string `pulumi:"parameterKey"`
+	// Parameter type.
+	Type *string `pulumi:"type"`
+	// Value type.
+	ValueType *string `pulumi:"valueType"`
+}
+
+// AggregateConfigRuleConfigRuleManageInputParameterInput is an input type that accepts AggregateConfigRuleConfigRuleManageInputParameterArgs and AggregateConfigRuleConfigRuleManageInputParameterOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleManageInputParameterInput` via:
+//
+//	AggregateConfigRuleConfigRuleManageInputParameterArgs{...}
+type AggregateConfigRuleConfigRuleManageInputParameterInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleManageInputParameterOutput() AggregateConfigRuleConfigRuleManageInputParameterOutput
+	ToAggregateConfigRuleConfigRuleManageInputParameterOutputWithContext(context.Context) AggregateConfigRuleConfigRuleManageInputParameterOutput
+}
+
+type AggregateConfigRuleConfigRuleManageInputParameterArgs struct {
+	// Default value.
+	DefaultValue pulumi.StringPtrInput `pulumi:"defaultValue"`
+	// Rule description.
+	Description pulumi.StringPtrInput `pulumi:"description"`
+	// Parameter key.
+	ParameterKey pulumi.StringPtrInput `pulumi:"parameterKey"`
+	// Parameter type.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Value type.
+	ValueType pulumi.StringPtrInput `pulumi:"valueType"`
+}
+
+func (AggregateConfigRuleConfigRuleManageInputParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleManageInputParameter)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleManageInputParameterArgs) ToAggregateConfigRuleConfigRuleManageInputParameterOutput() AggregateConfigRuleConfigRuleManageInputParameterOutput {
+	return i.ToAggregateConfigRuleConfigRuleManageInputParameterOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleManageInputParameterArgs) ToAggregateConfigRuleConfigRuleManageInputParameterOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleManageInputParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleManageInputParameterOutput)
+}
+
+// AggregateConfigRuleConfigRuleManageInputParameterArrayInput is an input type that accepts AggregateConfigRuleConfigRuleManageInputParameterArray and AggregateConfigRuleConfigRuleManageInputParameterArrayOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleManageInputParameterArrayInput` via:
+//
+//	AggregateConfigRuleConfigRuleManageInputParameterArray{ AggregateConfigRuleConfigRuleManageInputParameterArgs{...} }
+type AggregateConfigRuleConfigRuleManageInputParameterArrayInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleManageInputParameterArrayOutput() AggregateConfigRuleConfigRuleManageInputParameterArrayOutput
+	ToAggregateConfigRuleConfigRuleManageInputParameterArrayOutputWithContext(context.Context) AggregateConfigRuleConfigRuleManageInputParameterArrayOutput
+}
+
+type AggregateConfigRuleConfigRuleManageInputParameterArray []AggregateConfigRuleConfigRuleManageInputParameterInput
+
+func (AggregateConfigRuleConfigRuleManageInputParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleManageInputParameter)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleManageInputParameterArray) ToAggregateConfigRuleConfigRuleManageInputParameterArrayOutput() AggregateConfigRuleConfigRuleManageInputParameterArrayOutput {
+	return i.ToAggregateConfigRuleConfigRuleManageInputParameterArrayOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleManageInputParameterArray) ToAggregateConfigRuleConfigRuleManageInputParameterArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleManageInputParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleManageInputParameterArrayOutput)
+}
+
+type AggregateConfigRuleConfigRuleManageInputParameterOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleManageInputParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleManageInputParameter)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleManageInputParameterOutput) ToAggregateConfigRuleConfigRuleManageInputParameterOutput() AggregateConfigRuleConfigRuleManageInputParameterOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleManageInputParameterOutput) ToAggregateConfigRuleConfigRuleManageInputParameterOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleManageInputParameterOutput {
+	return o
+}
+
+// Default value.
+func (o AggregateConfigRuleConfigRuleManageInputParameterOutput) DefaultValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleManageInputParameter) *string { return v.DefaultValue }).(pulumi.StringPtrOutput)
+}
+
+// Rule description.
+func (o AggregateConfigRuleConfigRuleManageInputParameterOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleManageInputParameter) *string { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+// Parameter key.
+func (o AggregateConfigRuleConfigRuleManageInputParameterOutput) ParameterKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleManageInputParameter) *string { return v.ParameterKey }).(pulumi.StringPtrOutput)
+}
+
+// Parameter type.
+func (o AggregateConfigRuleConfigRuleManageInputParameterOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleManageInputParameter) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Value type.
+func (o AggregateConfigRuleConfigRuleManageInputParameterOutput) ValueType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleManageInputParameter) *string { return v.ValueType }).(pulumi.StringPtrOutput)
+}
+
+type AggregateConfigRuleConfigRuleManageInputParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleManageInputParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleManageInputParameter)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleManageInputParameterArrayOutput) ToAggregateConfigRuleConfigRuleManageInputParameterArrayOutput() AggregateConfigRuleConfigRuleManageInputParameterArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleManageInputParameterArrayOutput) ToAggregateConfigRuleConfigRuleManageInputParameterArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleManageInputParameterArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleManageInputParameterArrayOutput) Index(i pulumi.IntInput) AggregateConfigRuleConfigRuleManageInputParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregateConfigRuleConfigRuleManageInputParameter {
+		return vs[0].([]AggregateConfigRuleConfigRuleManageInputParameter)[vs[1].(int)]
+	}).(AggregateConfigRuleConfigRuleManageInputParameterOutput)
+}
+
+type AggregateConfigRuleConfigRuleSourceCondition struct {
+	// Expected resource configuration.
+	DesiredValue *string `pulumi:"desiredValue"`
+	// Condition when empty.
+	EmptyAs *string `pulumi:"emptyAs"`
+	// Operator.
+	Operator *string `pulumi:"operator"`
+	// Whether required.
+	Required *bool `pulumi:"required"`
+	// Configuration path.
+	SelectPath *string `pulumi:"selectPath"`
+}
+
+// AggregateConfigRuleConfigRuleSourceConditionInput is an input type that accepts AggregateConfigRuleConfigRuleSourceConditionArgs and AggregateConfigRuleConfigRuleSourceConditionOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleSourceConditionInput` via:
+//
+//	AggregateConfigRuleConfigRuleSourceConditionArgs{...}
+type AggregateConfigRuleConfigRuleSourceConditionInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleSourceConditionOutput() AggregateConfigRuleConfigRuleSourceConditionOutput
+	ToAggregateConfigRuleConfigRuleSourceConditionOutputWithContext(context.Context) AggregateConfigRuleConfigRuleSourceConditionOutput
+}
+
+type AggregateConfigRuleConfigRuleSourceConditionArgs struct {
+	// Expected resource configuration.
+	DesiredValue pulumi.StringPtrInput `pulumi:"desiredValue"`
+	// Condition when empty.
+	EmptyAs pulumi.StringPtrInput `pulumi:"emptyAs"`
+	// Operator.
+	Operator pulumi.StringPtrInput `pulumi:"operator"`
+	// Whether required.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+	// Configuration path.
+	SelectPath pulumi.StringPtrInput `pulumi:"selectPath"`
+}
+
+func (AggregateConfigRuleConfigRuleSourceConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleSourceCondition)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleSourceConditionArgs) ToAggregateConfigRuleConfigRuleSourceConditionOutput() AggregateConfigRuleConfigRuleSourceConditionOutput {
+	return i.ToAggregateConfigRuleConfigRuleSourceConditionOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleSourceConditionArgs) ToAggregateConfigRuleConfigRuleSourceConditionOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleSourceConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleSourceConditionOutput)
+}
+
+// AggregateConfigRuleConfigRuleSourceConditionArrayInput is an input type that accepts AggregateConfigRuleConfigRuleSourceConditionArray and AggregateConfigRuleConfigRuleSourceConditionArrayOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleSourceConditionArrayInput` via:
+//
+//	AggregateConfigRuleConfigRuleSourceConditionArray{ AggregateConfigRuleConfigRuleSourceConditionArgs{...} }
+type AggregateConfigRuleConfigRuleSourceConditionArrayInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleSourceConditionArrayOutput() AggregateConfigRuleConfigRuleSourceConditionArrayOutput
+	ToAggregateConfigRuleConfigRuleSourceConditionArrayOutputWithContext(context.Context) AggregateConfigRuleConfigRuleSourceConditionArrayOutput
+}
+
+type AggregateConfigRuleConfigRuleSourceConditionArray []AggregateConfigRuleConfigRuleSourceConditionInput
+
+func (AggregateConfigRuleConfigRuleSourceConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleSourceCondition)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleSourceConditionArray) ToAggregateConfigRuleConfigRuleSourceConditionArrayOutput() AggregateConfigRuleConfigRuleSourceConditionArrayOutput {
+	return i.ToAggregateConfigRuleConfigRuleSourceConditionArrayOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleSourceConditionArray) ToAggregateConfigRuleConfigRuleSourceConditionArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleSourceConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleSourceConditionArrayOutput)
+}
+
+type AggregateConfigRuleConfigRuleSourceConditionOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleSourceConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleSourceCondition)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleSourceConditionOutput) ToAggregateConfigRuleConfigRuleSourceConditionOutput() AggregateConfigRuleConfigRuleSourceConditionOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleSourceConditionOutput) ToAggregateConfigRuleConfigRuleSourceConditionOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleSourceConditionOutput {
+	return o
+}
+
+// Expected resource configuration.
+func (o AggregateConfigRuleConfigRuleSourceConditionOutput) DesiredValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleSourceCondition) *string { return v.DesiredValue }).(pulumi.StringPtrOutput)
+}
+
+// Condition when empty.
+func (o AggregateConfigRuleConfigRuleSourceConditionOutput) EmptyAs() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleSourceCondition) *string { return v.EmptyAs }).(pulumi.StringPtrOutput)
+}
+
+// Operator.
+func (o AggregateConfigRuleConfigRuleSourceConditionOutput) Operator() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleSourceCondition) *string { return v.Operator }).(pulumi.StringPtrOutput)
+}
+
+// Whether required.
+func (o AggregateConfigRuleConfigRuleSourceConditionOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleSourceCondition) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+// Configuration path.
+func (o AggregateConfigRuleConfigRuleSourceConditionOutput) SelectPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleSourceCondition) *string { return v.SelectPath }).(pulumi.StringPtrOutput)
+}
+
+type AggregateConfigRuleConfigRuleSourceConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleSourceConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleSourceCondition)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleSourceConditionArrayOutput) ToAggregateConfigRuleConfigRuleSourceConditionArrayOutput() AggregateConfigRuleConfigRuleSourceConditionArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleSourceConditionArrayOutput) ToAggregateConfigRuleConfigRuleSourceConditionArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleSourceConditionArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleSourceConditionArrayOutput) Index(i pulumi.IntInput) AggregateConfigRuleConfigRuleSourceConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregateConfigRuleConfigRuleSourceCondition {
+		return vs[0].([]AggregateConfigRuleConfigRuleSourceCondition)[vs[1].(int)]
+	}).(AggregateConfigRuleConfigRuleSourceConditionOutput)
+}
+
+type AggregateConfigRuleConfigRuleTagsScope struct {
+	// Tag key.
+	TagKey *string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue *string `pulumi:"tagValue"`
+}
+
+// AggregateConfigRuleConfigRuleTagsScopeInput is an input type that accepts AggregateConfigRuleConfigRuleTagsScopeArgs and AggregateConfigRuleConfigRuleTagsScopeOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleTagsScopeInput` via:
+//
+//	AggregateConfigRuleConfigRuleTagsScopeArgs{...}
+type AggregateConfigRuleConfigRuleTagsScopeInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleTagsScopeOutput() AggregateConfigRuleConfigRuleTagsScopeOutput
+	ToAggregateConfigRuleConfigRuleTagsScopeOutputWithContext(context.Context) AggregateConfigRuleConfigRuleTagsScopeOutput
+}
+
+type AggregateConfigRuleConfigRuleTagsScopeArgs struct {
+	// Tag key.
+	TagKey pulumi.StringPtrInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringPtrInput `pulumi:"tagValue"`
+}
+
+func (AggregateConfigRuleConfigRuleTagsScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleTagsScope)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleTagsScopeArgs) ToAggregateConfigRuleConfigRuleTagsScopeOutput() AggregateConfigRuleConfigRuleTagsScopeOutput {
+	return i.ToAggregateConfigRuleConfigRuleTagsScopeOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleTagsScopeArgs) ToAggregateConfigRuleConfigRuleTagsScopeOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleTagsScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleTagsScopeOutput)
+}
+
+// AggregateConfigRuleConfigRuleTagsScopeArrayInput is an input type that accepts AggregateConfigRuleConfigRuleTagsScopeArray and AggregateConfigRuleConfigRuleTagsScopeArrayOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleTagsScopeArrayInput` via:
+//
+//	AggregateConfigRuleConfigRuleTagsScopeArray{ AggregateConfigRuleConfigRuleTagsScopeArgs{...} }
+type AggregateConfigRuleConfigRuleTagsScopeArrayInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleTagsScopeArrayOutput() AggregateConfigRuleConfigRuleTagsScopeArrayOutput
+	ToAggregateConfigRuleConfigRuleTagsScopeArrayOutputWithContext(context.Context) AggregateConfigRuleConfigRuleTagsScopeArrayOutput
+}
+
+type AggregateConfigRuleConfigRuleTagsScopeArray []AggregateConfigRuleConfigRuleTagsScopeInput
+
+func (AggregateConfigRuleConfigRuleTagsScopeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleTagsScope)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleTagsScopeArray) ToAggregateConfigRuleConfigRuleTagsScopeArrayOutput() AggregateConfigRuleConfigRuleTagsScopeArrayOutput {
+	return i.ToAggregateConfigRuleConfigRuleTagsScopeArrayOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleTagsScopeArray) ToAggregateConfigRuleConfigRuleTagsScopeArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleTagsScopeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleTagsScopeArrayOutput)
+}
+
+type AggregateConfigRuleConfigRuleTagsScopeOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleTagsScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleTagsScope)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleTagsScopeOutput) ToAggregateConfigRuleConfigRuleTagsScopeOutput() AggregateConfigRuleConfigRuleTagsScopeOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleTagsScopeOutput) ToAggregateConfigRuleConfigRuleTagsScopeOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleTagsScopeOutput {
+	return o
+}
+
+// Tag key.
+func (o AggregateConfigRuleConfigRuleTagsScopeOutput) TagKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleTagsScope) *string { return v.TagKey }).(pulumi.StringPtrOutput)
+}
+
+// Tag value.
+func (o AggregateConfigRuleConfigRuleTagsScopeOutput) TagValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleTagsScope) *string { return v.TagValue }).(pulumi.StringPtrOutput)
+}
+
+type AggregateConfigRuleConfigRuleTagsScopeArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleTagsScopeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleTagsScope)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleTagsScopeArrayOutput) ToAggregateConfigRuleConfigRuleTagsScopeArrayOutput() AggregateConfigRuleConfigRuleTagsScopeArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleTagsScopeArrayOutput) ToAggregateConfigRuleConfigRuleTagsScopeArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleTagsScopeArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleTagsScopeArrayOutput) Index(i pulumi.IntInput) AggregateConfigRuleConfigRuleTagsScopeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregateConfigRuleConfigRuleTagsScope {
+		return vs[0].([]AggregateConfigRuleConfigRuleTagsScope)[vs[1].(int)]
+	}).(AggregateConfigRuleConfigRuleTagsScopeOutput)
+}
+
+type AggregateConfigRuleConfigRuleTriggerType struct {
+	// Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+	MaximumExecutionFrequency *string `pulumi:"maximumExecutionFrequency"`
+	// Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+	MessageType *string `pulumi:"messageType"`
+}
+
+// AggregateConfigRuleConfigRuleTriggerTypeInput is an input type that accepts AggregateConfigRuleConfigRuleTriggerTypeArgs and AggregateConfigRuleConfigRuleTriggerTypeOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleTriggerTypeInput` via:
+//
+//	AggregateConfigRuleConfigRuleTriggerTypeArgs{...}
+type AggregateConfigRuleConfigRuleTriggerTypeInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleTriggerTypeOutput() AggregateConfigRuleConfigRuleTriggerTypeOutput
+	ToAggregateConfigRuleConfigRuleTriggerTypeOutputWithContext(context.Context) AggregateConfigRuleConfigRuleTriggerTypeOutput
+}
+
+type AggregateConfigRuleConfigRuleTriggerTypeArgs struct {
+	// Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+	MaximumExecutionFrequency pulumi.StringPtrInput `pulumi:"maximumExecutionFrequency"`
+	// Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+	MessageType pulumi.StringPtrInput `pulumi:"messageType"`
+}
+
+func (AggregateConfigRuleConfigRuleTriggerTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleTriggerType)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleTriggerTypeArgs) ToAggregateConfigRuleConfigRuleTriggerTypeOutput() AggregateConfigRuleConfigRuleTriggerTypeOutput {
+	return i.ToAggregateConfigRuleConfigRuleTriggerTypeOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleTriggerTypeArgs) ToAggregateConfigRuleConfigRuleTriggerTypeOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleTriggerTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleTriggerTypeOutput)
+}
+
+// AggregateConfigRuleConfigRuleTriggerTypeArrayInput is an input type that accepts AggregateConfigRuleConfigRuleTriggerTypeArray and AggregateConfigRuleConfigRuleTriggerTypeArrayOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleConfigRuleTriggerTypeArrayInput` via:
+//
+//	AggregateConfigRuleConfigRuleTriggerTypeArray{ AggregateConfigRuleConfigRuleTriggerTypeArgs{...} }
+type AggregateConfigRuleConfigRuleTriggerTypeArrayInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleConfigRuleTriggerTypeArrayOutput() AggregateConfigRuleConfigRuleTriggerTypeArrayOutput
+	ToAggregateConfigRuleConfigRuleTriggerTypeArrayOutputWithContext(context.Context) AggregateConfigRuleConfigRuleTriggerTypeArrayOutput
+}
+
+type AggregateConfigRuleConfigRuleTriggerTypeArray []AggregateConfigRuleConfigRuleTriggerTypeInput
+
+func (AggregateConfigRuleConfigRuleTriggerTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleTriggerType)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleConfigRuleTriggerTypeArray) ToAggregateConfigRuleConfigRuleTriggerTypeArrayOutput() AggregateConfigRuleConfigRuleTriggerTypeArrayOutput {
+	return i.ToAggregateConfigRuleConfigRuleTriggerTypeArrayOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleConfigRuleTriggerTypeArray) ToAggregateConfigRuleConfigRuleTriggerTypeArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleTriggerTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleConfigRuleTriggerTypeArrayOutput)
+}
+
+type AggregateConfigRuleConfigRuleTriggerTypeOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleTriggerTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleConfigRuleTriggerType)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleTriggerTypeOutput) ToAggregateConfigRuleConfigRuleTriggerTypeOutput() AggregateConfigRuleConfigRuleTriggerTypeOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleTriggerTypeOutput) ToAggregateConfigRuleConfigRuleTriggerTypeOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleTriggerTypeOutput {
+	return o
+}
+
+// Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+func (o AggregateConfigRuleConfigRuleTriggerTypeOutput) MaximumExecutionFrequency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleTriggerType) *string { return v.MaximumExecutionFrequency }).(pulumi.StringPtrOutput)
+}
+
+// Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+func (o AggregateConfigRuleConfigRuleTriggerTypeOutput) MessageType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleConfigRuleTriggerType) *string { return v.MessageType }).(pulumi.StringPtrOutput)
+}
+
+type AggregateConfigRuleConfigRuleTriggerTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleConfigRuleTriggerTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleConfigRuleTriggerType)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleConfigRuleTriggerTypeArrayOutput) ToAggregateConfigRuleConfigRuleTriggerTypeArrayOutput() AggregateConfigRuleConfigRuleTriggerTypeArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleTriggerTypeArrayOutput) ToAggregateConfigRuleConfigRuleTriggerTypeArrayOutputWithContext(ctx context.Context) AggregateConfigRuleConfigRuleTriggerTypeArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleConfigRuleTriggerTypeArrayOutput) Index(i pulumi.IntInput) AggregateConfigRuleConfigRuleTriggerTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregateConfigRuleConfigRuleTriggerType {
+		return vs[0].([]AggregateConfigRuleConfigRuleTriggerType)[vs[1].(int)]
+	}).(AggregateConfigRuleConfigRuleTriggerTypeOutput)
+}
+
+type AggregateConfigRuleInputParameter struct {
+	// Parameter key.
+	ParameterKey string `pulumi:"parameterKey"`
+	// Parameter type: `Require` or `Optional`.
+	Type *string `pulumi:"type"`
+	// Parameter value.
+	Value *string `pulumi:"value"`
+}
+
+// AggregateConfigRuleInputParameterInput is an input type that accepts AggregateConfigRuleInputParameterArgs and AggregateConfigRuleInputParameterOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleInputParameterInput` via:
+//
+//	AggregateConfigRuleInputParameterArgs{...}
+type AggregateConfigRuleInputParameterInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleInputParameterOutput() AggregateConfigRuleInputParameterOutput
+	ToAggregateConfigRuleInputParameterOutputWithContext(context.Context) AggregateConfigRuleInputParameterOutput
+}
+
+type AggregateConfigRuleInputParameterArgs struct {
+	// Parameter key.
+	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
+	// Parameter type: `Require` or `Optional`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Parameter value.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (AggregateConfigRuleInputParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleInputParameter)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleInputParameterArgs) ToAggregateConfigRuleInputParameterOutput() AggregateConfigRuleInputParameterOutput {
+	return i.ToAggregateConfigRuleInputParameterOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleInputParameterArgs) ToAggregateConfigRuleInputParameterOutputWithContext(ctx context.Context) AggregateConfigRuleInputParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleInputParameterOutput)
+}
+
+// AggregateConfigRuleInputParameterArrayInput is an input type that accepts AggregateConfigRuleInputParameterArray and AggregateConfigRuleInputParameterArrayOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleInputParameterArrayInput` via:
+//
+//	AggregateConfigRuleInputParameterArray{ AggregateConfigRuleInputParameterArgs{...} }
+type AggregateConfigRuleInputParameterArrayInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleInputParameterArrayOutput() AggregateConfigRuleInputParameterArrayOutput
+	ToAggregateConfigRuleInputParameterArrayOutputWithContext(context.Context) AggregateConfigRuleInputParameterArrayOutput
+}
+
+type AggregateConfigRuleInputParameterArray []AggregateConfigRuleInputParameterInput
+
+func (AggregateConfigRuleInputParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleInputParameter)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleInputParameterArray) ToAggregateConfigRuleInputParameterArrayOutput() AggregateConfigRuleInputParameterArrayOutput {
+	return i.ToAggregateConfigRuleInputParameterArrayOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleInputParameterArray) ToAggregateConfigRuleInputParameterArrayOutputWithContext(ctx context.Context) AggregateConfigRuleInputParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleInputParameterArrayOutput)
+}
+
+type AggregateConfigRuleInputParameterOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleInputParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleInputParameter)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleInputParameterOutput) ToAggregateConfigRuleInputParameterOutput() AggregateConfigRuleInputParameterOutput {
+	return o
+}
+
+func (o AggregateConfigRuleInputParameterOutput) ToAggregateConfigRuleInputParameterOutputWithContext(ctx context.Context) AggregateConfigRuleInputParameterOutput {
+	return o
+}
+
+// Parameter key.
+func (o AggregateConfigRuleInputParameterOutput) ParameterKey() pulumi.StringOutput {
+	return o.ApplyT(func(v AggregateConfigRuleInputParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
+}
+
+// Parameter type: `Require` or `Optional`.
+func (o AggregateConfigRuleInputParameterOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleInputParameter) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Parameter value.
+func (o AggregateConfigRuleInputParameterOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleInputParameter) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type AggregateConfigRuleInputParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleInputParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleInputParameter)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleInputParameterArrayOutput) ToAggregateConfigRuleInputParameterArrayOutput() AggregateConfigRuleInputParameterArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleInputParameterArrayOutput) ToAggregateConfigRuleInputParameterArrayOutputWithContext(ctx context.Context) AggregateConfigRuleInputParameterArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleInputParameterArrayOutput) Index(i pulumi.IntInput) AggregateConfigRuleInputParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregateConfigRuleInputParameter {
+		return vs[0].([]AggregateConfigRuleInputParameter)[vs[1].(int)]
+	}).(AggregateConfigRuleInputParameterOutput)
+}
+
+type AggregateConfigRuleTagsScope struct {
+	// Tag key.
+	TagKey *string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue *string `pulumi:"tagValue"`
+}
+
+// AggregateConfigRuleTagsScopeInput is an input type that accepts AggregateConfigRuleTagsScopeArgs and AggregateConfigRuleTagsScopeOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleTagsScopeInput` via:
+//
+//	AggregateConfigRuleTagsScopeArgs{...}
+type AggregateConfigRuleTagsScopeInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleTagsScopeOutput() AggregateConfigRuleTagsScopeOutput
+	ToAggregateConfigRuleTagsScopeOutputWithContext(context.Context) AggregateConfigRuleTagsScopeOutput
+}
+
+type AggregateConfigRuleTagsScopeArgs struct {
+	// Tag key.
+	TagKey pulumi.StringPtrInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringPtrInput `pulumi:"tagValue"`
+}
+
+func (AggregateConfigRuleTagsScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleTagsScope)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleTagsScopeArgs) ToAggregateConfigRuleTagsScopeOutput() AggregateConfigRuleTagsScopeOutput {
+	return i.ToAggregateConfigRuleTagsScopeOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleTagsScopeArgs) ToAggregateConfigRuleTagsScopeOutputWithContext(ctx context.Context) AggregateConfigRuleTagsScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleTagsScopeOutput)
+}
+
+// AggregateConfigRuleTagsScopeArrayInput is an input type that accepts AggregateConfigRuleTagsScopeArray and AggregateConfigRuleTagsScopeArrayOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleTagsScopeArrayInput` via:
+//
+//	AggregateConfigRuleTagsScopeArray{ AggregateConfigRuleTagsScopeArgs{...} }
+type AggregateConfigRuleTagsScopeArrayInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleTagsScopeArrayOutput() AggregateConfigRuleTagsScopeArrayOutput
+	ToAggregateConfigRuleTagsScopeArrayOutputWithContext(context.Context) AggregateConfigRuleTagsScopeArrayOutput
+}
+
+type AggregateConfigRuleTagsScopeArray []AggregateConfigRuleTagsScopeInput
+
+func (AggregateConfigRuleTagsScopeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleTagsScope)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleTagsScopeArray) ToAggregateConfigRuleTagsScopeArrayOutput() AggregateConfigRuleTagsScopeArrayOutput {
+	return i.ToAggregateConfigRuleTagsScopeArrayOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleTagsScopeArray) ToAggregateConfigRuleTagsScopeArrayOutputWithContext(ctx context.Context) AggregateConfigRuleTagsScopeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleTagsScopeArrayOutput)
+}
+
+type AggregateConfigRuleTagsScopeOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleTagsScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleTagsScope)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleTagsScopeOutput) ToAggregateConfigRuleTagsScopeOutput() AggregateConfigRuleTagsScopeOutput {
+	return o
+}
+
+func (o AggregateConfigRuleTagsScopeOutput) ToAggregateConfigRuleTagsScopeOutputWithContext(ctx context.Context) AggregateConfigRuleTagsScopeOutput {
+	return o
+}
+
+// Tag key.
+func (o AggregateConfigRuleTagsScopeOutput) TagKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleTagsScope) *string { return v.TagKey }).(pulumi.StringPtrOutput)
+}
+
+// Tag value.
+func (o AggregateConfigRuleTagsScopeOutput) TagValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleTagsScope) *string { return v.TagValue }).(pulumi.StringPtrOutput)
+}
+
+type AggregateConfigRuleTagsScopeArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleTagsScopeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleTagsScope)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleTagsScopeArrayOutput) ToAggregateConfigRuleTagsScopeArrayOutput() AggregateConfigRuleTagsScopeArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleTagsScopeArrayOutput) ToAggregateConfigRuleTagsScopeArrayOutputWithContext(ctx context.Context) AggregateConfigRuleTagsScopeArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleTagsScopeArrayOutput) Index(i pulumi.IntInput) AggregateConfigRuleTagsScopeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregateConfigRuleTagsScope {
+		return vs[0].([]AggregateConfigRuleTagsScope)[vs[1].(int)]
+	}).(AggregateConfigRuleTagsScopeOutput)
+}
+
+type AggregateConfigRuleTriggerType struct {
+	// Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+	MaximumExecutionFrequency *string `pulumi:"maximumExecutionFrequency"`
+	// Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+	MessageType string `pulumi:"messageType"`
+}
+
+// AggregateConfigRuleTriggerTypeInput is an input type that accepts AggregateConfigRuleTriggerTypeArgs and AggregateConfigRuleTriggerTypeOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleTriggerTypeInput` via:
+//
+//	AggregateConfigRuleTriggerTypeArgs{...}
+type AggregateConfigRuleTriggerTypeInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleTriggerTypeOutput() AggregateConfigRuleTriggerTypeOutput
+	ToAggregateConfigRuleTriggerTypeOutputWithContext(context.Context) AggregateConfigRuleTriggerTypeOutput
+}
+
+type AggregateConfigRuleTriggerTypeArgs struct {
+	// Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+	MaximumExecutionFrequency pulumi.StringPtrInput `pulumi:"maximumExecutionFrequency"`
+	// Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+	MessageType pulumi.StringInput `pulumi:"messageType"`
+}
+
+func (AggregateConfigRuleTriggerTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleTriggerType)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleTriggerTypeArgs) ToAggregateConfigRuleTriggerTypeOutput() AggregateConfigRuleTriggerTypeOutput {
+	return i.ToAggregateConfigRuleTriggerTypeOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleTriggerTypeArgs) ToAggregateConfigRuleTriggerTypeOutputWithContext(ctx context.Context) AggregateConfigRuleTriggerTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleTriggerTypeOutput)
+}
+
+// AggregateConfigRuleTriggerTypeArrayInput is an input type that accepts AggregateConfigRuleTriggerTypeArray and AggregateConfigRuleTriggerTypeArrayOutput values.
+// You can construct a concrete instance of `AggregateConfigRuleTriggerTypeArrayInput` via:
+//
+//	AggregateConfigRuleTriggerTypeArray{ AggregateConfigRuleTriggerTypeArgs{...} }
+type AggregateConfigRuleTriggerTypeArrayInput interface {
+	pulumi.Input
+
+	ToAggregateConfigRuleTriggerTypeArrayOutput() AggregateConfigRuleTriggerTypeArrayOutput
+	ToAggregateConfigRuleTriggerTypeArrayOutputWithContext(context.Context) AggregateConfigRuleTriggerTypeArrayOutput
+}
+
+type AggregateConfigRuleTriggerTypeArray []AggregateConfigRuleTriggerTypeInput
+
+func (AggregateConfigRuleTriggerTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleTriggerType)(nil)).Elem()
+}
+
+func (i AggregateConfigRuleTriggerTypeArray) ToAggregateConfigRuleTriggerTypeArrayOutput() AggregateConfigRuleTriggerTypeArrayOutput {
+	return i.ToAggregateConfigRuleTriggerTypeArrayOutputWithContext(context.Background())
+}
+
+func (i AggregateConfigRuleTriggerTypeArray) ToAggregateConfigRuleTriggerTypeArrayOutputWithContext(ctx context.Context) AggregateConfigRuleTriggerTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AggregateConfigRuleTriggerTypeArrayOutput)
+}
+
+type AggregateConfigRuleTriggerTypeOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleTriggerTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AggregateConfigRuleTriggerType)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleTriggerTypeOutput) ToAggregateConfigRuleTriggerTypeOutput() AggregateConfigRuleTriggerTypeOutput {
+	return o
+}
+
+func (o AggregateConfigRuleTriggerTypeOutput) ToAggregateConfigRuleTriggerTypeOutputWithContext(ctx context.Context) AggregateConfigRuleTriggerTypeOutput {
+	return o
+}
+
+// Maximum execution frequency, only for `ScheduledNotification`. e.g. `TwentyFour_Hours`.
+func (o AggregateConfigRuleTriggerTypeOutput) MaximumExecutionFrequency() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AggregateConfigRuleTriggerType) *string { return v.MaximumExecutionFrequency }).(pulumi.StringPtrOutput)
+}
+
+// Trigger message type. Valid values: `ScheduledNotification` (periodic), `ConfigurationItemChangeNotification` (change).
+func (o AggregateConfigRuleTriggerTypeOutput) MessageType() pulumi.StringOutput {
+	return o.ApplyT(func(v AggregateConfigRuleTriggerType) string { return v.MessageType }).(pulumi.StringOutput)
+}
+
+type AggregateConfigRuleTriggerTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (AggregateConfigRuleTriggerTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AggregateConfigRuleTriggerType)(nil)).Elem()
+}
+
+func (o AggregateConfigRuleTriggerTypeArrayOutput) ToAggregateConfigRuleTriggerTypeArrayOutput() AggregateConfigRuleTriggerTypeArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleTriggerTypeArrayOutput) ToAggregateConfigRuleTriggerTypeArrayOutputWithContext(ctx context.Context) AggregateConfigRuleTriggerTypeArrayOutput {
+	return o
+}
+
+func (o AggregateConfigRuleTriggerTypeArrayOutput) Index(i pulumi.IntInput) AggregateConfigRuleTriggerTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AggregateConfigRuleTriggerType {
+		return vs[0].([]AggregateConfigRuleTriggerType)[vs[1].(int)]
+	}).(AggregateConfigRuleTriggerTypeOutput)
+}
+
 type AggregatorAggregatorAccount struct {
 	// Member account name.
 	MemberName string `pulumi:"memberName"`
@@ -1014,6 +2697,1704 @@ func (o RuleTriggerTypeArrayOutput) Index(i pulumi.IntInput) RuleTriggerTypeOutp
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleTriggerType {
 		return vs[0].([]RuleTriggerType)[vs[1].(int)]
 	}).(RuleTriggerTypeOutput)
+}
+
+type GetAggregateConfigRuleEvaluationResultsItem struct {
+	// Assessment result.
+	Annotation GetAggregateConfigRuleEvaluationResultsItemAnnotation `pulumi:"annotation"`
+	// Compliance package ID.
+	CompliancePackId string `pulumi:"compliancePackId"`
+	// Evaluation result. Valid values: COMPLIANT and NON_COMPLIANT.
+	ComplianceType string `pulumi:"complianceType"`
+	// Rule ID.
+	ConfigRuleId string `pulumi:"configRuleId"`
+	// Evaluation initiation time.
+	ConfigRuleInvokedTime string `pulumi:"configRuleInvokedTime"`
+	// Rule name.
+	ConfigRuleName string `pulumi:"configRuleName"`
+	// Rule initiation type.
+	InvokingEventMessageType string `pulumi:"invokingEventMessageType"`
+	// Resource ID.
+	ResourceId string `pulumi:"resourceId"`
+	// Resource name.
+	ResourceName string `pulumi:"resourceName"`
+	// Resource owner ID.
+	ResourceOwnerId int `pulumi:"resourceOwnerId"`
+	// Resource owner user name.
+	ResourceOwnerName string `pulumi:"resourceOwnerName"`
+	// Resource region.
+	ResourceRegion string `pulumi:"resourceRegion"`
+	// Type.
+	ResourceType string `pulumi:"resourceType"`
+	// Actual evaluation time.
+	ResultRecordedTime string `pulumi:"resultRecordedTime"`
+	// Risk level.
+	RiskLevel int `pulumi:"riskLevel"`
+}
+
+// GetAggregateConfigRuleEvaluationResultsItemInput is an input type that accepts GetAggregateConfigRuleEvaluationResultsItemArgs and GetAggregateConfigRuleEvaluationResultsItemOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRuleEvaluationResultsItemInput` via:
+//
+//	GetAggregateConfigRuleEvaluationResultsItemArgs{...}
+type GetAggregateConfigRuleEvaluationResultsItemInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRuleEvaluationResultsItemOutput() GetAggregateConfigRuleEvaluationResultsItemOutput
+	ToGetAggregateConfigRuleEvaluationResultsItemOutputWithContext(context.Context) GetAggregateConfigRuleEvaluationResultsItemOutput
+}
+
+type GetAggregateConfigRuleEvaluationResultsItemArgs struct {
+	// Assessment result.
+	Annotation GetAggregateConfigRuleEvaluationResultsItemAnnotationInput `pulumi:"annotation"`
+	// Compliance package ID.
+	CompliancePackId pulumi.StringInput `pulumi:"compliancePackId"`
+	// Evaluation result. Valid values: COMPLIANT and NON_COMPLIANT.
+	ComplianceType pulumi.StringInput `pulumi:"complianceType"`
+	// Rule ID.
+	ConfigRuleId pulumi.StringInput `pulumi:"configRuleId"`
+	// Evaluation initiation time.
+	ConfigRuleInvokedTime pulumi.StringInput `pulumi:"configRuleInvokedTime"`
+	// Rule name.
+	ConfigRuleName pulumi.StringInput `pulumi:"configRuleName"`
+	// Rule initiation type.
+	InvokingEventMessageType pulumi.StringInput `pulumi:"invokingEventMessageType"`
+	// Resource ID.
+	ResourceId pulumi.StringInput `pulumi:"resourceId"`
+	// Resource name.
+	ResourceName pulumi.StringInput `pulumi:"resourceName"`
+	// Resource owner ID.
+	ResourceOwnerId pulumi.IntInput `pulumi:"resourceOwnerId"`
+	// Resource owner user name.
+	ResourceOwnerName pulumi.StringInput `pulumi:"resourceOwnerName"`
+	// Resource region.
+	ResourceRegion pulumi.StringInput `pulumi:"resourceRegion"`
+	// Type.
+	ResourceType pulumi.StringInput `pulumi:"resourceType"`
+	// Actual evaluation time.
+	ResultRecordedTime pulumi.StringInput `pulumi:"resultRecordedTime"`
+	// Risk level.
+	RiskLevel pulumi.IntInput `pulumi:"riskLevel"`
+}
+
+func (GetAggregateConfigRuleEvaluationResultsItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleEvaluationResultsItem)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRuleEvaluationResultsItemArgs) ToGetAggregateConfigRuleEvaluationResultsItemOutput() GetAggregateConfigRuleEvaluationResultsItemOutput {
+	return i.ToGetAggregateConfigRuleEvaluationResultsItemOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRuleEvaluationResultsItemArgs) ToGetAggregateConfigRuleEvaluationResultsItemOutputWithContext(ctx context.Context) GetAggregateConfigRuleEvaluationResultsItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRuleEvaluationResultsItemOutput)
+}
+
+// GetAggregateConfigRuleEvaluationResultsItemArrayInput is an input type that accepts GetAggregateConfigRuleEvaluationResultsItemArray and GetAggregateConfigRuleEvaluationResultsItemArrayOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRuleEvaluationResultsItemArrayInput` via:
+//
+//	GetAggregateConfigRuleEvaluationResultsItemArray{ GetAggregateConfigRuleEvaluationResultsItemArgs{...} }
+type GetAggregateConfigRuleEvaluationResultsItemArrayInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRuleEvaluationResultsItemArrayOutput() GetAggregateConfigRuleEvaluationResultsItemArrayOutput
+	ToGetAggregateConfigRuleEvaluationResultsItemArrayOutputWithContext(context.Context) GetAggregateConfigRuleEvaluationResultsItemArrayOutput
+}
+
+type GetAggregateConfigRuleEvaluationResultsItemArray []GetAggregateConfigRuleEvaluationResultsItemInput
+
+func (GetAggregateConfigRuleEvaluationResultsItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRuleEvaluationResultsItem)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRuleEvaluationResultsItemArray) ToGetAggregateConfigRuleEvaluationResultsItemArrayOutput() GetAggregateConfigRuleEvaluationResultsItemArrayOutput {
+	return i.ToGetAggregateConfigRuleEvaluationResultsItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRuleEvaluationResultsItemArray) ToGetAggregateConfigRuleEvaluationResultsItemArrayOutputWithContext(ctx context.Context) GetAggregateConfigRuleEvaluationResultsItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRuleEvaluationResultsItemArrayOutput)
+}
+
+type GetAggregateConfigRuleEvaluationResultsItemOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRuleEvaluationResultsItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleEvaluationResultsItem)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ToGetAggregateConfigRuleEvaluationResultsItemOutput() GetAggregateConfigRuleEvaluationResultsItemOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ToGetAggregateConfigRuleEvaluationResultsItemOutputWithContext(ctx context.Context) GetAggregateConfigRuleEvaluationResultsItemOutput {
+	return o
+}
+
+// Assessment result.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) Annotation() GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) GetAggregateConfigRuleEvaluationResultsItemAnnotation {
+		return v.Annotation
+	}).(GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput)
+}
+
+// Compliance package ID.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) CompliancePackId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.CompliancePackId }).(pulumi.StringOutput)
+}
+
+// Evaluation result. Valid values: COMPLIANT and NON_COMPLIANT.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ComplianceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ComplianceType }).(pulumi.StringOutput)
+}
+
+// Rule ID.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ConfigRuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ConfigRuleId }).(pulumi.StringOutput)
+}
+
+// Evaluation initiation time.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ConfigRuleInvokedTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ConfigRuleInvokedTime }).(pulumi.StringOutput)
+}
+
+// Rule name.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ConfigRuleName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ConfigRuleName }).(pulumi.StringOutput)
+}
+
+// Rule initiation type.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) InvokingEventMessageType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.InvokingEventMessageType }).(pulumi.StringOutput)
+}
+
+// Resource ID.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ResourceId }).(pulumi.StringOutput)
+}
+
+// Resource name.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ResourceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ResourceName }).(pulumi.StringOutput)
+}
+
+// Resource owner ID.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ResourceOwnerId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) int { return v.ResourceOwnerId }).(pulumi.IntOutput)
+}
+
+// Resource owner user name.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ResourceOwnerName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ResourceOwnerName }).(pulumi.StringOutput)
+}
+
+// Resource region.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ResourceRegion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ResourceRegion }).(pulumi.StringOutput)
+}
+
+// Type.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ResourceType }).(pulumi.StringOutput)
+}
+
+// Actual evaluation time.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) ResultRecordedTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) string { return v.ResultRecordedTime }).(pulumi.StringOutput)
+}
+
+// Risk level.
+func (o GetAggregateConfigRuleEvaluationResultsItemOutput) RiskLevel() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItem) int { return v.RiskLevel }).(pulumi.IntOutput)
+}
+
+type GetAggregateConfigRuleEvaluationResultsItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRuleEvaluationResultsItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRuleEvaluationResultsItem)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRuleEvaluationResultsItemArrayOutput) ToGetAggregateConfigRuleEvaluationResultsItemArrayOutput() GetAggregateConfigRuleEvaluationResultsItemArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleEvaluationResultsItemArrayOutput) ToGetAggregateConfigRuleEvaluationResultsItemArrayOutputWithContext(ctx context.Context) GetAggregateConfigRuleEvaluationResultsItemArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleEvaluationResultsItemArrayOutput) Index(i pulumi.IntInput) GetAggregateConfigRuleEvaluationResultsItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAggregateConfigRuleEvaluationResultsItem {
+		return vs[0].([]GetAggregateConfigRuleEvaluationResultsItem)[vs[1].(int)]
+	}).(GetAggregateConfigRuleEvaluationResultsItemOutput)
+}
+
+type GetAggregateConfigRuleEvaluationResultsItemAnnotation struct {
+	// Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+	Configuration string `pulumi:"configuration"`
+	// Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+	DesiredValue string `pulumi:"desiredValue"`
+	// Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+	Operator string `pulumi:"operator"`
+	// JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+	Property string `pulumi:"property"`
+}
+
+// GetAggregateConfigRuleEvaluationResultsItemAnnotationInput is an input type that accepts GetAggregateConfigRuleEvaluationResultsItemAnnotationArgs and GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRuleEvaluationResultsItemAnnotationInput` via:
+//
+//	GetAggregateConfigRuleEvaluationResultsItemAnnotationArgs{...}
+type GetAggregateConfigRuleEvaluationResultsItemAnnotationInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRuleEvaluationResultsItemAnnotationOutput() GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput
+	ToGetAggregateConfigRuleEvaluationResultsItemAnnotationOutputWithContext(context.Context) GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput
+}
+
+type GetAggregateConfigRuleEvaluationResultsItemAnnotationArgs struct {
+	// Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+	Configuration pulumi.StringInput `pulumi:"configuration"`
+	// Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+	DesiredValue pulumi.StringInput `pulumi:"desiredValue"`
+	// Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+	Property pulumi.StringInput `pulumi:"property"`
+}
+
+func (GetAggregateConfigRuleEvaluationResultsItemAnnotationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleEvaluationResultsItemAnnotation)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRuleEvaluationResultsItemAnnotationArgs) ToGetAggregateConfigRuleEvaluationResultsItemAnnotationOutput() GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput {
+	return i.ToGetAggregateConfigRuleEvaluationResultsItemAnnotationOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRuleEvaluationResultsItemAnnotationArgs) ToGetAggregateConfigRuleEvaluationResultsItemAnnotationOutputWithContext(ctx context.Context) GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput)
+}
+
+type GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleEvaluationResultsItemAnnotation)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput) ToGetAggregateConfigRuleEvaluationResultsItemAnnotationOutput() GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput) ToGetAggregateConfigRuleEvaluationResultsItemAnnotationOutputWithContext(ctx context.Context) GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput {
+	return o
+}
+
+// Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+func (o GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput) Configuration() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItemAnnotation) string { return v.Configuration }).(pulumi.StringOutput)
+}
+
+// Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+func (o GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput) DesiredValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItemAnnotation) string { return v.DesiredValue }).(pulumi.StringOutput)
+}
+
+// Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+func (o GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItemAnnotation) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+func (o GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput) Property() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleEvaluationResultsItemAnnotation) string { return v.Property }).(pulumi.StringOutput)
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItem struct {
+	// Compliance details.
+	Annotation GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation `pulumi:"annotation"`
+	// Resource ID.
+	ResourceId string `pulumi:"resourceId"`
+	// Resource name.
+	ResourceName string `pulumi:"resourceName"`
+	// Resource region.
+	ResourceRegion string `pulumi:"resourceRegion"`
+	// Resource tag.
+	ResourceTags []GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag `pulumi:"resourceTags"`
+	// Resource type.
+	ResourceType string `pulumi:"resourceType"`
+	// Rule description.
+	RuleDescription string `pulumi:"ruleDescription"`
+	// Rule ID.
+	RuleId string `pulumi:"ruleId"`
+	// Rule ID.
+	RuleIdentifier string `pulumi:"ruleIdentifier"`
+	// Rule name.
+	RuleName string `pulumi:"ruleName"`
+	// Account to which the rule belongs.
+	RuleOwnerId int `pulumi:"ruleOwnerId"`
+	// Rule risk level.
+	RuleRiskLevel int `pulumi:"ruleRiskLevel"`
+}
+
+// GetAggregateConfigRuleResourceEvaluationResultsItemInput is an input type that accepts GetAggregateConfigRuleResourceEvaluationResultsItemArgs and GetAggregateConfigRuleResourceEvaluationResultsItemOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRuleResourceEvaluationResultsItemInput` via:
+//
+//	GetAggregateConfigRuleResourceEvaluationResultsItemArgs{...}
+type GetAggregateConfigRuleResourceEvaluationResultsItemInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemOutput() GetAggregateConfigRuleResourceEvaluationResultsItemOutput
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemOutputWithContext(context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemOutput
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemArgs struct {
+	// Compliance details.
+	Annotation GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationInput `pulumi:"annotation"`
+	// Resource ID.
+	ResourceId pulumi.StringInput `pulumi:"resourceId"`
+	// Resource name.
+	ResourceName pulumi.StringInput `pulumi:"resourceName"`
+	// Resource region.
+	ResourceRegion pulumi.StringInput `pulumi:"resourceRegion"`
+	// Resource tag.
+	ResourceTags GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayInput `pulumi:"resourceTags"`
+	// Resource type.
+	ResourceType pulumi.StringInput `pulumi:"resourceType"`
+	// Rule description.
+	RuleDescription pulumi.StringInput `pulumi:"ruleDescription"`
+	// Rule ID.
+	RuleId pulumi.StringInput `pulumi:"ruleId"`
+	// Rule ID.
+	RuleIdentifier pulumi.StringInput `pulumi:"ruleIdentifier"`
+	// Rule name.
+	RuleName pulumi.StringInput `pulumi:"ruleName"`
+	// Account to which the rule belongs.
+	RuleOwnerId pulumi.IntInput `pulumi:"ruleOwnerId"`
+	// Rule risk level.
+	RuleRiskLevel pulumi.IntInput `pulumi:"ruleRiskLevel"`
+}
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItem)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemArgs) ToGetAggregateConfigRuleResourceEvaluationResultsItemOutput() GetAggregateConfigRuleResourceEvaluationResultsItemOutput {
+	return i.ToGetAggregateConfigRuleResourceEvaluationResultsItemOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemArgs) ToGetAggregateConfigRuleResourceEvaluationResultsItemOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRuleResourceEvaluationResultsItemOutput)
+}
+
+// GetAggregateConfigRuleResourceEvaluationResultsItemArrayInput is an input type that accepts GetAggregateConfigRuleResourceEvaluationResultsItemArray and GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRuleResourceEvaluationResultsItemArrayInput` via:
+//
+//	GetAggregateConfigRuleResourceEvaluationResultsItemArray{ GetAggregateConfigRuleResourceEvaluationResultsItemArgs{...} }
+type GetAggregateConfigRuleResourceEvaluationResultsItemArrayInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput() GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemArrayOutputWithContext(context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemArray []GetAggregateConfigRuleResourceEvaluationResultsItemInput
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRuleResourceEvaluationResultsItem)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemArray) ToGetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput() GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput {
+	return i.ToGetAggregateConfigRuleResourceEvaluationResultsItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemArray) ToGetAggregateConfigRuleResourceEvaluationResultsItemArrayOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput)
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItem)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemOutput() GetAggregateConfigRuleResourceEvaluationResultsItemOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemOutput {
+	return o
+}
+
+// Compliance details.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) Annotation() GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation {
+		return v.Annotation
+	}).(GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput)
+}
+
+// Resource ID.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) ResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) string { return v.ResourceId }).(pulumi.StringOutput)
+}
+
+// Resource name.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) ResourceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) string { return v.ResourceName }).(pulumi.StringOutput)
+}
+
+// Resource region.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) ResourceRegion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) string { return v.ResourceRegion }).(pulumi.StringOutput)
+}
+
+// Resource tag.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) ResourceTags() GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) []GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag {
+		return v.ResourceTags
+	}).(GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput)
+}
+
+// Resource type.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) ResourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) string { return v.ResourceType }).(pulumi.StringOutput)
+}
+
+// Rule description.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) RuleDescription() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) string { return v.RuleDescription }).(pulumi.StringOutput)
+}
+
+// Rule ID.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) RuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) string { return v.RuleId }).(pulumi.StringOutput)
+}
+
+// Rule ID.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) RuleIdentifier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) string { return v.RuleIdentifier }).(pulumi.StringOutput)
+}
+
+// Rule name.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) RuleName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) string { return v.RuleName }).(pulumi.StringOutput)
+}
+
+// Account to which the rule belongs.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) RuleOwnerId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) int { return v.RuleOwnerId }).(pulumi.IntOutput)
+}
+
+// Rule risk level.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemOutput) RuleRiskLevel() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItem) int { return v.RuleRiskLevel }).(pulumi.IntOutput)
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRuleResourceEvaluationResultsItem)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput() GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemArrayOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput) Index(i pulumi.IntInput) GetAggregateConfigRuleResourceEvaluationResultsItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAggregateConfigRuleResourceEvaluationResultsItem {
+		return vs[0].([]GetAggregateConfigRuleResourceEvaluationResultsItem)[vs[1].(int)]
+	}).(GetAggregateConfigRuleResourceEvaluationResultsItemOutput)
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation struct {
+	// Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+	Configuration string `pulumi:"configuration"`
+	// Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+	DesiredValue string `pulumi:"desiredValue"`
+	// Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+	Operator string `pulumi:"operator"`
+	// JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+	Property string `pulumi:"property"`
+}
+
+// GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationInput is an input type that accepts GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationArgs and GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationInput` via:
+//
+//	GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationArgs{...}
+type GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput() GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutputWithContext(context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationArgs struct {
+	// Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+	Configuration pulumi.StringInput `pulumi:"configuration"`
+	// Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+	DesiredValue pulumi.StringInput `pulumi:"desiredValue"`
+	// Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+	Property pulumi.StringInput `pulumi:"property"`
+}
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationArgs) ToGetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput() GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput {
+	return i.ToGetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationArgs) ToGetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput)
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput() GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput {
+	return o
+}
+
+// Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput) Configuration() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation) string { return v.Configuration }).(pulumi.StringOutput)
+}
+
+// Expected resource configuration. A length of 0 to 256 characters indicates compliant resource configuration.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput) DesiredValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation) string { return v.DesiredValue }).(pulumi.StringOutput)
+}
+
+// Comparison operator between current and desired configuration of the resource. Length is 0-16 characters. This field may be empty when custom rule reporting evaluation result.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput) Property() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItemAnnotation) string { return v.Property }).(pulumi.StringOutput)
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagInput is an input type that accepts GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArgs and GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagInput` via:
+//
+//	GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArgs{...}
+type GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput() GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutputWithContext(context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArgs) ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput() GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput {
+	return i.ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArgs) ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput)
+}
+
+// GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayInput is an input type that accepts GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArray and GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayInput` via:
+//
+//	GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArray{ GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArgs{...} }
+type GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput() GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput
+	ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutputWithContext(context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArray []GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagInput
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArray) ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput() GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput {
+	return i.ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArray) ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput)
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput() GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput {
+	return o
+}
+
+// Tag key.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput() GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput) ToGetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutputWithContext(ctx context.Context) GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput) Index(i pulumi.IntInput) GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag {
+		return vs[0].([]GetAggregateConfigRuleResourceEvaluationResultsItemResourceTag)[vs[1].(int)]
+	}).(GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput)
+}
+
+type GetAggregateConfigRulesItem struct {
+	// Account group ID.
+	AccountGroupId string `pulumi:"accountGroupId"`
+	// Account group name.
+	AccountGroupName string `pulumi:"accountGroupName"`
+	// ["",""].
+	Annotation GetAggregateConfigRulesItemAnnotation `pulumi:"annotation"`
+	// Compliance package ID.
+	CompliancePackId string `pulumi:"compliancePackId"`
+	// Compliance package name.
+	CompliancePackName string `pulumi:"compliancePackName"`
+	// Evaluation results.
+	ComplianceResult string `pulumi:"complianceResult"`
+	// Rule ID.
+	ConfigRuleId string `pulumi:"configRuleId"`
+	// Rule evaluation time Format: YYYY-MM-DD h:i:s.
+	ConfigRuleInvokedTime string `pulumi:"configRuleInvokedTime"`
+	// Creation time. Format: YYYY-MM-DD h:i:s.
+	CreateTime string `pulumi:"createTime"`
+	// Rule description.
+	Description string `pulumi:"description"`
+	// The rule is invalid for the specified resource ID, meaning that evaluation will not be performed on this resource.
+	ExcludeResourceIdsScopes []string `pulumi:"excludeResourceIdsScopes"`
+	// Rule ID.
+	Identifier string `pulumi:"identifier"`
+	// CUSTOMIZE: custom rule SYSTEM: managed rule.
+	IdentifierType string `pulumi:"identifierType"`
+	// Rule parameters.
+	InputParameters []GetAggregateConfigRulesItemInputParameter `pulumi:"inputParameters"`
+	// Rule tags.
+	Labels []string `pulumi:"labels"`
+	// Parameter details.
+	ManageInputParameters []GetAggregateConfigRulesItemManageInputParameter `pulumi:"manageInputParameters"`
+	// Trigger methods supported by preset rules. ScheduledNotification: periodic trigger ConfigurationItemChangeNotification: Triggered by a change.
+	ManageTriggerTypes []string `pulumi:"manageTriggerTypes"`
+	// Associated regions.
+	RegionsScopes []string `pulumi:"regionsScopes"`
+	// Resource types supported by the rule. The rule applies only to resources of the specified resource types.
+	ResourceTypes []string `pulumi:"resourceTypes"`
+	// Risk level. Valid values: 1: high-risk 2: medium-risk 3: low risk.
+	RiskLevel int `pulumi:"riskLevel"`
+	// Rule name.
+	RuleName string `pulumi:"ruleName"`
+	// ID of the account to which the rule belongs.
+	RuleOwnerId int `pulumi:"ruleOwnerId"`
+	// Function corresponding to the rule.
+	ServiceFunction string `pulumi:"serviceFunction"`
+	// Rule trigger condition.
+	SourceConditions []GetAggregateConfigRulesItemSourceCondition `pulumi:"sourceConditions"`
+	// ACTIVE: enable NO_ACTIVE: Disabled.
+	Status string `pulumi:"status"`
+	// Associated tag.
+	TagsScopes []GetAggregateConfigRulesItemTagsScope `pulumi:"tagsScopes"`
+	// Trigger Type ScheduledNotification: periodic trigger. ConfigurationItemChangeNotification: Triggered by a change.
+	TriggerTypes []GetAggregateConfigRulesItemTriggerType `pulumi:"triggerTypes"`
+}
+
+// GetAggregateConfigRulesItemInput is an input type that accepts GetAggregateConfigRulesItemArgs and GetAggregateConfigRulesItemOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemInput` via:
+//
+//	GetAggregateConfigRulesItemArgs{...}
+type GetAggregateConfigRulesItemInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemOutput() GetAggregateConfigRulesItemOutput
+	ToGetAggregateConfigRulesItemOutputWithContext(context.Context) GetAggregateConfigRulesItemOutput
+}
+
+type GetAggregateConfigRulesItemArgs struct {
+	// Account group ID.
+	AccountGroupId pulumi.StringInput `pulumi:"accountGroupId"`
+	// Account group name.
+	AccountGroupName pulumi.StringInput `pulumi:"accountGroupName"`
+	// ["",""].
+	Annotation GetAggregateConfigRulesItemAnnotationInput `pulumi:"annotation"`
+	// Compliance package ID.
+	CompliancePackId pulumi.StringInput `pulumi:"compliancePackId"`
+	// Compliance package name.
+	CompliancePackName pulumi.StringInput `pulumi:"compliancePackName"`
+	// Evaluation results.
+	ComplianceResult pulumi.StringInput `pulumi:"complianceResult"`
+	// Rule ID.
+	ConfigRuleId pulumi.StringInput `pulumi:"configRuleId"`
+	// Rule evaluation time Format: YYYY-MM-DD h:i:s.
+	ConfigRuleInvokedTime pulumi.StringInput `pulumi:"configRuleInvokedTime"`
+	// Creation time. Format: YYYY-MM-DD h:i:s.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// Rule description.
+	Description pulumi.StringInput `pulumi:"description"`
+	// The rule is invalid for the specified resource ID, meaning that evaluation will not be performed on this resource.
+	ExcludeResourceIdsScopes pulumi.StringArrayInput `pulumi:"excludeResourceIdsScopes"`
+	// Rule ID.
+	Identifier pulumi.StringInput `pulumi:"identifier"`
+	// CUSTOMIZE: custom rule SYSTEM: managed rule.
+	IdentifierType pulumi.StringInput `pulumi:"identifierType"`
+	// Rule parameters.
+	InputParameters GetAggregateConfigRulesItemInputParameterArrayInput `pulumi:"inputParameters"`
+	// Rule tags.
+	Labels pulumi.StringArrayInput `pulumi:"labels"`
+	// Parameter details.
+	ManageInputParameters GetAggregateConfigRulesItemManageInputParameterArrayInput `pulumi:"manageInputParameters"`
+	// Trigger methods supported by preset rules. ScheduledNotification: periodic trigger ConfigurationItemChangeNotification: Triggered by a change.
+	ManageTriggerTypes pulumi.StringArrayInput `pulumi:"manageTriggerTypes"`
+	// Associated regions.
+	RegionsScopes pulumi.StringArrayInput `pulumi:"regionsScopes"`
+	// Resource types supported by the rule. The rule applies only to resources of the specified resource types.
+	ResourceTypes pulumi.StringArrayInput `pulumi:"resourceTypes"`
+	// Risk level. Valid values: 1: high-risk 2: medium-risk 3: low risk.
+	RiskLevel pulumi.IntInput `pulumi:"riskLevel"`
+	// Rule name.
+	RuleName pulumi.StringInput `pulumi:"ruleName"`
+	// ID of the account to which the rule belongs.
+	RuleOwnerId pulumi.IntInput `pulumi:"ruleOwnerId"`
+	// Function corresponding to the rule.
+	ServiceFunction pulumi.StringInput `pulumi:"serviceFunction"`
+	// Rule trigger condition.
+	SourceConditions GetAggregateConfigRulesItemSourceConditionArrayInput `pulumi:"sourceConditions"`
+	// ACTIVE: enable NO_ACTIVE: Disabled.
+	Status pulumi.StringInput `pulumi:"status"`
+	// Associated tag.
+	TagsScopes GetAggregateConfigRulesItemTagsScopeArrayInput `pulumi:"tagsScopes"`
+	// Trigger Type ScheduledNotification: periodic trigger. ConfigurationItemChangeNotification: Triggered by a change.
+	TriggerTypes GetAggregateConfigRulesItemTriggerTypeArrayInput `pulumi:"triggerTypes"`
+}
+
+func (GetAggregateConfigRulesItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItem)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemArgs) ToGetAggregateConfigRulesItemOutput() GetAggregateConfigRulesItemOutput {
+	return i.ToGetAggregateConfigRulesItemOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemArgs) ToGetAggregateConfigRulesItemOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemOutput)
+}
+
+// GetAggregateConfigRulesItemArrayInput is an input type that accepts GetAggregateConfigRulesItemArray and GetAggregateConfigRulesItemArrayOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemArrayInput` via:
+//
+//	GetAggregateConfigRulesItemArray{ GetAggregateConfigRulesItemArgs{...} }
+type GetAggregateConfigRulesItemArrayInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemArrayOutput() GetAggregateConfigRulesItemArrayOutput
+	ToGetAggregateConfigRulesItemArrayOutputWithContext(context.Context) GetAggregateConfigRulesItemArrayOutput
+}
+
+type GetAggregateConfigRulesItemArray []GetAggregateConfigRulesItemInput
+
+func (GetAggregateConfigRulesItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItem)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemArray) ToGetAggregateConfigRulesItemArrayOutput() GetAggregateConfigRulesItemArrayOutput {
+	return i.ToGetAggregateConfigRulesItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemArray) ToGetAggregateConfigRulesItemArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemArrayOutput)
+}
+
+type GetAggregateConfigRulesItemOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItem)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemOutput) ToGetAggregateConfigRulesItemOutput() GetAggregateConfigRulesItemOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemOutput) ToGetAggregateConfigRulesItemOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemOutput {
+	return o
+}
+
+// Account group ID.
+func (o GetAggregateConfigRulesItemOutput) AccountGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.AccountGroupId }).(pulumi.StringOutput)
+}
+
+// Account group name.
+func (o GetAggregateConfigRulesItemOutput) AccountGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.AccountGroupName }).(pulumi.StringOutput)
+}
+
+// ["",""].
+func (o GetAggregateConfigRulesItemOutput) Annotation() GetAggregateConfigRulesItemAnnotationOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) GetAggregateConfigRulesItemAnnotation { return v.Annotation }).(GetAggregateConfigRulesItemAnnotationOutput)
+}
+
+// Compliance package ID.
+func (o GetAggregateConfigRulesItemOutput) CompliancePackId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.CompliancePackId }).(pulumi.StringOutput)
+}
+
+// Compliance package name.
+func (o GetAggregateConfigRulesItemOutput) CompliancePackName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.CompliancePackName }).(pulumi.StringOutput)
+}
+
+// Evaluation results.
+func (o GetAggregateConfigRulesItemOutput) ComplianceResult() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.ComplianceResult }).(pulumi.StringOutput)
+}
+
+// Rule ID.
+func (o GetAggregateConfigRulesItemOutput) ConfigRuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.ConfigRuleId }).(pulumi.StringOutput)
+}
+
+// Rule evaluation time Format: YYYY-MM-DD h:i:s.
+func (o GetAggregateConfigRulesItemOutput) ConfigRuleInvokedTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.ConfigRuleInvokedTime }).(pulumi.StringOutput)
+}
+
+// Creation time. Format: YYYY-MM-DD h:i:s.
+func (o GetAggregateConfigRulesItemOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Rule description.
+func (o GetAggregateConfigRulesItemOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// The rule is invalid for the specified resource ID, meaning that evaluation will not be performed on this resource.
+func (o GetAggregateConfigRulesItemOutput) ExcludeResourceIdsScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []string { return v.ExcludeResourceIdsScopes }).(pulumi.StringArrayOutput)
+}
+
+// Rule ID.
+func (o GetAggregateConfigRulesItemOutput) Identifier() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.Identifier }).(pulumi.StringOutput)
+}
+
+// CUSTOMIZE: custom rule SYSTEM: managed rule.
+func (o GetAggregateConfigRulesItemOutput) IdentifierType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.IdentifierType }).(pulumi.StringOutput)
+}
+
+// Rule parameters.
+func (o GetAggregateConfigRulesItemOutput) InputParameters() GetAggregateConfigRulesItemInputParameterArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []GetAggregateConfigRulesItemInputParameter {
+		return v.InputParameters
+	}).(GetAggregateConfigRulesItemInputParameterArrayOutput)
+}
+
+// Rule tags.
+func (o GetAggregateConfigRulesItemOutput) Labels() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []string { return v.Labels }).(pulumi.StringArrayOutput)
+}
+
+// Parameter details.
+func (o GetAggregateConfigRulesItemOutput) ManageInputParameters() GetAggregateConfigRulesItemManageInputParameterArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []GetAggregateConfigRulesItemManageInputParameter {
+		return v.ManageInputParameters
+	}).(GetAggregateConfigRulesItemManageInputParameterArrayOutput)
+}
+
+// Trigger methods supported by preset rules. ScheduledNotification: periodic trigger ConfigurationItemChangeNotification: Triggered by a change.
+func (o GetAggregateConfigRulesItemOutput) ManageTriggerTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []string { return v.ManageTriggerTypes }).(pulumi.StringArrayOutput)
+}
+
+// Associated regions.
+func (o GetAggregateConfigRulesItemOutput) RegionsScopes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []string { return v.RegionsScopes }).(pulumi.StringArrayOutput)
+}
+
+// Resource types supported by the rule. The rule applies only to resources of the specified resource types.
+func (o GetAggregateConfigRulesItemOutput) ResourceTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []string { return v.ResourceTypes }).(pulumi.StringArrayOutput)
+}
+
+// Risk level. Valid values: 1: high-risk 2: medium-risk 3: low risk.
+func (o GetAggregateConfigRulesItemOutput) RiskLevel() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) int { return v.RiskLevel }).(pulumi.IntOutput)
+}
+
+// Rule name.
+func (o GetAggregateConfigRulesItemOutput) RuleName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.RuleName }).(pulumi.StringOutput)
+}
+
+// ID of the account to which the rule belongs.
+func (o GetAggregateConfigRulesItemOutput) RuleOwnerId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) int { return v.RuleOwnerId }).(pulumi.IntOutput)
+}
+
+// Function corresponding to the rule.
+func (o GetAggregateConfigRulesItemOutput) ServiceFunction() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.ServiceFunction }).(pulumi.StringOutput)
+}
+
+// Rule trigger condition.
+func (o GetAggregateConfigRulesItemOutput) SourceConditions() GetAggregateConfigRulesItemSourceConditionArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []GetAggregateConfigRulesItemSourceCondition {
+		return v.SourceConditions
+	}).(GetAggregateConfigRulesItemSourceConditionArrayOutput)
+}
+
+// ACTIVE: enable NO_ACTIVE: Disabled.
+func (o GetAggregateConfigRulesItemOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Associated tag.
+func (o GetAggregateConfigRulesItemOutput) TagsScopes() GetAggregateConfigRulesItemTagsScopeArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []GetAggregateConfigRulesItemTagsScope { return v.TagsScopes }).(GetAggregateConfigRulesItemTagsScopeArrayOutput)
+}
+
+// Trigger Type ScheduledNotification: periodic trigger. ConfigurationItemChangeNotification: Triggered by a change.
+func (o GetAggregateConfigRulesItemOutput) TriggerTypes() GetAggregateConfigRulesItemTriggerTypeArrayOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItem) []GetAggregateConfigRulesItemTriggerType { return v.TriggerTypes }).(GetAggregateConfigRulesItemTriggerTypeArrayOutput)
+}
+
+type GetAggregateConfigRulesItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItem)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemArrayOutput) ToGetAggregateConfigRulesItemArrayOutput() GetAggregateConfigRulesItemArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemArrayOutput) ToGetAggregateConfigRulesItemArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemArrayOutput) Index(i pulumi.IntInput) GetAggregateConfigRulesItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAggregateConfigRulesItem {
+		return vs[0].([]GetAggregateConfigRulesItem)[vs[1].(int)]
+	}).(GetAggregateConfigRulesItemOutput)
+}
+
+type GetAggregateConfigRulesItemAnnotation struct {
+	// Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+	Configuration string `pulumi:"configuration"`
+	// Expected value.
+	DesiredValue string `pulumi:"desiredValue"`
+	// Operator.
+	Operator string `pulumi:"operator"`
+	// JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+	Property string `pulumi:"property"`
+}
+
+// GetAggregateConfigRulesItemAnnotationInput is an input type that accepts GetAggregateConfigRulesItemAnnotationArgs and GetAggregateConfigRulesItemAnnotationOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemAnnotationInput` via:
+//
+//	GetAggregateConfigRulesItemAnnotationArgs{...}
+type GetAggregateConfigRulesItemAnnotationInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemAnnotationOutput() GetAggregateConfigRulesItemAnnotationOutput
+	ToGetAggregateConfigRulesItemAnnotationOutputWithContext(context.Context) GetAggregateConfigRulesItemAnnotationOutput
+}
+
+type GetAggregateConfigRulesItemAnnotationArgs struct {
+	// Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+	Configuration pulumi.StringInput `pulumi:"configuration"`
+	// Expected value.
+	DesiredValue pulumi.StringInput `pulumi:"desiredValue"`
+	// Operator.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+	Property pulumi.StringInput `pulumi:"property"`
+}
+
+func (GetAggregateConfigRulesItemAnnotationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemAnnotation)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemAnnotationArgs) ToGetAggregateConfigRulesItemAnnotationOutput() GetAggregateConfigRulesItemAnnotationOutput {
+	return i.ToGetAggregateConfigRulesItemAnnotationOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemAnnotationArgs) ToGetAggregateConfigRulesItemAnnotationOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemAnnotationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemAnnotationOutput)
+}
+
+type GetAggregateConfigRulesItemAnnotationOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemAnnotationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemAnnotation)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemAnnotationOutput) ToGetAggregateConfigRulesItemAnnotationOutput() GetAggregateConfigRulesItemAnnotationOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemAnnotationOutput) ToGetAggregateConfigRulesItemAnnotationOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemAnnotationOutput {
+	return o
+}
+
+// Current actual resource configuration. A length of 0 to 256 characters indicates non-compliant resource configuration.
+func (o GetAggregateConfigRulesItemAnnotationOutput) Configuration() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemAnnotation) string { return v.Configuration }).(pulumi.StringOutput)
+}
+
+// Expected value.
+func (o GetAggregateConfigRulesItemAnnotationOutput) DesiredValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemAnnotation) string { return v.DesiredValue }).(pulumi.StringOutput)
+}
+
+// Operator.
+func (o GetAggregateConfigRulesItemAnnotationOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemAnnotation) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// JSON path of current configuration in resource attribute structure. Length is 0-256 characters. This field may be empty when custom rule reporting evaluation result.
+func (o GetAggregateConfigRulesItemAnnotationOutput) Property() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemAnnotation) string { return v.Property }).(pulumi.StringOutput)
+}
+
+type GetAggregateConfigRulesItemInputParameter struct {
+	// Parameter name.
+	ParameterKey string `pulumi:"parameterKey"`
+	// Parameter type. Valid values: Require (required) and Optional (optional).
+	Type string `pulumi:"type"`
+	// Parameter value.
+	Value string `pulumi:"value"`
+}
+
+// GetAggregateConfigRulesItemInputParameterInput is an input type that accepts GetAggregateConfigRulesItemInputParameterArgs and GetAggregateConfigRulesItemInputParameterOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemInputParameterInput` via:
+//
+//	GetAggregateConfigRulesItemInputParameterArgs{...}
+type GetAggregateConfigRulesItemInputParameterInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemInputParameterOutput() GetAggregateConfigRulesItemInputParameterOutput
+	ToGetAggregateConfigRulesItemInputParameterOutputWithContext(context.Context) GetAggregateConfigRulesItemInputParameterOutput
+}
+
+type GetAggregateConfigRulesItemInputParameterArgs struct {
+	// Parameter name.
+	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
+	// Parameter type. Valid values: Require (required) and Optional (optional).
+	Type pulumi.StringInput `pulumi:"type"`
+	// Parameter value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetAggregateConfigRulesItemInputParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemInputParameter)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemInputParameterArgs) ToGetAggregateConfigRulesItemInputParameterOutput() GetAggregateConfigRulesItemInputParameterOutput {
+	return i.ToGetAggregateConfigRulesItemInputParameterOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemInputParameterArgs) ToGetAggregateConfigRulesItemInputParameterOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemInputParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemInputParameterOutput)
+}
+
+// GetAggregateConfigRulesItemInputParameterArrayInput is an input type that accepts GetAggregateConfigRulesItemInputParameterArray and GetAggregateConfigRulesItemInputParameterArrayOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemInputParameterArrayInput` via:
+//
+//	GetAggregateConfigRulesItemInputParameterArray{ GetAggregateConfigRulesItemInputParameterArgs{...} }
+type GetAggregateConfigRulesItemInputParameterArrayInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemInputParameterArrayOutput() GetAggregateConfigRulesItemInputParameterArrayOutput
+	ToGetAggregateConfigRulesItemInputParameterArrayOutputWithContext(context.Context) GetAggregateConfigRulesItemInputParameterArrayOutput
+}
+
+type GetAggregateConfigRulesItemInputParameterArray []GetAggregateConfigRulesItemInputParameterInput
+
+func (GetAggregateConfigRulesItemInputParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemInputParameter)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemInputParameterArray) ToGetAggregateConfigRulesItemInputParameterArrayOutput() GetAggregateConfigRulesItemInputParameterArrayOutput {
+	return i.ToGetAggregateConfigRulesItemInputParameterArrayOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemInputParameterArray) ToGetAggregateConfigRulesItemInputParameterArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemInputParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemInputParameterArrayOutput)
+}
+
+type GetAggregateConfigRulesItemInputParameterOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemInputParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemInputParameter)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemInputParameterOutput) ToGetAggregateConfigRulesItemInputParameterOutput() GetAggregateConfigRulesItemInputParameterOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemInputParameterOutput) ToGetAggregateConfigRulesItemInputParameterOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemInputParameterOutput {
+	return o
+}
+
+// Parameter name.
+func (o GetAggregateConfigRulesItemInputParameterOutput) ParameterKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemInputParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
+}
+
+// Parameter type. Valid values: Require (required) and Optional (optional).
+func (o GetAggregateConfigRulesItemInputParameterOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemInputParameter) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Parameter value.
+func (o GetAggregateConfigRulesItemInputParameterOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemInputParameter) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetAggregateConfigRulesItemInputParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemInputParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemInputParameter)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemInputParameterArrayOutput) ToGetAggregateConfigRulesItemInputParameterArrayOutput() GetAggregateConfigRulesItemInputParameterArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemInputParameterArrayOutput) ToGetAggregateConfigRulesItemInputParameterArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemInputParameterArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemInputParameterArrayOutput) Index(i pulumi.IntInput) GetAggregateConfigRulesItemInputParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAggregateConfigRulesItemInputParameter {
+		return vs[0].([]GetAggregateConfigRulesItemInputParameter)[vs[1].(int)]
+	}).(GetAggregateConfigRulesItemInputParameterOutput)
+}
+
+type GetAggregateConfigRulesItemManageInputParameter struct {
+	// Default value.
+	DefaultValue string `pulumi:"defaultValue"`
+	// Rule description.
+	Description string `pulumi:"description"`
+	// Parameter name.
+	ParameterKey string `pulumi:"parameterKey"`
+	// Parameter type. Valid values: Require (required) and Optional (optional).
+	Type string `pulumi:"type"`
+	// Value type. Valid values: Integer and String.
+	ValueType string `pulumi:"valueType"`
+}
+
+// GetAggregateConfigRulesItemManageInputParameterInput is an input type that accepts GetAggregateConfigRulesItemManageInputParameterArgs and GetAggregateConfigRulesItemManageInputParameterOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemManageInputParameterInput` via:
+//
+//	GetAggregateConfigRulesItemManageInputParameterArgs{...}
+type GetAggregateConfigRulesItemManageInputParameterInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemManageInputParameterOutput() GetAggregateConfigRulesItemManageInputParameterOutput
+	ToGetAggregateConfigRulesItemManageInputParameterOutputWithContext(context.Context) GetAggregateConfigRulesItemManageInputParameterOutput
+}
+
+type GetAggregateConfigRulesItemManageInputParameterArgs struct {
+	// Default value.
+	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
+	// Rule description.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Parameter name.
+	ParameterKey pulumi.StringInput `pulumi:"parameterKey"`
+	// Parameter type. Valid values: Require (required) and Optional (optional).
+	Type pulumi.StringInput `pulumi:"type"`
+	// Value type. Valid values: Integer and String.
+	ValueType pulumi.StringInput `pulumi:"valueType"`
+}
+
+func (GetAggregateConfigRulesItemManageInputParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemManageInputParameter)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemManageInputParameterArgs) ToGetAggregateConfigRulesItemManageInputParameterOutput() GetAggregateConfigRulesItemManageInputParameterOutput {
+	return i.ToGetAggregateConfigRulesItemManageInputParameterOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemManageInputParameterArgs) ToGetAggregateConfigRulesItemManageInputParameterOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemManageInputParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemManageInputParameterOutput)
+}
+
+// GetAggregateConfigRulesItemManageInputParameterArrayInput is an input type that accepts GetAggregateConfigRulesItemManageInputParameterArray and GetAggregateConfigRulesItemManageInputParameterArrayOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemManageInputParameterArrayInput` via:
+//
+//	GetAggregateConfigRulesItemManageInputParameterArray{ GetAggregateConfigRulesItemManageInputParameterArgs{...} }
+type GetAggregateConfigRulesItemManageInputParameterArrayInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemManageInputParameterArrayOutput() GetAggregateConfigRulesItemManageInputParameterArrayOutput
+	ToGetAggregateConfigRulesItemManageInputParameterArrayOutputWithContext(context.Context) GetAggregateConfigRulesItemManageInputParameterArrayOutput
+}
+
+type GetAggregateConfigRulesItemManageInputParameterArray []GetAggregateConfigRulesItemManageInputParameterInput
+
+func (GetAggregateConfigRulesItemManageInputParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemManageInputParameter)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemManageInputParameterArray) ToGetAggregateConfigRulesItemManageInputParameterArrayOutput() GetAggregateConfigRulesItemManageInputParameterArrayOutput {
+	return i.ToGetAggregateConfigRulesItemManageInputParameterArrayOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemManageInputParameterArray) ToGetAggregateConfigRulesItemManageInputParameterArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemManageInputParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemManageInputParameterArrayOutput)
+}
+
+type GetAggregateConfigRulesItemManageInputParameterOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemManageInputParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemManageInputParameter)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemManageInputParameterOutput) ToGetAggregateConfigRulesItemManageInputParameterOutput() GetAggregateConfigRulesItemManageInputParameterOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemManageInputParameterOutput) ToGetAggregateConfigRulesItemManageInputParameterOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemManageInputParameterOutput {
+	return o
+}
+
+// Default value.
+func (o GetAggregateConfigRulesItemManageInputParameterOutput) DefaultValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemManageInputParameter) string { return v.DefaultValue }).(pulumi.StringOutput)
+}
+
+// Rule description.
+func (o GetAggregateConfigRulesItemManageInputParameterOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemManageInputParameter) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Parameter name.
+func (o GetAggregateConfigRulesItemManageInputParameterOutput) ParameterKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemManageInputParameter) string { return v.ParameterKey }).(pulumi.StringOutput)
+}
+
+// Parameter type. Valid values: Require (required) and Optional (optional).
+func (o GetAggregateConfigRulesItemManageInputParameterOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemManageInputParameter) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// Value type. Valid values: Integer and String.
+func (o GetAggregateConfigRulesItemManageInputParameterOutput) ValueType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemManageInputParameter) string { return v.ValueType }).(pulumi.StringOutput)
+}
+
+type GetAggregateConfigRulesItemManageInputParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemManageInputParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemManageInputParameter)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemManageInputParameterArrayOutput) ToGetAggregateConfigRulesItemManageInputParameterArrayOutput() GetAggregateConfigRulesItemManageInputParameterArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemManageInputParameterArrayOutput) ToGetAggregateConfigRulesItemManageInputParameterArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemManageInputParameterArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemManageInputParameterArrayOutput) Index(i pulumi.IntInput) GetAggregateConfigRulesItemManageInputParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAggregateConfigRulesItemManageInputParameter {
+		return vs[0].([]GetAggregateConfigRulesItemManageInputParameter)[vs[1].(int)]
+	}).(GetAggregateConfigRulesItemManageInputParameterOutput)
+}
+
+type GetAggregateConfigRulesItemSourceCondition struct {
+	// Expected value.
+	DesiredValue string `pulumi:"desiredValue"`
+	// Compliance status when the condition is empty. Valid values: COMPLIANT, NON_COMPLIANT, and NOT_APPLICABLE.
+	EmptyAs string `pulumi:"emptyAs"`
+	// Operator.
+	Operator string `pulumi:"operator"`
+	// Whether it is mandatory.
+	Required bool `pulumi:"required"`
+	// Configuration path.
+	SelectPath string `pulumi:"selectPath"`
+}
+
+// GetAggregateConfigRulesItemSourceConditionInput is an input type that accepts GetAggregateConfigRulesItemSourceConditionArgs and GetAggregateConfigRulesItemSourceConditionOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemSourceConditionInput` via:
+//
+//	GetAggregateConfigRulesItemSourceConditionArgs{...}
+type GetAggregateConfigRulesItemSourceConditionInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemSourceConditionOutput() GetAggregateConfigRulesItemSourceConditionOutput
+	ToGetAggregateConfigRulesItemSourceConditionOutputWithContext(context.Context) GetAggregateConfigRulesItemSourceConditionOutput
+}
+
+type GetAggregateConfigRulesItemSourceConditionArgs struct {
+	// Expected value.
+	DesiredValue pulumi.StringInput `pulumi:"desiredValue"`
+	// Compliance status when the condition is empty. Valid values: COMPLIANT, NON_COMPLIANT, and NOT_APPLICABLE.
+	EmptyAs pulumi.StringInput `pulumi:"emptyAs"`
+	// Operator.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// Whether it is mandatory.
+	Required pulumi.BoolInput `pulumi:"required"`
+	// Configuration path.
+	SelectPath pulumi.StringInput `pulumi:"selectPath"`
+}
+
+func (GetAggregateConfigRulesItemSourceConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemSourceCondition)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemSourceConditionArgs) ToGetAggregateConfigRulesItemSourceConditionOutput() GetAggregateConfigRulesItemSourceConditionOutput {
+	return i.ToGetAggregateConfigRulesItemSourceConditionOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemSourceConditionArgs) ToGetAggregateConfigRulesItemSourceConditionOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemSourceConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemSourceConditionOutput)
+}
+
+// GetAggregateConfigRulesItemSourceConditionArrayInput is an input type that accepts GetAggregateConfigRulesItemSourceConditionArray and GetAggregateConfigRulesItemSourceConditionArrayOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemSourceConditionArrayInput` via:
+//
+//	GetAggregateConfigRulesItemSourceConditionArray{ GetAggregateConfigRulesItemSourceConditionArgs{...} }
+type GetAggregateConfigRulesItemSourceConditionArrayInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemSourceConditionArrayOutput() GetAggregateConfigRulesItemSourceConditionArrayOutput
+	ToGetAggregateConfigRulesItemSourceConditionArrayOutputWithContext(context.Context) GetAggregateConfigRulesItemSourceConditionArrayOutput
+}
+
+type GetAggregateConfigRulesItemSourceConditionArray []GetAggregateConfigRulesItemSourceConditionInput
+
+func (GetAggregateConfigRulesItemSourceConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemSourceCondition)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemSourceConditionArray) ToGetAggregateConfigRulesItemSourceConditionArrayOutput() GetAggregateConfigRulesItemSourceConditionArrayOutput {
+	return i.ToGetAggregateConfigRulesItemSourceConditionArrayOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemSourceConditionArray) ToGetAggregateConfigRulesItemSourceConditionArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemSourceConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemSourceConditionArrayOutput)
+}
+
+type GetAggregateConfigRulesItemSourceConditionOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemSourceConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemSourceCondition)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemSourceConditionOutput) ToGetAggregateConfigRulesItemSourceConditionOutput() GetAggregateConfigRulesItemSourceConditionOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemSourceConditionOutput) ToGetAggregateConfigRulesItemSourceConditionOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemSourceConditionOutput {
+	return o
+}
+
+// Expected value.
+func (o GetAggregateConfigRulesItemSourceConditionOutput) DesiredValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemSourceCondition) string { return v.DesiredValue }).(pulumi.StringOutput)
+}
+
+// Compliance status when the condition is empty. Valid values: COMPLIANT, NON_COMPLIANT, and NOT_APPLICABLE.
+func (o GetAggregateConfigRulesItemSourceConditionOutput) EmptyAs() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemSourceCondition) string { return v.EmptyAs }).(pulumi.StringOutput)
+}
+
+// Operator.
+func (o GetAggregateConfigRulesItemSourceConditionOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemSourceCondition) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// Whether it is mandatory.
+func (o GetAggregateConfigRulesItemSourceConditionOutput) Required() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemSourceCondition) bool { return v.Required }).(pulumi.BoolOutput)
+}
+
+// Configuration path.
+func (o GetAggregateConfigRulesItemSourceConditionOutput) SelectPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemSourceCondition) string { return v.SelectPath }).(pulumi.StringOutput)
+}
+
+type GetAggregateConfigRulesItemSourceConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemSourceConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemSourceCondition)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemSourceConditionArrayOutput) ToGetAggregateConfigRulesItemSourceConditionArrayOutput() GetAggregateConfigRulesItemSourceConditionArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemSourceConditionArrayOutput) ToGetAggregateConfigRulesItemSourceConditionArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemSourceConditionArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemSourceConditionArrayOutput) Index(i pulumi.IntInput) GetAggregateConfigRulesItemSourceConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAggregateConfigRulesItemSourceCondition {
+		return vs[0].([]GetAggregateConfigRulesItemSourceCondition)[vs[1].(int)]
+	}).(GetAggregateConfigRulesItemSourceConditionOutput)
+}
+
+type GetAggregateConfigRulesItemTagsScope struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// GetAggregateConfigRulesItemTagsScopeInput is an input type that accepts GetAggregateConfigRulesItemTagsScopeArgs and GetAggregateConfigRulesItemTagsScopeOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemTagsScopeInput` via:
+//
+//	GetAggregateConfigRulesItemTagsScopeArgs{...}
+type GetAggregateConfigRulesItemTagsScopeInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemTagsScopeOutput() GetAggregateConfigRulesItemTagsScopeOutput
+	ToGetAggregateConfigRulesItemTagsScopeOutputWithContext(context.Context) GetAggregateConfigRulesItemTagsScopeOutput
+}
+
+type GetAggregateConfigRulesItemTagsScopeArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (GetAggregateConfigRulesItemTagsScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemTagsScope)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemTagsScopeArgs) ToGetAggregateConfigRulesItemTagsScopeOutput() GetAggregateConfigRulesItemTagsScopeOutput {
+	return i.ToGetAggregateConfigRulesItemTagsScopeOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemTagsScopeArgs) ToGetAggregateConfigRulesItemTagsScopeOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemTagsScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemTagsScopeOutput)
+}
+
+// GetAggregateConfigRulesItemTagsScopeArrayInput is an input type that accepts GetAggregateConfigRulesItemTagsScopeArray and GetAggregateConfigRulesItemTagsScopeArrayOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemTagsScopeArrayInput` via:
+//
+//	GetAggregateConfigRulesItemTagsScopeArray{ GetAggregateConfigRulesItemTagsScopeArgs{...} }
+type GetAggregateConfigRulesItemTagsScopeArrayInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemTagsScopeArrayOutput() GetAggregateConfigRulesItemTagsScopeArrayOutput
+	ToGetAggregateConfigRulesItemTagsScopeArrayOutputWithContext(context.Context) GetAggregateConfigRulesItemTagsScopeArrayOutput
+}
+
+type GetAggregateConfigRulesItemTagsScopeArray []GetAggregateConfigRulesItemTagsScopeInput
+
+func (GetAggregateConfigRulesItemTagsScopeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemTagsScope)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemTagsScopeArray) ToGetAggregateConfigRulesItemTagsScopeArrayOutput() GetAggregateConfigRulesItemTagsScopeArrayOutput {
+	return i.ToGetAggregateConfigRulesItemTagsScopeArrayOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemTagsScopeArray) ToGetAggregateConfigRulesItemTagsScopeArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemTagsScopeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemTagsScopeArrayOutput)
+}
+
+type GetAggregateConfigRulesItemTagsScopeOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemTagsScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemTagsScope)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemTagsScopeOutput) ToGetAggregateConfigRulesItemTagsScopeOutput() GetAggregateConfigRulesItemTagsScopeOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemTagsScopeOutput) ToGetAggregateConfigRulesItemTagsScopeOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemTagsScopeOutput {
+	return o
+}
+
+// Tag key.
+func (o GetAggregateConfigRulesItemTagsScopeOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemTagsScope) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o GetAggregateConfigRulesItemTagsScopeOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemTagsScope) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type GetAggregateConfigRulesItemTagsScopeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemTagsScopeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemTagsScope)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemTagsScopeArrayOutput) ToGetAggregateConfigRulesItemTagsScopeArrayOutput() GetAggregateConfigRulesItemTagsScopeArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemTagsScopeArrayOutput) ToGetAggregateConfigRulesItemTagsScopeArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemTagsScopeArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemTagsScopeArrayOutput) Index(i pulumi.IntInput) GetAggregateConfigRulesItemTagsScopeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAggregateConfigRulesItemTagsScope {
+		return vs[0].([]GetAggregateConfigRulesItemTagsScope)[vs[1].(int)]
+	}).(GetAggregateConfigRulesItemTagsScopeOutput)
+}
+
+type GetAggregateConfigRulesItemTriggerType struct {
+	// Triggering time period.
+	MaximumExecutionFrequency string `pulumi:"maximumExecutionFrequency"`
+	// Trigger Type.
+	MessageType string `pulumi:"messageType"`
+}
+
+// GetAggregateConfigRulesItemTriggerTypeInput is an input type that accepts GetAggregateConfigRulesItemTriggerTypeArgs and GetAggregateConfigRulesItemTriggerTypeOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemTriggerTypeInput` via:
+//
+//	GetAggregateConfigRulesItemTriggerTypeArgs{...}
+type GetAggregateConfigRulesItemTriggerTypeInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemTriggerTypeOutput() GetAggregateConfigRulesItemTriggerTypeOutput
+	ToGetAggregateConfigRulesItemTriggerTypeOutputWithContext(context.Context) GetAggregateConfigRulesItemTriggerTypeOutput
+}
+
+type GetAggregateConfigRulesItemTriggerTypeArgs struct {
+	// Triggering time period.
+	MaximumExecutionFrequency pulumi.StringInput `pulumi:"maximumExecutionFrequency"`
+	// Trigger Type.
+	MessageType pulumi.StringInput `pulumi:"messageType"`
+}
+
+func (GetAggregateConfigRulesItemTriggerTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemTriggerType)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemTriggerTypeArgs) ToGetAggregateConfigRulesItemTriggerTypeOutput() GetAggregateConfigRulesItemTriggerTypeOutput {
+	return i.ToGetAggregateConfigRulesItemTriggerTypeOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemTriggerTypeArgs) ToGetAggregateConfigRulesItemTriggerTypeOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemTriggerTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemTriggerTypeOutput)
+}
+
+// GetAggregateConfigRulesItemTriggerTypeArrayInput is an input type that accepts GetAggregateConfigRulesItemTriggerTypeArray and GetAggregateConfigRulesItemTriggerTypeArrayOutput values.
+// You can construct a concrete instance of `GetAggregateConfigRulesItemTriggerTypeArrayInput` via:
+//
+//	GetAggregateConfigRulesItemTriggerTypeArray{ GetAggregateConfigRulesItemTriggerTypeArgs{...} }
+type GetAggregateConfigRulesItemTriggerTypeArrayInput interface {
+	pulumi.Input
+
+	ToGetAggregateConfigRulesItemTriggerTypeArrayOutput() GetAggregateConfigRulesItemTriggerTypeArrayOutput
+	ToGetAggregateConfigRulesItemTriggerTypeArrayOutputWithContext(context.Context) GetAggregateConfigRulesItemTriggerTypeArrayOutput
+}
+
+type GetAggregateConfigRulesItemTriggerTypeArray []GetAggregateConfigRulesItemTriggerTypeInput
+
+func (GetAggregateConfigRulesItemTriggerTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemTriggerType)(nil)).Elem()
+}
+
+func (i GetAggregateConfigRulesItemTriggerTypeArray) ToGetAggregateConfigRulesItemTriggerTypeArrayOutput() GetAggregateConfigRulesItemTriggerTypeArrayOutput {
+	return i.ToGetAggregateConfigRulesItemTriggerTypeArrayOutputWithContext(context.Background())
+}
+
+func (i GetAggregateConfigRulesItemTriggerTypeArray) ToGetAggregateConfigRulesItemTriggerTypeArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemTriggerTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAggregateConfigRulesItemTriggerTypeArrayOutput)
+}
+
+type GetAggregateConfigRulesItemTriggerTypeOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemTriggerTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAggregateConfigRulesItemTriggerType)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemTriggerTypeOutput) ToGetAggregateConfigRulesItemTriggerTypeOutput() GetAggregateConfigRulesItemTriggerTypeOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemTriggerTypeOutput) ToGetAggregateConfigRulesItemTriggerTypeOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemTriggerTypeOutput {
+	return o
+}
+
+// Triggering time period.
+func (o GetAggregateConfigRulesItemTriggerTypeOutput) MaximumExecutionFrequency() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemTriggerType) string { return v.MaximumExecutionFrequency }).(pulumi.StringOutput)
+}
+
+// Trigger Type.
+func (o GetAggregateConfigRulesItemTriggerTypeOutput) MessageType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetAggregateConfigRulesItemTriggerType) string { return v.MessageType }).(pulumi.StringOutput)
+}
+
+type GetAggregateConfigRulesItemTriggerTypeArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAggregateConfigRulesItemTriggerTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAggregateConfigRulesItemTriggerType)(nil)).Elem()
+}
+
+func (o GetAggregateConfigRulesItemTriggerTypeArrayOutput) ToGetAggregateConfigRulesItemTriggerTypeArrayOutput() GetAggregateConfigRulesItemTriggerTypeArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemTriggerTypeArrayOutput) ToGetAggregateConfigRulesItemTriggerTypeArrayOutputWithContext(ctx context.Context) GetAggregateConfigRulesItemTriggerTypeArrayOutput {
+	return o
+}
+
+func (o GetAggregateConfigRulesItemTriggerTypeArrayOutput) Index(i pulumi.IntInput) GetAggregateConfigRulesItemTriggerTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAggregateConfigRulesItemTriggerType {
+		return vs[0].([]GetAggregateConfigRulesItemTriggerType)[vs[1].(int)]
+	}).(GetAggregateConfigRulesItemTriggerTypeOutput)
 }
 
 type GetCompliancePacksCompliancePackList struct {
@@ -3277,6 +6658,26 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AggregateCompliancePackConfigRuleArrayInput)(nil)).Elem(), AggregateCompliancePackConfigRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AggregateCompliancePackConfigRuleInputParameterInput)(nil)).Elem(), AggregateCompliancePackConfigRuleInputParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AggregateCompliancePackConfigRuleInputParameterArrayInput)(nil)).Elem(), AggregateCompliancePackConfigRuleInputParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleInput)(nil)).Elem(), AggregateConfigRuleConfigRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRulePtrInput)(nil)).Elem(), AggregateConfigRuleConfigRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleAnnotationInput)(nil)).Elem(), AggregateConfigRuleConfigRuleAnnotationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleAnnotationArrayInput)(nil)).Elem(), AggregateConfigRuleConfigRuleAnnotationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleInputParameterInput)(nil)).Elem(), AggregateConfigRuleConfigRuleInputParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleInputParameterArrayInput)(nil)).Elem(), AggregateConfigRuleConfigRuleInputParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleManageInputParameterInput)(nil)).Elem(), AggregateConfigRuleConfigRuleManageInputParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleManageInputParameterArrayInput)(nil)).Elem(), AggregateConfigRuleConfigRuleManageInputParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleSourceConditionInput)(nil)).Elem(), AggregateConfigRuleConfigRuleSourceConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleSourceConditionArrayInput)(nil)).Elem(), AggregateConfigRuleConfigRuleSourceConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleTagsScopeInput)(nil)).Elem(), AggregateConfigRuleConfigRuleTagsScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleTagsScopeArrayInput)(nil)).Elem(), AggregateConfigRuleConfigRuleTagsScopeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleTriggerTypeInput)(nil)).Elem(), AggregateConfigRuleConfigRuleTriggerTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleConfigRuleTriggerTypeArrayInput)(nil)).Elem(), AggregateConfigRuleConfigRuleTriggerTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleInputParameterInput)(nil)).Elem(), AggregateConfigRuleInputParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleInputParameterArrayInput)(nil)).Elem(), AggregateConfigRuleInputParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleTagsScopeInput)(nil)).Elem(), AggregateConfigRuleTagsScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleTagsScopeArrayInput)(nil)).Elem(), AggregateConfigRuleTagsScopeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleTriggerTypeInput)(nil)).Elem(), AggregateConfigRuleTriggerTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AggregateConfigRuleTriggerTypeArrayInput)(nil)).Elem(), AggregateConfigRuleTriggerTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AggregatorAggregatorAccountInput)(nil)).Elem(), AggregatorAggregatorAccountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AggregatorAggregatorAccountArrayInput)(nil)).Elem(), AggregatorAggregatorAccountArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CompliancePackConfigRuleInput)(nil)).Elem(), CompliancePackConfigRuleArgs{})
@@ -3289,6 +6690,27 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleTagsScopeArrayInput)(nil)).Elem(), RuleTagsScopeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleTriggerTypeInput)(nil)).Elem(), RuleTriggerTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleTriggerTypeArrayInput)(nil)).Elem(), RuleTriggerTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRuleEvaluationResultsItemInput)(nil)).Elem(), GetAggregateConfigRuleEvaluationResultsItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRuleEvaluationResultsItemArrayInput)(nil)).Elem(), GetAggregateConfigRuleEvaluationResultsItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRuleEvaluationResultsItemAnnotationInput)(nil)).Elem(), GetAggregateConfigRuleEvaluationResultsItemAnnotationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItemInput)(nil)).Elem(), GetAggregateConfigRuleResourceEvaluationResultsItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItemArrayInput)(nil)).Elem(), GetAggregateConfigRuleResourceEvaluationResultsItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationInput)(nil)).Elem(), GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagInput)(nil)).Elem(), GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayInput)(nil)).Elem(), GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemInput)(nil)).Elem(), GetAggregateConfigRulesItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemArrayInput)(nil)).Elem(), GetAggregateConfigRulesItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemAnnotationInput)(nil)).Elem(), GetAggregateConfigRulesItemAnnotationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemInputParameterInput)(nil)).Elem(), GetAggregateConfigRulesItemInputParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemInputParameterArrayInput)(nil)).Elem(), GetAggregateConfigRulesItemInputParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemManageInputParameterInput)(nil)).Elem(), GetAggregateConfigRulesItemManageInputParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemManageInputParameterArrayInput)(nil)).Elem(), GetAggregateConfigRulesItemManageInputParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemSourceConditionInput)(nil)).Elem(), GetAggregateConfigRulesItemSourceConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemSourceConditionArrayInput)(nil)).Elem(), GetAggregateConfigRulesItemSourceConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemTagsScopeInput)(nil)).Elem(), GetAggregateConfigRulesItemTagsScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemTagsScopeArrayInput)(nil)).Elem(), GetAggregateConfigRulesItemTagsScopeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemTriggerTypeInput)(nil)).Elem(), GetAggregateConfigRulesItemTriggerTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateConfigRulesItemTriggerTypeArrayInput)(nil)).Elem(), GetAggregateConfigRulesItemTriggerTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCompliancePacksCompliancePackListInput)(nil)).Elem(), GetCompliancePacksCompliancePackListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCompliancePacksCompliancePackListArrayInput)(nil)).Elem(), GetCompliancePacksCompliancePackListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDiscoveredResourcesFilterInput)(nil)).Elem(), GetDiscoveredResourcesFilterArgs{})
@@ -3321,6 +6743,26 @@ func init() {
 	pulumi.RegisterOutputType(AggregateCompliancePackConfigRuleArrayOutput{})
 	pulumi.RegisterOutputType(AggregateCompliancePackConfigRuleInputParameterOutput{})
 	pulumi.RegisterOutputType(AggregateCompliancePackConfigRuleInputParameterArrayOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRulePtrOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleAnnotationOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleAnnotationArrayOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleInputParameterOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleInputParameterArrayOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleManageInputParameterOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleManageInputParameterArrayOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleSourceConditionOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleSourceConditionArrayOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleTagsScopeOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleTagsScopeArrayOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleTriggerTypeOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleConfigRuleTriggerTypeArrayOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleInputParameterOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleInputParameterArrayOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleTagsScopeOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleTagsScopeArrayOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleTriggerTypeOutput{})
+	pulumi.RegisterOutputType(AggregateConfigRuleTriggerTypeArrayOutput{})
 	pulumi.RegisterOutputType(AggregatorAggregatorAccountOutput{})
 	pulumi.RegisterOutputType(AggregatorAggregatorAccountArrayOutput{})
 	pulumi.RegisterOutputType(CompliancePackConfigRuleOutput{})
@@ -3333,6 +6775,27 @@ func init() {
 	pulumi.RegisterOutputType(RuleTagsScopeArrayOutput{})
 	pulumi.RegisterOutputType(RuleTriggerTypeOutput{})
 	pulumi.RegisterOutputType(RuleTriggerTypeArrayOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRuleEvaluationResultsItemOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRuleEvaluationResultsItemArrayOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRuleEvaluationResultsItemAnnotationOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRuleResourceEvaluationResultsItemOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRuleResourceEvaluationResultsItemArrayOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRuleResourceEvaluationResultsItemAnnotationOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRuleResourceEvaluationResultsItemResourceTagArrayOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemArrayOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemAnnotationOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemInputParameterOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemInputParameterArrayOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemManageInputParameterOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemManageInputParameterArrayOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemSourceConditionOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemSourceConditionArrayOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemTagsScopeOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemTagsScopeArrayOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemTriggerTypeOutput{})
+	pulumi.RegisterOutputType(GetAggregateConfigRulesItemTriggerTypeArrayOutput{})
 	pulumi.RegisterOutputType(GetCompliancePacksCompliancePackListOutput{})
 	pulumi.RegisterOutputType(GetCompliancePacksCompliancePackListArrayOutput{})
 	pulumi.RegisterOutputType(GetDiscoveredResourcesFilterOutput{})

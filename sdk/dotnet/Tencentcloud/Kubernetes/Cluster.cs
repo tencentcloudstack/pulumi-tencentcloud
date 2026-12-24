@@ -991,7 +991,6 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Kubernetes
     ///   - [ModifyClusterImage](https://www.tencentcloud.com/search/?wd=ModifyClusterImage&amp;type=document&amp;lang=en)
     ///   - [ScaleInClusterMaster](https://www.tencentcloud.com/search/?wd=ScaleInClusterMaster&amp;type=document&amp;lang=en)
     ///   - [ScaleOutClusterMaster](https://www.tencentcloud.com/search/?wd=ScaleOutClusterMaster&amp;type=document&amp;lang=en)
-    ///   - [Send](https://www.tencentcloud.com/search/?wd=Send&amp;type=document&amp;lang=en)
     ///   - [UpdateClusterVersion](https://www.tencentcloud.com/document/api/457/39567)
     /// * Delete: [DeleteCluster](https://www.tencentcloud.com/document/api/457/33870)
     /// 

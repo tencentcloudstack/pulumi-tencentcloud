@@ -155,6 +155,11 @@ export type Route = import("./route").Route;
 export const Route: typeof import("./route").Route = null as any;
 utilities.lazyLoad(exports, ["Route"], () => require("./route"));
 
+export { SystemMaintenanceTimeConfigArgs, SystemMaintenanceTimeConfigState } from "./systemMaintenanceTimeConfig";
+export type SystemMaintenanceTimeConfig = import("./systemMaintenanceTimeConfig").SystemMaintenanceTimeConfig;
+export const SystemMaintenanceTimeConfig: typeof import("./systemMaintenanceTimeConfig").SystemMaintenanceTimeConfig = null as any;
+utilities.lazyLoad(exports, ["SystemMaintenanceTimeConfig"], () => require("./systemMaintenanceTimeConfig"));
+
 export { TopicArgs, TopicState } from "./topic";
 export type Topic = import("./topic").Topic;
 export const Topic: typeof import("./topic").Topic = null as any;
@@ -190,6 +195,8 @@ const _module = {
                 return new RenewInstance(name, <any>undefined, { urn })
             case "tencentcloud:Ckafka/route:Route":
                 return new Route(name, <any>undefined, { urn })
+            case "tencentcloud:Ckafka/systemMaintenanceTimeConfig:SystemMaintenanceTimeConfig":
+                return new SystemMaintenanceTimeConfig(name, <any>undefined, { urn })
             case "tencentcloud:Ckafka/topic:Topic":
                 return new Topic(name, <any>undefined, { urn })
             case "tencentcloud:Ckafka/user:User":
@@ -209,5 +216,6 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Ckafka/datahubTopic", _mo
 pulumi.runtime.registerResourceModule("tencentcloud", "Ckafka/instance", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Ckafka/renewInstance", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Ckafka/route", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Ckafka/systemMaintenanceTimeConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Ckafka/topic", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Ckafka/user", _module)

@@ -60,6 +60,11 @@ export type AutoDenyRules = import("./autoDenyRules").AutoDenyRules;
 export const AutoDenyRules: typeof import("./autoDenyRules").AutoDenyRules = null as any;
 utilities.lazyLoad(exports, ["AutoDenyRules"], () => require("./autoDenyRules"));
 
+export { BlockPageArgs, BlockPageState } from "./blockPage";
+export type BlockPage = import("./blockPage").BlockPage;
+export const BlockPage: typeof import("./blockPage").BlockPage = null as any;
+utilities.lazyLoad(exports, ["BlockPage"], () => require("./blockPage"));
+
 export { BotIdRuleArgs, BotIdRuleState } from "./botIdRule";
 export type BotIdRule = import("./botIdRule").BotIdRule;
 export const BotIdRule: typeof import("./botIdRule").BotIdRule = null as any;
@@ -144,6 +149,11 @@ export { GetCiphersArgs, GetCiphersResult, GetCiphersOutputArgs } from "./getCip
 export const getCiphers: typeof import("./getCiphers").getCiphers = null as any;
 export const getCiphersOutput: typeof import("./getCiphers").getCiphersOutput = null as any;
 utilities.lazyLoad(exports, ["getCiphers","getCiphersOutput"], () => require("./getCiphers"));
+
+export { GetCustomPageRuleArgs, GetCustomPageRuleResult, GetCustomPageRuleOutputArgs } from "./getCustomPageRule";
+export const getCustomPageRule: typeof import("./getCustomPageRule").getCustomPageRule = null as any;
+export const getCustomPageRuleOutput: typeof import("./getCustomPageRule").getCustomPageRuleOutput = null as any;
+utilities.lazyLoad(exports, ["getCustomPageRule","getCustomPageRuleOutput"], () => require("./getCustomPageRule"));
 
 export { GetDomainsArgs, GetDomainsResult, GetDomainsOutputArgs } from "./getDomains";
 export const getDomains: typeof import("./getDomains").getDomains = null as any;
@@ -250,6 +260,11 @@ export type RateLimit = import("./rateLimit").RateLimit;
 export const RateLimit: typeof import("./rateLimit").RateLimit = null as any;
 utilities.lazyLoad(exports, ["RateLimit"], () => require("./rateLimit"));
 
+export { ResponsePageArgs, ResponsePageState } from "./responsePage";
+export type ResponsePage = import("./responsePage").ResponsePage;
+export const ResponsePage: typeof import("./responsePage").ResponsePage = null as any;
+utilities.lazyLoad(exports, ["ResponsePage"], () => require("./responsePage"));
+
 export { SaasDomainArgs, SaasDomainState } from "./saasDomain";
 export type SaasDomain = import("./saasDomain").SaasDomain;
 export const SaasDomain: typeof import("./saasDomain").SaasDomain = null as any;
@@ -297,6 +312,8 @@ const _module = {
                 return new AttackWhiteRule(name, <any>undefined, { urn })
             case "tencentcloud:Waf/autoDenyRules:AutoDenyRules":
                 return new AutoDenyRules(name, <any>undefined, { urn })
+            case "tencentcloud:Waf/blockPage:BlockPage":
+                return new BlockPage(name, <any>undefined, { urn })
             case "tencentcloud:Waf/botIdRule:BotIdRule":
                 return new BotIdRule(name, <any>undefined, { urn })
             case "tencentcloud:Waf/botSceneStatusConfig:BotSceneStatusConfig":
@@ -343,6 +360,8 @@ const _module = {
                 return new ProtectionMode(name, <any>undefined, { urn })
             case "tencentcloud:Waf/rateLimit:RateLimit":
                 return new RateLimit(name, <any>undefined, { urn })
+            case "tencentcloud:Waf/responsePage:ResponsePage":
+                return new ResponsePage(name, <any>undefined, { urn })
             case "tencentcloud:Waf/saasDomain:SaasDomain":
                 return new SaasDomain(name, <any>undefined, { urn })
             case "tencentcloud:Waf/saasInstance:SaasInstance":
@@ -367,6 +386,7 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Waf/apiSecSensitiveSceneR
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/apiSecSensitiveWhiteRule", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/attackWhiteRule", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/autoDenyRules", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Waf/blockPage", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/botIdRule", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/botSceneStatusConfig", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/botSceneUcbRule", _module)
@@ -390,6 +410,7 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Waf/owaspRuleTypeConfig",
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/owaspWhiteRule", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/protectionMode", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/rateLimit", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Waf/responsePage", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/saasDomain", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/saasInstance", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Waf/wafObject", _module)

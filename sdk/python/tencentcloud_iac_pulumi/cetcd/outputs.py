@@ -3,6 +3,7 @@
 
 import builtins as _builtins
 import sys
+from collections.abc import Sequence
 
 import pulumi
 import pulumi.runtime
@@ -14,7 +15,11 @@ else:
 
 __all__ = [
     'GetAvailableVersionsVersionResult',
+    'GetInstancesEtcdMemberResult',
+    'GetInstancesEtcdResult',
+    'GetInstancesFilterResult',
     'GetRegionsRegionResult',
+    'GetRpcMethodListMethodListResult',
 ]
 
 @pulumi.output_type
@@ -55,6 +60,192 @@ class GetAvailableVersionsVersionResult(dict):
         Version information. Note: this field may return null, indicating that no valid values can be obtained.
         """
         return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetInstancesEtcdResult(dict):
+    def __init__(__self__, *,
+                 deletion_protection: _builtins.bool,
+                 description: _builtins.str,
+                 endpoint: _builtins.str,
+                 instance_id: _builtins.str,
+                 members: Sequence['outputs.GetInstancesEtcdMemberResult'],
+                 name: _builtins.str,
+                 status: _builtins.str,
+                 version: _builtins.str,
+                 vpc_id: _builtins.str):
+        """
+        :param _builtins.bool deletion_protection: Deletion protection. true enables deletion protection; false disables it. Note: This field may return null, indicating that no valid values can be obtained.
+        :param _builtins.str description: Instance description. Note: This field may return null, indicating that no valid values can be obtained.
+        :param _builtins.str endpoint: Public access endpoint. Note: This field may return null, indicating that no valid values can be obtained.
+        :param _builtins.str instance_id: Instance ID.
+        :param Sequence['GetInstancesEtcdMemberArgs'] members: etcd member information. Note: This field may return null, indicating that no valid values can be obtained.
+        :param _builtins.str name: Instance name.
+        :param _builtins.str status: Instance status.
+        :param _builtins.str version: etcd version.
+        :param _builtins.str vpc_id: VPC ID of the instance.
+        """
+        pulumi.set(__self__, "deletion_protection", deletion_protection)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "endpoint", endpoint)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "members", members)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "version", version)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="deletionProtection")
+    def deletion_protection(self) -> _builtins.bool:
+        """
+        Deletion protection. true enables deletion protection; false disables it. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "deletion_protection")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Instance description. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def endpoint(self) -> _builtins.str:
+        """
+        Public access endpoint. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        Instance ID.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def members(self) -> Sequence['outputs.GetInstancesEtcdMemberResult']:
+        """
+        etcd member information. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "members")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Instance name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Instance status.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        etcd version.
+        """
+        return pulumi.get(self, "version")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> _builtins.str:
+        """
+        VPC ID of the instance.
+        """
+        return pulumi.get(self, "vpc_id")
+
+
+@pulumi.output_type
+class GetInstancesEtcdMemberResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 status: _builtins.str,
+                 version: _builtins.str,
+                 zone: _builtins.str):
+        """
+        :param _builtins.str name: Instance name.
+        :param _builtins.str status: Instance status.
+        :param _builtins.str version: etcd version.
+        :param _builtins.str zone: Availability zone.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "version", version)
+        pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Instance name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Instance status.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        etcd version.
+        """
+        return pulumi.get(self, "version")
+
+    @_builtins.property
+    @pulumi.getter
+    def zone(self) -> _builtins.str:
+        """
+        Availability zone.
+        """
+        return pulumi.get(self, "zone")
+
+
+@pulumi.output_type
+class GetInstancesFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str name: Property name. When multiple filters are specified, the relationship between filters is logical AND.
+        :param Sequence[_builtins.str] values: Property values. When the same filter has multiple values, the relationship between the values under the same filter is logical OR.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Property name. When multiple filters are specified, the relationship between filters is logical AND.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Property values. When the same filter has multiple values, the relationship between the values under the same filter is logical OR.
+        """
+        return pulumi.get(self, "values")
 
 
 @pulumi.output_type
@@ -128,5 +319,23 @@ class GetRegionsRegionResult(dict):
         Region status. Note: this field may return null, indicating that no valid values can be obtained.
         """
         return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetRpcMethodListMethodListResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str):
+        """
+        :param _builtins.str name: Method name.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Method name.
+        """
+        return pulumi.get(self, "name")
 
 

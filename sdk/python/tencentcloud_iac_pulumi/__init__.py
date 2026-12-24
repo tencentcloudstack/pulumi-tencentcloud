@@ -87,6 +87,8 @@ if typing.TYPE_CHECKING:
     clb = __clb
     import tencentcloud_iac_pulumi.clickhouse as __clickhouse
     clickhouse = __clickhouse
+    import tencentcloud_iac_pulumi.cloudaudit as __cloudaudit
+    cloudaudit = __cloudaudit
     import tencentcloud_iac_pulumi.cls as __cls
     cls = __cls
     import tencentcloud_iac_pulumi.config as __config
@@ -305,6 +307,8 @@ if typing.TYPE_CHECKING:
     teo = __teo
     import tencentcloud_iac_pulumi.thpc as __thpc
     thpc = __thpc
+    import tencentcloud_iac_pulumi.tione as __tione
+    tione = __tione
     import tencentcloud_iac_pulumi.tokenhub as __tokenhub
     tokenhub = __tokenhub
     import tencentcloud_iac_pulumi.trocket as __trocket
@@ -370,6 +374,7 @@ else:
     classic = _utilities.lazy_import('tencentcloud_iac_pulumi.classic')
     clb = _utilities.lazy_import('tencentcloud_iac_pulumi.clb')
     clickhouse = _utilities.lazy_import('tencentcloud_iac_pulumi.clickhouse')
+    cloudaudit = _utilities.lazy_import('tencentcloud_iac_pulumi.cloudaudit')
     cls = _utilities.lazy_import('tencentcloud_iac_pulumi.cls')
     config = _utilities.lazy_import('tencentcloud_iac_pulumi.config')
     controlcenter = _utilities.lazy_import('tencentcloud_iac_pulumi.controlcenter')
@@ -479,6 +484,7 @@ else:
     tem = _utilities.lazy_import('tencentcloud_iac_pulumi.tem')
     teo = _utilities.lazy_import('tencentcloud_iac_pulumi.teo')
     thpc = _utilities.lazy_import('tencentcloud_iac_pulumi.thpc')
+    tione = _utilities.lazy_import('tencentcloud_iac_pulumi.tione')
     tokenhub = _utilities.lazy_import('tencentcloud_iac_pulumi.tokenhub')
     trocket = _utilities.lazy_import('tencentcloud_iac_pulumi.trocket')
     tse = _utilities.lazy_import('tencentcloud_iac_pulumi.tse')
@@ -2322,6 +2328,14 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Ckafka/systemMaintenanceTimeConfig",
+  "fqn": "tencentcloud_iac_pulumi.ckafka",
+  "classes": {
+   "tencentcloud:Ckafka/systemMaintenanceTimeConfig:SystemMaintenanceTimeConfig": "SystemMaintenanceTimeConfig"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Ckafka/topic",
   "fqn": "tencentcloud_iac_pulumi.ckafka",
   "classes": {
@@ -2822,6 +2836,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.config",
   "classes": {
    "tencentcloud:Config/aggregateCompliancePack:AggregateCompliancePack": "AggregateCompliancePack"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Config/aggregateConfigRule",
+  "fqn": "tencentcloud_iac_pulumi.config",
+  "classes": {
+   "tencentcloud:Config/aggregateConfigRule:AggregateConfigRule": "AggregateConfigRule"
   }
  },
  {
@@ -5758,6 +5780,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.kubernetes",
   "classes": {
    "tencentcloud:Kubernetes/healthCheckPolicy:HealthCheckPolicy": "HealthCheckPolicy"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Kubernetes/imageCache",
+  "fqn": "tencentcloud_iac_pulumi.kubernetes",
+  "classes": {
+   "tencentcloud:Kubernetes/imageCache:ImageCache": "ImageCache"
   }
  },
  {
@@ -9850,6 +9880,14 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Teo/logStore",
+  "fqn": "tencentcloud_iac_pulumi.teo",
+  "classes": {
+   "tencentcloud:Teo/logStore:LogStore": "LogStore"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Teo/multiPathGateway",
   "fqn": "tencentcloud_iac_pulumi.teo",
   "classes": {
@@ -10022,6 +10060,22 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.thpc",
   "classes": {
    "tencentcloud:Thpc/workspaces:Workspaces": "Workspaces"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tione/export",
+  "fqn": "tencentcloud_iac_pulumi.tione",
+  "classes": {
+   "tencentcloud:Tione/export:Export": "Export"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tione/modelService",
+  "fqn": "tencentcloud_iac_pulumi.tione",
+  "classes": {
+   "tencentcloud:Tione/modelService:ModelService": "ModelService"
   }
  },
  {
@@ -11002,6 +11056,14 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Waf/blockPage",
+  "fqn": "tencentcloud_iac_pulumi.waf",
+  "classes": {
+   "tencentcloud:Waf/blockPage:BlockPage": "BlockPage"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Waf/botIdRule",
   "fqn": "tencentcloud_iac_pulumi.waf",
   "classes": {
@@ -11182,6 +11244,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.waf",
   "classes": {
    "tencentcloud:Waf/rateLimit:RateLimit": "RateLimit"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Waf/responsePage",
+  "fqn": "tencentcloud_iac_pulumi.waf",
+  "classes": {
+   "tencentcloud:Waf/responsePage:ResponsePage": "ResponsePage"
   }
  },
  {
@@ -11414,6 +11484,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.wedata",
   "classes": {
    "tencentcloud:Wedata/resourceFolder:ResourceFolder": "ResourceFolder"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Wedata/resourceGroup",
+  "fqn": "tencentcloud_iac_pulumi.wedata",
+  "classes": {
+   "tencentcloud:Wedata/resourceGroup:ResourceGroup": "ResourceGroup"
   }
  },
  {

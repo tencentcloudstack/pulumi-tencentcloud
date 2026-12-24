@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "tencentcloud:Config/aggregateCompliancePack:AggregateCompliancePack":
 		r = &AggregateCompliancePack{}
+	case "tencentcloud:Config/aggregateConfigRule:AggregateConfigRule":
+		r = &AggregateConfigRule{}
 	case "tencentcloud:Config/aggregator:Aggregator":
 		r = &Aggregator{}
 	case "tencentcloud:Config/alarmPolicy:AlarmPolicy":
@@ -59,6 +61,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Config/aggregateCompliancePack",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Config/aggregateConfigRule",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

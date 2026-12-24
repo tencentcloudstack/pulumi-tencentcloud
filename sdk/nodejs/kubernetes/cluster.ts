@@ -700,7 +700,6 @@ import * as utilities from "../utilities";
  *   - [ModifyClusterImage](https://www.tencentcloud.com/search/?wd=ModifyClusterImage&type=document&lang=en)
  *   - [ScaleInClusterMaster](https://www.tencentcloud.com/search/?wd=ScaleInClusterMaster&type=document&lang=en)
  *   - [ScaleOutClusterMaster](https://www.tencentcloud.com/search/?wd=ScaleOutClusterMaster&type=document&lang=en)
- *   - [Send](https://www.tencentcloud.com/search/?wd=Send&type=document&lang=en)
  *   - [UpdateClusterVersion](https://www.tencentcloud.com/document/api/457/39567)
  * * Delete: [DeleteCluster](https://www.tencentcloud.com/document/api/457/33870)
  *

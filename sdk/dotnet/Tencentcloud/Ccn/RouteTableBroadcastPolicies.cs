@@ -126,7 +126,6 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ccn
     /// * Create: [ReplaceCcnRouteTableBroadcastPolicys](https://www.tencentcloud.com/search/?wd=ReplaceCcnRouteTableBroadcastPolicys&amp;type=document&amp;lang=en)
     /// * Read: [DescribeCcnRouteTableBroadcastPolicys](https://www.tencentcloud.com/search/?wd=DescribeCcnRouteTableBroadcastPolicys&amp;type=document&amp;lang=en)
     /// * Update: [ReplaceCcnRouteTableBroadcastPolicys](https://www.tencentcloud.com/search/?wd=ReplaceCcnRouteTableBroadcastPolicys&amp;type=document&amp;lang=en)
-    /// * Delete: [Send](https://www.tencentcloud.com/search/?wd=Send&amp;type=document&amp;lang=en)
     /// 
     /// ## Import
     /// 

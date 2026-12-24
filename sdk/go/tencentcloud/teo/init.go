@@ -93,6 +93,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &L7AccSetting{}
 	case "tencentcloud:Teo/loadBalancer:LoadBalancer":
 		r = &LoadBalancer{}
+	case "tencentcloud:Teo/logStore:LogStore":
+		r = &LogStore{}
 	case "tencentcloud:Teo/multiPathGateway:MultiPathGateway":
 		r = &MultiPathGateway{}
 	case "tencentcloud:Teo/multiPathGatewayLine:MultiPathGatewayLine":
@@ -326,6 +328,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Teo/loadBalancer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Teo/logStore",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
