@@ -305,6 +305,7 @@ Resources are created with functions called constructors. To learn more about de
                      <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
                      <span class="nx">cluster_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                      <span class="nx">instance_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                     <span class="nx">auto_voucher</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
                      <span class="nx">force_delete</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
                      <span class="nx">instance_cpu_core</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
                      <span class="nx">instance_maintain_duration</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
@@ -531,6 +532,14 @@ The ReadonlyInstance resource accepts the following [input](/docs/intro/concepts
     </dt>
     <dd>Instance name.</dd><dt class="property-optional"
             title="Optional">
+        <span id="autovoucher_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_csharp" style="color: inherit; text-decoration: inherit;">Auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional"
+            title="Optional">
         <span id="forcedelete_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#forcedelete_csharp" style="color: inherit; text-decoration: inherit;">Force<wbr>Delete</a>
 </span>
@@ -616,6 +625,14 @@ The ReadonlyInstance resource accepts the following [input](/docs/intro/concepts
         <span class="property-type">string</span>
     </dt>
     <dd>Instance name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autovoucher_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_go" style="color: inherit; text-decoration: inherit;">Auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="forcedelete_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#forcedelete_go" style="color: inherit; text-decoration: inherit;">Force<wbr>Delete</a>
@@ -703,6 +720,14 @@ The ReadonlyInstance resource accepts the following [input](/docs/intro/concepts
     </dt>
     <dd>Instance name.</dd><dt class="property-optional"
             title="Optional">
+        <span id="auto_voucher_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_voucher_hcl" style="color: inherit; text-decoration: inherit;">auto_<wbr>voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional"
+            title="Optional">
         <span id="force_delete_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#force_delete_hcl" style="color: inherit; text-decoration: inherit;">force_<wbr>delete</a>
 </span>
@@ -788,6 +813,14 @@ The ReadonlyInstance resource accepts the following [input](/docs/intro/concepts
         <span class="property-type">String</span>
     </dt>
     <dd>Instance name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autovoucher_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_java" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="forcedelete_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#forcedelete_java" style="color: inherit; text-decoration: inherit;">force<wbr>Delete</a>
@@ -875,6 +908,14 @@ The ReadonlyInstance resource accepts the following [input](/docs/intro/concepts
     </dt>
     <dd>Instance name.</dd><dt class="property-optional"
             title="Optional">
+        <span id="autovoucher_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_nodejs" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional"
+            title="Optional">
         <span id="forcedelete_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#forcedelete_nodejs" style="color: inherit; text-decoration: inherit;">force<wbr>Delete</a>
 </span>
@@ -961,6 +1002,14 @@ The ReadonlyInstance resource accepts the following [input](/docs/intro/concepts
     </dt>
     <dd>Instance name.</dd><dt class="property-optional"
             title="Optional">
+        <span id="auto_voucher_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_voucher_python" style="color: inherit; text-decoration: inherit;">auto_<wbr>voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional"
+            title="Optional">
         <span id="force_delete_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#force_delete_python" style="color: inherit; text-decoration: inherit;">force_<wbr>delete</a>
 </span>
@@ -1046,6 +1095,14 @@ The ReadonlyInstance resource accepts the following [input](/docs/intro/concepts
         <span class="property-type">String</span>
     </dt>
     <dd>Instance name.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autovoucher_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_yaml" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional"
             title="Optional">
         <span id="forcedelete_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#forcedelete_yaml" style="color: inherit; text-decoration: inherit;">force<wbr>Delete</a>
@@ -1351,6 +1408,7 @@ Get an existing ReadonlyInstance resource's state with the given name, ID, and o
 <span class="k">def </span><span class="nf">get</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">id</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
+        <span class="nx">auto_voucher</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">cluster_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">force_delete</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
         <span class="nx">instance_cpu_core</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
@@ -1575,7 +1633,15 @@ The following state arguments are supported:
 
 <div>
 <pulumi-choosable type="language" values="csharp">
-<dl class="resources-properties"><dt class="property-optional property-replacement"
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_csharp" style="color: inherit; text-decoration: inherit;">Auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_clusterid_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_clusterid_csharp" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Id</a>
@@ -1677,7 +1743,15 @@ The following state arguments are supported:
 
 <div>
 <pulumi-choosable type="language" values="go">
-<dl class="resources-properties"><dt class="property-optional property-replacement"
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_go" style="color: inherit; text-decoration: inherit;">Auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_clusterid_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_clusterid_go" style="color: inherit; text-decoration: inherit;">Cluster<wbr>Id</a>
@@ -1779,7 +1853,15 @@ The following state arguments are supported:
 
 <div>
 <pulumi-choosable type="language" values="hcl">
-<dl class="resources-properties"><dt class="property-optional property-replacement"
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_auto_voucher_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_auto_voucher_hcl" style="color: inherit; text-decoration: inherit;">auto_<wbr>voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_cluster_id_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cluster_id_hcl" style="color: inherit; text-decoration: inherit;">cluster_<wbr>id</a>
@@ -1881,7 +1963,15 @@ The following state arguments are supported:
 
 <div>
 <pulumi-choosable type="language" values="java">
-<dl class="resources-properties"><dt class="property-optional property-replacement"
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_java" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_clusterid_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_clusterid_java" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id</a>
@@ -1983,7 +2073,15 @@ The following state arguments are supported:
 
 <div>
 <pulumi-choosable type="language" values="javascript,typescript">
-<dl class="resources-properties"><dt class="property-optional property-replacement"
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_nodejs" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_clusterid_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_clusterid_nodejs" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id</a>
@@ -2085,7 +2183,15 @@ The following state arguments are supported:
 
 <div>
 <pulumi-choosable type="language" values="python">
-<dl class="resources-properties"><dt class="property-optional property-replacement"
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_auto_voucher_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_auto_voucher_python" style="color: inherit; text-decoration: inherit;">auto_<wbr>voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_cluster_id_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_cluster_id_python" style="color: inherit; text-decoration: inherit;">cluster_<wbr>id</a>
@@ -2187,7 +2293,15 @@ The following state arguments are supported:
 
 <div>
 <pulumi-choosable type="language" values="yaml">
-<dl class="resources-properties"><dt class="property-optional property-replacement"
+<dl class="resources-properties"><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_yaml" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_clusterid_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_clusterid_yaml" style="color: inherit; text-decoration: inherit;">cluster<wbr>Id</a>

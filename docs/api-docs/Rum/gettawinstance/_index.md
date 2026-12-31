@@ -218,7 +218,7 @@ data "tencentcloud_rum_gettawinstance" "tawInstance" {
 
 This data source queries the following TencentCloud APIs:
 
-* Read: [DescribeTawInstances](https://www.tencentcloud.com/document/api/1131/45302)
+* Read: [DescribeTawInstances](https://www.tencentcloud.com/search/?wd=DescribeTawInstances&type=document&lang=en)
 
 
 

@@ -2,7 +2,7 @@
 ---
 title: "Instance"
 title_tag: "tencentcloud.Cdwdoris.Instance"
-meta_desc: "Provides a resource to create a CDWDoris instance"
+meta_desc: "Provides a resource to create a CDWDoris instance NOTE: Modifying feSpec and beSpec (scale out, scale in and specName change) is only supported for."
 layout: api
 no_edit_this_page: true
 outputs:
@@ -15,6 +15,20 @@ outputs:
 <!-- Do not edit by hand unless you're certain you know what you are doing! -->
 
 Provides a resource to create a CDWDoris instance
+
+> **NOTE:** Modifying `feSpec` and `beSpec` (scale out, scale in and `specName` change) is only supported for instances with `isSsc = false`.
+> **NOTE:** `haFlag`, `haType` and `fe_spec.count` are coupled and must be consistent, otherwise the cloud API rejects the request with an invalid parameter error.
+
+| `haFlag` | `haType` | Meaning | `fe_spec.count` |
+|---------|---------|-------|---------------|
+| `false`   | `0`       | Non-high availability, only one FE is deployed | must be `1` |
+| `true`    | `1`       | Read high availability | `>= 3` and odd |
+| `true`    | `2`       | Read and write high availability | `>= 5` and odd |
+
+- `haFlag` tells whether high availability is enabled: use `false` together with `haType = 0`, and `true` together with `haType = 1` or `2`.
+- `haType` decides how many FEs have to be deployed, while `fe_spec.count` is the FE count of the instance, so it must satisfy the requirement of the `haType` in use.
+- `haFlag` is immutable after creation. `haType` has no dedicated update API, it is only sent on creation and along with FE scale out/in.
+- When `fe_spec.count` is changed later (scale out/in), the resulting FE count must still satisfy the `haType` in use and stay odd for `haType = 1`/`2`.
 
 ## Example Usage
 
@@ -1161,10 +1175,14 @@ This resource interacts with the following TencentCloud APIs:
   - [DescribeInstance](https://www.tencentcloud.com/search/?wd=DescribeInstance&type=document&lang=en)
   - [DescribeWorkloadGroup](https://www.tencentcloud.com/search/?wd=DescribeWorkloadGroup&type=document&lang=en)
 * Update:
+  - [DescribeInstanceNodes](https://www.tencentcloud.com/search/?wd=DescribeInstanceNodes&type=document&lang=en)
   - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
   - [ModifyInstance](https://www.tencentcloud.com/search/?wd=ModifyInstance&type=document&lang=en)
   - [ModifySecurityGroups](https://www.tencentcloud.com/search/?wd=ModifySecurityGroups&type=document&lang=en)
   - [ModifyWorkloadGroupStatus](https://www.tencentcloud.com/search/?wd=ModifyWorkloadGroupStatus&type=document&lang=en)
+  - [ReduceInstance](https://www.tencentcloud.com/search/?wd=ReduceInstance&type=document&lang=en)
+  - [ScaleOutInstance](https://www.tencentcloud.com/search/?wd=ScaleOutInstance&type=document&lang=en)
+  - [ScaleUpInstance](https://www.tencentcloud.com/search/?wd=ScaleUpInstance&type=document&lang=en)
 * Delete:
   - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
   - [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
@@ -1203,17 +1221,18 @@ Resources are created with functions called constructors. To learn more about de
              <span class="nx">charge_properties</span><span class="p">:</span> <span class="nx">Optional[InstanceChargePropertiesArgs]</span> = None<span class="p">,</span>
              <span class="nx">workload_group_status</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
              <span class="nx">doris_user_pwd</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+             <span class="nx">be_spec</span><span class="p">:</span> <span class="nx">Optional[InstanceBeSpecArgs]</span> = None<span class="p">,</span>
              <span class="nx">user_vpc_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
              <span class="nx">fe_spec</span><span class="p">:</span> <span class="nx">Optional[InstanceFeSpecArgs]</span> = None<span class="p">,</span>
              <span class="nx">ha_flag</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
-             <span class="nx">be_spec</span><span class="p">:</span> <span class="nx">Optional[InstanceBeSpecArgs]</span> = None<span class="p">,</span>
-             <span class="nx">instance_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
              <span class="nx">user_subnet_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-             <span class="nx">ha_type</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+             <span class="nx">instance_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+             <span class="nx">eip</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+             <span class="nx">is_ssc</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
              <span class="nx">security_group_ids</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
              <span class="nx">tags</span><span class="p">:</span> <span class="nx">Optional[Sequence[InstanceTagArgs]]</span> = None<span class="p">,</span>
              <span class="nx">user_multi_zone_infos</span><span class="p">:</span> <span class="nx">Optional[InstanceUserMultiZoneInfosArgs]</span> = None<span class="p">,</span>
-             <span class="nx">is_ssc</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
+             <span class="nx">ha_type</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
              <span class="nx">enable_multi_zones</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
              <span class="nx">disk_encrypt</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
              <span class="nx">case_sensitive</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">)</span></code></pre></div>
@@ -1425,7 +1444,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cdwdoris.<wbr>Inputs.<wbr>Instance<wbr>Be<wbr>Spec</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-required"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="chargeproperties_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargeproperties_csharp" style="color: inherit; text-decoration: inherit;">Charge<wbr>Properties</a>
@@ -1449,7 +1468,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cdwdoris.<wbr>Inputs.<wbr>Instance<wbr>Fe<wbr>Spec</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-required"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="haflag_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#haflag_csharp" style="color: inherit; text-decoration: inherit;">Ha<wbr>Flag</a>
@@ -1523,6 +1542,14 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
     </dt>
     <dd>Disk encryption. Immutable after creation. <code>0</code> - disable, <code>1</code> - enable. Default is <code>0</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="eip_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#eip_csharp" style="color: inherit; text-decoration: inherit;">Eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enablemultizones_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enablemultizones_csharp" style="color: inherit; text-decoration: inherit;">Enable<wbr>Multi<wbr>Zones</a>
 </span>
@@ -1583,7 +1610,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Instance<wbr>Be<wbr>Spec<wbr>Args</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-required"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="chargeproperties_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargeproperties_go" style="color: inherit; text-decoration: inherit;">Charge<wbr>Properties</a>
@@ -1607,7 +1634,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Instance<wbr>Fe<wbr>Spec<wbr>Args</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-required"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="haflag_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#haflag_go" style="color: inherit; text-decoration: inherit;">Ha<wbr>Flag</a>
@@ -1681,6 +1708,14 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
     </dt>
     <dd>Disk encryption. Immutable after creation. <code>0</code> - disable, <code>1</code> - enable. Default is <code>0</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="eip_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#eip_go" style="color: inherit; text-decoration: inherit;">Eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enablemultizones_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enablemultizones_go" style="color: inherit; text-decoration: inherit;">Enable<wbr>Multi<wbr>Zones</a>
 </span>
@@ -1741,7 +1776,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">object</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-required"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="charge_properties_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_properties_hcl" style="color: inherit; text-decoration: inherit;">charge_<wbr>properties</a>
@@ -1765,7 +1800,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">object</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-required"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="ha_flag_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ha_flag_hcl" style="color: inherit; text-decoration: inherit;">ha_<wbr>flag</a>
@@ -1839,6 +1874,14 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
     </dt>
     <dd>Disk encryption. Immutable after creation. <code>0</code> - disable, <code>1</code> - enable. Default is <code>0</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="eip_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#eip_hcl" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enable_multi_zones_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enable_multi_zones_hcl" style="color: inherit; text-decoration: inherit;">enable_<wbr>multi_<wbr>zones</a>
 </span>
@@ -1899,7 +1942,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Instance<wbr>Be<wbr>Spec</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-required"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="chargeproperties_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargeproperties_java" style="color: inherit; text-decoration: inherit;">charge<wbr>Properties</a>
@@ -1923,7 +1966,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Instance<wbr>Fe<wbr>Spec</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-required"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="haflag_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#haflag_java" style="color: inherit; text-decoration: inherit;">ha<wbr>Flag</a>
@@ -1997,6 +2040,14 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
     </dt>
     <dd>Disk encryption. Immutable after creation. <code>0</code> - disable, <code>1</code> - enable. Default is <code>0</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="eip_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#eip_java" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enablemultizones_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enablemultizones_java" style="color: inherit; text-decoration: inherit;">enable<wbr>Multi<wbr>Zones</a>
 </span>
@@ -2057,7 +2108,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Instance<wbr>Be<wbr>Spec</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-required"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="chargeproperties_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargeproperties_nodejs" style="color: inherit; text-decoration: inherit;">charge<wbr>Properties</a>
@@ -2081,7 +2132,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Instance<wbr>Fe<wbr>Spec</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-required"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="haflag_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#haflag_nodejs" style="color: inherit; text-decoration: inherit;">ha<wbr>Flag</a>
@@ -2155,6 +2206,14 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
     </dt>
     <dd>Disk encryption. Immutable after creation. <code>0</code> - disable, <code>1</code> - enable. Default is <code>0</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="eip_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#eip_nodejs" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enablemultizones_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enablemultizones_nodejs" style="color: inherit; text-decoration: inherit;">enable<wbr>Multi<wbr>Zones</a>
 </span>
@@ -2215,7 +2274,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Instance<wbr>Be<wbr>Spec<wbr>Args</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-required"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="charge_properties_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_properties_python" style="color: inherit; text-decoration: inherit;">charge_<wbr>properties</a>
@@ -2239,7 +2298,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Instance<wbr>Fe<wbr>Spec<wbr>Args</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-required"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="ha_flag_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#ha_flag_python" style="color: inherit; text-decoration: inherit;">ha_<wbr>flag</a>
@@ -2313,6 +2372,14 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
     </dt>
     <dd>Disk encryption. Immutable after creation. <code>0</code> - disable, <code>1</code> - enable. Default is <code>0</code>.</dd><dt class="property-optional"
             title="Optional">
+        <span id="eip_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#eip_python" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="enable_multi_zones_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enable_multi_zones_python" style="color: inherit; text-decoration: inherit;">enable_<wbr>multi_<wbr>zones</a>
 </span>
@@ -2373,7 +2440,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Property Map</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-required"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="chargeproperties_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargeproperties_yaml" style="color: inherit; text-decoration: inherit;">charge<wbr>Properties</a>
@@ -2397,7 +2464,7 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Property Map</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-required"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-required"
             title="Required">
         <span id="haflag_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#haflag_yaml" style="color: inherit; text-decoration: inherit;">ha<wbr>Flag</a>
@@ -2470,6 +2537,14 @@ The Instance resource accepts the following [input](/docs/intro/concepts/inputs-
         <span class="property-type">Number</span>
     </dt>
     <dd>Disk encryption. Immutable after creation. <code>0</code> - disable, <code>1</code> - enable. Default is <code>0</code>.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="eip_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#eip_yaml" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
             title="Optional">
         <span id="enablemultizones_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#enablemultizones_yaml" style="color: inherit; text-decoration: inherit;">enable<wbr>Multi<wbr>Zones</a>
@@ -2652,6 +2727,7 @@ Get an existing Instance resource's state with the given name, ID, and optional 
         <span class="nx">charge_properties</span><span class="p">:</span> <span class="nx">Optional[InstanceChargePropertiesArgs]</span> = None<span class="p">,</span>
         <span class="nx">disk_encrypt</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">doris_user_pwd</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">eip</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">enable_multi_zones</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
         <span class="nx">fe_spec</span><span class="p">:</span> <span class="nx">Optional[InstanceFeSpecArgs]</span> = None<span class="p">,</span>
         <span class="nx">ha_flag</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
@@ -2886,7 +2962,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cdwdoris.<wbr>Inputs.<wbr>Instance<wbr>Be<wbr>Spec</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-optional"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_casesensitive_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_casesensitive_csharp" style="color: inherit; text-decoration: inherit;">Case<wbr>Sensitive</a>
@@ -2920,6 +2996,14 @@ The following state arguments are supported:
     </dt>
     <dd>Database password.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_eip_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_eip_csharp" style="color: inherit; text-decoration: inherit;">Eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enablemultizones_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enablemultizones_csharp" style="color: inherit; text-decoration: inherit;">Enable<wbr>Multi<wbr>Zones</a>
 </span>
@@ -2934,7 +3018,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Tencent<wbr>Cloud<wbr>IAC.<wbr>Pulumi<wbr>Package.<wbr>Tencentcloud.<wbr>Cdwdoris.<wbr>Inputs.<wbr>Instance<wbr>Fe<wbr>Spec</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-optional"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_haflag_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_haflag_csharp" style="color: inherit; text-decoration: inherit;">Ha<wbr>Flag</a>
@@ -3044,7 +3128,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Instance<wbr>Be<wbr>Spec<wbr>Args</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-optional"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_casesensitive_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_casesensitive_go" style="color: inherit; text-decoration: inherit;">Case<wbr>Sensitive</a>
@@ -3078,6 +3162,14 @@ The following state arguments are supported:
     </dt>
     <dd>Database password.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_eip_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_eip_go" style="color: inherit; text-decoration: inherit;">Eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enablemultizones_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enablemultizones_go" style="color: inherit; text-decoration: inherit;">Enable<wbr>Multi<wbr>Zones</a>
 </span>
@@ -3092,7 +3184,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Instance<wbr>Fe<wbr>Spec<wbr>Args</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-optional"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_haflag_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_haflag_go" style="color: inherit; text-decoration: inherit;">Ha<wbr>Flag</a>
@@ -3202,7 +3294,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">object</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-optional"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_case_sensitive_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_case_sensitive_hcl" style="color: inherit; text-decoration: inherit;">case_<wbr>sensitive</a>
@@ -3236,6 +3328,14 @@ The following state arguments are supported:
     </dt>
     <dd>Database password.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_eip_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_eip_hcl" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enable_multi_zones_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enable_multi_zones_hcl" style="color: inherit; text-decoration: inherit;">enable_<wbr>multi_<wbr>zones</a>
 </span>
@@ -3250,7 +3350,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">object</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-optional"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_ha_flag_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ha_flag_hcl" style="color: inherit; text-decoration: inherit;">ha_<wbr>flag</a>
@@ -3360,7 +3460,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Instance<wbr>Be<wbr>Spec</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-optional"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_casesensitive_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_casesensitive_java" style="color: inherit; text-decoration: inherit;">case<wbr>Sensitive</a>
@@ -3394,6 +3494,14 @@ The following state arguments are supported:
     </dt>
     <dd>Database password.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_eip_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_eip_java" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enablemultizones_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enablemultizones_java" style="color: inherit; text-decoration: inherit;">enable<wbr>Multi<wbr>Zones</a>
 </span>
@@ -3408,7 +3516,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Instance<wbr>Fe<wbr>Spec</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-optional"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_haflag_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_haflag_java" style="color: inherit; text-decoration: inherit;">ha<wbr>Flag</a>
@@ -3518,7 +3626,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Instance<wbr>Be<wbr>Spec</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-optional"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_casesensitive_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_casesensitive_nodejs" style="color: inherit; text-decoration: inherit;">case<wbr>Sensitive</a>
@@ -3552,6 +3660,14 @@ The following state arguments are supported:
     </dt>
     <dd>Database password.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_eip_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_eip_nodejs" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enablemultizones_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enablemultizones_nodejs" style="color: inherit; text-decoration: inherit;">enable<wbr>Multi<wbr>Zones</a>
 </span>
@@ -3566,7 +3682,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Instance<wbr>Fe<wbr>Spec</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-optional"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_haflag_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_haflag_nodejs" style="color: inherit; text-decoration: inherit;">ha<wbr>Flag</a>
@@ -3676,7 +3792,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Instance<wbr>Be<wbr>Spec<wbr>Args</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-optional"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_case_sensitive_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_case_sensitive_python" style="color: inherit; text-decoration: inherit;">case_<wbr>sensitive</a>
@@ -3710,6 +3826,14 @@ The following state arguments are supported:
     </dt>
     <dd>Database password.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_eip_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_eip_python" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enable_multi_zones_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enable_multi_zones_python" style="color: inherit; text-decoration: inherit;">enable_<wbr>multi_<wbr>zones</a>
 </span>
@@ -3724,7 +3848,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Instance<wbr>Fe<wbr>Spec<wbr>Args</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-optional"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_ha_flag_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_ha_flag_python" style="color: inherit; text-decoration: inherit;">ha_<wbr>flag</a>
@@ -3834,7 +3958,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancebespec">Property Map</a></span>
     </dt>
-    <dd>BE specifications.</dd><dt class="property-optional"
+    <dd>BE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=BE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_casesensitive_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_casesensitive_yaml" style="color: inherit; text-decoration: inherit;">case<wbr>Sensitive</a>
@@ -3868,6 +3992,14 @@ The following state arguments are supported:
     </dt>
     <dd>Database password.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_eip_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_eip_yaml" style="color: inherit; text-decoration: inherit;">eip</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_enablemultizones_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_enablemultizones_yaml" style="color: inherit; text-decoration: inherit;">enable<wbr>Multi<wbr>Zones</a>
 </span>
@@ -3882,7 +4014,7 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type"><a href="#instancefespec">Property Map</a></span>
     </dt>
-    <dd>FE specifications.</dd><dt class="property-optional"
+    <dd>FE specifications. Note: <code>specName</code> and <code>count</code> are mutable after creation. Changing <code>specName</code> calls <code>ScaleUpInstance</code> (product docs 102606) to modify the node specification; when <code>count</code> increases, <code>ScaleOutInstance</code> (product docs 102607) is called with <code>InstanceId</code>, <code>Type=FE</code>, <code>NodeCount</code> and <code>HaType</code>; when <code>count</code> decreases, <code>ReduceInstance</code> (product docs 109429) is called for scale-in. The <code>delHosts</code> field is only valid on scale-in: if <code>delHosts</code> is set, the specified node IPs are removed directly; otherwise <code>DescribeInstanceNodes</code> (product docs 102616) is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_haflag_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_haflag_yaml" style="color: inherit; text-decoration: inherit;">ha<wbr>Flag</a>
@@ -4007,7 +4139,7 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
@@ -4023,7 +4155,15 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_csharp" style="color: inherit; text-decoration: inherit;">Del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4037,7 +4177,7 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
@@ -4053,7 +4193,15 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_go" style="color: inherit; text-decoration: inherit;">Del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4067,7 +4215,7 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disk_size_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
@@ -4083,7 +4231,15 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="del_hosts_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#del_hosts_hcl" style="color: inherit; text-decoration: inherit;">del_<wbr>hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4097,7 +4253,7 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
@@ -4113,7 +4269,15 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_java" style="color: inherit; text-decoration: inherit;">del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4127,7 +4291,7 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
@@ -4143,7 +4307,15 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_nodejs" style="color: inherit; text-decoration: inherit;">del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4157,7 +4329,7 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disk_size_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
@@ -4173,7 +4345,15 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="del_hosts_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#del_hosts_python" style="color: inherit; text-decoration: inherit;">del_<wbr>hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4187,7 +4367,7 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
@@ -4203,7 +4383,15 @@ Instance<wbr>Be<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_yaml" style="color: inherit; text-decoration: inherit;">del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4491,7 +4679,7 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_csharp" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
@@ -4507,7 +4695,15 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_csharp" style="color: inherit; text-decoration: inherit;">Del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;string&gt;</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4521,7 +4717,7 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_go" style="color: inherit; text-decoration: inherit;">Disk<wbr>Size</a>
@@ -4537,7 +4733,15 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_go" style="color: inherit; text-decoration: inherit;">Del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">[]string</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4551,7 +4755,7 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disk_size_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_hcl" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
@@ -4567,7 +4771,15 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="del_hosts_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#del_hosts_hcl" style="color: inherit; text-decoration: inherit;">del_<wbr>hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">list(string)</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4581,7 +4793,7 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_java" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
@@ -4597,7 +4809,15 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_java" style="color: inherit; text-decoration: inherit;">del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4611,7 +4831,7 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_nodejs" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
@@ -4627,7 +4847,15 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_nodejs" style="color: inherit; text-decoration: inherit;">del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string[]</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4641,7 +4869,7 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disk_size_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disk_size_python" style="color: inherit; text-decoration: inherit;">disk_<wbr>size</a>
@@ -4657,7 +4885,15 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="del_hosts_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#del_hosts_python" style="color: inherit; text-decoration: inherit;">del_<wbr>hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Sequence[str]</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -4671,7 +4907,7 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Quantities.</dd><dt class="property-required"
+    <dd>Quantities. Mutable after creation: increase triggers <code>ScaleOutInstance</code>, decrease triggers <code>ReduceInstance</code> scale-in.</dd><dt class="property-required"
             title="Required">
         <span id="disksize_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#disksize_yaml" style="color: inherit; text-decoration: inherit;">disk<wbr>Size</a>
@@ -4687,7 +4923,15 @@ Instance<wbr>Fe<wbr>Spec<pulumi-choosable type="language" values="python,go" cla
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Specification name.</dd></dl>
+    <dd>Specification name. Mutable after creation, modified by <code>ScaleUpInstance</code> (product docs 102606).</dd><dt class="property-optional"
+            title="Optional">
+        <span id="delhosts_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delhosts_yaml" style="color: inherit; text-decoration: inherit;">del<wbr>Hosts</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">List&lt;String&gt;</span>
+    </dt>
+    <dd>Node IP list to delete on scale-in, only valid when <code>count</code> decreases. If set, the specified nodes are removed directly by <code>ReduceInstance</code>; if not set, <code>DescribeInstanceNodes</code> is called to fetch node IPs and the nodes exceeding the new <code>count</code> are removed. Note: This field may return null, indicating that no valid values can be obtained.</dd></dl>
 </pulumi-choosable>
 </div>
 

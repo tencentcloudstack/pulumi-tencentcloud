@@ -16,7 +16,21 @@ Explore the resources and functions of the tencentcloud.Alb module.
 
 <h2 id="resources">Resources</h2>
 <ul class="api">
+    <li><a href="healthchecktemplate/" title="HealthCheckTemplate">HealthCheckTemplate</a></li>
+    <li><a href="listener/" title="Listener">Listener</a></li>
+    <li><a href="listeneradditionalcertificateattachment/" title="ListenerAdditionalCertificateAttachment">ListenerAdditionalCertificateAttachment</a></li>
     <li><a href="loadbalancer/" title="LoadBalancer">LoadBalancer</a></li>
+    <li><a href="loadbalancerbandwidthpackageattachment/" title="LoadBalancerBandwidthPackageAttachment">LoadBalancerBandwidthPackageAttachment</a></li>
+    <li><a href="rule/" title="Rule">Rule</a></li>
+    <li><a href="targetgroup/" title="TargetGroup">TargetGroup</a></li>
+    <li><a href="targetgrouptarget/" title="TargetGroupTarget">TargetGroupTarget</a></li>
+</ul>
+
+<h2 id="functions">Functions</h2>
+<ul class="api">
+    <li><a href="getsecuritypolicycapabilities/" title="GetSecurityPolicyCapabilities">GetSecurityPolicyCapabilities</a></li>
+    <li><a href="getsystemsecuritypolicies/" title="GetSystemSecurityPolicies">GetSystemSecurityPolicies</a></li>
+    <li><a href="getzones/" title="GetZones">GetZones</a></li>
 </ul>
 
 <h2 id="package-details">Package Details</h2>
@@ -28,6 +42,6 @@ Explore the resources and functions of the tencentcloud.Alb module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.2</dd>
+	<dd>0.3.3</dd>
 </dl>
 

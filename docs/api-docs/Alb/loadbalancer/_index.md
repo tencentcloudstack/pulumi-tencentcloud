@@ -2641,7 +2641,7 @@ Load<wbr>Balancer<wbr>Load<wbr>Balancer<wbr>Billing<wbr>Config<pulumi-choosable 
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>ID of the bandwidth package.</dd></dl>
+    <dd>ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -2663,7 +2663,7 @@ Load<wbr>Balancer<wbr>Load<wbr>Balancer<wbr>Billing<wbr>Config<pulumi-choosable 
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>ID of the bandwidth package.</dd></dl>
+    <dd>ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -2685,7 +2685,7 @@ Load<wbr>Balancer<wbr>Load<wbr>Balancer<wbr>Billing<wbr>Config<pulumi-choosable 
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>ID of the bandwidth package.</dd></dl>
+    <dd>ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -2707,7 +2707,7 @@ Load<wbr>Balancer<wbr>Load<wbr>Balancer<wbr>Billing<wbr>Config<pulumi-choosable 
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>ID of the bandwidth package.</dd></dl>
+    <dd>ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -2729,7 +2729,7 @@ Load<wbr>Balancer<wbr>Load<wbr>Balancer<wbr>Billing<wbr>Config<pulumi-choosable 
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>ID of the bandwidth package.</dd></dl>
+    <dd>ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -2751,7 +2751,7 @@ Load<wbr>Balancer<wbr>Load<wbr>Balancer<wbr>Billing<wbr>Config<pulumi-choosable 
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>ID of the bandwidth package.</dd></dl>
+    <dd>ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -2773,7 +2773,7 @@ Load<wbr>Balancer<wbr>Load<wbr>Balancer<wbr>Billing<wbr>Config<pulumi-choosable 
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>ID of the bandwidth package.</dd></dl>
+    <dd>ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.</dd></dl>
 </pulumi-choosable>
 </div>
 

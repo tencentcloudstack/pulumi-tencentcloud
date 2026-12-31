@@ -18,11 +18,15 @@ Explore the resources and functions of the tencentcloud.Tione module.
 <ul class="api">
     <li><a href="export/" title="Export">Export</a></li>
     <li><a href="modelservice/" title="ModelService">ModelService</a></li>
+    <li><a href="notebook/" title="Notebook">Notebook</a></li>
+    <li><a href="trainingtask/" title="TrainingTask">TrainingTask</a></li>
 </ul>
 
 <h2 id="functions">Functions</h2>
 <ul class="api">
     <li><a href="getbillingresourcegroup/" title="GetBillingResourceGroup">GetBillingResourceGroup</a></li>
+    <li><a href="getbillingresourcegroupattachedworkspaces/" title="GetBillingResourceGroupAttachedWorkspaces">GetBillingResourceGroupAttachedWorkspaces</a></li>
+    <li><a href="getbillingresourcegroups/" title="GetBillingResourceGroups">GetBillingResourceGroups</a></li>
     <li><a href="getevents/" title="GetEvents">GetEvents</a></li>
     <li><a href="getimages/" title="GetImages">GetImages</a></li>
     <li><a href="getlogs/" title="GetLogs">GetLogs</a></li>
@@ -39,6 +43,6 @@ Explore the resources and functions of the tencentcloud.Tione module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.2</dd>
+	<dd>0.3.3</dd>
 </dl>
 

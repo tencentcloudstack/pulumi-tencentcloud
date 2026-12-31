@@ -69,6 +69,7 @@ Explore the resources and functions of the tencentcloud.Monitor module.
     <li><a href="getbindingobjects/" title="GetBindingObjects">GetBindingObjects</a></li>
     <li><a href="getdata/" title="GetData">GetData</a></li>
     <li><a href="getdispenseregion/" title="GetDispenseRegion">GetDispenseRegion</a></li>
+    <li><a href="getexporterintegrations/" title="GetExporterIntegrations">GetExporterIntegrations</a></li>
     <li><a href="getextmetric/" title="GetExtMetric">GetExtMetric</a></li>
     <li><a href="getextnamespace/" title="GetExtNamespace">GetExtNamespace</a></li>
     <li><a href="getexternalclusterregistercommand/" title="GetExternalClusterRegisterCommand">GetExternalClusterRegisterCommand</a></li>
@@ -79,6 +80,7 @@ Explore the resources and functions of the tencentcloud.Monitor module.
     <li><a href="getpolicygroups/" title="GetPolicyGroups">GetPolicyGroups</a></li>
     <li><a href="getproductevent/" title="GetProductEvent">GetProductEvent</a></li>
     <li><a href="getproductnamespace/" title="GetProductNamespace">GetProductNamespace</a></li>
+    <li><a href="getprometheustargetstmp/" title="GetPrometheusTargetsTmp">GetPrometheusTargetsTmp</a></li>
     <li><a href="getstatisticdata/" title="GetStatisticData">GetStatisticData</a></li>
     <li><a href="gettmpinstances/" title="GetTmpInstances">GetTmpInstances</a></li>
     <li><a href="gettmpregions/" title="GetTmpRegions">GetTmpRegions</a></li>
@@ -93,6 +95,6 @@ Explore the resources and functions of the tencentcloud.Monitor module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.2</dd>
+	<dd>0.3.3</dd>
 </dl>
 

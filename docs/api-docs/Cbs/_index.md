@@ -19,6 +19,7 @@ Explore the resources and functions of the tencentcloud.Cbs module.
     <li><a href="copysnapshotcrossregion/" title="CopySnapshotCrossRegion">CopySnapshotCrossRegion</a></li>
     <li><a href="diskbackup/" title="DiskBackup">DiskBackup</a></li>
     <li><a href="diskbackuprollbackoperation/" title="DiskBackupRollbackOperation">DiskBackupRollbackOperation</a></li>
+    <li><a href="disksecurityconfiguration/" title="DiskSecurityConfiguration">DiskSecurityConfiguration</a></li>
     <li><a href="snapshot/" title="Snapshot">Snapshot</a></li>
     <li><a href="snapshotpolicy/" title="SnapshotPolicy">SnapshotPolicy</a></li>
     <li><a href="snapshotpolicyattachment/" title="SnapshotPolicyAttachment">SnapshotPolicyAttachment</a></li>
@@ -46,6 +47,6 @@ Explore the resources and functions of the tencentcloud.Cbs module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.2</dd>
+	<dd>0.3.3</dd>
 </dl>
 
