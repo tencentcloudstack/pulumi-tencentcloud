@@ -83,6 +83,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
     public partial class ReadonlyInstance : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+        /// </summary>
+        [Output("autoVoucher")]
+        public Output<int?> AutoVoucher { get; private set; } = null!;
+
+        /// <summary>
         /// Cluster ID which the readonly instance belongs to.
         /// </summary>
         [Output("clusterId")]
@@ -202,6 +208,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
     public sealed class ReadonlyInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+        /// </summary>
+        [Input("autoVoucher")]
+        public Input<int>? AutoVoucher { get; set; }
+
+        /// <summary>
         /// Cluster ID which the readonly instance belongs to.
         /// </summary>
         [Input("clusterId", required: true)]
@@ -275,6 +287,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
 
     public sealed class ReadonlyInstanceState : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+        /// </summary>
+        [Input("autoVoucher")]
+        public Input<int>? AutoVoucher { get; set; }
+
         /// <summary>
         /// Cluster ID which the readonly instance belongs to.
         /// </summary>

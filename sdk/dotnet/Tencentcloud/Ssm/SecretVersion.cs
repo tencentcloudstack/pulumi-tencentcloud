@@ -119,6 +119,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ssm
         [Output("versionId")]
         public Output<string> VersionId { get; private set; } = null!;
 
+        /// <summary>
+        /// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+        /// </summary>
+        [Output("versionStage")]
+        public Output<string> VersionStage { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a SecretVersion resource with the given unique name, arguments, and options.
@@ -190,6 +196,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ssm
         [Input("versionId", required: true)]
         public Input<string> VersionId { get; set; } = null!;
 
+        /// <summary>
+        /// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+        /// </summary>
+        [Input("versionStage")]
+        public Input<string>? VersionStage { get; set; }
+
         public SecretVersionArgs()
         {
         }
@@ -221,6 +233,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ssm
         /// </summary>
         [Input("versionId")]
         public Input<string>? VersionId { get; set; }
+
+        /// <summary>
+        /// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+        /// </summary>
+        [Input("versionStage")]
+        public Input<string>? VersionStage { get; set; }
 
         public SecretVersionState()
         {

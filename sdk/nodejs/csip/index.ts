@@ -10,6 +10,16 @@ export const getCheckViewRisks: typeof import("./getCheckViewRisks").getCheckVie
 export const getCheckViewRisksOutput: typeof import("./getCheckViewRisks").getCheckViewRisksOutput = null as any;
 utilities.lazyLoad(exports, ["getCheckViewRisks","getCheckViewRisksOutput"], () => require("./getCheckViewRisks"));
 
+export { GetCustomRiskRulesArgs, GetCustomRiskRulesResult, GetCustomRiskRulesOutputArgs } from "./getCustomRiskRules";
+export const getCustomRiskRules: typeof import("./getCustomRiskRules").getCustomRiskRules = null as any;
+export const getCustomRiskRulesOutput: typeof import("./getCustomRiskRules").getCustomRiskRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getCustomRiskRules","getCustomRiskRulesOutput"], () => require("./getCustomRiskRules"));
+
+export { GetOrganizationUserInfoArgs, GetOrganizationUserInfoResult, GetOrganizationUserInfoOutputArgs } from "./getOrganizationUserInfo";
+export const getOrganizationUserInfo: typeof import("./getOrganizationUserInfo").getOrganizationUserInfo = null as any;
+export const getOrganizationUserInfoOutput: typeof import("./getOrganizationUserInfo").getOrganizationUserInfoOutput = null as any;
+utilities.lazyLoad(exports, ["getOrganizationUserInfo","getOrganizationUserInfoOutput"], () => require("./getOrganizationUserInfo"));
+
 export { RiskCenterArgs, RiskCenterState } from "./riskCenter";
 export type RiskCenter = import("./riskCenter").RiskCenter;
 export const RiskCenter: typeof import("./riskCenter").RiskCenter = null as any;

@@ -1493,13 +1493,14 @@ Resources are created with functions called constructors. To learn more about de
             <span class="nx">db_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
             <span class="nx">vpc_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
             <span class="nx">subnet_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-            <span class="nx">available_zone</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
             <span class="nx">password</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-            <span class="nx">cluster_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+            <span class="nx">available_zone</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
             <span class="nx">db_version</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-            <span class="nx">min_cpu</span><span class="p">:</span> <span class="nx">Optional[float]</span> = None<span class="p">,</span>
-            <span class="nx">charge_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+            <span class="nx">cluster_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+            <span class="nx">max_cpu</span><span class="p">:</span> <span class="nx">Optional[float]</span> = None<span class="p">,</span>
+            <span class="nx">param_template_id</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
             <span class="nx">cynos_version</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+            <span class="nx">charge_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
             <span class="nx">force_delete</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
             <span class="nx">instance_count</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
             <span class="nx">instance_cpu_core</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
@@ -1509,12 +1510,12 @@ Resources are created with functions called constructors. To learn more about de
             <span class="nx">instance_maintain_weekdays</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
             <span class="nx">instance_memory_size</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
             <span class="nx">instance_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-            <span class="nx">max_cpu</span><span class="p">:</span> <span class="nx">Optional[float]</span> = None<span class="p">,</span>
             <span class="nx">auto_pause</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+            <span class="nx">min_cpu</span><span class="p">:</span> <span class="nx">Optional[float]</span> = None<span class="p">,</span>
             <span class="nx">old_ip_reserve_hours</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
             <span class="nx">param_items</span><span class="p">:</span> <span class="nx">Optional[Sequence[ClusterParamItemArgs]]</span> = None<span class="p">,</span>
-            <span class="nx">param_template_id</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
             <span class="nx">db_mode</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+            <span class="nx">auto_voucher</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
             <span class="nx">port</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
             <span class="nx">prarm_template_id</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
             <span class="nx">prepaid_period</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
@@ -1810,7 +1811,15 @@ The Cluster resource accepts the following [input](/docs/intro/concepts/inputs-o
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autovoucher_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_csharp" style="color: inherit; text-decoration: inherit;">Auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="chargetype_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_csharp" style="color: inherit; text-decoration: inherit;">Charge<wbr>Type</a>
@@ -2136,7 +2145,15 @@ The Cluster resource accepts the following [input](/docs/intro/concepts/inputs-o
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autovoucher_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_go" style="color: inherit; text-decoration: inherit;">Auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="chargetype_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_go" style="color: inherit; text-decoration: inherit;">Charge<wbr>Type</a>
@@ -2462,7 +2479,15 @@ The Cluster resource accepts the following [input](/docs/intro/concepts/inputs-o
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="auto_voucher_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_voucher_hcl" style="color: inherit; text-decoration: inherit;">auto_<wbr>voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="charge_type_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_type_hcl" style="color: inherit; text-decoration: inherit;">charge_<wbr>type</a>
@@ -2788,7 +2813,15 @@ The Cluster resource accepts the following [input](/docs/intro/concepts/inputs-o
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autovoucher_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_java" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="chargetype_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_java" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
@@ -3114,7 +3147,15 @@ The Cluster resource accepts the following [input](/docs/intro/concepts/inputs-o
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autovoucher_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_nodejs" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="chargetype_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_nodejs" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
@@ -3440,7 +3481,15 @@ The Cluster resource accepts the following [input](/docs/intro/concepts/inputs-o
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="auto_voucher_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#auto_voucher_python" style="color: inherit; text-decoration: inherit;">auto_<wbr>voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="charge_type_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#charge_type_python" style="color: inherit; text-decoration: inherit;">charge_<wbr>type</a>
@@ -3766,7 +3815,15 @@ The Cluster resource accepts the following [input](/docs/intro/concepts/inputs-o
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="autovoucher_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#autovoucher_yaml" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="chargetype_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#chargetype_yaml" style="color: inherit; text-decoration: inherit;">charge<wbr>Type</a>
@@ -4923,6 +4980,7 @@ Get an existing Cluster resource's state with the given name, ID, and optional e
         <span class="nx">auto_pause</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">auto_pause_delay</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">auto_renew_flag</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+        <span class="nx">auto_voucher</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">available_zone</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">charge_type</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">charset</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
@@ -5210,7 +5268,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_csharp" style="color: inherit; text-decoration: inherit;">Auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_availablezone_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_availablezone_csharp" style="color: inherit; text-decoration: inherit;">Available<wbr>Zone</a>
@@ -5648,7 +5714,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_go" style="color: inherit; text-decoration: inherit;">Auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_availablezone_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_availablezone_go" style="color: inherit; text-decoration: inherit;">Available<wbr>Zone</a>
@@ -6086,7 +6160,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_auto_voucher_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_auto_voucher_hcl" style="color: inherit; text-decoration: inherit;">auto_<wbr>voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_available_zone_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_available_zone_hcl" style="color: inherit; text-decoration: inherit;">available_<wbr>zone</a>
@@ -6524,7 +6606,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">Integer</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_java" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_availablezone_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_availablezone_java" style="color: inherit; text-decoration: inherit;">available<wbr>Zone</a>
@@ -6962,7 +7052,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">number</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_nodejs" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_availablezone_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_availablezone_nodejs" style="color: inherit; text-decoration: inherit;">available<wbr>Zone</a>
@@ -7400,7 +7498,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">int</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_auto_voucher_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_auto_voucher_python" style="color: inherit; text-decoration: inherit;">auto_<wbr>voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_available_zone_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_available_zone_python" style="color: inherit; text-decoration: inherit;">available_<wbr>zone</a>
@@ -7838,7 +7944,15 @@ The following state arguments are supported:
         <span class="property-indicator"></span>
         <span class="property-type">Number</span>
     </dt>
-    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional property-replacement"
+    <dd>Auto renew flag. Valid values are <code>0</code>(MANUAL_RENEW), <code>1</code>(AUTO_RENEW). Default value is <code>0</code>. Only works for PREPAID cluster.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_autovoucher_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_autovoucher_yaml" style="color: inherit; text-decoration: inherit;">auto<wbr>Voucher</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.</dd><dt class="property-optional property-replacement"
             title="Optional">
         <span id="state_availablezone_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_availablezone_yaml" style="color: inherit; text-decoration: inherit;">available<wbr>Zone</a>

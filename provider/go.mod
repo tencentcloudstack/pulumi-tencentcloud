@@ -4,7 +4,7 @@ go 1.25.11
 
 require (
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.137.0
-	github.com/tencentcloudstack/terraform-provider-tencentcloud v1.83.51
+	github.com/tencentcloudstack/terraform-provider-tencentcloud v1.83.53
 )
 
 require (
@@ -223,14 +223,14 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/billing v1.3.39 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cam v1.3.186 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cat v1.3.136 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cbs v1.3.179 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cbs v1.3.242 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdb v1.3.194 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdc v1.0.1149 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdn v1.3.173 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdwch v1.1.7 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdwdoris v1.3.188 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdwdoris v1.3.218 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cdwpg v1.0.1126 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cetcd v1.3.231 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cetcd v1.3.240 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cfs v1.3.224 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cfw v1.3.112 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/chdfs v1.1.0 // indirect
@@ -239,7 +239,8 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/clb v1.3.173 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cloudaudit v1.3.202 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cls v1.3.212 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.238 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/cngw v1.3.238 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common v1.3.242 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/config v1.3.176 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/controlcenter v1.1.51 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/csip v1.3.213 // indirect
@@ -274,11 +275,11 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/makers v1.3.213 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/mariadb v1.3.102 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/mongodb v1.3.193 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/monitor v1.3.215 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/monitor v1.3.242 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/mps v1.3.45 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/mqtt v1.3.218 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/oceanus v1.3.214 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/organization v1.3.110 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/organization v1.3.235 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/postgres v1.3.172 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/privatedns v1.1.42 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/pts v1.1.0 // indirect
@@ -290,7 +291,7 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sms v1.1.0 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sqlserver v1.3.68 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/ssl v1.3.147 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/ssm v1.3.199 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/ssm v1.3.232 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/sts v1.1.11 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tag v1.0.860 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tat v1.1.0 // indirect
@@ -304,7 +305,7 @@ require (
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tem v1.1.0 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/teo v1.3.234 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/thpc v1.1.0 // indirect
-	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tione v1.3.235 // indirect
+	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tione v1.3.240 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tke v1.3.221 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/tokenhub v1.3.228 // indirect
 	github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/trocket v1.3.129 // indirect

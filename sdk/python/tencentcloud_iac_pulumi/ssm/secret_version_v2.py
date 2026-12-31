@@ -23,7 +23,8 @@ class SecretVersionV2Args:
                  version_id: pulumi.Input[_builtins.str],
                  secret_binary: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_string: pulumi.Input[Optional[_builtins.str]] = None,
-                 secret_string_wo: pulumi.Input[Optional[_builtins.str]] = None):
+                 secret_string_wo: pulumi.Input[Optional[_builtins.str]] = None,
+                 version_stage: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a SecretVersionV2 resource.
 
@@ -33,6 +34,7 @@ class SecretVersionV2Args:
         :param pulumi.Input[_builtins.str] secret_string: Text-based credential information in plaintext (Base64 encoding is not required). Conflicts with secret_binary and secret_string_wo.
         :param pulumi.Input[_builtins.str] secret_string_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secret_binary and secret_string.
+        :param pulumi.Input[_builtins.str] version_stage: Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
         """
         pulumi.set(__self__, "secret_name", secret_name)
         pulumi.set(__self__, "version_id", version_id)
@@ -42,6 +44,8 @@ class SecretVersionV2Args:
             pulumi.set(__self__, "secret_string", secret_string)
         if secret_string_wo is not None:
             pulumi.set(__self__, "secret_string_wo", secret_string_wo)
+        if version_stage is not None:
+            pulumi.set(__self__, "version_stage", version_stage)
 
     @_builtins.property
     @pulumi.getter(name="secretName")
@@ -104,6 +108,18 @@ class SecretVersionV2Args:
     def secret_string_wo(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "secret_string_wo", value)
 
+    @_builtins.property
+    @pulumi.getter(name="versionStage")
+    def version_stage(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+        """
+        return pulumi.get(self, "version_stage")
+
+    @version_stage.setter
+    def version_stage(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version_stage", value)
+
 
 @pulumi.input_type
 class _SecretVersionV2State:
@@ -112,7 +128,8 @@ class _SecretVersionV2State:
                  secret_name: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_string: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_string_wo: pulumi.Input[Optional[_builtins.str]] = None,
-                 version_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 version_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 version_stage: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering SecretVersionV2 resources.
 
@@ -122,6 +139,7 @@ class _SecretVersionV2State:
         :param pulumi.Input[_builtins.str] secret_string_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secret_binary and secret_string.
         :param pulumi.Input[_builtins.str] version_id: Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
+        :param pulumi.Input[_builtins.str] version_stage: Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
         """
         if secret_binary is not None:
             pulumi.set(__self__, "secret_binary", secret_binary)
@@ -133,6 +151,8 @@ class _SecretVersionV2State:
             pulumi.set(__self__, "secret_string_wo", secret_string_wo)
         if version_id is not None:
             pulumi.set(__self__, "version_id", version_id)
+        if version_stage is not None:
+            pulumi.set(__self__, "version_stage", version_stage)
 
     @_builtins.property
     @pulumi.getter(name="secretBinary")
@@ -195,6 +215,18 @@ class _SecretVersionV2State:
     def version_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="versionStage")
+    def version_stage(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+        """
+        return pulumi.get(self, "version_stage")
+
+    @version_stage.setter
+    def version_stage(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version_stage", value)
+
 
 @pulumi.type_token("tencentcloud:Ssm/secretVersionV2:SecretVersionV2")
 class SecretVersionV2(pulumi.CustomResource):
@@ -207,6 +239,7 @@ class SecretVersionV2(pulumi.CustomResource):
                  secret_string: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_string_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  version_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 version_stage: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Provides a resource to create a SSM secret version using the terraform-plugin-framework implementation.
@@ -214,6 +247,8 @@ class SecretVersionV2(pulumi.CustomResource):
         This is the framework-based counterpart of `Ssm.SecretVersion`. It additionally supports a write-only attribute `secret_string_wo` whose value is never persisted in pulumi preview or state.
 
         > **Note:** Exactly one of `secret_binary`, `secret_string` or `secret_string_wo` must be set. A maximum of 10 versions can exist under one credential. Only credentials in the enabled or disabled state can have new versions added.
+
+        > **Note:** A version referenced by a `VersionStage` cannot be deleted. To delete it, first migrate the `Stage_Current` stage to another existing version, then retry the deletion.
 
         ## Example Usage
 
@@ -231,7 +266,8 @@ class SecretVersionV2(pulumi.CustomResource):
         v1 = tencentcloud.ssm.SecretVersionV2("v1",
             secret_name=example.secret_name,
             version_id="v1",
-            secret_string="this is secret string")
+            secret_string="this is secret string",
+            version_stage="Stage_Current")
         ```
 
         ### Write-only credential (value not persisted in state)
@@ -275,6 +311,7 @@ class SecretVersionV2(pulumi.CustomResource):
         ## Import
 
         SSM secret version (v2) can be imported using `secretName#versionId`, e.g.
+
         ```sh
         $ pulumi import tencentcloud:Ssm/secretVersionV2:SecretVersionV2 v1 test#v1
         ```
@@ -288,6 +325,7 @@ class SecretVersionV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] secret_string_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secret_binary and secret_string.
         :param pulumi.Input[_builtins.str] version_id: Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
+        :param pulumi.Input[_builtins.str] version_stage: Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
         """
         ...
     @overload
@@ -302,6 +340,8 @@ class SecretVersionV2(pulumi.CustomResource):
 
         > **Note:** Exactly one of `secret_binary`, `secret_string` or `secret_string_wo` must be set. A maximum of 10 versions can exist under one credential. Only credentials in the enabled or disabled state can have new versions added.
 
+        > **Note:** A version referenced by a `VersionStage` cannot be deleted. To delete it, first migrate the `Stage_Current` stage to another existing version, then retry the deletion.
+
         ## Example Usage
 
         ### Text-type credential, plaintext
@@ -318,7 +358,8 @@ class SecretVersionV2(pulumi.CustomResource):
         v1 = tencentcloud.ssm.SecretVersionV2("v1",
             secret_name=example.secret_name,
             version_id="v1",
-            secret_string="this is secret string")
+            secret_string="this is secret string",
+            version_stage="Stage_Current")
         ```
 
         ### Write-only credential (value not persisted in state)
@@ -362,6 +403,7 @@ class SecretVersionV2(pulumi.CustomResource):
         ## Import
 
         SSM secret version (v2) can be imported using `secretName#versionId`, e.g.
+
         ```sh
         $ pulumi import tencentcloud:Ssm/secretVersionV2:SecretVersionV2 v1 test#v1
         ```
@@ -387,6 +429,7 @@ class SecretVersionV2(pulumi.CustomResource):
                  secret_string: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_string_wo: pulumi.Input[Optional[_builtins.str]] = None,
                  version_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 version_stage: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -405,6 +448,7 @@ class SecretVersionV2(pulumi.CustomResource):
             if version_id is None and not opts.urn:
                 raise TypeError("Missing required property 'version_id'")
             __props__.__dict__["version_id"] = version_id
+            __props__.__dict__["version_stage"] = version_stage
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["secretBinary", "secretString", "secretStringWo"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(SecretVersionV2, __self__).__init__(
@@ -421,7 +465,8 @@ class SecretVersionV2(pulumi.CustomResource):
             secret_name: pulumi.Input[Optional[_builtins.str]] = None,
             secret_string: pulumi.Input[Optional[_builtins.str]] = None,
             secret_string_wo: pulumi.Input[Optional[_builtins.str]] = None,
-            version_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'SecretVersionV2':
+            version_id: pulumi.Input[Optional[_builtins.str]] = None,
+            version_stage: pulumi.Input[Optional[_builtins.str]] = None) -> 'SecretVersionV2':
         """
         Get an existing SecretVersionV2 resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -435,6 +480,7 @@ class SecretVersionV2(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] secret_string_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secret_binary and secret_string.
         :param pulumi.Input[_builtins.str] version_id: Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
+        :param pulumi.Input[_builtins.str] version_stage: Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -445,6 +491,7 @@ class SecretVersionV2(pulumi.CustomResource):
         __props__.__dict__["secret_string"] = secret_string
         __props__.__dict__["secret_string_wo"] = secret_string_wo
         __props__.__dict__["version_id"] = version_id
+        __props__.__dict__["version_stage"] = version_stage
         return SecretVersionV2(resource_name, opts=opts, __props__=__props__)
 
     @_builtins.property
@@ -487,4 +534,12 @@ class SecretVersionV2(pulumi.CustomResource):
         Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
         """
         return pulumi.get(self, "version_id")
+
+    @_builtins.property
+    @pulumi.getter(name="versionStage")
+    def version_stage(self) -> pulumi.Output[_builtins.str]:
+        """
+        Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+        """
+        return pulumi.get(self, "version_stage")
 

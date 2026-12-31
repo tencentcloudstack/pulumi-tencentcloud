@@ -44,11 +44,11 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
     /// This resource interacts with the following TencentCloud APIs:
     /// 
     /// * Create:
-    ///   - [CreateTawInstance](https://www.tencentcloud.com/document/api/1131/45343)
+    ///   - [CreateTawInstance](https://www.tencentcloud.com/search/?wd=CreateTawInstance&amp;type=document&amp;lang=en)
     ///   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)
     /// * Read:
     ///   - [DescribeResourceTagsByResourceIds](https://www.tencentcloud.com/document/api/651/33022)
-    ///   - [DescribeTawInstances](https://www.tencentcloud.com/document/api/1131/45302)
+    ///   - [DescribeTawInstances](https://www.tencentcloud.com/search/?wd=DescribeTawInstances&amp;type=document&amp;lang=en)
     /// * Update:
     ///   - [ModifyInstance](https://www.tencentcloud.com/document/api/1131/45299)
     ///   - [ModifyResourceTags](https://www.tencentcloud.com/document/api/651/33012)

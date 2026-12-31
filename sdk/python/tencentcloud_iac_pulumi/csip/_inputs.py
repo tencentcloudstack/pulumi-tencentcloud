@@ -17,6 +17,10 @@ else:
 __all__ = [
     'GetCheckViewRisksFilterArgs',
     'GetCheckViewRisksFilterArgsDict',
+    'GetCustomRiskRulesFilterArgs',
+    'GetCustomRiskRulesFilterArgsDict',
+    'GetOrganizationUserInfoFilterArgs',
+    'GetOrganizationUserInfoFilterArgsDict',
     'RiskCenterAssetArgs',
     'RiskCenterAssetArgsDict',
     'RiskCenterTaskAdvanceCfgArgs',
@@ -559,5 +563,139 @@ class GetCheckViewRisksFilterArgs:
     @exact_match.setter
     def exact_match(self, value: Optional[_builtins.str]):
         pulumi.set(self, "exact_match", value)
+
+
+class GetCustomRiskRulesFilterArgsDict(TypedDict):
+    name: _builtins.str
+    """
+    Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+    """
+    values: Sequence[_builtins.str]
+    """
+    List of filter values.
+    """
+    exact_match: NotRequired[_builtins.str]
+    """
+    Whether to match exactly: 1 means exact match; fuzzy match by default.
+    """
+
+@pulumi.input_type
+class GetCustomRiskRulesFilterArgs:
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 exact_match: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+        :param Sequence[_builtins.str] values: List of filter values.
+        :param _builtins.str exact_match: Whether to match exactly: 1 means exact match; fuzzy match by default.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if exact_match is not None:
+            pulumi.set(__self__, "exact_match", exact_match)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: _builtins.str):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        List of filter values.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: Sequence[_builtins.str]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="exactMatch")
+    def exact_match(self) -> Optional[_builtins.str]:
+        """
+        Whether to match exactly: 1 means exact match; fuzzy match by default.
+        """
+        return pulumi.get(self, "exact_match")
+
+    @exact_match.setter
+    def exact_match(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "exact_match", value)
+
+
+class GetOrganizationUserInfoFilterArgsDict(TypedDict):
+    name: _builtins.str
+    """
+    Item to filter.
+    """
+    values: Sequence[_builtins.str]
+    """
+    Values to filter.
+    """
+    operator_type: NotRequired[_builtins.int]
+    """
+    Middle-platform definition: 1 equal to, 2 greater than, 3 less than, 4 greater than or equal to, 5 less than or equal to, 6 not equal to, 9 fuzzy match, 13 non-fuzzy match, 14 bitwise AND. Fill in 7 for exact match and 9 for fuzzy match.
+    """
+
+@pulumi.input_type
+class GetOrganizationUserInfoFilterArgs:
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 operator_type: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str name: Item to filter.
+        :param Sequence[_builtins.str] values: Values to filter.
+        :param _builtins.int operator_type: Middle-platform definition: 1 equal to, 2 greater than, 3 less than, 4 greater than or equal to, 5 less than or equal to, 6 not equal to, 9 fuzzy match, 13 non-fuzzy match, 14 bitwise AND. Fill in 7 for exact match and 9 for fuzzy match.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if operator_type is not None:
+            pulumi.set(__self__, "operator_type", operator_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Item to filter.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: _builtins.str):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Values to filter.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: Sequence[_builtins.str]):
+        pulumi.set(self, "values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="operatorType")
+    def operator_type(self) -> Optional[_builtins.int]:
+        """
+        Middle-platform definition: 1 equal to, 2 greater than, 3 less than, 4 greater than or equal to, 5 less than or equal to, 6 not equal to, 9 fuzzy match, 13 non-fuzzy match, 14 bitwise AND. Fill in 7 for exact match and 9 for fuzzy match.
+        """
+        return pulumi.get(self, "operator_type")
+
+    @operator_type.setter
+    def operator_type(self, value: Optional[_builtins.int]):
+        pulumi.set(self, "operator_type", value)
 
 

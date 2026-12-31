@@ -5,10 +5,30 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { AttachPolicyArgs, AttachPolicyState } from "./attachPolicy";
+export type AttachPolicy = import("./attachPolicy").AttachPolicy;
+export const AttachPolicy: typeof import("./attachPolicy").AttachPolicy = null as any;
+utilities.lazyLoad(exports, ["AttachPolicy"], () => require("./attachPolicy"));
+
+export { EnablePolicyTypeArgs, EnablePolicyTypeState } from "./enablePolicyType";
+export type EnablePolicyType = import("./enablePolicyType").EnablePolicyType;
+export const EnablePolicyType: typeof import("./enablePolicyType").EnablePolicyType = null as any;
+utilities.lazyLoad(exports, ["EnablePolicyType"], () => require("./enablePolicyType"));
+
 export { ExternalSamlIdentityProviderArgs, ExternalSamlIdentityProviderState } from "./externalSamlIdentityProvider";
 export type ExternalSamlIdentityProvider = import("./externalSamlIdentityProvider").ExternalSamlIdentityProvider;
 export const ExternalSamlIdentityProvider: typeof import("./externalSamlIdentityProvider").ExternalSamlIdentityProvider = null as any;
 utilities.lazyLoad(exports, ["ExternalSamlIdentityProvider"], () => require("./externalSamlIdentityProvider"));
+
+export { GetListPoliciesForTargetArgs, GetListPoliciesForTargetResult, GetListPoliciesForTargetOutputArgs } from "./getListPoliciesForTarget";
+export const getListPoliciesForTarget: typeof import("./getListPoliciesForTarget").getListPoliciesForTarget = null as any;
+export const getListPoliciesForTargetOutput: typeof import("./getListPoliciesForTarget").getListPoliciesForTargetOutput = null as any;
+utilities.lazyLoad(exports, ["getListPoliciesForTarget","getListPoliciesForTargetOutput"], () => require("./getListPoliciesForTarget"));
+
+export { GetListTargetsForPolicyArgs, GetListTargetsForPolicyResult, GetListTargetsForPolicyOutputArgs } from "./getListTargetsForPolicy";
+export const getListTargetsForPolicy: typeof import("./getListTargetsForPolicy").getListTargetsForPolicy = null as any;
+export const getListTargetsForPolicyOutput: typeof import("./getListTargetsForPolicy").getListTargetsForPolicyOutput = null as any;
+utilities.lazyLoad(exports, ["getListTargetsForPolicy","getListTargetsForPolicyOutput"], () => require("./getListTargetsForPolicy"));
 
 export { GetMembersArgs, GetMembersResult, GetMembersOutputArgs } from "./getMembers";
 export const getMembers: typeof import("./getMembers").getMembers = null as any;
@@ -69,6 +89,11 @@ export { GetPermissionPoliciesInRoleConfigurationArgs, GetPermissionPoliciesInRo
 export const getPermissionPoliciesInRoleConfiguration: typeof import("./getPermissionPoliciesInRoleConfiguration").getPermissionPoliciesInRoleConfiguration = null as any;
 export const getPermissionPoliciesInRoleConfigurationOutput: typeof import("./getPermissionPoliciesInRoleConfiguration").getPermissionPoliciesInRoleConfigurationOutput = null as any;
 utilities.lazyLoad(exports, ["getPermissionPoliciesInRoleConfiguration","getPermissionPoliciesInRoleConfigurationOutput"], () => require("./getPermissionPoliciesInRoleConfiguration"));
+
+export { GetPoliciesArgs, GetPoliciesResult, GetPoliciesOutputArgs } from "./getPolicies";
+export const getPolicies: typeof import("./getPolicies").getPolicies = null as any;
+export const getPoliciesOutput: typeof import("./getPolicies").getPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["getPolicies","getPoliciesOutput"], () => require("./getPolicies"));
 
 export { GetResourceToShareMemberArgs, GetResourceToShareMemberResult, GetResourceToShareMemberOutputArgs } from "./getResourceToShareMember";
 export const getResourceToShareMember: typeof import("./getResourceToShareMember").getResourceToShareMember = null as any;
@@ -160,6 +185,11 @@ export type OrgShareUnitResource = import("./orgShareUnitResource").OrgShareUnit
 export const OrgShareUnitResource: typeof import("./orgShareUnitResource").OrgShareUnitResource = null as any;
 utilities.lazyLoad(exports, ["OrgShareUnitResource"], () => require("./orgShareUnitResource"));
 
+export { PolicyArgs, PolicyState } from "./policy";
+export type Policy = import("./policy").Policy;
+export const Policy: typeof import("./policy").Policy = null as any;
+utilities.lazyLoad(exports, ["Policy"], () => require("./policy"));
+
 export { PolicySubAccountAttachmentArgs, PolicySubAccountAttachmentState } from "./policySubAccountAttachment";
 export type PolicySubAccountAttachment = import("./policySubAccountAttachment").PolicySubAccountAttachment;
 export const PolicySubAccountAttachment: typeof import("./policySubAccountAttachment").PolicySubAccountAttachment = null as any;
@@ -180,6 +210,10 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "tencentcloud:Organization/attachPolicy:AttachPolicy":
+                return new AttachPolicy(name, <any>undefined, { urn })
+            case "tencentcloud:Organization/enablePolicyType:EnablePolicyType":
+                return new EnablePolicyType(name, <any>undefined, { urn })
             case "tencentcloud:Organization/externalSamlIdentityProvider:ExternalSamlIdentityProvider":
                 return new ExternalSamlIdentityProvider(name, <any>undefined, { urn })
             case "tencentcloud:Organization/instance:Instance":
@@ -214,6 +248,8 @@ const _module = {
                 return new OrgShareUnitNode(name, <any>undefined, { urn })
             case "tencentcloud:Organization/orgShareUnitResource:OrgShareUnitResource":
                 return new OrgShareUnitResource(name, <any>undefined, { urn })
+            case "tencentcloud:Organization/policy:Policy":
+                return new Policy(name, <any>undefined, { urn })
             case "tencentcloud:Organization/policySubAccountAttachment:PolicySubAccountAttachment":
                 return new PolicySubAccountAttachment(name, <any>undefined, { urn })
             case "tencentcloud:Organization/quitOrganizationOperation:QuitOrganizationOperation":
@@ -225,6 +261,8 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("tencentcloud", "Organization/attachPolicy", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Organization/enablePolicyType", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Organization/externalSamlIdentityProvider", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Organization/instance", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Organization/ipWhitelistConfig", _module)
@@ -242,6 +280,7 @@ pulumi.runtime.registerResourceModule("tencentcloud", "Organization/orgShareUnit
 pulumi.runtime.registerResourceModule("tencentcloud", "Organization/orgShareUnitMemberV2", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Organization/orgShareUnitNode", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Organization/orgShareUnitResource", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Organization/policy", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Organization/policySubAccountAttachment", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Organization/quitOrganizationOperation", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Organization/serviceAssign", _module)

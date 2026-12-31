@@ -28,7 +28,7 @@ import * as utilities from "../utilities";
  *
  * This data source queries the following TencentCloud APIs:
  *
- * * Read: [DescribeTawInstances](https://www.tencentcloud.com/document/api/1131/45302)
+ * * Read: [DescribeTawInstances](https://www.tencentcloud.com/search/?wd=DescribeTawInstances&type=document&lang=en)
  */
 export function getTawInstance(args?: GetTawInstanceArgs, opts?: pulumi.InvokeOptions): Promise<GetTawInstanceResult> {
     args = args || {};
@@ -114,7 +114,7 @@ export interface GetTawInstanceResult {
  *
  * This data source queries the following TencentCloud APIs:
  *
- * * Read: [DescribeTawInstances](https://www.tencentcloud.com/document/api/1131/45302)
+ * * Read: [DescribeTawInstances](https://www.tencentcloud.com/search/?wd=DescribeTawInstances&type=document&lang=en)
  */
 export function getTawInstanceOutput(args?: GetTawInstanceOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTawInstanceResult> {
     args = args || {};

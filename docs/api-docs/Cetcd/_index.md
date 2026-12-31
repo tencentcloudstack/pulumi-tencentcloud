@@ -14,6 +14,13 @@ outputs:
 
 Explore the resources and functions of the tencentcloud.Cetcd module.
 
+<h2 id="resources">Resources</h2>
+<ul class="api">
+    <li><a href="etcdinstance/" title="EtcdInstance">EtcdInstance</a></li>
+    <li><a href="etcdsnapshot/" title="EtcdSnapshot">EtcdSnapshot</a></li>
+    <li><a href="etcdsnapshotpolicy/" title="EtcdSnapshotPolicy">EtcdSnapshotPolicy</a></li>
+</ul>
+
 <h2 id="functions">Functions</h2>
 <ul class="api">
     <li><a href="getavailableversions/" title="GetAvailableVersions">GetAvailableVersions</a></li>
@@ -32,6 +39,6 @@ Explore the resources and functions of the tencentcloud.Cetcd module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.2</dd>
+	<dd>0.3.3</dd>
 </dl>
 

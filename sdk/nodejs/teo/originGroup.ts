@@ -7,31 +7,43 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Provides a resource to create a TEO originGroup
+ * Provides a resource to create a TEO origin group
  *
  * > **NOTE:** Please note that `tencentcloud.Teo.OriginGroup` had to undergo incompatible changes in version v1.81.96.
  *
  * ## Example Usage
  *
- * ### Self origin group
+ * ### If type is HTTP
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as tencentcloud from "@tencentcloud_iac/pulumi";
  *
- * const basic = new tencentcloud.teo.OriginGroup("basic", {
- *     name: "keep-group-1",
- *     type: "GENERAL",
- *     zoneId: "zone-197z8rf93cfw",
+ * const example = new tencentcloud.teo.OriginGroup("example", {
+ *     name: "tf-example",
+ *     type: "HTTP",
+ *     zoneId: "zone-3fkff38fyw8s",
  *     records: [{
- *         record: "tf-teo.xyz",
+ *         record: "1.1.1.1",
  *         type: "IP_DOMAIN",
- *         weight: 100,
- *         "private": true,
- *         privateParameters: [{
- *             name: "SecretAccessKey",
- *             value: "test",
- *         }],
+ *         weight: 10,
+ *     }],
+ * });
+ * ```
+ *
+ * ### If type is GENERAL
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as tencentcloud from "@tencentcloud_iac/pulumi";
+ *
+ * const example = new tencentcloud.teo.OriginGroup("example", {
+ *     name: "tf-example",
+ *     type: "GENERAL",
+ *     zoneId: "zone-3fkff38fyw8s",
+ *     records: [{
+ *         record: "domain.com",
+ *         type: "IP_DOMAIN",
  *     }],
  * });
  * ```
@@ -47,7 +59,7 @@ import * as utilities from "../utilities";
  *
  * ## Import
  *
- * teo originGroup can be imported using the zone_id#originGroup_id, e.g.
+ * TEO origin group can be imported using the zone_id#originGroup_id, e.g.
  */
 export class OriginGroup extends pulumi.CustomResource {
     /**

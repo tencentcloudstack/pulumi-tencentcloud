@@ -4,6 +4,7 @@
 import builtins as _builtins
 import sys
 from collections.abc import Sequence
+from typing import Any, Optional
 
 import pulumi
 import pulumi.runtime
@@ -14,6 +15,17 @@ else:
     pass
 
 __all__ = [
+    'EtcdInstanceAdvancedSettings',
+    'EtcdInstanceAdvancedSettingsAutoCompactionSettings',
+    'EtcdInstanceAdvancedSettingsBackupSettings',
+    'EtcdInstanceAdvancedSettingsMonitorSettings',
+    'EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam',
+    'EtcdInstanceAdvancedSettingsSecuritySettings',
+    'EtcdInstanceChargePrepaid',
+    'EtcdInstanceMember',
+    'EtcdInstanceTag',
+    'EtcdInstanceTimeouts',
+    'EtcdSnapshotPolicyBackupSettings',
     'GetAvailableVersionsVersionResult',
     'GetInstancesEtcdMemberResult',
     'GetInstancesEtcdResult',
@@ -21,6 +33,677 @@ __all__ = [
     'GetRegionsRegionResult',
     'GetRpcMethodListMethodListResult',
 ]
+
+@pulumi.output_type
+class EtcdInstanceAdvancedSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoCompactionSettings":
+            suggest = "auto_compaction_settings"
+        elif key == "backupSettings":
+            suggest = "backup_settings"
+        elif key == "customDomains":
+            suggest = "custom_domains"
+        elif key == "customIps":
+            suggest = "custom_ips"
+        elif key == "monitorSettings":
+            suggest = "monitor_settings"
+        elif key == "securitySettings":
+            suggest = "security_settings"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EtcdInstanceAdvancedSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EtcdInstanceAdvancedSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EtcdInstanceAdvancedSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auto_compaction_settings: Optional['outputs.EtcdInstanceAdvancedSettingsAutoCompactionSettings'] = None,
+                 backup_settings: Optional['outputs.EtcdInstanceAdvancedSettingsBackupSettings'] = None,
+                 custom_domains: Optional[_builtins.str] = None,
+                 custom_ips: Optional[_builtins.str] = None,
+                 monitor_settings: Optional['outputs.EtcdInstanceAdvancedSettingsMonitorSettings'] = None,
+                 security_settings: Optional['outputs.EtcdInstanceAdvancedSettingsSecuritySettings'] = None):
+        """
+        :param 'EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs' auto_compaction_settings: Automatic compaction settings.
+        :param 'EtcdInstanceAdvancedSettingsBackupSettingsArgs' backup_settings: Backup related settings.
+        :param _builtins.str custom_domains: Custom domains.
+        :param _builtins.str custom_ips: Custom ip addresses.
+        :param 'EtcdInstanceAdvancedSettingsMonitorSettingsArgs' monitor_settings: Monitoring settings.
+        :param 'EtcdInstanceAdvancedSettingsSecuritySettingsArgs' security_settings: Security related settings.
+        """
+        if auto_compaction_settings is not None:
+            pulumi.set(__self__, "auto_compaction_settings", auto_compaction_settings)
+        if backup_settings is not None:
+            pulumi.set(__self__, "backup_settings", backup_settings)
+        if custom_domains is not None:
+            pulumi.set(__self__, "custom_domains", custom_domains)
+        if custom_ips is not None:
+            pulumi.set(__self__, "custom_ips", custom_ips)
+        if monitor_settings is not None:
+            pulumi.set(__self__, "monitor_settings", monitor_settings)
+        if security_settings is not None:
+            pulumi.set(__self__, "security_settings", security_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCompactionSettings")
+    def auto_compaction_settings(self) -> Optional['outputs.EtcdInstanceAdvancedSettingsAutoCompactionSettings']:
+        """
+        Automatic compaction settings.
+        """
+        return pulumi.get(self, "auto_compaction_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="backupSettings")
+    def backup_settings(self) -> Optional['outputs.EtcdInstanceAdvancedSettingsBackupSettings']:
+        """
+        Backup related settings.
+        """
+        return pulumi.get(self, "backup_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="customDomains")
+    def custom_domains(self) -> Optional[_builtins.str]:
+        """
+        Custom domains.
+        """
+        return pulumi.get(self, "custom_domains")
+
+    @_builtins.property
+    @pulumi.getter(name="customIps")
+    def custom_ips(self) -> Optional[_builtins.str]:
+        """
+        Custom ip addresses.
+        """
+        return pulumi.get(self, "custom_ips")
+
+    @_builtins.property
+    @pulumi.getter(name="monitorSettings")
+    def monitor_settings(self) -> Optional['outputs.EtcdInstanceAdvancedSettingsMonitorSettings']:
+        """
+        Monitoring settings.
+        """
+        return pulumi.get(self, "monitor_settings")
+
+    @_builtins.property
+    @pulumi.getter(name="securitySettings")
+    def security_settings(self) -> Optional['outputs.EtcdInstanceAdvancedSettingsSecuritySettings']:
+        """
+        Security related settings.
+        """
+        return pulumi.get(self, "security_settings")
+
+
+@pulumi.output_type
+class EtcdInstanceAdvancedSettingsAutoCompactionSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoCompactionMode":
+            suggest = "auto_compaction_mode"
+        elif key == "autoCompactionRetention":
+            suggest = "auto_compaction_retention"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EtcdInstanceAdvancedSettingsAutoCompactionSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EtcdInstanceAdvancedSettingsAutoCompactionSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EtcdInstanceAdvancedSettingsAutoCompactionSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auto_compaction_mode: _builtins.str,
+                 auto_compaction_retention: _builtins.str):
+        """
+        :param _builtins.str auto_compaction_mode: Automatic compaction mode.
+        :param _builtins.str auto_compaction_retention: Automatic compaction retention time / revision count.
+        """
+        pulumi.set(__self__, "auto_compaction_mode", auto_compaction_mode)
+        pulumi.set(__self__, "auto_compaction_retention", auto_compaction_retention)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCompactionMode")
+    def auto_compaction_mode(self) -> _builtins.str:
+        """
+        Automatic compaction mode.
+        """
+        return pulumi.get(self, "auto_compaction_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="autoCompactionRetention")
+    def auto_compaction_retention(self) -> _builtins.str:
+        """
+        Automatic compaction retention time / revision count.
+        """
+        return pulumi.get(self, "auto_compaction_retention")
+
+
+@pulumi.output_type
+class EtcdInstanceAdvancedSettingsBackupSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backupInterval":
+            suggest = "backup_interval"
+        elif key == "maxBackupCount":
+            suggest = "max_backup_count"
+        elif key == "cosBucketName":
+            suggest = "cos_bucket_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EtcdInstanceAdvancedSettingsBackupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EtcdInstanceAdvancedSettingsBackupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EtcdInstanceAdvancedSettingsBackupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 backup_interval: _builtins.int,
+                 max_backup_count: _builtins.int,
+                 cos_bucket_name: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int backup_interval: Backup interval, in seconds.
+        :param _builtins.int max_backup_count: Maximum number of backups.
+        :param _builtins.str cos_bucket_name: COS bucket name.
+        :param _builtins.str password: Password.
+        :param _builtins.str user: User name.
+        """
+        pulumi.set(__self__, "backup_interval", backup_interval)
+        pulumi.set(__self__, "max_backup_count", max_backup_count)
+        if cos_bucket_name is not None:
+            pulumi.set(__self__, "cos_bucket_name", cos_bucket_name)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter(name="backupInterval")
+    def backup_interval(self) -> _builtins.int:
+        """
+        Backup interval, in seconds.
+        """
+        return pulumi.get(self, "backup_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="maxBackupCount")
+    def max_backup_count(self) -> _builtins.int:
+        """
+        Maximum number of backups.
+        """
+        return pulumi.get(self, "max_backup_count")
+
+    @_builtins.property
+    @pulumi.getter(name="cosBucketName")
+    def cos_bucket_name(self) -> Optional[_builtins.str]:
+        """
+        COS bucket name.
+        """
+        return pulumi.get(self, "cos_bucket_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        Password.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        User name.
+        """
+        return pulumi.get(self, "user")
+
+
+@pulumi.output_type
+class EtcdInstanceAdvancedSettingsMonitorSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "existedPrometheusInstanceId":
+            suggest = "existed_prometheus_instance_id"
+        elif key == "prometheusCreationParam":
+            suggest = "prometheus_creation_param"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EtcdInstanceAdvancedSettingsMonitorSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EtcdInstanceAdvancedSettingsMonitorSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EtcdInstanceAdvancedSettingsMonitorSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 existed_prometheus_instance_id: Optional[_builtins.str] = None,
+                 prometheus_creation_param: Optional['outputs.EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam'] = None):
+        """
+        :param _builtins.str existed_prometheus_instance_id: Prometheus ID.
+        :param 'EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs' prometheus_creation_param: Prometheus creation parameters.
+        """
+        if existed_prometheus_instance_id is not None:
+            pulumi.set(__self__, "existed_prometheus_instance_id", existed_prometheus_instance_id)
+        if prometheus_creation_param is not None:
+            pulumi.set(__self__, "prometheus_creation_param", prometheus_creation_param)
+
+    @_builtins.property
+    @pulumi.getter(name="existedPrometheusInstanceId")
+    def existed_prometheus_instance_id(self) -> Optional[_builtins.str]:
+        """
+        Prometheus ID.
+        """
+        return pulumi.get(self, "existed_prometheus_instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="prometheusCreationParam")
+    def prometheus_creation_param(self) -> Optional['outputs.EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam']:
+        """
+        Prometheus creation parameters.
+        """
+        return pulumi.get(self, "prometheus_creation_param")
+
+
+@pulumi.output_type
+class EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dataRetention":
+            suggest = "data_retention"
+        elif key == "grafanaPassword":
+            suggest = "grafana_password"
+        elif key == "grafanaUserName":
+            suggest = "grafana_user_name"
+        elif key == "subnetId":
+            suggest = "subnet_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 data_retention: _builtins.int,
+                 grafana_password: _builtins.str,
+                 grafana_user_name: _builtins.str,
+                 subnet_id: _builtins.str):
+        """
+        :param _builtins.int data_retention: Retention duration, in days only (12d = 12 days).
+        :param _builtins.str grafana_password: Grafana password.
+        :param _builtins.str grafana_user_name: Grafana user name.
+        :param _builtins.str subnet_id: Subnet ID.
+        """
+        pulumi.set(__self__, "data_retention", data_retention)
+        pulumi.set(__self__, "grafana_password", grafana_password)
+        pulumi.set(__self__, "grafana_user_name", grafana_user_name)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="dataRetention")
+    def data_retention(self) -> _builtins.int:
+        """
+        Retention duration, in days only (12d = 12 days).
+        """
+        return pulumi.get(self, "data_retention")
+
+    @_builtins.property
+    @pulumi.getter(name="grafanaPassword")
+    def grafana_password(self) -> _builtins.str:
+        """
+        Grafana password.
+        """
+        return pulumi.get(self, "grafana_password")
+
+    @_builtins.property
+    @pulumi.getter(name="grafanaUserName")
+    def grafana_user_name(self) -> _builtins.str:
+        """
+        Grafana user name.
+        """
+        return pulumi.get(self, "grafana_user_name")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        Subnet ID.
+        """
+        return pulumi.get(self, "subnet_id")
+
+
+@pulumi.output_type
+class EtcdInstanceAdvancedSettingsSecuritySettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientCertAuth":
+            suggest = "client_cert_auth"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EtcdInstanceAdvancedSettingsSecuritySettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EtcdInstanceAdvancedSettingsSecuritySettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EtcdInstanceAdvancedSettingsSecuritySettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_cert_auth: Optional[_builtins.bool] = None,
+                 https: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool client_cert_auth: Whether to enable client certificate authentication.
+        :param _builtins.bool https: Whether to enable https.
+        """
+        if client_cert_auth is not None:
+            pulumi.set(__self__, "client_cert_auth", client_cert_auth)
+        if https is not None:
+            pulumi.set(__self__, "https", https)
+
+    @_builtins.property
+    @pulumi.getter(name="clientCertAuth")
+    def client_cert_auth(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable client certificate authentication.
+        """
+        return pulumi.get(self, "client_cert_auth")
+
+    @_builtins.property
+    @pulumi.getter
+    def https(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable https.
+        """
+        return pulumi.get(self, "https")
+
+
+@pulumi.output_type
+class EtcdInstanceChargePrepaid(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "renewFlag":
+            suggest = "renew_flag"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EtcdInstanceChargePrepaid. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EtcdInstanceChargePrepaid.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EtcdInstanceChargePrepaid.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 period: _builtins.int,
+                 renew_flag: _builtins.str):
+        """
+        :param _builtins.int period: Prepaid purchase period, in months.
+        :param _builtins.str renew_flag: Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+        """
+        pulumi.set(__self__, "period", period)
+        pulumi.set(__self__, "renew_flag", renew_flag)
+
+    @_builtins.property
+    @pulumi.getter
+    def period(self) -> _builtins.int:
+        """
+        Prepaid purchase period, in months.
+        """
+        return pulumi.get(self, "period")
+
+    @_builtins.property
+    @pulumi.getter(name="renewFlag")
+    def renew_flag(self) -> _builtins.str:
+        """
+        Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+        """
+        return pulumi.get(self, "renew_flag")
+
+
+@pulumi.output_type
+class EtcdInstanceMember(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 status: Optional[_builtins.str] = None,
+                 version: Optional[_builtins.str] = None,
+                 zone: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Etcd instance name.
+        :param _builtins.str status: Instance status.
+        :param _builtins.str version: Etcd version reported by the cloud.
+        :param _builtins.str zone: Availability zone.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+        if zone is not None:
+            pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Etcd instance name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        Instance status.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        Etcd version reported by the cloud.
+        """
+        return pulumi.get(self, "version")
+
+    @_builtins.property
+    @pulumi.getter
+    def zone(self) -> Optional[_builtins.str]:
+        """
+        Availability zone.
+        """
+        return pulumi.get(self, "zone")
+
+
+@pulumi.output_type
+class EtcdInstanceTag(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Tag key.
+        :param _builtins.str value: Tag value.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class EtcdInstanceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        :param _builtins.str update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class EtcdSnapshotPolicyBackupSettings(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backupInterval":
+            suggest = "backup_interval"
+        elif key == "maxBackupCount":
+            suggest = "max_backup_count"
+        elif key == "cosBucketName":
+            suggest = "cos_bucket_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EtcdSnapshotPolicyBackupSettings. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EtcdSnapshotPolicyBackupSettings.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EtcdSnapshotPolicyBackupSettings.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 backup_interval: _builtins.int,
+                 max_backup_count: _builtins.int,
+                 cos_bucket_name: Optional[_builtins.str] = None,
+                 password: Optional[_builtins.str] = None,
+                 user: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int backup_interval: Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+        :param _builtins.int max_backup_count: Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+        :param _builtins.str cos_bucket_name: COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+        :param _builtins.str password: Password. Note: This field may return null, indicating that no valid values can be obtained.
+        :param _builtins.str user: Username. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "backup_interval", backup_interval)
+        pulumi.set(__self__, "max_backup_count", max_backup_count)
+        if cos_bucket_name is not None:
+            pulumi.set(__self__, "cos_bucket_name", cos_bucket_name)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter(name="backupInterval")
+    def backup_interval(self) -> _builtins.int:
+        """
+        Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "backup_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="maxBackupCount")
+    def max_backup_count(self) -> _builtins.int:
+        """
+        Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "max_backup_count")
+
+    @_builtins.property
+    @pulumi.getter(name="cosBucketName")
+    def cos_bucket_name(self) -> Optional[_builtins.str]:
+        """
+        COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cos_bucket_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> Optional[_builtins.str]:
+        """
+        Password. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> Optional[_builtins.str]:
+        """
+        Username. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "user")
+
 
 @pulumi.output_type
 class GetAvailableVersionsVersionResult(dict):

@@ -22,6 +22,8 @@ Explore the resources and functions of the tencentcloud.Csip module.
 <h2 id="functions">Functions</h2>
 <ul class="api">
     <li><a href="getcheckviewrisks/" title="GetCheckViewRisks">GetCheckViewRisks</a></li>
+    <li><a href="getcustomriskrules/" title="GetCustomRiskRules">GetCustomRiskRules</a></li>
+    <li><a href="getorganizationuserinfo/" title="GetOrganizationUserInfo">GetOrganizationUserInfo</a></li>
 </ul>
 
 <h2 id="package-details">Package Details</h2>
@@ -33,6 +35,6 @@ Explore the resources and functions of the tencentcloud.Csip module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.2</dd>
+	<dd>0.3.3</dd>
 </dl>
 

@@ -225,6 +225,10 @@ export class ProductSecret extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
+     * Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+     */
+    declare public readonly deleteMode: pulumi.Output<number | undefined>;
+    /**
      * Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
@@ -295,6 +299,7 @@ export class ProductSecret extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as ProductSecretState | undefined;
             resourceInputs["createTime"] = state?.createTime;
+            resourceInputs["deleteMode"] = state?.deleteMode;
             resourceInputs["description"] = state?.description;
             resourceInputs["domains"] = state?.domains;
             resourceInputs["enableRotation"] = state?.enableRotation;
@@ -329,6 +334,7 @@ export class ProductSecret extends pulumi.CustomResource {
             if (args?.userNamePrefix === undefined && !opts.urn) {
                 throw new Error("Missing required property 'userNamePrefix'");
             }
+            resourceInputs["deleteMode"] = args?.deleteMode;
             resourceInputs["description"] = args?.description;
             resourceInputs["domains"] = args?.domains;
             resourceInputs["enableRotation"] = args?.enableRotation;
@@ -358,6 +364,10 @@ export interface ProductSecretState {
      * Credential creation time in UNIX timestamp format.
      */
     createTime?: pulumi.Input<number | undefined>;
+    /**
+     * Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+     */
+    deleteMode?: pulumi.Input<number | undefined>;
     /**
      * Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
      */
@@ -420,6 +430,10 @@ export interface ProductSecretState {
  * The set of arguments for constructing a ProductSecret resource.
  */
 export interface ProductSecretArgs {
+    /**
+     * Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+     */
+    deleteMode?: pulumi.Input<number | undefined>;
     /**
      * Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
      */

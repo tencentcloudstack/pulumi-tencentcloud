@@ -25,6 +25,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Export{}
 	case "tencentcloud:Tione/modelService:ModelService":
 		r = &ModelService{}
+	case "tencentcloud:Tione/notebook:Notebook":
+		r = &Notebook{}
+	case "tencentcloud:Tione/trainingTask:TrainingTask":
+		r = &TrainingTask{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -46,6 +50,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Tione/modelService",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Tione/notebook",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Tione/trainingTask",
 		&module{version},
 	)
 }

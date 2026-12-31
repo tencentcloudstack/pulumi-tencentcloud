@@ -20,6 +20,8 @@ This is the framework-based counterpart of `tencentcloud.Ssm.SecretVersion`. It 
 
 > **Note:** Exactly one of `secretBinary`, `secretString` or `secretStringWo` must be set. A maximum of 10 versions can exist under one credential. Only credentials in the enabled or disabled state can have new versions added.
 
+> **Note:** A version referenced by a `VersionStage` cannot be deleted. To delete it, first migrate the `Stage_Current` stage to another existing version, then retry the deletion.
+
 ## Example Usage
 
 ### Text-type credential, plaintext
@@ -44,6 +46,7 @@ const v1 = new tencentcloud.ssm.SecretVersionV2("v1", {
     secretName: example.secretName,
     versionId: "v1",
     secretString: "this is secret string",
+    versionStage: "Stage_Current",
 });
 ```
 </pulumi-choosable>
@@ -63,7 +66,8 @@ example = tencentcloud.ssm.Secret("example",
 v1 = tencentcloud.ssm.SecretVersionV2("v1",
     secret_name=example.secret_name,
     version_id="v1",
-    secret_string="this is secret string")
+    secret_string="this is secret string",
+    version_stage="Stage_Current")
 ```
 </pulumi-choosable>
 </div>
@@ -93,6 +97,7 @@ func main() {
 			SecretName:   example.SecretName,
 			VersionId:    pulumi.String("v1"),
 			SecretString: pulumi.String("this is secret string"),
+			VersionStage: pulumi.String("Stage_Current"),
 		})
 		if err != nil {
 			return err
@@ -127,6 +132,7 @@ return await Deployment.RunAsync(() =>
         SecretName = example.SecretName,
         VersionId = "v1",
         SecretString = "this is secret string",
+        VersionStage = "Stage_Current",
     });
 
 });
@@ -170,6 +176,7 @@ public class App {
             .secretName(example.secretName())
             .versionId("v1")
             .secretString("this is secret string")
+            .versionStage("Stage_Current")
             .build());
 
     }
@@ -195,6 +202,7 @@ resources:
       secretName: ${example.secretName}
       versionId: v1
       secretString: this is secret string
+      versionStage: Stage_Current
 ```
 </pulumi-choosable>
 </div>
@@ -220,6 +228,7 @@ resource "tencentcloud_ssm_secretversionv2" "v1" {
   secret_name   = tencentcloud_ssm_secret.example.secret_name
   version_id    = "v1"
   secret_string = "this is secret string"
+  version_stage = "Stage_Current"
 }
 ```
 </pulumi-choosable>
@@ -579,7 +588,8 @@ Resources are created with functions called constructors. To learn more about de
                     <span class="nx">version_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                     <span class="nx">secret_binary</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                     <span class="nx">secret_string</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-                    <span class="nx">secret_string_wo</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">)</span></code></pre></div>
+                    <span class="nx">secret_string_wo</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                    <span class="nx">version_stage</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">)</span></code></pre></div>
 </div></pulumi-choosable>
 </div>
 
@@ -821,7 +831,15 @@ The SecretVersionV2 resource accepts the following [input](/docs/intro/concepts/
         <span class="property-type">string</span>
     </dt>
     <dd><strong>NOTE:</strong> This field is write-only and its value will not be updated in state as part of read operations.
-Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd></dl>
+Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="versionstage_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#versionstage_csharp" style="color: inherit; text-decoration: inherit;">Version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -868,7 +886,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-type">string</span>
     </dt>
     <dd><strong>NOTE:</strong> This field is write-only and its value will not be updated in state as part of read operations.
-Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd></dl>
+Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="versionstage_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#versionstage_go" style="color: inherit; text-decoration: inherit;">Version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -915,7 +941,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-type">string</span>
     </dt>
     <dd><strong>NOTE:</strong> This field is write-only and its value will not be updated in state as part of read operations.
-Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd></dl>
+Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="version_stage_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#version_stage_hcl" style="color: inherit; text-decoration: inherit;">version_<wbr>stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -962,7 +996,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-type">String</span>
     </dt>
     <dd><strong>NOTE:</strong> This field is write-only and its value will not be updated in state as part of read operations.
-Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd></dl>
+Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="versionstage_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#versionstage_java" style="color: inherit; text-decoration: inherit;">version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1009,7 +1051,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-type">string</span>
     </dt>
     <dd><strong>NOTE:</strong> This field is write-only and its value will not be updated in state as part of read operations.
-Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd></dl>
+Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="versionstage_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#versionstage_nodejs" style="color: inherit; text-decoration: inherit;">version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1056,7 +1106,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-type">str</span>
     </dt>
     <dd><strong>NOTE:</strong> This field is write-only and its value will not be updated in state as part of read operations.
-Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd></dl>
+Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="version_stage_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#version_stage_python" style="color: inherit; text-decoration: inherit;">version_<wbr>stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1103,7 +1161,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-type">String</span>
     </dt>
     <dd><strong>NOTE:</strong> This field is write-only and its value will not be updated in state as part of read operations.
-Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd></dl>
+Write-only text-based credential information. Its value is sent to the API but never persisted in pulumi preview or state. Conflicts with secretBinary and secret_string.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="versionstage_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#versionstage_yaml" style="color: inherit; text-decoration: inherit;">version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1237,7 +1303,8 @@ Get an existing SecretVersionV2 resource's state with the given name, ID, and op
         <span class="nx">secret_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">secret_string</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">secret_string_wo</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-        <span class="nx">version_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">) -&gt;</span> SecretVersionV2</code></pre></div>
+        <span class="nx">version_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+        <span class="nx">version_stage</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">) -&gt;</span> SecretVersionV2</code></pre></div>
 </div></pulumi-choosable>
 </div>
 
@@ -1491,7 +1558,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd></dl>
+    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_versionstage_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_versionstage_csharp" style="color: inherit; text-decoration: inherit;">Version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1538,7 +1613,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd></dl>
+    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_versionstage_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_versionstage_go" style="color: inherit; text-decoration: inherit;">Version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1585,7 +1668,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd></dl>
+    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_version_stage_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_version_stage_hcl" style="color: inherit; text-decoration: inherit;">version_<wbr>stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1632,7 +1723,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd></dl>
+    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_versionstage_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_versionstage_java" style="color: inherit; text-decoration: inherit;">version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1679,7 +1778,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-indicator"></span>
         <span class="property-type">string</span>
     </dt>
-    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd></dl>
+    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_versionstage_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_versionstage_nodejs" style="color: inherit; text-decoration: inherit;">version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">string</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1726,7 +1833,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-indicator"></span>
         <span class="property-type">str</span>
     </dt>
-    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd></dl>
+    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_version_stage_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_version_stage_python" style="color: inherit; text-decoration: inherit;">version_<wbr>stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">str</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 
@@ -1773,7 +1888,15 @@ Write-only text-based credential information. Its value is sent to the API but n
         <span class="property-indicator"></span>
         <span class="property-type">String</span>
     </dt>
-    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd></dl>
+    <dd>Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters <code>-</code>, <code>_</code>, or <code>.</code>, starting with a letter or a number.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_versionstage_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_versionstage_yaml" style="color: inherit; text-decoration: inherit;">version<wbr>Stage</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">String</span>
+    </dt>
+    <dd>Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.</dd></dl>
 </pulumi-choosable>
 </div>
 </pulumi-choosable>
@@ -1789,6 +1912,7 @@ Write-only text-based credential information. Its value is sent to the API but n
 
 
 SSM secret version (v2) can be imported using `secretName#versionId`, e.g.
+
 ```sh
 $ pulumi import tencentcloud:Ssm/secretVersionV2:SecretVersionV2 v1 test#v1
 ```

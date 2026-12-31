@@ -18,6 +18,8 @@ import (
 //
 // > **Note:** Exactly one of `secretBinary`, `secretString` or `secretStringWo` must be set. A maximum of 10 versions can exist under one credential. Only credentials in the enabled or disabled state can have new versions added.
 //
+// > **Note:** A version referenced by a `VersionStage` cannot be deleted. To delete it, first migrate the `Stage_Current` stage to another existing version, then retry the deletion.
+//
 // ## Example Usage
 //
 // ### Text-type credential, plaintext
@@ -47,6 +49,7 @@ import (
 //				SecretName:   example.SecretName,
 //				VersionId:    pulumi.String("v1"),
 //				SecretString: pulumi.String("this is secret string"),
+//				VersionStage: pulumi.String("Stage_Current"),
 //			})
 //			if err != nil {
 //				return err
@@ -132,6 +135,7 @@ import (
 // ## Import
 //
 // SSM secret version (v2) can be imported using `secretName#versionId`, e.g.
+//
 // ```sh
 // $ pulumi import tencentcloud:Ssm/secretVersionV2:SecretVersionV2 v1 test#v1
 // ```
@@ -149,6 +153,8 @@ type SecretVersionV2 struct {
 	SecretStringWo pulumi.StringPtrOutput `pulumi:"secretStringWo"`
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
 	VersionId pulumi.StringOutput `pulumi:"versionId"`
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	VersionStage pulumi.StringOutput `pulumi:"versionStage"`
 }
 
 // NewSecretVersionV2 registers a new resource with the given unique name, arguments, and options.
@@ -213,6 +219,8 @@ type secretVersionV2State struct {
 	SecretStringWo *string `pulumi:"secretStringWo"`
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
 	VersionId *string `pulumi:"versionId"`
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	VersionStage *string `pulumi:"versionStage"`
 }
 
 type SecretVersionV2State struct {
@@ -227,6 +235,8 @@ type SecretVersionV2State struct {
 	SecretStringWo pulumi.StringPtrInput
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
 	VersionId pulumi.StringPtrInput
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	VersionStage pulumi.StringPtrInput
 }
 
 func (SecretVersionV2State) ElementType() reflect.Type {
@@ -245,6 +255,8 @@ type secretVersionV2Args struct {
 	SecretStringWo *string `pulumi:"secretStringWo"`
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
 	VersionId string `pulumi:"versionId"`
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	VersionStage *string `pulumi:"versionStage"`
 }
 
 // The set of arguments for constructing a SecretVersionV2 resource.
@@ -260,6 +272,8 @@ type SecretVersionV2Args struct {
 	SecretStringWo pulumi.StringPtrInput
 	// Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
 	VersionId pulumi.StringInput
+	// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+	VersionStage pulumi.StringPtrInput
 }
 
 func (SecretVersionV2Args) ElementType() reflect.Type {
@@ -373,6 +387,11 @@ func (o SecretVersionV2Output) SecretStringWo() pulumi.StringPtrOutput {
 // Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
 func (o SecretVersionV2Output) VersionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SecretVersionV2) pulumi.StringOutput { return v.VersionId }).(pulumi.StringOutput)
+}
+
+// Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+func (o SecretVersionV2Output) VersionStage() pulumi.StringOutput {
+	return o.ApplyT(func(v *SecretVersionV2) pulumi.StringOutput { return v.VersionStage }).(pulumi.StringOutput)
 }
 
 type SecretVersionV2ArrayOutput struct{ *pulumi.OutputState }

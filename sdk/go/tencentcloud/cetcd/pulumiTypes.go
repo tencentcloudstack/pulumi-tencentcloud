@@ -13,6 +13,1901 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type EtcdInstanceAdvancedSettings struct {
+	// Automatic compaction settings.
+	AutoCompactionSettings *EtcdInstanceAdvancedSettingsAutoCompactionSettings `pulumi:"autoCompactionSettings"`
+	// Backup related settings.
+	BackupSettings *EtcdInstanceAdvancedSettingsBackupSettings `pulumi:"backupSettings"`
+	// Custom domains.
+	CustomDomains *string `pulumi:"customDomains"`
+	// Custom ip addresses.
+	CustomIps *string `pulumi:"customIps"`
+	// Monitoring settings.
+	MonitorSettings *EtcdInstanceAdvancedSettingsMonitorSettings `pulumi:"monitorSettings"`
+	// Security related settings.
+	SecuritySettings *EtcdInstanceAdvancedSettingsSecuritySettings `pulumi:"securitySettings"`
+}
+
+// EtcdInstanceAdvancedSettingsInput is an input type that accepts EtcdInstanceAdvancedSettingsArgs and EtcdInstanceAdvancedSettingsOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsInput` via:
+//
+//	EtcdInstanceAdvancedSettingsArgs{...}
+type EtcdInstanceAdvancedSettingsInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsOutput() EtcdInstanceAdvancedSettingsOutput
+	ToEtcdInstanceAdvancedSettingsOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsOutput
+}
+
+type EtcdInstanceAdvancedSettingsArgs struct {
+	// Automatic compaction settings.
+	AutoCompactionSettings EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrInput `pulumi:"autoCompactionSettings"`
+	// Backup related settings.
+	BackupSettings EtcdInstanceAdvancedSettingsBackupSettingsPtrInput `pulumi:"backupSettings"`
+	// Custom domains.
+	CustomDomains pulumi.StringPtrInput `pulumi:"customDomains"`
+	// Custom ip addresses.
+	CustomIps pulumi.StringPtrInput `pulumi:"customIps"`
+	// Monitoring settings.
+	MonitorSettings EtcdInstanceAdvancedSettingsMonitorSettingsPtrInput `pulumi:"monitorSettings"`
+	// Security related settings.
+	SecuritySettings EtcdInstanceAdvancedSettingsSecuritySettingsPtrInput `pulumi:"securitySettings"`
+}
+
+func (EtcdInstanceAdvancedSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettings)(nil)).Elem()
+}
+
+func (i EtcdInstanceAdvancedSettingsArgs) ToEtcdInstanceAdvancedSettingsOutput() EtcdInstanceAdvancedSettingsOutput {
+	return i.ToEtcdInstanceAdvancedSettingsOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsArgs) ToEtcdInstanceAdvancedSettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsOutput)
+}
+
+func (i EtcdInstanceAdvancedSettingsArgs) ToEtcdInstanceAdvancedSettingsPtrOutput() EtcdInstanceAdvancedSettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsArgs) ToEtcdInstanceAdvancedSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsOutput).ToEtcdInstanceAdvancedSettingsPtrOutputWithContext(ctx)
+}
+
+// EtcdInstanceAdvancedSettingsPtrInput is an input type that accepts EtcdInstanceAdvancedSettingsArgs, EtcdInstanceAdvancedSettingsPtr and EtcdInstanceAdvancedSettingsPtrOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsPtrInput` via:
+//
+//	        EtcdInstanceAdvancedSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type EtcdInstanceAdvancedSettingsPtrInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsPtrOutput() EtcdInstanceAdvancedSettingsPtrOutput
+	ToEtcdInstanceAdvancedSettingsPtrOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsPtrOutput
+}
+
+type etcdInstanceAdvancedSettingsPtrType EtcdInstanceAdvancedSettingsArgs
+
+func EtcdInstanceAdvancedSettingsPtr(v *EtcdInstanceAdvancedSettingsArgs) EtcdInstanceAdvancedSettingsPtrInput {
+	return (*etcdInstanceAdvancedSettingsPtrType)(v)
+}
+
+func (*etcdInstanceAdvancedSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettings)(nil)).Elem()
+}
+
+func (i *etcdInstanceAdvancedSettingsPtrType) ToEtcdInstanceAdvancedSettingsPtrOutput() EtcdInstanceAdvancedSettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *etcdInstanceAdvancedSettingsPtrType) ToEtcdInstanceAdvancedSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsOutput) ToEtcdInstanceAdvancedSettingsOutput() EtcdInstanceAdvancedSettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsOutput) ToEtcdInstanceAdvancedSettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsOutput) ToEtcdInstanceAdvancedSettingsPtrOutput() EtcdInstanceAdvancedSettingsPtrOutput {
+	return o.ToEtcdInstanceAdvancedSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o EtcdInstanceAdvancedSettingsOutput) ToEtcdInstanceAdvancedSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EtcdInstanceAdvancedSettings) *EtcdInstanceAdvancedSettings {
+		return &v
+	}).(EtcdInstanceAdvancedSettingsPtrOutput)
+}
+
+// Automatic compaction settings.
+func (o EtcdInstanceAdvancedSettingsOutput) AutoCompactionSettings() EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettings) *EtcdInstanceAdvancedSettingsAutoCompactionSettings {
+		return v.AutoCompactionSettings
+	}).(EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput)
+}
+
+// Backup related settings.
+func (o EtcdInstanceAdvancedSettingsOutput) BackupSettings() EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettings) *EtcdInstanceAdvancedSettingsBackupSettings {
+		return v.BackupSettings
+	}).(EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput)
+}
+
+// Custom domains.
+func (o EtcdInstanceAdvancedSettingsOutput) CustomDomains() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettings) *string { return v.CustomDomains }).(pulumi.StringPtrOutput)
+}
+
+// Custom ip addresses.
+func (o EtcdInstanceAdvancedSettingsOutput) CustomIps() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettings) *string { return v.CustomIps }).(pulumi.StringPtrOutput)
+}
+
+// Monitoring settings.
+func (o EtcdInstanceAdvancedSettingsOutput) MonitorSettings() EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettings) *EtcdInstanceAdvancedSettingsMonitorSettings {
+		return v.MonitorSettings
+	}).(EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput)
+}
+
+// Security related settings.
+func (o EtcdInstanceAdvancedSettingsOutput) SecuritySettings() EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettings) *EtcdInstanceAdvancedSettingsSecuritySettings {
+		return v.SecuritySettings
+	}).(EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsPtrOutput) ToEtcdInstanceAdvancedSettingsPtrOutput() EtcdInstanceAdvancedSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsPtrOutput) ToEtcdInstanceAdvancedSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsPtrOutput) Elem() EtcdInstanceAdvancedSettingsOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettings) EtcdInstanceAdvancedSettings {
+		if v != nil {
+			return *v
+		}
+		var ret EtcdInstanceAdvancedSettings
+		return ret
+	}).(EtcdInstanceAdvancedSettingsOutput)
+}
+
+// Automatic compaction settings.
+func (o EtcdInstanceAdvancedSettingsPtrOutput) AutoCompactionSettings() EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettings) *EtcdInstanceAdvancedSettingsAutoCompactionSettings {
+		if v == nil {
+			return nil
+		}
+		return v.AutoCompactionSettings
+	}).(EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput)
+}
+
+// Backup related settings.
+func (o EtcdInstanceAdvancedSettingsPtrOutput) BackupSettings() EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettings) *EtcdInstanceAdvancedSettingsBackupSettings {
+		if v == nil {
+			return nil
+		}
+		return v.BackupSettings
+	}).(EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput)
+}
+
+// Custom domains.
+func (o EtcdInstanceAdvancedSettingsPtrOutput) CustomDomains() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CustomDomains
+	}).(pulumi.StringPtrOutput)
+}
+
+// Custom ip addresses.
+func (o EtcdInstanceAdvancedSettingsPtrOutput) CustomIps() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CustomIps
+	}).(pulumi.StringPtrOutput)
+}
+
+// Monitoring settings.
+func (o EtcdInstanceAdvancedSettingsPtrOutput) MonitorSettings() EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettings) *EtcdInstanceAdvancedSettingsMonitorSettings {
+		if v == nil {
+			return nil
+		}
+		return v.MonitorSettings
+	}).(EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput)
+}
+
+// Security related settings.
+func (o EtcdInstanceAdvancedSettingsPtrOutput) SecuritySettings() EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettings) *EtcdInstanceAdvancedSettingsSecuritySettings {
+		if v == nil {
+			return nil
+		}
+		return v.SecuritySettings
+	}).(EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsAutoCompactionSettings struct {
+	// Automatic compaction mode.
+	AutoCompactionMode string `pulumi:"autoCompactionMode"`
+	// Automatic compaction retention time / revision count.
+	AutoCompactionRetention string `pulumi:"autoCompactionRetention"`
+}
+
+// EtcdInstanceAdvancedSettingsAutoCompactionSettingsInput is an input type that accepts EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs and EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsAutoCompactionSettingsInput` via:
+//
+//	EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs{...}
+type EtcdInstanceAdvancedSettingsAutoCompactionSettingsInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput() EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput
+	ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput
+}
+
+type EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs struct {
+	// Automatic compaction mode.
+	AutoCompactionMode pulumi.StringInput `pulumi:"autoCompactionMode"`
+	// Automatic compaction retention time / revision count.
+	AutoCompactionRetention pulumi.StringInput `pulumi:"autoCompactionRetention"`
+}
+
+func (EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsAutoCompactionSettings)(nil)).Elem()
+}
+
+func (i EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput() EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput {
+	return i.ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput)
+}
+
+func (i EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput() EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput).ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutputWithContext(ctx)
+}
+
+// EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrInput is an input type that accepts EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs, EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtr and EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrInput` via:
+//
+//	        EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput() EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput
+	ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput
+}
+
+type etcdInstanceAdvancedSettingsAutoCompactionSettingsPtrType EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs
+
+func EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtr(v *EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs) EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrInput {
+	return (*etcdInstanceAdvancedSettingsAutoCompactionSettingsPtrType)(v)
+}
+
+func (*etcdInstanceAdvancedSettingsAutoCompactionSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsAutoCompactionSettings)(nil)).Elem()
+}
+
+func (i *etcdInstanceAdvancedSettingsAutoCompactionSettingsPtrType) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput() EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *etcdInstanceAdvancedSettingsAutoCompactionSettingsPtrType) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsAutoCompactionSettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput() EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput() EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return o.ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EtcdInstanceAdvancedSettingsAutoCompactionSettings) *EtcdInstanceAdvancedSettingsAutoCompactionSettings {
+		return &v
+	}).(EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput)
+}
+
+// Automatic compaction mode.
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput) AutoCompactionMode() pulumi.StringOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsAutoCompactionSettings) string { return v.AutoCompactionMode }).(pulumi.StringOutput)
+}
+
+// Automatic compaction retention time / revision count.
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput) AutoCompactionRetention() pulumi.StringOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsAutoCompactionSettings) string { return v.AutoCompactionRetention }).(pulumi.StringOutput)
+}
+
+type EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsAutoCompactionSettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput() EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput) ToEtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput) Elem() EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsAutoCompactionSettings) EtcdInstanceAdvancedSettingsAutoCompactionSettings {
+		if v != nil {
+			return *v
+		}
+		var ret EtcdInstanceAdvancedSettingsAutoCompactionSettings
+		return ret
+	}).(EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput)
+}
+
+// Automatic compaction mode.
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput) AutoCompactionMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsAutoCompactionSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AutoCompactionMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Automatic compaction retention time / revision count.
+func (o EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput) AutoCompactionRetention() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsAutoCompactionSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AutoCompactionRetention
+	}).(pulumi.StringPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsBackupSettings struct {
+	// Backup interval, in seconds.
+	BackupInterval int `pulumi:"backupInterval"`
+	// COS bucket name.
+	CosBucketName *string `pulumi:"cosBucketName"`
+	// Maximum number of backups.
+	MaxBackupCount int `pulumi:"maxBackupCount"`
+	// Password.
+	Password *string `pulumi:"password"`
+	// User name.
+	User *string `pulumi:"user"`
+}
+
+// EtcdInstanceAdvancedSettingsBackupSettingsInput is an input type that accepts EtcdInstanceAdvancedSettingsBackupSettingsArgs and EtcdInstanceAdvancedSettingsBackupSettingsOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsBackupSettingsInput` via:
+//
+//	EtcdInstanceAdvancedSettingsBackupSettingsArgs{...}
+type EtcdInstanceAdvancedSettingsBackupSettingsInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsBackupSettingsOutput() EtcdInstanceAdvancedSettingsBackupSettingsOutput
+	ToEtcdInstanceAdvancedSettingsBackupSettingsOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsBackupSettingsOutput
+}
+
+type EtcdInstanceAdvancedSettingsBackupSettingsArgs struct {
+	// Backup interval, in seconds.
+	BackupInterval pulumi.IntInput `pulumi:"backupInterval"`
+	// COS bucket name.
+	CosBucketName pulumi.StringPtrInput `pulumi:"cosBucketName"`
+	// Maximum number of backups.
+	MaxBackupCount pulumi.IntInput `pulumi:"maxBackupCount"`
+	// Password.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// User name.
+	User pulumi.StringPtrInput `pulumi:"user"`
+}
+
+func (EtcdInstanceAdvancedSettingsBackupSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsBackupSettings)(nil)).Elem()
+}
+
+func (i EtcdInstanceAdvancedSettingsBackupSettingsArgs) ToEtcdInstanceAdvancedSettingsBackupSettingsOutput() EtcdInstanceAdvancedSettingsBackupSettingsOutput {
+	return i.ToEtcdInstanceAdvancedSettingsBackupSettingsOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsBackupSettingsArgs) ToEtcdInstanceAdvancedSettingsBackupSettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsBackupSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsBackupSettingsOutput)
+}
+
+func (i EtcdInstanceAdvancedSettingsBackupSettingsArgs) ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutput() EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsBackupSettingsArgs) ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsBackupSettingsOutput).ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutputWithContext(ctx)
+}
+
+// EtcdInstanceAdvancedSettingsBackupSettingsPtrInput is an input type that accepts EtcdInstanceAdvancedSettingsBackupSettingsArgs, EtcdInstanceAdvancedSettingsBackupSettingsPtr and EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsBackupSettingsPtrInput` via:
+//
+//	        EtcdInstanceAdvancedSettingsBackupSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type EtcdInstanceAdvancedSettingsBackupSettingsPtrInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutput() EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput
+	ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput
+}
+
+type etcdInstanceAdvancedSettingsBackupSettingsPtrType EtcdInstanceAdvancedSettingsBackupSettingsArgs
+
+func EtcdInstanceAdvancedSettingsBackupSettingsPtr(v *EtcdInstanceAdvancedSettingsBackupSettingsArgs) EtcdInstanceAdvancedSettingsBackupSettingsPtrInput {
+	return (*etcdInstanceAdvancedSettingsBackupSettingsPtrType)(v)
+}
+
+func (*etcdInstanceAdvancedSettingsBackupSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsBackupSettings)(nil)).Elem()
+}
+
+func (i *etcdInstanceAdvancedSettingsBackupSettingsPtrType) ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutput() EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *etcdInstanceAdvancedSettingsBackupSettingsPtrType) ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsBackupSettingsOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsBackupSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsBackupSettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsBackupSettingsOutput) ToEtcdInstanceAdvancedSettingsBackupSettingsOutput() EtcdInstanceAdvancedSettingsBackupSettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsBackupSettingsOutput) ToEtcdInstanceAdvancedSettingsBackupSettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsBackupSettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsBackupSettingsOutput) ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutput() EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return o.ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o EtcdInstanceAdvancedSettingsBackupSettingsOutput) ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EtcdInstanceAdvancedSettingsBackupSettings) *EtcdInstanceAdvancedSettingsBackupSettings {
+		return &v
+	}).(EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput)
+}
+
+// Backup interval, in seconds.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsOutput) BackupInterval() pulumi.IntOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsBackupSettings) int { return v.BackupInterval }).(pulumi.IntOutput)
+}
+
+// COS bucket name.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsOutput) CosBucketName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsBackupSettings) *string { return v.CosBucketName }).(pulumi.StringPtrOutput)
+}
+
+// Maximum number of backups.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsOutput) MaxBackupCount() pulumi.IntOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsBackupSettings) int { return v.MaxBackupCount }).(pulumi.IntOutput)
+}
+
+// Password.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsBackupSettings) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// User name.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsBackupSettings) *string { return v.User }).(pulumi.StringPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsBackupSettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput) ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutput() EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput) ToEtcdInstanceAdvancedSettingsBackupSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput) Elem() EtcdInstanceAdvancedSettingsBackupSettingsOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsBackupSettings) EtcdInstanceAdvancedSettingsBackupSettings {
+		if v != nil {
+			return *v
+		}
+		var ret EtcdInstanceAdvancedSettingsBackupSettings
+		return ret
+	}).(EtcdInstanceAdvancedSettingsBackupSettingsOutput)
+}
+
+// Backup interval, in seconds.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput) BackupInterval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsBackupSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.BackupInterval
+	}).(pulumi.IntPtrOutput)
+}
+
+// COS bucket name.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput) CosBucketName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsBackupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CosBucketName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Maximum number of backups.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput) MaxBackupCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsBackupSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.MaxBackupCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// Password.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsBackupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// User name.
+func (o EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsBackupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.User
+	}).(pulumi.StringPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsMonitorSettings struct {
+	// Prometheus ID.
+	ExistedPrometheusInstanceId *string `pulumi:"existedPrometheusInstanceId"`
+	// Prometheus creation parameters.
+	PrometheusCreationParam *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam `pulumi:"prometheusCreationParam"`
+}
+
+// EtcdInstanceAdvancedSettingsMonitorSettingsInput is an input type that accepts EtcdInstanceAdvancedSettingsMonitorSettingsArgs and EtcdInstanceAdvancedSettingsMonitorSettingsOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsMonitorSettingsInput` via:
+//
+//	EtcdInstanceAdvancedSettingsMonitorSettingsArgs{...}
+type EtcdInstanceAdvancedSettingsMonitorSettingsInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsMonitorSettingsOutput() EtcdInstanceAdvancedSettingsMonitorSettingsOutput
+	ToEtcdInstanceAdvancedSettingsMonitorSettingsOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsOutput
+}
+
+type EtcdInstanceAdvancedSettingsMonitorSettingsArgs struct {
+	// Prometheus ID.
+	ExistedPrometheusInstanceId pulumi.StringPtrInput `pulumi:"existedPrometheusInstanceId"`
+	// Prometheus creation parameters.
+	PrometheusCreationParam EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrInput `pulumi:"prometheusCreationParam"`
+}
+
+func (EtcdInstanceAdvancedSettingsMonitorSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsMonitorSettings)(nil)).Elem()
+}
+
+func (i EtcdInstanceAdvancedSettingsMonitorSettingsArgs) ToEtcdInstanceAdvancedSettingsMonitorSettingsOutput() EtcdInstanceAdvancedSettingsMonitorSettingsOutput {
+	return i.ToEtcdInstanceAdvancedSettingsMonitorSettingsOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsMonitorSettingsArgs) ToEtcdInstanceAdvancedSettingsMonitorSettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsMonitorSettingsOutput)
+}
+
+func (i EtcdInstanceAdvancedSettingsMonitorSettingsArgs) ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsMonitorSettingsArgs) ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsMonitorSettingsOutput).ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutputWithContext(ctx)
+}
+
+// EtcdInstanceAdvancedSettingsMonitorSettingsPtrInput is an input type that accepts EtcdInstanceAdvancedSettingsMonitorSettingsArgs, EtcdInstanceAdvancedSettingsMonitorSettingsPtr and EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsMonitorSettingsPtrInput` via:
+//
+//	        EtcdInstanceAdvancedSettingsMonitorSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type EtcdInstanceAdvancedSettingsMonitorSettingsPtrInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput
+	ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput
+}
+
+type etcdInstanceAdvancedSettingsMonitorSettingsPtrType EtcdInstanceAdvancedSettingsMonitorSettingsArgs
+
+func EtcdInstanceAdvancedSettingsMonitorSettingsPtr(v *EtcdInstanceAdvancedSettingsMonitorSettingsArgs) EtcdInstanceAdvancedSettingsMonitorSettingsPtrInput {
+	return (*etcdInstanceAdvancedSettingsMonitorSettingsPtrType)(v)
+}
+
+func (*etcdInstanceAdvancedSettingsMonitorSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsMonitorSettings)(nil)).Elem()
+}
+
+func (i *etcdInstanceAdvancedSettingsMonitorSettingsPtrType) ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *etcdInstanceAdvancedSettingsMonitorSettingsPtrType) ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsMonitorSettingsOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsMonitorSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsMonitorSettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsOutput() EtcdInstanceAdvancedSettingsMonitorSettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return o.ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EtcdInstanceAdvancedSettingsMonitorSettings) *EtcdInstanceAdvancedSettingsMonitorSettings {
+		return &v
+	}).(EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput)
+}
+
+// Prometheus ID.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsOutput) ExistedPrometheusInstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsMonitorSettings) *string { return v.ExistedPrometheusInstanceId }).(pulumi.StringPtrOutput)
+}
+
+// Prometheus creation parameters.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsOutput) PrometheusCreationParam() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsMonitorSettings) *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam {
+		return v.PrometheusCreationParam
+	}).(EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsMonitorSettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput) Elem() EtcdInstanceAdvancedSettingsMonitorSettingsOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsMonitorSettings) EtcdInstanceAdvancedSettingsMonitorSettings {
+		if v != nil {
+			return *v
+		}
+		var ret EtcdInstanceAdvancedSettingsMonitorSettings
+		return ret
+	}).(EtcdInstanceAdvancedSettingsMonitorSettingsOutput)
+}
+
+// Prometheus ID.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput) ExistedPrometheusInstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsMonitorSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ExistedPrometheusInstanceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Prometheus creation parameters.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput) PrometheusCreationParam() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsMonitorSettings) *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam {
+		if v == nil {
+			return nil
+		}
+		return v.PrometheusCreationParam
+	}).(EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam struct {
+	// Retention duration, in days only (12d = 12 days).
+	DataRetention int `pulumi:"dataRetention"`
+	// Grafana password.
+	GrafanaPassword string `pulumi:"grafanaPassword"`
+	// Grafana user name.
+	GrafanaUserName string `pulumi:"grafanaUserName"`
+	// Subnet ID.
+	SubnetId string `pulumi:"subnetId"`
+}
+
+// EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamInput is an input type that accepts EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs and EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamInput` via:
+//
+//	EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs{...}
+type EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput
+	ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput
+}
+
+type EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs struct {
+	// Retention duration, in days only (12d = 12 days).
+	DataRetention pulumi.IntInput `pulumi:"dataRetention"`
+	// Grafana password.
+	GrafanaPassword pulumi.StringInput `pulumi:"grafanaPassword"`
+	// Grafana user name.
+	GrafanaUserName pulumi.StringInput `pulumi:"grafanaUserName"`
+	// Subnet ID.
+	SubnetId pulumi.StringInput `pulumi:"subnetId"`
+}
+
+func (EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam)(nil)).Elem()
+}
+
+func (i EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput {
+	return i.ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput)
+}
+
+func (i EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput).ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutputWithContext(ctx)
+}
+
+// EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrInput is an input type that accepts EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs, EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtr and EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrInput` via:
+//
+//	        EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs{...}
+//
+//	or:
+//
+//	        nil
+type EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput
+	ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput
+}
+
+type etcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrType EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs
+
+func EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtr(v *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrInput {
+	return (*etcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrType)(v)
+}
+
+func (*etcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam)(nil)).Elem()
+}
+
+func (i *etcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrType) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutputWithContext(context.Background())
+}
+
+func (i *etcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrType) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return o.ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutputWithContext(context.Background())
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam {
+		return &v
+	}).(EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput)
+}
+
+// Retention duration, in days only (12d = 12 days).
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput) DataRetention() pulumi.IntOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) int { return v.DataRetention }).(pulumi.IntOutput)
+}
+
+// Grafana password.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput) GrafanaPassword() pulumi.StringOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) string {
+		return v.GrafanaPassword
+	}).(pulumi.StringOutput)
+}
+
+// Grafana user name.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput) GrafanaUserName() pulumi.StringOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) string {
+		return v.GrafanaUserName
+	}).(pulumi.StringOutput)
+}
+
+// Subnet ID.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+type EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput) ToEtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput) Elem() EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam {
+		if v != nil {
+			return *v
+		}
+		var ret EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam
+		return ret
+	}).(EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput)
+}
+
+// Retention duration, in days only (12d = 12 days).
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput) DataRetention() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.DataRetention
+	}).(pulumi.IntPtrOutput)
+}
+
+// Grafana password.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput) GrafanaPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.GrafanaPassword
+	}).(pulumi.StringPtrOutput)
+}
+
+// Grafana user name.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput) GrafanaUserName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.GrafanaUserName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Subnet ID.
+func (o EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput) SubnetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SubnetId
+	}).(pulumi.StringPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsSecuritySettings struct {
+	// Whether to enable client certificate authentication.
+	ClientCertAuth *bool `pulumi:"clientCertAuth"`
+	// Whether to enable https.
+	Https *bool `pulumi:"https"`
+}
+
+// EtcdInstanceAdvancedSettingsSecuritySettingsInput is an input type that accepts EtcdInstanceAdvancedSettingsSecuritySettingsArgs and EtcdInstanceAdvancedSettingsSecuritySettingsOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsSecuritySettingsInput` via:
+//
+//	EtcdInstanceAdvancedSettingsSecuritySettingsArgs{...}
+type EtcdInstanceAdvancedSettingsSecuritySettingsInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsSecuritySettingsOutput() EtcdInstanceAdvancedSettingsSecuritySettingsOutput
+	ToEtcdInstanceAdvancedSettingsSecuritySettingsOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsSecuritySettingsOutput
+}
+
+type EtcdInstanceAdvancedSettingsSecuritySettingsArgs struct {
+	// Whether to enable client certificate authentication.
+	ClientCertAuth pulumi.BoolPtrInput `pulumi:"clientCertAuth"`
+	// Whether to enable https.
+	Https pulumi.BoolPtrInput `pulumi:"https"`
+}
+
+func (EtcdInstanceAdvancedSettingsSecuritySettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsSecuritySettings)(nil)).Elem()
+}
+
+func (i EtcdInstanceAdvancedSettingsSecuritySettingsArgs) ToEtcdInstanceAdvancedSettingsSecuritySettingsOutput() EtcdInstanceAdvancedSettingsSecuritySettingsOutput {
+	return i.ToEtcdInstanceAdvancedSettingsSecuritySettingsOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsSecuritySettingsArgs) ToEtcdInstanceAdvancedSettingsSecuritySettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsSecuritySettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsSecuritySettingsOutput)
+}
+
+func (i EtcdInstanceAdvancedSettingsSecuritySettingsArgs) ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput() EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceAdvancedSettingsSecuritySettingsArgs) ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsSecuritySettingsOutput).ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutputWithContext(ctx)
+}
+
+// EtcdInstanceAdvancedSettingsSecuritySettingsPtrInput is an input type that accepts EtcdInstanceAdvancedSettingsSecuritySettingsArgs, EtcdInstanceAdvancedSettingsSecuritySettingsPtr and EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput values.
+// You can construct a concrete instance of `EtcdInstanceAdvancedSettingsSecuritySettingsPtrInput` via:
+//
+//	        EtcdInstanceAdvancedSettingsSecuritySettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type EtcdInstanceAdvancedSettingsSecuritySettingsPtrInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput() EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput
+	ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutputWithContext(context.Context) EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput
+}
+
+type etcdInstanceAdvancedSettingsSecuritySettingsPtrType EtcdInstanceAdvancedSettingsSecuritySettingsArgs
+
+func EtcdInstanceAdvancedSettingsSecuritySettingsPtr(v *EtcdInstanceAdvancedSettingsSecuritySettingsArgs) EtcdInstanceAdvancedSettingsSecuritySettingsPtrInput {
+	return (*etcdInstanceAdvancedSettingsSecuritySettingsPtrType)(v)
+}
+
+func (*etcdInstanceAdvancedSettingsSecuritySettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsSecuritySettings)(nil)).Elem()
+}
+
+func (i *etcdInstanceAdvancedSettingsSecuritySettingsPtrType) ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput() EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return i.ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *etcdInstanceAdvancedSettingsSecuritySettingsPtrType) ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsSecuritySettingsOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsSecuritySettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceAdvancedSettingsSecuritySettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsOutput) ToEtcdInstanceAdvancedSettingsSecuritySettingsOutput() EtcdInstanceAdvancedSettingsSecuritySettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsOutput) ToEtcdInstanceAdvancedSettingsSecuritySettingsOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsSecuritySettingsOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsOutput) ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput() EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return o.ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutputWithContext(context.Background())
+}
+
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsOutput) ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EtcdInstanceAdvancedSettingsSecuritySettings) *EtcdInstanceAdvancedSettingsSecuritySettings {
+		return &v
+	}).(EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput)
+}
+
+// Whether to enable client certificate authentication.
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsOutput) ClientCertAuth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsSecuritySettings) *bool { return v.ClientCertAuth }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable https.
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsOutput) Https() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceAdvancedSettingsSecuritySettings) *bool { return v.Https }).(pulumi.BoolPtrOutput)
+}
+
+type EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceAdvancedSettingsSecuritySettings)(nil)).Elem()
+}
+
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput) ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput() EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput) ToEtcdInstanceAdvancedSettingsSecuritySettingsPtrOutputWithContext(ctx context.Context) EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput) Elem() EtcdInstanceAdvancedSettingsSecuritySettingsOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsSecuritySettings) EtcdInstanceAdvancedSettingsSecuritySettings {
+		if v != nil {
+			return *v
+		}
+		var ret EtcdInstanceAdvancedSettingsSecuritySettings
+		return ret
+	}).(EtcdInstanceAdvancedSettingsSecuritySettingsOutput)
+}
+
+// Whether to enable client certificate authentication.
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput) ClientCertAuth() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsSecuritySettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ClientCertAuth
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable https.
+func (o EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput) Https() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceAdvancedSettingsSecuritySettings) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Https
+	}).(pulumi.BoolPtrOutput)
+}
+
+type EtcdInstanceChargePrepaid struct {
+	// Prepaid purchase period, in months.
+	Period int `pulumi:"period"`
+	// Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+	RenewFlag string `pulumi:"renewFlag"`
+}
+
+// EtcdInstanceChargePrepaidInput is an input type that accepts EtcdInstanceChargePrepaidArgs and EtcdInstanceChargePrepaidOutput values.
+// You can construct a concrete instance of `EtcdInstanceChargePrepaidInput` via:
+//
+//	EtcdInstanceChargePrepaidArgs{...}
+type EtcdInstanceChargePrepaidInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceChargePrepaidOutput() EtcdInstanceChargePrepaidOutput
+	ToEtcdInstanceChargePrepaidOutputWithContext(context.Context) EtcdInstanceChargePrepaidOutput
+}
+
+type EtcdInstanceChargePrepaidArgs struct {
+	// Prepaid purchase period, in months.
+	Period pulumi.IntInput `pulumi:"period"`
+	// Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+	RenewFlag pulumi.StringInput `pulumi:"renewFlag"`
+}
+
+func (EtcdInstanceChargePrepaidArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceChargePrepaid)(nil)).Elem()
+}
+
+func (i EtcdInstanceChargePrepaidArgs) ToEtcdInstanceChargePrepaidOutput() EtcdInstanceChargePrepaidOutput {
+	return i.ToEtcdInstanceChargePrepaidOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceChargePrepaidArgs) ToEtcdInstanceChargePrepaidOutputWithContext(ctx context.Context) EtcdInstanceChargePrepaidOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceChargePrepaidOutput)
+}
+
+func (i EtcdInstanceChargePrepaidArgs) ToEtcdInstanceChargePrepaidPtrOutput() EtcdInstanceChargePrepaidPtrOutput {
+	return i.ToEtcdInstanceChargePrepaidPtrOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceChargePrepaidArgs) ToEtcdInstanceChargePrepaidPtrOutputWithContext(ctx context.Context) EtcdInstanceChargePrepaidPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceChargePrepaidOutput).ToEtcdInstanceChargePrepaidPtrOutputWithContext(ctx)
+}
+
+// EtcdInstanceChargePrepaidPtrInput is an input type that accepts EtcdInstanceChargePrepaidArgs, EtcdInstanceChargePrepaidPtr and EtcdInstanceChargePrepaidPtrOutput values.
+// You can construct a concrete instance of `EtcdInstanceChargePrepaidPtrInput` via:
+//
+//	        EtcdInstanceChargePrepaidArgs{...}
+//
+//	or:
+//
+//	        nil
+type EtcdInstanceChargePrepaidPtrInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceChargePrepaidPtrOutput() EtcdInstanceChargePrepaidPtrOutput
+	ToEtcdInstanceChargePrepaidPtrOutputWithContext(context.Context) EtcdInstanceChargePrepaidPtrOutput
+}
+
+type etcdInstanceChargePrepaidPtrType EtcdInstanceChargePrepaidArgs
+
+func EtcdInstanceChargePrepaidPtr(v *EtcdInstanceChargePrepaidArgs) EtcdInstanceChargePrepaidPtrInput {
+	return (*etcdInstanceChargePrepaidPtrType)(v)
+}
+
+func (*etcdInstanceChargePrepaidPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceChargePrepaid)(nil)).Elem()
+}
+
+func (i *etcdInstanceChargePrepaidPtrType) ToEtcdInstanceChargePrepaidPtrOutput() EtcdInstanceChargePrepaidPtrOutput {
+	return i.ToEtcdInstanceChargePrepaidPtrOutputWithContext(context.Background())
+}
+
+func (i *etcdInstanceChargePrepaidPtrType) ToEtcdInstanceChargePrepaidPtrOutputWithContext(ctx context.Context) EtcdInstanceChargePrepaidPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceChargePrepaidPtrOutput)
+}
+
+type EtcdInstanceChargePrepaidOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceChargePrepaidOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceChargePrepaid)(nil)).Elem()
+}
+
+func (o EtcdInstanceChargePrepaidOutput) ToEtcdInstanceChargePrepaidOutput() EtcdInstanceChargePrepaidOutput {
+	return o
+}
+
+func (o EtcdInstanceChargePrepaidOutput) ToEtcdInstanceChargePrepaidOutputWithContext(ctx context.Context) EtcdInstanceChargePrepaidOutput {
+	return o
+}
+
+func (o EtcdInstanceChargePrepaidOutput) ToEtcdInstanceChargePrepaidPtrOutput() EtcdInstanceChargePrepaidPtrOutput {
+	return o.ToEtcdInstanceChargePrepaidPtrOutputWithContext(context.Background())
+}
+
+func (o EtcdInstanceChargePrepaidOutput) ToEtcdInstanceChargePrepaidPtrOutputWithContext(ctx context.Context) EtcdInstanceChargePrepaidPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EtcdInstanceChargePrepaid) *EtcdInstanceChargePrepaid {
+		return &v
+	}).(EtcdInstanceChargePrepaidPtrOutput)
+}
+
+// Prepaid purchase period, in months.
+func (o EtcdInstanceChargePrepaidOutput) Period() pulumi.IntOutput {
+	return o.ApplyT(func(v EtcdInstanceChargePrepaid) int { return v.Period }).(pulumi.IntOutput)
+}
+
+// Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+func (o EtcdInstanceChargePrepaidOutput) RenewFlag() pulumi.StringOutput {
+	return o.ApplyT(func(v EtcdInstanceChargePrepaid) string { return v.RenewFlag }).(pulumi.StringOutput)
+}
+
+type EtcdInstanceChargePrepaidPtrOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceChargePrepaidPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceChargePrepaid)(nil)).Elem()
+}
+
+func (o EtcdInstanceChargePrepaidPtrOutput) ToEtcdInstanceChargePrepaidPtrOutput() EtcdInstanceChargePrepaidPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceChargePrepaidPtrOutput) ToEtcdInstanceChargePrepaidPtrOutputWithContext(ctx context.Context) EtcdInstanceChargePrepaidPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceChargePrepaidPtrOutput) Elem() EtcdInstanceChargePrepaidOutput {
+	return o.ApplyT(func(v *EtcdInstanceChargePrepaid) EtcdInstanceChargePrepaid {
+		if v != nil {
+			return *v
+		}
+		var ret EtcdInstanceChargePrepaid
+		return ret
+	}).(EtcdInstanceChargePrepaidOutput)
+}
+
+// Prepaid purchase period, in months.
+func (o EtcdInstanceChargePrepaidPtrOutput) Period() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceChargePrepaid) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Period
+	}).(pulumi.IntPtrOutput)
+}
+
+// Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+func (o EtcdInstanceChargePrepaidPtrOutput) RenewFlag() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceChargePrepaid) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.RenewFlag
+	}).(pulumi.StringPtrOutput)
+}
+
+type EtcdInstanceMember struct {
+	// Etcd instance name.
+	Name *string `pulumi:"name"`
+	// Instance status.
+	Status *string `pulumi:"status"`
+	// Etcd version reported by the cloud.
+	Version *string `pulumi:"version"`
+	// Availability zone.
+	Zone *string `pulumi:"zone"`
+}
+
+// EtcdInstanceMemberInput is an input type that accepts EtcdInstanceMemberArgs and EtcdInstanceMemberOutput values.
+// You can construct a concrete instance of `EtcdInstanceMemberInput` via:
+//
+//	EtcdInstanceMemberArgs{...}
+type EtcdInstanceMemberInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceMemberOutput() EtcdInstanceMemberOutput
+	ToEtcdInstanceMemberOutputWithContext(context.Context) EtcdInstanceMemberOutput
+}
+
+type EtcdInstanceMemberArgs struct {
+	// Etcd instance name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Instance status.
+	Status pulumi.StringPtrInput `pulumi:"status"`
+	// Etcd version reported by the cloud.
+	Version pulumi.StringPtrInput `pulumi:"version"`
+	// Availability zone.
+	Zone pulumi.StringPtrInput `pulumi:"zone"`
+}
+
+func (EtcdInstanceMemberArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceMember)(nil)).Elem()
+}
+
+func (i EtcdInstanceMemberArgs) ToEtcdInstanceMemberOutput() EtcdInstanceMemberOutput {
+	return i.ToEtcdInstanceMemberOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceMemberArgs) ToEtcdInstanceMemberOutputWithContext(ctx context.Context) EtcdInstanceMemberOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceMemberOutput)
+}
+
+// EtcdInstanceMemberArrayInput is an input type that accepts EtcdInstanceMemberArray and EtcdInstanceMemberArrayOutput values.
+// You can construct a concrete instance of `EtcdInstanceMemberArrayInput` via:
+//
+//	EtcdInstanceMemberArray{ EtcdInstanceMemberArgs{...} }
+type EtcdInstanceMemberArrayInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceMemberArrayOutput() EtcdInstanceMemberArrayOutput
+	ToEtcdInstanceMemberArrayOutputWithContext(context.Context) EtcdInstanceMemberArrayOutput
+}
+
+type EtcdInstanceMemberArray []EtcdInstanceMemberInput
+
+func (EtcdInstanceMemberArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EtcdInstanceMember)(nil)).Elem()
+}
+
+func (i EtcdInstanceMemberArray) ToEtcdInstanceMemberArrayOutput() EtcdInstanceMemberArrayOutput {
+	return i.ToEtcdInstanceMemberArrayOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceMemberArray) ToEtcdInstanceMemberArrayOutputWithContext(ctx context.Context) EtcdInstanceMemberArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceMemberArrayOutput)
+}
+
+type EtcdInstanceMemberOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceMemberOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceMember)(nil)).Elem()
+}
+
+func (o EtcdInstanceMemberOutput) ToEtcdInstanceMemberOutput() EtcdInstanceMemberOutput {
+	return o
+}
+
+func (o EtcdInstanceMemberOutput) ToEtcdInstanceMemberOutputWithContext(ctx context.Context) EtcdInstanceMemberOutput {
+	return o
+}
+
+// Etcd instance name.
+func (o EtcdInstanceMemberOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceMember) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Instance status.
+func (o EtcdInstanceMemberOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceMember) *string { return v.Status }).(pulumi.StringPtrOutput)
+}
+
+// Etcd version reported by the cloud.
+func (o EtcdInstanceMemberOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceMember) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+// Availability zone.
+func (o EtcdInstanceMemberOutput) Zone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceMember) *string { return v.Zone }).(pulumi.StringPtrOutput)
+}
+
+type EtcdInstanceMemberArrayOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceMemberArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EtcdInstanceMember)(nil)).Elem()
+}
+
+func (o EtcdInstanceMemberArrayOutput) ToEtcdInstanceMemberArrayOutput() EtcdInstanceMemberArrayOutput {
+	return o
+}
+
+func (o EtcdInstanceMemberArrayOutput) ToEtcdInstanceMemberArrayOutputWithContext(ctx context.Context) EtcdInstanceMemberArrayOutput {
+	return o
+}
+
+func (o EtcdInstanceMemberArrayOutput) Index(i pulumi.IntInput) EtcdInstanceMemberOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) EtcdInstanceMember {
+		return vs[0].([]EtcdInstanceMember)[vs[1].(int)]
+	}).(EtcdInstanceMemberOutput)
+}
+
+type EtcdInstanceTag struct {
+	// Tag key.
+	Key string `pulumi:"key"`
+	// Tag value.
+	Value string `pulumi:"value"`
+}
+
+// EtcdInstanceTagInput is an input type that accepts EtcdInstanceTagArgs and EtcdInstanceTagOutput values.
+// You can construct a concrete instance of `EtcdInstanceTagInput` via:
+//
+//	EtcdInstanceTagArgs{...}
+type EtcdInstanceTagInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceTagOutput() EtcdInstanceTagOutput
+	ToEtcdInstanceTagOutputWithContext(context.Context) EtcdInstanceTagOutput
+}
+
+type EtcdInstanceTagArgs struct {
+	// Tag key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Tag value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (EtcdInstanceTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceTag)(nil)).Elem()
+}
+
+func (i EtcdInstanceTagArgs) ToEtcdInstanceTagOutput() EtcdInstanceTagOutput {
+	return i.ToEtcdInstanceTagOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceTagArgs) ToEtcdInstanceTagOutputWithContext(ctx context.Context) EtcdInstanceTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceTagOutput)
+}
+
+// EtcdInstanceTagArrayInput is an input type that accepts EtcdInstanceTagArray and EtcdInstanceTagArrayOutput values.
+// You can construct a concrete instance of `EtcdInstanceTagArrayInput` via:
+//
+//	EtcdInstanceTagArray{ EtcdInstanceTagArgs{...} }
+type EtcdInstanceTagArrayInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceTagArrayOutput() EtcdInstanceTagArrayOutput
+	ToEtcdInstanceTagArrayOutputWithContext(context.Context) EtcdInstanceTagArrayOutput
+}
+
+type EtcdInstanceTagArray []EtcdInstanceTagInput
+
+func (EtcdInstanceTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EtcdInstanceTag)(nil)).Elem()
+}
+
+func (i EtcdInstanceTagArray) ToEtcdInstanceTagArrayOutput() EtcdInstanceTagArrayOutput {
+	return i.ToEtcdInstanceTagArrayOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceTagArray) ToEtcdInstanceTagArrayOutputWithContext(ctx context.Context) EtcdInstanceTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceTagArrayOutput)
+}
+
+type EtcdInstanceTagOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceTag)(nil)).Elem()
+}
+
+func (o EtcdInstanceTagOutput) ToEtcdInstanceTagOutput() EtcdInstanceTagOutput {
+	return o
+}
+
+func (o EtcdInstanceTagOutput) ToEtcdInstanceTagOutputWithContext(ctx context.Context) EtcdInstanceTagOutput {
+	return o
+}
+
+// Tag key.
+func (o EtcdInstanceTagOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v EtcdInstanceTag) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o EtcdInstanceTagOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v EtcdInstanceTag) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type EtcdInstanceTagArrayOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]EtcdInstanceTag)(nil)).Elem()
+}
+
+func (o EtcdInstanceTagArrayOutput) ToEtcdInstanceTagArrayOutput() EtcdInstanceTagArrayOutput {
+	return o
+}
+
+func (o EtcdInstanceTagArrayOutput) ToEtcdInstanceTagArrayOutputWithContext(ctx context.Context) EtcdInstanceTagArrayOutput {
+	return o
+}
+
+func (o EtcdInstanceTagArrayOutput) Index(i pulumi.IntInput) EtcdInstanceTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) EtcdInstanceTag {
+		return vs[0].([]EtcdInstanceTag)[vs[1].(int)]
+	}).(EtcdInstanceTagOutput)
+}
+
+type EtcdInstanceTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+	Delete *string `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+	Update *string `pulumi:"update"`
+}
+
+// EtcdInstanceTimeoutsInput is an input type that accepts EtcdInstanceTimeoutsArgs and EtcdInstanceTimeoutsOutput values.
+// You can construct a concrete instance of `EtcdInstanceTimeoutsInput` via:
+//
+//	EtcdInstanceTimeoutsArgs{...}
+type EtcdInstanceTimeoutsInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceTimeoutsOutput() EtcdInstanceTimeoutsOutput
+	ToEtcdInstanceTimeoutsOutputWithContext(context.Context) EtcdInstanceTimeoutsOutput
+}
+
+type EtcdInstanceTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (EtcdInstanceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceTimeouts)(nil)).Elem()
+}
+
+func (i EtcdInstanceTimeoutsArgs) ToEtcdInstanceTimeoutsOutput() EtcdInstanceTimeoutsOutput {
+	return i.ToEtcdInstanceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceTimeoutsArgs) ToEtcdInstanceTimeoutsOutputWithContext(ctx context.Context) EtcdInstanceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceTimeoutsOutput)
+}
+
+func (i EtcdInstanceTimeoutsArgs) ToEtcdInstanceTimeoutsPtrOutput() EtcdInstanceTimeoutsPtrOutput {
+	return i.ToEtcdInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i EtcdInstanceTimeoutsArgs) ToEtcdInstanceTimeoutsPtrOutputWithContext(ctx context.Context) EtcdInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceTimeoutsOutput).ToEtcdInstanceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// EtcdInstanceTimeoutsPtrInput is an input type that accepts EtcdInstanceTimeoutsArgs, EtcdInstanceTimeoutsPtr and EtcdInstanceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `EtcdInstanceTimeoutsPtrInput` via:
+//
+//	        EtcdInstanceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type EtcdInstanceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToEtcdInstanceTimeoutsPtrOutput() EtcdInstanceTimeoutsPtrOutput
+	ToEtcdInstanceTimeoutsPtrOutputWithContext(context.Context) EtcdInstanceTimeoutsPtrOutput
+}
+
+type etcdInstanceTimeoutsPtrType EtcdInstanceTimeoutsArgs
+
+func EtcdInstanceTimeoutsPtr(v *EtcdInstanceTimeoutsArgs) EtcdInstanceTimeoutsPtrInput {
+	return (*etcdInstanceTimeoutsPtrType)(v)
+}
+
+func (*etcdInstanceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceTimeouts)(nil)).Elem()
+}
+
+func (i *etcdInstanceTimeoutsPtrType) ToEtcdInstanceTimeoutsPtrOutput() EtcdInstanceTimeoutsPtrOutput {
+	return i.ToEtcdInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *etcdInstanceTimeoutsPtrType) ToEtcdInstanceTimeoutsPtrOutputWithContext(ctx context.Context) EtcdInstanceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdInstanceTimeoutsPtrOutput)
+}
+
+type EtcdInstanceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdInstanceTimeouts)(nil)).Elem()
+}
+
+func (o EtcdInstanceTimeoutsOutput) ToEtcdInstanceTimeoutsOutput() EtcdInstanceTimeoutsOutput {
+	return o
+}
+
+func (o EtcdInstanceTimeoutsOutput) ToEtcdInstanceTimeoutsOutputWithContext(ctx context.Context) EtcdInstanceTimeoutsOutput {
+	return o
+}
+
+func (o EtcdInstanceTimeoutsOutput) ToEtcdInstanceTimeoutsPtrOutput() EtcdInstanceTimeoutsPtrOutput {
+	return o.ToEtcdInstanceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o EtcdInstanceTimeoutsOutput) ToEtcdInstanceTimeoutsPtrOutputWithContext(ctx context.Context) EtcdInstanceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EtcdInstanceTimeouts) *EtcdInstanceTimeouts {
+		return &v
+	}).(EtcdInstanceTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+func (o EtcdInstanceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+func (o EtcdInstanceTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+func (o EtcdInstanceTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdInstanceTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type EtcdInstanceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (EtcdInstanceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdInstanceTimeouts)(nil)).Elem()
+}
+
+func (o EtcdInstanceTimeoutsPtrOutput) ToEtcdInstanceTimeoutsPtrOutput() EtcdInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceTimeoutsPtrOutput) ToEtcdInstanceTimeoutsPtrOutputWithContext(ctx context.Context) EtcdInstanceTimeoutsPtrOutput {
+	return o
+}
+
+func (o EtcdInstanceTimeoutsPtrOutput) Elem() EtcdInstanceTimeoutsOutput {
+	return o.ApplyT(func(v *EtcdInstanceTimeouts) EtcdInstanceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret EtcdInstanceTimeouts
+		return ret
+	}).(EtcdInstanceTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+func (o EtcdInstanceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+func (o EtcdInstanceTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+func (o EtcdInstanceTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdInstanceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type EtcdSnapshotPolicyBackupSettings struct {
+	// Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+	BackupInterval int `pulumi:"backupInterval"`
+	// COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+	CosBucketName *string `pulumi:"cosBucketName"`
+	// Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+	MaxBackupCount int `pulumi:"maxBackupCount"`
+	// Password. Note: This field may return null, indicating that no valid values can be obtained.
+	Password *string `pulumi:"password"`
+	// Username. Note: This field may return null, indicating that no valid values can be obtained.
+	User *string `pulumi:"user"`
+}
+
+// EtcdSnapshotPolicyBackupSettingsInput is an input type that accepts EtcdSnapshotPolicyBackupSettingsArgs and EtcdSnapshotPolicyBackupSettingsOutput values.
+// You can construct a concrete instance of `EtcdSnapshotPolicyBackupSettingsInput` via:
+//
+//	EtcdSnapshotPolicyBackupSettingsArgs{...}
+type EtcdSnapshotPolicyBackupSettingsInput interface {
+	pulumi.Input
+
+	ToEtcdSnapshotPolicyBackupSettingsOutput() EtcdSnapshotPolicyBackupSettingsOutput
+	ToEtcdSnapshotPolicyBackupSettingsOutputWithContext(context.Context) EtcdSnapshotPolicyBackupSettingsOutput
+}
+
+type EtcdSnapshotPolicyBackupSettingsArgs struct {
+	// Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+	BackupInterval pulumi.IntInput `pulumi:"backupInterval"`
+	// COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+	CosBucketName pulumi.StringPtrInput `pulumi:"cosBucketName"`
+	// Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+	MaxBackupCount pulumi.IntInput `pulumi:"maxBackupCount"`
+	// Password. Note: This field may return null, indicating that no valid values can be obtained.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// Username. Note: This field may return null, indicating that no valid values can be obtained.
+	User pulumi.StringPtrInput `pulumi:"user"`
+}
+
+func (EtcdSnapshotPolicyBackupSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdSnapshotPolicyBackupSettings)(nil)).Elem()
+}
+
+func (i EtcdSnapshotPolicyBackupSettingsArgs) ToEtcdSnapshotPolicyBackupSettingsOutput() EtcdSnapshotPolicyBackupSettingsOutput {
+	return i.ToEtcdSnapshotPolicyBackupSettingsOutputWithContext(context.Background())
+}
+
+func (i EtcdSnapshotPolicyBackupSettingsArgs) ToEtcdSnapshotPolicyBackupSettingsOutputWithContext(ctx context.Context) EtcdSnapshotPolicyBackupSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdSnapshotPolicyBackupSettingsOutput)
+}
+
+func (i EtcdSnapshotPolicyBackupSettingsArgs) ToEtcdSnapshotPolicyBackupSettingsPtrOutput() EtcdSnapshotPolicyBackupSettingsPtrOutput {
+	return i.ToEtcdSnapshotPolicyBackupSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i EtcdSnapshotPolicyBackupSettingsArgs) ToEtcdSnapshotPolicyBackupSettingsPtrOutputWithContext(ctx context.Context) EtcdSnapshotPolicyBackupSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdSnapshotPolicyBackupSettingsOutput).ToEtcdSnapshotPolicyBackupSettingsPtrOutputWithContext(ctx)
+}
+
+// EtcdSnapshotPolicyBackupSettingsPtrInput is an input type that accepts EtcdSnapshotPolicyBackupSettingsArgs, EtcdSnapshotPolicyBackupSettingsPtr and EtcdSnapshotPolicyBackupSettingsPtrOutput values.
+// You can construct a concrete instance of `EtcdSnapshotPolicyBackupSettingsPtrInput` via:
+//
+//	        EtcdSnapshotPolicyBackupSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type EtcdSnapshotPolicyBackupSettingsPtrInput interface {
+	pulumi.Input
+
+	ToEtcdSnapshotPolicyBackupSettingsPtrOutput() EtcdSnapshotPolicyBackupSettingsPtrOutput
+	ToEtcdSnapshotPolicyBackupSettingsPtrOutputWithContext(context.Context) EtcdSnapshotPolicyBackupSettingsPtrOutput
+}
+
+type etcdSnapshotPolicyBackupSettingsPtrType EtcdSnapshotPolicyBackupSettingsArgs
+
+func EtcdSnapshotPolicyBackupSettingsPtr(v *EtcdSnapshotPolicyBackupSettingsArgs) EtcdSnapshotPolicyBackupSettingsPtrInput {
+	return (*etcdSnapshotPolicyBackupSettingsPtrType)(v)
+}
+
+func (*etcdSnapshotPolicyBackupSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdSnapshotPolicyBackupSettings)(nil)).Elem()
+}
+
+func (i *etcdSnapshotPolicyBackupSettingsPtrType) ToEtcdSnapshotPolicyBackupSettingsPtrOutput() EtcdSnapshotPolicyBackupSettingsPtrOutput {
+	return i.ToEtcdSnapshotPolicyBackupSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *etcdSnapshotPolicyBackupSettingsPtrType) ToEtcdSnapshotPolicyBackupSettingsPtrOutputWithContext(ctx context.Context) EtcdSnapshotPolicyBackupSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EtcdSnapshotPolicyBackupSettingsPtrOutput)
+}
+
+type EtcdSnapshotPolicyBackupSettingsOutput struct{ *pulumi.OutputState }
+
+func (EtcdSnapshotPolicyBackupSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EtcdSnapshotPolicyBackupSettings)(nil)).Elem()
+}
+
+func (o EtcdSnapshotPolicyBackupSettingsOutput) ToEtcdSnapshotPolicyBackupSettingsOutput() EtcdSnapshotPolicyBackupSettingsOutput {
+	return o
+}
+
+func (o EtcdSnapshotPolicyBackupSettingsOutput) ToEtcdSnapshotPolicyBackupSettingsOutputWithContext(ctx context.Context) EtcdSnapshotPolicyBackupSettingsOutput {
+	return o
+}
+
+func (o EtcdSnapshotPolicyBackupSettingsOutput) ToEtcdSnapshotPolicyBackupSettingsPtrOutput() EtcdSnapshotPolicyBackupSettingsPtrOutput {
+	return o.ToEtcdSnapshotPolicyBackupSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o EtcdSnapshotPolicyBackupSettingsOutput) ToEtcdSnapshotPolicyBackupSettingsPtrOutputWithContext(ctx context.Context) EtcdSnapshotPolicyBackupSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EtcdSnapshotPolicyBackupSettings) *EtcdSnapshotPolicyBackupSettings {
+		return &v
+	}).(EtcdSnapshotPolicyBackupSettingsPtrOutput)
+}
+
+// Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsOutput) BackupInterval() pulumi.IntOutput {
+	return o.ApplyT(func(v EtcdSnapshotPolicyBackupSettings) int { return v.BackupInterval }).(pulumi.IntOutput)
+}
+
+// COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsOutput) CosBucketName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdSnapshotPolicyBackupSettings) *string { return v.CosBucketName }).(pulumi.StringPtrOutput)
+}
+
+// Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsOutput) MaxBackupCount() pulumi.IntOutput {
+	return o.ApplyT(func(v EtcdSnapshotPolicyBackupSettings) int { return v.MaxBackupCount }).(pulumi.IntOutput)
+}
+
+// Password. Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdSnapshotPolicyBackupSettings) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// Username. Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EtcdSnapshotPolicyBackupSettings) *string { return v.User }).(pulumi.StringPtrOutput)
+}
+
+type EtcdSnapshotPolicyBackupSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (EtcdSnapshotPolicyBackupSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EtcdSnapshotPolicyBackupSettings)(nil)).Elem()
+}
+
+func (o EtcdSnapshotPolicyBackupSettingsPtrOutput) ToEtcdSnapshotPolicyBackupSettingsPtrOutput() EtcdSnapshotPolicyBackupSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdSnapshotPolicyBackupSettingsPtrOutput) ToEtcdSnapshotPolicyBackupSettingsPtrOutputWithContext(ctx context.Context) EtcdSnapshotPolicyBackupSettingsPtrOutput {
+	return o
+}
+
+func (o EtcdSnapshotPolicyBackupSettingsPtrOutput) Elem() EtcdSnapshotPolicyBackupSettingsOutput {
+	return o.ApplyT(func(v *EtcdSnapshotPolicyBackupSettings) EtcdSnapshotPolicyBackupSettings {
+		if v != nil {
+			return *v
+		}
+		var ret EtcdSnapshotPolicyBackupSettings
+		return ret
+	}).(EtcdSnapshotPolicyBackupSettingsOutput)
+}
+
+// Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsPtrOutput) BackupInterval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *EtcdSnapshotPolicyBackupSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.BackupInterval
+	}).(pulumi.IntPtrOutput)
+}
+
+// COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsPtrOutput) CosBucketName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdSnapshotPolicyBackupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CosBucketName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsPtrOutput) MaxBackupCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *EtcdSnapshotPolicyBackupSettings) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.MaxBackupCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// Password. Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdSnapshotPolicyBackupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// Username. Note: This field may return null, indicating that no valid values can be obtained.
+func (o EtcdSnapshotPolicyBackupSettingsPtrOutput) User() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EtcdSnapshotPolicyBackupSettings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.User
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetAvailableVersionsVersion struct {
 	// Version name. Note: this field may return null, indicating that no valid values can be obtained.
 	Name string `pulumi:"name"`
@@ -767,6 +2662,28 @@ func (o GetRpcMethodListMethodListArrayOutput) Index(i pulumi.IntInput) GetRpcMe
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsPtrInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsAutoCompactionSettingsInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsBackupSettingsInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsBackupSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsBackupSettingsPtrInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsBackupSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsMonitorSettingsInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsMonitorSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsMonitorSettingsPtrInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsMonitorSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsSecuritySettingsInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsSecuritySettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceAdvancedSettingsSecuritySettingsPtrInput)(nil)).Elem(), EtcdInstanceAdvancedSettingsSecuritySettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceChargePrepaidInput)(nil)).Elem(), EtcdInstanceChargePrepaidArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceChargePrepaidPtrInput)(nil)).Elem(), EtcdInstanceChargePrepaidArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceMemberInput)(nil)).Elem(), EtcdInstanceMemberArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceMemberArrayInput)(nil)).Elem(), EtcdInstanceMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceTagInput)(nil)).Elem(), EtcdInstanceTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceTagArrayInput)(nil)).Elem(), EtcdInstanceTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceTimeoutsInput)(nil)).Elem(), EtcdInstanceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdInstanceTimeoutsPtrInput)(nil)).Elem(), EtcdInstanceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdSnapshotPolicyBackupSettingsInput)(nil)).Elem(), EtcdSnapshotPolicyBackupSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EtcdSnapshotPolicyBackupSettingsPtrInput)(nil)).Elem(), EtcdSnapshotPolicyBackupSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAvailableVersionsVersionInput)(nil)).Elem(), GetAvailableVersionsVersionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAvailableVersionsVersionArrayInput)(nil)).Elem(), GetAvailableVersionsVersionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesEtcdInput)(nil)).Elem(), GetInstancesEtcdArgs{})
@@ -779,6 +2696,28 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRegionsRegionArrayInput)(nil)).Elem(), GetRegionsRegionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRpcMethodListMethodListInput)(nil)).Elem(), GetRpcMethodListMethodListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRpcMethodListMethodListArrayInput)(nil)).Elem(), GetRpcMethodListMethodListArray{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsPtrOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsAutoCompactionSettingsOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsAutoCompactionSettingsPtrOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsBackupSettingsOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsBackupSettingsPtrOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsMonitorSettingsOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsMonitorSettingsPtrOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamPtrOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsSecuritySettingsOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceAdvancedSettingsSecuritySettingsPtrOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceChargePrepaidOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceChargePrepaidPtrOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceMemberOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceMemberArrayOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceTagOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceTagArrayOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceTimeoutsOutput{})
+	pulumi.RegisterOutputType(EtcdInstanceTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(EtcdSnapshotPolicyBackupSettingsOutput{})
+	pulumi.RegisterOutputType(EtcdSnapshotPolicyBackupSettingsPtrOutput{})
 	pulumi.RegisterOutputType(GetAvailableVersionsVersionOutput{})
 	pulumi.RegisterOutputType(GetAvailableVersionsVersionArrayOutput{})
 	pulumi.RegisterOutputType(GetInstancesEtcdOutput{})

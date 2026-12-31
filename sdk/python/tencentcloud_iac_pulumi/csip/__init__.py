@@ -4,4 +4,6 @@
 # Export this package's modules as members:
 from ._inputs import *
 from .get_check_view_risks import *
+from .get_custom_risk_rules import *
+from .get_organization_user_info import *
 from .risk_center import *

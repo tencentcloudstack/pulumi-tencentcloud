@@ -9,6 +9,20 @@ import * as utilities from "../utilities";
 /**
  * Provides a resource to create a CDWDoris instance
  *
+ * > **NOTE:** Modifying `feSpec` and `beSpec` (scale out, scale in and `specName` change) is only supported for instances with `isSsc = false`.
+ * **NOTE:** `haFlag`, `haType` and `fe_spec.count` are coupled and must be consistent, otherwise the cloud API rejects the request with an invalid parameter error.
+ *
+ * | `haFlag` | `haType` | Meaning | `fe_spec.count` |
+ * | --------- | --------- | ------- | --------------- |
+ * | `false`   | `0`       | Non-high availability, only one FE is deployed | must be `1` |
+ * | `true`    | `1`       | Read high availability | `>= 3` and odd |
+ * | `true`    | `2`       | Read and write high availability | `>= 5` and odd |
+ *
+ * - `haFlag` tells whether high availability is enabled: use `false` together with `haType = 0`, and `true` together with `haType = 1` or `2`.
+ * - `haType` decides how many FEs have to be deployed, while `fe_spec.count` is the FE count of the instance, so it must satisfy the requirement of the `haType` in use.
+ * - `haFlag` is immutable after creation. `haType` has no dedicated update API, it is only sent on creation and along with FE scale out/in.
+ * - When `fe_spec.count` is changed later (scale out/in), the resulting FE count must still satisfy the `haType` in use and stay odd for `haType = 1`/`2`.
+ *
  * ## Example Usage
  *
  * ### Create a POSTPAID instance(SSC)
@@ -154,10 +168,14 @@ import * as utilities from "../utilities";
  *   - [DescribeInstance](https://www.tencentcloud.com/search/?wd=DescribeInstance&type=document&lang=en)
  *   - [DescribeWorkloadGroup](https://www.tencentcloud.com/search/?wd=DescribeWorkloadGroup&type=document&lang=en)
  * * Update:
+ *   - [DescribeInstanceNodes](https://www.tencentcloud.com/search/?wd=DescribeInstanceNodes&type=document&lang=en)
  *   - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
  *   - [ModifyInstance](https://www.tencentcloud.com/search/?wd=ModifyInstance&type=document&lang=en)
  *   - [ModifySecurityGroups](https://www.tencentcloud.com/search/?wd=ModifySecurityGroups&type=document&lang=en)
  *   - [ModifyWorkloadGroupStatus](https://www.tencentcloud.com/search/?wd=ModifyWorkloadGroupStatus&type=document&lang=en)
+ *   - [ReduceInstance](https://www.tencentcloud.com/search/?wd=ReduceInstance&type=document&lang=en)
+ *   - [ScaleOutInstance](https://www.tencentcloud.com/search/?wd=ScaleOutInstance&type=document&lang=en)
+ *   - [ScaleUpInstance](https://www.tencentcloud.com/search/?wd=ScaleUpInstance&type=document&lang=en)
  * * Delete:
  *   - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
  *   - [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
@@ -192,7 +210,7 @@ export class Instance extends pulumi.CustomResource {
     }
 
     /**
-     * BE specifications.
+     * BE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
      */
     declare public readonly beSpec: pulumi.Output<outputs.Cdwdoris.InstanceBeSpec>;
     /**
@@ -212,11 +230,15 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly dorisUserPwd: pulumi.Output<string>;
     /**
+     * Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+     */
+    declare public readonly eip: pulumi.Output<string>;
+    /**
      * Whether to enable multi-availability zone.
      */
     declare public readonly enableMultiZones: pulumi.Output<boolean | undefined>;
     /**
-     * FE specifications.
+     * FE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
      */
     declare public readonly feSpec: pulumi.Output<outputs.Cdwdoris.InstanceFeSpec>;
     /**
@@ -286,6 +308,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["chargeProperties"] = state?.chargeProperties;
             resourceInputs["diskEncrypt"] = state?.diskEncrypt;
             resourceInputs["dorisUserPwd"] = state?.dorisUserPwd;
+            resourceInputs["eip"] = state?.eip;
             resourceInputs["enableMultiZones"] = state?.enableMultiZones;
             resourceInputs["feSpec"] = state?.feSpec;
             resourceInputs["haFlag"] = state?.haFlag;
@@ -340,6 +363,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["chargeProperties"] = args?.chargeProperties;
             resourceInputs["diskEncrypt"] = args?.diskEncrypt;
             resourceInputs["dorisUserPwd"] = args?.dorisUserPwd ? pulumi.secret(args.dorisUserPwd) : undefined;
+            resourceInputs["eip"] = args?.eip;
             resourceInputs["enableMultiZones"] = args?.enableMultiZones;
             resourceInputs["feSpec"] = args?.feSpec;
             resourceInputs["haFlag"] = args?.haFlag;
@@ -367,7 +391,7 @@ export class Instance extends pulumi.CustomResource {
  */
 export interface InstanceState {
     /**
-     * BE specifications.
+     * BE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
      */
     beSpec?: pulumi.Input<inputs.Cdwdoris.InstanceBeSpec | undefined>;
     /**
@@ -387,11 +411,15 @@ export interface InstanceState {
      */
     dorisUserPwd?: pulumi.Input<string | undefined>;
     /**
+     * Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+     */
+    eip?: pulumi.Input<string | undefined>;
+    /**
      * Whether to enable multi-availability zone.
      */
     enableMultiZones?: pulumi.Input<boolean | undefined>;
     /**
-     * FE specifications.
+     * FE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
      */
     feSpec?: pulumi.Input<inputs.Cdwdoris.InstanceFeSpec | undefined>;
     /**
@@ -449,7 +477,7 @@ export interface InstanceState {
  */
 export interface InstanceArgs {
     /**
-     * BE specifications.
+     * BE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
      */
     beSpec: pulumi.Input<inputs.Cdwdoris.InstanceBeSpec>;
     /**
@@ -469,11 +497,15 @@ export interface InstanceArgs {
      */
     dorisUserPwd: pulumi.Input<string>;
     /**
+     * Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+     */
+    eip?: pulumi.Input<string | undefined>;
+    /**
      * Whether to enable multi-availability zone.
      */
     enableMultiZones?: pulumi.Input<boolean | undefined>;
     /**
-     * FE specifications.
+     * FE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
      */
     feSpec: pulumi.Input<inputs.Cdwdoris.InstanceFeSpec>;
     /**

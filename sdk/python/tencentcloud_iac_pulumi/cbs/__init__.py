@@ -5,6 +5,7 @@
 from .copy_snapshot_cross_region import *
 from .disk_backup import *
 from .disk_backup_rollback_operation import *
+from .disk_security_configuration import *
 from .get_snapshot_policies import *
 from .get_snapshots import *
 from .get_storages import *

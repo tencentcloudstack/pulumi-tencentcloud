@@ -13,6 +13,20 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
     /// <summary>
     /// Provides a resource to create a CDWDoris instance
     /// 
+    /// &gt; **NOTE:** Modifying `FeSpec` and `BeSpec` (scale out, scale in and `SpecName` change) is only supported for instances with `IsSsc = false`.
+    /// **NOTE:** `HaFlag`, `HaType` and `fe_spec.count` are coupled and must be consistent, otherwise the cloud API rejects the request with an invalid parameter error.
+    /// 
+    /// | `HaFlag` | `HaType` | Meaning | `fe_spec.count` |
+    /// | --------- | --------- | ------- | --------------- |
+    /// | `False`   | `0`       | Non-high availability, only one FE is deployed | must be `1` |
+    /// | `True`    | `1`       | Read high availability | `&gt;= 3` and odd |
+    /// | `True`    | `2`       | Read and write high availability | `&gt;= 5` and odd |
+    /// 
+    /// - `HaFlag` tells whether high availability is enabled: use `False` together with `HaType = 0`, and `True` together with `HaType = 1` or `2`.
+    /// - `HaType` decides how many FEs have to be deployed, while `fe_spec.count` is the FE count of the instance, so it must satisfy the requirement of the `HaType` in use.
+    /// - `HaFlag` is immutable after creation. `HaType` has no dedicated update API, it is only sent on creation and along with FE scale out/in.
+    /// - When `fe_spec.count` is changed later (scale out/in), the resulting FE count must still satisfy the `HaType` in use and stay odd for `HaType = 1`/`2`.
+    /// 
     /// ## Example Usage
     /// 
     /// ### Create a POSTPAID instance(SSC)
@@ -206,10 +220,14 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
     ///   - [DescribeInstance](https://www.tencentcloud.com/search/?wd=DescribeInstance&amp;type=document&amp;lang=en)
     ///   - [DescribeWorkloadGroup](https://www.tencentcloud.com/search/?wd=DescribeWorkloadGroup&amp;type=document&amp;lang=en)
     /// * Update:
+    ///   - [DescribeInstanceNodes](https://www.tencentcloud.com/search/?wd=DescribeInstanceNodes&amp;type=document&amp;lang=en)
     ///   - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&amp;type=document&amp;lang=en)
     ///   - [ModifyInstance](https://www.tencentcloud.com/search/?wd=ModifyInstance&amp;type=document&amp;lang=en)
     ///   - [ModifySecurityGroups](https://www.tencentcloud.com/search/?wd=ModifySecurityGroups&amp;type=document&amp;lang=en)
     ///   - [ModifyWorkloadGroupStatus](https://www.tencentcloud.com/search/?wd=ModifyWorkloadGroupStatus&amp;type=document&amp;lang=en)
+    ///   - [ReduceInstance](https://www.tencentcloud.com/search/?wd=ReduceInstance&amp;type=document&amp;lang=en)
+    ///   - [ScaleOutInstance](https://www.tencentcloud.com/search/?wd=ScaleOutInstance&amp;type=document&amp;lang=en)
+    ///   - [ScaleUpInstance](https://www.tencentcloud.com/search/?wd=ScaleUpInstance&amp;type=document&amp;lang=en)
     /// * Delete:
     ///   - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&amp;type=document&amp;lang=en)
     ///   - [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&amp;type=document&amp;lang=en)
@@ -219,7 +237,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
     public partial class Instance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// BE specifications.
+        /// BE specifications. Note: `SpecName` and `Count` are mutable after creation. Changing `SpecName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `Count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `Count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `DelHosts` field is only valid on scale-in: if `DelHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `Count` are removed.
         /// </summary>
         [Output("beSpec")]
         public Output<Outputs.InstanceBeSpec> BeSpec { get; private set; } = null!;
@@ -249,13 +267,19 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
         public Output<string> DorisUserPwd { get; private set; } = null!;
 
         /// <summary>
+        /// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+        /// </summary>
+        [Output("eip")]
+        public Output<string> Eip { get; private set; } = null!;
+
+        /// <summary>
         /// Whether to enable multi-availability zone.
         /// </summary>
         [Output("enableMultiZones")]
         public Output<bool?> EnableMultiZones { get; private set; } = null!;
 
         /// <summary>
-        /// FE specifications.
+        /// FE specifications. Note: `SpecName` and `Count` are mutable after creation. Changing `SpecName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `Count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `Count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `DelHosts` field is only valid on scale-in: if `DelHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `Count` are removed.
         /// </summary>
         [Output("feSpec")]
         public Output<Outputs.InstanceFeSpec> FeSpec { get; private set; } = null!;
@@ -384,7 +408,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
     public sealed class InstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// BE specifications.
+        /// BE specifications. Note: `SpecName` and `Count` are mutable after creation. Changing `SpecName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `Count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `Count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `DelHosts` field is only valid on scale-in: if `DelHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `Count` are removed.
         /// </summary>
         [Input("beSpec", required: true)]
         public Input<Inputs.InstanceBeSpecArgs> BeSpec { get; set; } = null!;
@@ -424,13 +448,19 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
         }
 
         /// <summary>
+        /// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+        /// </summary>
+        [Input("eip")]
+        public Input<string>? Eip { get; set; }
+
+        /// <summary>
         /// Whether to enable multi-availability zone.
         /// </summary>
         [Input("enableMultiZones")]
         public Input<bool>? EnableMultiZones { get; set; }
 
         /// <summary>
-        /// FE specifications.
+        /// FE specifications. Note: `SpecName` and `Count` are mutable after creation. Changing `SpecName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `Count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `Count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `DelHosts` field is only valid on scale-in: if `DelHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `Count` are removed.
         /// </summary>
         [Input("feSpec", required: true)]
         public Input<Inputs.InstanceFeSpecArgs> FeSpec { get; set; } = null!;
@@ -528,7 +558,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
     public sealed class InstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// BE specifications.
+        /// BE specifications. Note: `SpecName` and `Count` are mutable after creation. Changing `SpecName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `Count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `Count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `DelHosts` field is only valid on scale-in: if `DelHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `Count` are removed.
         /// </summary>
         [Input("beSpec")]
         public Input<Inputs.InstanceBeSpecGetArgs>? BeSpec { get; set; }
@@ -568,13 +598,19 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris
         }
 
         /// <summary>
+        /// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+        /// </summary>
+        [Input("eip")]
+        public Input<string>? Eip { get; set; }
+
+        /// <summary>
         /// Whether to enable multi-availability zone.
         /// </summary>
         [Input("enableMultiZones")]
         public Input<bool>? EnableMultiZones { get; set; }
 
         /// <summary>
-        /// FE specifications.
+        /// FE specifications. Note: `SpecName` and `Count` are mutable after creation. Changing `SpecName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `Count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `Count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `DelHosts` field is only valid on scale-in: if `DelHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `Count` are removed.
         /// </summary>
         [Input("feSpec")]
         public Input<Inputs.InstanceFeSpecGetArgs>? FeSpec { get; set; }

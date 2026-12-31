@@ -16,6 +16,8 @@ Explore the resources and functions of the tencentcloud.Organization module.
 
 <h2 id="resources">Resources</h2>
 <ul class="api">
+    <li><a href="attachpolicy/" title="AttachPolicy">AttachPolicy</a></li>
+    <li><a href="enablepolicytype/" title="EnablePolicyType">EnablePolicyType</a></li>
     <li><a href="externalsamlidentityprovider/" title="ExternalSamlIdentityProvider">ExternalSamlIdentityProvider</a></li>
     <li><a href="instance/" title="Instance">Instance</a></li>
     <li><a href="ipwhitelistconfig/" title="IpWhitelistConfig">IpWhitelistConfig</a></li>
@@ -33,6 +35,7 @@ Explore the resources and functions of the tencentcloud.Organization module.
     <li><a href="orgshareunitmemberv2/" title="OrgShareUnitMemberV2">OrgShareUnitMemberV2</a></li>
     <li><a href="orgshareunitnode/" title="OrgShareUnitNode">OrgShareUnitNode</a></li>
     <li><a href="orgshareunitresource/" title="OrgShareUnitResource">OrgShareUnitResource</a></li>
+    <li><a href="policy/" title="Policy">Policy</a></li>
     <li><a href="policysubaccountattachment/" title="PolicySubAccountAttachment">PolicySubAccountAttachment</a></li>
     <li><a href="quitorganizationoperation/" title="QuitOrganizationOperation">QuitOrganizationOperation</a></li>
     <li><a href="serviceassign/" title="ServiceAssign">ServiceAssign</a></li>
@@ -40,6 +43,8 @@ Explore the resources and functions of the tencentcloud.Organization module.
 
 <h2 id="functions">Functions</h2>
 <ul class="api">
+    <li><a href="getlistpoliciesfortarget/" title="GetListPoliciesForTarget">GetListPoliciesForTarget</a></li>
+    <li><a href="getlisttargetsforpolicy/" title="GetListTargetsForPolicy">GetListTargetsForPolicy</a></li>
     <li><a href="getmembers/" title="GetMembers">GetMembers</a></li>
     <li><a href="getnodes/" title="GetNodes">GetNodes</a></li>
     <li><a href="getorgauthnode/" title="GetOrgAuthNode">GetOrgAuthNode</a></li>
@@ -52,6 +57,7 @@ Explore the resources and functions of the tencentcloud.Organization module.
     <li><a href="getorgshareunitresources/" title="GetOrgShareUnitResources">GetOrgShareUnitResources</a></li>
     <li><a href="getorgshareunits/" title="GetOrgShareUnits">GetOrgShareUnits</a></li>
     <li><a href="getpermissionpoliciesinroleconfiguration/" title="GetPermissionPoliciesInRoleConfiguration">GetPermissionPoliciesInRoleConfiguration</a></li>
+    <li><a href="getpolicies/" title="GetPolicies">GetPolicies</a></li>
     <li><a href="getresourcetosharemember/" title="GetResourceToShareMember">GetResourceToShareMember</a></li>
     <li><a href="getservices/" title="GetServices">GetServices</a></li>
 </ul>
@@ -65,6 +71,6 @@ Explore the resources and functions of the tencentcloud.Organization module.
 	<dt>Notes</dt>
 	<dd>This Pulumi package is based on the <a href="https://github.com/tencentcloudstack/terraform-provider-tencentcloud"><code>tencentcloud</code> Terraform Provider</a>.</dd>
 	<dt>Version</dt>
-	<dd>0.3.2</dd>
+	<dd>0.3.3</dd>
 </dl>
 

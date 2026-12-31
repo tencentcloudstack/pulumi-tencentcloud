@@ -343,6 +343,8 @@ type Cluster struct {
 	AutoPauseDelay pulumi.IntPtrOutput `pulumi:"autoPauseDelay"`
 	// Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
 	AutoRenewFlag pulumi.IntPtrOutput `pulumi:"autoRenewFlag"`
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	AutoVoucher pulumi.IntPtrOutput `pulumi:"autoVoucher"`
 	// The available zone of the CynosDB Cluster.
 	AvailableZone pulumi.StringOutput `pulumi:"availableZone"`
 	// The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`. Default value is `POSTPAID_BY_HOUR`.
@@ -513,6 +515,8 @@ type clusterState struct {
 	AutoPauseDelay *int `pulumi:"autoPauseDelay"`
 	// Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
 	AutoRenewFlag *int `pulumi:"autoRenewFlag"`
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	AutoVoucher *int `pulumi:"autoVoucher"`
 	// The available zone of the CynosDB Cluster.
 	AvailableZone *string `pulumi:"availableZone"`
 	// The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`. Default value is `POSTPAID_BY_HOUR`.
@@ -626,6 +630,8 @@ type ClusterState struct {
 	AutoPauseDelay pulumi.IntPtrInput
 	// Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
 	AutoRenewFlag pulumi.IntPtrInput
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	AutoVoucher pulumi.IntPtrInput
 	// The available zone of the CynosDB Cluster.
 	AvailableZone pulumi.StringPtrInput
 	// The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`. Default value is `POSTPAID_BY_HOUR`.
@@ -743,6 +749,8 @@ type clusterArgs struct {
 	AutoPauseDelay *int `pulumi:"autoPauseDelay"`
 	// Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
 	AutoRenewFlag *int `pulumi:"autoRenewFlag"`
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	AutoVoucher *int `pulumi:"autoVoucher"`
 	// The available zone of the CynosDB Cluster.
 	AvailableZone string `pulumi:"availableZone"`
 	// The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`. Default value is `POSTPAID_BY_HOUR`.
@@ -829,6 +837,8 @@ type ClusterArgs struct {
 	AutoPauseDelay pulumi.IntPtrInput
 	// Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
 	AutoRenewFlag pulumi.IntPtrInput
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+	AutoVoucher pulumi.IntPtrInput
 	// The available zone of the CynosDB Cluster.
 	AvailableZone pulumi.StringInput
 	// The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`. Default value is `POSTPAID_BY_HOUR`.
@@ -1007,6 +1017,11 @@ func (o ClusterOutput) AutoPauseDelay() pulumi.IntPtrOutput {
 // Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
 func (o ClusterOutput) AutoRenewFlag() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.IntPtrOutput { return v.AutoRenewFlag }).(pulumi.IntPtrOutput)
+}
+
+// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+func (o ClusterOutput) AutoVoucher() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.IntPtrOutput { return v.AutoVoucher }).(pulumi.IntPtrOutput)
 }
 
 // The available zone of the CynosDB Cluster.

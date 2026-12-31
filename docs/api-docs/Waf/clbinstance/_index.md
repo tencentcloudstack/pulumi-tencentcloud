@@ -2,7 +2,7 @@
 ---
 title: "ClbInstance"
 title_tag: "tencentcloud.Waf.ClbInstance"
-meta_desc: "Provides a resource to create a waf clb instance NOTE: Region only supports ap-guangzhou and ap-seoul."
+meta_desc: "Provides a resource to create a waf clb instance NOTE: Region only supports ap-guangzhou, ap-seoul, and ap-singapore."
 layout: api
 no_edit_this_page: true
 outputs:
@@ -16,7 +16,7 @@ outputs:
 
 Provides a resource to create a waf clb instance
 
-> **NOTE:** Region only supports `ap-guangzhou` and `ap-seoul`.
+> **NOTE:** Region only supports `ap-guangzhou`, `ap-seoul`, and `ap-singapore`.
 
 ## Example Usage
 

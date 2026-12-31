@@ -11,13 +11,13 @@ using Pulumi;
 namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
 {
     /// <summary>
-    /// Provides a resource to create a TEO OriginGroup
+    /// Provides a resource to create a TEO origin group
     /// 
     /// &gt; **NOTE:** Please note that `tencentcloud.Teo.OriginGroup` had to undergo incompatible changes in version v1.81.96.
     /// 
     /// ## Example Usage
     /// 
-    /// ### Self origin group
+    /// ### If type is HTTP
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -27,27 +27,46 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var basic = new Tencentcloud.Teo.OriginGroup("basic", new()
+    ///     var example = new Tencentcloud.Teo.OriginGroup("example", new()
     ///     {
-    ///         Name = "keep-group-1",
-    ///         Type = "GENERAL",
-    ///         ZoneId = "zone-197z8rf93cfw",
+    ///         Name = "tf-example",
+    ///         Type = "HTTP",
+    ///         ZoneId = "zone-3fkff38fyw8s",
     ///         Records = new[]
     ///         {
     ///             new Tencentcloud.Teo.Inputs.OriginGroupRecordArgs
     ///             {
-    ///                 Record = "tf-teo.xyz",
+    ///                 Record = "1.1.1.1",
     ///                 Type = "IP_DOMAIN",
-    ///                 Weight = 100,
-    ///                 Private = true,
-    ///                 PrivateParameters = new[]
-    ///                 {
-    ///                     new Tencentcloud.Teo.Inputs.OriginGroupRecordPrivateParameterArgs
-    ///                     {
-    ///                         Name = "SecretAccessKey",
-    ///                         Value = "test",
-    ///                     },
-    ///                 },
+    ///                 Weight = 10,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### If type is GENERAL
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using Tencentcloud = TencentCloudIAC.PulumiPackage.Tencentcloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var example = new Tencentcloud.Teo.OriginGroup("example", new()
+    ///     {
+    ///         Name = "tf-example",
+    ///         Type = "GENERAL",
+    ///         ZoneId = "zone-3fkff38fyw8s",
+    ///         Records = new[]
+    ///         {
+    ///             new Tencentcloud.Teo.Inputs.OriginGroupRecordArgs
+    ///             {
+    ///                 Record = "domain.com",
+    ///                 Type = "IP_DOMAIN",
     ///             },
     ///         },
     ///     });
@@ -66,7 +85,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Teo
     /// 
     /// ## Import
     /// 
-    /// teo OriginGroup can be imported using the zone_id#originGroup_id, e.g.
+    /// TEO origin group can be imported using the zone_id#originGroup_id, e.g.
     /// </summary>
     [TencentcloudResourceType("tencentcloud:Teo/originGroup:OriginGroup")]
     public partial class OriginGroup : global::Pulumi.CustomResource

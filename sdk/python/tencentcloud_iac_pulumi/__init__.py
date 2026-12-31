@@ -91,6 +91,8 @@ if typing.TYPE_CHECKING:
     cloudaudit = __cloudaudit
     import tencentcloud_iac_pulumi.cls as __cls
     cls = __cls
+    import tencentcloud_iac_pulumi.cngw as __cngw
+    cngw = __cngw
     import tencentcloud_iac_pulumi.config as __config
     config = __config
     import tencentcloud_iac_pulumi.controlcenter as __controlcenter
@@ -376,6 +378,7 @@ else:
     clickhouse = _utilities.lazy_import('tencentcloud_iac_pulumi.clickhouse')
     cloudaudit = _utilities.lazy_import('tencentcloud_iac_pulumi.cloudaudit')
     cls = _utilities.lazy_import('tencentcloud_iac_pulumi.cls')
+    cngw = _utilities.lazy_import('tencentcloud_iac_pulumi.cngw')
     config = _utilities.lazy_import('tencentcloud_iac_pulumi.config')
     controlcenter = _utilities.lazy_import('tencentcloud_iac_pulumi.controlcenter')
     cos = _utilities.lazy_import('tencentcloud_iac_pulumi.cos')
@@ -560,10 +563,66 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Alb/healthCheckTemplate",
+  "fqn": "tencentcloud_iac_pulumi.alb",
+  "classes": {
+   "tencentcloud:Alb/healthCheckTemplate:HealthCheckTemplate": "HealthCheckTemplate"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Alb/listener",
+  "fqn": "tencentcloud_iac_pulumi.alb",
+  "classes": {
+   "tencentcloud:Alb/listener:Listener": "Listener"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Alb/listenerAdditionalCertificateAttachment",
+  "fqn": "tencentcloud_iac_pulumi.alb",
+  "classes": {
+   "tencentcloud:Alb/listenerAdditionalCertificateAttachment:ListenerAdditionalCertificateAttachment": "ListenerAdditionalCertificateAttachment"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Alb/loadBalancer",
   "fqn": "tencentcloud_iac_pulumi.alb",
   "classes": {
    "tencentcloud:Alb/loadBalancer:LoadBalancer": "LoadBalancer"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Alb/loadBalancerBandwidthPackageAttachment",
+  "fqn": "tencentcloud_iac_pulumi.alb",
+  "classes": {
+   "tencentcloud:Alb/loadBalancerBandwidthPackageAttachment:LoadBalancerBandwidthPackageAttachment": "LoadBalancerBandwidthPackageAttachment"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Alb/rule",
+  "fqn": "tencentcloud_iac_pulumi.alb",
+  "classes": {
+   "tencentcloud:Alb/rule:Rule": "Rule"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Alb/targetGroup",
+  "fqn": "tencentcloud_iac_pulumi.alb",
+  "classes": {
+   "tencentcloud:Alb/targetGroup:TargetGroup": "TargetGroup"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Alb/targetGroupTarget",
+  "fqn": "tencentcloud_iac_pulumi.alb",
+  "classes": {
+   "tencentcloud:Alb/targetGroupTarget:TargetGroupTarget": "TargetGroupTarget"
   }
  },
  {
@@ -1536,6 +1595,14 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Cbs/diskSecurityConfiguration",
+  "fqn": "tencentcloud_iac_pulumi.cbs",
+  "classes": {
+   "tencentcloud:Cbs/diskSecurityConfiguration:DiskSecurityConfiguration": "DiskSecurityConfiguration"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Cbs/snapshot",
   "fqn": "tencentcloud_iac_pulumi.cbs",
   "classes": {
@@ -1812,6 +1879,30 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.cdwpg",
   "classes": {
    "tencentcloud:Cdwpg/userhba:Userhba": "Userhba"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Cetcd/etcdInstance",
+  "fqn": "tencentcloud_iac_pulumi.cetcd",
+  "classes": {
+   "tencentcloud:Cetcd/etcdInstance:EtcdInstance": "EtcdInstance"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Cetcd/etcdSnapshot",
+  "fqn": "tencentcloud_iac_pulumi.cetcd",
+  "classes": {
+   "tencentcloud:Cetcd/etcdSnapshot:EtcdSnapshot": "EtcdSnapshot"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Cetcd/etcdSnapshotPolicy",
+  "fqn": "tencentcloud_iac_pulumi.cetcd",
+  "classes": {
+   "tencentcloud:Cetcd/etcdSnapshotPolicy:EtcdSnapshotPolicy": "EtcdSnapshotPolicy"
   }
  },
  {
@@ -2828,6 +2919,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.cls",
   "classes": {
    "tencentcloud:Cls/webCallback:WebCallback": "WebCallback"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Cngw/llmModelService",
+  "fqn": "tencentcloud_iac_pulumi.cngw",
+  "classes": {
+   "tencentcloud:Cngw/llmModelService:LlmModelService": "LlmModelService"
   }
  },
  {
@@ -7344,6 +7443,22 @@ _utilities.register(
  },
  {
   "pkg": "tencentcloud",
+  "mod": "Organization/attachPolicy",
+  "fqn": "tencentcloud_iac_pulumi.organization",
+  "classes": {
+   "tencentcloud:Organization/attachPolicy:AttachPolicy": "AttachPolicy"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Organization/enablePolicyType",
+  "fqn": "tencentcloud_iac_pulumi.organization",
+  "classes": {
+   "tencentcloud:Organization/enablePolicyType:EnablePolicyType": "EnablePolicyType"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
   "mod": "Organization/externalSamlIdentityProvider",
   "fqn": "tencentcloud_iac_pulumi.organization",
   "classes": {
@@ -7476,6 +7591,14 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.organization",
   "classes": {
    "tencentcloud:Organization/orgShareUnitResource:OrgShareUnitResource": "OrgShareUnitResource"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Organization/policy",
+  "fqn": "tencentcloud_iac_pulumi.organization",
+  "classes": {
+   "tencentcloud:Organization/policy:Policy": "Policy"
   }
  },
  {
@@ -10076,6 +10199,22 @@ _utilities.register(
   "fqn": "tencentcloud_iac_pulumi.tione",
   "classes": {
    "tencentcloud:Tione/modelService:ModelService": "ModelService"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tione/notebook",
+  "fqn": "tencentcloud_iac_pulumi.tione",
+  "classes": {
+   "tencentcloud:Tione/notebook:Notebook": "Notebook"
+  }
+ },
+ {
+  "pkg": "tencentcloud",
+  "mod": "Tione/trainingTask",
+  "fqn": "tencentcloud_iac_pulumi.tione",
+  "classes": {
+   "tencentcloud:Tione/trainingTask:TrainingTask": "TrainingTask"
   }
  },
  {

@@ -19,6 +19,10 @@ __all__ = [
     'ExportTimeoutsArgsDict',
     'GetBillingResourceGroupFilterArgs',
     'GetBillingResourceGroupFilterArgsDict',
+    'GetBillingResourceGroupsFilterArgs',
+    'GetBillingResourceGroupsFilterArgsDict',
+    'GetBillingResourceGroupsTagFilterArgs',
+    'GetBillingResourceGroupsTagFilterArgsDict',
     'GetEventsFilterArgs',
     'GetEventsFilterArgsDict',
     'GetImagesFilterArgs',
@@ -125,6 +129,134 @@ __all__ = [
     'ModelServiceVolumeMountCfsConfigArgsDict',
     'ModelServiceVolumeMountPublicDataSourceArgs',
     'ModelServiceVolumeMountPublicDataSourceArgsDict',
+    'NotebookDataConfigArgs',
+    'NotebookDataConfigArgsDict',
+    'NotebookDataConfigCbsSourceArgs',
+    'NotebookDataConfigCbsSourceArgsDict',
+    'NotebookDataConfigCfsSourceArgs',
+    'NotebookDataConfigCfsSourceArgsDict',
+    'NotebookDataConfigCfsTurboSourceArgs',
+    'NotebookDataConfigCfsTurboSourceArgsDict',
+    'NotebookDataConfigCosSourceArgs',
+    'NotebookDataConfigCosSourceArgsDict',
+    'NotebookDataConfigDataSetSourceArgs',
+    'NotebookDataConfigDataSetSourceArgsDict',
+    'NotebookDataConfigGooseFsSourceArgs',
+    'NotebookDataConfigGooseFsSourceArgsDict',
+    'NotebookDataConfigHdfsSourceArgs',
+    'NotebookDataConfigHdfsSourceArgsDict',
+    'NotebookDataConfigHostPathSourceArgs',
+    'NotebookDataConfigHostPathSourceArgsDict',
+    'NotebookDataConfigLocalDiskSourceArgs',
+    'NotebookDataConfigLocalDiskSourceArgsDict',
+    'NotebookDataConfigPreloadFileSourceArgs',
+    'NotebookDataConfigPreloadFileSourceArgsDict',
+    'NotebookDataConfigPublicDataSourceArgs',
+    'NotebookDataConfigPublicDataSourceArgsDict',
+    'NotebookEnvArgs',
+    'NotebookEnvArgsDict',
+    'NotebookExposePortConfigArgs',
+    'NotebookExposePortConfigArgsDict',
+    'NotebookExposePortConfigPortElementArgs',
+    'NotebookExposePortConfigPortElementArgsDict',
+    'NotebookImageInfoArgs',
+    'NotebookImageInfoArgsDict',
+    'NotebookImageInfoImageSecretArgs',
+    'NotebookImageInfoImageSecretArgsDict',
+    'NotebookIsaacSimConfigArgs',
+    'NotebookIsaacSimConfigArgsDict',
+    'NotebookLogConfigArgs',
+    'NotebookLogConfigArgsDict',
+    'NotebookResourceConfArgs',
+    'NotebookResourceConfArgsDict',
+    'NotebookResourceSupplyAttributeArgs',
+    'NotebookResourceSupplyAttributeArgsDict',
+    'NotebookSshConfigArgs',
+    'NotebookSshConfigArgsDict',
+    'NotebookSshConfigPodSshInfoArgs',
+    'NotebookSshConfigPodSshInfoArgsDict',
+    'NotebookSystemDiskConfigArgs',
+    'NotebookSystemDiskConfigArgsDict',
+    'NotebookSystemDiskConfigCbsDiskArgs',
+    'NotebookSystemDiskConfigCbsDiskArgsDict',
+    'NotebookTagArgs',
+    'NotebookTagArgsDict',
+    'NotebookTimeoutsArgs',
+    'NotebookTimeoutsArgsDict',
+    'NotebookVolumeSourceCfsArgs',
+    'NotebookVolumeSourceCfsArgsDict',
+    'NotebookVolumeSourceGooseFsArgs',
+    'NotebookVolumeSourceGooseFsArgsDict',
+    'NotebookWorkerConfigArgs',
+    'NotebookWorkerConfigArgsDict',
+    'TrainingTaskCodePackagePathArgs',
+    'TrainingTaskCodePackagePathArgsDict',
+    'TrainingTaskCodeRepoArgs',
+    'TrainingTaskCodeRepoArgsDict',
+    'TrainingTaskDataConfigArgs',
+    'TrainingTaskDataConfigArgsDict',
+    'TrainingTaskDataConfigCbsSourceArgs',
+    'TrainingTaskDataConfigCbsSourceArgsDict',
+    'TrainingTaskDataConfigCfsSourceArgs',
+    'TrainingTaskDataConfigCfsSourceArgsDict',
+    'TrainingTaskDataConfigCfsTurboSourceArgs',
+    'TrainingTaskDataConfigCfsTurboSourceArgsDict',
+    'TrainingTaskDataConfigCosSourceArgs',
+    'TrainingTaskDataConfigCosSourceArgsDict',
+    'TrainingTaskDataConfigDataSetSourceArgs',
+    'TrainingTaskDataConfigDataSetSourceArgsDict',
+    'TrainingTaskDataConfigGooseFsSourceArgs',
+    'TrainingTaskDataConfigGooseFsSourceArgsDict',
+    'TrainingTaskDataConfigHdfsSourceArgs',
+    'TrainingTaskDataConfigHdfsSourceArgsDict',
+    'TrainingTaskDataConfigHostPathSourceArgs',
+    'TrainingTaskDataConfigHostPathSourceArgsDict',
+    'TrainingTaskDataConfigLocalDiskSourceArgs',
+    'TrainingTaskDataConfigLocalDiskSourceArgsDict',
+    'TrainingTaskDataConfigPreloadFileSourceArgs',
+    'TrainingTaskDataConfigPreloadFileSourceArgsDict',
+    'TrainingTaskDataConfigPublicDataSourceArgs',
+    'TrainingTaskDataConfigPublicDataSourceArgsDict',
+    'TrainingTaskEncodedStartCmdInfoArgs',
+    'TrainingTaskEncodedStartCmdInfoArgsDict',
+    'TrainingTaskEnvArgs',
+    'TrainingTaskEnvArgsDict',
+    'TrainingTaskExposeNetworkConfigArgs',
+    'TrainingTaskExposeNetworkConfigArgsDict',
+    'TrainingTaskExposeNetworkConfigExposePortConfigArgs',
+    'TrainingTaskExposeNetworkConfigExposePortConfigArgsDict',
+    'TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs',
+    'TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgsDict',
+    'TrainingTaskExposeNetworkConfigSshConfigArgs',
+    'TrainingTaskExposeNetworkConfigSshConfigArgsDict',
+    'TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs',
+    'TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgsDict',
+    'TrainingTaskImageInfoArgs',
+    'TrainingTaskImageInfoArgsDict',
+    'TrainingTaskImageInfoImageSecretArgs',
+    'TrainingTaskImageInfoImageSecretArgsDict',
+    'TrainingTaskLogConfigArgs',
+    'TrainingTaskLogConfigArgsDict',
+    'TrainingTaskOutputArgs',
+    'TrainingTaskOutputArgsDict',
+    'TrainingTaskResourceConfigInfoArgs',
+    'TrainingTaskResourceConfigInfoArgsDict',
+    'TrainingTaskResourceConfigInfoRdmaConfigArgs',
+    'TrainingTaskResourceConfigInfoRdmaConfigArgsDict',
+    'TrainingTaskResourceSupplyAttributeArgs',
+    'TrainingTaskResourceSupplyAttributeArgsDict',
+    'TrainingTaskSchedulePolicyArgs',
+    'TrainingTaskSchedulePolicyArgsDict',
+    'TrainingTaskSchedulePolicyResourceReservationConfigArgs',
+    'TrainingTaskSchedulePolicyResourceReservationConfigArgsDict',
+    'TrainingTaskStartCmdInfoArgs',
+    'TrainingTaskStartCmdInfoArgsDict',
+    'TrainingTaskTagArgs',
+    'TrainingTaskTagArgsDict',
+    'TrainingTaskTimeoutsArgs',
+    'TrainingTaskTimeoutsArgsDict',
+    'TrainingTaskTrainToolConfigArgs',
+    'TrainingTaskTrainToolConfigArgsDict',
 ]
 
 class ExportTimeoutsArgsDict(TypedDict):
@@ -3726,6 +3858,5379 @@ class ModelServiceVolumeMountPublicDataSourceArgs:
         pulumi.set(self, "sub_path", value)
 
 
+class NotebookDataConfigArgsDict(TypedDict):
+    data_source_type: pulumi.Input[_builtins.str]
+    """
+    DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    mapping_path: pulumi.Input[_builtins.str]
+    """
+    Mapping path.
+    """
+    cbs_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigCbsSourceArgsDict']]]
+    """
+    CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    cfs_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigCfsSourceArgsDict']]]
+    """
+    Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    cfs_turbo_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigCfsTurboSourceArgsDict']]]
+    """
+    TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    cos_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigCosSourceArgsDict']]]
+    """
+    Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    data_set_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigDataSetSourceArgsDict']]]
+    """
+    Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    data_source_usage: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    goose_fs_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigGooseFsSourceArgsDict']]]
+    """
+    GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    goose_fsx_client_cluster_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    goosefsx client id.
+    """
+    hdfs_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigHdfsSourceArgsDict']]]
+    """
+    Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    host_path_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigHostPathSourceArgsDict']]]
+    """
+    Host path information.
+    """
+    local_disk_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigLocalDiskSourceArgsDict']]]
+    """
+    Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    preload_file_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigPreloadFileSourceArgsDict']]]
+    """
+    Preloaded file.
+    """
+    public_data_source: NotRequired[pulumi.Input[Optional['NotebookDataConfigPublicDataSourceArgsDict']]]
+    """
+    Public cloud data source.
+    """
+    read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether it is a read-only storage.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigArgs:
+    def __init__(__self__, *,
+                 data_source_type: pulumi.Input[_builtins.str],
+                 mapping_path: pulumi.Input[_builtins.str],
+                 cbs_source: pulumi.Input[Optional['NotebookDataConfigCbsSourceArgs']] = None,
+                 cfs_source: pulumi.Input[Optional['NotebookDataConfigCfsSourceArgs']] = None,
+                 cfs_turbo_source: pulumi.Input[Optional['NotebookDataConfigCfsTurboSourceArgs']] = None,
+                 cos_source: pulumi.Input[Optional['NotebookDataConfigCosSourceArgs']] = None,
+                 data_set_source: pulumi.Input[Optional['NotebookDataConfigDataSetSourceArgs']] = None,
+                 data_source_usage: pulumi.Input[Optional[_builtins.str]] = None,
+                 goose_fs_source: pulumi.Input[Optional['NotebookDataConfigGooseFsSourceArgs']] = None,
+                 goose_fsx_client_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 hdfs_source: pulumi.Input[Optional['NotebookDataConfigHdfsSourceArgs']] = None,
+                 host_path_source: pulumi.Input[Optional['NotebookDataConfigHostPathSourceArgs']] = None,
+                 local_disk_source: pulumi.Input[Optional['NotebookDataConfigLocalDiskSourceArgs']] = None,
+                 preload_file_source: pulumi.Input[Optional['NotebookDataConfigPreloadFileSourceArgs']] = None,
+                 public_data_source: pulumi.Input[Optional['NotebookDataConfigPublicDataSourceArgs']] = None,
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] data_source_type: DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] mapping_path: Mapping path.
+        :param pulumi.Input['NotebookDataConfigCbsSourceArgs'] cbs_source: CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['NotebookDataConfigCfsSourceArgs'] cfs_source: Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['NotebookDataConfigCfsTurboSourceArgs'] cfs_turbo_source: TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['NotebookDataConfigCosSourceArgs'] cos_source: Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['NotebookDataConfigDataSetSourceArgs'] data_set_source: Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] data_source_usage: Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['NotebookDataConfigGooseFsSourceArgs'] goose_fs_source: GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] goose_fsx_client_cluster_id: goosefsx client id.
+        :param pulumi.Input['NotebookDataConfigHdfsSourceArgs'] hdfs_source: Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['NotebookDataConfigHostPathSourceArgs'] host_path_source: Host path information.
+        :param pulumi.Input['NotebookDataConfigLocalDiskSourceArgs'] local_disk_source: Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['NotebookDataConfigPreloadFileSourceArgs'] preload_file_source: Preloaded file.
+        :param pulumi.Input['NotebookDataConfigPublicDataSourceArgs'] public_data_source: Public cloud data source.
+        :param pulumi.Input[_builtins.bool] read_only: Whether it is a read-only storage.
+        """
+        pulumi.set(__self__, "data_source_type", data_source_type)
+        pulumi.set(__self__, "mapping_path", mapping_path)
+        if cbs_source is not None:
+            pulumi.set(__self__, "cbs_source", cbs_source)
+        if cfs_source is not None:
+            pulumi.set(__self__, "cfs_source", cfs_source)
+        if cfs_turbo_source is not None:
+            pulumi.set(__self__, "cfs_turbo_source", cfs_turbo_source)
+        if cos_source is not None:
+            pulumi.set(__self__, "cos_source", cos_source)
+        if data_set_source is not None:
+            pulumi.set(__self__, "data_set_source", data_set_source)
+        if data_source_usage is not None:
+            pulumi.set(__self__, "data_source_usage", data_source_usage)
+        if goose_fs_source is not None:
+            pulumi.set(__self__, "goose_fs_source", goose_fs_source)
+        if goose_fsx_client_cluster_id is not None:
+            pulumi.set(__self__, "goose_fsx_client_cluster_id", goose_fsx_client_cluster_id)
+        if hdfs_source is not None:
+            pulumi.set(__self__, "hdfs_source", hdfs_source)
+        if host_path_source is not None:
+            pulumi.set(__self__, "host_path_source", host_path_source)
+        if local_disk_source is not None:
+            pulumi.set(__self__, "local_disk_source", local_disk_source)
+        if preload_file_source is not None:
+            pulumi.set(__self__, "preload_file_source", preload_file_source)
+        if public_data_source is not None:
+            pulumi.set(__self__, "public_data_source", public_data_source)
+        if read_only is not None:
+            pulumi.set(__self__, "read_only", read_only)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSourceType")
+    def data_source_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "data_source_type")
+
+    @data_source_type.setter
+    def data_source_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "data_source_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mappingPath")
+    def mapping_path(self) -> pulumi.Input[_builtins.str]:
+        """
+        Mapping path.
+        """
+        return pulumi.get(self, "mapping_path")
+
+    @mapping_path.setter
+    def mapping_path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "mapping_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cbsSource")
+    def cbs_source(self) -> pulumi.Input[Optional['NotebookDataConfigCbsSourceArgs']]:
+        """
+        CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cbs_source")
+
+    @cbs_source.setter
+    def cbs_source(self, value: pulumi.Input[Optional['NotebookDataConfigCbsSourceArgs']]):
+        pulumi.set(self, "cbs_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cfsSource")
+    def cfs_source(self) -> pulumi.Input[Optional['NotebookDataConfigCfsSourceArgs']]:
+        """
+        Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cfs_source")
+
+    @cfs_source.setter
+    def cfs_source(self, value: pulumi.Input[Optional['NotebookDataConfigCfsSourceArgs']]):
+        pulumi.set(self, "cfs_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cfsTurboSource")
+    def cfs_turbo_source(self) -> pulumi.Input[Optional['NotebookDataConfigCfsTurboSourceArgs']]:
+        """
+        TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cfs_turbo_source")
+
+    @cfs_turbo_source.setter
+    def cfs_turbo_source(self, value: pulumi.Input[Optional['NotebookDataConfigCfsTurboSourceArgs']]):
+        pulumi.set(self, "cfs_turbo_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cosSource")
+    def cos_source(self) -> pulumi.Input[Optional['NotebookDataConfigCosSourceArgs']]:
+        """
+        Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cos_source")
+
+    @cos_source.setter
+    def cos_source(self, value: pulumi.Input[Optional['NotebookDataConfigCosSourceArgs']]):
+        pulumi.set(self, "cos_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetSource")
+    def data_set_source(self) -> pulumi.Input[Optional['NotebookDataConfigDataSetSourceArgs']]:
+        """
+        Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "data_set_source")
+
+    @data_set_source.setter
+    def data_set_source(self, value: pulumi.Input[Optional['NotebookDataConfigDataSetSourceArgs']]):
+        pulumi.set(self, "data_set_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSourceUsage")
+    def data_source_usage(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "data_source_usage")
+
+    @data_source_usage.setter
+    def data_source_usage(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_source_usage", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gooseFsSource")
+    def goose_fs_source(self) -> pulumi.Input[Optional['NotebookDataConfigGooseFsSourceArgs']]:
+        """
+        GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "goose_fs_source")
+
+    @goose_fs_source.setter
+    def goose_fs_source(self, value: pulumi.Input[Optional['NotebookDataConfigGooseFsSourceArgs']]):
+        pulumi.set(self, "goose_fs_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gooseFsxClientClusterId")
+    def goose_fsx_client_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        goosefsx client id.
+        """
+        return pulumi.get(self, "goose_fsx_client_cluster_id")
+
+    @goose_fsx_client_cluster_id.setter
+    def goose_fsx_client_cluster_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "goose_fsx_client_cluster_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hdfsSource")
+    def hdfs_source(self) -> pulumi.Input[Optional['NotebookDataConfigHdfsSourceArgs']]:
+        """
+        Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "hdfs_source")
+
+    @hdfs_source.setter
+    def hdfs_source(self, value: pulumi.Input[Optional['NotebookDataConfigHdfsSourceArgs']]):
+        pulumi.set(self, "hdfs_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hostPathSource")
+    def host_path_source(self) -> pulumi.Input[Optional['NotebookDataConfigHostPathSourceArgs']]:
+        """
+        Host path information.
+        """
+        return pulumi.get(self, "host_path_source")
+
+    @host_path_source.setter
+    def host_path_source(self, value: pulumi.Input[Optional['NotebookDataConfigHostPathSourceArgs']]):
+        pulumi.set(self, "host_path_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="localDiskSource")
+    def local_disk_source(self) -> pulumi.Input[Optional['NotebookDataConfigLocalDiskSourceArgs']]:
+        """
+        Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "local_disk_source")
+
+    @local_disk_source.setter
+    def local_disk_source(self, value: pulumi.Input[Optional['NotebookDataConfigLocalDiskSourceArgs']]):
+        pulumi.set(self, "local_disk_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="preloadFileSource")
+    def preload_file_source(self) -> pulumi.Input[Optional['NotebookDataConfigPreloadFileSourceArgs']]:
+        """
+        Preloaded file.
+        """
+        return pulumi.get(self, "preload_file_source")
+
+    @preload_file_source.setter
+    def preload_file_source(self, value: pulumi.Input[Optional['NotebookDataConfigPreloadFileSourceArgs']]):
+        pulumi.set(self, "preload_file_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicDataSource")
+    def public_data_source(self) -> pulumi.Input[Optional['NotebookDataConfigPublicDataSourceArgs']]:
+        """
+        Public cloud data source.
+        """
+        return pulumi.get(self, "public_data_source")
+
+    @public_data_source.setter
+    def public_data_source(self, value: pulumi.Input[Optional['NotebookDataConfigPublicDataSourceArgs']]):
+        pulumi.set(self, "public_data_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="readOnly")
+    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether it is a read-only storage.
+        """
+        return pulumi.get(self, "read_only")
+
+    @read_only.setter
+    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "read_only", value)
+
+
+class NotebookDataConfigCbsSourceArgsDict(TypedDict):
+    volume_size_in_gb: pulumi.Input[_builtins.int]
+    """
+    Storage size.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigCbsSourceArgs:
+    def __init__(__self__, *,
+                 volume_size_in_gb: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] volume_size_in_gb: Storage size.
+        """
+        pulumi.set(__self__, "volume_size_in_gb", volume_size_in_gb)
+
+    @_builtins.property
+    @pulumi.getter(name="volumeSizeInGb")
+    def volume_size_in_gb(self) -> pulumi.Input[_builtins.int]:
+        """
+        Storage size.
+        """
+        return pulumi.get(self, "volume_size_in_gb")
+
+    @volume_size_in_gb.setter
+    def volume_size_in_gb(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "volume_size_in_gb", value)
+
+
+class NotebookDataConfigCfsSourceArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    CFS instance ID.
+    """
+    path: pulumi.Input[_builtins.str]
+    """
+    Storage path.
+    """
+    is_preset_storage: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether it is a platform preset storage.
+    """
+    mount_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Protocol. Valid values: NFS and TURBO.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigCfsSourceArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[_builtins.str],
+                 is_preset_storage: pulumi.Input[Optional[_builtins.bool]] = None,
+                 mount_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: CFS instance ID.
+        :param pulumi.Input[_builtins.str] path: Storage path.
+        :param pulumi.Input[_builtins.bool] is_preset_storage: Whether it is a platform preset storage.
+        :param pulumi.Input[_builtins.str] mount_type: Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] protocol: Protocol. Valid values: NFS and TURBO.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "path", path)
+        if is_preset_storage is not None:
+            pulumi.set(__self__, "is_preset_storage", is_preset_storage)
+        if mount_type is not None:
+            pulumi.set(__self__, "mount_type", mount_type)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        CFS instance ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[_builtins.str]:
+        """
+        Storage path.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPresetStorage")
+    def is_preset_storage(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether it is a platform preset storage.
+        """
+        return pulumi.get(self, "is_preset_storage")
+
+    @is_preset_storage.setter
+    def is_preset_storage(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_preset_storage", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountType")
+    def mount_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "mount_type")
+
+    @mount_type.setter
+    def mount_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protocol. Valid values: NFS and TURBO.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+
+class NotebookDataConfigCfsTurboSourceArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CFSTurbo instance ID.
+    """
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CFSTurbo path.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigCfsTurboSourceArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: CFSTurbo instance ID.
+        :param pulumi.Input[_builtins.str] path: CFSTurbo path.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CFSTurbo instance ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CFSTurbo path.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+
+class NotebookDataConfigCosSourceArgsDict(TypedDict):
+    bucket: pulumi.Input[_builtins.str]
+    """
+    Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    paths: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    region: pulumi.Input[_builtins.str]
+    """
+    Region.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    mount_params: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    COSFS custom mount parameters, used to override the cosfs2 default configuration.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigCosSourceArgs:
+    def __init__(__self__, *,
+                 bucket: pulumi.Input[_builtins.str],
+                 paths: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 region: pulumi.Input[_builtins.str],
+                 mount_params: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] bucket: Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] region: Region.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] mount_params: COSFS custom mount parameters, used to override the cosfs2 default configuration.
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "paths", paths)
+        pulumi.set(__self__, "region", region)
+        if mount_params is not None:
+            pulumi.set(__self__, "mount_params", mount_params)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> pulumi.Input[_builtins.str]:
+        """
+        Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "bucket")
+
+    @bucket.setter
+    def bucket(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "bucket", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def paths(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "paths")
+
+    @paths.setter
+    def paths(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "paths", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        """
+        Region.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountParams")
+    def mount_params(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        COSFS custom mount parameters, used to override the cosfs2 default configuration.
+        """
+        return pulumi.get(self, "mount_params")
+
+    @mount_params.setter
+    def mount_params(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_params", value)
+
+
+class NotebookDataConfigDataSetSourceArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Data set ID.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigDataSetSourceArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: Data set ID.
+        """
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Data set ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+
+class NotebookDataConfigGooseFsSourceArgsDict(TypedDict):
+    fuse_options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    mount_options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Mount parameters of the client, comma separated parameter names.
+    """
+    name_space: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigGooseFsSourceArgs:
+    def __init__(__self__, *,
+                 fuse_options: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 mount_options: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_space: pulumi.Input[Optional[_builtins.str]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] fuse_options: GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+        :param pulumi.Input[_builtins.str] id: GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] mount_options: Mount parameters of the client, comma separated parameter names.
+        :param pulumi.Input[_builtins.str] name_space: GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] path: Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] type: GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        if fuse_options is not None:
+            pulumi.set(__self__, "fuse_options", fuse_options)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if mount_options is not None:
+            pulumi.set(__self__, "mount_options", mount_options)
+        if name_space is not None:
+            pulumi.set(__self__, "name_space", name_space)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="fuseOptions")
+    def fuse_options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+        """
+        return pulumi.get(self, "fuse_options")
+
+    @fuse_options.setter
+    def fuse_options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "fuse_options", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountOptions")
+    def mount_options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Mount parameters of the client, comma separated parameter names.
+        """
+        return pulumi.get(self, "mount_options")
+
+    @mount_options.setter
+    def mount_options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_options", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nameSpace")
+    def name_space(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "name_space")
+
+    @name_space.setter
+    def name_space(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name_space", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotebookDataConfigHdfsSourceArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Cluster instance ID, such as emr-xxxxxxxx.
+    """
+    path: pulumi.Input[_builtins.str]
+    """
+    Path.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigHdfsSourceArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: Cluster instance ID, such as emr-xxxxxxxx.
+        :param pulumi.Input[_builtins.str] path: Path.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Cluster instance ID, such as emr-xxxxxxxx.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[_builtins.str]:
+        """
+        Path.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "path", value)
+
+
+class NotebookDataConfigHostPathSourceArgsDict(TypedDict):
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Host path to be mounted.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigHostPathSourceArgs:
+    def __init__(__self__, *,
+                 path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] path: Host path to be mounted.
+        """
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Host path to be mounted.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+
+class NotebookDataConfigLocalDiskSourceArgsDict(TypedDict):
+    instance_id: pulumi.Input[_builtins.str]
+    """
+    Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    local_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Local path. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigLocalDiskSourceArgs:
+    def __init__(__self__, *,
+                 instance_id: pulumi.Input[_builtins.str],
+                 local_path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] instance_id: Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] local_path: Local path. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "instance_id", instance_id)
+        if local_path is not None:
+            pulumi.set(__self__, "local_path", local_path)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @instance_id.setter
+    def instance_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="localPath")
+    def local_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Local path. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "local_path")
+
+    @local_path.setter
+    def local_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "local_path", value)
+
+
+class NotebookDataConfigPreloadFileSourceArgsDict(TypedDict):
+    file_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    File cache id.
+    """
+    preload_file_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Preloaded file type.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigPreloadFileSourceArgs:
+    def __init__(__self__, *,
+                 file_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preload_file_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] file_id: File cache id.
+        :param pulumi.Input[_builtins.str] preload_file_type: Preloaded file type.
+        """
+        if file_id is not None:
+            pulumi.set(__self__, "file_id", file_id)
+        if preload_file_type is not None:
+            pulumi.set(__self__, "preload_file_type", preload_file_type)
+
+    @_builtins.property
+    @pulumi.getter(name="fileId")
+    def file_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        File cache id.
+        """
+        return pulumi.get(self, "file_id")
+
+    @file_id.setter
+    def file_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "file_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="preloadFileType")
+    def preload_file_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Preloaded file type.
+        """
+        return pulumi.get(self, "preload_file_type")
+
+    @preload_file_type.setter
+    def preload_file_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "preload_file_type", value)
+
+
+class NotebookDataConfigPublicDataSourceArgsDict(TypedDict):
+    data_source_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Data source ID.
+    """
+    sub_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Relative subpath to the data source.
+    """
+
+@pulumi.input_type
+class NotebookDataConfigPublicDataSourceArgs:
+    def __init__(__self__, *,
+                 data_source_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 sub_path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] data_source_id: Data source ID.
+        :param pulumi.Input[_builtins.str] sub_path: Relative subpath to the data source.
+        """
+        if data_source_id is not None:
+            pulumi.set(__self__, "data_source_id", data_source_id)
+        if sub_path is not None:
+            pulumi.set(__self__, "sub_path", sub_path)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSourceId")
+    def data_source_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Data source ID.
+        """
+        return pulumi.get(self, "data_source_id")
+
+    @data_source_id.setter
+    def data_source_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_source_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subPath")
+    def sub_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Relative subpath to the data source.
+        """
+        return pulumi.get(self, "sub_path")
+
+    @sub_path.setter
+    def sub_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sub_path", value)
+
+
+class NotebookEnvArgsDict(TypedDict):
+    is_private: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Environment variable key.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class NotebookEnvArgs:
+    def __init__(__self__, *,
+                 is_private: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] is_private: Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+        :param pulumi.Input[_builtins.str] name: Environment variable key.
+        :param pulumi.Input[_builtins.str] value: Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        if is_private is not None:
+            pulumi.set(__self__, "is_private", is_private)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPrivate")
+    def is_private(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+        """
+        return pulumi.get(self, "is_private")
+
+    @is_private.setter
+    def is_private(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_private", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Environment variable key.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class NotebookExposePortConfigArgsDict(TypedDict):
+    clb_host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    clb domain.
+    """
+    clb_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    clb id.
+    """
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable exposing the container service ports.
+    """
+    port_elements: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['NotebookExposePortConfigPortElementArgsDict']]]]]
+    """
+    Single exposed port information.
+    """
+    vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    vpc id.
+    """
+
+@pulumi.input_type
+class NotebookExposePortConfigArgs:
+    def __init__(__self__, *,
+                 clb_host: pulumi.Input[Optional[_builtins.str]] = None,
+                 clb_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 port_elements: pulumi.Input[Optional[Sequence[pulumi.Input['NotebookExposePortConfigPortElementArgs']]]] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] clb_host: clb domain.
+        :param pulumi.Input[_builtins.str] clb_id: clb id.
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable exposing the container service ports.
+        :param pulumi.Input[Sequence[pulumi.Input['NotebookExposePortConfigPortElementArgs']]] port_elements: Single exposed port information.
+        :param pulumi.Input[_builtins.str] vpc_id: vpc id.
+        """
+        if clb_host is not None:
+            pulumi.set(__self__, "clb_host", clb_host)
+        if clb_id is not None:
+            pulumi.set(__self__, "clb_id", clb_id)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if port_elements is not None:
+            pulumi.set(__self__, "port_elements", port_elements)
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="clbHost")
+    def clb_host(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        clb domain.
+        """
+        return pulumi.get(self, "clb_host")
+
+    @clb_host.setter
+    def clb_host(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "clb_host", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clbId")
+    def clb_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        clb id.
+        """
+        return pulumi.get(self, "clb_id")
+
+    @clb_id.setter
+    def clb_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "clb_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable exposing the container service ports.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="portElements")
+    def port_elements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NotebookExposePortConfigPortElementArgs']]]]:
+        """
+        Single exposed port information.
+        """
+        return pulumi.get(self, "port_elements")
+
+    @port_elements.setter
+    def port_elements(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NotebookExposePortConfigPortElementArgs']]]]):
+        pulumi.set(self, "port_elements", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        vpc id.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc_id", value)
+
+
+class NotebookExposePortConfigPortElementArgsDict(TypedDict):
+    bind_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Port binding status.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Any string that meets the conditions.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Protocol.
+    """
+    public_visit_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    CLB listening exposed port number.
+    """
+    service_listen_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Container service listening port number.
+    """
+    unbind_clb: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to unbind Clb.
+    """
+
+@pulumi.input_type
+class NotebookExposePortConfigPortElementArgs:
+    def __init__(__self__, *,
+                 bind_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_visit_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 service_listen_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 unbind_clb: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] bind_status: Port binding status.
+        :param pulumi.Input[_builtins.str] name: Any string that meets the conditions.
+        :param pulumi.Input[_builtins.str] protocol: Protocol.
+        :param pulumi.Input[_builtins.int] public_visit_port: CLB listening exposed port number.
+        :param pulumi.Input[_builtins.int] service_listen_port: Container service listening port number.
+        :param pulumi.Input[_builtins.bool] unbind_clb: Whether to unbind Clb.
+        """
+        if bind_status is not None:
+            pulumi.set(__self__, "bind_status", bind_status)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if public_visit_port is not None:
+            pulumi.set(__self__, "public_visit_port", public_visit_port)
+        if service_listen_port is not None:
+            pulumi.set(__self__, "service_listen_port", service_listen_port)
+        if unbind_clb is not None:
+            pulumi.set(__self__, "unbind_clb", unbind_clb)
+
+    @_builtins.property
+    @pulumi.getter(name="bindStatus")
+    def bind_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Port binding status.
+        """
+        return pulumi.get(self, "bind_status")
+
+    @bind_status.setter
+    def bind_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bind_status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Any string that meets the conditions.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protocol.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicVisitPort")
+    def public_visit_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        CLB listening exposed port number.
+        """
+        return pulumi.get(self, "public_visit_port")
+
+    @public_visit_port.setter
+    def public_visit_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "public_visit_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceListenPort")
+    def service_listen_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Container service listening port number.
+        """
+        return pulumi.get(self, "service_listen_port")
+
+    @service_listen_port.setter
+    def service_listen_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "service_listen_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="unbindClb")
+    def unbind_clb(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to unbind Clb.
+        """
+        return pulumi.get(self, "unbind_clb")
+
+    @unbind_clb.setter
+    def unbind_clb(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "unbind_clb", value)
+
+
+class NotebookImageInfoArgsDict(TypedDict):
+    image_type: pulumi.Input[_builtins.str]
+    """
+    Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+    """
+    image_url: pulumi.Input[_builtins.str]
+    """
+    Image address.
+    """
+    allow_save_all_content: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    image_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Image ID.
+    """
+    image_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Image name.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    image_secret: NotRequired[pulumi.Input[Optional['NotebookImageInfoImageSecretArgsDict']]]
+    """
+    Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+    """
+    registry_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    registry_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    support_data_pipeline: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class NotebookImageInfoArgs:
+    def __init__(__self__, *,
+                 image_type: pulumi.Input[_builtins.str],
+                 image_url: pulumi.Input[_builtins.str],
+                 allow_save_all_content: pulumi.Input[Optional[_builtins.bool]] = None,
+                 image_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 image_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 image_secret: pulumi.Input[Optional['NotebookImageInfoImageSecretArgs']] = None,
+                 registry_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 registry_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 support_data_pipeline: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] image_type: Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+        :param pulumi.Input[_builtins.str] image_url: Image address.
+        :param pulumi.Input[_builtins.bool] allow_save_all_content: Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] image_id: Image ID.
+        :param pulumi.Input[_builtins.str] image_name: Image name.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['NotebookImageInfoImageSecretArgs'] image_secret: Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+        :param pulumi.Input[_builtins.str] registry_id: Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] registry_region: Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.bool] support_data_pipeline: Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "image_type", image_type)
+        pulumi.set(__self__, "image_url", image_url)
+        if allow_save_all_content is not None:
+            pulumi.set(__self__, "allow_save_all_content", allow_save_all_content)
+        if image_id is not None:
+            pulumi.set(__self__, "image_id", image_id)
+        if image_name is not None:
+            pulumi.set(__self__, "image_name", image_name)
+        if image_secret is not None:
+            pulumi.set(__self__, "image_secret", image_secret)
+        if registry_id is not None:
+            pulumi.set(__self__, "registry_id", registry_id)
+        if registry_region is not None:
+            pulumi.set(__self__, "registry_region", registry_region)
+        if support_data_pipeline is not None:
+            pulumi.set(__self__, "support_data_pipeline", support_data_pipeline)
+
+    @_builtins.property
+    @pulumi.getter(name="imageType")
+    def image_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+        """
+        return pulumi.get(self, "image_type")
+
+    @image_type.setter
+    def image_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "image_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageUrl")
+    def image_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        Image address.
+        """
+        return pulumi.get(self, "image_url")
+
+    @image_url.setter
+    def image_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "image_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSaveAllContent")
+    def allow_save_all_content(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "allow_save_all_content")
+
+    @allow_save_all_content.setter
+    def allow_save_all_content(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_save_all_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageId")
+    def image_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Image ID.
+        """
+        return pulumi.get(self, "image_id")
+
+    @image_id.setter
+    def image_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "image_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageName")
+    def image_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Image name.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "image_name")
+
+    @image_name.setter
+    def image_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "image_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageSecret")
+    def image_secret(self) -> pulumi.Input[Optional['NotebookImageInfoImageSecretArgs']]:
+        """
+        Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+        """
+        return pulumi.get(self, "image_secret")
+
+    @image_secret.setter
+    def image_secret(self, value: pulumi.Input[Optional['NotebookImageInfoImageSecretArgs']]):
+        pulumi.set(self, "image_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registryId")
+    def registry_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "registry_id")
+
+    @registry_id.setter
+    def registry_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "registry_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registryRegion")
+    def registry_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "registry_region")
+
+    @registry_region.setter
+    def registry_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "registry_region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="supportDataPipeline")
+    def support_data_pipeline(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "support_data_pipeline")
+
+    @support_data_pipeline.setter
+    def support_data_pipeline(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "support_data_pipeline", value)
+
+
+class NotebookImageInfoImageSecretArgsDict(TypedDict):
+    key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    KMS public key ID used to encrypt the password.
+    """
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Password, base64 encoded. When keyId is not empty, the password is encrypted.
+    """
+    secret_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    User credential ID.
+    """
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Username.
+    """
+
+@pulumi.input_type
+class NotebookImageInfoImageSecretArgs:
+    def __init__(__self__, *,
+                 key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key_id: KMS public key ID used to encrypt the password.
+        :param pulumi.Input[_builtins.str] password: Password, base64 encoded. When keyId is not empty, the password is encrypted.
+        :param pulumi.Input[_builtins.str] secret_id: User credential ID.
+        :param pulumi.Input[_builtins.str] username: Username.
+        """
+        if key_id is not None:
+            pulumi.set(__self__, "key_id", key_id)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if secret_id is not None:
+            pulumi.set(__self__, "secret_id", secret_id)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="keyId")
+    def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        KMS public key ID used to encrypt the password.
+        """
+        return pulumi.get(self, "key_id")
+
+    @key_id.setter
+    def key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Password, base64 encoded. When keyId is not empty, the password is encrypted.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        User credential ID.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @secret_id.setter
+    def secret_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Username.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "username", value)
+
+
+class NotebookIsaacSimConfigArgsDict(TypedDict):
+    access_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Access method: BROWSER (browser access) / STREAMING (streaming access).
+    """
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable.
+    """
+
+@pulumi.input_type
+class NotebookIsaacSimConfigArgs:
+    def __init__(__self__, *,
+                 access_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] access_type: Access method: BROWSER (browser access) / STREAMING (streaming access).
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable.
+        """
+        if access_type is not None:
+            pulumi.set(__self__, "access_type", access_type)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+
+    @_builtins.property
+    @pulumi.getter(name="accessType")
+    def access_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Access method: BROWSER (browser access) / STREAMING (streaming access).
+        """
+        return pulumi.get(self, "access_type")
+
+    @access_type.setter
+    def access_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "access_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+
+class NotebookLogConfigArgsDict(TypedDict):
+    logset_id: pulumi.Input[_builtins.str]
+    """
+    Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    topic_id: pulumi.Input[_builtins.str]
+    """
+    Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class NotebookLogConfigArgs:
+    def __init__(__self__, *,
+                 logset_id: pulumi.Input[_builtins.str],
+                 topic_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] logset_id: Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] topic_id: Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "logset_id", logset_id)
+        pulumi.set(__self__, "topic_id", topic_id)
+
+    @_builtins.property
+    @pulumi.getter(name="logsetId")
+    def logset_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "logset_id")
+
+    @logset_id.setter
+    def logset_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "logset_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="topicId")
+    def topic_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "topic_id")
+
+    @topic_id.setter
+    def topic_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "topic_id", value)
+
+
+class NotebookResourceConfArgsDict(TypedDict):
+    cpu: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Cpu resource, in 1/1000 core (for prepaid).
+    """
+    gpu: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+    """
+    gpu_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+    """
+    instance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+    """
+    memory: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Memory resource, in 1 MB (for prepaid).
+    """
+    spec_template_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Spec template id.
+    """
+
+@pulumi.input_type
+class NotebookResourceConfArgs:
+    def __init__(__self__, *,
+                 cpu: pulumi.Input[Optional[_builtins.int]] = None,
+                 gpu: pulumi.Input[Optional[_builtins.int]] = None,
+                 gpu_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 memory: pulumi.Input[Optional[_builtins.int]] = None,
+                 spec_template_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] cpu: Cpu resource, in 1/1000 core (for prepaid).
+        :param pulumi.Input[_builtins.int] gpu: Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+        :param pulumi.Input[_builtins.str] gpu_type: GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+        :param pulumi.Input[_builtins.str] instance_type: Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+        :param pulumi.Input[_builtins.int] memory: Memory resource, in 1 MB (for prepaid).
+        :param pulumi.Input[_builtins.str] spec_template_id: Spec template id.
+        """
+        if cpu is not None:
+            pulumi.set(__self__, "cpu", cpu)
+        if gpu is not None:
+            pulumi.set(__self__, "gpu", gpu)
+        if gpu_type is not None:
+            pulumi.set(__self__, "gpu_type", gpu_type)
+        if instance_type is not None:
+            pulumi.set(__self__, "instance_type", instance_type)
+        if memory is not None:
+            pulumi.set(__self__, "memory", memory)
+        if spec_template_id is not None:
+            pulumi.set(__self__, "spec_template_id", spec_template_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Cpu resource, in 1/1000 core (for prepaid).
+        """
+        return pulumi.get(self, "cpu")
+
+    @cpu.setter
+    def cpu(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "cpu", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def gpu(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+        """
+        return pulumi.get(self, "gpu")
+
+    @gpu.setter
+    def gpu(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "gpu", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuType")
+    def gpu_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+        """
+        return pulumi.get(self, "gpu_type")
+
+    @gpu_type.setter
+    def gpu_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gpu_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @instance_type.setter
+    def instance_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def memory(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Memory resource, in 1 MB (for prepaid).
+        """
+        return pulumi.get(self, "memory")
+
+    @memory.setter
+    def memory(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "memory", value)
+
+    @_builtins.property
+    @pulumi.getter(name="specTemplateId")
+    def spec_template_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Spec template id.
+        """
+        return pulumi.get(self, "spec_template_id")
+
+    @spec_template_id.setter
+    def spec_template_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "spec_template_id", value)
+
+
+class NotebookResourceSupplyAttributeArgsDict(TypedDict):
+    cluster_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+    """
+    supply_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+    """
+
+@pulumi.input_type
+class NotebookResourceSupplyAttributeArgs:
+    def __init__(__self__, *,
+                 cluster_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 supply_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] cluster_type: Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+        :param pulumi.Input[_builtins.str] supply_type: Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+        """
+        if cluster_type is not None:
+            pulumi.set(__self__, "cluster_type", cluster_type)
+        if supply_type is not None:
+            pulumi.set(__self__, "supply_type", supply_type)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterType")
+    def cluster_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+        """
+        return pulumi.get(self, "cluster_type")
+
+    @cluster_type.setter
+    def cluster_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cluster_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="supplyType")
+    def supply_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+        """
+        return pulumi.get(self, "supply_type")
+
+    @supply_type.setter
+    def supply_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "supply_type", value)
+
+
+class NotebookSshConfigArgsDict(TypedDict):
+    disable_shared_public_access: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+    """
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable SSH.
+    """
+    is_address_changed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    login_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    SSH access command.
+    """
+    pod_ssh_info: NotRequired[pulumi.Input[Optional['NotebookSshConfigPodSshInfoArgsDict']]]
+    """
+    Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    SSH port of the Pod.
+    """
+    public_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    user_credential_id_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    SSH credential list.
+    """
+
+@pulumi.input_type
+class NotebookSshConfigArgs:
+    def __init__(__self__, *,
+                 disable_shared_public_access: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_address_changed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 login_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 pod_ssh_info: pulumi.Input[Optional['NotebookSshConfigPodSshInfoArgs']] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 public_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_credential_id_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] disable_shared_public_access: Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable SSH.
+        :param pulumi.Input[_builtins.bool] is_address_changed: Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] login_command: SSH access command.
+        :param pulumi.Input['NotebookSshConfigPodSshInfoArgs'] pod_ssh_info: Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.int] port: SSH port of the Pod.
+        :param pulumi.Input[_builtins.str] public_key: Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_credential_id_lists: SSH credential list.
+        """
+        if disable_shared_public_access is not None:
+            pulumi.set(__self__, "disable_shared_public_access", disable_shared_public_access)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if is_address_changed is not None:
+            pulumi.set(__self__, "is_address_changed", is_address_changed)
+        if login_command is not None:
+            pulumi.set(__self__, "login_command", login_command)
+        if pod_ssh_info is not None:
+            pulumi.set(__self__, "pod_ssh_info", pod_ssh_info)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if public_key is not None:
+            pulumi.set(__self__, "public_key", public_key)
+        if user_credential_id_lists is not None:
+            pulumi.set(__self__, "user_credential_id_lists", user_credential_id_lists)
+
+    @_builtins.property
+    @pulumi.getter(name="disableSharedPublicAccess")
+    def disable_shared_public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+        """
+        return pulumi.get(self, "disable_shared_public_access")
+
+    @disable_shared_public_access.setter
+    def disable_shared_public_access(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "disable_shared_public_access", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable SSH.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAddressChanged")
+    def is_address_changed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "is_address_changed")
+
+    @is_address_changed.setter
+    def is_address_changed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_address_changed", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loginCommand")
+    def login_command(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        SSH access command.
+        """
+        return pulumi.get(self, "login_command")
+
+    @login_command.setter
+    def login_command(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "login_command", value)
+
+    @_builtins.property
+    @pulumi.getter(name="podSshInfo")
+    def pod_ssh_info(self) -> pulumi.Input[Optional['NotebookSshConfigPodSshInfoArgs']]:
+        """
+        Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "pod_ssh_info")
+
+    @pod_ssh_info.setter
+    def pod_ssh_info(self, value: pulumi.Input[Optional['NotebookSshConfigPodSshInfoArgs']]):
+        pulumi.set(self, "pod_ssh_info", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        SSH port of the Pod.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicKey")
+    def public_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "public_key")
+
+    @public_key.setter
+    def public_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "public_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userCredentialIdLists")
+    def user_credential_id_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        SSH credential list.
+        """
+        return pulumi.get(self, "user_credential_id_lists")
+
+    @user_credential_id_lists.setter
+    def user_credential_id_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "user_credential_id_lists", value)
+
+
+class NotebookSshConfigPodSshInfoArgsDict(TypedDict):
+    host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    IP address of the Pod.
+    """
+    login_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    SSH access command.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    SSH port of the Pod.
+    """
+
+@pulumi.input_type
+class NotebookSshConfigPodSshInfoArgs:
+    def __init__(__self__, *,
+                 host: pulumi.Input[Optional[_builtins.str]] = None,
+                 login_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] host: IP address of the Pod.
+        :param pulumi.Input[_builtins.str] login_command: SSH access command.
+        :param pulumi.Input[_builtins.int] port: SSH port of the Pod.
+        """
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if login_command is not None:
+            pulumi.set(__self__, "login_command", login_command)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IP address of the Pod.
+        """
+        return pulumi.get(self, "host")
+
+    @host.setter
+    def host(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "host", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loginCommand")
+    def login_command(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        SSH access command.
+        """
+        return pulumi.get(self, "login_command")
+
+    @login_command.setter
+    def login_command(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "login_command", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        SSH port of the Pod.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+
+class NotebookSystemDiskConfigArgsDict(TypedDict):
+    cbs_disk: NotRequired[pulumi.Input[Optional['NotebookSystemDiskConfigCbsDiskArgsDict']]]
+    """
+    Cloud disk information.
+    """
+    system_disk_type: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    System disk type: 1-cloud disk, 0-temporary storage.
+    """
+
+@pulumi.input_type
+class NotebookSystemDiskConfigArgs:
+    def __init__(__self__, *,
+                 cbs_disk: pulumi.Input[Optional['NotebookSystemDiskConfigCbsDiskArgs']] = None,
+                 system_disk_type: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input['NotebookSystemDiskConfigCbsDiskArgs'] cbs_disk: Cloud disk information.
+        :param pulumi.Input[_builtins.int] system_disk_type: System disk type: 1-cloud disk, 0-temporary storage.
+        """
+        if cbs_disk is not None:
+            pulumi.set(__self__, "cbs_disk", cbs_disk)
+        if system_disk_type is not None:
+            pulumi.set(__self__, "system_disk_type", system_disk_type)
+
+    @_builtins.property
+    @pulumi.getter(name="cbsDisk")
+    def cbs_disk(self) -> pulumi.Input[Optional['NotebookSystemDiskConfigCbsDiskArgs']]:
+        """
+        Cloud disk information.
+        """
+        return pulumi.get(self, "cbs_disk")
+
+    @cbs_disk.setter
+    def cbs_disk(self, value: pulumi.Input[Optional['NotebookSystemDiskConfigCbsDiskArgs']]):
+        pulumi.set(self, "cbs_disk", value)
+
+    @_builtins.property
+    @pulumi.getter(name="systemDiskType")
+    def system_disk_type(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        System disk type: 1-cloud disk, 0-temporary storage.
+        """
+        return pulumi.get(self, "system_disk_type")
+
+    @system_disk_type.setter
+    def system_disk_type(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "system_disk_type", value)
+
+
+class NotebookSystemDiskConfigCbsDiskArgsDict(TypedDict):
+    disk_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CBS type.
+    """
+    volume_size_in_gb: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    CBS size.
+    """
+
+@pulumi.input_type
+class NotebookSystemDiskConfigCbsDiskArgs:
+    def __init__(__self__, *,
+                 disk_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 volume_size_in_gb: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] disk_type: CBS type.
+        :param pulumi.Input[_builtins.int] volume_size_in_gb: CBS size.
+        """
+        if disk_type is not None:
+            pulumi.set(__self__, "disk_type", disk_type)
+        if volume_size_in_gb is not None:
+            pulumi.set(__self__, "volume_size_in_gb", volume_size_in_gb)
+
+    @_builtins.property
+    @pulumi.getter(name="diskType")
+    def disk_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CBS type.
+        """
+        return pulumi.get(self, "disk_type")
+
+    @disk_type.setter
+    def disk_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "disk_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="volumeSizeInGb")
+    def volume_size_in_gb(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        CBS size.
+        """
+        return pulumi.get(self, "volume_size_in_gb")
+
+    @volume_size_in_gb.setter
+    def volume_size_in_gb(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "volume_size_in_gb", value)
+
+
+class NotebookTagArgsDict(TypedDict):
+    tag_key: pulumi.Input[_builtins.str]
+    """
+    Tag key.
+    """
+    tag_value: pulumi.Input[_builtins.str]
+    """
+    Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class NotebookTagArgs:
+    def __init__(__self__, *,
+                 tag_key: pulumi.Input[_builtins.str],
+                 tag_value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] tag_key: Tag key.
+        :param pulumi.Input[_builtins.str] tag_value: Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> pulumi.Input[_builtins.str]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @tag_key.setter
+    def tag_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "tag_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> pulumi.Input[_builtins.str]:
+        """
+        Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "tag_value")
+
+    @tag_value.setter
+    def tag_value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "tag_value", value)
+
+
+class NotebookTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+    """
+
+@pulumi.input_type
+class NotebookTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        :param pulumi.Input[_builtins.str] delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        :param pulumi.Input[_builtins.str] update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class NotebookVolumeSourceCfsArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    CFS instance ID.
+    """
+    path: pulumi.Input[_builtins.str]
+    """
+    Storage path.
+    """
+    is_preset_storage: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether it is a platform preset storage.
+    """
+    mount_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Protocol. Valid values: NFS and TURBO.
+    """
+
+@pulumi.input_type
+class NotebookVolumeSourceCfsArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[_builtins.str],
+                 is_preset_storage: pulumi.Input[Optional[_builtins.bool]] = None,
+                 mount_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: CFS instance ID.
+        :param pulumi.Input[_builtins.str] path: Storage path.
+        :param pulumi.Input[_builtins.bool] is_preset_storage: Whether it is a platform preset storage.
+        :param pulumi.Input[_builtins.str] mount_type: Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] protocol: Protocol. Valid values: NFS and TURBO.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "path", path)
+        if is_preset_storage is not None:
+            pulumi.set(__self__, "is_preset_storage", is_preset_storage)
+        if mount_type is not None:
+            pulumi.set(__self__, "mount_type", mount_type)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        CFS instance ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[_builtins.str]:
+        """
+        Storage path.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPresetStorage")
+    def is_preset_storage(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether it is a platform preset storage.
+        """
+        return pulumi.get(self, "is_preset_storage")
+
+    @is_preset_storage.setter
+    def is_preset_storage(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_preset_storage", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountType")
+    def mount_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "mount_type")
+
+    @mount_type.setter
+    def mount_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protocol. Valid values: NFS and TURBO.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+
+class NotebookVolumeSourceGooseFsArgsDict(TypedDict):
+    fuse_options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    mount_options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Mount parameters of the client, comma separated parameter names.
+    """
+    name_space: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class NotebookVolumeSourceGooseFsArgs:
+    def __init__(__self__, *,
+                 fuse_options: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 mount_options: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_space: pulumi.Input[Optional[_builtins.str]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] fuse_options: GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+        :param pulumi.Input[_builtins.str] id: GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] mount_options: Mount parameters of the client, comma separated parameter names.
+        :param pulumi.Input[_builtins.str] name_space: GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] path: Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] type: GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        if fuse_options is not None:
+            pulumi.set(__self__, "fuse_options", fuse_options)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if mount_options is not None:
+            pulumi.set(__self__, "mount_options", mount_options)
+        if name_space is not None:
+            pulumi.set(__self__, "name_space", name_space)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="fuseOptions")
+    def fuse_options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+        """
+        return pulumi.get(self, "fuse_options")
+
+    @fuse_options.setter
+    def fuse_options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "fuse_options", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountOptions")
+    def mount_options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Mount parameters of the client, comma separated parameter names.
+        """
+        return pulumi.get(self, "mount_options")
+
+    @mount_options.setter
+    def mount_options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_options", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nameSpace")
+    def name_space(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "name_space")
+
+    @name_space.setter
+    def name_space(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name_space", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class NotebookWorkerConfigArgsDict(TypedDict):
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enable.
+    """
+
+@pulumi.input_type
+class NotebookWorkerConfigArgs:
+    def __init__(__self__, *,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable: Enable.
+        """
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enable.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+
+class TrainingTaskCodePackagePathArgsDict(TypedDict):
+    bucket: pulumi.Input[_builtins.str]
+    """
+    Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    region: pulumi.Input[_builtins.str]
+    """
+    Region.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    mount_params: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+    """
+    paths: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskCodePackagePathArgs:
+    def __init__(__self__, *,
+                 bucket: pulumi.Input[_builtins.str],
+                 region: pulumi.Input[_builtins.str],
+                 mount_params: pulumi.Input[Optional[_builtins.str]] = None,
+                 paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] bucket: Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] region: Region.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] mount_params: Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "region", region)
+        if mount_params is not None:
+            pulumi.set(__self__, "mount_params", mount_params)
+        if paths is not None:
+            pulumi.set(__self__, "paths", paths)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> pulumi.Input[_builtins.str]:
+        """
+        Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "bucket")
+
+    @bucket.setter
+    def bucket(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "bucket", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        """
+        Region.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountParams")
+    def mount_params(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+        """
+        return pulumi.get(self, "mount_params")
+
+    @mount_params.setter
+    def mount_params(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def paths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "paths")
+
+    @paths.setter
+    def paths(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "paths", value)
+
+
+class TrainingTaskCodeRepoArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Code repository ID.
+    """
+    target_path: pulumi.Input[_builtins.str]
+    """
+    Target address for the code repository download.
+    """
+
+@pulumi.input_type
+class TrainingTaskCodeRepoArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 target_path: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: Code repository ID.
+        :param pulumi.Input[_builtins.str] target_path: Target address for the code repository download.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "target_path", target_path)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Code repository ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetPath")
+    def target_path(self) -> pulumi.Input[_builtins.str]:
+        """
+        Target address for the code repository download.
+        """
+        return pulumi.get(self, "target_path")
+
+    @target_path.setter
+    def target_path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "target_path", value)
+
+
+class TrainingTaskDataConfigArgsDict(TypedDict):
+    cbs_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigCbsSourceArgsDict']]]
+    """
+    CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    cfs_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigCfsSourceArgsDict']]]
+    """
+    Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    cfs_turbo_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigCfsTurboSourceArgsDict']]]
+    """
+    TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    cos_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigCosSourceArgsDict']]]
+    """
+    Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    data_set_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigDataSetSourceArgsDict']]]
+    """
+    Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    data_source_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    data_source_usage: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    goose_fs_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigGooseFsSourceArgsDict']]]
+    """
+    GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    goosefsx_client_cluster_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    goosefsx client ID.
+    """
+    hdfs_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigHdfsSourceArgsDict']]]
+    """
+    Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    host_path_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigHostPathSourceArgsDict']]]
+    """
+    Host path information.
+    """
+    local_disk_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigLocalDiskSourceArgsDict']]]
+    """
+    Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    mapping_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Mapping path.
+    """
+    preload_file_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigPreloadFileSourceArgsDict']]]
+    """
+    Preload file.
+    """
+    public_data_source: NotRequired[pulumi.Input[Optional['TrainingTaskDataConfigPublicDataSourceArgsDict']]]
+    """
+    Public cloud data source.
+    """
+    read_only: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the storage is read-only.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigArgs:
+    def __init__(__self__, *,
+                 cbs_source: pulumi.Input[Optional['TrainingTaskDataConfigCbsSourceArgs']] = None,
+                 cfs_source: pulumi.Input[Optional['TrainingTaskDataConfigCfsSourceArgs']] = None,
+                 cfs_turbo_source: pulumi.Input[Optional['TrainingTaskDataConfigCfsTurboSourceArgs']] = None,
+                 cos_source: pulumi.Input[Optional['TrainingTaskDataConfigCosSourceArgs']] = None,
+                 data_set_source: pulumi.Input[Optional['TrainingTaskDataConfigDataSetSourceArgs']] = None,
+                 data_source_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 data_source_usage: pulumi.Input[Optional[_builtins.str]] = None,
+                 goose_fs_source: pulumi.Input[Optional['TrainingTaskDataConfigGooseFsSourceArgs']] = None,
+                 goosefsx_client_cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 hdfs_source: pulumi.Input[Optional['TrainingTaskDataConfigHdfsSourceArgs']] = None,
+                 host_path_source: pulumi.Input[Optional['TrainingTaskDataConfigHostPathSourceArgs']] = None,
+                 local_disk_source: pulumi.Input[Optional['TrainingTaskDataConfigLocalDiskSourceArgs']] = None,
+                 mapping_path: pulumi.Input[Optional[_builtins.str]] = None,
+                 preload_file_source: pulumi.Input[Optional['TrainingTaskDataConfigPreloadFileSourceArgs']] = None,
+                 public_data_source: pulumi.Input[Optional['TrainingTaskDataConfigPublicDataSourceArgs']] = None,
+                 read_only: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input['TrainingTaskDataConfigCbsSourceArgs'] cbs_source: CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['TrainingTaskDataConfigCfsSourceArgs'] cfs_source: Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['TrainingTaskDataConfigCfsTurboSourceArgs'] cfs_turbo_source: TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['TrainingTaskDataConfigCosSourceArgs'] cos_source: Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['TrainingTaskDataConfigDataSetSourceArgs'] data_set_source: Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] data_source_type: DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] data_source_usage: Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['TrainingTaskDataConfigGooseFsSourceArgs'] goose_fs_source: GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] goosefsx_client_cluster_id: goosefsx client ID.
+        :param pulumi.Input['TrainingTaskDataConfigHdfsSourceArgs'] hdfs_source: Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['TrainingTaskDataConfigHostPathSourceArgs'] host_path_source: Host path information.
+        :param pulumi.Input['TrainingTaskDataConfigLocalDiskSourceArgs'] local_disk_source: Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] mapping_path: Mapping path.
+        :param pulumi.Input['TrainingTaskDataConfigPreloadFileSourceArgs'] preload_file_source: Preload file.
+        :param pulumi.Input['TrainingTaskDataConfigPublicDataSourceArgs'] public_data_source: Public cloud data source.
+        :param pulumi.Input[_builtins.bool] read_only: Whether the storage is read-only.
+        """
+        if cbs_source is not None:
+            pulumi.set(__self__, "cbs_source", cbs_source)
+        if cfs_source is not None:
+            pulumi.set(__self__, "cfs_source", cfs_source)
+        if cfs_turbo_source is not None:
+            pulumi.set(__self__, "cfs_turbo_source", cfs_turbo_source)
+        if cos_source is not None:
+            pulumi.set(__self__, "cos_source", cos_source)
+        if data_set_source is not None:
+            pulumi.set(__self__, "data_set_source", data_set_source)
+        if data_source_type is not None:
+            pulumi.set(__self__, "data_source_type", data_source_type)
+        if data_source_usage is not None:
+            pulumi.set(__self__, "data_source_usage", data_source_usage)
+        if goose_fs_source is not None:
+            pulumi.set(__self__, "goose_fs_source", goose_fs_source)
+        if goosefsx_client_cluster_id is not None:
+            pulumi.set(__self__, "goosefsx_client_cluster_id", goosefsx_client_cluster_id)
+        if hdfs_source is not None:
+            pulumi.set(__self__, "hdfs_source", hdfs_source)
+        if host_path_source is not None:
+            pulumi.set(__self__, "host_path_source", host_path_source)
+        if local_disk_source is not None:
+            pulumi.set(__self__, "local_disk_source", local_disk_source)
+        if mapping_path is not None:
+            pulumi.set(__self__, "mapping_path", mapping_path)
+        if preload_file_source is not None:
+            pulumi.set(__self__, "preload_file_source", preload_file_source)
+        if public_data_source is not None:
+            pulumi.set(__self__, "public_data_source", public_data_source)
+        if read_only is not None:
+            pulumi.set(__self__, "read_only", read_only)
+
+    @_builtins.property
+    @pulumi.getter(name="cbsSource")
+    def cbs_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigCbsSourceArgs']]:
+        """
+        CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cbs_source")
+
+    @cbs_source.setter
+    def cbs_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigCbsSourceArgs']]):
+        pulumi.set(self, "cbs_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cfsSource")
+    def cfs_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigCfsSourceArgs']]:
+        """
+        Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cfs_source")
+
+    @cfs_source.setter
+    def cfs_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigCfsSourceArgs']]):
+        pulumi.set(self, "cfs_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cfsTurboSource")
+    def cfs_turbo_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigCfsTurboSourceArgs']]:
+        """
+        TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cfs_turbo_source")
+
+    @cfs_turbo_source.setter
+    def cfs_turbo_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigCfsTurboSourceArgs']]):
+        pulumi.set(self, "cfs_turbo_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cosSource")
+    def cos_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigCosSourceArgs']]:
+        """
+        Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cos_source")
+
+    @cos_source.setter
+    def cos_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigCosSourceArgs']]):
+        pulumi.set(self, "cos_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetSource")
+    def data_set_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigDataSetSourceArgs']]:
+        """
+        Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "data_set_source")
+
+    @data_set_source.setter
+    def data_set_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigDataSetSourceArgs']]):
+        pulumi.set(self, "data_set_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSourceType")
+    def data_source_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "data_source_type")
+
+    @data_source_type.setter
+    def data_source_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_source_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSourceUsage")
+    def data_source_usage(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "data_source_usage")
+
+    @data_source_usage.setter
+    def data_source_usage(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_source_usage", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gooseFsSource")
+    def goose_fs_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigGooseFsSourceArgs']]:
+        """
+        GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "goose_fs_source")
+
+    @goose_fs_source.setter
+    def goose_fs_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigGooseFsSourceArgs']]):
+        pulumi.set(self, "goose_fs_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="goosefsxClientClusterId")
+    def goosefsx_client_cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        goosefsx client ID.
+        """
+        return pulumi.get(self, "goosefsx_client_cluster_id")
+
+    @goosefsx_client_cluster_id.setter
+    def goosefsx_client_cluster_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "goosefsx_client_cluster_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hdfsSource")
+    def hdfs_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigHdfsSourceArgs']]:
+        """
+        Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "hdfs_source")
+
+    @hdfs_source.setter
+    def hdfs_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigHdfsSourceArgs']]):
+        pulumi.set(self, "hdfs_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hostPathSource")
+    def host_path_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigHostPathSourceArgs']]:
+        """
+        Host path information.
+        """
+        return pulumi.get(self, "host_path_source")
+
+    @host_path_source.setter
+    def host_path_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigHostPathSourceArgs']]):
+        pulumi.set(self, "host_path_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="localDiskSource")
+    def local_disk_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigLocalDiskSourceArgs']]:
+        """
+        Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "local_disk_source")
+
+    @local_disk_source.setter
+    def local_disk_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigLocalDiskSourceArgs']]):
+        pulumi.set(self, "local_disk_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mappingPath")
+    def mapping_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Mapping path.
+        """
+        return pulumi.get(self, "mapping_path")
+
+    @mapping_path.setter
+    def mapping_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mapping_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="preloadFileSource")
+    def preload_file_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigPreloadFileSourceArgs']]:
+        """
+        Preload file.
+        """
+        return pulumi.get(self, "preload_file_source")
+
+    @preload_file_source.setter
+    def preload_file_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigPreloadFileSourceArgs']]):
+        pulumi.set(self, "preload_file_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicDataSource")
+    def public_data_source(self) -> pulumi.Input[Optional['TrainingTaskDataConfigPublicDataSourceArgs']]:
+        """
+        Public cloud data source.
+        """
+        return pulumi.get(self, "public_data_source")
+
+    @public_data_source.setter
+    def public_data_source(self, value: pulumi.Input[Optional['TrainingTaskDataConfigPublicDataSourceArgs']]):
+        pulumi.set(self, "public_data_source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="readOnly")
+    def read_only(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the storage is read-only.
+        """
+        return pulumi.get(self, "read_only")
+
+    @read_only.setter
+    def read_only(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "read_only", value)
+
+
+class TrainingTaskDataConfigCbsSourceArgsDict(TypedDict):
+    volume_size_in_gb: pulumi.Input[_builtins.int]
+    """
+    Storage size. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigCbsSourceArgs:
+    def __init__(__self__, *,
+                 volume_size_in_gb: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] volume_size_in_gb: Storage size. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "volume_size_in_gb", volume_size_in_gb)
+
+    @_builtins.property
+    @pulumi.getter(name="volumeSizeInGb")
+    def volume_size_in_gb(self) -> pulumi.Input[_builtins.int]:
+        """
+        Storage size. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "volume_size_in_gb")
+
+    @volume_size_in_gb.setter
+    def volume_size_in_gb(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "volume_size_in_gb", value)
+
+
+class TrainingTaskDataConfigCfsSourceArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    CFS instance ID.
+    """
+    path: pulumi.Input[_builtins.str]
+    """
+    Storage path.
+    """
+    is_preset_storage: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether it is platform preset storage.
+    """
+    mount_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigCfsSourceArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[_builtins.str],
+                 is_preset_storage: pulumi.Input[Optional[_builtins.bool]] = None,
+                 mount_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: CFS instance ID.
+        :param pulumi.Input[_builtins.str] path: Storage path.
+        :param pulumi.Input[_builtins.bool] is_preset_storage: Whether it is platform preset storage.
+        :param pulumi.Input[_builtins.str] mount_type: Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] protocol: Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "path", path)
+        if is_preset_storage is not None:
+            pulumi.set(__self__, "is_preset_storage", is_preset_storage)
+        if mount_type is not None:
+            pulumi.set(__self__, "mount_type", mount_type)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        CFS instance ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[_builtins.str]:
+        """
+        Storage path.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPresetStorage")
+    def is_preset_storage(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether it is platform preset storage.
+        """
+        return pulumi.get(self, "is_preset_storage")
+
+    @is_preset_storage.setter
+    def is_preset_storage(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_preset_storage", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountType")
+    def mount_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "mount_type")
+
+    @mount_type.setter
+    def mount_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+
+class TrainingTaskDataConfigCfsTurboSourceArgsDict(TypedDict):
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CFSTurbo instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CFSTurbo path. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigCfsTurboSourceArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: CFSTurbo instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] path: CFSTurbo path. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CFSTurbo instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CFSTurbo path. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+
+class TrainingTaskDataConfigCosSourceArgsDict(TypedDict):
+    bucket: pulumi.Input[_builtins.str]
+    """
+    Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    region: pulumi.Input[_builtins.str]
+    """
+    Region.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    mount_params: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+    """
+    paths: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigCosSourceArgs:
+    def __init__(__self__, *,
+                 bucket: pulumi.Input[_builtins.str],
+                 region: pulumi.Input[_builtins.str],
+                 mount_params: pulumi.Input[Optional[_builtins.str]] = None,
+                 paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] bucket: Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] region: Region.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] mount_params: Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "region", region)
+        if mount_params is not None:
+            pulumi.set(__self__, "mount_params", mount_params)
+        if paths is not None:
+            pulumi.set(__self__, "paths", paths)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> pulumi.Input[_builtins.str]:
+        """
+        Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "bucket")
+
+    @bucket.setter
+    def bucket(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "bucket", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        """
+        Region.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountParams")
+    def mount_params(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+        """
+        return pulumi.get(self, "mount_params")
+
+    @mount_params.setter
+    def mount_params(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def paths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "paths")
+
+    @paths.setter
+    def paths(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "paths", value)
+
+
+class TrainingTaskDataConfigDataSetSourceArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Data set ID.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigDataSetSourceArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: Data set ID.
+        """
+        pulumi.set(__self__, "id", id)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Data set ID.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+
+class TrainingTaskDataConfigGooseFsSourceArgsDict(TypedDict):
+    fuse_options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS FUSE supports custom configuration; the input format is parameter names separated by spaces.
+    """
+    id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    mount_options: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Client mount parameters, comma-separated parameter names.
+    """
+    name_space: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigGooseFsSourceArgs:
+    def __init__(__self__, *,
+                 fuse_options: pulumi.Input[Optional[_builtins.str]] = None,
+                 id: pulumi.Input[Optional[_builtins.str]] = None,
+                 mount_options: pulumi.Input[Optional[_builtins.str]] = None,
+                 name_space: pulumi.Input[Optional[_builtins.str]] = None,
+                 path: pulumi.Input[Optional[_builtins.str]] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] fuse_options: GooseFS FUSE supports custom configuration; the input format is parameter names separated by spaces.
+        :param pulumi.Input[_builtins.str] id: GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] mount_options: Client mount parameters, comma-separated parameter names.
+        :param pulumi.Input[_builtins.str] name_space: GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] path: Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] type: GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        if fuse_options is not None:
+            pulumi.set(__self__, "fuse_options", fuse_options)
+        if id is not None:
+            pulumi.set(__self__, "id", id)
+        if mount_options is not None:
+            pulumi.set(__self__, "mount_options", mount_options)
+        if name_space is not None:
+            pulumi.set(__self__, "name_space", name_space)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="fuseOptions")
+    def fuse_options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS FUSE supports custom configuration; the input format is parameter names separated by spaces.
+        """
+        return pulumi.get(self, "fuse_options")
+
+    @fuse_options.setter
+    def fuse_options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "fuse_options", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountOptions")
+    def mount_options(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Client mount parameters, comma-separated parameter names.
+        """
+        return pulumi.get(self, "mount_options")
+
+    @mount_options.setter
+    def mount_options(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_options", value)
+
+    @_builtins.property
+    @pulumi.getter(name="nameSpace")
+    def name_space(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "name_space")
+
+    @name_space.setter
+    def name_space(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name_space", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class TrainingTaskDataConfigHdfsSourceArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    Cluster instance ID, such as emr-xxxxxxxx.
+    """
+    path: pulumi.Input[_builtins.str]
+    """
+    Path.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigHdfsSourceArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 path: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] id: Cluster instance ID, such as emr-xxxxxxxx.
+        :param pulumi.Input[_builtins.str] path: Path.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Cluster instance ID, such as emr-xxxxxxxx.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[_builtins.str]:
+        """
+        Path.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "path", value)
+
+
+class TrainingTaskDataConfigHostPathSourceArgsDict(TypedDict):
+    path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Host path to be mounted.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigHostPathSourceArgs:
+    def __init__(__self__, *,
+                 path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] path: Host path to be mounted.
+        """
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Host path to be mounted.
+        """
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "path", value)
+
+
+class TrainingTaskDataConfigLocalDiskSourceArgsDict(TypedDict):
+    instance_id: pulumi.Input[_builtins.str]
+    """
+    Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    local_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Local path. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigLocalDiskSourceArgs:
+    def __init__(__self__, *,
+                 instance_id: pulumi.Input[_builtins.str],
+                 local_path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] instance_id: Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] local_path: Local path. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "instance_id", instance_id)
+        if local_path is not None:
+            pulumi.set(__self__, "local_path", local_path)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @instance_id.setter
+    def instance_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="localPath")
+    def local_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Local path. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "local_path")
+
+    @local_path.setter
+    def local_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "local_path", value)
+
+
+class TrainingTaskDataConfigPreloadFileSourceArgsDict(TypedDict):
+    file_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    File cache ID.
+    """
+    preload_file_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Preload file type.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigPreloadFileSourceArgs:
+    def __init__(__self__, *,
+                 file_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 preload_file_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] file_id: File cache ID.
+        :param pulumi.Input[_builtins.str] preload_file_type: Preload file type.
+        """
+        if file_id is not None:
+            pulumi.set(__self__, "file_id", file_id)
+        if preload_file_type is not None:
+            pulumi.set(__self__, "preload_file_type", preload_file_type)
+
+    @_builtins.property
+    @pulumi.getter(name="fileId")
+    def file_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        File cache ID.
+        """
+        return pulumi.get(self, "file_id")
+
+    @file_id.setter
+    def file_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "file_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="preloadFileType")
+    def preload_file_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Preload file type.
+        """
+        return pulumi.get(self, "preload_file_type")
+
+    @preload_file_type.setter
+    def preload_file_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "preload_file_type", value)
+
+
+class TrainingTaskDataConfigPublicDataSourceArgsDict(TypedDict):
+    data_source_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Data source ID.
+    """
+    sub_path: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Relative subpath to the data source.
+    """
+
+@pulumi.input_type
+class TrainingTaskDataConfigPublicDataSourceArgs:
+    def __init__(__self__, *,
+                 data_source_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 sub_path: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] data_source_id: Data source ID.
+        :param pulumi.Input[_builtins.str] sub_path: Relative subpath to the data source.
+        """
+        if data_source_id is not None:
+            pulumi.set(__self__, "data_source_id", data_source_id)
+        if sub_path is not None:
+            pulumi.set(__self__, "sub_path", sub_path)
+
+    @_builtins.property
+    @pulumi.getter(name="dataSourceId")
+    def data_source_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Data source ID.
+        """
+        return pulumi.get(self, "data_source_id")
+
+    @data_source_id.setter
+    def data_source_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_source_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subPath")
+    def sub_path(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Relative subpath to the data source.
+        """
+        return pulumi.get(self, "sub_path")
+
+    @sub_path.setter
+    def sub_path(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sub_path", value)
+
+
+class TrainingTaskEncodedStartCmdInfoArgsDict(TypedDict):
+    start_cmd_info: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Startup command of the task, which is input in base64 format. Note that the complete input of {"StartCmd":"","PsStartCmd":"","WorkerStartCmd":""} is required for conversion.
+    """
+
+@pulumi.input_type
+class TrainingTaskEncodedStartCmdInfoArgs:
+    def __init__(__self__, *,
+                 start_cmd_info: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] start_cmd_info: Startup command of the task, which is input in base64 format. Note that the complete input of {"StartCmd":"","PsStartCmd":"","WorkerStartCmd":""} is required for conversion.
+        """
+        if start_cmd_info is not None:
+            pulumi.set(__self__, "start_cmd_info", start_cmd_info)
+
+    @_builtins.property
+    @pulumi.getter(name="startCmdInfo")
+    def start_cmd_info(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Startup command of the task, which is input in base64 format. Note that the complete input of {"StartCmd":"","PsStartCmd":"","WorkerStartCmd":""} is required for conversion.
+        """
+        return pulumi.get(self, "start_cmd_info")
+
+    @start_cmd_info.setter
+    def start_cmd_info(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "start_cmd_info", value)
+
+
+class TrainingTaskEnvArgsDict(TypedDict):
+    is_private: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the environment variable is invisible externally; true means the Value of this environment variable is a sensitive value.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Environment variable key.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskEnvArgs:
+    def __init__(__self__, *,
+                 is_private: pulumi.Input[Optional[_builtins.bool]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] is_private: Whether the environment variable is invisible externally; true means the Value of this environment variable is a sensitive value.
+        :param pulumi.Input[_builtins.str] name: Environment variable key.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] value: Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        if is_private is not None:
+            pulumi.set(__self__, "is_private", is_private)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isPrivate")
+    def is_private(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the environment variable is invisible externally; true means the Value of this environment variable is a sensitive value.
+        """
+        return pulumi.get(self, "is_private")
+
+    @is_private.setter
+    def is_private(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_private", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Environment variable key.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class TrainingTaskExposeNetworkConfigArgsDict(TypedDict):
+    expose_port_config: NotRequired[pulumi.Input[Optional['TrainingTaskExposeNetworkConfigExposePortConfigArgsDict']]]
+    """
+    Configuration for exposing container ports to the public network.
+    """
+    ssh_config: NotRequired[pulumi.Input[Optional['TrainingTaskExposeNetworkConfigSshConfigArgsDict']]]
+    """
+    SSH configuration.
+    """
+
+@pulumi.input_type
+class TrainingTaskExposeNetworkConfigArgs:
+    def __init__(__self__, *,
+                 expose_port_config: pulumi.Input[Optional['TrainingTaskExposeNetworkConfigExposePortConfigArgs']] = None,
+                 ssh_config: pulumi.Input[Optional['TrainingTaskExposeNetworkConfigSshConfigArgs']] = None):
+        """
+        :param pulumi.Input['TrainingTaskExposeNetworkConfigExposePortConfigArgs'] expose_port_config: Configuration for exposing container ports to the public network.
+        :param pulumi.Input['TrainingTaskExposeNetworkConfigSshConfigArgs'] ssh_config: SSH configuration.
+        """
+        if expose_port_config is not None:
+            pulumi.set(__self__, "expose_port_config", expose_port_config)
+        if ssh_config is not None:
+            pulumi.set(__self__, "ssh_config", ssh_config)
+
+    @_builtins.property
+    @pulumi.getter(name="exposePortConfig")
+    def expose_port_config(self) -> pulumi.Input[Optional['TrainingTaskExposeNetworkConfigExposePortConfigArgs']]:
+        """
+        Configuration for exposing container ports to the public network.
+        """
+        return pulumi.get(self, "expose_port_config")
+
+    @expose_port_config.setter
+    def expose_port_config(self, value: pulumi.Input[Optional['TrainingTaskExposeNetworkConfigExposePortConfigArgs']]):
+        pulumi.set(self, "expose_port_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sshConfig")
+    def ssh_config(self) -> pulumi.Input[Optional['TrainingTaskExposeNetworkConfigSshConfigArgs']]:
+        """
+        SSH configuration.
+        """
+        return pulumi.get(self, "ssh_config")
+
+    @ssh_config.setter
+    def ssh_config(self, value: pulumi.Input[Optional['TrainingTaskExposeNetworkConfigSshConfigArgs']]):
+        pulumi.set(self, "ssh_config", value)
+
+
+class TrainingTaskExposeNetworkConfigExposePortConfigArgsDict(TypedDict):
+    clb_host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CLB domain.
+    """
+    clb_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CLB id.
+    """
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable exposing container service ports. Note: this field may return null, indicating that no valid values can be obtained.
+    """
+    port_elements: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgsDict']]]]]
+    """
+    Single exposed port information.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    VPC Id.
+    """
+
+@pulumi.input_type
+class TrainingTaskExposeNetworkConfigExposePortConfigArgs:
+    def __init__(__self__, *,
+                 clb_host: pulumi.Input[Optional[_builtins.str]] = None,
+                 clb_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 port_elements: pulumi.Input[Optional[Sequence[pulumi.Input['TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs']]]] = None,
+                 vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] clb_host: CLB domain.
+        :param pulumi.Input[_builtins.str] clb_id: CLB id.
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable exposing container service ports. Note: this field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[Sequence[pulumi.Input['TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs']]] port_elements: Single exposed port information.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] vpc_id: VPC Id.
+        """
+        if clb_host is not None:
+            pulumi.set(__self__, "clb_host", clb_host)
+        if clb_id is not None:
+            pulumi.set(__self__, "clb_id", clb_id)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if port_elements is not None:
+            pulumi.set(__self__, "port_elements", port_elements)
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="clbHost")
+    def clb_host(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CLB domain.
+        """
+        return pulumi.get(self, "clb_host")
+
+    @clb_host.setter
+    def clb_host(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "clb_host", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clbId")
+    def clb_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CLB id.
+        """
+        return pulumi.get(self, "clb_id")
+
+    @clb_id.setter
+    def clb_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "clb_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable exposing container service ports. Note: this field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="portElements")
+    def port_elements(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs']]]]:
+        """
+        Single exposed port information.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "port_elements")
+
+    @port_elements.setter
+    def port_elements(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs']]]]):
+        pulumi.set(self, "port_elements", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        VPC Id.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "vpc_id", value)
+
+
+class TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgsDict(TypedDict):
+    bind_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Port binding status.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Any string that meets the conditions.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Protocol.
+    """
+    public_visit_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    CLB listening exposed port.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    service_listen_port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Container service listening port.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    unbind_clb: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to unbind the CLB.
+    """
+
+@pulumi.input_type
+class TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs:
+    def __init__(__self__, *,
+                 bind_status: pulumi.Input[Optional[_builtins.str]] = None,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 protocol: pulumi.Input[Optional[_builtins.str]] = None,
+                 public_visit_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 service_listen_port: pulumi.Input[Optional[_builtins.int]] = None,
+                 unbind_clb: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] bind_status: Port binding status.
+        :param pulumi.Input[_builtins.str] name: Any string that meets the conditions.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] protocol: Protocol.
+        :param pulumi.Input[_builtins.int] public_visit_port: CLB listening exposed port.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.int] service_listen_port: Container service listening port.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.bool] unbind_clb: Whether to unbind the CLB.
+        """
+        if bind_status is not None:
+            pulumi.set(__self__, "bind_status", bind_status)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if public_visit_port is not None:
+            pulumi.set(__self__, "public_visit_port", public_visit_port)
+        if service_listen_port is not None:
+            pulumi.set(__self__, "service_listen_port", service_listen_port)
+        if unbind_clb is not None:
+            pulumi.set(__self__, "unbind_clb", unbind_clb)
+
+    @_builtins.property
+    @pulumi.getter(name="bindStatus")
+    def bind_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Port binding status.
+        """
+        return pulumi.get(self, "bind_status")
+
+    @bind_status.setter
+    def bind_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bind_status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Any string that meets the conditions.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Protocol.
+        """
+        return pulumi.get(self, "protocol")
+
+    @protocol.setter
+    def protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "protocol", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicVisitPort")
+    def public_visit_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        CLB listening exposed port.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "public_visit_port")
+
+    @public_visit_port.setter
+    def public_visit_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "public_visit_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceListenPort")
+    def service_listen_port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Container service listening port.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "service_listen_port")
+
+    @service_listen_port.setter
+    def service_listen_port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "service_listen_port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="unbindClb")
+    def unbind_clb(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to unbind the CLB.
+        """
+        return pulumi.get(self, "unbind_clb")
+
+    @unbind_clb.setter
+    def unbind_clb(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "unbind_clb", value)
+
+
+class TrainingTaskExposeNetworkConfigSshConfigArgsDict(TypedDict):
+    disable_shared_public_access: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to disable SSH shared public network access. It takes effect only when SSHConfig.Enable=true. false or unset means the shared public network entrance is used; true means only the task SSH is enabled without applying for a shared public network entrance. Default value: false.
+    """
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable SSH. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    is_address_changed: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    login_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    SSH access command.
+    """
+    pod_ssh_info: NotRequired[pulumi.Input[Optional['TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgsDict']]]
+    """
+    Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    SSH port of the Pod.
+    """
+    public_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    user_credential_id_lists: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    List of SSH credentials.
+    """
+
+@pulumi.input_type
+class TrainingTaskExposeNetworkConfigSshConfigArgs:
+    def __init__(__self__, *,
+                 disable_shared_public_access: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 is_address_changed: pulumi.Input[Optional[_builtins.bool]] = None,
+                 login_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 pod_ssh_info: pulumi.Input[Optional['TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs']] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None,
+                 public_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_credential_id_lists: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] disable_shared_public_access: Whether to disable SSH shared public network access. It takes effect only when SSHConfig.Enable=true. false or unset means the shared public network entrance is used; true means only the task SSH is enabled without applying for a shared public network entrance. Default value: false.
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable SSH. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.bool] is_address_changed: Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] login_command: SSH access command.
+        :param pulumi.Input['TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs'] pod_ssh_info: Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.int] port: SSH port of the Pod.
+        :param pulumi.Input[_builtins.str] public_key: Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_credential_id_lists: List of SSH credentials.
+        """
+        if disable_shared_public_access is not None:
+            pulumi.set(__self__, "disable_shared_public_access", disable_shared_public_access)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if is_address_changed is not None:
+            pulumi.set(__self__, "is_address_changed", is_address_changed)
+        if login_command is not None:
+            pulumi.set(__self__, "login_command", login_command)
+        if pod_ssh_info is not None:
+            pulumi.set(__self__, "pod_ssh_info", pod_ssh_info)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if public_key is not None:
+            pulumi.set(__self__, "public_key", public_key)
+        if user_credential_id_lists is not None:
+            pulumi.set(__self__, "user_credential_id_lists", user_credential_id_lists)
+
+    @_builtins.property
+    @pulumi.getter(name="disableSharedPublicAccess")
+    def disable_shared_public_access(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to disable SSH shared public network access. It takes effect only when SSHConfig.Enable=true. false or unset means the shared public network entrance is used; true means only the task SSH is enabled without applying for a shared public network entrance. Default value: false.
+        """
+        return pulumi.get(self, "disable_shared_public_access")
+
+    @disable_shared_public_access.setter
+    def disable_shared_public_access(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "disable_shared_public_access", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable SSH. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="isAddressChanged")
+    def is_address_changed(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "is_address_changed")
+
+    @is_address_changed.setter
+    def is_address_changed(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_address_changed", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loginCommand")
+    def login_command(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        SSH access command.
+        """
+        return pulumi.get(self, "login_command")
+
+    @login_command.setter
+    def login_command(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "login_command", value)
+
+    @_builtins.property
+    @pulumi.getter(name="podSshInfo")
+    def pod_ssh_info(self) -> pulumi.Input[Optional['TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs']]:
+        """
+        Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "pod_ssh_info")
+
+    @pod_ssh_info.setter
+    def pod_ssh_info(self, value: pulumi.Input[Optional['TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs']]):
+        pulumi.set(self, "pod_ssh_info", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        SSH port of the Pod.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+    @_builtins.property
+    @pulumi.getter(name="publicKey")
+    def public_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "public_key")
+
+    @public_key.setter
+    def public_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "public_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userCredentialIdLists")
+    def user_credential_id_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        List of SSH credentials.
+        """
+        return pulumi.get(self, "user_credential_id_lists")
+
+    @user_credential_id_lists.setter
+    def user_credential_id_lists(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "user_credential_id_lists", value)
+
+
+class TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgsDict(TypedDict):
+    host: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    IP address of the Pod.
+    """
+    login_command: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    SSH access command.
+    """
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    SSH port of the Pod.
+    """
+
+@pulumi.input_type
+class TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs:
+    def __init__(__self__, *,
+                 host: pulumi.Input[Optional[_builtins.str]] = None,
+                 login_command: pulumi.Input[Optional[_builtins.str]] = None,
+                 port: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.str] host: IP address of the Pod.
+        :param pulumi.Input[_builtins.str] login_command: SSH access command.
+        :param pulumi.Input[_builtins.int] port: SSH port of the Pod.
+        """
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if login_command is not None:
+            pulumi.set(__self__, "login_command", login_command)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        IP address of the Pod.
+        """
+        return pulumi.get(self, "host")
+
+    @host.setter
+    def host(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "host", value)
+
+    @_builtins.property
+    @pulumi.getter(name="loginCommand")
+    def login_command(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        SSH access command.
+        """
+        return pulumi.get(self, "login_command")
+
+    @login_command.setter
+    def login_command(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "login_command", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        SSH port of the Pod.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
+
+
+class TrainingTaskImageInfoArgsDict(TypedDict):
+    image_type: pulumi.Input[_builtins.str]
+    """
+    Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+    """
+    image_url: pulumi.Input[_builtins.str]
+    """
+    Image address.
+    """
+    allow_save_all_content: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    image_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Image ID.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    image_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Image name.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    image_secret: NotRequired[pulumi.Input[Optional['TrainingTaskImageInfoImageSecretArgsDict']]]
+    """
+    Image repository username and password information, which is required only when ImageType is CUSTOM (third-party image).
+    """
+    registry_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    registry_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    support_data_pipeline: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskImageInfoArgs:
+    def __init__(__self__, *,
+                 image_type: pulumi.Input[_builtins.str],
+                 image_url: pulumi.Input[_builtins.str],
+                 allow_save_all_content: pulumi.Input[Optional[_builtins.bool]] = None,
+                 image_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 image_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 image_secret: pulumi.Input[Optional['TrainingTaskImageInfoImageSecretArgs']] = None,
+                 registry_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 registry_region: pulumi.Input[Optional[_builtins.str]] = None,
+                 support_data_pipeline: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] image_type: Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+        :param pulumi.Input[_builtins.str] image_url: Image address.
+        :param pulumi.Input[_builtins.bool] allow_save_all_content: Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] image_id: Image ID.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] image_name: Image name.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['TrainingTaskImageInfoImageSecretArgs'] image_secret: Image repository username and password information, which is required only when ImageType is CUSTOM (third-party image).
+        :param pulumi.Input[_builtins.str] registry_id: Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] registry_region: Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.bool] support_data_pipeline: Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "image_type", image_type)
+        pulumi.set(__self__, "image_url", image_url)
+        if allow_save_all_content is not None:
+            pulumi.set(__self__, "allow_save_all_content", allow_save_all_content)
+        if image_id is not None:
+            pulumi.set(__self__, "image_id", image_id)
+        if image_name is not None:
+            pulumi.set(__self__, "image_name", image_name)
+        if image_secret is not None:
+            pulumi.set(__self__, "image_secret", image_secret)
+        if registry_id is not None:
+            pulumi.set(__self__, "registry_id", registry_id)
+        if registry_region is not None:
+            pulumi.set(__self__, "registry_region", registry_region)
+        if support_data_pipeline is not None:
+            pulumi.set(__self__, "support_data_pipeline", support_data_pipeline)
+
+    @_builtins.property
+    @pulumi.getter(name="imageType")
+    def image_type(self) -> pulumi.Input[_builtins.str]:
+        """
+        Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+        """
+        return pulumi.get(self, "image_type")
+
+    @image_type.setter
+    def image_type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "image_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageUrl")
+    def image_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        Image address.
+        """
+        return pulumi.get(self, "image_url")
+
+    @image_url.setter
+    def image_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "image_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="allowSaveAllContent")
+    def allow_save_all_content(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "allow_save_all_content")
+
+    @allow_save_all_content.setter
+    def allow_save_all_content(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "allow_save_all_content", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageId")
+    def image_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Image ID.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "image_id")
+
+    @image_id.setter
+    def image_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "image_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageName")
+    def image_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Image name.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "image_name")
+
+    @image_name.setter
+    def image_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "image_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="imageSecret")
+    def image_secret(self) -> pulumi.Input[Optional['TrainingTaskImageInfoImageSecretArgs']]:
+        """
+        Image repository username and password information, which is required only when ImageType is CUSTOM (third-party image).
+        """
+        return pulumi.get(self, "image_secret")
+
+    @image_secret.setter
+    def image_secret(self, value: pulumi.Input[Optional['TrainingTaskImageInfoImageSecretArgs']]):
+        pulumi.set(self, "image_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registryId")
+    def registry_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "registry_id")
+
+    @registry_id.setter
+    def registry_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "registry_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="registryRegion")
+    def registry_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "registry_region")
+
+    @registry_region.setter
+    def registry_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "registry_region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="supportDataPipeline")
+    def support_data_pipeline(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "support_data_pipeline")
+
+    @support_data_pipeline.setter
+    def support_data_pipeline(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "support_data_pipeline", value)
+
+
+class TrainingTaskImageInfoImageSecretArgsDict(TypedDict):
+    key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    KMS public key ID used to encrypt the password.
+    """
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Password, base64-encoded. When keyId is not empty, the password is encrypted.
+    """
+    secret_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    User credential ID.
+    """
+    username: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Username.
+    """
+
+@pulumi.input_type
+class TrainingTaskImageInfoImageSecretArgs:
+    def __init__(__self__, *,
+                 key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 username: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key_id: KMS public key ID used to encrypt the password.
+        :param pulumi.Input[_builtins.str] password: Password, base64-encoded. When keyId is not empty, the password is encrypted.
+        :param pulumi.Input[_builtins.str] secret_id: User credential ID.
+        :param pulumi.Input[_builtins.str] username: Username.
+        """
+        if key_id is not None:
+            pulumi.set(__self__, "key_id", key_id)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if secret_id is not None:
+            pulumi.set(__self__, "secret_id", secret_id)
+        if username is not None:
+            pulumi.set(__self__, "username", username)
+
+    @_builtins.property
+    @pulumi.getter(name="keyId")
+    def key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        KMS public key ID used to encrypt the password.
+        """
+        return pulumi.get(self, "key_id")
+
+    @key_id.setter
+    def key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Password, base64-encoded. When keyId is not empty, the password is encrypted.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretId")
+    def secret_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        User credential ID.
+        """
+        return pulumi.get(self, "secret_id")
+
+    @secret_id.setter
+    def secret_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secret_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def username(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Username.
+        """
+        return pulumi.get(self, "username")
+
+    @username.setter
+    def username(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "username", value)
+
+
+class TrainingTaskLogConfigArgsDict(TypedDict):
+    logset_id: pulumi.Input[_builtins.str]
+    """
+    Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    topic_id: pulumi.Input[_builtins.str]
+    """
+    Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskLogConfigArgs:
+    def __init__(__self__, *,
+                 logset_id: pulumi.Input[_builtins.str],
+                 topic_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] logset_id: Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] topic_id: Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "logset_id", logset_id)
+        pulumi.set(__self__, "topic_id", topic_id)
+
+    @_builtins.property
+    @pulumi.getter(name="logsetId")
+    def logset_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "logset_id")
+
+    @logset_id.setter
+    def logset_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "logset_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="topicId")
+    def topic_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "topic_id")
+
+    @topic_id.setter
+    def topic_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "topic_id", value)
+
+
+class TrainingTaskOutputArgsDict(TypedDict):
+    bucket: pulumi.Input[_builtins.str]
+    """
+    Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    region: pulumi.Input[_builtins.str]
+    """
+    Region.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    mount_params: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+    """
+    paths: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskOutputArgs:
+    def __init__(__self__, *,
+                 bucket: pulumi.Input[_builtins.str],
+                 region: pulumi.Input[_builtins.str],
+                 mount_params: pulumi.Input[Optional[_builtins.str]] = None,
+                 paths: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] bucket: Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] region: Region.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] mount_params: Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] paths: Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "region", region)
+        if mount_params is not None:
+            pulumi.set(__self__, "mount_params", mount_params)
+        if paths is not None:
+            pulumi.set(__self__, "paths", paths)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> pulumi.Input[_builtins.str]:
+        """
+        Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "bucket")
+
+    @bucket.setter
+    def bucket(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "bucket", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        """
+        Region.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountParams")
+    def mount_params(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+        """
+        return pulumi.get(self, "mount_params")
+
+    @mount_params.setter
+    def mount_params(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "mount_params", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def paths(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "paths")
+
+    @paths.setter
+    def paths(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "paths", value)
+
+
+class TrainingTaskResourceConfigInfoArgsDict(TypedDict):
+    role: pulumi.Input[_builtins.str]
+    """
+    Role. For example, PS, WORKER, DRIVER, and EXECUTOR.
+    """
+    cpu: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of CPU cores, which is required to be configured when resource groups are used. Unit: 1/1000, where 1000 represents 1 core.
+    """
+    gpu: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of GPU cards, which is required to be configured when resource groups are used. Unit: 1/100, where 100 represents 1 card.
+    """
+    gpu_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    GPU card type, which is required to be configured when resource groups are used.
+    """
+    instance_num: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of compute nodes.
+    """
+    instance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CVM instance specification ID. CVM instance specification (for postpaid billing). Valid values: TI.S.LARGE.POST: 4C8G TI.S.2XLARGE16.POST: 8C16G TI.S.2XLARGE32.POST: 8C32G TI.S.4XLARGE32.POST: 16C32G TI.S.4XLARGE64.POST: 16C64G TI.S.6XLARGE48.POST: 24C48G TI.S.6XLARGE96.POST: 24C96G TI.S.8XLARGE64.POST: 32C64G TI.S.8XLARGE128.POST: 32C128G TI.GN10.2XLARGE40.POST: 8C40G V100*1 TI.GN10.5XLARGE80.POST: 18C80G V100*2 TI.GN10.10XLARGE160.POST: 32C160G V100*4 TI.GN10.20XLARGE320.POST: 72C320G V100*8 TI.GN7.8XLARGE128.POST: 32C128G T4*1 TI.GN7.10XLARGE160.POST: 40C160G T4*2 TI.GN7.20XLARGE320.POST: 80C32.
+    """
+    instance_type_alias: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    CVM instance specification name. CVM instance specification (for postpaid billing). Valid values: 4C8G 8C16G 8C32G 16C32G 6C64G 24C48G 24C96G 32C64G 32C128G 8C40G V100*1 8C80G V100*2 32C160G V100*4 72C320G V100*8 32C128G T4*1 40C160G T4*2 80C32.
+    """
+    memory: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Memory size, in MB. This parameter needs to be configured when resource groups are used.
+    """
+    rdma_config: NotRequired[pulumi.Input[Optional['TrainingTaskResourceConfigInfoRdmaConfigArgsDict']]]
+    """
+    RDMA configuration. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskResourceConfigInfoArgs:
+    def __init__(__self__, *,
+                 role: pulumi.Input[_builtins.str],
+                 cpu: pulumi.Input[Optional[_builtins.int]] = None,
+                 gpu: pulumi.Input[Optional[_builtins.int]] = None,
+                 gpu_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_num: pulumi.Input[Optional[_builtins.int]] = None,
+                 instance_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 instance_type_alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 memory: pulumi.Input[Optional[_builtins.int]] = None,
+                 rdma_config: pulumi.Input[Optional['TrainingTaskResourceConfigInfoRdmaConfigArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] role: Role. For example, PS, WORKER, DRIVER, and EXECUTOR.
+        :param pulumi.Input[_builtins.int] cpu: Number of CPU cores, which is required to be configured when resource groups are used. Unit: 1/1000, where 1000 represents 1 core.
+        :param pulumi.Input[_builtins.int] gpu: Number of GPU cards, which is required to be configured when resource groups are used. Unit: 1/100, where 100 represents 1 card.
+        :param pulumi.Input[_builtins.str] gpu_type: GPU card type, which is required to be configured when resource groups are used.
+        :param pulumi.Input[_builtins.int] instance_num: Number of compute nodes.
+        :param pulumi.Input[_builtins.str] instance_type: CVM instance specification ID. CVM instance specification (for postpaid billing). Valid values: TI.S.LARGE.POST: 4C8G TI.S.2XLARGE16.POST: 8C16G TI.S.2XLARGE32.POST: 8C32G TI.S.4XLARGE32.POST: 16C32G TI.S.4XLARGE64.POST: 16C64G TI.S.6XLARGE48.POST: 24C48G TI.S.6XLARGE96.POST: 24C96G TI.S.8XLARGE64.POST: 32C64G TI.S.8XLARGE128.POST: 32C128G TI.GN10.2XLARGE40.POST: 8C40G V100*1 TI.GN10.5XLARGE80.POST: 18C80G V100*2 TI.GN10.10XLARGE160.POST: 32C160G V100*4 TI.GN10.20XLARGE320.POST: 72C320G V100*8 TI.GN7.8XLARGE128.POST: 32C128G T4*1 TI.GN7.10XLARGE160.POST: 40C160G T4*2 TI.GN7.20XLARGE320.POST: 80C32.
+        :param pulumi.Input[_builtins.str] instance_type_alias: CVM instance specification name. CVM instance specification (for postpaid billing). Valid values: 4C8G 8C16G 8C32G 16C32G 6C64G 24C48G 24C96G 32C64G 32C128G 8C40G V100*1 8C80G V100*2 32C160G V100*4 72C320G V100*8 32C128G T4*1 40C160G T4*2 80C32.
+        :param pulumi.Input[_builtins.int] memory: Memory size, in MB. This parameter needs to be configured when resource groups are used.
+        :param pulumi.Input['TrainingTaskResourceConfigInfoRdmaConfigArgs'] rdma_config: RDMA configuration. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "role", role)
+        if cpu is not None:
+            pulumi.set(__self__, "cpu", cpu)
+        if gpu is not None:
+            pulumi.set(__self__, "gpu", gpu)
+        if gpu_type is not None:
+            pulumi.set(__self__, "gpu_type", gpu_type)
+        if instance_num is not None:
+            pulumi.set(__self__, "instance_num", instance_num)
+        if instance_type is not None:
+            pulumi.set(__self__, "instance_type", instance_type)
+        if instance_type_alias is not None:
+            pulumi.set(__self__, "instance_type_alias", instance_type_alias)
+        if memory is not None:
+            pulumi.set(__self__, "memory", memory)
+        if rdma_config is not None:
+            pulumi.set(__self__, "rdma_config", rdma_config)
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> pulumi.Input[_builtins.str]:
+        """
+        Role. For example, PS, WORKER, DRIVER, and EXECUTOR.
+        """
+        return pulumi.get(self, "role")
+
+    @role.setter
+    def role(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "role", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def cpu(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of CPU cores, which is required to be configured when resource groups are used. Unit: 1/1000, where 1000 represents 1 core.
+        """
+        return pulumi.get(self, "cpu")
+
+    @cpu.setter
+    def cpu(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "cpu", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def gpu(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of GPU cards, which is required to be configured when resource groups are used. Unit: 1/100, where 100 represents 1 card.
+        """
+        return pulumi.get(self, "gpu")
+
+    @gpu.setter
+    def gpu(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "gpu", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gpuType")
+    def gpu_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        GPU card type, which is required to be configured when resource groups are used.
+        """
+        return pulumi.get(self, "gpu_type")
+
+    @gpu_type.setter
+    def gpu_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "gpu_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceNum")
+    def instance_num(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of compute nodes.
+        """
+        return pulumi.get(self, "instance_num")
+
+    @instance_num.setter
+    def instance_num(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "instance_num", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CVM instance specification ID. CVM instance specification (for postpaid billing). Valid values: TI.S.LARGE.POST: 4C8G TI.S.2XLARGE16.POST: 8C16G TI.S.2XLARGE32.POST: 8C32G TI.S.4XLARGE32.POST: 16C32G TI.S.4XLARGE64.POST: 16C64G TI.S.6XLARGE48.POST: 24C48G TI.S.6XLARGE96.POST: 24C96G TI.S.8XLARGE64.POST: 32C64G TI.S.8XLARGE128.POST: 32C128G TI.GN10.2XLARGE40.POST: 8C40G V100*1 TI.GN10.5XLARGE80.POST: 18C80G V100*2 TI.GN10.10XLARGE160.POST: 32C160G V100*4 TI.GN10.20XLARGE320.POST: 72C320G V100*8 TI.GN7.8XLARGE128.POST: 32C128G T4*1 TI.GN7.10XLARGE160.POST: 40C160G T4*2 TI.GN7.20XLARGE320.POST: 80C32.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @instance_type.setter
+    def instance_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceTypeAlias")
+    def instance_type_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        CVM instance specification name. CVM instance specification (for postpaid billing). Valid values: 4C8G 8C16G 8C32G 16C32G 6C64G 24C48G 24C96G 32C64G 32C128G 8C40G V100*1 8C80G V100*2 32C160G V100*4 72C320G V100*8 32C128G T4*1 40C160G T4*2 80C32.
+        """
+        return pulumi.get(self, "instance_type_alias")
+
+    @instance_type_alias.setter
+    def instance_type_alias(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "instance_type_alias", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def memory(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Memory size, in MB. This parameter needs to be configured when resource groups are used.
+        """
+        return pulumi.get(self, "memory")
+
+    @memory.setter
+    def memory(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "memory", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rdmaConfig")
+    def rdma_config(self) -> pulumi.Input[Optional['TrainingTaskResourceConfigInfoRdmaConfigArgs']]:
+        """
+        RDMA configuration. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "rdma_config")
+
+    @rdma_config.setter
+    def rdma_config(self, value: pulumi.Input[Optional['TrainingTaskResourceConfigInfoRdmaConfigArgs']]):
+        pulumi.set(self, "rdma_config", value)
+
+
+class TrainingTaskResourceConfigInfoRdmaConfigArgsDict(TypedDict):
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskResourceConfigInfoRdmaConfigArgs:
+    def __init__(__self__, *,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+
+class TrainingTaskResourceSupplyAttributeArgsDict(TypedDict):
+    cluster_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+    """
+    supply_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Resource supply type. TIDE: tidal; SPOT: spot; empty: regular pay-as-you-go.
+    """
+
+@pulumi.input_type
+class TrainingTaskResourceSupplyAttributeArgs:
+    def __init__(__self__, *,
+                 cluster_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 supply_type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] cluster_type: Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+        :param pulumi.Input[_builtins.str] supply_type: Resource supply type. TIDE: tidal; SPOT: spot; empty: regular pay-as-you-go.
+        """
+        if cluster_type is not None:
+            pulumi.set(__self__, "cluster_type", cluster_type)
+        if supply_type is not None:
+            pulumi.set(__self__, "supply_type", supply_type)
+
+    @_builtins.property
+    @pulumi.getter(name="clusterType")
+    def cluster_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+        """
+        return pulumi.get(self, "cluster_type")
+
+    @cluster_type.setter
+    def cluster_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cluster_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="supplyType")
+    def supply_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Resource supply type. TIDE: tidal; SPOT: spot; empty: regular pay-as-you-go.
+        """
+        return pulumi.get(self, "supply_type")
+
+    @supply_type.setter
+    def supply_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "supply_type", value)
+
+
+class TrainingTaskSchedulePolicyArgsDict(TypedDict):
+    back_off_limit: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Number of abnormal restarts. Value range: [0, 100]. Note: this field may return null, indicating that no valid values can be obtained.
+    """
+    check_node_failure_as_restart_trigger: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable node failure as a restart trigger. Default value: false. true means node-failure triggering is enabled; false means disabled (default). Effective condition: it must be true together with DisableTaskFailureAsRestartTrigger. Behavior once effective: on task failure the node failure is confirmed first, and the task restarts only after the confirmation; if the confirmation times out, no restart happens. When not both true (including this field alone being true), the task restarts on failure.
+    """
+    cross_resource_group_scheduling: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to support cross-resource-group scheduling. Default value: false. When enabled, the task scheduling policy carries the cross-resource-group scheduling flag.
+    """
+    disable_task_failure_as_restart_trigger: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to disable task failure as a restart trigger. Default value: false. true means task-failure-triggered restart is disabled; false means enabled (default: the task restarts on failure). Setting this field alone to true does not disable the restart; the task still restarts on failure. Only when both this field and CheckNodeFailureAsRestartTrigger are true does the trigger change to node failure (see that field for the rule).
+    """
+    priority_class: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Task priority. Valid values: p0~p9, where p0 is the highest and p9 is the lowest. Note: this field may return null, indicating that no valid values can be obtained.
+    """
+    resource_reservation_config: NotRequired[pulumi.Input[Optional['TrainingTaskSchedulePolicyResourceReservationConfigArgsDict']]]
+    """
+    Resource reservation configuration for restarts.
+    """
+
+@pulumi.input_type
+class TrainingTaskSchedulePolicyArgs:
+    def __init__(__self__, *,
+                 back_off_limit: pulumi.Input[Optional[_builtins.int]] = None,
+                 check_node_failure_as_restart_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
+                 cross_resource_group_scheduling: pulumi.Input[Optional[_builtins.bool]] = None,
+                 disable_task_failure_as_restart_trigger: pulumi.Input[Optional[_builtins.bool]] = None,
+                 priority_class: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_reservation_config: pulumi.Input[Optional['TrainingTaskSchedulePolicyResourceReservationConfigArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.int] back_off_limit: Number of abnormal restarts. Value range: [0, 100]. Note: this field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.bool] check_node_failure_as_restart_trigger: Whether to enable node failure as a restart trigger. Default value: false. true means node-failure triggering is enabled; false means disabled (default). Effective condition: it must be true together with DisableTaskFailureAsRestartTrigger. Behavior once effective: on task failure the node failure is confirmed first, and the task restarts only after the confirmation; if the confirmation times out, no restart happens. When not both true (including this field alone being true), the task restarts on failure.
+        :param pulumi.Input[_builtins.bool] cross_resource_group_scheduling: Whether to support cross-resource-group scheduling. Default value: false. When enabled, the task scheduling policy carries the cross-resource-group scheduling flag.
+        :param pulumi.Input[_builtins.bool] disable_task_failure_as_restart_trigger: Whether to disable task failure as a restart trigger. Default value: false. true means task-failure-triggered restart is disabled; false means enabled (default: the task restarts on failure). Setting this field alone to true does not disable the restart; the task still restarts on failure. Only when both this field and CheckNodeFailureAsRestartTrigger are true does the trigger change to node failure (see that field for the rule).
+        :param pulumi.Input[_builtins.str] priority_class: Task priority. Valid values: p0~p9, where p0 is the highest and p9 is the lowest. Note: this field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input['TrainingTaskSchedulePolicyResourceReservationConfigArgs'] resource_reservation_config: Resource reservation configuration for restarts.
+        """
+        if back_off_limit is not None:
+            pulumi.set(__self__, "back_off_limit", back_off_limit)
+        if check_node_failure_as_restart_trigger is not None:
+            pulumi.set(__self__, "check_node_failure_as_restart_trigger", check_node_failure_as_restart_trigger)
+        if cross_resource_group_scheduling is not None:
+            pulumi.set(__self__, "cross_resource_group_scheduling", cross_resource_group_scheduling)
+        if disable_task_failure_as_restart_trigger is not None:
+            pulumi.set(__self__, "disable_task_failure_as_restart_trigger", disable_task_failure_as_restart_trigger)
+        if priority_class is not None:
+            pulumi.set(__self__, "priority_class", priority_class)
+        if resource_reservation_config is not None:
+            pulumi.set(__self__, "resource_reservation_config", resource_reservation_config)
+
+    @_builtins.property
+    @pulumi.getter(name="backOffLimit")
+    def back_off_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Number of abnormal restarts. Value range: [0, 100]. Note: this field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "back_off_limit")
+
+    @back_off_limit.setter
+    def back_off_limit(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "back_off_limit", value)
+
+    @_builtins.property
+    @pulumi.getter(name="checkNodeFailureAsRestartTrigger")
+    def check_node_failure_as_restart_trigger(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable node failure as a restart trigger. Default value: false. true means node-failure triggering is enabled; false means disabled (default). Effective condition: it must be true together with DisableTaskFailureAsRestartTrigger. Behavior once effective: on task failure the node failure is confirmed first, and the task restarts only after the confirmation; if the confirmation times out, no restart happens. When not both true (including this field alone being true), the task restarts on failure.
+        """
+        return pulumi.get(self, "check_node_failure_as_restart_trigger")
+
+    @check_node_failure_as_restart_trigger.setter
+    def check_node_failure_as_restart_trigger(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "check_node_failure_as_restart_trigger", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crossResourceGroupScheduling")
+    def cross_resource_group_scheduling(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to support cross-resource-group scheduling. Default value: false. When enabled, the task scheduling policy carries the cross-resource-group scheduling flag.
+        """
+        return pulumi.get(self, "cross_resource_group_scheduling")
+
+    @cross_resource_group_scheduling.setter
+    def cross_resource_group_scheduling(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "cross_resource_group_scheduling", value)
+
+    @_builtins.property
+    @pulumi.getter(name="disableTaskFailureAsRestartTrigger")
+    def disable_task_failure_as_restart_trigger(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to disable task failure as a restart trigger. Default value: false. true means task-failure-triggered restart is disabled; false means enabled (default: the task restarts on failure). Setting this field alone to true does not disable the restart; the task still restarts on failure. Only when both this field and CheckNodeFailureAsRestartTrigger are true does the trigger change to node failure (see that field for the rule).
+        """
+        return pulumi.get(self, "disable_task_failure_as_restart_trigger")
+
+    @disable_task_failure_as_restart_trigger.setter
+    def disable_task_failure_as_restart_trigger(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "disable_task_failure_as_restart_trigger", value)
+
+    @_builtins.property
+    @pulumi.getter(name="priorityClass")
+    def priority_class(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Task priority. Valid values: p0~p9, where p0 is the highest and p9 is the lowest. Note: this field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "priority_class")
+
+    @priority_class.setter
+    def priority_class(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "priority_class", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceReservationConfig")
+    def resource_reservation_config(self) -> pulumi.Input[Optional['TrainingTaskSchedulePolicyResourceReservationConfigArgs']]:
+        """
+        Resource reservation configuration for restarts.
+        """
+        return pulumi.get(self, "resource_reservation_config")
+
+    @resource_reservation_config.setter
+    def resource_reservation_config(self, value: pulumi.Input[Optional['TrainingTaskSchedulePolicyResourceReservationConfigArgs']]):
+        pulumi.set(self, "resource_reservation_config", value)
+
+
+class TrainingTaskSchedulePolicyResourceReservationConfigArgsDict(TypedDict):
+    enable: pulumi.Input[_builtins.bool]
+    """
+    Whether to enable reserving resources on restart. Default value: false. When enabled, the nodes occupied by the original task are reserved for the new task on automatic restart, for the duration specified by ReserveDurationInHours; the reservation is released automatically once the new task starts scheduling.
+    """
+    reserve_duration_in_hours: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Retention duration of the reserved resources. Value range: [1, 9999]. Unit: hours. Effective only when Enable is true; when Enable is true, this value must be greater than 0.
+    """
+
+@pulumi.input_type
+class TrainingTaskSchedulePolicyResourceReservationConfigArgs:
+    def __init__(__self__, *,
+                 enable: pulumi.Input[_builtins.bool],
+                 reserve_duration_in_hours: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable reserving resources on restart. Default value: false. When enabled, the nodes occupied by the original task are reserved for the new task on automatic restart, for the duration specified by ReserveDurationInHours; the reservation is released automatically once the new task starts scheduling.
+        :param pulumi.Input[_builtins.int] reserve_duration_in_hours: Retention duration of the reserved resources. Value range: [1, 9999]. Unit: hours. Effective only when Enable is true; when Enable is true, this value must be greater than 0.
+        """
+        pulumi.set(__self__, "enable", enable)
+        if reserve_duration_in_hours is not None:
+            pulumi.set(__self__, "reserve_duration_in_hours", reserve_duration_in_hours)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to enable reserving resources on restart. Default value: false. When enabled, the nodes occupied by the original task are reserved for the new task on automatic restart, for the duration specified by ReserveDurationInHours; the reservation is released automatically once the new task starts scheduling.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="reserveDurationInHours")
+    def reserve_duration_in_hours(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Retention duration of the reserved resources. Value range: [1, 9999]. Unit: hours. Effective only when Enable is true; when Enable is true, this value must be greater than 0.
+        """
+        return pulumi.get(self, "reserve_duration_in_hours")
+
+    @reserve_duration_in_hours.setter
+    def reserve_duration_in_hours(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "reserve_duration_in_hours", value)
+
+
+class TrainingTaskStartCmdInfoArgsDict(TypedDict):
+    ps_start_cmd: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Startup command for ps nodes.
+    """
+    start_cmd: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Startup command.
+    """
+    worker_start_cmd: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Startup command for Worker nodes.
+    """
+
+@pulumi.input_type
+class TrainingTaskStartCmdInfoArgs:
+    def __init__(__self__, *,
+                 ps_start_cmd: pulumi.Input[Optional[_builtins.str]] = None,
+                 start_cmd: pulumi.Input[Optional[_builtins.str]] = None,
+                 worker_start_cmd: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] ps_start_cmd: Startup command for ps nodes.
+        :param pulumi.Input[_builtins.str] start_cmd: Startup command.
+        :param pulumi.Input[_builtins.str] worker_start_cmd: Startup command for Worker nodes.
+        """
+        if ps_start_cmd is not None:
+            pulumi.set(__self__, "ps_start_cmd", ps_start_cmd)
+        if start_cmd is not None:
+            pulumi.set(__self__, "start_cmd", start_cmd)
+        if worker_start_cmd is not None:
+            pulumi.set(__self__, "worker_start_cmd", worker_start_cmd)
+
+    @_builtins.property
+    @pulumi.getter(name="psStartCmd")
+    def ps_start_cmd(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Startup command for ps nodes.
+        """
+        return pulumi.get(self, "ps_start_cmd")
+
+    @ps_start_cmd.setter
+    def ps_start_cmd(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ps_start_cmd", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startCmd")
+    def start_cmd(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Startup command.
+        """
+        return pulumi.get(self, "start_cmd")
+
+    @start_cmd.setter
+    def start_cmd(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "start_cmd", value)
+
+    @_builtins.property
+    @pulumi.getter(name="workerStartCmd")
+    def worker_start_cmd(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Startup command for Worker nodes.
+        """
+        return pulumi.get(self, "worker_start_cmd")
+
+    @worker_start_cmd.setter
+    def worker_start_cmd(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "worker_start_cmd", value)
+
+
+class TrainingTaskTagArgsDict(TypedDict):
+    tag_key: pulumi.Input[_builtins.str]
+    """
+    Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    tag_value: pulumi.Input[_builtins.str]
+    """
+    Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class TrainingTaskTagArgs:
+    def __init__(__self__, *,
+                 tag_key: pulumi.Input[_builtins.str],
+                 tag_value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] tag_key: Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] tag_value: Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> pulumi.Input[_builtins.str]:
+        """
+        Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @tag_key.setter
+    def tag_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "tag_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> pulumi.Input[_builtins.str]:
+        """
+        Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "tag_value")
+
+    @tag_value.setter
+    def tag_value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "tag_value", value)
+
+
+class TrainingTaskTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+    """
+
+@pulumi.input_type
+class TrainingTaskTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+
+class TrainingTaskTrainToolConfigArgsDict(TypedDict):
+    enable_hang_monitor: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable Hang detection. Default value: false.
+    """
+    enable_profiling: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable training profiling. Default value: false. It can only be specified when the task is created and cannot be modified while the task is running; task restarts reuse the value specified at creation.
+    """
+    hang_monitor_nodes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Node list for Hang detection.
+    """
+    log_hang_timeout_in_minute: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Hang timeout. Value range: [1, 14400]. Unit: minutes.
+    """
+
+@pulumi.input_type
+class TrainingTaskTrainToolConfigArgs:
+    def __init__(__self__, *,
+                 enable_hang_monitor: pulumi.Input[Optional[_builtins.bool]] = None,
+                 enable_profiling: pulumi.Input[Optional[_builtins.bool]] = None,
+                 hang_monitor_nodes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 log_hang_timeout_in_minute: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] enable_hang_monitor: Whether to enable Hang detection. Default value: false.
+        :param pulumi.Input[_builtins.bool] enable_profiling: Whether to enable training profiling. Default value: false. It can only be specified when the task is created and cannot be modified while the task is running; task restarts reuse the value specified at creation.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] hang_monitor_nodes: Node list for Hang detection.
+        :param pulumi.Input[_builtins.int] log_hang_timeout_in_minute: Hang timeout. Value range: [1, 14400]. Unit: minutes.
+        """
+        if enable_hang_monitor is not None:
+            pulumi.set(__self__, "enable_hang_monitor", enable_hang_monitor)
+        if enable_profiling is not None:
+            pulumi.set(__self__, "enable_profiling", enable_profiling)
+        if hang_monitor_nodes is not None:
+            pulumi.set(__self__, "hang_monitor_nodes", hang_monitor_nodes)
+        if log_hang_timeout_in_minute is not None:
+            pulumi.set(__self__, "log_hang_timeout_in_minute", log_hang_timeout_in_minute)
+
+    @_builtins.property
+    @pulumi.getter(name="enableHangMonitor")
+    def enable_hang_monitor(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable Hang detection. Default value: false.
+        """
+        return pulumi.get(self, "enable_hang_monitor")
+
+    @enable_hang_monitor.setter
+    def enable_hang_monitor(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_hang_monitor", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableProfiling")
+    def enable_profiling(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable training profiling. Default value: false. It can only be specified when the task is created and cannot be modified while the task is running; task restarts reuse the value specified at creation.
+        """
+        return pulumi.get(self, "enable_profiling")
+
+    @enable_profiling.setter
+    def enable_profiling(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_profiling", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hangMonitorNodes")
+    def hang_monitor_nodes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Node list for Hang detection.
+        """
+        return pulumi.get(self, "hang_monitor_nodes")
+
+    @hang_monitor_nodes.setter
+    def hang_monitor_nodes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "hang_monitor_nodes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logHangTimeoutInMinute")
+    def log_hang_timeout_in_minute(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Hang timeout. Value range: [1, 14400]. Unit: minutes.
+        """
+        return pulumi.get(self, "log_hang_timeout_in_minute")
+
+    @log_hang_timeout_in_minute.setter
+    def log_hang_timeout_in_minute(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "log_hang_timeout_in_minute", value)
+
+
 class GetBillingResourceGroupFilterArgsDict(TypedDict):
     fuzzy: NotRequired[_builtins.bool]
     """
@@ -3813,6 +9318,144 @@ class GetBillingResourceGroupFilterArgs:
     @values.setter
     def values(self, value: Optional[Sequence[_builtins.str]]):
         pulumi.set(self, "values", value)
+
+
+class GetBillingResourceGroupsFilterArgsDict(TypedDict):
+    fuzzy: NotRequired[_builtins.bool]
+    """
+    Whether to enable fuzzy matching.
+    """
+    name: NotRequired[_builtins.str]
+    """
+    Filter field name.
+    """
+    negative: NotRequired[_builtins.bool]
+    """
+    Whether to enable reverse query.
+    """
+    values: NotRequired[Sequence[_builtins.str]]
+    """
+    Filter field values.
+    """
+
+@pulumi.input_type
+class GetBillingResourceGroupsFilterArgs:
+    def __init__(__self__, *,
+                 fuzzy: Optional[_builtins.bool] = None,
+                 name: Optional[_builtins.str] = None,
+                 negative: Optional[_builtins.bool] = None,
+                 values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.bool fuzzy: Whether to enable fuzzy matching.
+        :param _builtins.str name: Filter field name.
+        :param _builtins.bool negative: Whether to enable reverse query.
+        :param Sequence[_builtins.str] values: Filter field values.
+        """
+        if fuzzy is not None:
+            pulumi.set(__self__, "fuzzy", fuzzy)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if negative is not None:
+            pulumi.set(__self__, "negative", negative)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def fuzzy(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable fuzzy matching.
+        """
+        return pulumi.get(self, "fuzzy")
+
+    @fuzzy.setter
+    def fuzzy(self, value: Optional[_builtins.bool]):
+        pulumi.set(self, "fuzzy", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Filter field name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def negative(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable reverse query.
+        """
+        return pulumi.get(self, "negative")
+
+    @negative.setter
+    def negative(self, value: Optional[_builtins.bool]):
+        pulumi.set(self, "negative", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Filter field values.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: Optional[Sequence[_builtins.str]]):
+        pulumi.set(self, "values", value)
+
+
+class GetBillingResourceGroupsTagFilterArgsDict(TypedDict):
+    tag_key: NotRequired[_builtins.str]
+    """
+    Tag key.
+    """
+    tag_values: NotRequired[Sequence[_builtins.str]]
+    """
+    Multiple tag values.
+    """
+
+@pulumi.input_type
+class GetBillingResourceGroupsTagFilterArgs:
+    def __init__(__self__, *,
+                 tag_key: Optional[_builtins.str] = None,
+                 tag_values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param Sequence[_builtins.str] tag_values: Multiple tag values.
+        """
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_values is not None:
+            pulumi.set(__self__, "tag_values", tag_values)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> Optional[_builtins.str]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @tag_key.setter
+    def tag_key(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "tag_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagValues")
+    def tag_values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Multiple tag values.
+        """
+        return pulumi.get(self, "tag_values")
+
+    @tag_values.setter
+    def tag_values(self, value: Optional[Sequence[_builtins.str]]):
+        pulumi.set(self, "tag_values", value)
 
 
 class GetEventsFilterArgsDict(TypedDict):

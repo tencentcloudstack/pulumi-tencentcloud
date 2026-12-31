@@ -21,8 +21,22 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "tencentcloud:Alb/healthCheckTemplate:HealthCheckTemplate":
+		r = &HealthCheckTemplate{}
+	case "tencentcloud:Alb/listener:Listener":
+		r = &Listener{}
+	case "tencentcloud:Alb/listenerAdditionalCertificateAttachment:ListenerAdditionalCertificateAttachment":
+		r = &ListenerAdditionalCertificateAttachment{}
 	case "tencentcloud:Alb/loadBalancer:LoadBalancer":
 		r = &LoadBalancer{}
+	case "tencentcloud:Alb/loadBalancerBandwidthPackageAttachment:LoadBalancerBandwidthPackageAttachment":
+		r = &LoadBalancerBandwidthPackageAttachment{}
+	case "tencentcloud:Alb/rule:Rule":
+		r = &Rule{}
+	case "tencentcloud:Alb/targetGroup:TargetGroup":
+		r = &TargetGroup{}
+	case "tencentcloud:Alb/targetGroupTarget:TargetGroupTarget":
+		r = &TargetGroupTarget{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -38,7 +52,42 @@ func init() {
 	}
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
+		"Alb/healthCheckTemplate",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Alb/listener",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Alb/listenerAdditionalCertificateAttachment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
 		"Alb/loadBalancer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Alb/loadBalancerBandwidthPackageAttachment",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Alb/rule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Alb/targetGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Alb/targetGroupTarget",
 		&module{version},
 	)
 }

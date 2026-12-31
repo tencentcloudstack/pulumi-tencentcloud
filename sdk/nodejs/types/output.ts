@@ -938,6 +938,220 @@ export namespace Ags {
 }
 
 export namespace Alb {
+    export interface GetSecurityPolicyCapabilitiesSecurityPolicyCapability {
+        /**
+         * List of supported cipher suites.
+         */
+        ciphers: string[];
+        /**
+         * Supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3.
+         */
+        tlsVersion: string;
+    }
+
+    export interface GetSystemSecurityPoliciesSecurityPolicy {
+        /**
+         * Set of supported cipher suites. Supported encryption suite, which depends on the TLSVersions value. Cipher only needs to be supported by any passed-in TLSVersions. Description: If TLSv1.3 is selected, the Cipher list must contain ciphers supported by TLSv1.3. Call the DescribeSecurityPolicyCapabilities API to get the supported encryption suite list. The order of the returned cipher suites is not significant.
+         */
+        ciphers: string[];
+        /**
+         * Creation time.
+         */
+        createTime: string;
+        /**
+         * Security policy ID. System security policies use fixed names such as tls-cipher-policy(default); the tls- followed by 8 alphanumeric characters format only applies to custom security policies.
+         */
+        securityPolicyId: string;
+        /**
+         * Security policy name. It must be 2-128 English or Chinese characters, starting with letters or Chinese characters. It can consist of digits, half-width periods (.), underscores (_), and dashes (-).
+         */
+        securityPolicyName: string;
+        /**
+         * Security policy status. The current API most often returns Active, which means the security policy is in available status.
+         */
+        status: string;
+        /**
+         * Tag information.
+         */
+        tags: outputs.Alb.GetSystemSecurityPoliciesSecurityPolicyTag[];
+        /**
+         * Set of supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. The order of the returned versions is not significant.
+         */
+        tlsVersions: string[];
+    }
+
+    export interface GetSystemSecurityPoliciesSecurityPolicyTag {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
+    }
+
+    export interface GetZonesZone {
+        /**
+         * AZ name.
+         */
+        localName: string;
+        /**
+         * AZ ID.
+         */
+        zoneId: string;
+        /**
+         * Availability zone status.
+         */
+        zoneStatus: string;
+    }
+
+    export interface HealthCheckTemplateTag {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
+    }
+
+    export interface ListenerAdditionalCertificateAttachmentTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+         */
+        delete?: string;
+    }
+
+    export interface ListenerDefaultAction {
+        /**
+         * Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+         */
+        targetGroupConfig: outputs.Alb.ListenerDefaultActionTargetGroupConfig;
+        /**
+         * Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+         */
+        type: string;
+    }
+
+    export interface ListenerDefaultActionTargetGroupConfig {
+        /**
+         * Session persistence between target groups.
+         */
+        targetGroupStickySession: outputs.Alb.ListenerDefaultActionTargetGroupConfigTargetGroupStickySession;
+        /**
+         * Target group list.
+         */
+        targetGroups: outputs.Alb.ListenerDefaultActionTargetGroupConfigTargetGroup[];
+    }
+
+    export interface ListenerDefaultActionTargetGroupConfigTargetGroup {
+        /**
+         * Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+         */
+        targetGroupId: string;
+        /**
+         * Weight. Value range: [0, 100]. Default value: 10.
+         */
+        weight: number;
+    }
+
+    export interface ListenerDefaultActionTargetGroupConfigTargetGroupStickySession {
+        /**
+         * Whether to enable session persistence. Off by default.
+         */
+        enabled: boolean;
+        /**
+         * Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+         */
+        timeout: number;
+    }
+
+    export interface ListenerTag {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
+    }
+
+    export interface ListenerTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+         */
+        update?: string;
+    }
+
+    export interface ListenerXForwardedForConfig {
+        /**
+         * Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+         */
+        xForwardedForAlbIdEnabled: boolean;
+        /**
+         * Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+         */
+        xForwardedForClientSrcPortEnabled: boolean;
+        /**
+         * Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+         */
+        xForwardedForHostEnabled: boolean;
+        /**
+         * Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+         */
+        xForwardedForMode: string;
+        /**
+         * Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+         */
+        xForwardedForPortEnabled: boolean;
+        /**
+         * Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+         */
+        xForwardedForProtoEnabled: boolean;
+        /**
+         * Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+         */
+        xTencentClientIdnEnabled: boolean;
+        /**
+         * Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+         */
+        xTencentClientSdnEnabled: boolean;
+        /**
+         * Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+         */
+        xTencentClientSerialEnabled: boolean;
+        /**
+         * Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+         */
+        xTencentClientVerifyEnabled: boolean;
+    }
+
+    export interface LoadBalancerBandwidthPackageAttachmentTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+         */
+        delete?: string;
+    }
+
     export interface LoadBalancerDeletionProtection {
         /**
          * Whether to enable deletion protection. Once enabled, the instance is protected from accidental deletion. `true`: enable deletion protection; `false`: disable deletion protection.
@@ -951,9 +1165,9 @@ export namespace Alb {
 
     export interface LoadBalancerLoadBalancerBillingConfig {
         /**
-         * ID of the bandwidth package.
+         * ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
          */
-        bandwidthPackageId?: string;
+        bandwidthPackageId: string;
         /**
          * Billing type of the instance. Valid value: `POSTPAID_BY_HOUR` (pay as you go). Note: this field may return null, indicating that no valid value can be obtained.
          */
@@ -1010,6 +1224,358 @@ export namespace Alb {
          * ID of the availability zone. Up to 10 availability zones are supported. If the current region supports 2 or more availability zones, at least 2 availability zones must be added. The information of an availability zone ID can be obtained through the DescribeZones API. Note: this field may return null, indicating that no valid value can be obtained.
          */
         zoneId: string;
+    }
+
+    export interface RuleAction {
+        /**
+         * Fixed response content configuration.
+         */
+        fixedResponseConfig?: outputs.Alb.RuleActionFixedResponseConfig;
+        /**
+         * Insert HTTP Header configuration.
+         */
+        insertHeaderConfig?: outputs.Alb.RuleActionInsertHeaderConfig;
+        /**
+         * Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+         */
+        order: number;
+        /**
+         * Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+         */
+        redirectConfig?: outputs.Alb.RuleActionRedirectConfig;
+        /**
+         * Delete HTTP Header configuration.
+         */
+        removeHeaderConfig?: outputs.Alb.RuleActionRemoveHeaderConfig;
+        /**
+         * Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+         */
+        rewriteConfig?: outputs.Alb.RuleActionRewriteConfig;
+        /**
+         * Forwarding target group configuration.
+         */
+        targetGroupConfig?: outputs.Alb.RuleActionTargetGroupConfig;
+        /**
+         * Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+         */
+        type: string;
+    }
+
+    export interface RuleActionFixedResponseConfig {
+        /**
+         * Fixed content returned. Supports only ASCII characters, up to 1 KB.
+         */
+        content: string;
+        /**
+         * Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+         */
+        contentType: string;
+        /**
+         * HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+         */
+        httpCode: number;
+    }
+
+    export interface RuleActionInsertHeaderConfig {
+        /**
+         * Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+         */
+        key: string;
+        /**
+         * Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \.
+         */
+        value: string;
+        /**
+         * Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+         */
+        valueType: string;
+    }
+
+    export interface RuleActionRedirectConfig {
+        /**
+         * Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+         */
+        host: string;
+        /**
+         * HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+         */
+        httpCode: number;
+        /**
+         * Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+         */
+        path: string;
+        /**
+         * The port for redirection. Default value: ${port}. Value range: 1-65535.
+         */
+        port: string;
+        /**
+         * Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+         */
+        protocol: string;
+        /**
+         * Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+         */
+        query: string;
+    }
+
+    export interface RuleActionRemoveHeaderConfig {
+        /**
+         * Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+         */
+        key: string;
+    }
+
+    export interface RuleActionRewriteConfig {
+        /**
+         * Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+         */
+        host: string;
+        /**
+         * Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+         */
+        path: string;
+        /**
+         * Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+         */
+        query: string;
+    }
+
+    export interface RuleActionTargetGroupConfig {
+        /**
+         * Session persistence between target groups.
+         */
+        targetGroupStickySession?: outputs.Alb.RuleActionTargetGroupConfigTargetGroupStickySession;
+        /**
+         * Target group list.
+         */
+        targetGroups: outputs.Alb.RuleActionTargetGroupConfigTargetGroup[];
+    }
+
+    export interface RuleActionTargetGroupConfigTargetGroup {
+        /**
+         * Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+         */
+        targetGroupId: string;
+        /**
+         * Weight. Value range: [0, 100]. Default value: 10.
+         */
+        weight: number;
+    }
+
+    export interface RuleActionTargetGroupConfigTargetGroupStickySession {
+        /**
+         * Whether to enable session persistence. Off by default.
+         */
+        enabled: boolean;
+        /**
+         * Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+         */
+        timeout: number;
+    }
+
+    export interface RuleCondition {
+        /**
+         * Cookie configuration.
+         */
+        cookieConfigs?: outputs.Alb.RuleConditionCookieConfig[];
+        /**
+         * HTTP Header configuration.
+         */
+        headerConfig?: outputs.Alb.RuleConditionHeaderConfig;
+        /**
+         * Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ *! $ & | ( ) [ ]. Wildcard matching. An asterisk (*) matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+         */
+        hostConfigs?: string[];
+        /**
+         * Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+         */
+        methodConfigs?: string[];
+        /**
+         * Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with `~`. A `~` at the beginning means case-sensitive, and `~*` at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+         */
+        pathConfigs?: string[];
+        /**
+         * Query string configuration.
+         */
+        queryStringConfigs?: outputs.Alb.RuleConditionQueryStringConfig[];
+        /**
+         * Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+         */
+        sourceIpConfigs?: string[];
+        /**
+         * Forwarding condition type. Valid values: Host: host. Path: Path. Header: HTTP header field. QueryString: HTTP query string. Method: Request method. Cookie:Cookie. SourceIp: Source IP.
+         */
+        type: string;
+    }
+
+    export interface RuleConditionCookieConfig {
+        /**
+         * Key of the Cookie, 1-64 characters, supporting letters, digits, and underscores.
+         */
+        key: string;
+        /**
+         * Cookie value, 1-128 characters in length, supporting printable characters.
+         */
+        value: string;
+    }
+
+    export interface RuleConditionHeaderConfig {
+        /**
+         * Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+         */
+        key: string;
+        /**
+         * Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+         */
+        values: string[];
+    }
+
+    export interface RuleConditionQueryStringConfig {
+        /**
+         * Key of the query string. Length: 1-16 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+         */
+        key: string;
+        /**
+         * Value of the query string. Length: 1-128 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+         */
+        value: string;
+    }
+
+    export interface RuleTag {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
+    }
+
+    export interface RuleTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+         */
+        update?: string;
+    }
+
+    export interface TargetGroupHealthCheckConfig {
+        /**
+         * Health check status code. Value: - When the health check protocol is **HTTP/HTTPS**: - **http_1xx** - **http_2xx** (default value) - **http_3xx** - **http_4xx** - **http_5xx** - When the health check protocol is **gRPC**: default value: 12, value range: 0-99. The input value can be a numerical value, multiple values, a range, or a composite of these, for example: - **"20"** - **"0-99"** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+         */
+        healthCheckCodes: string[];
+        /**
+         * Whether to enable the health check. - **true**: enable. - **false**: not enabled.
+         */
+        healthCheckEnabled: boolean;
+        /**
+         * Threshold for determining backend service health. After the number of consecutive successful health checks reaches this value, the backend service status changes from **unhealthy** to **healthy**. Value range: **2**-**10**. Default value: **2**.
+         */
+        healthCheckHealthyThreshold: number;
+        /**
+         * Health check domain. If this parameter is not set, the intranet IP of the backend service is used as the health check address by default. Domain restriction: -Length limit: **1-255** characters. - It can contain lowercase letters, digits, hyphens (-), and half-width periods (.). -At least one half-width period (.) is required, and it cannot appear at the beginning or end. -The rightmost domain tag can only contain letters. It cannot contain digits or en dashes (-). -En dash (-) cannot appear at the beginning or end. >This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+         */
+        healthCheckHost: string;
+        /**
+         * HTTP version for health check. - **HTTP1.1** (default) - **HTTP1.0** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+         */
+        healthCheckHttpVersion: string;
+        /**
+         * Health check interval. Unit: second. Valid values: **2**-**300**. Default value: **5**.
+         */
+        healthCheckInterval: number;
+        /**
+         * Health check method. Valid values: - **GET** - **HEAD** (default value) > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+         */
+        healthCheckMethod: string;
+        /**
+         * Forwarding rule path for health check. Length: 1-80 characters. Only letters, digits, characters `-/.%?#&=` and extended characters `_;~!()*[]@$^:',+` can be used. The URL must start with a forward slash (/). > The forwarding rule path parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+         */
+        healthCheckPath: string;
+        /**
+         * Health check accesses the backend server port. Valid values: **0-65535**. Default value: **0**, which indicates the backend server port.
+         */
+        healthCheckPort: number;
+        /**
+         * Health check protocol. Valid values: - **HTTP** (default): Simulate browser access requests by sending HEAD or GET requests to check whether the server application is healthy. - **HTTPS**: Checks the health of a server application by sending HEAD or GET requests to simulate browser access requests. (Encrypts data and is more secure compared with HTTP.) - **TCP**: Detect whether the server port is alive by sending SYN handshake messages. - **GRPC**: Check whether the server application is healthy by sending a POST request. - **GRPCS**: Send a POST request to check whether the server application is healthy.
+         */
+        healthCheckProtocol: string;
+        /**
+         * timeout period for health check. Unit: seconds. Valid values: **2**-**60**. Default value: **2**.
+         */
+        healthCheckTimeout: number;
+        /**
+         * Threshold for determining an unhealthy backend service. The backend service status changes from **healthy** to **unhealthy** after the health check fails this number of consecutive times. Value range: **2**-**10**. Default value: **2**.
+         */
+        healthCheckUnhealthyThreshold: number;
+    }
+
+    export interface TargetGroupStickySessionConfig {
+        /**
+         * Custom Cookie name. Length: 1-255 characters. It can only contain English letters and digits, and cannot be `tgwL7TgRoute`. This field is a reserved field for the session persistence Cookie between target groups. >This parameter takes effect only when **StickySessionEnabled** is **true**. Note: `DescribeTargetGroups` never echoes this field back (in either session-persistence state), so a refreshed state keeps the configured value and an imported resource cannot recover it: after `pulumi import` the state holds no cookie and the plan is kept free of a diff, so the configured value is only sent on the next write. Once the state holds a cookie, a change to it shows up as a normal diff.
+         */
+        cookie: string;
+        /**
+         * Session hold time. Value range: **1-86400**. Unit: **seconds**. Default value: **1000**. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+         */
+        cookieTimeout: number;
+        /**
+         * Whether to enable session persistence. - **true**: enabled. - **false**: not enabled.
+         */
+        stickySessionEnabled: boolean;
+        /**
+         * Session persistence type (the way cookies are handled). - **Insert** (default value): Embed a Cookie. When a client accesses the backend service for the first time, the application CLB will embed a Cookie in the Return Request. The next time the client carries this Cookie in a request, load balancing will forward the request to the same backend service as last time. - **Rewrite**: Rewrite the Cookie. Load balancing rewrites the user-defined Cookie. The next client request carries the Cookie, and load balancing forwards the request to the same backend service as the last request. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+         */
+        stickySessionType: string;
+    }
+
+    export interface TargetGroupTag {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.
+         */
+        tagValue: string;
+    }
+
+    export interface TargetGroupTargetTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+         */
+        update?: string;
+    }
+
+    export interface TargetGroupTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+         */
+        update?: string;
     }
 
 }
@@ -11110,15 +11676,19 @@ export namespace Cdwdoris {
 
     export interface InstanceBeSpec {
         /**
-         * Quantities.
+         * Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
          */
         count: number;
+        /**
+         * Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        delHosts?: string[];
         /**
          * Cloud disk size.
          */
         diskSize: number;
         /**
-         * Specification name.
+         * Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
          */
         specName: string;
     }
@@ -11144,15 +11714,19 @@ export namespace Cdwdoris {
 
     export interface InstanceFeSpec {
         /**
-         * Quantities.
+         * Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
          */
         count: number;
+        /**
+         * Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        delHosts?: string[];
         /**
          * Cloud disk size.
          */
         diskSize: number;
         /**
-         * Specification name.
+         * Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
          */
         specName: string;
     }
@@ -11498,6 +12072,187 @@ export namespace Cdwpg {
 }
 
 export namespace Cetcd {
+    export interface EtcdInstanceAdvancedSettings {
+        /**
+         * Automatic compaction settings.
+         */
+        autoCompactionSettings?: outputs.Cetcd.EtcdInstanceAdvancedSettingsAutoCompactionSettings;
+        /**
+         * Backup related settings.
+         */
+        backupSettings?: outputs.Cetcd.EtcdInstanceAdvancedSettingsBackupSettings;
+        /**
+         * Custom domains.
+         */
+        customDomains?: string;
+        /**
+         * Custom ip addresses.
+         */
+        customIps?: string;
+        /**
+         * Monitoring settings.
+         */
+        monitorSettings?: outputs.Cetcd.EtcdInstanceAdvancedSettingsMonitorSettings;
+        /**
+         * Security related settings.
+         */
+        securitySettings?: outputs.Cetcd.EtcdInstanceAdvancedSettingsSecuritySettings;
+    }
+
+    export interface EtcdInstanceAdvancedSettingsAutoCompactionSettings {
+        /**
+         * Automatic compaction mode.
+         */
+        autoCompactionMode: string;
+        /**
+         * Automatic compaction retention time / revision count.
+         */
+        autoCompactionRetention: string;
+    }
+
+    export interface EtcdInstanceAdvancedSettingsBackupSettings {
+        /**
+         * Backup interval, in seconds.
+         */
+        backupInterval: number;
+        /**
+         * COS bucket name.
+         */
+        cosBucketName?: string;
+        /**
+         * Maximum number of backups.
+         */
+        maxBackupCount: number;
+        /**
+         * Password.
+         */
+        password?: string;
+        /**
+         * User name.
+         */
+        user?: string;
+    }
+
+    export interface EtcdInstanceAdvancedSettingsMonitorSettings {
+        /**
+         * Prometheus ID.
+         */
+        existedPrometheusInstanceId?: string;
+        /**
+         * Prometheus creation parameters.
+         */
+        prometheusCreationParam?: outputs.Cetcd.EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam;
+    }
+
+    export interface EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParam {
+        /**
+         * Retention duration, in days only (12d = 12 days).
+         */
+        dataRetention: number;
+        /**
+         * Grafana password.
+         */
+        grafanaPassword: string;
+        /**
+         * Grafana user name.
+         */
+        grafanaUserName: string;
+        /**
+         * Subnet ID.
+         */
+        subnetId: string;
+    }
+
+    export interface EtcdInstanceAdvancedSettingsSecuritySettings {
+        /**
+         * Whether to enable client certificate authentication.
+         */
+        clientCertAuth?: boolean;
+        /**
+         * Whether to enable https.
+         */
+        https?: boolean;
+    }
+
+    export interface EtcdInstanceChargePrepaid {
+        /**
+         * Prepaid purchase period, in months.
+         */
+        period: number;
+        /**
+         * Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+         */
+        renewFlag: string;
+    }
+
+    export interface EtcdInstanceMember {
+        /**
+         * Etcd instance name.
+         */
+        name: string;
+        /**
+         * Instance status.
+         */
+        status: string;
+        /**
+         * Etcd version reported by the cloud.
+         */
+        version: string;
+        /**
+         * Availability zone.
+         */
+        zone: string;
+    }
+
+    export interface EtcdInstanceTag {
+        /**
+         * Tag key.
+         */
+        key: string;
+        /**
+         * Tag value.
+         */
+        value: string;
+    }
+
+    export interface EtcdInstanceTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+         */
+        update?: string;
+    }
+
+    export interface EtcdSnapshotPolicyBackupSettings {
+        /**
+         * Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        backupInterval: number;
+        /**
+         * COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cosBucketName: string;
+        /**
+         * Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        maxBackupCount: number;
+        /**
+         * Password. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        password: string;
+        /**
+         * Username. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        user: string;
+    }
+
     export interface GetAvailableVersionsVersion {
         /**
          * Version name. Note: this field may return null, indicating that no valid values can be obtained.
@@ -27140,6 +27895,89 @@ export namespace Cls {
 
 }
 
+export namespace Cngw {
+    export interface LlmModelServiceExtParam {
+        /**
+         * Key of the parameter.
+         */
+        key?: string;
+        /**
+         * Value of the parameter.
+         */
+        value?: string;
+    }
+
+    export interface LlmModelServiceLengthLimitConfig {
+        /**
+         * Whether to enable the input length limit.
+         */
+        enableInputLimit?: boolean;
+        /**
+         * Maximum number of input characters.
+         */
+        maxInputChars?: number;
+    }
+
+    export interface LlmModelServiceLoadBalanceConfig {
+        /**
+         * Load balance type. Valid values: `RoundRobin`: round robin, `WeightedRoundRobin`: weighted round robin, `LeastConnections`: least connections, `Random`: random. Default: RoundRobin.
+         */
+        algorithm?: string;
+    }
+
+    export interface LlmModelServiceModelFallbackRule {
+        /**
+         * Fallback models, tried in order when the primary model is unavailable.
+         */
+        fallbackModels?: string[];
+    }
+
+    export interface LlmModelServiceModelParamCheckRule {
+        /**
+         * List of allowed models.
+         */
+        allowModelLists?: string[];
+        /**
+         * Handling strategy when model parameter validation fails, options: `Return404` (return 404), `FallBackToDefaultModel` (fall back to the default model).
+         */
+        modelValidationFailureStrategy?: string;
+    }
+
+    export interface LlmModelServiceModelRewriteRule {
+        /**
+         * Source model.
+         */
+        sourceModel?: string;
+        /**
+         * Target model.
+         */
+        targetModel?: string;
+    }
+
+    export interface LlmModelServiceQuotaLimit {
+        /**
+         * Concurrent request limit.
+         */
+        concurrentCountLimit?: number;
+        /**
+         * Maximum number of requests per minute for this model service. 0 means no limit on this dimension.
+         */
+        rpmLimit?: number;
+        /**
+         * Maximum number of tokens per minute for this model service. 0 means no limit on this dimension.
+         */
+        tpmLimit?: number;
+    }
+
+    export interface LlmModelServiceSmartBalance {
+        /**
+         * Load balance type. Valid values: `LeastRequests`: least running requests, `LeastQueued`: least queued requests, `LeastTTFT`: least TTFT, `LeastTPOT`: least TPOT.
+         */
+        algorithm?: string;
+    }
+
+}
+
 export namespace Controlcenter {
     export interface AccountFactoryBaselineConfigBaselineConfigItem {
         /**
@@ -28543,6 +29381,328 @@ export namespace Csip {
          * Standard name.
          */
         name: string;
+    }
+
+    export interface GetCustomRiskRulesAssetTypeList {
+        /**
+         * Name.
+         */
+        text: string;
+        /**
+         * Value.
+         */
+        value: string;
+    }
+
+    export interface GetCustomRiskRulesCheckTypeList {
+        /**
+         * Statistics information.
+         */
+        count: string;
+        /**
+         * Name.
+         */
+        text: string;
+        /**
+         * Value.
+         */
+        value: string;
+    }
+
+    export interface GetCustomRiskRulesClassifyList {
+        /**
+         * Statistics information.
+         */
+        count: string;
+        /**
+         * Name.
+         */
+        text: string;
+        /**
+         * Value.
+         */
+        value: string;
+    }
+
+    export interface GetCustomRiskRulesFilter {
+        /**
+         * Whether to match exactly: 1 means exact match; fuzzy match by default.
+         */
+        exactMatch?: string;
+        /**
+         * Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+         */
+        name: string;
+        /**
+         * List of filter values.
+         */
+        values: string[];
+    }
+
+    export interface GetCustomRiskRulesProviderList {
+        /**
+         * Name.
+         */
+        text: string;
+        /**
+         * Value.
+         */
+        value: string;
+    }
+
+    export interface GetCustomRiskRulesRiskRuleList {
+        /**
+         * Asset type.
+         */
+        assetType: string;
+        /**
+         * Asset type icon.
+         */
+        assetTypeIconUrl: string;
+        /**
+         * Check type.
+         */
+        checkType: string;
+        /**
+         * Risk classification.
+         */
+        classify: string;
+        /**
+         * Default enable status of the rule.
+         */
+        enableDefault: number;
+        /**
+         * Whether the rule is free.
+         */
+        isFree: number;
+        /**
+         * Number of accounts with the policy enabled.
+         */
+        policyEnableCount: number;
+        /**
+         * Tencent Cloud.
+         */
+        provider: string;
+        /**
+         * Number of associated accounts.
+         */
+        relatedUinCount: number;
+        /**
+         * Risk title.
+         */
+        riskTitle: string;
+        /**
+         * Risk rule ID.
+         */
+        ruleId: string;
+        /**
+         * Risk level.
+         */
+        severity: string;
+        /**
+         * Security standard terms.
+         */
+        standardTerms: outputs.Csip.GetCustomRiskRulesRiskRuleListStandardTerm[];
+        /**
+         * Risk rule enable status.
+         */
+        status: string;
+    }
+
+    export interface GetCustomRiskRulesRiskRuleListStandardTerm {
+        /**
+         * Tag.
+         */
+        tag: string;
+        /**
+         * Terms.
+         */
+        terms: string[];
+    }
+
+    export interface GetCustomRiskRulesRuleSeverityList {
+        /**
+         * Statistics information.
+         */
+        count: string;
+        /**
+         * Name.
+         */
+        text: string;
+        /**
+         * Value.
+         */
+        value: string;
+    }
+
+    export interface GetCustomRiskRulesStandardList {
+        /**
+         * Statistics information.
+         */
+        count: string;
+        /**
+         * Name.
+         */
+        text: string;
+        /**
+         * Value.
+         */
+        value: string;
+    }
+
+    export interface GetCustomRiskRulesStandardNameList {
+        /**
+         * ID of the data source, a random token.
+         */
+        id: number;
+        /**
+         * Standard name.
+         */
+        name: string;
+    }
+
+    export interface GetOrganizationUserInfoCloudTypeLst {
+        /**
+         * Chinese translation.
+         */
+        text: string;
+        /**
+         * English translation.
+         */
+        value: string;
+    }
+
+    export interface GetOrganizationUserInfoData {
+        /**
+         * Member account AppId.
+         */
+        appId: string;
+        /**
+         * Number of assets.
+         */
+        assetCount: number;
+        /**
+         * Number of attacks.
+         */
+        attackCount: number;
+        /**
+         * Account permission type. Enumerated values: 1: authentication type - root account AKSK; 2: authentication type - sub-account AKSK; 3: authentication type - role.
+         */
+        authType: number;
+        /**
+         * Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+         */
+        cfwProtect: string;
+        /**
+         * Account type, 0 for Tencent Cloud account, 1 for AWS account.
+         */
+        cloudType: number;
+        /**
+         * "Free" // free edition, "Advanced" // advanced edition, "Enterprise" // enterprise edition, "Ultimate" // flagship edition.
+         */
+        csipProtect: string;
+        /**
+         * Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+         */
+        cwpProtect: string;
+        /**
+         * 1 enabled, 0 not enabled.
+         */
+        enable: number;
+        /**
+         * Whether the multi-cloud account has expired.
+         */
+        isExpired: boolean;
+        /**
+         * How the account joined, create/invite.
+         */
+        joinType: string;
+        /**
+         * Detailed join information.
+         */
+        joinTypeInfo: string;
+        /**
+         * Member IDs of the organization account.
+         */
+        memberId: string;
+        /**
+         * Member account name.
+         */
+        nickName: string;
+        /**
+         * Department node name, the department the account belongs to.
+         */
+        nodeName: string;
+        /**
+         * Permission list of the multi-cloud account.
+         */
+        permissionLists: string[];
+        /**
+         * 1 means quota consumer.
+         */
+        quotaConsumer: number;
+        /**
+         * Number of risks.
+         */
+        riskCount: number;
+        /**
+         * Member/Admin/; member or administrator.
+         */
+        role: string;
+        /**
+         * Security score.
+         */
+        securityScore: number;
+        /**
+         * List of shared modules.
+         */
+        sharedModules: string[];
+        /**
+         * Number of sub-accounts.
+         */
+        subUserCount: number;
+        /**
+         * 0 is the default value, 1 is 10 minutes, 2 is 1 hour, 3 is 24 hours.
+         */
+        syncFrequency: number;
+        /**
+         * 0 Tencent Cloud organization account, 1 Tencent Cloud connected account, 2 non-Tencent Cloud.
+         */
+        tcMemberType: number;
+        /**
+         * Member account Uin.
+         */
+        uin: string;
+        /**
+         * Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+         */
+        wafProtect: string;
+    }
+
+    export interface GetOrganizationUserInfoFilter {
+        /**
+         * Item to filter.
+         */
+        name: string;
+        /**
+         * Middle-platform definition: 1 equal to, 2 greater than, 3 less than, 4 greater than or equal to, 5 less than or equal to, 6 not equal to, 9 fuzzy match, 13 non-fuzzy match, 14 bitwise AND. Fill in 7 for exact match and 9 for fuzzy match.
+         */
+        operatorType?: number;
+        /**
+         * Values to filter.
+         */
+        values: string[];
+    }
+
+    export interface GetOrganizationUserInfoJoinTypeLst {
+        /**
+         * Chinese translation.
+         */
+        text: string;
+        /**
+         * English translation.
+         */
+        value: string;
     }
 
     export interface RiskCenterAsset {
@@ -62854,6 +64014,45 @@ export namespace Monitor {
         ruleNumber: number;
     }
 
+    export interface GetExporterIntegrationsIntegrationSet {
+        /**
+         * Instance type.
+         */
+        category: string;
+        /**
+         * Content.
+         */
+        content: string;
+        /**
+         * Dashboard URL.
+         */
+        grafanaDashboardUrl: string;
+        /**
+         * Instance description.
+         */
+        instanceDesc: string;
+        /**
+         * Type.
+         */
+        kind: string;
+        /**
+         * Target name.
+         */
+        monitorName: string;
+        /**
+         * Monitor type. Valid values: `PodMonitor`, `ServiceMonitor`, `Probe`, `RawJob`.
+         */
+        monitorType: string;
+        /**
+         * Name.
+         */
+        name: string;
+        /**
+         * Status.
+         */
+        status: number;
+    }
+
     export interface GetExtMetricExtMetricList {
         /**
          * Chinese meaning of the metric. This field may return null, which means no valid value is available.
@@ -63435,6 +64634,59 @@ export namespace Monitor {
          * English name of this product.
          */
         productName: string;
+    }
+
+    export interface GetPrometheusTargetsTmpFilter {
+        /**
+         * Filter dimension name.
+         */
+        key?: string;
+        /**
+         * Filter name.
+         */
+        name?: string;
+        /**
+         * Filter method. Valid values: `=`, `!=`, `in`.
+         */
+        type?: string;
+        /**
+         * Filter value. For the `in` filter method, separate multiple values by comma.
+         */
+        value?: string;
+        /**
+         * Filter value range.
+         */
+        values?: string[];
+    }
+
+    export interface GetPrometheusTargetsTmpJob {
+        /**
+         * Name of the job.
+         */
+        jobName: string;
+        /**
+         * List of targets of the job.
+         */
+        targets: outputs.Monitor.GetPrometheusTargetsTmpJobTarget[];
+        /**
+         * Total number of targets.
+         */
+        total: number;
+        /**
+         * Total number of healthy targets.
+         */
+        up: number;
+    }
+
+    export interface GetPrometheusTargetsTmpJobTarget {
+        /**
+         * Current status of the target. Supported values: up (healthy), down (unhealthy), unknown (unknown).
+         */
+        state: string;
+        /**
+         * URL of the scrape target.
+         */
+        url: string;
     }
 
     export interface GetStatisticDataCondition {
@@ -76381,6 +77633,72 @@ export namespace Oceanus {
 }
 
 export namespace Organization {
+    export interface GetListPoliciesForTargetList {
+        /**
+         * Policy creation time.
+         */
+        addTime: string;
+        /**
+         * Policy binding time.
+         */
+        attachTime: string;
+        /**
+         * Department name.
+         */
+        name: string;
+        /**
+         * Remarks.
+         */
+        remark: string;
+        /**
+         * Policy ID.
+         */
+        strategyId: number;
+        /**
+         * Policy name.
+         */
+        strategyName: string;
+        /**
+         * Association type. 1: node association; 2: user association.
+         */
+        type: number;
+        /**
+         * Associated account or node.
+         */
+        uin: number;
+        /**
+         * Policy update time.
+         */
+        updateTime: string;
+    }
+
+    export interface GetListTargetsForPolicyList {
+        /**
+         * Binding time.
+         */
+        addTime: string;
+        /**
+         * Account or node name.
+         */
+        name: string;
+        /**
+         * ID path of the organization levels the target belongs to.
+         */
+        nodePathIds: number[];
+        /**
+         * Name path of the organization levels the target belongs to.
+         */
+        nodePaths: string[];
+        /**
+         * Association type. 1: node association; 2: user association.
+         */
+        relatedType: number;
+        /**
+         * SCP account UIN or node ID.
+         */
+        uin: number;
+    }
+
     export interface GetMembersItem {
         /**
          * Security information binding status. Valid values: `Unbound`, `Valid`, `Success`, `Failed`.Note: This field may return null, indicating that no valid values can be obtained.
@@ -76746,6 +78064,37 @@ export namespace Organization {
          * Permission policy type. Valid values: `System`: System policy, reuses CAM system policies. `Custom`: Custom policy, written according to CAM permission policy syntax and structure.
          */
         rolePolicyType: string;
+    }
+
+    export interface GetPoliciesList {
+        /**
+         * Policy creation time.
+         */
+        addTime: string;
+        /**
+         * Policy binding count.
+         */
+        attachedTimes: number;
+        /**
+         * Policy description information.
+         */
+        description: string;
+        /**
+         * Policy ID.
+         */
+        policyId: number;
+        /**
+         * Policy name.
+         */
+        policyName: string;
+        /**
+         * Policy type. 1: custom; 2: preset.
+         */
+        type: number;
+        /**
+         * Policy update time.
+         */
+        updateTime: string;
     }
 
     export interface GetResourceToShareMemberItem {
@@ -122421,6 +123770,102 @@ export namespace Tione {
         create?: string;
     }
 
+    export interface GetBillingResourceGroupAttachedWorkspacesWorkspace {
+        /**
+         * List of tasks occupying resources in the resource group under the current workspace.
+         */
+        runningJobs: outputs.Tione.GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob[];
+        /**
+         * TI workspace ID. For a non-default workspace, the workspace ID must be specified; for the default workspace, the workspace ID is not required.
+         */
+        tiProjectId: string;
+        /**
+         * Workspace name.
+         */
+        tiProjectName: string;
+    }
+
+    export interface GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob {
+        /**
+         * Node information to which the task is scheduled.
+         */
+        instanceSets: outputs.Tione.GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet[];
+        /**
+         * Names of the Pods started by the task.
+         */
+        podNames: string[];
+        /**
+         * Start time.
+         */
+        startTime: string;
+        /**
+         * Sub-account UIN of the task creator.
+         */
+        subUin: string;
+        /**
+         * Sub-account name of the task creator.
+         */
+        subUinName: string;
+        /**
+         * Task ID.
+         */
+        taskId: string;
+        /**
+         * Task name.
+         */
+        taskName: string;
+        /**
+         * Resource information occupied by the task.
+         */
+        taskResourceInfos: outputs.Tione.GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo[];
+        /**
+         * Task status.
+         */
+        taskStatus: string;
+        /**
+         * Task type.
+         */
+        taskType: string;
+    }
+
+    export interface GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet {
+        /**
+         * Resource group node ID.
+         */
+        instanceId: string;
+        /**
+         * Resource group node name.
+         */
+        instanceName: string;
+    }
+
+    export interface GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo {
+        /**
+         * CPU resource per node, in 1/1000 core.
+         */
+        cpuNum: number;
+        /**
+         * Whether RDMA is enabled.
+         */
+        enableRdma: boolean;
+        /**
+         * Number of GPUs per node, in 1/100 card.
+         */
+        gpuNum: number;
+        /**
+         * GPU type of the node.
+         */
+        gpuType: string;
+        /**
+         * Number of nodes.
+         */
+        instanceCount: number;
+        /**
+         * Memory resource per node, in units of 1 MB.
+         */
+        memory: number;
+    }
+
     export interface GetBillingResourceGroupFilter {
         /**
          * Whether to enable fuzzy matching.
@@ -122730,6 +124175,434 @@ export namespace Tione {
          * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
          */
         value: number;
+    }
+
+    export interface GetBillingResourceGroupsFilter {
+        /**
+         * Whether to enable fuzzy matching.
+         */
+        fuzzy?: boolean;
+        /**
+         * Filter field name.
+         */
+        name?: string;
+        /**
+         * Whether to enable reverse query.
+         */
+        negative?: boolean;
+        /**
+         * Filter field values.
+         */
+        values?: string[];
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSet {
+        /**
+         * Number of available nodes (nodes in running status).
+         */
+        freeInstance: number;
+        /**
+         * Node information. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        instanceSets: outputs.Tione.GetBillingResourceGroupsResourceGroupSetInstanceSet[];
+        /**
+         * Resource group id.
+         */
+        resourceGroupId: string;
+        /**
+         * Resource group name.
+         */
+        resourceGroupName: string;
+        /**
+         * Tag list. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        tagSets: outputs.Tione.GetBillingResourceGroupsResourceGroupSetTagSet[];
+        /**
+         * Total number of nodes (all nodes).
+         */
+        totalInstance: number;
+        /**
+         * Total resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        totalResource: outputs.Tione.GetBillingResourceGroupsResourceGroupSetTotalResource;
+        /**
+         * Used resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        usedResource: outputs.Tione.GetBillingResourceGroupsResourceGroupSetUsedResource;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetInstanceSet {
+        /**
+         * Whether to auto renew. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        autoRenew: boolean;
+        /**
+         * Auto renewal flag. Valid values: NOTIFY_AND_MANUAL_RENEW: manual renewal (auto renewal disabled) with expiration notification, NOTIFY_AND_AUTO_RENEW: auto renewal with expiration notification, DISABLE_NOTIFY_AND_MANUAL_RENEW: manual renewal (auto renewal disabled) without expiration notification. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        autoRenewFlag: string;
+        /**
+         * Available resources of the node. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        availableResource: outputs.Tione.GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource;
+        /**
+         * Creation time. Note: Beijing time, for example: 2021-12-01 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        createTime: string;
+        /**
+         * Managed CVM id.
+         */
+        cvmInstanceId: string;
+        /**
+         * CVM instance type. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        cvmInstanceType: string;
+        /**
+         * Deployment failure error code. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        errCode: string;
+        /**
+         * Deployment failure error message. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        errMsg: string;
+        /**
+         * Expiration time. Note: Beijing time, for example: 2021-12-11 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        expireTime: string;
+        /**
+         * Resource group node id.
+         */
+        instanceId: string;
+        /**
+         * IP of the resource group node. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        instanceIp: string;
+        /**
+         * Name of the resource group node. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        instanceName: string;
+        /**
+         * Node status. Valid values: DEPLOYING: deploying, RUNNING: running, DEPLOY_FAILED: deployment failed, RELEASING: releasing, RELEASED: released, EXCEPTION: exception, DEBT_OR_EXPIRED: overdue or expired. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        instanceStatus: string;
+        /**
+         * Whether it is isolated.
+         */
+        isolated: boolean;
+        /**
+         * Repair task information.
+         */
+        repairTaskInfo: outputs.Tione.GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo;
+        /**
+         * Billing item alias.
+         */
+        specAlias: string;
+        /**
+         * Billing item feature list. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        specFeatures: string[];
+        /**
+         * Billing item ID.
+         */
+        specId: string;
+        /**
+         * Creator.
+         */
+        subUin: string;
+        /**
+         * Total resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        totalResource: outputs.Tione.GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource;
+        /**
+         * Used resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        usedResource: outputs.Tione.GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource;
+        /**
+         * Node availability zone name.
+         */
+        zoneName: string;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource {
+        /**
+         * Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+         */
+        cpu: number;
+        /**
+         * Data disk size (GB).
+         */
+        dataDisk: number;
+        /**
+         * Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableRdma: boolean;
+        /**
+         * Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        gpu: number;
+        /**
+         * GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpuType: string;
+        /**
+         * Memory, in MB.
+         */
+        memory: number;
+        /**
+         * rdma. Value range: [0, 99].
+         */
+        rdma: number;
+        /**
+         * rdma number.
+         */
+        rdmaNumber: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+         */
+        realGpu: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+         */
+        realGpuDetailSets: outputs.Tione.GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet[];
+        /**
+         * Root disk size (GB).
+         */
+        rootDisk: number;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: number;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo {
+        /**
+         * Creation time. Note: Beijing time, for example: 2021-12-01 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        createTime: string;
+        /**
+         * Product type. Valid values: CVM: cloud server, CDH: dedicated host, CPM2.0: bare metal cloud server.
+         */
+        product: string;
+        /**
+         * Task details.
+         */
+        taskDetail: string;
+        /**
+         * Repair task ID.
+         */
+        taskId: string;
+        /**
+         * Task type ID. Valid values: 101: instance running risk, 102: instance running exception, 103: instance disk exception, 104: instance network connection exception, 105: instance running alert, 106: instance disk alert, 107: instance maintenance and upgrade.
+         */
+        taskTypeId: number;
+        /**
+         * Chinese name of the task type.
+         */
+        taskTypeName: string;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource {
+        /**
+         * Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+         */
+        cpu: number;
+        /**
+         * Data disk size (GB).
+         */
+        dataDisk: number;
+        /**
+         * Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableRdma: boolean;
+        /**
+         * Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        gpu: number;
+        /**
+         * GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpuType: string;
+        /**
+         * Memory, in MB.
+         */
+        memory: number;
+        /**
+         * rdma. Value range: [0, 99].
+         */
+        rdma: number;
+        /**
+         * rdma number.
+         */
+        rdmaNumber: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+         */
+        realGpu: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+         */
+        realGpuDetailSets: outputs.Tione.GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet[];
+        /**
+         * Root disk size (GB).
+         */
+        rootDisk: number;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: number;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource {
+        /**
+         * Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+         */
+        cpu: number;
+        /**
+         * Data disk size (GB).
+         */
+        dataDisk: number;
+        /**
+         * Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enableRdma: boolean;
+        /**
+         * Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        gpu: number;
+        /**
+         * GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gpuType: string;
+        /**
+         * Memory, in MB.
+         */
+        memory: number;
+        /**
+         * rdma. Value range: [0, 99].
+         */
+        rdma: number;
+        /**
+         * rdma number.
+         */
+        rdmaNumber: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+         */
+        realGpu: number;
+        /**
+         * It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+         */
+        realGpuDetailSets: outputs.Tione.GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet[];
+        /**
+         * Root disk size (GB).
+         */
+        rootDisk: number;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: number;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetTagSet {
+        /**
+         * Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagKey: string;
+        /**
+         * Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagValue: string;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetTotalResource {
+        /**
+         * Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+         */
+        cpu: number;
+        /**
+         * Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        gpu: number;
+        /**
+         * GPU details. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        gpuDetailSets: outputs.Tione.GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet[];
+        /**
+         * Memory, in MB.
+         */
+        memory: number;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: number;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetUsedResource {
+        /**
+         * Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+         */
+        cpu: number;
+        /**
+         * Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        gpu: number;
+        /**
+         * GPU details. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        gpuDetailSets: outputs.Tione.GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet[];
+        /**
+         * Memory, in MB.
+         */
+        memory: number;
+    }
+
+    export interface GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet {
+        /**
+         * GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name: string;
+        /**
+         * GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value: number;
+    }
+
+    export interface GetBillingResourceGroupsTagFilter {
+        /**
+         * Tag key.
+         */
+        tagKey?: string;
+        /**
+         * Multiple tag values.
+         */
+        tagValues?: string[];
     }
 
     export interface GetEventsEvent {
@@ -124402,6 +126275,1166 @@ export namespace Tione {
          * Relative subpath to the data source.
          */
         subPath?: string;
+    }
+
+    export interface NotebookDataConfig {
+        /**
+         * CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cbsSource?: outputs.Tione.NotebookDataConfigCbsSource;
+        /**
+         * Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cfsSource?: outputs.Tione.NotebookDataConfigCfsSource;
+        /**
+         * TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cfsTurboSource?: outputs.Tione.NotebookDataConfigCfsTurboSource;
+        /**
+         * Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cosSource?: outputs.Tione.NotebookDataConfigCosSource;
+        /**
+         * Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        dataSetSource?: outputs.Tione.NotebookDataConfigDataSetSource;
+        /**
+         * DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        dataSourceType: string;
+        /**
+         * Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        dataSourceUsage?: string;
+        /**
+         * GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gooseFsSource?: outputs.Tione.NotebookDataConfigGooseFsSource;
+        /**
+         * goosefsx client id.
+         */
+        gooseFsxClientClusterId?: string;
+        /**
+         * Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        hdfsSource?: outputs.Tione.NotebookDataConfigHdfsSource;
+        /**
+         * Host path information.
+         */
+        hostPathSource?: outputs.Tione.NotebookDataConfigHostPathSource;
+        /**
+         * Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        localDiskSource?: outputs.Tione.NotebookDataConfigLocalDiskSource;
+        /**
+         * Mapping path.
+         */
+        mappingPath: string;
+        /**
+         * Preloaded file.
+         */
+        preloadFileSource?: outputs.Tione.NotebookDataConfigPreloadFileSource;
+        /**
+         * Public cloud data source.
+         */
+        publicDataSource?: outputs.Tione.NotebookDataConfigPublicDataSource;
+        /**
+         * Whether it is a read-only storage.
+         */
+        readOnly?: boolean;
+    }
+
+    export interface NotebookDataConfigCbsSource {
+        /**
+         * Storage size.
+         */
+        volumeSizeInGb: number;
+    }
+
+    export interface NotebookDataConfigCfsSource {
+        /**
+         * CFS instance ID.
+         */
+        id: string;
+        /**
+         * Whether it is a platform preset storage.
+         */
+        isPresetStorage?: boolean;
+        /**
+         * Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        mountType?: string;
+        /**
+         * Storage path.
+         */
+        path: string;
+        /**
+         * Protocol. Valid values: NFS and TURBO.
+         */
+        protocol?: string;
+    }
+
+    export interface NotebookDataConfigCfsTurboSource {
+        /**
+         * CFSTurbo instance ID.
+         */
+        id?: string;
+        /**
+         * CFSTurbo path.
+         */
+        path?: string;
+    }
+
+    export interface NotebookDataConfigCosSource {
+        /**
+         * Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        bucket: string;
+        /**
+         * COSFS custom mount parameters, used to override the cosfs2 default configuration.
+         */
+        mountParams?: string;
+        /**
+         * Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        paths: string[];
+        /**
+         * Region.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        region: string;
+    }
+
+    export interface NotebookDataConfigDataSetSource {
+        /**
+         * Data set ID.
+         */
+        id: string;
+    }
+
+    export interface NotebookDataConfigGooseFsSource {
+        /**
+         * GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+         */
+        fuseOptions?: string;
+        /**
+         * GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        id?: string;
+        /**
+         * Mount parameters of the client, comma separated parameter names.
+         */
+        mountOptions?: string;
+        /**
+         * GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        nameSpace?: string;
+        /**
+         * Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        path?: string;
+        /**
+         * GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        type?: string;
+    }
+
+    export interface NotebookDataConfigHdfsSource {
+        /**
+         * Cluster instance ID, such as emr-xxxxxxxx.
+         */
+        id: string;
+        /**
+         * Path.
+         */
+        path: string;
+    }
+
+    export interface NotebookDataConfigHostPathSource {
+        /**
+         * Host path to be mounted.
+         */
+        path?: string;
+    }
+
+    export interface NotebookDataConfigLocalDiskSource {
+        /**
+         * Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        instanceId: string;
+        /**
+         * Local path. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        localPath?: string;
+    }
+
+    export interface NotebookDataConfigPreloadFileSource {
+        /**
+         * File cache id.
+         */
+        fileId?: string;
+        /**
+         * Preloaded file type.
+         */
+        preloadFileType?: string;
+    }
+
+    export interface NotebookDataConfigPublicDataSource {
+        /**
+         * Data source ID.
+         */
+        dataSourceId?: string;
+        /**
+         * Relative subpath to the data source.
+         */
+        subPath?: string;
+    }
+
+    export interface NotebookEnv {
+        /**
+         * Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+         */
+        isPrivate?: boolean;
+        /**
+         * Environment variable key.
+         */
+        name?: string;
+        /**
+         * Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value?: string;
+    }
+
+    export interface NotebookExposePortConfig {
+        /**
+         * clb domain.
+         */
+        clbHost?: string;
+        /**
+         * clb id.
+         */
+        clbId?: string;
+        /**
+         * Whether to enable exposing the container service ports.
+         */
+        enable?: boolean;
+        /**
+         * Single exposed port information.
+         */
+        portElements?: outputs.Tione.NotebookExposePortConfigPortElement[];
+        /**
+         * vpc id.
+         */
+        vpcId?: string;
+    }
+
+    export interface NotebookExposePortConfigPortElement {
+        /**
+         * Port binding status.
+         */
+        bindStatus?: string;
+        /**
+         * Any string that meets the conditions.
+         */
+        name?: string;
+        /**
+         * Protocol.
+         */
+        protocol?: string;
+        /**
+         * CLB listening exposed port number.
+         */
+        publicVisitPort?: number;
+        /**
+         * Container service listening port number.
+         */
+        serviceListenPort?: number;
+        /**
+         * Whether to unbind Clb.
+         */
+        unbindClb?: boolean;
+    }
+
+    export interface NotebookImageInfo {
+        /**
+         * Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        allowSaveAllContent?: boolean;
+        /**
+         * Image ID.
+         */
+        imageId?: string;
+        /**
+         * Image name.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageName?: string;
+        /**
+         * Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+         */
+        imageSecret?: outputs.Tione.NotebookImageInfoImageSecret;
+        /**
+         * Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+         */
+        imageType: string;
+        /**
+         * Image address.
+         */
+        imageUrl: string;
+        /**
+         * Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryId?: string;
+        /**
+         * Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryRegion?: string;
+        /**
+         * Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        supportDataPipeline?: boolean;
+    }
+
+    export interface NotebookImageInfoImageSecret {
+        /**
+         * KMS public key ID used to encrypt the password.
+         */
+        keyId?: string;
+        /**
+         * Password, base64 encoded. When keyId is not empty, the password is encrypted.
+         */
+        password?: string;
+        /**
+         * User credential ID.
+         */
+        secretId?: string;
+        /**
+         * Username.
+         */
+        username?: string;
+    }
+
+    export interface NotebookIsaacSimConfig {
+        /**
+         * Access method: BROWSER (browser access) / STREAMING (streaming access).
+         */
+        accessType?: string;
+        /**
+         * Whether to enable.
+         */
+        enable?: boolean;
+    }
+
+    export interface NotebookLogConfig {
+        /**
+         * Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        logsetId: string;
+        /**
+         * Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        topicId: string;
+    }
+
+    export interface NotebookResourceConf {
+        /**
+         * Cpu resource, in 1/1000 core (for prepaid).
+         */
+        cpu: number;
+        /**
+         * Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+         */
+        gpu: number;
+        /**
+         * GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+         */
+        gpuType: string;
+        /**
+         * Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+         */
+        instanceType: string;
+        /**
+         * Memory resource, in 1 MB (for prepaid).
+         */
+        memory: number;
+        /**
+         * Spec template id.
+         */
+        specTemplateId: string;
+    }
+
+    export interface NotebookResourceSupplyAttribute {
+        /**
+         * Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+         */
+        clusterType?: string;
+        /**
+         * Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+         */
+        supplyType?: string;
+    }
+
+    export interface NotebookSshConfig {
+        /**
+         * Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+         */
+        disableSharedPublicAccess?: boolean;
+        /**
+         * Whether to enable SSH.
+         */
+        enable?: boolean;
+        /**
+         * Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        isAddressChanged?: boolean;
+        /**
+         * SSH access command.
+         */
+        loginCommand?: string;
+        /**
+         * Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        podSshInfo?: outputs.Tione.NotebookSshConfigPodSshInfo;
+        /**
+         * SSH port of the Pod.
+         */
+        port?: number;
+        /**
+         * Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        publicKey?: string;
+        /**
+         * SSH credential list.
+         */
+        userCredentialIdLists?: string[];
+    }
+
+    export interface NotebookSshConfigPodSshInfo {
+        /**
+         * IP address of the Pod.
+         */
+        host?: string;
+        /**
+         * SSH access command.
+         */
+        loginCommand?: string;
+        /**
+         * SSH port of the Pod.
+         */
+        port?: number;
+    }
+
+    export interface NotebookSystemDiskConfig {
+        /**
+         * Cloud disk information.
+         */
+        cbsDisk?: outputs.Tione.NotebookSystemDiskConfigCbsDisk;
+        /**
+         * System disk type: 1-cloud disk, 0-temporary storage.
+         */
+        systemDiskType?: number;
+    }
+
+    export interface NotebookSystemDiskConfigCbsDisk {
+        /**
+         * CBS type.
+         */
+        diskType?: string;
+        /**
+         * CBS size.
+         */
+        volumeSizeInGb?: number;
+    }
+
+    export interface NotebookTag {
+        /**
+         * Tag key.
+         */
+        tagKey: string;
+        /**
+         * Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagValue: string;
+    }
+
+    export interface NotebookTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+         */
+        create?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+         */
+        delete?: string;
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+         */
+        update?: string;
+    }
+
+    export interface NotebookVolumeSourceCfs {
+        /**
+         * CFS instance ID.
+         */
+        id: string;
+        /**
+         * Whether it is a platform preset storage.
+         */
+        isPresetStorage: boolean;
+        /**
+         * Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        mountType: string;
+        /**
+         * Storage path.
+         */
+        path: string;
+        /**
+         * Protocol. Valid values: NFS and TURBO.
+         */
+        protocol: string;
+    }
+
+    export interface NotebookVolumeSourceGooseFs {
+        /**
+         * GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+         */
+        fuseOptions?: string;
+        /**
+         * GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        id?: string;
+        /**
+         * Mount parameters of the client, comma separated parameter names.
+         */
+        mountOptions?: string;
+        /**
+         * GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        nameSpace?: string;
+        /**
+         * Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        path?: string;
+        /**
+         * GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        type?: string;
+    }
+
+    export interface NotebookWorkerConfig {
+        /**
+         * Enable.
+         */
+        enable?: boolean;
+    }
+
+    export interface TrainingTaskCodePackagePath {
+        /**
+         * Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        bucket: string;
+        /**
+         * Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+         */
+        mountParams?: string;
+        /**
+         * Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        paths?: string[];
+        /**
+         * Region.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        region: string;
+    }
+
+    export interface TrainingTaskCodeRepo {
+        /**
+         * Code repository ID.
+         */
+        id: string;
+        /**
+         * Target address for the code repository download.
+         */
+        targetPath: string;
+    }
+
+    export interface TrainingTaskDataConfig {
+        /**
+         * CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cbsSource?: outputs.Tione.TrainingTaskDataConfigCbsSource;
+        /**
+         * Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cfsSource?: outputs.Tione.TrainingTaskDataConfigCfsSource;
+        /**
+         * TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cfsTurboSource?: outputs.Tione.TrainingTaskDataConfigCfsTurboSource;
+        /**
+         * Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        cosSource?: outputs.Tione.TrainingTaskDataConfigCosSource;
+        /**
+         * Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        dataSetSource?: outputs.Tione.TrainingTaskDataConfigDataSetSource;
+        /**
+         * DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        dataSourceType?: string;
+        /**
+         * Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        dataSourceUsage?: string;
+        /**
+         * GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        gooseFsSource?: outputs.Tione.TrainingTaskDataConfigGooseFsSource;
+        /**
+         * goosefsx client ID.
+         */
+        goosefsxClientClusterId?: string;
+        /**
+         * Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        hdfsSource?: outputs.Tione.TrainingTaskDataConfigHdfsSource;
+        /**
+         * Host path information.
+         */
+        hostPathSource?: outputs.Tione.TrainingTaskDataConfigHostPathSource;
+        /**
+         * Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        localDiskSource?: outputs.Tione.TrainingTaskDataConfigLocalDiskSource;
+        /**
+         * Mapping path.
+         */
+        mappingPath?: string;
+        /**
+         * Preload file.
+         */
+        preloadFileSource?: outputs.Tione.TrainingTaskDataConfigPreloadFileSource;
+        /**
+         * Public cloud data source.
+         */
+        publicDataSource?: outputs.Tione.TrainingTaskDataConfigPublicDataSource;
+        /**
+         * Whether the storage is read-only.
+         */
+        readOnly?: boolean;
+    }
+
+    export interface TrainingTaskDataConfigCbsSource {
+        /**
+         * Storage size. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        volumeSizeInGb: number;
+    }
+
+    export interface TrainingTaskDataConfigCfsSource {
+        /**
+         * CFS instance ID.
+         */
+        id: string;
+        /**
+         * Whether it is platform preset storage.
+         */
+        isPresetStorage?: boolean;
+        /**
+         * Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        mountType?: string;
+        /**
+         * Storage path.
+         */
+        path: string;
+        /**
+         * Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        protocol?: string;
+    }
+
+    export interface TrainingTaskDataConfigCfsTurboSource {
+        /**
+         * CFSTurbo instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        id?: string;
+        /**
+         * CFSTurbo path. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        path?: string;
+    }
+
+    export interface TrainingTaskDataConfigCosSource {
+        /**
+         * Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        bucket: string;
+        /**
+         * Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+         */
+        mountParams?: string;
+        /**
+         * Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        paths?: string[];
+        /**
+         * Region.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        region: string;
+    }
+
+    export interface TrainingTaskDataConfigDataSetSource {
+        /**
+         * Data set ID.
+         */
+        id: string;
+    }
+
+    export interface TrainingTaskDataConfigGooseFsSource {
+        /**
+         * GooseFS FUSE supports custom configuration; the input format is parameter names separated by spaces.
+         */
+        fuseOptions?: string;
+        /**
+         * GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        id?: string;
+        /**
+         * Client mount parameters, comma-separated parameter names.
+         */
+        mountOptions?: string;
+        /**
+         * GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        nameSpace?: string;
+        /**
+         * Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        path?: string;
+        /**
+         * GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        type?: string;
+    }
+
+    export interface TrainingTaskDataConfigHdfsSource {
+        /**
+         * Cluster instance ID, such as emr-xxxxxxxx.
+         */
+        id: string;
+        /**
+         * Path.
+         */
+        path: string;
+    }
+
+    export interface TrainingTaskDataConfigHostPathSource {
+        /**
+         * Host path to be mounted.
+         */
+        path?: string;
+    }
+
+    export interface TrainingTaskDataConfigLocalDiskSource {
+        /**
+         * Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        instanceId: string;
+        /**
+         * Local path. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        localPath?: string;
+    }
+
+    export interface TrainingTaskDataConfigPreloadFileSource {
+        /**
+         * File cache ID.
+         */
+        fileId?: string;
+        /**
+         * Preload file type.
+         */
+        preloadFileType?: string;
+    }
+
+    export interface TrainingTaskDataConfigPublicDataSource {
+        /**
+         * Data source ID.
+         */
+        dataSourceId?: string;
+        /**
+         * Relative subpath to the data source.
+         */
+        subPath?: string;
+    }
+
+    export interface TrainingTaskEncodedStartCmdInfo {
+        /**
+         * Startup command of the task, which is input in base64 format. Note that the complete input of {"StartCmd":"","PsStartCmd":"","WorkerStartCmd":""} is required for conversion.
+         */
+        startCmdInfo?: string;
+    }
+
+    export interface TrainingTaskEnv {
+        /**
+         * Whether the environment variable is invisible externally; true means the Value of this environment variable is a sensitive value.
+         */
+        isPrivate?: boolean;
+        /**
+         * Environment variable key.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name?: string;
+        /**
+         * Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        value?: string;
+    }
+
+    export interface TrainingTaskExposeNetworkConfig {
+        /**
+         * Configuration for exposing container ports to the public network.
+         */
+        exposePortConfig?: outputs.Tione.TrainingTaskExposeNetworkConfigExposePortConfig;
+        /**
+         * SSH configuration.
+         */
+        sshConfig?: outputs.Tione.TrainingTaskExposeNetworkConfigSshConfig;
+    }
+
+    export interface TrainingTaskExposeNetworkConfigExposePortConfig {
+        /**
+         * CLB domain.
+         */
+        clbHost?: string;
+        /**
+         * CLB id.
+         */
+        clbId?: string;
+        /**
+         * Whether to enable exposing container service ports. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        enable?: boolean;
+        /**
+         * Single exposed port information.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        portElements?: outputs.Tione.TrainingTaskExposeNetworkConfigExposePortConfigPortElement[];
+        /**
+         * VPC Id.
+         */
+        vpcId?: string;
+    }
+
+    export interface TrainingTaskExposeNetworkConfigExposePortConfigPortElement {
+        /**
+         * Port binding status.
+         */
+        bindStatus?: string;
+        /**
+         * Any string that meets the conditions.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        name?: string;
+        /**
+         * Protocol.
+         */
+        protocol?: string;
+        /**
+         * CLB listening exposed port.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        publicVisitPort?: number;
+        /**
+         * Container service listening port.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        serviceListenPort?: number;
+        /**
+         * Whether to unbind the CLB.
+         */
+        unbindClb?: boolean;
+    }
+
+    export interface TrainingTaskExposeNetworkConfigSshConfig {
+        /**
+         * Whether to disable SSH shared public network access. It takes effect only when SSHConfig.Enable=true. false or unset means the shared public network entrance is used; true means only the task SSH is enabled without applying for a shared public network entrance. Default value: false.
+         */
+        disableSharedPublicAccess?: boolean;
+        /**
+         * Whether to enable SSH. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enable?: boolean;
+        /**
+         * Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        isAddressChanged?: boolean;
+        /**
+         * SSH access command.
+         */
+        loginCommand?: string;
+        /**
+         * Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        podSshInfo?: outputs.Tione.TrainingTaskExposeNetworkConfigSshConfigPodSshInfo;
+        /**
+         * SSH port of the Pod.
+         */
+        port?: number;
+        /**
+         * Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        publicKey?: string;
+        /**
+         * List of SSH credentials.
+         */
+        userCredentialIdLists?: string[];
+    }
+
+    export interface TrainingTaskExposeNetworkConfigSshConfigPodSshInfo {
+        /**
+         * IP address of the Pod.
+         */
+        host?: string;
+        /**
+         * SSH access command.
+         */
+        loginCommand?: string;
+        /**
+         * SSH port of the Pod.
+         */
+        port?: number;
+    }
+
+    export interface TrainingTaskImageInfo {
+        /**
+         * Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        allowSaveAllContent?: boolean;
+        /**
+         * Image ID.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageId?: string;
+        /**
+         * Image name.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        imageName?: string;
+        /**
+         * Image repository username and password information, which is required only when ImageType is CUSTOM (third-party image).
+         */
+        imageSecret?: outputs.Tione.TrainingTaskImageInfoImageSecret;
+        /**
+         * Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+         */
+        imageType: string;
+        /**
+         * Image address.
+         */
+        imageUrl: string;
+        /**
+         * Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryId?: string;
+        /**
+         * Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        registryRegion?: string;
+        /**
+         * Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        supportDataPipeline?: boolean;
+    }
+
+    export interface TrainingTaskImageInfoImageSecret {
+        /**
+         * KMS public key ID used to encrypt the password.
+         */
+        keyId?: string;
+        /**
+         * Password, base64-encoded. When keyId is not empty, the password is encrypted.
+         */
+        password?: string;
+        /**
+         * User credential ID.
+         */
+        secretId?: string;
+        /**
+         * Username.
+         */
+        username?: string;
+    }
+
+    export interface TrainingTaskLogConfig {
+        /**
+         * Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        logsetId: string;
+        /**
+         * Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        topicId: string;
+    }
+
+    export interface TrainingTaskOutput {
+        /**
+         * Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        bucket: string;
+        /**
+         * Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+         */
+        mountParams?: string;
+        /**
+         * Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        paths?: string[];
+        /**
+         * Region.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        region: string;
+    }
+
+    export interface TrainingTaskResourceConfigInfo {
+        /**
+         * Number of CPU cores, which is required to be configured when resource groups are used. Unit: 1/1000, where 1000 represents 1 core.
+         */
+        cpu?: number;
+        /**
+         * Number of GPU cards, which is required to be configured when resource groups are used. Unit: 1/100, where 100 represents 1 card.
+         */
+        gpu?: number;
+        /**
+         * GPU card type, which is required to be configured when resource groups are used.
+         */
+        gpuType?: string;
+        /**
+         * Number of compute nodes.
+         */
+        instanceNum?: number;
+        /**
+         * CVM instance specification ID. CVM instance specification (for postpaid billing). Valid values: TI.S.LARGE.POST: 4C8G TI.S.2XLARGE16.POST: 8C16G TI.S.2XLARGE32.POST: 8C32G TI.S.4XLARGE32.POST: 16C32G TI.S.4XLARGE64.POST: 16C64G TI.S.6XLARGE48.POST: 24C48G TI.S.6XLARGE96.POST: 24C96G TI.S.8XLARGE64.POST: 32C64G TI.S.8XLARGE128.POST: 32C128G TI.GN10.2XLARGE40.POST: 8C40G V100*1 TI.GN10.5XLARGE80.POST: 18C80G V100*2 TI.GN10.10XLARGE160.POST: 32C160G V100*4 TI.GN10.20XLARGE320.POST: 72C320G V100*8 TI.GN7.8XLARGE128.POST: 32C128G T4*1 TI.GN7.10XLARGE160.POST: 40C160G T4*2 TI.GN7.20XLARGE320.POST: 80C32.
+         */
+        instanceType?: string;
+        /**
+         * CVM instance specification name. CVM instance specification (for postpaid billing). Valid values: 4C8G 8C16G 8C32G 16C32G 6C64G 24C48G 24C96G 32C64G 32C128G 8C40G V100*1 8C80G V100*2 32C160G V100*4 72C320G V100*8 32C128G T4*1 40C160G T4*2 80C32.
+         */
+        instanceTypeAlias?: string;
+        /**
+         * Memory size, in MB. This parameter needs to be configured when resource groups are used.
+         */
+        memory?: number;
+        /**
+         * RDMA configuration. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        rdmaConfig?: outputs.Tione.TrainingTaskResourceConfigInfoRdmaConfig;
+        /**
+         * Role. For example, PS, WORKER, DRIVER, and EXECUTOR.
+         */
+        role: string;
+    }
+
+    export interface TrainingTaskResourceConfigInfoRdmaConfig {
+        /**
+         * Whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        enable?: boolean;
+    }
+
+    export interface TrainingTaskResourceSupplyAttribute {
+        /**
+         * Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+         */
+        clusterType?: string;
+        /**
+         * Resource supply type. TIDE: tidal; SPOT: spot; empty: regular pay-as-you-go.
+         */
+        supplyType?: string;
+    }
+
+    export interface TrainingTaskSchedulePolicy {
+        /**
+         * Number of abnormal restarts. Value range: [0, 100]. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        backOffLimit?: number;
+        /**
+         * Whether to enable node failure as a restart trigger. Default value: false. true means node-failure triggering is enabled; false means disabled (default). Effective condition: it must be true together with DisableTaskFailureAsRestartTrigger. Behavior once effective: on task failure the node failure is confirmed first, and the task restarts only after the confirmation; if the confirmation times out, no restart happens. When not both true (including this field alone being true), the task restarts on failure.
+         */
+        checkNodeFailureAsRestartTrigger?: boolean;
+        /**
+         * Whether to support cross-resource-group scheduling. Default value: false. When enabled, the task scheduling policy carries the cross-resource-group scheduling flag.
+         */
+        crossResourceGroupScheduling?: boolean;
+        /**
+         * Whether to disable task failure as a restart trigger. Default value: false. true means task-failure-triggered restart is disabled; false means enabled (default: the task restarts on failure). Setting this field alone to true does not disable the restart; the task still restarts on failure. Only when both this field and CheckNodeFailureAsRestartTrigger are true does the trigger change to node failure (see that field for the rule).
+         */
+        disableTaskFailureAsRestartTrigger?: boolean;
+        /**
+         * Task priority. Valid values: p0~p9, where p0 is the highest and p9 is the lowest. Note: this field may return null, indicating that no valid values can be obtained.
+         */
+        priorityClass?: string;
+        /**
+         * Resource reservation configuration for restarts.
+         */
+        resourceReservationConfig?: outputs.Tione.TrainingTaskSchedulePolicyResourceReservationConfig;
+    }
+
+    export interface TrainingTaskSchedulePolicyResourceReservationConfig {
+        /**
+         * Whether to enable reserving resources on restart. Default value: false. When enabled, the nodes occupied by the original task are reserved for the new task on automatic restart, for the duration specified by ReserveDurationInHours; the reservation is released automatically once the new task starts scheduling.
+         */
+        enable: boolean;
+        /**
+         * Retention duration of the reserved resources. Value range: [1, 9999]. Unit: hours. Effective only when Enable is true; when Enable is true, this value must be greater than 0.
+         */
+        reserveDurationInHours?: number;
+    }
+
+    export interface TrainingTaskStartCmdInfo {
+        /**
+         * Startup command for ps nodes.
+         */
+        psStartCmd?: string;
+        /**
+         * Startup command.
+         */
+        startCmd?: string;
+        /**
+         * Startup command for Worker nodes.
+         */
+        workerStartCmd?: string;
+    }
+
+    export interface TrainingTaskTag {
+        /**
+         * Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagKey: string;
+        /**
+         * Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+         */
+        tagValue: string;
+    }
+
+    export interface TrainingTaskTimeouts {
+        /**
+         * A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+         */
+        create?: string;
+    }
+
+    export interface TrainingTaskTrainToolConfig {
+        /**
+         * Whether to enable Hang detection. Default value: false.
+         */
+        enableHangMonitor?: boolean;
+        /**
+         * Whether to enable training profiling. Default value: false. It can only be specified when the task is created and cannot be modified while the task is running; task restarts reuse the value specified at creation.
+         */
+        enableProfiling?: boolean;
+        /**
+         * Node list for Hang detection.
+         */
+        hangMonitorNodes?: string[];
+        /**
+         * Hang timeout. Value range: [1, 14400]. Unit: minutes.
+         */
+        logHangTimeoutInMinute?: number;
     }
 
 }

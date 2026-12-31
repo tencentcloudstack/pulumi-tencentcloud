@@ -279,31 +279,42 @@ class OriginGroup(pulumi.CustomResource):
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a resource to create a TEO origin_group
+        Provides a resource to create a TEO origin group
 
         > **NOTE:** Please note that `Teo.OriginGroup` had to undergo incompatible changes in version v1.81.96.
 
         ## Example Usage
 
-        ### Self origin group
+        ### If type is HTTP
 
         ```python
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        basic = tencentcloud.teo.OriginGroup("basic",
-            name="keep-group-1",
-            type="GENERAL",
-            zone_id="zone-197z8rf93cfw",
+        example = tencentcloud.teo.OriginGroup("example",
+            name="tf-example",
+            type="HTTP",
+            zone_id="zone-3fkff38fyw8s",
             records=[{
-                "record": "tf-teo.xyz",
+                "record": "1.1.1.1",
                 "type": "IP_DOMAIN",
-                "weight": 100,
-                "private": True,
-                "private_parameters": [{
-                    "name": "SecretAccessKey",
-                    "value": "test",
-                }],
+                "weight": 10,
+            }])
+        ```
+
+        ### If type is GENERAL
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.teo.OriginGroup("example",
+            name="tf-example",
+            type="GENERAL",
+            zone_id="zone-3fkff38fyw8s",
+            records=[{
+                "record": "domain.com",
+                "type": "IP_DOMAIN",
             }])
         ```
 
@@ -318,7 +329,7 @@ class OriginGroup(pulumi.CustomResource):
 
         ## Import
 
-        teo origin_group can be imported using the zone_id#originGroup_id, e.g.
+        TEO origin group can be imported using the zone_id#originGroup_id, e.g.
 
 
         :param str resource_name: The name of the resource.
@@ -338,31 +349,42 @@ class OriginGroup(pulumi.CustomResource):
                  args: OriginGroupArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a resource to create a TEO origin_group
+        Provides a resource to create a TEO origin group
 
         > **NOTE:** Please note that `Teo.OriginGroup` had to undergo incompatible changes in version v1.81.96.
 
         ## Example Usage
 
-        ### Self origin group
+        ### If type is HTTP
 
         ```python
         import pulumi
         import tencentcloud_iac_pulumi as tencentcloud
 
-        basic = tencentcloud.teo.OriginGroup("basic",
-            name="keep-group-1",
-            type="GENERAL",
-            zone_id="zone-197z8rf93cfw",
+        example = tencentcloud.teo.OriginGroup("example",
+            name="tf-example",
+            type="HTTP",
+            zone_id="zone-3fkff38fyw8s",
             records=[{
-                "record": "tf-teo.xyz",
+                "record": "1.1.1.1",
                 "type": "IP_DOMAIN",
-                "weight": 100,
-                "private": True,
-                "private_parameters": [{
-                    "name": "SecretAccessKey",
-                    "value": "test",
-                }],
+                "weight": 10,
+            }])
+        ```
+
+        ### If type is GENERAL
+
+        ```python
+        import pulumi
+        import tencentcloud_iac_pulumi as tencentcloud
+
+        example = tencentcloud.teo.OriginGroup("example",
+            name="tf-example",
+            type="GENERAL",
+            zone_id="zone-3fkff38fyw8s",
+            records=[{
+                "record": "domain.com",
+                "type": "IP_DOMAIN",
             }])
         ```
 
@@ -377,7 +399,7 @@ class OriginGroup(pulumi.CustomResource):
 
         ## Import
 
-        teo origin_group can be imported using the zone_id#originGroup_id, e.g.
+        TEO origin group can be imported using the zone_id#originGroup_id, e.g.
 
 
         :param str resource_name: The name of the resource.

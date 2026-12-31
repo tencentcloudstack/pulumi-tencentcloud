@@ -14,6 +14,20 @@ import (
 
 // Provides a resource to create a CDWDoris instance
 //
+// > **NOTE:** Modifying `feSpec` and `beSpec` (scale out, scale in and `specName` change) is only supported for instances with `isSsc = false`.
+// **NOTE:** `haFlag`, `haType` and `fe_spec.count` are coupled and must be consistent, otherwise the cloud API rejects the request with an invalid parameter error.
+//
+// | `haFlag` | `haType` | Meaning | `fe_spec.count` |
+// | --------- | --------- | ------- | --------------- |
+// | `false`   | `0`       | Non-high availability, only one FE is deployed | must be `1` |
+// | `true`    | `1`       | Read high availability | `>= 3` and odd |
+// | `true`    | `2`       | Read and write high availability | `>= 5` and odd |
+//
+// - `haFlag` tells whether high availability is enabled: use `false` together with `haType = 0`, and `true` together with `haType = 1` or `2`.
+// - `haType` decides how many FEs have to be deployed, while `fe_spec.count` is the FE count of the instance, so it must satisfy the requirement of the `haType` in use.
+// - `haFlag` is immutable after creation. `haType` has no dedicated update API, it is only sent on creation and along with FE scale out/in.
+// - When `fe_spec.count` is changed later (scale out/in), the resulting FE count must still satisfy the `haType` in use and stay odd for `haType = 1`/`2`.
+//
 // ## Example Usage
 //
 // ### Create a POSTPAID instance(SSC)
@@ -231,10 +245,14 @@ import (
 //   - [DescribeWorkloadGroup](https://www.tencentcloud.com/search/?wd=DescribeWorkloadGroup&type=document&lang=en)
 //
 // * Update:
+//   - [DescribeInstanceNodes](https://www.tencentcloud.com/search/?wd=DescribeInstanceNodes&type=document&lang=en)
 //   - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
 //   - [ModifyInstance](https://www.tencentcloud.com/search/?wd=ModifyInstance&type=document&lang=en)
 //   - [ModifySecurityGroups](https://www.tencentcloud.com/search/?wd=ModifySecurityGroups&type=document&lang=en)
 //   - [ModifyWorkloadGroupStatus](https://www.tencentcloud.com/search/?wd=ModifyWorkloadGroupStatus&type=document&lang=en)
+//   - [ReduceInstance](https://www.tencentcloud.com/search/?wd=ReduceInstance&type=document&lang=en)
+//   - [ScaleOutInstance](https://www.tencentcloud.com/search/?wd=ScaleOutInstance&type=document&lang=en)
+//   - [ScaleUpInstance](https://www.tencentcloud.com/search/?wd=ScaleUpInstance&type=document&lang=en)
 //
 // * Delete:
 //   - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
@@ -243,7 +261,7 @@ import (
 type Instance struct {
 	pulumi.CustomResourceState
 
-	// BE specifications.
+	// BE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	BeSpec InstanceBeSpecOutput `pulumi:"beSpec"`
 	// Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
 	CaseSensitive pulumi.IntPtrOutput `pulumi:"caseSensitive"`
@@ -253,9 +271,11 @@ type Instance struct {
 	DiskEncrypt pulumi.IntOutput `pulumi:"diskEncrypt"`
 	// Database password.
 	DorisUserPwd pulumi.StringOutput `pulumi:"dorisUserPwd"`
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	Eip pulumi.StringOutput `pulumi:"eip"`
 	// Whether to enable multi-availability zone.
 	EnableMultiZones pulumi.BoolPtrOutput `pulumi:"enableMultiZones"`
-	// FE specifications.
+	// FE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	FeSpec InstanceFeSpecOutput `pulumi:"feSpec"`
 	// Whether it is highly available.
 	HaFlag pulumi.BoolOutput `pulumi:"haFlag"`
@@ -353,7 +373,7 @@ func GetInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Instance resources.
 type instanceState struct {
-	// BE specifications.
+	// BE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	BeSpec *InstanceBeSpec `pulumi:"beSpec"`
 	// Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
 	CaseSensitive *int `pulumi:"caseSensitive"`
@@ -363,9 +383,11 @@ type instanceState struct {
 	DiskEncrypt *int `pulumi:"diskEncrypt"`
 	// Database password.
 	DorisUserPwd *string `pulumi:"dorisUserPwd"`
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	Eip *string `pulumi:"eip"`
 	// Whether to enable multi-availability zone.
 	EnableMultiZones *bool `pulumi:"enableMultiZones"`
-	// FE specifications.
+	// FE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	FeSpec *InstanceFeSpec `pulumi:"feSpec"`
 	// Whether it is highly available.
 	HaFlag *bool `pulumi:"haFlag"`
@@ -394,7 +416,7 @@ type instanceState struct {
 }
 
 type InstanceState struct {
-	// BE specifications.
+	// BE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	BeSpec InstanceBeSpecPtrInput
 	// Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
 	CaseSensitive pulumi.IntPtrInput
@@ -404,9 +426,11 @@ type InstanceState struct {
 	DiskEncrypt pulumi.IntPtrInput
 	// Database password.
 	DorisUserPwd pulumi.StringPtrInput
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	Eip pulumi.StringPtrInput
 	// Whether to enable multi-availability zone.
 	EnableMultiZones pulumi.BoolPtrInput
-	// FE specifications.
+	// FE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	FeSpec InstanceFeSpecPtrInput
 	// Whether it is highly available.
 	HaFlag pulumi.BoolPtrInput
@@ -439,7 +463,7 @@ func (InstanceState) ElementType() reflect.Type {
 }
 
 type instanceArgs struct {
-	// BE specifications.
+	// BE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	BeSpec InstanceBeSpec `pulumi:"beSpec"`
 	// Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
 	CaseSensitive *int `pulumi:"caseSensitive"`
@@ -449,9 +473,11 @@ type instanceArgs struct {
 	DiskEncrypt *int `pulumi:"diskEncrypt"`
 	// Database password.
 	DorisUserPwd string `pulumi:"dorisUserPwd"`
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	Eip *string `pulumi:"eip"`
 	// Whether to enable multi-availability zone.
 	EnableMultiZones *bool `pulumi:"enableMultiZones"`
-	// FE specifications.
+	// FE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	FeSpec InstanceFeSpec `pulumi:"feSpec"`
 	// Whether it is highly available.
 	HaFlag bool `pulumi:"haFlag"`
@@ -481,7 +507,7 @@ type instanceArgs struct {
 
 // The set of arguments for constructing a Instance resource.
 type InstanceArgs struct {
-	// BE specifications.
+	// BE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	BeSpec InstanceBeSpecInput
 	// Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
 	CaseSensitive pulumi.IntPtrInput
@@ -491,9 +517,11 @@ type InstanceArgs struct {
 	DiskEncrypt pulumi.IntPtrInput
 	// Database password.
 	DorisUserPwd pulumi.StringInput
+	// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+	Eip pulumi.StringPtrInput
 	// Whether to enable multi-availability zone.
 	EnableMultiZones pulumi.BoolPtrInput
-	// FE specifications.
+	// FE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 	FeSpec InstanceFeSpecInput
 	// Whether it is highly available.
 	HaFlag pulumi.BoolInput
@@ -608,7 +636,7 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 	return o
 }
 
-// BE specifications.
+// BE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 func (o InstanceOutput) BeSpec() InstanceBeSpecOutput {
 	return o.ApplyT(func(v *Instance) InstanceBeSpecOutput { return v.BeSpec }).(InstanceBeSpecOutput)
 }
@@ -633,12 +661,17 @@ func (o InstanceOutput) DorisUserPwd() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.DorisUserPwd }).(pulumi.StringOutput)
 }
 
+// Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+func (o InstanceOutput) Eip() pulumi.StringOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Eip }).(pulumi.StringOutput)
+}
+
 // Whether to enable multi-availability zone.
 func (o InstanceOutput) EnableMultiZones() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.BoolPtrOutput { return v.EnableMultiZones }).(pulumi.BoolPtrOutput)
 }
 
-// FE specifications.
+// FE specifications. Note: `specName` and `count` are mutable after creation. Changing `specName` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `delHosts` field is only valid on scale-in: if `delHosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
 func (o InstanceOutput) FeSpec() InstanceFeSpecOutput {
 	return o.ApplyT(func(v *Instance) InstanceFeSpecOutput { return v.FeSpec }).(InstanceFeSpecOutput)
 }

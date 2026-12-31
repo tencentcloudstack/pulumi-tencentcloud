@@ -1425,19 +1425,20 @@ Resources are created with functions called constructors. To learn more about de
 <span class=nd>@overload</span>
 <span class="k">def </span><span class="nx">ProductSecret</span><span class="p">(</span><span class="nx">resource_name</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
                   <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
-                  <span class="nx">product_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-                  <span class="nx">domains</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
-                  <span class="nx">instance_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                   <span class="nx">privileges_lists</span><span class="p">:</span> <span class="nx">Optional[Sequence[ProductSecretPrivilegesListArgs]]</span> = None<span class="p">,</span>
-                  <span class="nx">secret_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                   <span class="nx">user_name_prefix</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                  <span class="nx">domains</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
+                  <span class="nx">secret_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                  <span class="nx">instance_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
+                  <span class="nx">product_name</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                   <span class="nx">enable_rotation</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
                   <span class="nx">kms_key_id</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-                  <span class="nx">description</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                   <span class="nx">rotation_begin_time</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
                   <span class="nx">rotation_frequency</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+                  <span class="nx">delete_mode</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
                   <span class="nx">status</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
-                  <span class="nx">tags</span><span class="p">:</span> <span class="nx">Optional[Mapping[str, str]]</span> = None<span class="p">)</span></code></pre></div>
+                  <span class="nx">tags</span><span class="p">:</span> <span class="nx">Optional[Mapping[str, str]]</span> = None<span class="p">,</span>
+                  <span class="nx">description</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">)</span></code></pre></div>
 </div></pulumi-choosable>
 </div>
 
@@ -1688,6 +1689,14 @@ The ProductSecret resource accepts the following [input](/docs/intro/concepts/in
     </dt>
     <dd>Prefix of the user account name, which is specified by you and can contain up to 8 characters.Supported character sets include:Digits: [0, 9].Lowercase letters: [a, z].Uppercase letters: [A, Z].Special symbols: underscore.The prefix must begin with a letter.</dd><dt class="property-optional"
             title="Optional">
+        <span id="deletemode_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deletemode_csharp" style="color: inherit; text-decoration: inherit;">Delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
+            title="Optional">
         <span id="description_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_csharp" style="color: inherit; text-decoration: inherit;">Description</a>
 </span>
@@ -1797,6 +1806,14 @@ The ProductSecret resource accepts the following [input](/docs/intro/concepts/in
         <span class="property-type">string</span>
     </dt>
     <dd>Prefix of the user account name, which is specified by you and can contain up to 8 characters.Supported character sets include:Digits: [0, 9].Lowercase letters: [a, z].Uppercase letters: [A, Z].Special symbols: underscore.The prefix must begin with a letter.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="deletemode_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deletemode_go" style="color: inherit; text-decoration: inherit;">Delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
             title="Optional">
         <span id="description_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_go" style="color: inherit; text-decoration: inherit;">Description</a>
@@ -1908,6 +1925,14 @@ The ProductSecret resource accepts the following [input](/docs/intro/concepts/in
     </dt>
     <dd>Prefix of the user account name, which is specified by you and can contain up to 8 characters.Supported character sets include:Digits: [0, 9].Lowercase letters: [a, z].Uppercase letters: [A, Z].Special symbols: underscore.The prefix must begin with a letter.</dd><dt class="property-optional"
             title="Optional">
+        <span id="delete_mode_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delete_mode_hcl" style="color: inherit; text-decoration: inherit;">delete_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
+            title="Optional">
         <span id="description_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_hcl" style="color: inherit; text-decoration: inherit;">description</a>
 </span>
@@ -2017,6 +2042,14 @@ The ProductSecret resource accepts the following [input](/docs/intro/concepts/in
         <span class="property-type">String</span>
     </dt>
     <dd>Prefix of the user account name, which is specified by you and can contain up to 8 characters.Supported character sets include:Digits: [0, 9].Lowercase letters: [a, z].Uppercase letters: [A, Z].Special symbols: underscore.The prefix must begin with a letter.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="deletemode_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deletemode_java" style="color: inherit; text-decoration: inherit;">delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
             title="Optional">
         <span id="description_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_java" style="color: inherit; text-decoration: inherit;">description</a>
@@ -2128,6 +2161,14 @@ The ProductSecret resource accepts the following [input](/docs/intro/concepts/in
     </dt>
     <dd>Prefix of the user account name, which is specified by you and can contain up to 8 characters.Supported character sets include:Digits: [0, 9].Lowercase letters: [a, z].Uppercase letters: [A, Z].Special symbols: underscore.The prefix must begin with a letter.</dd><dt class="property-optional"
             title="Optional">
+        <span id="deletemode_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deletemode_nodejs" style="color: inherit; text-decoration: inherit;">delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
+            title="Optional">
         <span id="description_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_nodejs" style="color: inherit; text-decoration: inherit;">description</a>
 </span>
@@ -2238,6 +2279,14 @@ The ProductSecret resource accepts the following [input](/docs/intro/concepts/in
     </dt>
     <dd>Prefix of the user account name, which is specified by you and can contain up to 8 characters.Supported character sets include:Digits: [0, 9].Lowercase letters: [a, z].Uppercase letters: [A, Z].Special symbols: underscore.The prefix must begin with a letter.</dd><dt class="property-optional"
             title="Optional">
+        <span id="delete_mode_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#delete_mode_python" style="color: inherit; text-decoration: inherit;">delete_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
+            title="Optional">
         <span id="description_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_python" style="color: inherit; text-decoration: inherit;">description</a>
 </span>
@@ -2347,6 +2396,14 @@ The ProductSecret resource accepts the following [input](/docs/intro/concepts/in
         <span class="property-type">String</span>
     </dt>
     <dd>Prefix of the user account name, which is specified by you and can contain up to 8 characters.Supported character sets include:Digits: [0, 9].Lowercase letters: [a, z].Uppercase letters: [A, Z].Special symbols: underscore.The prefix must begin with a letter.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="deletemode_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#deletemode_yaml" style="color: inherit; text-decoration: inherit;">delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
             title="Optional">
         <span id="description_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#description_yaml" style="color: inherit; text-decoration: inherit;">description</a>
@@ -2645,6 +2702,7 @@ Get an existing ProductSecret resource's state with the given name, ID, and opti
         <span class="nx">id</span><span class="p">:</span> <span class="nx">str</span><span class="p">,</span>
         <span class="nx">opts</span><span class="p">:</span> <span class="nx"><a href="/docs/reference/pkg/python/pulumi/#pulumi.ResourceOptions">Optional[ResourceOptions]</a></span> = None<span class="p">,</span>
         <span class="nx">create_time</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
+        <span class="nx">delete_mode</span><span class="p">:</span> <span class="nx">Optional[int]</span> = None<span class="p">,</span>
         <span class="nx">description</span><span class="p">:</span> <span class="nx">Optional[str]</span> = None<span class="p">,</span>
         <span class="nx">domains</span><span class="p">:</span> <span class="nx">Optional[Sequence[str]]</span> = None<span class="p">,</span>
         <span class="nx">enable_rotation</span><span class="p">:</span> <span class="nx">Optional[bool]</span> = None<span class="p">,</span>
@@ -2881,6 +2939,14 @@ The following state arguments are supported:
     </dt>
     <dd>Credential creation time in UNIX timestamp format.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_deletemode_csharp">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_deletemode_csharp" style="color: inherit; text-decoration: inherit;">Delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_description_csharp">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_description_csharp" style="color: inherit; text-decoration: inherit;">Description</a>
 </span>
@@ -3006,6 +3072,14 @@ The following state arguments are supported:
         <span class="property-type">int</span>
     </dt>
     <dd>Credential creation time in UNIX timestamp format.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_deletemode_go">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_deletemode_go" style="color: inherit; text-decoration: inherit;">Delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_description_go">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_description_go" style="color: inherit; text-decoration: inherit;">Description</a>
@@ -3133,6 +3207,14 @@ The following state arguments are supported:
     </dt>
     <dd>Credential creation time in UNIX timestamp format.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_delete_mode_hcl">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_delete_mode_hcl" style="color: inherit; text-decoration: inherit;">delete_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_description_hcl">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_description_hcl" style="color: inherit; text-decoration: inherit;">description</a>
 </span>
@@ -3258,6 +3340,14 @@ The following state arguments are supported:
         <span class="property-type">Integer</span>
     </dt>
     <dd>Credential creation time in UNIX timestamp format.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_deletemode_java">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_deletemode_java" style="color: inherit; text-decoration: inherit;">delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Integer</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_description_java">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_description_java" style="color: inherit; text-decoration: inherit;">description</a>
@@ -3385,6 +3475,14 @@ The following state arguments are supported:
     </dt>
     <dd>Credential creation time in UNIX timestamp format.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_deletemode_nodejs">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_deletemode_nodejs" style="color: inherit; text-decoration: inherit;">delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">number</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_description_nodejs">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_description_nodejs" style="color: inherit; text-decoration: inherit;">description</a>
 </span>
@@ -3511,6 +3609,14 @@ The following state arguments are supported:
     </dt>
     <dd>Credential creation time in UNIX timestamp format.</dd><dt class="property-optional"
             title="Optional">
+        <span id="state_delete_mode_python">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_delete_mode_python" style="color: inherit; text-decoration: inherit;">delete_<wbr>mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">int</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
+            title="Optional">
         <span id="state_description_python">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_description_python" style="color: inherit; text-decoration: inherit;">description</a>
 </span>
@@ -3636,6 +3742,14 @@ The following state arguments are supported:
         <span class="property-type">Number</span>
     </dt>
     <dd>Credential creation time in UNIX timestamp format.</dd><dt class="property-optional"
+            title="Optional">
+        <span id="state_deletemode_yaml">
+<a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_deletemode_yaml" style="color: inherit; text-decoration: inherit;">delete<wbr>Mode</a>
+</span>
+        <span class="property-indicator"></span>
+        <span class="property-type">Number</span>
+    </dt>
+    <dd>Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.</dd><dt class="property-optional"
             title="Optional">
         <span id="state_description_yaml">
 <a data-swiftype-name="resource-property" data-swiftype-type="text" href="#state_description_yaml" style="color: inherit; text-decoration: inherit;">description</a>

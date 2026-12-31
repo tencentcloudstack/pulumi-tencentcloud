@@ -5,21 +5,92 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { GetSecurityPolicyCapabilitiesResult } from "./getSecurityPolicyCapabilities";
+export const getSecurityPolicyCapabilities: typeof import("./getSecurityPolicyCapabilities").getSecurityPolicyCapabilities = null as any;
+export const getSecurityPolicyCapabilitiesOutput: typeof import("./getSecurityPolicyCapabilities").getSecurityPolicyCapabilitiesOutput = null as any;
+utilities.lazyLoad(exports, ["getSecurityPolicyCapabilities","getSecurityPolicyCapabilitiesOutput"], () => require("./getSecurityPolicyCapabilities"));
+
+export { GetSystemSecurityPoliciesResult } from "./getSystemSecurityPolicies";
+export const getSystemSecurityPolicies: typeof import("./getSystemSecurityPolicies").getSystemSecurityPolicies = null as any;
+export const getSystemSecurityPoliciesOutput: typeof import("./getSystemSecurityPolicies").getSystemSecurityPoliciesOutput = null as any;
+utilities.lazyLoad(exports, ["getSystemSecurityPolicies","getSystemSecurityPoliciesOutput"], () => require("./getSystemSecurityPolicies"));
+
+export { GetZonesResult } from "./getZones";
+export const getZones: typeof import("./getZones").getZones = null as any;
+export const getZonesOutput: typeof import("./getZones").getZonesOutput = null as any;
+utilities.lazyLoad(exports, ["getZones","getZonesOutput"], () => require("./getZones"));
+
+export { HealthCheckTemplateArgs, HealthCheckTemplateState } from "./healthCheckTemplate";
+export type HealthCheckTemplate = import("./healthCheckTemplate").HealthCheckTemplate;
+export const HealthCheckTemplate: typeof import("./healthCheckTemplate").HealthCheckTemplate = null as any;
+utilities.lazyLoad(exports, ["HealthCheckTemplate"], () => require("./healthCheckTemplate"));
+
+export { ListenerArgs, ListenerState } from "./listener";
+export type Listener = import("./listener").Listener;
+export const Listener: typeof import("./listener").Listener = null as any;
+utilities.lazyLoad(exports, ["Listener"], () => require("./listener"));
+
+export { ListenerAdditionalCertificateAttachmentArgs, ListenerAdditionalCertificateAttachmentState } from "./listenerAdditionalCertificateAttachment";
+export type ListenerAdditionalCertificateAttachment = import("./listenerAdditionalCertificateAttachment").ListenerAdditionalCertificateAttachment;
+export const ListenerAdditionalCertificateAttachment: typeof import("./listenerAdditionalCertificateAttachment").ListenerAdditionalCertificateAttachment = null as any;
+utilities.lazyLoad(exports, ["ListenerAdditionalCertificateAttachment"], () => require("./listenerAdditionalCertificateAttachment"));
+
 export { LoadBalancerArgs, LoadBalancerState } from "./loadBalancer";
 export type LoadBalancer = import("./loadBalancer").LoadBalancer;
 export const LoadBalancer: typeof import("./loadBalancer").LoadBalancer = null as any;
 utilities.lazyLoad(exports, ["LoadBalancer"], () => require("./loadBalancer"));
+
+export { LoadBalancerBandwidthPackageAttachmentArgs, LoadBalancerBandwidthPackageAttachmentState } from "./loadBalancerBandwidthPackageAttachment";
+export type LoadBalancerBandwidthPackageAttachment = import("./loadBalancerBandwidthPackageAttachment").LoadBalancerBandwidthPackageAttachment;
+export const LoadBalancerBandwidthPackageAttachment: typeof import("./loadBalancerBandwidthPackageAttachment").LoadBalancerBandwidthPackageAttachment = null as any;
+utilities.lazyLoad(exports, ["LoadBalancerBandwidthPackageAttachment"], () => require("./loadBalancerBandwidthPackageAttachment"));
+
+export { RuleArgs, RuleState } from "./rule";
+export type Rule = import("./rule").Rule;
+export const Rule: typeof import("./rule").Rule = null as any;
+utilities.lazyLoad(exports, ["Rule"], () => require("./rule"));
+
+export { TargetGroupArgs, TargetGroupState } from "./targetGroup";
+export type TargetGroup = import("./targetGroup").TargetGroup;
+export const TargetGroup: typeof import("./targetGroup").TargetGroup = null as any;
+utilities.lazyLoad(exports, ["TargetGroup"], () => require("./targetGroup"));
+
+export { TargetGroupTargetArgs, TargetGroupTargetState } from "./targetGroupTarget";
+export type TargetGroupTarget = import("./targetGroupTarget").TargetGroupTarget;
+export const TargetGroupTarget: typeof import("./targetGroupTarget").TargetGroupTarget = null as any;
+utilities.lazyLoad(exports, ["TargetGroupTarget"], () => require("./targetGroupTarget"));
 
 
 const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "tencentcloud:Alb/healthCheckTemplate:HealthCheckTemplate":
+                return new HealthCheckTemplate(name, <any>undefined, { urn })
+            case "tencentcloud:Alb/listener:Listener":
+                return new Listener(name, <any>undefined, { urn })
+            case "tencentcloud:Alb/listenerAdditionalCertificateAttachment:ListenerAdditionalCertificateAttachment":
+                return new ListenerAdditionalCertificateAttachment(name, <any>undefined, { urn })
             case "tencentcloud:Alb/loadBalancer:LoadBalancer":
                 return new LoadBalancer(name, <any>undefined, { urn })
+            case "tencentcloud:Alb/loadBalancerBandwidthPackageAttachment:LoadBalancerBandwidthPackageAttachment":
+                return new LoadBalancerBandwidthPackageAttachment(name, <any>undefined, { urn })
+            case "tencentcloud:Alb/rule:Rule":
+                return new Rule(name, <any>undefined, { urn })
+            case "tencentcloud:Alb/targetGroup:TargetGroup":
+                return new TargetGroup(name, <any>undefined, { urn })
+            case "tencentcloud:Alb/targetGroupTarget:TargetGroupTarget":
+                return new TargetGroupTarget(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
+pulumi.runtime.registerResourceModule("tencentcloud", "Alb/healthCheckTemplate", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Alb/listener", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Alb/listenerAdditionalCertificateAttachment", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Alb/loadBalancer", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Alb/loadBalancerBandwidthPackageAttachment", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Alb/rule", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Alb/targetGroup", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Alb/targetGroupTarget", _module)

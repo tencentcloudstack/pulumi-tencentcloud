@@ -3,6 +3,7 @@
 
 import builtins as _builtins
 import sys
+from collections.abc import Sequence
 from typing import Any, Optional
 
 import pulumi
@@ -14,13 +15,582 @@ else:
     pass
 
 __all__ = [
+    'GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityResult',
+    'GetSystemSecurityPoliciesSecurityPolicyResult',
+    'GetSystemSecurityPoliciesSecurityPolicyTagResult',
+    'GetZonesZoneResult',
+    'HealthCheckTemplateTag',
+    'ListenerAdditionalCertificateAttachmentTimeouts',
+    'ListenerDefaultAction',
+    'ListenerDefaultActionTargetGroupConfig',
+    'ListenerDefaultActionTargetGroupConfigTargetGroup',
+    'ListenerDefaultActionTargetGroupConfigTargetGroupStickySession',
+    'ListenerTag',
+    'ListenerTimeouts',
+    'ListenerXForwardedForConfig',
+    'LoadBalancerBandwidthPackageAttachmentTimeouts',
     'LoadBalancerDeletionProtection',
     'LoadBalancerLoadBalancerBillingConfig',
     'LoadBalancerModificationProtection',
     'LoadBalancerTag',
     'LoadBalancerTimeouts',
     'LoadBalancerZoneMapping',
+    'RuleAction',
+    'RuleActionFixedResponseConfig',
+    'RuleActionInsertHeaderConfig',
+    'RuleActionRedirectConfig',
+    'RuleActionRemoveHeaderConfig',
+    'RuleActionRewriteConfig',
+    'RuleActionTargetGroupConfig',
+    'RuleActionTargetGroupConfigTargetGroup',
+    'RuleActionTargetGroupConfigTargetGroupStickySession',
+    'RuleCondition',
+    'RuleConditionCookieConfig',
+    'RuleConditionHeaderConfig',
+    'RuleConditionQueryStringConfig',
+    'RuleTag',
+    'RuleTimeouts',
+    'TargetGroupHealthCheckConfig',
+    'TargetGroupStickySessionConfig',
+    'TargetGroupTag',
+    'TargetGroupTargetTimeouts',
+    'TargetGroupTimeouts',
 ]
+
+@pulumi.output_type
+class HealthCheckTemplateTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in HealthCheckTemplateTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        HealthCheckTemplateTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        HealthCheckTemplateTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: _builtins.str,
+                 tag_value: _builtins.str):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class ListenerAdditionalCertificateAttachmentTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        """
+        return pulumi.get(self, "delete")
+
+
+@pulumi.output_type
+class ListenerDefaultAction(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "targetGroupConfig":
+            suggest = "target_group_config"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ListenerDefaultAction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ListenerDefaultAction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ListenerDefaultAction.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 target_group_config: 'outputs.ListenerDefaultActionTargetGroupConfig',
+                 type: _builtins.str):
+        """
+        :param 'ListenerDefaultActionTargetGroupConfigArgs' target_group_config: Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+        :param _builtins.str type: Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+        """
+        pulumi.set(__self__, "target_group_config", target_group_config)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="targetGroupConfig")
+    def target_group_config(self) -> 'outputs.ListenerDefaultActionTargetGroupConfig':
+        """
+        Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+        """
+        return pulumi.get(self, "target_group_config")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class ListenerDefaultActionTargetGroupConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "targetGroups":
+            suggest = "target_groups"
+        elif key == "targetGroupStickySession":
+            suggest = "target_group_sticky_session"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ListenerDefaultActionTargetGroupConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ListenerDefaultActionTargetGroupConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ListenerDefaultActionTargetGroupConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 target_groups: Sequence['outputs.ListenerDefaultActionTargetGroupConfigTargetGroup'],
+                 target_group_sticky_session: Optional['outputs.ListenerDefaultActionTargetGroupConfigTargetGroupStickySession'] = None):
+        """
+        :param Sequence['ListenerDefaultActionTargetGroupConfigTargetGroupArgs'] target_groups: Target group list.
+        :param 'ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs' target_group_sticky_session: Session persistence between target groups.
+        """
+        pulumi.set(__self__, "target_groups", target_groups)
+        if target_group_sticky_session is not None:
+            pulumi.set(__self__, "target_group_sticky_session", target_group_sticky_session)
+
+    @_builtins.property
+    @pulumi.getter(name="targetGroups")
+    def target_groups(self) -> Sequence['outputs.ListenerDefaultActionTargetGroupConfigTargetGroup']:
+        """
+        Target group list.
+        """
+        return pulumi.get(self, "target_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="targetGroupStickySession")
+    def target_group_sticky_session(self) -> Optional['outputs.ListenerDefaultActionTargetGroupConfigTargetGroupStickySession']:
+        """
+        Session persistence between target groups.
+        """
+        return pulumi.get(self, "target_group_sticky_session")
+
+
+@pulumi.output_type
+class ListenerDefaultActionTargetGroupConfigTargetGroup(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "targetGroupId":
+            suggest = "target_group_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ListenerDefaultActionTargetGroupConfigTargetGroup. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ListenerDefaultActionTargetGroupConfigTargetGroup.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ListenerDefaultActionTargetGroupConfigTargetGroup.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 target_group_id: _builtins.str,
+                 weight: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str target_group_id: Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+        :param _builtins.int weight: Weight. Value range: [0, 100]. Default value: 10.
+        """
+        pulumi.set(__self__, "target_group_id", target_group_id)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter(name="targetGroupId")
+    def target_group_id(self) -> _builtins.str:
+        """
+        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+        """
+        return pulumi.get(self, "target_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> Optional[_builtins.int]:
+        """
+        Weight. Value range: [0, 100]. Default value: 10.
+        """
+        return pulumi.get(self, "weight")
+
+
+@pulumi.output_type
+class ListenerDefaultActionTargetGroupConfigTargetGroupStickySession(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 timeout: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool enabled: Whether to enable session persistence. Off by default.
+        :param _builtins.int timeout: Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if timeout is not None:
+            pulumi.set(__self__, "timeout", timeout)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether to enable session persistence. Off by default.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeout(self) -> Optional[_builtins.int]:
+        """
+        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+        """
+        return pulumi.get(self, "timeout")
+
+
+@pulumi.output_type
+class ListenerTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ListenerTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ListenerTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ListenerTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: _builtins.str,
+                 tag_value: _builtins.str):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class ListenerTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        :param _builtins.str update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class ListenerXForwardedForConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "xForwardedForAlbIdEnabled":
+            suggest = "x_forwarded_for_alb_id_enabled"
+        elif key == "xForwardedForClientSrcPortEnabled":
+            suggest = "x_forwarded_for_client_src_port_enabled"
+        elif key == "xForwardedForHostEnabled":
+            suggest = "x_forwarded_for_host_enabled"
+        elif key == "xForwardedForMode":
+            suggest = "x_forwarded_for_mode"
+        elif key == "xForwardedForPortEnabled":
+            suggest = "x_forwarded_for_port_enabled"
+        elif key == "xForwardedForProtoEnabled":
+            suggest = "x_forwarded_for_proto_enabled"
+        elif key == "xTencentClientIdnEnabled":
+            suggest = "x_tencent_client_idn_enabled"
+        elif key == "xTencentClientSdnEnabled":
+            suggest = "x_tencent_client_sdn_enabled"
+        elif key == "xTencentClientSerialEnabled":
+            suggest = "x_tencent_client_serial_enabled"
+        elif key == "xTencentClientVerifyEnabled":
+            suggest = "x_tencent_client_verify_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ListenerXForwardedForConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ListenerXForwardedForConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ListenerXForwardedForConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 x_forwarded_for_alb_id_enabled: Optional[_builtins.bool] = None,
+                 x_forwarded_for_client_src_port_enabled: Optional[_builtins.bool] = None,
+                 x_forwarded_for_host_enabled: Optional[_builtins.bool] = None,
+                 x_forwarded_for_mode: Optional[_builtins.str] = None,
+                 x_forwarded_for_port_enabled: Optional[_builtins.bool] = None,
+                 x_forwarded_for_proto_enabled: Optional[_builtins.bool] = None,
+                 x_tencent_client_idn_enabled: Optional[_builtins.bool] = None,
+                 x_tencent_client_sdn_enabled: Optional[_builtins.bool] = None,
+                 x_tencent_client_serial_enabled: Optional[_builtins.bool] = None,
+                 x_tencent_client_verify_enabled: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool x_forwarded_for_alb_id_enabled: Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+        :param _builtins.bool x_forwarded_for_client_src_port_enabled: Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+        :param _builtins.bool x_forwarded_for_host_enabled: Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+        :param _builtins.str x_forwarded_for_mode: Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+        :param _builtins.bool x_forwarded_for_port_enabled: Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+        :param _builtins.bool x_forwarded_for_proto_enabled: Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+        :param _builtins.bool x_tencent_client_idn_enabled: Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+        :param _builtins.bool x_tencent_client_sdn_enabled: Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+        :param _builtins.bool x_tencent_client_serial_enabled: Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+        :param _builtins.bool x_tencent_client_verify_enabled: Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+        """
+        if x_forwarded_for_alb_id_enabled is not None:
+            pulumi.set(__self__, "x_forwarded_for_alb_id_enabled", x_forwarded_for_alb_id_enabled)
+        if x_forwarded_for_client_src_port_enabled is not None:
+            pulumi.set(__self__, "x_forwarded_for_client_src_port_enabled", x_forwarded_for_client_src_port_enabled)
+        if x_forwarded_for_host_enabled is not None:
+            pulumi.set(__self__, "x_forwarded_for_host_enabled", x_forwarded_for_host_enabled)
+        if x_forwarded_for_mode is not None:
+            pulumi.set(__self__, "x_forwarded_for_mode", x_forwarded_for_mode)
+        if x_forwarded_for_port_enabled is not None:
+            pulumi.set(__self__, "x_forwarded_for_port_enabled", x_forwarded_for_port_enabled)
+        if x_forwarded_for_proto_enabled is not None:
+            pulumi.set(__self__, "x_forwarded_for_proto_enabled", x_forwarded_for_proto_enabled)
+        if x_tencent_client_idn_enabled is not None:
+            pulumi.set(__self__, "x_tencent_client_idn_enabled", x_tencent_client_idn_enabled)
+        if x_tencent_client_sdn_enabled is not None:
+            pulumi.set(__self__, "x_tencent_client_sdn_enabled", x_tencent_client_sdn_enabled)
+        if x_tencent_client_serial_enabled is not None:
+            pulumi.set(__self__, "x_tencent_client_serial_enabled", x_tencent_client_serial_enabled)
+        if x_tencent_client_verify_enabled is not None:
+            pulumi.set(__self__, "x_tencent_client_verify_enabled", x_tencent_client_verify_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedForAlbIdEnabled")
+    def x_forwarded_for_alb_id_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+        """
+        return pulumi.get(self, "x_forwarded_for_alb_id_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedForClientSrcPortEnabled")
+    def x_forwarded_for_client_src_port_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+        """
+        return pulumi.get(self, "x_forwarded_for_client_src_port_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedForHostEnabled")
+    def x_forwarded_for_host_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+        """
+        return pulumi.get(self, "x_forwarded_for_host_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedForMode")
+    def x_forwarded_for_mode(self) -> Optional[_builtins.str]:
+        """
+        Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+        """
+        return pulumi.get(self, "x_forwarded_for_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedForPortEnabled")
+    def x_forwarded_for_port_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+        """
+        return pulumi.get(self, "x_forwarded_for_port_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="xForwardedForProtoEnabled")
+    def x_forwarded_for_proto_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+        """
+        return pulumi.get(self, "x_forwarded_for_proto_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="xTencentClientIdnEnabled")
+    def x_tencent_client_idn_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+        """
+        return pulumi.get(self, "x_tencent_client_idn_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="xTencentClientSdnEnabled")
+    def x_tencent_client_sdn_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+        """
+        return pulumi.get(self, "x_tencent_client_sdn_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="xTencentClientSerialEnabled")
+    def x_tencent_client_serial_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+        """
+        return pulumi.get(self, "x_tencent_client_serial_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="xTencentClientVerifyEnabled")
+    def x_tencent_client_verify_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+        """
+        return pulumi.get(self, "x_tencent_client_verify_enabled")
+
+
+@pulumi.output_type
+class LoadBalancerBandwidthPackageAttachmentTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        """
+        return pulumi.get(self, "delete")
+
 
 @pulumi.output_type
 class LoadBalancerDeletionProtection(dict):
@@ -96,7 +666,7 @@ class LoadBalancerLoadBalancerBillingConfig(dict):
                  bandwidth_package_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str charge_type: Billing type of the instance. Valid value: `POSTPAID_BY_HOUR` (pay as you go). Note: this field may return null, indicating that no valid value can be obtained.
-        :param _builtins.str bandwidth_package_id: ID of the bandwidth package.
+        :param _builtins.str bandwidth_package_id: ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
         """
         pulumi.set(__self__, "charge_type", charge_type)
         if bandwidth_package_id is not None:
@@ -114,7 +684,7 @@ class LoadBalancerLoadBalancerBillingConfig(dict):
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> Optional[_builtins.str]:
         """
-        ID of the bandwidth package.
+        ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -318,5 +888,1422 @@ class LoadBalancerZoneMapping(dict):
         ID of the availability zone. Up to 10 availability zones are supported. If the current region supports 2 or more availability zones, at least 2 availability zones must be added. The information of an availability zone ID can be obtained through the DescribeZones API. Note: this field may return null, indicating that no valid value can be obtained.
         """
         return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class RuleAction(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fixedResponseConfig":
+            suggest = "fixed_response_config"
+        elif key == "insertHeaderConfig":
+            suggest = "insert_header_config"
+        elif key == "redirectConfig":
+            suggest = "redirect_config"
+        elif key == "removeHeaderConfig":
+            suggest = "remove_header_config"
+        elif key == "rewriteConfig":
+            suggest = "rewrite_config"
+        elif key == "targetGroupConfig":
+            suggest = "target_group_config"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuleAction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuleAction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuleAction.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 order: _builtins.int,
+                 type: _builtins.str,
+                 fixed_response_config: Optional['outputs.RuleActionFixedResponseConfig'] = None,
+                 insert_header_config: Optional['outputs.RuleActionInsertHeaderConfig'] = None,
+                 redirect_config: Optional['outputs.RuleActionRedirectConfig'] = None,
+                 remove_header_config: Optional['outputs.RuleActionRemoveHeaderConfig'] = None,
+                 rewrite_config: Optional['outputs.RuleActionRewriteConfig'] = None,
+                 target_group_config: Optional['outputs.RuleActionTargetGroupConfig'] = None):
+        """
+        :param _builtins.int order: Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+        :param _builtins.str type: Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+        :param 'RuleActionFixedResponseConfigArgs' fixed_response_config: Fixed response content configuration.
+        :param 'RuleActionInsertHeaderConfigArgs' insert_header_config: Insert HTTP Header configuration.
+        :param 'RuleActionRedirectConfigArgs' redirect_config: Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+        :param 'RuleActionRemoveHeaderConfigArgs' remove_header_config: Delete HTTP Header configuration.
+        :param 'RuleActionRewriteConfigArgs' rewrite_config: Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+        :param 'RuleActionTargetGroupConfigArgs' target_group_config: Forwarding target group configuration.
+        """
+        pulumi.set(__self__, "order", order)
+        pulumi.set(__self__, "type", type)
+        if fixed_response_config is not None:
+            pulumi.set(__self__, "fixed_response_config", fixed_response_config)
+        if insert_header_config is not None:
+            pulumi.set(__self__, "insert_header_config", insert_header_config)
+        if redirect_config is not None:
+            pulumi.set(__self__, "redirect_config", redirect_config)
+        if remove_header_config is not None:
+            pulumi.set(__self__, "remove_header_config", remove_header_config)
+        if rewrite_config is not None:
+            pulumi.set(__self__, "rewrite_config", rewrite_config)
+        if target_group_config is not None:
+            pulumi.set(__self__, "target_group_config", target_group_config)
+
+    @_builtins.property
+    @pulumi.getter
+    def order(self) -> _builtins.int:
+        """
+        Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+        """
+        return pulumi.get(self, "order")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="fixedResponseConfig")
+    def fixed_response_config(self) -> Optional['outputs.RuleActionFixedResponseConfig']:
+        """
+        Fixed response content configuration.
+        """
+        return pulumi.get(self, "fixed_response_config")
+
+    @_builtins.property
+    @pulumi.getter(name="insertHeaderConfig")
+    def insert_header_config(self) -> Optional['outputs.RuleActionInsertHeaderConfig']:
+        """
+        Insert HTTP Header configuration.
+        """
+        return pulumi.get(self, "insert_header_config")
+
+    @_builtins.property
+    @pulumi.getter(name="redirectConfig")
+    def redirect_config(self) -> Optional['outputs.RuleActionRedirectConfig']:
+        """
+        Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+        """
+        return pulumi.get(self, "redirect_config")
+
+    @_builtins.property
+    @pulumi.getter(name="removeHeaderConfig")
+    def remove_header_config(self) -> Optional['outputs.RuleActionRemoveHeaderConfig']:
+        """
+        Delete HTTP Header configuration.
+        """
+        return pulumi.get(self, "remove_header_config")
+
+    @_builtins.property
+    @pulumi.getter(name="rewriteConfig")
+    def rewrite_config(self) -> Optional['outputs.RuleActionRewriteConfig']:
+        """
+        Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+        """
+        return pulumi.get(self, "rewrite_config")
+
+    @_builtins.property
+    @pulumi.getter(name="targetGroupConfig")
+    def target_group_config(self) -> Optional['outputs.RuleActionTargetGroupConfig']:
+        """
+        Forwarding target group configuration.
+        """
+        return pulumi.get(self, "target_group_config")
+
+
+@pulumi.output_type
+class RuleActionFixedResponseConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "httpCode":
+            suggest = "http_code"
+        elif key == "contentType":
+            suggest = "content_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuleActionFixedResponseConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuleActionFixedResponseConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuleActionFixedResponseConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 http_code: _builtins.int,
+                 content: Optional[_builtins.str] = None,
+                 content_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int http_code: HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+        :param _builtins.str content: Fixed content returned. Supports only ASCII characters, up to 1 KB.
+        :param _builtins.str content_type: Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+        """
+        pulumi.set(__self__, "http_code", http_code)
+        if content is not None:
+            pulumi.set(__self__, "content", content)
+        if content_type is not None:
+            pulumi.set(__self__, "content_type", content_type)
+
+    @_builtins.property
+    @pulumi.getter(name="httpCode")
+    def http_code(self) -> _builtins.int:
+        """
+        HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+        """
+        return pulumi.get(self, "http_code")
+
+    @_builtins.property
+    @pulumi.getter
+    def content(self) -> Optional[_builtins.str]:
+        """
+        Fixed content returned. Supports only ASCII characters, up to 1 KB.
+        """
+        return pulumi.get(self, "content")
+
+    @_builtins.property
+    @pulumi.getter(name="contentType")
+    def content_type(self) -> Optional[_builtins.str]:
+        """
+        Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+        """
+        return pulumi.get(self, "content_type")
+
+
+@pulumi.output_type
+class RuleActionInsertHeaderConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "valueType":
+            suggest = "value_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuleActionInsertHeaderConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuleActionInsertHeaderConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuleActionInsertHeaderConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str,
+                 value_type: _builtins.str):
+        """
+        :param _builtins.str key: Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+        :param _builtins.str value: Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \\ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \\.
+        :param _builtins.str value_type: Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+        pulumi.set(__self__, "value_type", value_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \\ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \\.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter(name="valueType")
+    def value_type(self) -> _builtins.str:
+        """
+        Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+        """
+        return pulumi.get(self, "value_type")
+
+
+@pulumi.output_type
+class RuleActionRedirectConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "httpCode":
+            suggest = "http_code"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuleActionRedirectConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuleActionRedirectConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuleActionRedirectConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 http_code: _builtins.int,
+                 host: Optional[_builtins.str] = None,
+                 path: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.str] = None,
+                 protocol: Optional[_builtins.str] = None,
+                 query: Optional[_builtins.str] = None):
+        """
+        :param _builtins.int http_code: HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+        :param _builtins.str host: Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+        :param _builtins.str path: Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+        :param _builtins.str port: The port for redirection. Default value: ${port}. Value range: 1-65535.
+        :param _builtins.str protocol: Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+        :param _builtins.str query: Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+        """
+        pulumi.set(__self__, "http_code", http_code)
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if protocol is not None:
+            pulumi.set(__self__, "protocol", protocol)
+        if query is not None:
+            pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter(name="httpCode")
+    def http_code(self) -> _builtins.int:
+        """
+        HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+        """
+        return pulumi.get(self, "http_code")
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> Optional[_builtins.str]:
+        """
+        Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.str]:
+        """
+        The port for redirection. Default value: ${port}. Value range: 1-65535.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> Optional[_builtins.str]:
+        """
+        Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+        """
+        return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> Optional[_builtins.str]:
+        """
+        Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+        """
+        return pulumi.get(self, "query")
+
+
+@pulumi.output_type
+class RuleActionRemoveHeaderConfig(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str):
+        """
+        :param _builtins.str key: Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+        """
+        pulumi.set(__self__, "key", key)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+        """
+        return pulumi.get(self, "key")
+
+
+@pulumi.output_type
+class RuleActionRewriteConfig(dict):
+    def __init__(__self__, *,
+                 host: Optional[_builtins.str] = None,
+                 path: Optional[_builtins.str] = None,
+                 query: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str host: Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+        :param _builtins.str path: Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+        :param _builtins.str query: Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+        """
+        if host is not None:
+            pulumi.set(__self__, "host", host)
+        if path is not None:
+            pulumi.set(__self__, "path", path)
+        if query is not None:
+            pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter
+    def host(self) -> Optional[_builtins.str]:
+        """
+        Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+        """
+        return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> Optional[_builtins.str]:
+        """
+        Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> Optional[_builtins.str]:
+        """
+        Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+        """
+        return pulumi.get(self, "query")
+
+
+@pulumi.output_type
+class RuleActionTargetGroupConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "targetGroups":
+            suggest = "target_groups"
+        elif key == "targetGroupStickySession":
+            suggest = "target_group_sticky_session"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuleActionTargetGroupConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuleActionTargetGroupConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuleActionTargetGroupConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 target_groups: Sequence['outputs.RuleActionTargetGroupConfigTargetGroup'],
+                 target_group_sticky_session: Optional['outputs.RuleActionTargetGroupConfigTargetGroupStickySession'] = None):
+        """
+        :param Sequence['RuleActionTargetGroupConfigTargetGroupArgs'] target_groups: Target group list.
+        :param 'RuleActionTargetGroupConfigTargetGroupStickySessionArgs' target_group_sticky_session: Session persistence between target groups.
+        """
+        pulumi.set(__self__, "target_groups", target_groups)
+        if target_group_sticky_session is not None:
+            pulumi.set(__self__, "target_group_sticky_session", target_group_sticky_session)
+
+    @_builtins.property
+    @pulumi.getter(name="targetGroups")
+    def target_groups(self) -> Sequence['outputs.RuleActionTargetGroupConfigTargetGroup']:
+        """
+        Target group list.
+        """
+        return pulumi.get(self, "target_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="targetGroupStickySession")
+    def target_group_sticky_session(self) -> Optional['outputs.RuleActionTargetGroupConfigTargetGroupStickySession']:
+        """
+        Session persistence between target groups.
+        """
+        return pulumi.get(self, "target_group_sticky_session")
+
+
+@pulumi.output_type
+class RuleActionTargetGroupConfigTargetGroup(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "targetGroupId":
+            suggest = "target_group_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuleActionTargetGroupConfigTargetGroup. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuleActionTargetGroupConfigTargetGroup.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuleActionTargetGroupConfigTargetGroup.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 target_group_id: _builtins.str,
+                 weight: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str target_group_id: Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+        :param _builtins.int weight: Weight. Value range: [0, 100]. Default value: 10.
+        """
+        pulumi.set(__self__, "target_group_id", target_group_id)
+        if weight is not None:
+            pulumi.set(__self__, "weight", weight)
+
+    @_builtins.property
+    @pulumi.getter(name="targetGroupId")
+    def target_group_id(self) -> _builtins.str:
+        """
+        Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+        """
+        return pulumi.get(self, "target_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def weight(self) -> Optional[_builtins.int]:
+        """
+        Weight. Value range: [0, 100]. Default value: 10.
+        """
+        return pulumi.get(self, "weight")
+
+
+@pulumi.output_type
+class RuleActionTargetGroupConfigTargetGroupStickySession(dict):
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 timeout: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool enabled: Whether to enable session persistence. Off by default.
+        :param _builtins.int timeout: Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if timeout is not None:
+            pulumi.set(__self__, "timeout", timeout)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether to enable session persistence. Off by default.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def timeout(self) -> Optional[_builtins.int]:
+        """
+        Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+        """
+        return pulumi.get(self, "timeout")
+
+
+@pulumi.output_type
+class RuleCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cookieConfigs":
+            suggest = "cookie_configs"
+        elif key == "headerConfig":
+            suggest = "header_config"
+        elif key == "hostConfigs":
+            suggest = "host_configs"
+        elif key == "methodConfigs":
+            suggest = "method_configs"
+        elif key == "pathConfigs":
+            suggest = "path_configs"
+        elif key == "queryStringConfigs":
+            suggest = "query_string_configs"
+        elif key == "sourceIpConfigs":
+            suggest = "source_ip_configs"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuleCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuleCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuleCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 type: _builtins.str,
+                 cookie_configs: Optional[Sequence['outputs.RuleConditionCookieConfig']] = None,
+                 header_config: Optional['outputs.RuleConditionHeaderConfig'] = None,
+                 host_configs: Optional[Sequence[_builtins.str]] = None,
+                 method_configs: Optional[Sequence[_builtins.str]] = None,
+                 path_configs: Optional[Sequence[_builtins.str]] = None,
+                 query_string_configs: Optional[Sequence['outputs.RuleConditionQueryStringConfig']] = None,
+                 source_ip_configs: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str type: Forwarding condition type. Valid values: Host: host. Path: Path. Header: HTTP header field. QueryString: HTTP query string. Method: Request method. Cookie:Cookie. SourceIp: Source IP.
+        :param Sequence['RuleConditionCookieConfigArgs'] cookie_configs: Cookie configuration.
+        :param 'RuleConditionHeaderConfigArgs' header_config: HTTP Header configuration.
+        :param Sequence[_builtins.str] host_configs: Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \\ ^ *! $ & | ( ) [ ]. Wildcard matching. An asterisk (*) matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+        :param Sequence[_builtins.str] method_configs: Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+        :param Sequence[_builtins.str] path_configs: Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with `~`. A `~` at the beginning means case-sensitive, and `~*` at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+        :param Sequence['RuleConditionQueryStringConfigArgs'] query_string_configs: Query string configuration.
+        :param Sequence[_builtins.str] source_ip_configs: Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+        """
+        pulumi.set(__self__, "type", type)
+        if cookie_configs is not None:
+            pulumi.set(__self__, "cookie_configs", cookie_configs)
+        if header_config is not None:
+            pulumi.set(__self__, "header_config", header_config)
+        if host_configs is not None:
+            pulumi.set(__self__, "host_configs", host_configs)
+        if method_configs is not None:
+            pulumi.set(__self__, "method_configs", method_configs)
+        if path_configs is not None:
+            pulumi.set(__self__, "path_configs", path_configs)
+        if query_string_configs is not None:
+            pulumi.set(__self__, "query_string_configs", query_string_configs)
+        if source_ip_configs is not None:
+            pulumi.set(__self__, "source_ip_configs", source_ip_configs)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        Forwarding condition type. Valid values: Host: host. Path: Path. Header: HTTP header field. QueryString: HTTP query string. Method: Request method. Cookie:Cookie. SourceIp: Source IP.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="cookieConfigs")
+    def cookie_configs(self) -> Optional[Sequence['outputs.RuleConditionCookieConfig']]:
+        """
+        Cookie configuration.
+        """
+        return pulumi.get(self, "cookie_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="headerConfig")
+    def header_config(self) -> Optional['outputs.RuleConditionHeaderConfig']:
+        """
+        HTTP Header configuration.
+        """
+        return pulumi.get(self, "header_config")
+
+    @_builtins.property
+    @pulumi.getter(name="hostConfigs")
+    def host_configs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \\ ^ *! $ & | ( ) [ ]. Wildcard matching. An asterisk (*) matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+        """
+        return pulumi.get(self, "host_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="methodConfigs")
+    def method_configs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+        """
+        return pulumi.get(self, "method_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="pathConfigs")
+    def path_configs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with `~`. A `~` at the beginning means case-sensitive, and `~*` at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+        """
+        return pulumi.get(self, "path_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="queryStringConfigs")
+    def query_string_configs(self) -> Optional[Sequence['outputs.RuleConditionQueryStringConfig']]:
+        """
+        Query string configuration.
+        """
+        return pulumi.get(self, "query_string_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceIpConfigs")
+    def source_ip_configs(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+        """
+        return pulumi.get(self, "source_ip_configs")
+
+
+@pulumi.output_type
+class RuleConditionCookieConfig(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Key of the Cookie, 1-64 characters, supporting letters, digits, and underscores.
+        :param _builtins.str value: Cookie value, 1-128 characters in length, supporting printable characters.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Key of the Cookie, 1-64 characters, supporting letters, digits, and underscores.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Cookie value, 1-128 characters in length, supporting printable characters.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class RuleConditionHeaderConfig(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        :param _builtins.str key: Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+        :param Sequence[_builtins.str] values: Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class RuleConditionQueryStringConfig(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: Key of the query string. Length: 1-16 characters. Supports printable characters. Does not support spaces or #[]{}\\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+        :param _builtins.str value: Value of the query string. Length: 1-128 characters. Supports printable characters. Does not support spaces or #[]{}\\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        Key of the query string. Length: 1-16 characters. Supports printable characters. Does not support spaces or #[]{}\\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value of the query string. Length: 1-128 characters. Supports printable characters. Does not support spaces or #[]{}\\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class RuleTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuleTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuleTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuleTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: _builtins.str,
+                 tag_value: _builtins.str):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class RuleTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        :param _builtins.str update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class TargetGroupHealthCheckConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "healthCheckEnabled":
+            suggest = "health_check_enabled"
+        elif key == "healthCheckCodes":
+            suggest = "health_check_codes"
+        elif key == "healthCheckHealthyThreshold":
+            suggest = "health_check_healthy_threshold"
+        elif key == "healthCheckHost":
+            suggest = "health_check_host"
+        elif key == "healthCheckHttpVersion":
+            suggest = "health_check_http_version"
+        elif key == "healthCheckInterval":
+            suggest = "health_check_interval"
+        elif key == "healthCheckMethod":
+            suggest = "health_check_method"
+        elif key == "healthCheckPath":
+            suggest = "health_check_path"
+        elif key == "healthCheckPort":
+            suggest = "health_check_port"
+        elif key == "healthCheckProtocol":
+            suggest = "health_check_protocol"
+        elif key == "healthCheckTimeout":
+            suggest = "health_check_timeout"
+        elif key == "healthCheckUnhealthyThreshold":
+            suggest = "health_check_unhealthy_threshold"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TargetGroupHealthCheckConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TargetGroupHealthCheckConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TargetGroupHealthCheckConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 health_check_enabled: _builtins.bool,
+                 health_check_codes: Optional[Sequence[_builtins.str]] = None,
+                 health_check_healthy_threshold: Optional[_builtins.int] = None,
+                 health_check_host: Optional[_builtins.str] = None,
+                 health_check_http_version: Optional[_builtins.str] = None,
+                 health_check_interval: Optional[_builtins.int] = None,
+                 health_check_method: Optional[_builtins.str] = None,
+                 health_check_path: Optional[_builtins.str] = None,
+                 health_check_port: Optional[_builtins.int] = None,
+                 health_check_protocol: Optional[_builtins.str] = None,
+                 health_check_timeout: Optional[_builtins.int] = None,
+                 health_check_unhealthy_threshold: Optional[_builtins.int] = None):
+        """
+        :param _builtins.bool health_check_enabled: Whether to enable the health check. - **true**: enable. - **false**: not enabled.
+        :param Sequence[_builtins.str] health_check_codes: Health check status code. Value: - When the health check protocol is **HTTP/HTTPS**: - **http_1xx** - **http_2xx** (default value) - **http_3xx** - **http_4xx** - **http_5xx** - When the health check protocol is **gRPC**: default value: 12, value range: 0-99. The input value can be a numerical value, multiple values, a range, or a composite of these, for example: - **"20"** - **"0-99"** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+        :param _builtins.int health_check_healthy_threshold: Threshold for determining backend service health. After the number of consecutive successful health checks reaches this value, the backend service status changes from **unhealthy** to **healthy**. Value range: **2**-**10**. Default value: **2**.
+        :param _builtins.str health_check_host: Health check domain. If this parameter is not set, the intranet IP of the backend service is used as the health check address by default. Domain restriction: -Length limit: **1-255** characters. - It can contain lowercase letters, digits, hyphens (-), and half-width periods (.). -At least one half-width period (.) is required, and it cannot appear at the beginning or end. -The rightmost domain tag can only contain letters. It cannot contain digits or en dashes (-). -En dash (-) cannot appear at the beginning or end. >This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+        :param _builtins.str health_check_http_version: HTTP version for health check. - **HTTP1.1** (default) - **HTTP1.0** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+        :param _builtins.int health_check_interval: Health check interval. Unit: second. Valid values: **2**-**300**. Default value: **5**.
+        :param _builtins.str health_check_method: Health check method. Valid values: - **GET** - **HEAD** (default value) > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+        :param _builtins.str health_check_path: Forwarding rule path for health check. Length: 1-80 characters. Only letters, digits, characters `-/.%?#&=` and extended characters `_;~!()*[]@$^:',+` can be used. The URL must start with a forward slash (/). > The forwarding rule path parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+        :param _builtins.int health_check_port: Health check accesses the backend server port. Valid values: **0-65535**. Default value: **0**, which indicates the backend server port.
+        :param _builtins.str health_check_protocol: Health check protocol. Valid values: - **HTTP** (default): Simulate browser access requests by sending HEAD or GET requests to check whether the server application is healthy. - **HTTPS**: Checks the health of a server application by sending HEAD or GET requests to simulate browser access requests. (Encrypts data and is more secure compared with HTTP.) - **TCP**: Detect whether the server port is alive by sending SYN handshake messages. - **GRPC**: Check whether the server application is healthy by sending a POST request. - **GRPCS**: Send a POST request to check whether the server application is healthy.
+        :param _builtins.int health_check_timeout: timeout period for health check. Unit: seconds. Valid values: **2**-**60**. Default value: **2**.
+        :param _builtins.int health_check_unhealthy_threshold: Threshold for determining an unhealthy backend service. The backend service status changes from **healthy** to **unhealthy** after the health check fails this number of consecutive times. Value range: **2**-**10**. Default value: **2**.
+        """
+        pulumi.set(__self__, "health_check_enabled", health_check_enabled)
+        if health_check_codes is not None:
+            pulumi.set(__self__, "health_check_codes", health_check_codes)
+        if health_check_healthy_threshold is not None:
+            pulumi.set(__self__, "health_check_healthy_threshold", health_check_healthy_threshold)
+        if health_check_host is not None:
+            pulumi.set(__self__, "health_check_host", health_check_host)
+        if health_check_http_version is not None:
+            pulumi.set(__self__, "health_check_http_version", health_check_http_version)
+        if health_check_interval is not None:
+            pulumi.set(__self__, "health_check_interval", health_check_interval)
+        if health_check_method is not None:
+            pulumi.set(__self__, "health_check_method", health_check_method)
+        if health_check_path is not None:
+            pulumi.set(__self__, "health_check_path", health_check_path)
+        if health_check_port is not None:
+            pulumi.set(__self__, "health_check_port", health_check_port)
+        if health_check_protocol is not None:
+            pulumi.set(__self__, "health_check_protocol", health_check_protocol)
+        if health_check_timeout is not None:
+            pulumi.set(__self__, "health_check_timeout", health_check_timeout)
+        if health_check_unhealthy_threshold is not None:
+            pulumi.set(__self__, "health_check_unhealthy_threshold", health_check_unhealthy_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckEnabled")
+    def health_check_enabled(self) -> _builtins.bool:
+        """
+        Whether to enable the health check. - **true**: enable. - **false**: not enabled.
+        """
+        return pulumi.get(self, "health_check_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckCodes")
+    def health_check_codes(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Health check status code. Value: - When the health check protocol is **HTTP/HTTPS**: - **http_1xx** - **http_2xx** (default value) - **http_3xx** - **http_4xx** - **http_5xx** - When the health check protocol is **gRPC**: default value: 12, value range: 0-99. The input value can be a numerical value, multiple values, a range, or a composite of these, for example: - **"20"** - **"0-99"** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+        """
+        return pulumi.get(self, "health_check_codes")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckHealthyThreshold")
+    def health_check_healthy_threshold(self) -> Optional[_builtins.int]:
+        """
+        Threshold for determining backend service health. After the number of consecutive successful health checks reaches this value, the backend service status changes from **unhealthy** to **healthy**. Value range: **2**-**10**. Default value: **2**.
+        """
+        return pulumi.get(self, "health_check_healthy_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckHost")
+    def health_check_host(self) -> Optional[_builtins.str]:
+        """
+        Health check domain. If this parameter is not set, the intranet IP of the backend service is used as the health check address by default. Domain restriction: -Length limit: **1-255** characters. - It can contain lowercase letters, digits, hyphens (-), and half-width periods (.). -At least one half-width period (.) is required, and it cannot appear at the beginning or end. -The rightmost domain tag can only contain letters. It cannot contain digits or en dashes (-). -En dash (-) cannot appear at the beginning or end. >This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+        """
+        return pulumi.get(self, "health_check_host")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckHttpVersion")
+    def health_check_http_version(self) -> Optional[_builtins.str]:
+        """
+        HTTP version for health check. - **HTTP1.1** (default) - **HTTP1.0** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+        """
+        return pulumi.get(self, "health_check_http_version")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckInterval")
+    def health_check_interval(self) -> Optional[_builtins.int]:
+        """
+        Health check interval. Unit: second. Valid values: **2**-**300**. Default value: **5**.
+        """
+        return pulumi.get(self, "health_check_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckMethod")
+    def health_check_method(self) -> Optional[_builtins.str]:
+        """
+        Health check method. Valid values: - **GET** - **HEAD** (default value) > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+        """
+        return pulumi.get(self, "health_check_method")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckPath")
+    def health_check_path(self) -> Optional[_builtins.str]:
+        """
+        Forwarding rule path for health check. Length: 1-80 characters. Only letters, digits, characters `-/.%?#&=` and extended characters `_;~!()*[]@$^:',+` can be used. The URL must start with a forward slash (/). > The forwarding rule path parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+        """
+        return pulumi.get(self, "health_check_path")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckPort")
+    def health_check_port(self) -> Optional[_builtins.int]:
+        """
+        Health check accesses the backend server port. Valid values: **0-65535**. Default value: **0**, which indicates the backend server port.
+        """
+        return pulumi.get(self, "health_check_port")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckProtocol")
+    def health_check_protocol(self) -> Optional[_builtins.str]:
+        """
+        Health check protocol. Valid values: - **HTTP** (default): Simulate browser access requests by sending HEAD or GET requests to check whether the server application is healthy. - **HTTPS**: Checks the health of a server application by sending HEAD or GET requests to simulate browser access requests. (Encrypts data and is more secure compared with HTTP.) - **TCP**: Detect whether the server port is alive by sending SYN handshake messages. - **GRPC**: Check whether the server application is healthy by sending a POST request. - **GRPCS**: Send a POST request to check whether the server application is healthy.
+        """
+        return pulumi.get(self, "health_check_protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckTimeout")
+    def health_check_timeout(self) -> Optional[_builtins.int]:
+        """
+        timeout period for health check. Unit: seconds. Valid values: **2**-**60**. Default value: **2**.
+        """
+        return pulumi.get(self, "health_check_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="healthCheckUnhealthyThreshold")
+    def health_check_unhealthy_threshold(self) -> Optional[_builtins.int]:
+        """
+        Threshold for determining an unhealthy backend service. The backend service status changes from **healthy** to **unhealthy** after the health check fails this number of consecutive times. Value range: **2**-**10**. Default value: **2**.
+        """
+        return pulumi.get(self, "health_check_unhealthy_threshold")
+
+
+@pulumi.output_type
+class TargetGroupStickySessionConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "stickySessionEnabled":
+            suggest = "sticky_session_enabled"
+        elif key == "cookieTimeout":
+            suggest = "cookie_timeout"
+        elif key == "stickySessionType":
+            suggest = "sticky_session_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TargetGroupStickySessionConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TargetGroupStickySessionConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TargetGroupStickySessionConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 sticky_session_enabled: _builtins.bool,
+                 cookie: Optional[_builtins.str] = None,
+                 cookie_timeout: Optional[_builtins.int] = None,
+                 sticky_session_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool sticky_session_enabled: Whether to enable session persistence. - **true**: enabled. - **false**: not enabled.
+        :param _builtins.str cookie: Custom Cookie name. Length: 1-255 characters. It can only contain English letters and digits, and cannot be `tgw_l7_tg_route`. This field is a reserved field for the session persistence Cookie between target groups. >This parameter takes effect only when **StickySessionEnabled** is **true**. Note: `DescribeTargetGroups` never echoes this field back (in either session-persistence state), so a refreshed state keeps the configured value and an imported resource cannot recover it: after `pulumi import` the state holds no cookie and the plan is kept free of a diff, so the configured value is only sent on the next write. Once the state holds a cookie, a change to it shows up as a normal diff.
+        :param _builtins.int cookie_timeout: Session hold time. Value range: **1-86400**. Unit: **seconds**. Default value: **1000**. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+        :param _builtins.str sticky_session_type: Session persistence type (the way cookies are handled). - **Insert** (default value): Embed a Cookie. When a client accesses the backend service for the first time, the application CLB will embed a Cookie in the Return Request. The next time the client carries this Cookie in a request, load balancing will forward the request to the same backend service as last time. - **Rewrite**: Rewrite the Cookie. Load balancing rewrites the user-defined Cookie. The next client request carries the Cookie, and load balancing forwards the request to the same backend service as the last request. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+        """
+        pulumi.set(__self__, "sticky_session_enabled", sticky_session_enabled)
+        if cookie is not None:
+            pulumi.set(__self__, "cookie", cookie)
+        if cookie_timeout is not None:
+            pulumi.set(__self__, "cookie_timeout", cookie_timeout)
+        if sticky_session_type is not None:
+            pulumi.set(__self__, "sticky_session_type", sticky_session_type)
+
+    @_builtins.property
+    @pulumi.getter(name="stickySessionEnabled")
+    def sticky_session_enabled(self) -> _builtins.bool:
+        """
+        Whether to enable session persistence. - **true**: enabled. - **false**: not enabled.
+        """
+        return pulumi.get(self, "sticky_session_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def cookie(self) -> Optional[_builtins.str]:
+        """
+        Custom Cookie name. Length: 1-255 characters. It can only contain English letters and digits, and cannot be `tgw_l7_tg_route`. This field is a reserved field for the session persistence Cookie between target groups. >This parameter takes effect only when **StickySessionEnabled** is **true**. Note: `DescribeTargetGroups` never echoes this field back (in either session-persistence state), so a refreshed state keeps the configured value and an imported resource cannot recover it: after `pulumi import` the state holds no cookie and the plan is kept free of a diff, so the configured value is only sent on the next write. Once the state holds a cookie, a change to it shows up as a normal diff.
+        """
+        return pulumi.get(self, "cookie")
+
+    @_builtins.property
+    @pulumi.getter(name="cookieTimeout")
+    def cookie_timeout(self) -> Optional[_builtins.int]:
+        """
+        Session hold time. Value range: **1-86400**. Unit: **seconds**. Default value: **1000**. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+        """
+        return pulumi.get(self, "cookie_timeout")
+
+    @_builtins.property
+    @pulumi.getter(name="stickySessionType")
+    def sticky_session_type(self) -> Optional[_builtins.str]:
+        """
+        Session persistence type (the way cookies are handled). - **Insert** (default value): Embed a Cookie. When a client accesses the backend service for the first time, the application CLB will embed a Cookie in the Return Request. The next time the client carries this Cookie in a request, load balancing will forward the request to the same backend service as last time. - **Rewrite**: Rewrite the Cookie. Load balancing rewrites the user-defined Cookie. The next client request carries the Cookie, and load balancing forwards the request to the same backend service as the last request. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+        """
+        return pulumi.get(self, "sticky_session_type")
+
+
+@pulumi.output_type
+class TargetGroupTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValue":
+            suggest = "tag_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TargetGroupTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TargetGroupTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TargetGroupTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 tag_key: _builtins.str,
+                 tag_value: _builtins.str):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class TargetGroupTargetTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        :param _builtins.str update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class TargetGroupTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        :param _builtins.str delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        :param _builtins.str update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityResult(dict):
+    def __init__(__self__, *,
+                 ciphers: Sequence[_builtins.str],
+                 tls_version: _builtins.str):
+        """
+        :param Sequence[_builtins.str] ciphers: List of supported cipher suites.
+        :param _builtins.str tls_version: Supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3.
+        """
+        pulumi.set(__self__, "ciphers", ciphers)
+        pulumi.set(__self__, "tls_version", tls_version)
+
+    @_builtins.property
+    @pulumi.getter
+    def ciphers(self) -> Sequence[_builtins.str]:
+        """
+        List of supported cipher suites.
+        """
+        return pulumi.get(self, "ciphers")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsVersion")
+    def tls_version(self) -> _builtins.str:
+        """
+        Supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3.
+        """
+        return pulumi.get(self, "tls_version")
+
+
+@pulumi.output_type
+class GetSystemSecurityPoliciesSecurityPolicyResult(dict):
+    def __init__(__self__, *,
+                 ciphers: Sequence[_builtins.str],
+                 create_time: _builtins.str,
+                 security_policy_id: _builtins.str,
+                 security_policy_name: _builtins.str,
+                 status: _builtins.str,
+                 tags: Sequence['outputs.GetSystemSecurityPoliciesSecurityPolicyTagResult'],
+                 tls_versions: Sequence[_builtins.str]):
+        """
+        :param Sequence[_builtins.str] ciphers: Set of supported cipher suites. Supported encryption suite, which depends on the TLSVersions value. Cipher only needs to be supported by any passed-in TLSVersions. Description: If TLSv1.3 is selected, the Cipher list must contain ciphers supported by TLSv1.3. Call the DescribeSecurityPolicyCapabilities API to get the supported encryption suite list. The order of the returned cipher suites is not significant.
+        :param _builtins.str create_time: Creation time.
+        :param _builtins.str security_policy_id: Security policy ID. System security policies use fixed names such as tls-cipher-policy(default); the tls- followed by 8 alphanumeric characters format only applies to custom security policies.
+        :param _builtins.str security_policy_name: Security policy name. It must be 2-128 English or Chinese characters, starting with letters or Chinese characters. It can consist of digits, half-width periods (.), underscores (_), and dashes (-).
+        :param _builtins.str status: Security policy status. The current API most often returns Active, which means the security policy is in available status.
+        :param Sequence['GetSystemSecurityPoliciesSecurityPolicyTagArgs'] tags: Tag information.
+        :param Sequence[_builtins.str] tls_versions: Set of supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. The order of the returned versions is not significant.
+        """
+        pulumi.set(__self__, "ciphers", ciphers)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "security_policy_id", security_policy_id)
+        pulumi.set(__self__, "security_policy_name", security_policy_name)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "tls_versions", tls_versions)
+
+    @_builtins.property
+    @pulumi.getter
+    def ciphers(self) -> Sequence[_builtins.str]:
+        """
+        Set of supported cipher suites. Supported encryption suite, which depends on the TLSVersions value. Cipher only needs to be supported by any passed-in TLSVersions. Description: If TLSv1.3 is selected, the Cipher list must contain ciphers supported by TLSv1.3. Call the DescribeSecurityPolicyCapabilities API to get the supported encryption suite list. The order of the returned cipher suites is not significant.
+        """
+        return pulumi.get(self, "ciphers")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        Creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="securityPolicyId")
+    def security_policy_id(self) -> _builtins.str:
+        """
+        Security policy ID. System security policies use fixed names such as tls-cipher-policy(default); the tls- followed by 8 alphanumeric characters format only applies to custom security policies.
+        """
+        return pulumi.get(self, "security_policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="securityPolicyName")
+    def security_policy_name(self) -> _builtins.str:
+        """
+        Security policy name. It must be 2-128 English or Chinese characters, starting with letters or Chinese characters. It can consist of digits, half-width periods (.), underscores (_), and dashes (-).
+        """
+        return pulumi.get(self, "security_policy_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Security policy status. The current API most often returns Active, which means the security policy is in available status.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence['outputs.GetSystemSecurityPoliciesSecurityPolicyTagResult']:
+        """
+        Tag information.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsVersions")
+    def tls_versions(self) -> Sequence[_builtins.str]:
+        """
+        Set of supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. The order of the returned versions is not significant.
+        """
+        return pulumi.get(self, "tls_versions")
+
+
+@pulumi.output_type
+class GetSystemSecurityPoliciesSecurityPolicyTagResult(dict):
+    def __init__(__self__, *,
+                 tag_key: _builtins.str,
+                 tag_value: _builtins.str):
+        """
+        :param _builtins.str tag_key: Tag key.
+        :param _builtins.str tag_value: Tag value.
+        """
+        pulumi.set(__self__, "tag_key", tag_key)
+        pulumi.set(__self__, "tag_value", tag_value)
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> _builtins.str:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValue")
+    def tag_value(self) -> _builtins.str:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "tag_value")
+
+
+@pulumi.output_type
+class GetZonesZoneResult(dict):
+    def __init__(__self__, *,
+                 local_name: _builtins.str,
+                 zone_id: _builtins.str,
+                 zone_status: _builtins.str):
+        """
+        :param _builtins.str local_name: AZ name.
+        :param _builtins.str zone_id: AZ ID.
+        :param _builtins.str zone_status: Availability zone status.
+        """
+        pulumi.set(__self__, "local_name", local_name)
+        pulumi.set(__self__, "zone_id", zone_id)
+        pulumi.set(__self__, "zone_status", zone_status)
+
+    @_builtins.property
+    @pulumi.getter(name="localName")
+    def local_name(self) -> _builtins.str:
+        """
+        AZ name.
+        """
+        return pulumi.get(self, "local_name")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> _builtins.str:
+        """
+        AZ ID.
+        """
+        return pulumi.get(self, "zone_id")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneStatus")
+    def zone_status(self) -> _builtins.str:
+        """
+        Availability zone status.
+        """
+        return pulumi.get(self, "zone_status")
 
 

@@ -144,7 +144,7 @@ def get_taw_instance(area_ids: Optional[Sequence[_builtins.int]] = None,
 
     This data source queries the following TencentCloud APIs:
 
-    * Read: [DescribeTawInstances](https://www.tencentcloud.com/document/api/1131/45302)
+    * Read: [DescribeTawInstances](https://www.tencentcloud.com/search/?wd=DescribeTawInstances&type=document&lang=en)
 
 
     :param Sequence[_builtins.int] area_ids: Region ID.
@@ -200,7 +200,7 @@ def get_taw_instance_output(area_ids: pulumi.Input[Optional[Optional[Sequence[_b
 
     This data source queries the following TencentCloud APIs:
 
-    * Read: [DescribeTawInstances](https://www.tencentcloud.com/document/api/1131/45302)
+    * Read: [DescribeTawInstances](https://www.tencentcloud.com/search/?wd=DescribeTawInstances&type=document&lang=en)
 
 
     :param Sequence[_builtins.int] area_ids: Region ID.

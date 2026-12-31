@@ -1573,6 +1573,1870 @@ func (o GetCheckViewRisksStandardNameListArrayOutput) Index(i pulumi.IntInput) G
 	}).(GetCheckViewRisksStandardNameListOutput)
 }
 
+type GetCustomRiskRulesAssetTypeList struct {
+	// Name.
+	Text string `pulumi:"text"`
+	// Value.
+	Value string `pulumi:"value"`
+}
+
+// GetCustomRiskRulesAssetTypeListInput is an input type that accepts GetCustomRiskRulesAssetTypeListArgs and GetCustomRiskRulesAssetTypeListOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesAssetTypeListInput` via:
+//
+//	GetCustomRiskRulesAssetTypeListArgs{...}
+type GetCustomRiskRulesAssetTypeListInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesAssetTypeListOutput() GetCustomRiskRulesAssetTypeListOutput
+	ToGetCustomRiskRulesAssetTypeListOutputWithContext(context.Context) GetCustomRiskRulesAssetTypeListOutput
+}
+
+type GetCustomRiskRulesAssetTypeListArgs struct {
+	// Name.
+	Text pulumi.StringInput `pulumi:"text"`
+	// Value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetCustomRiskRulesAssetTypeListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesAssetTypeList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesAssetTypeListArgs) ToGetCustomRiskRulesAssetTypeListOutput() GetCustomRiskRulesAssetTypeListOutput {
+	return i.ToGetCustomRiskRulesAssetTypeListOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesAssetTypeListArgs) ToGetCustomRiskRulesAssetTypeListOutputWithContext(ctx context.Context) GetCustomRiskRulesAssetTypeListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesAssetTypeListOutput)
+}
+
+// GetCustomRiskRulesAssetTypeListArrayInput is an input type that accepts GetCustomRiskRulesAssetTypeListArray and GetCustomRiskRulesAssetTypeListArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesAssetTypeListArrayInput` via:
+//
+//	GetCustomRiskRulesAssetTypeListArray{ GetCustomRiskRulesAssetTypeListArgs{...} }
+type GetCustomRiskRulesAssetTypeListArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesAssetTypeListArrayOutput() GetCustomRiskRulesAssetTypeListArrayOutput
+	ToGetCustomRiskRulesAssetTypeListArrayOutputWithContext(context.Context) GetCustomRiskRulesAssetTypeListArrayOutput
+}
+
+type GetCustomRiskRulesAssetTypeListArray []GetCustomRiskRulesAssetTypeListInput
+
+func (GetCustomRiskRulesAssetTypeListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesAssetTypeList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesAssetTypeListArray) ToGetCustomRiskRulesAssetTypeListArrayOutput() GetCustomRiskRulesAssetTypeListArrayOutput {
+	return i.ToGetCustomRiskRulesAssetTypeListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesAssetTypeListArray) ToGetCustomRiskRulesAssetTypeListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesAssetTypeListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesAssetTypeListArrayOutput)
+}
+
+type GetCustomRiskRulesAssetTypeListOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesAssetTypeListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesAssetTypeList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesAssetTypeListOutput) ToGetCustomRiskRulesAssetTypeListOutput() GetCustomRiskRulesAssetTypeListOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesAssetTypeListOutput) ToGetCustomRiskRulesAssetTypeListOutputWithContext(ctx context.Context) GetCustomRiskRulesAssetTypeListOutput {
+	return o
+}
+
+// Name.
+func (o GetCustomRiskRulesAssetTypeListOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesAssetTypeList) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// Value.
+func (o GetCustomRiskRulesAssetTypeListOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesAssetTypeList) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetCustomRiskRulesAssetTypeListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesAssetTypeListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesAssetTypeList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesAssetTypeListArrayOutput) ToGetCustomRiskRulesAssetTypeListArrayOutput() GetCustomRiskRulesAssetTypeListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesAssetTypeListArrayOutput) ToGetCustomRiskRulesAssetTypeListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesAssetTypeListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesAssetTypeListArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesAssetTypeListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesAssetTypeList {
+		return vs[0].([]GetCustomRiskRulesAssetTypeList)[vs[1].(int)]
+	}).(GetCustomRiskRulesAssetTypeListOutput)
+}
+
+type GetCustomRiskRulesCheckTypeList struct {
+	// Statistics information.
+	Count string `pulumi:"count"`
+	// Name.
+	Text string `pulumi:"text"`
+	// Value.
+	Value string `pulumi:"value"`
+}
+
+// GetCustomRiskRulesCheckTypeListInput is an input type that accepts GetCustomRiskRulesCheckTypeListArgs and GetCustomRiskRulesCheckTypeListOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesCheckTypeListInput` via:
+//
+//	GetCustomRiskRulesCheckTypeListArgs{...}
+type GetCustomRiskRulesCheckTypeListInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesCheckTypeListOutput() GetCustomRiskRulesCheckTypeListOutput
+	ToGetCustomRiskRulesCheckTypeListOutputWithContext(context.Context) GetCustomRiskRulesCheckTypeListOutput
+}
+
+type GetCustomRiskRulesCheckTypeListArgs struct {
+	// Statistics information.
+	Count pulumi.StringInput `pulumi:"count"`
+	// Name.
+	Text pulumi.StringInput `pulumi:"text"`
+	// Value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetCustomRiskRulesCheckTypeListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesCheckTypeList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesCheckTypeListArgs) ToGetCustomRiskRulesCheckTypeListOutput() GetCustomRiskRulesCheckTypeListOutput {
+	return i.ToGetCustomRiskRulesCheckTypeListOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesCheckTypeListArgs) ToGetCustomRiskRulesCheckTypeListOutputWithContext(ctx context.Context) GetCustomRiskRulesCheckTypeListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesCheckTypeListOutput)
+}
+
+// GetCustomRiskRulesCheckTypeListArrayInput is an input type that accepts GetCustomRiskRulesCheckTypeListArray and GetCustomRiskRulesCheckTypeListArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesCheckTypeListArrayInput` via:
+//
+//	GetCustomRiskRulesCheckTypeListArray{ GetCustomRiskRulesCheckTypeListArgs{...} }
+type GetCustomRiskRulesCheckTypeListArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesCheckTypeListArrayOutput() GetCustomRiskRulesCheckTypeListArrayOutput
+	ToGetCustomRiskRulesCheckTypeListArrayOutputWithContext(context.Context) GetCustomRiskRulesCheckTypeListArrayOutput
+}
+
+type GetCustomRiskRulesCheckTypeListArray []GetCustomRiskRulesCheckTypeListInput
+
+func (GetCustomRiskRulesCheckTypeListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesCheckTypeList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesCheckTypeListArray) ToGetCustomRiskRulesCheckTypeListArrayOutput() GetCustomRiskRulesCheckTypeListArrayOutput {
+	return i.ToGetCustomRiskRulesCheckTypeListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesCheckTypeListArray) ToGetCustomRiskRulesCheckTypeListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesCheckTypeListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesCheckTypeListArrayOutput)
+}
+
+type GetCustomRiskRulesCheckTypeListOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesCheckTypeListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesCheckTypeList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesCheckTypeListOutput) ToGetCustomRiskRulesCheckTypeListOutput() GetCustomRiskRulesCheckTypeListOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesCheckTypeListOutput) ToGetCustomRiskRulesCheckTypeListOutputWithContext(ctx context.Context) GetCustomRiskRulesCheckTypeListOutput {
+	return o
+}
+
+// Statistics information.
+func (o GetCustomRiskRulesCheckTypeListOutput) Count() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesCheckTypeList) string { return v.Count }).(pulumi.StringOutput)
+}
+
+// Name.
+func (o GetCustomRiskRulesCheckTypeListOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesCheckTypeList) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// Value.
+func (o GetCustomRiskRulesCheckTypeListOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesCheckTypeList) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetCustomRiskRulesCheckTypeListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesCheckTypeListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesCheckTypeList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesCheckTypeListArrayOutput) ToGetCustomRiskRulesCheckTypeListArrayOutput() GetCustomRiskRulesCheckTypeListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesCheckTypeListArrayOutput) ToGetCustomRiskRulesCheckTypeListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesCheckTypeListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesCheckTypeListArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesCheckTypeListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesCheckTypeList {
+		return vs[0].([]GetCustomRiskRulesCheckTypeList)[vs[1].(int)]
+	}).(GetCustomRiskRulesCheckTypeListOutput)
+}
+
+type GetCustomRiskRulesClassifyList struct {
+	// Statistics information.
+	Count string `pulumi:"count"`
+	// Name.
+	Text string `pulumi:"text"`
+	// Value.
+	Value string `pulumi:"value"`
+}
+
+// GetCustomRiskRulesClassifyListInput is an input type that accepts GetCustomRiskRulesClassifyListArgs and GetCustomRiskRulesClassifyListOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesClassifyListInput` via:
+//
+//	GetCustomRiskRulesClassifyListArgs{...}
+type GetCustomRiskRulesClassifyListInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesClassifyListOutput() GetCustomRiskRulesClassifyListOutput
+	ToGetCustomRiskRulesClassifyListOutputWithContext(context.Context) GetCustomRiskRulesClassifyListOutput
+}
+
+type GetCustomRiskRulesClassifyListArgs struct {
+	// Statistics information.
+	Count pulumi.StringInput `pulumi:"count"`
+	// Name.
+	Text pulumi.StringInput `pulumi:"text"`
+	// Value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetCustomRiskRulesClassifyListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesClassifyList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesClassifyListArgs) ToGetCustomRiskRulesClassifyListOutput() GetCustomRiskRulesClassifyListOutput {
+	return i.ToGetCustomRiskRulesClassifyListOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesClassifyListArgs) ToGetCustomRiskRulesClassifyListOutputWithContext(ctx context.Context) GetCustomRiskRulesClassifyListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesClassifyListOutput)
+}
+
+// GetCustomRiskRulesClassifyListArrayInput is an input type that accepts GetCustomRiskRulesClassifyListArray and GetCustomRiskRulesClassifyListArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesClassifyListArrayInput` via:
+//
+//	GetCustomRiskRulesClassifyListArray{ GetCustomRiskRulesClassifyListArgs{...} }
+type GetCustomRiskRulesClassifyListArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesClassifyListArrayOutput() GetCustomRiskRulesClassifyListArrayOutput
+	ToGetCustomRiskRulesClassifyListArrayOutputWithContext(context.Context) GetCustomRiskRulesClassifyListArrayOutput
+}
+
+type GetCustomRiskRulesClassifyListArray []GetCustomRiskRulesClassifyListInput
+
+func (GetCustomRiskRulesClassifyListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesClassifyList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesClassifyListArray) ToGetCustomRiskRulesClassifyListArrayOutput() GetCustomRiskRulesClassifyListArrayOutput {
+	return i.ToGetCustomRiskRulesClassifyListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesClassifyListArray) ToGetCustomRiskRulesClassifyListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesClassifyListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesClassifyListArrayOutput)
+}
+
+type GetCustomRiskRulesClassifyListOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesClassifyListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesClassifyList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesClassifyListOutput) ToGetCustomRiskRulesClassifyListOutput() GetCustomRiskRulesClassifyListOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesClassifyListOutput) ToGetCustomRiskRulesClassifyListOutputWithContext(ctx context.Context) GetCustomRiskRulesClassifyListOutput {
+	return o
+}
+
+// Statistics information.
+func (o GetCustomRiskRulesClassifyListOutput) Count() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesClassifyList) string { return v.Count }).(pulumi.StringOutput)
+}
+
+// Name.
+func (o GetCustomRiskRulesClassifyListOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesClassifyList) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// Value.
+func (o GetCustomRiskRulesClassifyListOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesClassifyList) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetCustomRiskRulesClassifyListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesClassifyListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesClassifyList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesClassifyListArrayOutput) ToGetCustomRiskRulesClassifyListArrayOutput() GetCustomRiskRulesClassifyListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesClassifyListArrayOutput) ToGetCustomRiskRulesClassifyListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesClassifyListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesClassifyListArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesClassifyListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesClassifyList {
+		return vs[0].([]GetCustomRiskRulesClassifyList)[vs[1].(int)]
+	}).(GetCustomRiskRulesClassifyListOutput)
+}
+
+type GetCustomRiskRulesFilter struct {
+	// Whether to match exactly: 1 means exact match; fuzzy match by default.
+	ExactMatch *string `pulumi:"exactMatch"`
+	// Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+	Name string `pulumi:"name"`
+	// List of filter values.
+	Values []string `pulumi:"values"`
+}
+
+// GetCustomRiskRulesFilterInput is an input type that accepts GetCustomRiskRulesFilterArgs and GetCustomRiskRulesFilterOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesFilterInput` via:
+//
+//	GetCustomRiskRulesFilterArgs{...}
+type GetCustomRiskRulesFilterInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesFilterOutput() GetCustomRiskRulesFilterOutput
+	ToGetCustomRiskRulesFilterOutputWithContext(context.Context) GetCustomRiskRulesFilterOutput
+}
+
+type GetCustomRiskRulesFilterArgs struct {
+	// Whether to match exactly: 1 means exact match; fuzzy match by default.
+	ExactMatch pulumi.StringPtrInput `pulumi:"exactMatch"`
+	// Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+	Name pulumi.StringInput `pulumi:"name"`
+	// List of filter values.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetCustomRiskRulesFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesFilter)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesFilterArgs) ToGetCustomRiskRulesFilterOutput() GetCustomRiskRulesFilterOutput {
+	return i.ToGetCustomRiskRulesFilterOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesFilterArgs) ToGetCustomRiskRulesFilterOutputWithContext(ctx context.Context) GetCustomRiskRulesFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesFilterOutput)
+}
+
+// GetCustomRiskRulesFilterArrayInput is an input type that accepts GetCustomRiskRulesFilterArray and GetCustomRiskRulesFilterArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesFilterArrayInput` via:
+//
+//	GetCustomRiskRulesFilterArray{ GetCustomRiskRulesFilterArgs{...} }
+type GetCustomRiskRulesFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesFilterArrayOutput() GetCustomRiskRulesFilterArrayOutput
+	ToGetCustomRiskRulesFilterArrayOutputWithContext(context.Context) GetCustomRiskRulesFilterArrayOutput
+}
+
+type GetCustomRiskRulesFilterArray []GetCustomRiskRulesFilterInput
+
+func (GetCustomRiskRulesFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesFilter)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesFilterArray) ToGetCustomRiskRulesFilterArrayOutput() GetCustomRiskRulesFilterArrayOutput {
+	return i.ToGetCustomRiskRulesFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesFilterArray) ToGetCustomRiskRulesFilterArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesFilterArrayOutput)
+}
+
+type GetCustomRiskRulesFilterOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesFilter)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesFilterOutput) ToGetCustomRiskRulesFilterOutput() GetCustomRiskRulesFilterOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesFilterOutput) ToGetCustomRiskRulesFilterOutputWithContext(ctx context.Context) GetCustomRiskRulesFilterOutput {
+	return o
+}
+
+// Whether to match exactly: 1 means exact match; fuzzy match by default.
+func (o GetCustomRiskRulesFilterOutput) ExactMatch() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesFilter) *string { return v.ExactMatch }).(pulumi.StringPtrOutput)
+}
+
+// Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+func (o GetCustomRiskRulesFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// List of filter values.
+func (o GetCustomRiskRulesFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetCustomRiskRulesFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesFilter)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesFilterArrayOutput) ToGetCustomRiskRulesFilterArrayOutput() GetCustomRiskRulesFilterArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesFilterArrayOutput) ToGetCustomRiskRulesFilterArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesFilterArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesFilterArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesFilter {
+		return vs[0].([]GetCustomRiskRulesFilter)[vs[1].(int)]
+	}).(GetCustomRiskRulesFilterOutput)
+}
+
+type GetCustomRiskRulesProviderList struct {
+	// Name.
+	Text string `pulumi:"text"`
+	// Value.
+	Value string `pulumi:"value"`
+}
+
+// GetCustomRiskRulesProviderListInput is an input type that accepts GetCustomRiskRulesProviderListArgs and GetCustomRiskRulesProviderListOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesProviderListInput` via:
+//
+//	GetCustomRiskRulesProviderListArgs{...}
+type GetCustomRiskRulesProviderListInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesProviderListOutput() GetCustomRiskRulesProviderListOutput
+	ToGetCustomRiskRulesProviderListOutputWithContext(context.Context) GetCustomRiskRulesProviderListOutput
+}
+
+type GetCustomRiskRulesProviderListArgs struct {
+	// Name.
+	Text pulumi.StringInput `pulumi:"text"`
+	// Value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetCustomRiskRulesProviderListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesProviderList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesProviderListArgs) ToGetCustomRiskRulesProviderListOutput() GetCustomRiskRulesProviderListOutput {
+	return i.ToGetCustomRiskRulesProviderListOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesProviderListArgs) ToGetCustomRiskRulesProviderListOutputWithContext(ctx context.Context) GetCustomRiskRulesProviderListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesProviderListOutput)
+}
+
+// GetCustomRiskRulesProviderListArrayInput is an input type that accepts GetCustomRiskRulesProviderListArray and GetCustomRiskRulesProviderListArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesProviderListArrayInput` via:
+//
+//	GetCustomRiskRulesProviderListArray{ GetCustomRiskRulesProviderListArgs{...} }
+type GetCustomRiskRulesProviderListArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesProviderListArrayOutput() GetCustomRiskRulesProviderListArrayOutput
+	ToGetCustomRiskRulesProviderListArrayOutputWithContext(context.Context) GetCustomRiskRulesProviderListArrayOutput
+}
+
+type GetCustomRiskRulesProviderListArray []GetCustomRiskRulesProviderListInput
+
+func (GetCustomRiskRulesProviderListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesProviderList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesProviderListArray) ToGetCustomRiskRulesProviderListArrayOutput() GetCustomRiskRulesProviderListArrayOutput {
+	return i.ToGetCustomRiskRulesProviderListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesProviderListArray) ToGetCustomRiskRulesProviderListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesProviderListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesProviderListArrayOutput)
+}
+
+type GetCustomRiskRulesProviderListOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesProviderListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesProviderList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesProviderListOutput) ToGetCustomRiskRulesProviderListOutput() GetCustomRiskRulesProviderListOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesProviderListOutput) ToGetCustomRiskRulesProviderListOutputWithContext(ctx context.Context) GetCustomRiskRulesProviderListOutput {
+	return o
+}
+
+// Name.
+func (o GetCustomRiskRulesProviderListOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesProviderList) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// Value.
+func (o GetCustomRiskRulesProviderListOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesProviderList) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetCustomRiskRulesProviderListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesProviderListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesProviderList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesProviderListArrayOutput) ToGetCustomRiskRulesProviderListArrayOutput() GetCustomRiskRulesProviderListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesProviderListArrayOutput) ToGetCustomRiskRulesProviderListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesProviderListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesProviderListArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesProviderListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesProviderList {
+		return vs[0].([]GetCustomRiskRulesProviderList)[vs[1].(int)]
+	}).(GetCustomRiskRulesProviderListOutput)
+}
+
+type GetCustomRiskRulesRiskRuleList struct {
+	// Asset type.
+	AssetType string `pulumi:"assetType"`
+	// Asset type icon.
+	AssetTypeIconUrl string `pulumi:"assetTypeIconUrl"`
+	// Check type.
+	CheckType string `pulumi:"checkType"`
+	// Risk classification.
+	Classify string `pulumi:"classify"`
+	// Default enable status of the rule.
+	EnableDefault int `pulumi:"enableDefault"`
+	// Whether the rule is free.
+	IsFree int `pulumi:"isFree"`
+	// Number of accounts with the policy enabled.
+	PolicyEnableCount int `pulumi:"policyEnableCount"`
+	// Tencent Cloud.
+	Provider string `pulumi:"provider"`
+	// Number of associated accounts.
+	RelatedUinCount int `pulumi:"relatedUinCount"`
+	// Risk title.
+	RiskTitle string `pulumi:"riskTitle"`
+	// Risk rule ID.
+	RuleId string `pulumi:"ruleId"`
+	// Risk level.
+	Severity string `pulumi:"severity"`
+	// Security standard terms.
+	StandardTerms []GetCustomRiskRulesRiskRuleListStandardTerm `pulumi:"standardTerms"`
+	// Risk rule enable status.
+	Status string `pulumi:"status"`
+}
+
+// GetCustomRiskRulesRiskRuleListInput is an input type that accepts GetCustomRiskRulesRiskRuleListArgs and GetCustomRiskRulesRiskRuleListOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesRiskRuleListInput` via:
+//
+//	GetCustomRiskRulesRiskRuleListArgs{...}
+type GetCustomRiskRulesRiskRuleListInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesRiskRuleListOutput() GetCustomRiskRulesRiskRuleListOutput
+	ToGetCustomRiskRulesRiskRuleListOutputWithContext(context.Context) GetCustomRiskRulesRiskRuleListOutput
+}
+
+type GetCustomRiskRulesRiskRuleListArgs struct {
+	// Asset type.
+	AssetType pulumi.StringInput `pulumi:"assetType"`
+	// Asset type icon.
+	AssetTypeIconUrl pulumi.StringInput `pulumi:"assetTypeIconUrl"`
+	// Check type.
+	CheckType pulumi.StringInput `pulumi:"checkType"`
+	// Risk classification.
+	Classify pulumi.StringInput `pulumi:"classify"`
+	// Default enable status of the rule.
+	EnableDefault pulumi.IntInput `pulumi:"enableDefault"`
+	// Whether the rule is free.
+	IsFree pulumi.IntInput `pulumi:"isFree"`
+	// Number of accounts with the policy enabled.
+	PolicyEnableCount pulumi.IntInput `pulumi:"policyEnableCount"`
+	// Tencent Cloud.
+	Provider pulumi.StringInput `pulumi:"provider"`
+	// Number of associated accounts.
+	RelatedUinCount pulumi.IntInput `pulumi:"relatedUinCount"`
+	// Risk title.
+	RiskTitle pulumi.StringInput `pulumi:"riskTitle"`
+	// Risk rule ID.
+	RuleId pulumi.StringInput `pulumi:"ruleId"`
+	// Risk level.
+	Severity pulumi.StringInput `pulumi:"severity"`
+	// Security standard terms.
+	StandardTerms GetCustomRiskRulesRiskRuleListStandardTermArrayInput `pulumi:"standardTerms"`
+	// Risk rule enable status.
+	Status pulumi.StringInput `pulumi:"status"`
+}
+
+func (GetCustomRiskRulesRiskRuleListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesRiskRuleList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesRiskRuleListArgs) ToGetCustomRiskRulesRiskRuleListOutput() GetCustomRiskRulesRiskRuleListOutput {
+	return i.ToGetCustomRiskRulesRiskRuleListOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesRiskRuleListArgs) ToGetCustomRiskRulesRiskRuleListOutputWithContext(ctx context.Context) GetCustomRiskRulesRiskRuleListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesRiskRuleListOutput)
+}
+
+// GetCustomRiskRulesRiskRuleListArrayInput is an input type that accepts GetCustomRiskRulesRiskRuleListArray and GetCustomRiskRulesRiskRuleListArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesRiskRuleListArrayInput` via:
+//
+//	GetCustomRiskRulesRiskRuleListArray{ GetCustomRiskRulesRiskRuleListArgs{...} }
+type GetCustomRiskRulesRiskRuleListArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesRiskRuleListArrayOutput() GetCustomRiskRulesRiskRuleListArrayOutput
+	ToGetCustomRiskRulesRiskRuleListArrayOutputWithContext(context.Context) GetCustomRiskRulesRiskRuleListArrayOutput
+}
+
+type GetCustomRiskRulesRiskRuleListArray []GetCustomRiskRulesRiskRuleListInput
+
+func (GetCustomRiskRulesRiskRuleListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesRiskRuleList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesRiskRuleListArray) ToGetCustomRiskRulesRiskRuleListArrayOutput() GetCustomRiskRulesRiskRuleListArrayOutput {
+	return i.ToGetCustomRiskRulesRiskRuleListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesRiskRuleListArray) ToGetCustomRiskRulesRiskRuleListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesRiskRuleListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesRiskRuleListArrayOutput)
+}
+
+type GetCustomRiskRulesRiskRuleListOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesRiskRuleListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesRiskRuleList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesRiskRuleListOutput) ToGetCustomRiskRulesRiskRuleListOutput() GetCustomRiskRulesRiskRuleListOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesRiskRuleListOutput) ToGetCustomRiskRulesRiskRuleListOutputWithContext(ctx context.Context) GetCustomRiskRulesRiskRuleListOutput {
+	return o
+}
+
+// Asset type.
+func (o GetCustomRiskRulesRiskRuleListOutput) AssetType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) string { return v.AssetType }).(pulumi.StringOutput)
+}
+
+// Asset type icon.
+func (o GetCustomRiskRulesRiskRuleListOutput) AssetTypeIconUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) string { return v.AssetTypeIconUrl }).(pulumi.StringOutput)
+}
+
+// Check type.
+func (o GetCustomRiskRulesRiskRuleListOutput) CheckType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) string { return v.CheckType }).(pulumi.StringOutput)
+}
+
+// Risk classification.
+func (o GetCustomRiskRulesRiskRuleListOutput) Classify() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) string { return v.Classify }).(pulumi.StringOutput)
+}
+
+// Default enable status of the rule.
+func (o GetCustomRiskRulesRiskRuleListOutput) EnableDefault() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) int { return v.EnableDefault }).(pulumi.IntOutput)
+}
+
+// Whether the rule is free.
+func (o GetCustomRiskRulesRiskRuleListOutput) IsFree() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) int { return v.IsFree }).(pulumi.IntOutput)
+}
+
+// Number of accounts with the policy enabled.
+func (o GetCustomRiskRulesRiskRuleListOutput) PolicyEnableCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) int { return v.PolicyEnableCount }).(pulumi.IntOutput)
+}
+
+// Tencent Cloud.
+func (o GetCustomRiskRulesRiskRuleListOutput) Provider() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) string { return v.Provider }).(pulumi.StringOutput)
+}
+
+// Number of associated accounts.
+func (o GetCustomRiskRulesRiskRuleListOutput) RelatedUinCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) int { return v.RelatedUinCount }).(pulumi.IntOutput)
+}
+
+// Risk title.
+func (o GetCustomRiskRulesRiskRuleListOutput) RiskTitle() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) string { return v.RiskTitle }).(pulumi.StringOutput)
+}
+
+// Risk rule ID.
+func (o GetCustomRiskRulesRiskRuleListOutput) RuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) string { return v.RuleId }).(pulumi.StringOutput)
+}
+
+// Risk level.
+func (o GetCustomRiskRulesRiskRuleListOutput) Severity() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) string { return v.Severity }).(pulumi.StringOutput)
+}
+
+// Security standard terms.
+func (o GetCustomRiskRulesRiskRuleListOutput) StandardTerms() GetCustomRiskRulesRiskRuleListStandardTermArrayOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) []GetCustomRiskRulesRiskRuleListStandardTerm {
+		return v.StandardTerms
+	}).(GetCustomRiskRulesRiskRuleListStandardTermArrayOutput)
+}
+
+// Risk rule enable status.
+func (o GetCustomRiskRulesRiskRuleListOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleList) string { return v.Status }).(pulumi.StringOutput)
+}
+
+type GetCustomRiskRulesRiskRuleListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesRiskRuleListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesRiskRuleList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesRiskRuleListArrayOutput) ToGetCustomRiskRulesRiskRuleListArrayOutput() GetCustomRiskRulesRiskRuleListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesRiskRuleListArrayOutput) ToGetCustomRiskRulesRiskRuleListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesRiskRuleListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesRiskRuleListArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesRiskRuleListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesRiskRuleList {
+		return vs[0].([]GetCustomRiskRulesRiskRuleList)[vs[1].(int)]
+	}).(GetCustomRiskRulesRiskRuleListOutput)
+}
+
+type GetCustomRiskRulesRiskRuleListStandardTerm struct {
+	// Tag.
+	Tag string `pulumi:"tag"`
+	// Terms.
+	Terms []string `pulumi:"terms"`
+}
+
+// GetCustomRiskRulesRiskRuleListStandardTermInput is an input type that accepts GetCustomRiskRulesRiskRuleListStandardTermArgs and GetCustomRiskRulesRiskRuleListStandardTermOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesRiskRuleListStandardTermInput` via:
+//
+//	GetCustomRiskRulesRiskRuleListStandardTermArgs{...}
+type GetCustomRiskRulesRiskRuleListStandardTermInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesRiskRuleListStandardTermOutput() GetCustomRiskRulesRiskRuleListStandardTermOutput
+	ToGetCustomRiskRulesRiskRuleListStandardTermOutputWithContext(context.Context) GetCustomRiskRulesRiskRuleListStandardTermOutput
+}
+
+type GetCustomRiskRulesRiskRuleListStandardTermArgs struct {
+	// Tag.
+	Tag pulumi.StringInput `pulumi:"tag"`
+	// Terms.
+	Terms pulumi.StringArrayInput `pulumi:"terms"`
+}
+
+func (GetCustomRiskRulesRiskRuleListStandardTermArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesRiskRuleListStandardTerm)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesRiskRuleListStandardTermArgs) ToGetCustomRiskRulesRiskRuleListStandardTermOutput() GetCustomRiskRulesRiskRuleListStandardTermOutput {
+	return i.ToGetCustomRiskRulesRiskRuleListStandardTermOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesRiskRuleListStandardTermArgs) ToGetCustomRiskRulesRiskRuleListStandardTermOutputWithContext(ctx context.Context) GetCustomRiskRulesRiskRuleListStandardTermOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesRiskRuleListStandardTermOutput)
+}
+
+// GetCustomRiskRulesRiskRuleListStandardTermArrayInput is an input type that accepts GetCustomRiskRulesRiskRuleListStandardTermArray and GetCustomRiskRulesRiskRuleListStandardTermArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesRiskRuleListStandardTermArrayInput` via:
+//
+//	GetCustomRiskRulesRiskRuleListStandardTermArray{ GetCustomRiskRulesRiskRuleListStandardTermArgs{...} }
+type GetCustomRiskRulesRiskRuleListStandardTermArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesRiskRuleListStandardTermArrayOutput() GetCustomRiskRulesRiskRuleListStandardTermArrayOutput
+	ToGetCustomRiskRulesRiskRuleListStandardTermArrayOutputWithContext(context.Context) GetCustomRiskRulesRiskRuleListStandardTermArrayOutput
+}
+
+type GetCustomRiskRulesRiskRuleListStandardTermArray []GetCustomRiskRulesRiskRuleListStandardTermInput
+
+func (GetCustomRiskRulesRiskRuleListStandardTermArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesRiskRuleListStandardTerm)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesRiskRuleListStandardTermArray) ToGetCustomRiskRulesRiskRuleListStandardTermArrayOutput() GetCustomRiskRulesRiskRuleListStandardTermArrayOutput {
+	return i.ToGetCustomRiskRulesRiskRuleListStandardTermArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesRiskRuleListStandardTermArray) ToGetCustomRiskRulesRiskRuleListStandardTermArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesRiskRuleListStandardTermArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesRiskRuleListStandardTermArrayOutput)
+}
+
+type GetCustomRiskRulesRiskRuleListStandardTermOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesRiskRuleListStandardTermOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesRiskRuleListStandardTerm)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesRiskRuleListStandardTermOutput) ToGetCustomRiskRulesRiskRuleListStandardTermOutput() GetCustomRiskRulesRiskRuleListStandardTermOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesRiskRuleListStandardTermOutput) ToGetCustomRiskRulesRiskRuleListStandardTermOutputWithContext(ctx context.Context) GetCustomRiskRulesRiskRuleListStandardTermOutput {
+	return o
+}
+
+// Tag.
+func (o GetCustomRiskRulesRiskRuleListStandardTermOutput) Tag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleListStandardTerm) string { return v.Tag }).(pulumi.StringOutput)
+}
+
+// Terms.
+func (o GetCustomRiskRulesRiskRuleListStandardTermOutput) Terms() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRiskRuleListStandardTerm) []string { return v.Terms }).(pulumi.StringArrayOutput)
+}
+
+type GetCustomRiskRulesRiskRuleListStandardTermArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesRiskRuleListStandardTermArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesRiskRuleListStandardTerm)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesRiskRuleListStandardTermArrayOutput) ToGetCustomRiskRulesRiskRuleListStandardTermArrayOutput() GetCustomRiskRulesRiskRuleListStandardTermArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesRiskRuleListStandardTermArrayOutput) ToGetCustomRiskRulesRiskRuleListStandardTermArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesRiskRuleListStandardTermArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesRiskRuleListStandardTermArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesRiskRuleListStandardTermOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesRiskRuleListStandardTerm {
+		return vs[0].([]GetCustomRiskRulesRiskRuleListStandardTerm)[vs[1].(int)]
+	}).(GetCustomRiskRulesRiskRuleListStandardTermOutput)
+}
+
+type GetCustomRiskRulesRuleSeverityList struct {
+	// Statistics information.
+	Count string `pulumi:"count"`
+	// Name.
+	Text string `pulumi:"text"`
+	// Value.
+	Value string `pulumi:"value"`
+}
+
+// GetCustomRiskRulesRuleSeverityListInput is an input type that accepts GetCustomRiskRulesRuleSeverityListArgs and GetCustomRiskRulesRuleSeverityListOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesRuleSeverityListInput` via:
+//
+//	GetCustomRiskRulesRuleSeverityListArgs{...}
+type GetCustomRiskRulesRuleSeverityListInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesRuleSeverityListOutput() GetCustomRiskRulesRuleSeverityListOutput
+	ToGetCustomRiskRulesRuleSeverityListOutputWithContext(context.Context) GetCustomRiskRulesRuleSeverityListOutput
+}
+
+type GetCustomRiskRulesRuleSeverityListArgs struct {
+	// Statistics information.
+	Count pulumi.StringInput `pulumi:"count"`
+	// Name.
+	Text pulumi.StringInput `pulumi:"text"`
+	// Value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetCustomRiskRulesRuleSeverityListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesRuleSeverityList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesRuleSeverityListArgs) ToGetCustomRiskRulesRuleSeverityListOutput() GetCustomRiskRulesRuleSeverityListOutput {
+	return i.ToGetCustomRiskRulesRuleSeverityListOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesRuleSeverityListArgs) ToGetCustomRiskRulesRuleSeverityListOutputWithContext(ctx context.Context) GetCustomRiskRulesRuleSeverityListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesRuleSeverityListOutput)
+}
+
+// GetCustomRiskRulesRuleSeverityListArrayInput is an input type that accepts GetCustomRiskRulesRuleSeverityListArray and GetCustomRiskRulesRuleSeverityListArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesRuleSeverityListArrayInput` via:
+//
+//	GetCustomRiskRulesRuleSeverityListArray{ GetCustomRiskRulesRuleSeverityListArgs{...} }
+type GetCustomRiskRulesRuleSeverityListArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesRuleSeverityListArrayOutput() GetCustomRiskRulesRuleSeverityListArrayOutput
+	ToGetCustomRiskRulesRuleSeverityListArrayOutputWithContext(context.Context) GetCustomRiskRulesRuleSeverityListArrayOutput
+}
+
+type GetCustomRiskRulesRuleSeverityListArray []GetCustomRiskRulesRuleSeverityListInput
+
+func (GetCustomRiskRulesRuleSeverityListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesRuleSeverityList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesRuleSeverityListArray) ToGetCustomRiskRulesRuleSeverityListArrayOutput() GetCustomRiskRulesRuleSeverityListArrayOutput {
+	return i.ToGetCustomRiskRulesRuleSeverityListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesRuleSeverityListArray) ToGetCustomRiskRulesRuleSeverityListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesRuleSeverityListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesRuleSeverityListArrayOutput)
+}
+
+type GetCustomRiskRulesRuleSeverityListOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesRuleSeverityListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesRuleSeverityList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesRuleSeverityListOutput) ToGetCustomRiskRulesRuleSeverityListOutput() GetCustomRiskRulesRuleSeverityListOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesRuleSeverityListOutput) ToGetCustomRiskRulesRuleSeverityListOutputWithContext(ctx context.Context) GetCustomRiskRulesRuleSeverityListOutput {
+	return o
+}
+
+// Statistics information.
+func (o GetCustomRiskRulesRuleSeverityListOutput) Count() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRuleSeverityList) string { return v.Count }).(pulumi.StringOutput)
+}
+
+// Name.
+func (o GetCustomRiskRulesRuleSeverityListOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRuleSeverityList) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// Value.
+func (o GetCustomRiskRulesRuleSeverityListOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesRuleSeverityList) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetCustomRiskRulesRuleSeverityListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesRuleSeverityListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesRuleSeverityList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesRuleSeverityListArrayOutput) ToGetCustomRiskRulesRuleSeverityListArrayOutput() GetCustomRiskRulesRuleSeverityListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesRuleSeverityListArrayOutput) ToGetCustomRiskRulesRuleSeverityListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesRuleSeverityListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesRuleSeverityListArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesRuleSeverityListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesRuleSeverityList {
+		return vs[0].([]GetCustomRiskRulesRuleSeverityList)[vs[1].(int)]
+	}).(GetCustomRiskRulesRuleSeverityListOutput)
+}
+
+type GetCustomRiskRulesStandardList struct {
+	// Statistics information.
+	Count string `pulumi:"count"`
+	// Name.
+	Text string `pulumi:"text"`
+	// Value.
+	Value string `pulumi:"value"`
+}
+
+// GetCustomRiskRulesStandardListInput is an input type that accepts GetCustomRiskRulesStandardListArgs and GetCustomRiskRulesStandardListOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesStandardListInput` via:
+//
+//	GetCustomRiskRulesStandardListArgs{...}
+type GetCustomRiskRulesStandardListInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesStandardListOutput() GetCustomRiskRulesStandardListOutput
+	ToGetCustomRiskRulesStandardListOutputWithContext(context.Context) GetCustomRiskRulesStandardListOutput
+}
+
+type GetCustomRiskRulesStandardListArgs struct {
+	// Statistics information.
+	Count pulumi.StringInput `pulumi:"count"`
+	// Name.
+	Text pulumi.StringInput `pulumi:"text"`
+	// Value.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetCustomRiskRulesStandardListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesStandardList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesStandardListArgs) ToGetCustomRiskRulesStandardListOutput() GetCustomRiskRulesStandardListOutput {
+	return i.ToGetCustomRiskRulesStandardListOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesStandardListArgs) ToGetCustomRiskRulesStandardListOutputWithContext(ctx context.Context) GetCustomRiskRulesStandardListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesStandardListOutput)
+}
+
+// GetCustomRiskRulesStandardListArrayInput is an input type that accepts GetCustomRiskRulesStandardListArray and GetCustomRiskRulesStandardListArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesStandardListArrayInput` via:
+//
+//	GetCustomRiskRulesStandardListArray{ GetCustomRiskRulesStandardListArgs{...} }
+type GetCustomRiskRulesStandardListArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesStandardListArrayOutput() GetCustomRiskRulesStandardListArrayOutput
+	ToGetCustomRiskRulesStandardListArrayOutputWithContext(context.Context) GetCustomRiskRulesStandardListArrayOutput
+}
+
+type GetCustomRiskRulesStandardListArray []GetCustomRiskRulesStandardListInput
+
+func (GetCustomRiskRulesStandardListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesStandardList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesStandardListArray) ToGetCustomRiskRulesStandardListArrayOutput() GetCustomRiskRulesStandardListArrayOutput {
+	return i.ToGetCustomRiskRulesStandardListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesStandardListArray) ToGetCustomRiskRulesStandardListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesStandardListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesStandardListArrayOutput)
+}
+
+type GetCustomRiskRulesStandardListOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesStandardListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesStandardList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesStandardListOutput) ToGetCustomRiskRulesStandardListOutput() GetCustomRiskRulesStandardListOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesStandardListOutput) ToGetCustomRiskRulesStandardListOutputWithContext(ctx context.Context) GetCustomRiskRulesStandardListOutput {
+	return o
+}
+
+// Statistics information.
+func (o GetCustomRiskRulesStandardListOutput) Count() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesStandardList) string { return v.Count }).(pulumi.StringOutput)
+}
+
+// Name.
+func (o GetCustomRiskRulesStandardListOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesStandardList) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// Value.
+func (o GetCustomRiskRulesStandardListOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesStandardList) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetCustomRiskRulesStandardListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesStandardListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesStandardList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesStandardListArrayOutput) ToGetCustomRiskRulesStandardListArrayOutput() GetCustomRiskRulesStandardListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesStandardListArrayOutput) ToGetCustomRiskRulesStandardListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesStandardListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesStandardListArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesStandardListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesStandardList {
+		return vs[0].([]GetCustomRiskRulesStandardList)[vs[1].(int)]
+	}).(GetCustomRiskRulesStandardListOutput)
+}
+
+type GetCustomRiskRulesStandardNameList struct {
+	// ID of the data source, a random token.
+	Id int `pulumi:"id"`
+	// Standard name.
+	Name string `pulumi:"name"`
+}
+
+// GetCustomRiskRulesStandardNameListInput is an input type that accepts GetCustomRiskRulesStandardNameListArgs and GetCustomRiskRulesStandardNameListOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesStandardNameListInput` via:
+//
+//	GetCustomRiskRulesStandardNameListArgs{...}
+type GetCustomRiskRulesStandardNameListInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesStandardNameListOutput() GetCustomRiskRulesStandardNameListOutput
+	ToGetCustomRiskRulesStandardNameListOutputWithContext(context.Context) GetCustomRiskRulesStandardNameListOutput
+}
+
+type GetCustomRiskRulesStandardNameListArgs struct {
+	// ID of the data source, a random token.
+	Id pulumi.IntInput `pulumi:"id"`
+	// Standard name.
+	Name pulumi.StringInput `pulumi:"name"`
+}
+
+func (GetCustomRiskRulesStandardNameListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesStandardNameList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesStandardNameListArgs) ToGetCustomRiskRulesStandardNameListOutput() GetCustomRiskRulesStandardNameListOutput {
+	return i.ToGetCustomRiskRulesStandardNameListOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesStandardNameListArgs) ToGetCustomRiskRulesStandardNameListOutputWithContext(ctx context.Context) GetCustomRiskRulesStandardNameListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesStandardNameListOutput)
+}
+
+// GetCustomRiskRulesStandardNameListArrayInput is an input type that accepts GetCustomRiskRulesStandardNameListArray and GetCustomRiskRulesStandardNameListArrayOutput values.
+// You can construct a concrete instance of `GetCustomRiskRulesStandardNameListArrayInput` via:
+//
+//	GetCustomRiskRulesStandardNameListArray{ GetCustomRiskRulesStandardNameListArgs{...} }
+type GetCustomRiskRulesStandardNameListArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRiskRulesStandardNameListArrayOutput() GetCustomRiskRulesStandardNameListArrayOutput
+	ToGetCustomRiskRulesStandardNameListArrayOutputWithContext(context.Context) GetCustomRiskRulesStandardNameListArrayOutput
+}
+
+type GetCustomRiskRulesStandardNameListArray []GetCustomRiskRulesStandardNameListInput
+
+func (GetCustomRiskRulesStandardNameListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesStandardNameList)(nil)).Elem()
+}
+
+func (i GetCustomRiskRulesStandardNameListArray) ToGetCustomRiskRulesStandardNameListArrayOutput() GetCustomRiskRulesStandardNameListArrayOutput {
+	return i.ToGetCustomRiskRulesStandardNameListArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRiskRulesStandardNameListArray) ToGetCustomRiskRulesStandardNameListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesStandardNameListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRiskRulesStandardNameListArrayOutput)
+}
+
+type GetCustomRiskRulesStandardNameListOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesStandardNameListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRiskRulesStandardNameList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesStandardNameListOutput) ToGetCustomRiskRulesStandardNameListOutput() GetCustomRiskRulesStandardNameListOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesStandardNameListOutput) ToGetCustomRiskRulesStandardNameListOutputWithContext(ctx context.Context) GetCustomRiskRulesStandardNameListOutput {
+	return o
+}
+
+// ID of the data source, a random token.
+func (o GetCustomRiskRulesStandardNameListOutput) Id() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesStandardNameList) int { return v.Id }).(pulumi.IntOutput)
+}
+
+// Standard name.
+func (o GetCustomRiskRulesStandardNameListOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRiskRulesStandardNameList) string { return v.Name }).(pulumi.StringOutput)
+}
+
+type GetCustomRiskRulesStandardNameListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRiskRulesStandardNameListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRiskRulesStandardNameList)(nil)).Elem()
+}
+
+func (o GetCustomRiskRulesStandardNameListArrayOutput) ToGetCustomRiskRulesStandardNameListArrayOutput() GetCustomRiskRulesStandardNameListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesStandardNameListArrayOutput) ToGetCustomRiskRulesStandardNameListArrayOutputWithContext(ctx context.Context) GetCustomRiskRulesStandardNameListArrayOutput {
+	return o
+}
+
+func (o GetCustomRiskRulesStandardNameListArrayOutput) Index(i pulumi.IntInput) GetCustomRiskRulesStandardNameListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRiskRulesStandardNameList {
+		return vs[0].([]GetCustomRiskRulesStandardNameList)[vs[1].(int)]
+	}).(GetCustomRiskRulesStandardNameListOutput)
+}
+
+type GetOrganizationUserInfoCloudTypeLst struct {
+	// Chinese translation.
+	Text string `pulumi:"text"`
+	// English translation.
+	Value string `pulumi:"value"`
+}
+
+// GetOrganizationUserInfoCloudTypeLstInput is an input type that accepts GetOrganizationUserInfoCloudTypeLstArgs and GetOrganizationUserInfoCloudTypeLstOutput values.
+// You can construct a concrete instance of `GetOrganizationUserInfoCloudTypeLstInput` via:
+//
+//	GetOrganizationUserInfoCloudTypeLstArgs{...}
+type GetOrganizationUserInfoCloudTypeLstInput interface {
+	pulumi.Input
+
+	ToGetOrganizationUserInfoCloudTypeLstOutput() GetOrganizationUserInfoCloudTypeLstOutput
+	ToGetOrganizationUserInfoCloudTypeLstOutputWithContext(context.Context) GetOrganizationUserInfoCloudTypeLstOutput
+}
+
+type GetOrganizationUserInfoCloudTypeLstArgs struct {
+	// Chinese translation.
+	Text pulumi.StringInput `pulumi:"text"`
+	// English translation.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetOrganizationUserInfoCloudTypeLstArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationUserInfoCloudTypeLst)(nil)).Elem()
+}
+
+func (i GetOrganizationUserInfoCloudTypeLstArgs) ToGetOrganizationUserInfoCloudTypeLstOutput() GetOrganizationUserInfoCloudTypeLstOutput {
+	return i.ToGetOrganizationUserInfoCloudTypeLstOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationUserInfoCloudTypeLstArgs) ToGetOrganizationUserInfoCloudTypeLstOutputWithContext(ctx context.Context) GetOrganizationUserInfoCloudTypeLstOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationUserInfoCloudTypeLstOutput)
+}
+
+// GetOrganizationUserInfoCloudTypeLstArrayInput is an input type that accepts GetOrganizationUserInfoCloudTypeLstArray and GetOrganizationUserInfoCloudTypeLstArrayOutput values.
+// You can construct a concrete instance of `GetOrganizationUserInfoCloudTypeLstArrayInput` via:
+//
+//	GetOrganizationUserInfoCloudTypeLstArray{ GetOrganizationUserInfoCloudTypeLstArgs{...} }
+type GetOrganizationUserInfoCloudTypeLstArrayInput interface {
+	pulumi.Input
+
+	ToGetOrganizationUserInfoCloudTypeLstArrayOutput() GetOrganizationUserInfoCloudTypeLstArrayOutput
+	ToGetOrganizationUserInfoCloudTypeLstArrayOutputWithContext(context.Context) GetOrganizationUserInfoCloudTypeLstArrayOutput
+}
+
+type GetOrganizationUserInfoCloudTypeLstArray []GetOrganizationUserInfoCloudTypeLstInput
+
+func (GetOrganizationUserInfoCloudTypeLstArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationUserInfoCloudTypeLst)(nil)).Elem()
+}
+
+func (i GetOrganizationUserInfoCloudTypeLstArray) ToGetOrganizationUserInfoCloudTypeLstArrayOutput() GetOrganizationUserInfoCloudTypeLstArrayOutput {
+	return i.ToGetOrganizationUserInfoCloudTypeLstArrayOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationUserInfoCloudTypeLstArray) ToGetOrganizationUserInfoCloudTypeLstArrayOutputWithContext(ctx context.Context) GetOrganizationUserInfoCloudTypeLstArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationUserInfoCloudTypeLstArrayOutput)
+}
+
+type GetOrganizationUserInfoCloudTypeLstOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationUserInfoCloudTypeLstOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationUserInfoCloudTypeLst)(nil)).Elem()
+}
+
+func (o GetOrganizationUserInfoCloudTypeLstOutput) ToGetOrganizationUserInfoCloudTypeLstOutput() GetOrganizationUserInfoCloudTypeLstOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoCloudTypeLstOutput) ToGetOrganizationUserInfoCloudTypeLstOutputWithContext(ctx context.Context) GetOrganizationUserInfoCloudTypeLstOutput {
+	return o
+}
+
+// Chinese translation.
+func (o GetOrganizationUserInfoCloudTypeLstOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoCloudTypeLst) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// English translation.
+func (o GetOrganizationUserInfoCloudTypeLstOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoCloudTypeLst) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetOrganizationUserInfoCloudTypeLstArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationUserInfoCloudTypeLstArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationUserInfoCloudTypeLst)(nil)).Elem()
+}
+
+func (o GetOrganizationUserInfoCloudTypeLstArrayOutput) ToGetOrganizationUserInfoCloudTypeLstArrayOutput() GetOrganizationUserInfoCloudTypeLstArrayOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoCloudTypeLstArrayOutput) ToGetOrganizationUserInfoCloudTypeLstArrayOutputWithContext(ctx context.Context) GetOrganizationUserInfoCloudTypeLstArrayOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoCloudTypeLstArrayOutput) Index(i pulumi.IntInput) GetOrganizationUserInfoCloudTypeLstOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationUserInfoCloudTypeLst {
+		return vs[0].([]GetOrganizationUserInfoCloudTypeLst)[vs[1].(int)]
+	}).(GetOrganizationUserInfoCloudTypeLstOutput)
+}
+
+type GetOrganizationUserInfoData struct {
+	// Member account AppId.
+	AppId string `pulumi:"appId"`
+	// Number of assets.
+	AssetCount int `pulumi:"assetCount"`
+	// Number of attacks.
+	AttackCount int `pulumi:"attackCount"`
+	// Account permission type. Enumerated values: 1: authentication type - root account AKSK; 2: authentication type - sub-account AKSK; 3: authentication type - role.
+	AuthType int `pulumi:"authType"`
+	// Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+	CfwProtect string `pulumi:"cfwProtect"`
+	// Account type, 0 for Tencent Cloud account, 1 for AWS account.
+	CloudType int `pulumi:"cloudType"`
+	// "Free" // free edition, "Advanced" // advanced edition, "Enterprise" // enterprise edition, "Ultimate" // flagship edition.
+	CsipProtect string `pulumi:"csipProtect"`
+	// Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+	CwpProtect string `pulumi:"cwpProtect"`
+	// 1 enabled, 0 not enabled.
+	Enable int `pulumi:"enable"`
+	// Whether the multi-cloud account has expired.
+	IsExpired bool `pulumi:"isExpired"`
+	// How the account joined, create/invite.
+	JoinType string `pulumi:"joinType"`
+	// Detailed join information.
+	JoinTypeInfo string `pulumi:"joinTypeInfo"`
+	// Member IDs of the organization account.
+	MemberId string `pulumi:"memberId"`
+	// Member account name.
+	NickName string `pulumi:"nickName"`
+	// Department node name, the department the account belongs to.
+	NodeName string `pulumi:"nodeName"`
+	// Permission list of the multi-cloud account.
+	PermissionLists []string `pulumi:"permissionLists"`
+	// 1 means quota consumer.
+	QuotaConsumer int `pulumi:"quotaConsumer"`
+	// Number of risks.
+	RiskCount int `pulumi:"riskCount"`
+	// Member/Admin/; member or administrator.
+	Role string `pulumi:"role"`
+	// Security score.
+	SecurityScore int `pulumi:"securityScore"`
+	// List of shared modules.
+	SharedModules []string `pulumi:"sharedModules"`
+	// Number of sub-accounts.
+	SubUserCount int `pulumi:"subUserCount"`
+	// 0 is the default value, 1 is 10 minutes, 2 is 1 hour, 3 is 24 hours.
+	SyncFrequency int `pulumi:"syncFrequency"`
+	// 0 Tencent Cloud organization account, 1 Tencent Cloud connected account, 2 non-Tencent Cloud.
+	TcMemberType int `pulumi:"tcMemberType"`
+	// Member account Uin.
+	Uin string `pulumi:"uin"`
+	// Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+	WafProtect string `pulumi:"wafProtect"`
+}
+
+// GetOrganizationUserInfoDataInput is an input type that accepts GetOrganizationUserInfoDataArgs and GetOrganizationUserInfoDataOutput values.
+// You can construct a concrete instance of `GetOrganizationUserInfoDataInput` via:
+//
+//	GetOrganizationUserInfoDataArgs{...}
+type GetOrganizationUserInfoDataInput interface {
+	pulumi.Input
+
+	ToGetOrganizationUserInfoDataOutput() GetOrganizationUserInfoDataOutput
+	ToGetOrganizationUserInfoDataOutputWithContext(context.Context) GetOrganizationUserInfoDataOutput
+}
+
+type GetOrganizationUserInfoDataArgs struct {
+	// Member account AppId.
+	AppId pulumi.StringInput `pulumi:"appId"`
+	// Number of assets.
+	AssetCount pulumi.IntInput `pulumi:"assetCount"`
+	// Number of attacks.
+	AttackCount pulumi.IntInput `pulumi:"attackCount"`
+	// Account permission type. Enumerated values: 1: authentication type - root account AKSK; 2: authentication type - sub-account AKSK; 3: authentication type - role.
+	AuthType pulumi.IntInput `pulumi:"authType"`
+	// Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+	CfwProtect pulumi.StringInput `pulumi:"cfwProtect"`
+	// Account type, 0 for Tencent Cloud account, 1 for AWS account.
+	CloudType pulumi.IntInput `pulumi:"cloudType"`
+	// "Free" // free edition, "Advanced" // advanced edition, "Enterprise" // enterprise edition, "Ultimate" // flagship edition.
+	CsipProtect pulumi.StringInput `pulumi:"csipProtect"`
+	// Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+	CwpProtect pulumi.StringInput `pulumi:"cwpProtect"`
+	// 1 enabled, 0 not enabled.
+	Enable pulumi.IntInput `pulumi:"enable"`
+	// Whether the multi-cloud account has expired.
+	IsExpired pulumi.BoolInput `pulumi:"isExpired"`
+	// How the account joined, create/invite.
+	JoinType pulumi.StringInput `pulumi:"joinType"`
+	// Detailed join information.
+	JoinTypeInfo pulumi.StringInput `pulumi:"joinTypeInfo"`
+	// Member IDs of the organization account.
+	MemberId pulumi.StringInput `pulumi:"memberId"`
+	// Member account name.
+	NickName pulumi.StringInput `pulumi:"nickName"`
+	// Department node name, the department the account belongs to.
+	NodeName pulumi.StringInput `pulumi:"nodeName"`
+	// Permission list of the multi-cloud account.
+	PermissionLists pulumi.StringArrayInput `pulumi:"permissionLists"`
+	// 1 means quota consumer.
+	QuotaConsumer pulumi.IntInput `pulumi:"quotaConsumer"`
+	// Number of risks.
+	RiskCount pulumi.IntInput `pulumi:"riskCount"`
+	// Member/Admin/; member or administrator.
+	Role pulumi.StringInput `pulumi:"role"`
+	// Security score.
+	SecurityScore pulumi.IntInput `pulumi:"securityScore"`
+	// List of shared modules.
+	SharedModules pulumi.StringArrayInput `pulumi:"sharedModules"`
+	// Number of sub-accounts.
+	SubUserCount pulumi.IntInput `pulumi:"subUserCount"`
+	// 0 is the default value, 1 is 10 minutes, 2 is 1 hour, 3 is 24 hours.
+	SyncFrequency pulumi.IntInput `pulumi:"syncFrequency"`
+	// 0 Tencent Cloud organization account, 1 Tencent Cloud connected account, 2 non-Tencent Cloud.
+	TcMemberType pulumi.IntInput `pulumi:"tcMemberType"`
+	// Member account Uin.
+	Uin pulumi.StringInput `pulumi:"uin"`
+	// Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+	WafProtect pulumi.StringInput `pulumi:"wafProtect"`
+}
+
+func (GetOrganizationUserInfoDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationUserInfoData)(nil)).Elem()
+}
+
+func (i GetOrganizationUserInfoDataArgs) ToGetOrganizationUserInfoDataOutput() GetOrganizationUserInfoDataOutput {
+	return i.ToGetOrganizationUserInfoDataOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationUserInfoDataArgs) ToGetOrganizationUserInfoDataOutputWithContext(ctx context.Context) GetOrganizationUserInfoDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationUserInfoDataOutput)
+}
+
+// GetOrganizationUserInfoDataArrayInput is an input type that accepts GetOrganizationUserInfoDataArray and GetOrganizationUserInfoDataArrayOutput values.
+// You can construct a concrete instance of `GetOrganizationUserInfoDataArrayInput` via:
+//
+//	GetOrganizationUserInfoDataArray{ GetOrganizationUserInfoDataArgs{...} }
+type GetOrganizationUserInfoDataArrayInput interface {
+	pulumi.Input
+
+	ToGetOrganizationUserInfoDataArrayOutput() GetOrganizationUserInfoDataArrayOutput
+	ToGetOrganizationUserInfoDataArrayOutputWithContext(context.Context) GetOrganizationUserInfoDataArrayOutput
+}
+
+type GetOrganizationUserInfoDataArray []GetOrganizationUserInfoDataInput
+
+func (GetOrganizationUserInfoDataArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationUserInfoData)(nil)).Elem()
+}
+
+func (i GetOrganizationUserInfoDataArray) ToGetOrganizationUserInfoDataArrayOutput() GetOrganizationUserInfoDataArrayOutput {
+	return i.ToGetOrganizationUserInfoDataArrayOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationUserInfoDataArray) ToGetOrganizationUserInfoDataArrayOutputWithContext(ctx context.Context) GetOrganizationUserInfoDataArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationUserInfoDataArrayOutput)
+}
+
+type GetOrganizationUserInfoDataOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationUserInfoDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationUserInfoData)(nil)).Elem()
+}
+
+func (o GetOrganizationUserInfoDataOutput) ToGetOrganizationUserInfoDataOutput() GetOrganizationUserInfoDataOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoDataOutput) ToGetOrganizationUserInfoDataOutputWithContext(ctx context.Context) GetOrganizationUserInfoDataOutput {
+	return o
+}
+
+// Member account AppId.
+func (o GetOrganizationUserInfoDataOutput) AppId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.AppId }).(pulumi.StringOutput)
+}
+
+// Number of assets.
+func (o GetOrganizationUserInfoDataOutput) AssetCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.AssetCount }).(pulumi.IntOutput)
+}
+
+// Number of attacks.
+func (o GetOrganizationUserInfoDataOutput) AttackCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.AttackCount }).(pulumi.IntOutput)
+}
+
+// Account permission type. Enumerated values: 1: authentication type - root account AKSK; 2: authentication type - sub-account AKSK; 3: authentication type - role.
+func (o GetOrganizationUserInfoDataOutput) AuthType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.AuthType }).(pulumi.IntOutput)
+}
+
+// Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+func (o GetOrganizationUserInfoDataOutput) CfwProtect() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.CfwProtect }).(pulumi.StringOutput)
+}
+
+// Account type, 0 for Tencent Cloud account, 1 for AWS account.
+func (o GetOrganizationUserInfoDataOutput) CloudType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.CloudType }).(pulumi.IntOutput)
+}
+
+// "Free" // free edition, "Advanced" // advanced edition, "Enterprise" // enterprise edition, "Ultimate" // flagship edition.
+func (o GetOrganizationUserInfoDataOutput) CsipProtect() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.CsipProtect }).(pulumi.StringOutput)
+}
+
+// Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+func (o GetOrganizationUserInfoDataOutput) CwpProtect() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.CwpProtect }).(pulumi.StringOutput)
+}
+
+// 1 enabled, 0 not enabled.
+func (o GetOrganizationUserInfoDataOutput) Enable() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.Enable }).(pulumi.IntOutput)
+}
+
+// Whether the multi-cloud account has expired.
+func (o GetOrganizationUserInfoDataOutput) IsExpired() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) bool { return v.IsExpired }).(pulumi.BoolOutput)
+}
+
+// How the account joined, create/invite.
+func (o GetOrganizationUserInfoDataOutput) JoinType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.JoinType }).(pulumi.StringOutput)
+}
+
+// Detailed join information.
+func (o GetOrganizationUserInfoDataOutput) JoinTypeInfo() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.JoinTypeInfo }).(pulumi.StringOutput)
+}
+
+// Member IDs of the organization account.
+func (o GetOrganizationUserInfoDataOutput) MemberId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.MemberId }).(pulumi.StringOutput)
+}
+
+// Member account name.
+func (o GetOrganizationUserInfoDataOutput) NickName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.NickName }).(pulumi.StringOutput)
+}
+
+// Department node name, the department the account belongs to.
+func (o GetOrganizationUserInfoDataOutput) NodeName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.NodeName }).(pulumi.StringOutput)
+}
+
+// Permission list of the multi-cloud account.
+func (o GetOrganizationUserInfoDataOutput) PermissionLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) []string { return v.PermissionLists }).(pulumi.StringArrayOutput)
+}
+
+// 1 means quota consumer.
+func (o GetOrganizationUserInfoDataOutput) QuotaConsumer() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.QuotaConsumer }).(pulumi.IntOutput)
+}
+
+// Number of risks.
+func (o GetOrganizationUserInfoDataOutput) RiskCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.RiskCount }).(pulumi.IntOutput)
+}
+
+// Member/Admin/; member or administrator.
+func (o GetOrganizationUserInfoDataOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.Role }).(pulumi.StringOutput)
+}
+
+// Security score.
+func (o GetOrganizationUserInfoDataOutput) SecurityScore() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.SecurityScore }).(pulumi.IntOutput)
+}
+
+// List of shared modules.
+func (o GetOrganizationUserInfoDataOutput) SharedModules() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) []string { return v.SharedModules }).(pulumi.StringArrayOutput)
+}
+
+// Number of sub-accounts.
+func (o GetOrganizationUserInfoDataOutput) SubUserCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.SubUserCount }).(pulumi.IntOutput)
+}
+
+// 0 is the default value, 1 is 10 minutes, 2 is 1 hour, 3 is 24 hours.
+func (o GetOrganizationUserInfoDataOutput) SyncFrequency() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.SyncFrequency }).(pulumi.IntOutput)
+}
+
+// 0 Tencent Cloud organization account, 1 Tencent Cloud connected account, 2 non-Tencent Cloud.
+func (o GetOrganizationUserInfoDataOutput) TcMemberType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) int { return v.TcMemberType }).(pulumi.IntOutput)
+}
+
+// Member account Uin.
+func (o GetOrganizationUserInfoDataOutput) Uin() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.Uin }).(pulumi.StringOutput)
+}
+
+// Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+func (o GetOrganizationUserInfoDataOutput) WafProtect() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoData) string { return v.WafProtect }).(pulumi.StringOutput)
+}
+
+type GetOrganizationUserInfoDataArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationUserInfoDataArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationUserInfoData)(nil)).Elem()
+}
+
+func (o GetOrganizationUserInfoDataArrayOutput) ToGetOrganizationUserInfoDataArrayOutput() GetOrganizationUserInfoDataArrayOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoDataArrayOutput) ToGetOrganizationUserInfoDataArrayOutputWithContext(ctx context.Context) GetOrganizationUserInfoDataArrayOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoDataArrayOutput) Index(i pulumi.IntInput) GetOrganizationUserInfoDataOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationUserInfoData {
+		return vs[0].([]GetOrganizationUserInfoData)[vs[1].(int)]
+	}).(GetOrganizationUserInfoDataOutput)
+}
+
+type GetOrganizationUserInfoFilter struct {
+	// Item to filter.
+	Name string `pulumi:"name"`
+	// Middle-platform definition: 1 equal to, 2 greater than, 3 less than, 4 greater than or equal to, 5 less than or equal to, 6 not equal to, 9 fuzzy match, 13 non-fuzzy match, 14 bitwise AND. Fill in 7 for exact match and 9 for fuzzy match.
+	OperatorType *int `pulumi:"operatorType"`
+	// Values to filter.
+	Values []string `pulumi:"values"`
+}
+
+// GetOrganizationUserInfoFilterInput is an input type that accepts GetOrganizationUserInfoFilterArgs and GetOrganizationUserInfoFilterOutput values.
+// You can construct a concrete instance of `GetOrganizationUserInfoFilterInput` via:
+//
+//	GetOrganizationUserInfoFilterArgs{...}
+type GetOrganizationUserInfoFilterInput interface {
+	pulumi.Input
+
+	ToGetOrganizationUserInfoFilterOutput() GetOrganizationUserInfoFilterOutput
+	ToGetOrganizationUserInfoFilterOutputWithContext(context.Context) GetOrganizationUserInfoFilterOutput
+}
+
+type GetOrganizationUserInfoFilterArgs struct {
+	// Item to filter.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Middle-platform definition: 1 equal to, 2 greater than, 3 less than, 4 greater than or equal to, 5 less than or equal to, 6 not equal to, 9 fuzzy match, 13 non-fuzzy match, 14 bitwise AND. Fill in 7 for exact match and 9 for fuzzy match.
+	OperatorType pulumi.IntPtrInput `pulumi:"operatorType"`
+	// Values to filter.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetOrganizationUserInfoFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationUserInfoFilter)(nil)).Elem()
+}
+
+func (i GetOrganizationUserInfoFilterArgs) ToGetOrganizationUserInfoFilterOutput() GetOrganizationUserInfoFilterOutput {
+	return i.ToGetOrganizationUserInfoFilterOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationUserInfoFilterArgs) ToGetOrganizationUserInfoFilterOutputWithContext(ctx context.Context) GetOrganizationUserInfoFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationUserInfoFilterOutput)
+}
+
+// GetOrganizationUserInfoFilterArrayInput is an input type that accepts GetOrganizationUserInfoFilterArray and GetOrganizationUserInfoFilterArrayOutput values.
+// You can construct a concrete instance of `GetOrganizationUserInfoFilterArrayInput` via:
+//
+//	GetOrganizationUserInfoFilterArray{ GetOrganizationUserInfoFilterArgs{...} }
+type GetOrganizationUserInfoFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetOrganizationUserInfoFilterArrayOutput() GetOrganizationUserInfoFilterArrayOutput
+	ToGetOrganizationUserInfoFilterArrayOutputWithContext(context.Context) GetOrganizationUserInfoFilterArrayOutput
+}
+
+type GetOrganizationUserInfoFilterArray []GetOrganizationUserInfoFilterInput
+
+func (GetOrganizationUserInfoFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationUserInfoFilter)(nil)).Elem()
+}
+
+func (i GetOrganizationUserInfoFilterArray) ToGetOrganizationUserInfoFilterArrayOutput() GetOrganizationUserInfoFilterArrayOutput {
+	return i.ToGetOrganizationUserInfoFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationUserInfoFilterArray) ToGetOrganizationUserInfoFilterArrayOutputWithContext(ctx context.Context) GetOrganizationUserInfoFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationUserInfoFilterArrayOutput)
+}
+
+type GetOrganizationUserInfoFilterOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationUserInfoFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationUserInfoFilter)(nil)).Elem()
+}
+
+func (o GetOrganizationUserInfoFilterOutput) ToGetOrganizationUserInfoFilterOutput() GetOrganizationUserInfoFilterOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoFilterOutput) ToGetOrganizationUserInfoFilterOutputWithContext(ctx context.Context) GetOrganizationUserInfoFilterOutput {
+	return o
+}
+
+// Item to filter.
+func (o GetOrganizationUserInfoFilterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoFilter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Middle-platform definition: 1 equal to, 2 greater than, 3 less than, 4 greater than or equal to, 5 less than or equal to, 6 not equal to, 9 fuzzy match, 13 non-fuzzy match, 14 bitwise AND. Fill in 7 for exact match and 9 for fuzzy match.
+func (o GetOrganizationUserInfoFilterOutput) OperatorType() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoFilter) *int { return v.OperatorType }).(pulumi.IntPtrOutput)
+}
+
+// Values to filter.
+func (o GetOrganizationUserInfoFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetOrganizationUserInfoFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationUserInfoFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationUserInfoFilter)(nil)).Elem()
+}
+
+func (o GetOrganizationUserInfoFilterArrayOutput) ToGetOrganizationUserInfoFilterArrayOutput() GetOrganizationUserInfoFilterArrayOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoFilterArrayOutput) ToGetOrganizationUserInfoFilterArrayOutputWithContext(ctx context.Context) GetOrganizationUserInfoFilterArrayOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoFilterArrayOutput) Index(i pulumi.IntInput) GetOrganizationUserInfoFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationUserInfoFilter {
+		return vs[0].([]GetOrganizationUserInfoFilter)[vs[1].(int)]
+	}).(GetOrganizationUserInfoFilterOutput)
+}
+
+type GetOrganizationUserInfoJoinTypeLst struct {
+	// Chinese translation.
+	Text string `pulumi:"text"`
+	// English translation.
+	Value string `pulumi:"value"`
+}
+
+// GetOrganizationUserInfoJoinTypeLstInput is an input type that accepts GetOrganizationUserInfoJoinTypeLstArgs and GetOrganizationUserInfoJoinTypeLstOutput values.
+// You can construct a concrete instance of `GetOrganizationUserInfoJoinTypeLstInput` via:
+//
+//	GetOrganizationUserInfoJoinTypeLstArgs{...}
+type GetOrganizationUserInfoJoinTypeLstInput interface {
+	pulumi.Input
+
+	ToGetOrganizationUserInfoJoinTypeLstOutput() GetOrganizationUserInfoJoinTypeLstOutput
+	ToGetOrganizationUserInfoJoinTypeLstOutputWithContext(context.Context) GetOrganizationUserInfoJoinTypeLstOutput
+}
+
+type GetOrganizationUserInfoJoinTypeLstArgs struct {
+	// Chinese translation.
+	Text pulumi.StringInput `pulumi:"text"`
+	// English translation.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (GetOrganizationUserInfoJoinTypeLstArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationUserInfoJoinTypeLst)(nil)).Elem()
+}
+
+func (i GetOrganizationUserInfoJoinTypeLstArgs) ToGetOrganizationUserInfoJoinTypeLstOutput() GetOrganizationUserInfoJoinTypeLstOutput {
+	return i.ToGetOrganizationUserInfoJoinTypeLstOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationUserInfoJoinTypeLstArgs) ToGetOrganizationUserInfoJoinTypeLstOutputWithContext(ctx context.Context) GetOrganizationUserInfoJoinTypeLstOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationUserInfoJoinTypeLstOutput)
+}
+
+// GetOrganizationUserInfoJoinTypeLstArrayInput is an input type that accepts GetOrganizationUserInfoJoinTypeLstArray and GetOrganizationUserInfoJoinTypeLstArrayOutput values.
+// You can construct a concrete instance of `GetOrganizationUserInfoJoinTypeLstArrayInput` via:
+//
+//	GetOrganizationUserInfoJoinTypeLstArray{ GetOrganizationUserInfoJoinTypeLstArgs{...} }
+type GetOrganizationUserInfoJoinTypeLstArrayInput interface {
+	pulumi.Input
+
+	ToGetOrganizationUserInfoJoinTypeLstArrayOutput() GetOrganizationUserInfoJoinTypeLstArrayOutput
+	ToGetOrganizationUserInfoJoinTypeLstArrayOutputWithContext(context.Context) GetOrganizationUserInfoJoinTypeLstArrayOutput
+}
+
+type GetOrganizationUserInfoJoinTypeLstArray []GetOrganizationUserInfoJoinTypeLstInput
+
+func (GetOrganizationUserInfoJoinTypeLstArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationUserInfoJoinTypeLst)(nil)).Elem()
+}
+
+func (i GetOrganizationUserInfoJoinTypeLstArray) ToGetOrganizationUserInfoJoinTypeLstArrayOutput() GetOrganizationUserInfoJoinTypeLstArrayOutput {
+	return i.ToGetOrganizationUserInfoJoinTypeLstArrayOutputWithContext(context.Background())
+}
+
+func (i GetOrganizationUserInfoJoinTypeLstArray) ToGetOrganizationUserInfoJoinTypeLstArrayOutputWithContext(ctx context.Context) GetOrganizationUserInfoJoinTypeLstArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOrganizationUserInfoJoinTypeLstArrayOutput)
+}
+
+type GetOrganizationUserInfoJoinTypeLstOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationUserInfoJoinTypeLstOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOrganizationUserInfoJoinTypeLst)(nil)).Elem()
+}
+
+func (o GetOrganizationUserInfoJoinTypeLstOutput) ToGetOrganizationUserInfoJoinTypeLstOutput() GetOrganizationUserInfoJoinTypeLstOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoJoinTypeLstOutput) ToGetOrganizationUserInfoJoinTypeLstOutputWithContext(ctx context.Context) GetOrganizationUserInfoJoinTypeLstOutput {
+	return o
+}
+
+// Chinese translation.
+func (o GetOrganizationUserInfoJoinTypeLstOutput) Text() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoJoinTypeLst) string { return v.Text }).(pulumi.StringOutput)
+}
+
+// English translation.
+func (o GetOrganizationUserInfoJoinTypeLstOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOrganizationUserInfoJoinTypeLst) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type GetOrganizationUserInfoJoinTypeLstArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOrganizationUserInfoJoinTypeLstArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOrganizationUserInfoJoinTypeLst)(nil)).Elem()
+}
+
+func (o GetOrganizationUserInfoJoinTypeLstArrayOutput) ToGetOrganizationUserInfoJoinTypeLstArrayOutput() GetOrganizationUserInfoJoinTypeLstArrayOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoJoinTypeLstArrayOutput) ToGetOrganizationUserInfoJoinTypeLstArrayOutputWithContext(ctx context.Context) GetOrganizationUserInfoJoinTypeLstArrayOutput {
+	return o
+}
+
+func (o GetOrganizationUserInfoJoinTypeLstArrayOutput) Index(i pulumi.IntInput) GetOrganizationUserInfoJoinTypeLstOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOrganizationUserInfoJoinTypeLst {
+		return vs[0].([]GetOrganizationUserInfoJoinTypeLst)[vs[1].(int)]
+	}).(GetOrganizationUserInfoJoinTypeLstOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RiskCenterAssetInput)(nil)).Elem(), RiskCenterAssetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RiskCenterAssetArrayInput)(nil)).Elem(), RiskCenterAssetArray{})
@@ -1598,6 +3462,34 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksProviderListArrayInput)(nil)).Elem(), GetCheckViewRisksProviderListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksStandardNameListInput)(nil)).Elem(), GetCheckViewRisksStandardNameListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckViewRisksStandardNameListArrayInput)(nil)).Elem(), GetCheckViewRisksStandardNameListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesAssetTypeListInput)(nil)).Elem(), GetCustomRiskRulesAssetTypeListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesAssetTypeListArrayInput)(nil)).Elem(), GetCustomRiskRulesAssetTypeListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesCheckTypeListInput)(nil)).Elem(), GetCustomRiskRulesCheckTypeListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesCheckTypeListArrayInput)(nil)).Elem(), GetCustomRiskRulesCheckTypeListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesClassifyListInput)(nil)).Elem(), GetCustomRiskRulesClassifyListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesClassifyListArrayInput)(nil)).Elem(), GetCustomRiskRulesClassifyListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesFilterInput)(nil)).Elem(), GetCustomRiskRulesFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesFilterArrayInput)(nil)).Elem(), GetCustomRiskRulesFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesProviderListInput)(nil)).Elem(), GetCustomRiskRulesProviderListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesProviderListArrayInput)(nil)).Elem(), GetCustomRiskRulesProviderListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesRiskRuleListInput)(nil)).Elem(), GetCustomRiskRulesRiskRuleListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesRiskRuleListArrayInput)(nil)).Elem(), GetCustomRiskRulesRiskRuleListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesRiskRuleListStandardTermInput)(nil)).Elem(), GetCustomRiskRulesRiskRuleListStandardTermArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesRiskRuleListStandardTermArrayInput)(nil)).Elem(), GetCustomRiskRulesRiskRuleListStandardTermArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesRuleSeverityListInput)(nil)).Elem(), GetCustomRiskRulesRuleSeverityListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesRuleSeverityListArrayInput)(nil)).Elem(), GetCustomRiskRulesRuleSeverityListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesStandardListInput)(nil)).Elem(), GetCustomRiskRulesStandardListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesStandardListArrayInput)(nil)).Elem(), GetCustomRiskRulesStandardListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesStandardNameListInput)(nil)).Elem(), GetCustomRiskRulesStandardNameListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRiskRulesStandardNameListArrayInput)(nil)).Elem(), GetCustomRiskRulesStandardNameListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationUserInfoCloudTypeLstInput)(nil)).Elem(), GetOrganizationUserInfoCloudTypeLstArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationUserInfoCloudTypeLstArrayInput)(nil)).Elem(), GetOrganizationUserInfoCloudTypeLstArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationUserInfoDataInput)(nil)).Elem(), GetOrganizationUserInfoDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationUserInfoDataArrayInput)(nil)).Elem(), GetOrganizationUserInfoDataArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationUserInfoFilterInput)(nil)).Elem(), GetOrganizationUserInfoFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationUserInfoFilterArrayInput)(nil)).Elem(), GetOrganizationUserInfoFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationUserInfoJoinTypeLstInput)(nil)).Elem(), GetOrganizationUserInfoJoinTypeLstArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOrganizationUserInfoJoinTypeLstArrayInput)(nil)).Elem(), GetOrganizationUserInfoJoinTypeLstArray{})
 	pulumi.RegisterOutputType(RiskCenterAssetOutput{})
 	pulumi.RegisterOutputType(RiskCenterAssetArrayOutput{})
 	pulumi.RegisterOutputType(RiskCenterTaskAdvanceCfgOutput{})
@@ -1622,4 +3514,32 @@ func init() {
 	pulumi.RegisterOutputType(GetCheckViewRisksProviderListArrayOutput{})
 	pulumi.RegisterOutputType(GetCheckViewRisksStandardNameListOutput{})
 	pulumi.RegisterOutputType(GetCheckViewRisksStandardNameListArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesAssetTypeListOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesAssetTypeListArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesCheckTypeListOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesCheckTypeListArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesClassifyListOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesClassifyListArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesFilterOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesProviderListOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesProviderListArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesRiskRuleListOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesRiskRuleListArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesRiskRuleListStandardTermOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesRiskRuleListStandardTermArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesRuleSeverityListOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesRuleSeverityListArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesStandardListOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesStandardListArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesStandardNameListOutput{})
+	pulumi.RegisterOutputType(GetCustomRiskRulesStandardNameListArrayOutput{})
+	pulumi.RegisterOutputType(GetOrganizationUserInfoCloudTypeLstOutput{})
+	pulumi.RegisterOutputType(GetOrganizationUserInfoCloudTypeLstArrayOutput{})
+	pulumi.RegisterOutputType(GetOrganizationUserInfoDataOutput{})
+	pulumi.RegisterOutputType(GetOrganizationUserInfoDataArrayOutput{})
+	pulumi.RegisterOutputType(GetOrganizationUserInfoFilterOutput{})
+	pulumi.RegisterOutputType(GetOrganizationUserInfoFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetOrganizationUserInfoJoinTypeLstOutput{})
+	pulumi.RegisterOutputType(GetOrganizationUserInfoJoinTypeLstArrayOutput{})
 }

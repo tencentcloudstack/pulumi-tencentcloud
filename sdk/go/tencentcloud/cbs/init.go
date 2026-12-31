@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DiskBackup{}
 	case "tencentcloud:Cbs/diskBackupRollbackOperation:DiskBackupRollbackOperation":
 		r = &DiskBackupRollbackOperation{}
+	case "tencentcloud:Cbs/diskSecurityConfiguration:DiskSecurityConfiguration":
+		r = &DiskSecurityConfiguration{}
 	case "tencentcloud:Cbs/snapshot:Snapshot":
 		r = &Snapshot{}
 	case "tencentcloud:Cbs/snapshotPolicy:SnapshotPolicy":
@@ -69,6 +71,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Cbs/diskBackupRollbackOperation",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Cbs/diskSecurityConfiguration",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
