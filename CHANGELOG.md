@@ -1,6 +1,52 @@
 CHANGELOG
 =========
 
+## 0.3.3(December 31, 2026)
+
+* update terraform provider from v1.83.51 to v1.83.53
+
+FEATURES:
+
+* **New Resource:** `tencentcloud:Alb/healthCheckTemplate:HealthCheckTemplate`
+* **New Resource:** `tencentcloud:Alb/listener:Listener`
+* **New Resource:** `tencentcloud:Alb/listenerAdditionalCertificateAttachment:ListenerAdditionalCertificateAttachment`
+* **New Resource:** `tencentcloud:Alb/loadBalancerBandwidthPackageAttachment:LoadBalancerBandwidthPackageAttachment`
+* **New Resource:** `tencentcloud:Alb/rule:Rule`
+* **New Resource:** `tencentcloud:Alb/targetGroup:TargetGroup`
+* **New Resource:** `tencentcloud:Alb/targetGroupTarget:TargetGroupTarget`
+* **New Resource:** `tencentcloud:Cbs/diskSecurityConfiguration:DiskSecurityConfiguration`
+* **New Resource:** `tencentcloud:Cetcd/etcdInstance:EtcdInstance`
+* **New Resource:** `tencentcloud:Cetcd/etcdSnapshot:EtcdSnapshot`
+* **New Resource:** `tencentcloud:Cetcd/etcdSnapshotPolicy:EtcdSnapshotPolicy`
+* **New Resource:** `tencentcloud:Cngw/llmModelService:LlmModelService`
+* **New Resource:** `tencentcloud:Organization/attachPolicy:AttachPolicy`
+* **New Resource:** `tencentcloud:Organization/enablePolicyType:EnablePolicyType`
+* **New Resource:** `tencentcloud:Organization/policy:Policy`
+* **New Resource:** `tencentcloud:Tione/notebook:Notebook`
+* **New Resource:** `tencentcloud:Tione/trainingTask:TrainingTask`
+* **New Data Source:** `Alb/getSecurityPolicyCapabilities:getSecurityPolicyCapabilities`
+* **New Data Source:** `Alb/getSystemSecurityPolicies:getSystemSecurityPolicies`
+* **New Data Source:** `Alb/getZones:getZones`
+* **New Data Source:** `Csip/getCustomRiskRules:getCustomRiskRules`
+* **New Data Source:** `Csip/getOrganizationUserInfo:getOrganizationUserInfo`
+* **New Data Source:** `Monitor/getExporterIntegrations:getExporterIntegrations`
+* **New Data Source:** `Monitor/getPrometheusTargetsTmp:getPrometheusTargetsTmp`
+* **New Data Source:** `Organization/getListPoliciesForTarget:getListPoliciesForTarget`
+* **New Data Source:** `Organization/getListTargetsForPolicy:getListTargetsForPolicy`
+* **New Data Source:** `Organization/getPolicies:getPolicies`
+* **New Data Source:** `Tione/getBillingResourceGroupAttachedWorkspaces:getBillingResourceGroupAttachedWorkspaces`
+* **New Data Source:** `Tione/getBillingResourceGroups:getBillingResourceGroups`
+
+ENHANCEMENTS:
+
+* resource/Alb/loadBalancer:LoadBalancer: update params
+* resource/Cdwdoris/instance:Instance: add new params, update params
+* resource/Cynosdb/cluster:Cluster: add new params
+* resource/Cynosdb/readonlyInstance:ReadonlyInstance: add new params
+* resource/Ssm/productSecret:ProductSecret: add new params
+* resource/Ssm/secretVersion:SecretVersion: add new params
+* resource/Ssm/secretVersionV2:SecretVersionV2: add new params
+
 ## 0.3.2(December 24, 2026)
 
 * update terraform provider from v1.83.50 to v1.83.51
