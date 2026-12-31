@@ -278,6 +278,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ssm
         public Output<int> CreateTime { get; private set; } = null!;
 
         /// <summary>
+        /// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+        /// </summary>
+        [Output("deleteMode")]
+        public Output<int?> DeleteMode { get; private set; } = null!;
+
+        /// <summary>
         /// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
         /// </summary>
         [Output("description")]
@@ -409,6 +415,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ssm
     public sealed class ProductSecretArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+        /// </summary>
+        [Input("deleteMode")]
+        public Input<int>? DeleteMode { get; set; }
+
+        /// <summary>
         /// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
         /// </summary>
         [Input("description")]
@@ -517,6 +529,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Ssm
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
+
+        /// <summary>
+        /// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+        /// </summary>
+        [Input("deleteMode")]
+        public Input<int>? DeleteMode { get; set; }
 
         /// <summary>
         /// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.

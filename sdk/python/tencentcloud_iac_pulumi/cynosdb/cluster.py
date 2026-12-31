@@ -33,6 +33,7 @@ class ClusterArgs:
                  auto_pause: pulumi.Input[Optional[_builtins.str]] = None,
                  auto_pause_delay: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_renew_flag: pulumi.Input[Optional[_builtins.int]] = None,
+                 auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
                  charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  cynos_version: pulumi.Input[Optional[_builtins.str]] = None,
                  db_mode: pulumi.Input[Optional[_builtins.str]] = None,
@@ -76,6 +77,7 @@ class ClusterArgs:
         :param pulumi.Input[_builtins.str] auto_pause: Specify whether the cluster can auto-pause while `db_mode` is `SERVERLESS`. Values: `yes` (default), `no`.
         :param pulumi.Input[_builtins.int] auto_pause_delay: Specify auto-pause delay in second while `db_mode` is `SERVERLESS`. Value range: `[600, 691200]`. Default: `600`.
         :param pulumi.Input[_builtins.int] auto_renew_flag: Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
+        :param pulumi.Input[_builtins.int] auto_voucher: Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
         :param pulumi.Input[_builtins.str] charge_type: The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`. Default value is `POSTPAID_BY_HOUR`.
         :param pulumi.Input[_builtins.str] cynos_version: Kernel minor version, like `3.1.16.002`.
         :param pulumi.Input[_builtins.str] db_mode: Specify DB mode, only available when `db_type` is `MYSQL`. Values: `NORMAL` (Default), `SERVERLESS`.
@@ -120,6 +122,8 @@ class ClusterArgs:
             pulumi.set(__self__, "auto_pause_delay", auto_pause_delay)
         if auto_renew_flag is not None:
             pulumi.set(__self__, "auto_renew_flag", auto_renew_flag)
+        if auto_voucher is not None:
+            pulumi.set(__self__, "auto_voucher", auto_voucher)
         if charge_type is not None:
             pulumi.set(__self__, "charge_type", charge_type)
         if cynos_version is not None:
@@ -303,6 +307,18 @@ class ClusterArgs:
     @auto_renew_flag.setter
     def auto_renew_flag(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "auto_renew_flag", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoVoucher")
+    def auto_voucher(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+        """
+        return pulumi.get(self, "auto_voucher")
+
+    @auto_voucher.setter
+    def auto_voucher(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "auto_voucher", value)
 
     @_builtins.property
     @pulumi.getter(name="chargeType")
@@ -672,6 +688,7 @@ class _ClusterState:
                  auto_pause: pulumi.Input[Optional[_builtins.str]] = None,
                  auto_pause_delay: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_renew_flag: pulumi.Input[Optional[_builtins.int]] = None,
+                 auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
                  available_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  charset: pulumi.Input[Optional[_builtins.str]] = None,
@@ -729,6 +746,7 @@ class _ClusterState:
         :param pulumi.Input[_builtins.str] auto_pause: Specify whether the cluster can auto-pause while `db_mode` is `SERVERLESS`. Values: `yes` (default), `no`.
         :param pulumi.Input[_builtins.int] auto_pause_delay: Specify auto-pause delay in second while `db_mode` is `SERVERLESS`. Value range: `[600, 691200]`. Default: `600`.
         :param pulumi.Input[_builtins.int] auto_renew_flag: Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
+        :param pulumi.Input[_builtins.int] auto_voucher: Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
         :param pulumi.Input[_builtins.str] available_zone: The available zone of the CynosDB Cluster.
         :param pulumi.Input[_builtins.str] charge_type: The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`. Default value is `POSTPAID_BY_HOUR`.
         :param pulumi.Input[_builtins.str] charset: Charset used by CynosDB cluster.
@@ -787,6 +805,8 @@ class _ClusterState:
             pulumi.set(__self__, "auto_pause_delay", auto_pause_delay)
         if auto_renew_flag is not None:
             pulumi.set(__self__, "auto_renew_flag", auto_renew_flag)
+        if auto_voucher is not None:
+            pulumi.set(__self__, "auto_voucher", auto_voucher)
         if available_zone is not None:
             pulumi.set(__self__, "available_zone", available_zone)
         if charge_type is not None:
@@ -928,6 +948,18 @@ class _ClusterState:
     @auto_renew_flag.setter
     def auto_renew_flag(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "auto_renew_flag", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoVoucher")
+    def auto_voucher(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+        """
+        return pulumi.get(self, "auto_voucher")
+
+    @auto_voucher.setter
+    def auto_voucher(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "auto_voucher", value)
 
     @_builtins.property
     @pulumi.getter(name="availableZone")
@@ -1552,6 +1584,7 @@ class Cluster(pulumi.CustomResource):
                  auto_pause: pulumi.Input[Optional[_builtins.str]] = None,
                  auto_pause_delay: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_renew_flag: pulumi.Input[Optional[_builtins.int]] = None,
+                 auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
                  available_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1840,6 +1873,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] auto_pause: Specify whether the cluster can auto-pause while `db_mode` is `SERVERLESS`. Values: `yes` (default), `no`.
         :param pulumi.Input[_builtins.int] auto_pause_delay: Specify auto-pause delay in second while `db_mode` is `SERVERLESS`. Value range: `[600, 691200]`. Default: `600`.
         :param pulumi.Input[_builtins.int] auto_renew_flag: Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
+        :param pulumi.Input[_builtins.int] auto_voucher: Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
         :param pulumi.Input[_builtins.str] available_zone: The available zone of the CynosDB Cluster.
         :param pulumi.Input[_builtins.str] charge_type: The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`. Default value is `POSTPAID_BY_HOUR`.
         :param pulumi.Input[_builtins.str] cluster_name: Name of CynosDB cluster.
@@ -2147,6 +2181,7 @@ class Cluster(pulumi.CustomResource):
                  auto_pause: pulumi.Input[Optional[_builtins.str]] = None,
                  auto_pause_delay: pulumi.Input[Optional[_builtins.int]] = None,
                  auto_renew_flag: pulumi.Input[Optional[_builtins.int]] = None,
+                 auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
                  available_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  charge_type: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2196,6 +2231,7 @@ class Cluster(pulumi.CustomResource):
             __props__.__dict__["auto_pause"] = auto_pause
             __props__.__dict__["auto_pause_delay"] = auto_pause_delay
             __props__.__dict__["auto_renew_flag"] = auto_renew_flag
+            __props__.__dict__["auto_voucher"] = auto_voucher
             if available_zone is None and not opts.urn:
                 raise TypeError("Missing required property 'available_zone'")
             __props__.__dict__["available_zone"] = available_zone
@@ -2276,6 +2312,7 @@ class Cluster(pulumi.CustomResource):
             auto_pause: pulumi.Input[Optional[_builtins.str]] = None,
             auto_pause_delay: pulumi.Input[Optional[_builtins.int]] = None,
             auto_renew_flag: pulumi.Input[Optional[_builtins.int]] = None,
+            auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
             available_zone: pulumi.Input[Optional[_builtins.str]] = None,
             charge_type: pulumi.Input[Optional[_builtins.str]] = None,
             charset: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2337,6 +2374,7 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] auto_pause: Specify whether the cluster can auto-pause while `db_mode` is `SERVERLESS`. Values: `yes` (default), `no`.
         :param pulumi.Input[_builtins.int] auto_pause_delay: Specify auto-pause delay in second while `db_mode` is `SERVERLESS`. Value range: `[600, 691200]`. Default: `600`.
         :param pulumi.Input[_builtins.int] auto_renew_flag: Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
+        :param pulumi.Input[_builtins.int] auto_voucher: Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
         :param pulumi.Input[_builtins.str] available_zone: The available zone of the CynosDB Cluster.
         :param pulumi.Input[_builtins.str] charge_type: The charge type of instance. Valid values are `PREPAID` and `POSTPAID_BY_HOUR`. Default value is `POSTPAID_BY_HOUR`.
         :param pulumi.Input[_builtins.str] charset: Charset used by CynosDB cluster.
@@ -2396,6 +2434,7 @@ class Cluster(pulumi.CustomResource):
         __props__.__dict__["auto_pause"] = auto_pause
         __props__.__dict__["auto_pause_delay"] = auto_pause_delay
         __props__.__dict__["auto_renew_flag"] = auto_renew_flag
+        __props__.__dict__["auto_voucher"] = auto_voucher
         __props__.__dict__["available_zone"] = available_zone
         __props__.__dict__["charge_type"] = charge_type
         __props__.__dict__["charset"] = charset
@@ -2472,6 +2511,14 @@ class Cluster(pulumi.CustomResource):
         Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
         """
         return pulumi.get(self, "auto_renew_flag")
+
+    @_builtins.property
+    @pulumi.getter(name="autoVoucher")
+    def auto_voucher(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+        """
+        return pulumi.get(self, "auto_voucher")
 
     @_builtins.property
     @pulumi.getter(name="availableZone")

@@ -100,6 +100,7 @@ __all__ = [
     'GetDataDimensionResult',
     'GetDataListResult',
     'GetDispenseRegionRegionListResult',
+    'GetExporterIntegrationsIntegrationSetResult',
     'GetExtMetricExtMetricListResult',
     'GetGrafanaPluginOverviewsPluginSetResult',
     'GetGrafanaVersionsVersionResult',
@@ -117,6 +118,9 @@ __all__ = [
     'GetProductEventListGroupInfoResult',
     'GetProductEventListResult',
     'GetProductNamespaceListResult',
+    'GetPrometheusTargetsTmpFilterResult',
+    'GetPrometheusTargetsTmpJobResult',
+    'GetPrometheusTargetsTmpJobTargetResult',
     'GetStatisticDataConditionResult',
     'GetStatisticDataDataPointDimensionResult',
     'GetStatisticDataDataPointResult',
@@ -10894,6 +10898,112 @@ class GetDispenseRegionRegionListResult(dict):
 
 
 @pulumi.output_type
+class GetExporterIntegrationsIntegrationSetResult(dict):
+    def __init__(__self__, *,
+                 category: _builtins.str,
+                 content: _builtins.str,
+                 grafana_dashboard_url: _builtins.str,
+                 instance_desc: _builtins.str,
+                 kind: _builtins.str,
+                 monitor_name: _builtins.str,
+                 monitor_type: _builtins.str,
+                 name: _builtins.str,
+                 status: _builtins.int):
+        """
+        :param _builtins.str category: Instance type.
+        :param _builtins.str content: Content.
+        :param _builtins.str grafana_dashboard_url: Dashboard URL.
+        :param _builtins.str instance_desc: Instance description.
+        :param _builtins.str kind: Type.
+        :param _builtins.str monitor_name: Target name.
+        :param _builtins.str monitor_type: Monitor type. Valid values: `PodMonitor`, `ServiceMonitor`, `Probe`, `RawJob`.
+        :param _builtins.str name: Name.
+        :param _builtins.int status: Status.
+        """
+        pulumi.set(__self__, "category", category)
+        pulumi.set(__self__, "content", content)
+        pulumi.set(__self__, "grafana_dashboard_url", grafana_dashboard_url)
+        pulumi.set(__self__, "instance_desc", instance_desc)
+        pulumi.set(__self__, "kind", kind)
+        pulumi.set(__self__, "monitor_name", monitor_name)
+        pulumi.set(__self__, "monitor_type", monitor_type)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> _builtins.str:
+        """
+        Instance type.
+        """
+        return pulumi.get(self, "category")
+
+    @_builtins.property
+    @pulumi.getter
+    def content(self) -> _builtins.str:
+        """
+        Content.
+        """
+        return pulumi.get(self, "content")
+
+    @_builtins.property
+    @pulumi.getter(name="grafanaDashboardUrl")
+    def grafana_dashboard_url(self) -> _builtins.str:
+        """
+        Dashboard URL.
+        """
+        return pulumi.get(self, "grafana_dashboard_url")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceDesc")
+    def instance_desc(self) -> _builtins.str:
+        """
+        Instance description.
+        """
+        return pulumi.get(self, "instance_desc")
+
+    @_builtins.property
+    @pulumi.getter
+    def kind(self) -> _builtins.str:
+        """
+        Type.
+        """
+        return pulumi.get(self, "kind")
+
+    @_builtins.property
+    @pulumi.getter(name="monitorName")
+    def monitor_name(self) -> _builtins.str:
+        """
+        Target name.
+        """
+        return pulumi.get(self, "monitor_name")
+
+    @_builtins.property
+    @pulumi.getter(name="monitorType")
+    def monitor_type(self) -> _builtins.str:
+        """
+        Monitor type. Valid values: `PodMonitor`, `ServiceMonitor`, `Probe`, `RawJob`.
+        """
+        return pulumi.get(self, "monitor_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.int:
+        """
+        Status.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
 class GetExtMetricExtMetricListResult(dict):
     def __init__(__self__, *,
                  cn_meaning: _builtins.str,
@@ -12475,6 +12585,153 @@ class GetProductNamespaceListResult(dict):
         English name of this product.
         """
         return pulumi.get(self, "product_name")
+
+
+@pulumi.output_type
+class GetPrometheusTargetsTmpFilterResult(dict):
+    def __init__(__self__, *,
+                 key: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None,
+                 values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str key: Filter dimension name.
+        :param _builtins.str name: Filter name.
+        :param _builtins.str type: Filter method. Valid values: `=`, `!=`, `in`.
+        :param _builtins.str value: Filter value. For the `in` filter method, separate multiple values by comma.
+        :param Sequence[_builtins.str] values: Filter value range.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        Filter dimension name.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Filter name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Filter method. Valid values: `=`, `!=`, `in`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Filter value. For the `in` filter method, separate multiple values by comma.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Filter value range.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class GetPrometheusTargetsTmpJobResult(dict):
+    def __init__(__self__, *,
+                 job_name: _builtins.str,
+                 targets: Sequence['outputs.GetPrometheusTargetsTmpJobTargetResult'],
+                 total: _builtins.int,
+                 up: _builtins.int):
+        """
+        :param _builtins.str job_name: Name of the job.
+        :param Sequence['GetPrometheusTargetsTmpJobTargetArgs'] targets: List of targets of the job.
+        :param _builtins.int total: Total number of targets.
+        :param _builtins.int up: Total number of healthy targets.
+        """
+        pulumi.set(__self__, "job_name", job_name)
+        pulumi.set(__self__, "targets", targets)
+        pulumi.set(__self__, "total", total)
+        pulumi.set(__self__, "up", up)
+
+    @_builtins.property
+    @pulumi.getter(name="jobName")
+    def job_name(self) -> _builtins.str:
+        """
+        Name of the job.
+        """
+        return pulumi.get(self, "job_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def targets(self) -> Sequence['outputs.GetPrometheusTargetsTmpJobTargetResult']:
+        """
+        List of targets of the job.
+        """
+        return pulumi.get(self, "targets")
+
+    @_builtins.property
+    @pulumi.getter
+    def total(self) -> _builtins.int:
+        """
+        Total number of targets.
+        """
+        return pulumi.get(self, "total")
+
+    @_builtins.property
+    @pulumi.getter
+    def up(self) -> _builtins.int:
+        """
+        Total number of healthy targets.
+        """
+        return pulumi.get(self, "up")
+
+
+@pulumi.output_type
+class GetPrometheusTargetsTmpJobTargetResult(dict):
+    def __init__(__self__, *,
+                 state: _builtins.str,
+                 url: _builtins.str):
+        """
+        :param _builtins.str state: Current status of the target. Supported values: up (healthy), down (unhealthy), unknown (unknown).
+        :param _builtins.str url: URL of the scrape target.
+        """
+        pulumi.set(__self__, "state", state)
+        pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter
+    def state(self) -> _builtins.str:
+        """
+        Current status of the target. Supported values: up (healthy), down (unhealthy), unknown (unknown).
+        """
+        return pulumi.get(self, "state")
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> _builtins.str:
+        """
+        URL of the scrape target.
+        """
+        return pulumi.get(self, "url")
 
 
 @pulumi.output_type

@@ -14,11 +14,13 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type InstanceBeSpec struct {
-	// Quantities.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	Count int `pulumi:"count"`
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	DelHosts []string `pulumi:"delHosts"`
 	// Cloud disk size.
 	DiskSize int `pulumi:"diskSize"`
-	// Specification name.
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	SpecName string `pulumi:"specName"`
 }
 
@@ -34,11 +36,13 @@ type InstanceBeSpecInput interface {
 }
 
 type InstanceBeSpecArgs struct {
-	// Quantities.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	Count pulumi.IntInput `pulumi:"count"`
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	DelHosts pulumi.StringArrayInput `pulumi:"delHosts"`
 	// Cloud disk size.
 	DiskSize pulumi.IntInput `pulumi:"diskSize"`
-	// Specification name.
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	SpecName pulumi.StringInput `pulumi:"specName"`
 }
 
@@ -119,9 +123,14 @@ func (o InstanceBeSpecOutput) ToInstanceBeSpecPtrOutputWithContext(ctx context.C
 	}).(InstanceBeSpecPtrOutput)
 }
 
-// Quantities.
+// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 func (o InstanceBeSpecOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v InstanceBeSpec) int { return v.Count }).(pulumi.IntOutput)
+}
+
+// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+func (o InstanceBeSpecOutput) DelHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceBeSpec) []string { return v.DelHosts }).(pulumi.StringArrayOutput)
 }
 
 // Cloud disk size.
@@ -129,7 +138,7 @@ func (o InstanceBeSpecOutput) DiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v InstanceBeSpec) int { return v.DiskSize }).(pulumi.IntOutput)
 }
 
-// Specification name.
+// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 func (o InstanceBeSpecOutput) SpecName() pulumi.StringOutput {
 	return o.ApplyT(func(v InstanceBeSpec) string { return v.SpecName }).(pulumi.StringOutput)
 }
@@ -158,7 +167,7 @@ func (o InstanceBeSpecPtrOutput) Elem() InstanceBeSpecOutput {
 	}).(InstanceBeSpecOutput)
 }
 
-// Quantities.
+// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 func (o InstanceBeSpecPtrOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstanceBeSpec) *int {
 		if v == nil {
@@ -166,6 +175,16 @@ func (o InstanceBeSpecPtrOutput) Count() pulumi.IntPtrOutput {
 		}
 		return &v.Count
 	}).(pulumi.IntPtrOutput)
+}
+
+// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+func (o InstanceBeSpecPtrOutput) DelHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *InstanceBeSpec) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DelHosts
+	}).(pulumi.StringArrayOutput)
 }
 
 // Cloud disk size.
@@ -178,7 +197,7 @@ func (o InstanceBeSpecPtrOutput) DiskSize() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specification name.
+// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 func (o InstanceBeSpecPtrOutput) SpecName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceBeSpec) *string {
 		if v == nil {
@@ -383,11 +402,13 @@ func (o InstanceChargePropertiesPtrOutput) TimeUnit() pulumi.StringPtrOutput {
 }
 
 type InstanceFeSpec struct {
-	// Quantities.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	Count int `pulumi:"count"`
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	DelHosts []string `pulumi:"delHosts"`
 	// Cloud disk size.
 	DiskSize int `pulumi:"diskSize"`
-	// Specification name.
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	SpecName string `pulumi:"specName"`
 }
 
@@ -403,11 +424,13 @@ type InstanceFeSpecInput interface {
 }
 
 type InstanceFeSpecArgs struct {
-	// Quantities.
+	// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 	Count pulumi.IntInput `pulumi:"count"`
+	// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+	DelHosts pulumi.StringArrayInput `pulumi:"delHosts"`
 	// Cloud disk size.
 	DiskSize pulumi.IntInput `pulumi:"diskSize"`
-	// Specification name.
+	// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 	SpecName pulumi.StringInput `pulumi:"specName"`
 }
 
@@ -488,9 +511,14 @@ func (o InstanceFeSpecOutput) ToInstanceFeSpecPtrOutputWithContext(ctx context.C
 	}).(InstanceFeSpecPtrOutput)
 }
 
-// Quantities.
+// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 func (o InstanceFeSpecOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v InstanceFeSpec) int { return v.Count }).(pulumi.IntOutput)
+}
+
+// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+func (o InstanceFeSpecOutput) DelHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v InstanceFeSpec) []string { return v.DelHosts }).(pulumi.StringArrayOutput)
 }
 
 // Cloud disk size.
@@ -498,7 +526,7 @@ func (o InstanceFeSpecOutput) DiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v InstanceFeSpec) int { return v.DiskSize }).(pulumi.IntOutput)
 }
 
-// Specification name.
+// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 func (o InstanceFeSpecOutput) SpecName() pulumi.StringOutput {
 	return o.ApplyT(func(v InstanceFeSpec) string { return v.SpecName }).(pulumi.StringOutput)
 }
@@ -527,7 +555,7 @@ func (o InstanceFeSpecPtrOutput) Elem() InstanceFeSpecOutput {
 	}).(InstanceFeSpecOutput)
 }
 
-// Quantities.
+// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
 func (o InstanceFeSpecPtrOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstanceFeSpec) *int {
 		if v == nil {
@@ -535,6 +563,16 @@ func (o InstanceFeSpecPtrOutput) Count() pulumi.IntPtrOutput {
 		}
 		return &v.Count
 	}).(pulumi.IntPtrOutput)
+}
+
+// Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+func (o InstanceFeSpecPtrOutput) DelHosts() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *InstanceFeSpec) []string {
+		if v == nil {
+			return nil
+		}
+		return v.DelHosts
+	}).(pulumi.StringArrayOutput)
 }
 
 // Cloud disk size.
@@ -547,7 +585,7 @@ func (o InstanceFeSpecPtrOutput) DiskSize() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specification name.
+// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
 func (o InstanceFeSpecPtrOutput) SpecName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *InstanceFeSpec) *string {
 		if v == nil {

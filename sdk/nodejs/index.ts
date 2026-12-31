@@ -50,6 +50,7 @@ import * as clb from "./clb";
 import * as clickhouse from "./clickhouse";
 import * as cloudaudit from "./cloudaudit";
 import * as cls from "./cls";
+import * as cngw from "./cngw";
 import * as config from "./config";
 import * as configservice from "./configservice";
 import * as controlcenter from "./controlcenter";
@@ -216,6 +217,7 @@ export {
     clickhouse,
     cloudaudit,
     cls,
+    cngw,
     config,
     configservice,
     controlcenter,

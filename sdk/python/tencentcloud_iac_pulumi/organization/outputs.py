@@ -15,6 +15,8 @@ else:
     pass
 
 __all__ = [
+    'GetListPoliciesForTargetListResult',
+    'GetListTargetsForPolicyListResult',
     'GetMembersItemOrgIdentityResult',
     'GetMembersItemOrgPermissionResult',
     'GetMembersItemResult',
@@ -32,6 +34,7 @@ __all__ = [
     'GetOrgShareUnitResourcesItemResult',
     'GetOrgShareUnitsItemResult',
     'GetPermissionPoliciesInRoleConfigurationRolePolicyResult',
+    'GetPoliciesListResult',
     'GetResourceToShareMemberItemResult',
     'GetServicesItemResult',
     'InstanceOrgPermission',
@@ -213,6 +216,185 @@ class OrgShareUnitMemberV2Member(dict):
         Member uin.
         """
         return pulumi.get(self, "share_member_uin")
+
+
+@pulumi.output_type
+class GetListPoliciesForTargetListResult(dict):
+    def __init__(__self__, *,
+                 add_time: _builtins.str,
+                 attach_time: _builtins.str,
+                 name: _builtins.str,
+                 remark: _builtins.str,
+                 strategy_id: _builtins.int,
+                 strategy_name: _builtins.str,
+                 type: _builtins.int,
+                 uin: _builtins.int,
+                 update_time: _builtins.str):
+        """
+        :param _builtins.str add_time: Policy creation time.
+        :param _builtins.str attach_time: Policy binding time.
+        :param _builtins.str name: Department name.
+        :param _builtins.str remark: Remarks.
+        :param _builtins.int strategy_id: Policy ID.
+        :param _builtins.str strategy_name: Policy name.
+        :param _builtins.int type: Association type. 1: node association; 2: user association.
+        :param _builtins.int uin: Associated account or node.
+        :param _builtins.str update_time: Policy update time.
+        """
+        pulumi.set(__self__, "add_time", add_time)
+        pulumi.set(__self__, "attach_time", attach_time)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "remark", remark)
+        pulumi.set(__self__, "strategy_id", strategy_id)
+        pulumi.set(__self__, "strategy_name", strategy_name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "uin", uin)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="addTime")
+    def add_time(self) -> _builtins.str:
+        """
+        Policy creation time.
+        """
+        return pulumi.get(self, "add_time")
+
+    @_builtins.property
+    @pulumi.getter(name="attachTime")
+    def attach_time(self) -> _builtins.str:
+        """
+        Policy binding time.
+        """
+        return pulumi.get(self, "attach_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Department name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> _builtins.str:
+        """
+        Remarks.
+        """
+        return pulumi.get(self, "remark")
+
+    @_builtins.property
+    @pulumi.getter(name="strategyId")
+    def strategy_id(self) -> _builtins.int:
+        """
+        Policy ID.
+        """
+        return pulumi.get(self, "strategy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="strategyName")
+    def strategy_name(self) -> _builtins.str:
+        """
+        Policy name.
+        """
+        return pulumi.get(self, "strategy_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.int:
+        """
+        Association type. 1: node association; 2: user association.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def uin(self) -> _builtins.int:
+        """
+        Associated account or node.
+        """
+        return pulumi.get(self, "uin")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        Policy update time.
+        """
+        return pulumi.get(self, "update_time")
+
+
+@pulumi.output_type
+class GetListTargetsForPolicyListResult(dict):
+    def __init__(__self__, *,
+                 add_time: _builtins.str,
+                 name: _builtins.str,
+                 node_path_ids: Sequence[_builtins.int],
+                 node_paths: Sequence[_builtins.str],
+                 related_type: _builtins.int,
+                 uin: _builtins.int):
+        """
+        :param _builtins.str add_time: Binding time.
+        :param _builtins.str name: Account or node name.
+        :param Sequence[_builtins.int] node_path_ids: ID path of the organization levels the target belongs to.
+        :param Sequence[_builtins.str] node_paths: Name path of the organization levels the target belongs to.
+        :param _builtins.int related_type: Association type. 1: node association; 2: user association.
+        :param _builtins.int uin: SCP account UIN or node ID.
+        """
+        pulumi.set(__self__, "add_time", add_time)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "node_path_ids", node_path_ids)
+        pulumi.set(__self__, "node_paths", node_paths)
+        pulumi.set(__self__, "related_type", related_type)
+        pulumi.set(__self__, "uin", uin)
+
+    @_builtins.property
+    @pulumi.getter(name="addTime")
+    def add_time(self) -> _builtins.str:
+        """
+        Binding time.
+        """
+        return pulumi.get(self, "add_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Account or node name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePathIds")
+    def node_path_ids(self) -> Sequence[_builtins.int]:
+        """
+        ID path of the organization levels the target belongs to.
+        """
+        return pulumi.get(self, "node_path_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="nodePaths")
+    def node_paths(self) -> Sequence[_builtins.str]:
+        """
+        Name path of the organization levels the target belongs to.
+        """
+        return pulumi.get(self, "node_paths")
+
+    @_builtins.property
+    @pulumi.getter(name="relatedType")
+    def related_type(self) -> _builtins.int:
+        """
+        Association type. 1: node association; 2: user association.
+        """
+        return pulumi.get(self, "related_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def uin(self) -> _builtins.int:
+        """
+        SCP account UIN or node ID.
+        """
+        return pulumi.get(self, "uin")
 
 
 @pulumi.output_type
@@ -1201,6 +1383,90 @@ class GetPermissionPoliciesInRoleConfigurationRolePolicyResult(dict):
         Permission policy type. Valid values: `System`: System policy, reuses CAM system policies. `Custom`: Custom policy, written according to CAM permission policy syntax and structure.
         """
         return pulumi.get(self, "role_policy_type")
+
+
+@pulumi.output_type
+class GetPoliciesListResult(dict):
+    def __init__(__self__, *,
+                 add_time: _builtins.str,
+                 attached_times: _builtins.int,
+                 description: _builtins.str,
+                 policy_id: _builtins.int,
+                 policy_name: _builtins.str,
+                 type: _builtins.int,
+                 update_time: _builtins.str):
+        """
+        :param _builtins.str add_time: Policy creation time.
+        :param _builtins.int attached_times: Policy binding count.
+        :param _builtins.str description: Policy description information.
+        :param _builtins.int policy_id: Policy ID.
+        :param _builtins.str policy_name: Policy name.
+        :param _builtins.int type: Policy type. 1: custom; 2: preset.
+        :param _builtins.str update_time: Policy update time.
+        """
+        pulumi.set(__self__, "add_time", add_time)
+        pulumi.set(__self__, "attached_times", attached_times)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "policy_id", policy_id)
+        pulumi.set(__self__, "policy_name", policy_name)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="addTime")
+    def add_time(self) -> _builtins.str:
+        """
+        Policy creation time.
+        """
+        return pulumi.get(self, "add_time")
+
+    @_builtins.property
+    @pulumi.getter(name="attachedTimes")
+    def attached_times(self) -> _builtins.int:
+        """
+        Policy binding count.
+        """
+        return pulumi.get(self, "attached_times")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        Policy description information.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> _builtins.int:
+        """
+        Policy ID.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="policyName")
+    def policy_name(self) -> _builtins.str:
+        """
+        Policy name.
+        """
+        return pulumi.get(self, "policy_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.int:
+        """
+        Policy type. 1: custom; 2: preset.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        Policy update time.
+        """
+        return pulumi.get(self, "update_time")
 
 
 @pulumi.output_type

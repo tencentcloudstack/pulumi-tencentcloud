@@ -13,7 +13,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Waf
     /// <summary>
     /// Provides a resource to create a waf clb instance
     /// 
-    /// &gt; **NOTE:** Region only supports `ap-guangzhou` and `ap-seoul`.
+    /// &gt; **NOTE:** Region only supports `ap-guangzhou`, `ap-seoul`, and `ap-singapore`.
     /// 
     /// ## Example Usage
     /// 

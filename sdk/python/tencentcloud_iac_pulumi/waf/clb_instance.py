@@ -420,7 +420,7 @@ class ClbInstance(pulumi.CustomResource):
         """
         Provides a resource to create a waf clb instance
 
-        > **NOTE:** Region only supports `ap-guangzhou` and `ap-seoul`.
+        > **NOTE:** Region only supports `ap-guangzhou`, `ap-seoul`, and `ap-singapore`.
 
         ## Example Usage
 
@@ -507,7 +507,7 @@ class ClbInstance(pulumi.CustomResource):
         """
         Provides a resource to create a waf clb instance
 
-        > **NOTE:** Region only supports `ap-guangzhou` and `ap-seoul`.
+        > **NOTE:** Region only supports `ap-guangzhou`, `ap-seoul`, and `ap-singapore`.
 
         ## Example Usage
 

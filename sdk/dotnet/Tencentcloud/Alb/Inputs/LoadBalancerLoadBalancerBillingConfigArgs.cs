@@ -14,7 +14,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Alb.Inputs
     public sealed class LoadBalancerLoadBalancerBillingConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ID of the bandwidth package.
+        /// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
         /// </summary>
         [Input("bandwidthPackageId")]
         public Input<string>? BandwidthPackageId { get; set; }

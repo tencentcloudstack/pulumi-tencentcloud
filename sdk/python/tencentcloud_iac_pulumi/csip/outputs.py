@@ -21,6 +21,20 @@ __all__ = [
     'GetCheckViewRisksFilterResult',
     'GetCheckViewRisksProviderListResult',
     'GetCheckViewRisksStandardNameListResult',
+    'GetCustomRiskRulesAssetTypeListResult',
+    'GetCustomRiskRulesCheckTypeListResult',
+    'GetCustomRiskRulesClassifyListResult',
+    'GetCustomRiskRulesFilterResult',
+    'GetCustomRiskRulesProviderListResult',
+    'GetCustomRiskRulesRiskRuleListResult',
+    'GetCustomRiskRulesRiskRuleListStandardTermResult',
+    'GetCustomRiskRulesRuleSeverityListResult',
+    'GetCustomRiskRulesStandardListResult',
+    'GetCustomRiskRulesStandardNameListResult',
+    'GetOrganizationUserInfoCloudTypeLstResult',
+    'GetOrganizationUserInfoDataResult',
+    'GetOrganizationUserInfoFilterResult',
+    'GetOrganizationUserInfoJoinTypeLstResult',
     'RiskCenterAsset',
     'RiskCenterTaskAdvanceCfg',
     'RiskCenterTaskAdvanceCfgCfgRisk',
@@ -766,5 +780,875 @@ class GetCheckViewRisksStandardNameListResult(dict):
         Standard name.
         """
         return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesAssetTypeListResult(dict):
+    def __init__(__self__, *,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str text: Name.
+        :param _builtins.str value: Value.
+        """
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        Name.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesCheckTypeListResult(dict):
+    def __init__(__self__, *,
+                 count: _builtins.str,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str count: Statistics information.
+        :param _builtins.str text: Name.
+        :param _builtins.str value: Value.
+        """
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> _builtins.str:
+        """
+        Statistics information.
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        Name.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesClassifyListResult(dict):
+    def __init__(__self__, *,
+                 count: _builtins.str,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str count: Statistics information.
+        :param _builtins.str text: Name.
+        :param _builtins.str value: Value.
+        """
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> _builtins.str:
+        """
+        Statistics information.
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        Name.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 exact_match: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+        :param Sequence[_builtins.str] values: List of filter values.
+        :param _builtins.str exact_match: Whether to match exactly: 1 means exact match; fuzzy match by default.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if exact_match is not None:
+            pulumi.set(__self__, "exact_match", exact_match)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Filter name. Valid value: Status (execution result, Values: SUCCESS/FAILED/USER_CANCELED/CHECKING).
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        List of filter values.
+        """
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter(name="exactMatch")
+    def exact_match(self) -> Optional[_builtins.str]:
+        """
+        Whether to match exactly: 1 means exact match; fuzzy match by default.
+        """
+        return pulumi.get(self, "exact_match")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesProviderListResult(dict):
+    def __init__(__self__, *,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str text: Name.
+        :param _builtins.str value: Value.
+        """
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        Name.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesRiskRuleListResult(dict):
+    def __init__(__self__, *,
+                 asset_type: _builtins.str,
+                 asset_type_icon_url: _builtins.str,
+                 check_type: _builtins.str,
+                 classify: _builtins.str,
+                 enable_default: _builtins.int,
+                 is_free: _builtins.int,
+                 policy_enable_count: _builtins.int,
+                 provider: _builtins.str,
+                 related_uin_count: _builtins.int,
+                 risk_title: _builtins.str,
+                 rule_id: _builtins.str,
+                 severity: _builtins.str,
+                 standard_terms: Sequence['outputs.GetCustomRiskRulesRiskRuleListStandardTermResult'],
+                 status: _builtins.str):
+        """
+        :param _builtins.str asset_type: Asset type.
+        :param _builtins.str asset_type_icon_url: Asset type icon.
+        :param _builtins.str check_type: Check type.
+        :param _builtins.str classify: Risk classification.
+        :param _builtins.int enable_default: Default enable status of the rule.
+        :param _builtins.int is_free: Whether the rule is free.
+        :param _builtins.int policy_enable_count: Number of accounts with the policy enabled.
+        :param _builtins.str provider: Tencent Cloud.
+        :param _builtins.int related_uin_count: Number of associated accounts.
+        :param _builtins.str risk_title: Risk title.
+        :param _builtins.str rule_id: Risk rule ID.
+        :param _builtins.str severity: Risk level.
+        :param Sequence['GetCustomRiskRulesRiskRuleListStandardTermArgs'] standard_terms: Security standard terms.
+        :param _builtins.str status: Risk rule enable status.
+        """
+        pulumi.set(__self__, "asset_type", asset_type)
+        pulumi.set(__self__, "asset_type_icon_url", asset_type_icon_url)
+        pulumi.set(__self__, "check_type", check_type)
+        pulumi.set(__self__, "classify", classify)
+        pulumi.set(__self__, "enable_default", enable_default)
+        pulumi.set(__self__, "is_free", is_free)
+        pulumi.set(__self__, "policy_enable_count", policy_enable_count)
+        pulumi.set(__self__, "provider", provider)
+        pulumi.set(__self__, "related_uin_count", related_uin_count)
+        pulumi.set(__self__, "risk_title", risk_title)
+        pulumi.set(__self__, "rule_id", rule_id)
+        pulumi.set(__self__, "severity", severity)
+        pulumi.set(__self__, "standard_terms", standard_terms)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="assetType")
+    def asset_type(self) -> _builtins.str:
+        """
+        Asset type.
+        """
+        return pulumi.get(self, "asset_type")
+
+    @_builtins.property
+    @pulumi.getter(name="assetTypeIconUrl")
+    def asset_type_icon_url(self) -> _builtins.str:
+        """
+        Asset type icon.
+        """
+        return pulumi.get(self, "asset_type_icon_url")
+
+    @_builtins.property
+    @pulumi.getter(name="checkType")
+    def check_type(self) -> _builtins.str:
+        """
+        Check type.
+        """
+        return pulumi.get(self, "check_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def classify(self) -> _builtins.str:
+        """
+        Risk classification.
+        """
+        return pulumi.get(self, "classify")
+
+    @_builtins.property
+    @pulumi.getter(name="enableDefault")
+    def enable_default(self) -> _builtins.int:
+        """
+        Default enable status of the rule.
+        """
+        return pulumi.get(self, "enable_default")
+
+    @_builtins.property
+    @pulumi.getter(name="isFree")
+    def is_free(self) -> _builtins.int:
+        """
+        Whether the rule is free.
+        """
+        return pulumi.get(self, "is_free")
+
+    @_builtins.property
+    @pulumi.getter(name="policyEnableCount")
+    def policy_enable_count(self) -> _builtins.int:
+        """
+        Number of accounts with the policy enabled.
+        """
+        return pulumi.get(self, "policy_enable_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def provider(self) -> _builtins.str:
+        """
+        Tencent Cloud.
+        """
+        return pulumi.get(self, "provider")
+
+    @_builtins.property
+    @pulumi.getter(name="relatedUinCount")
+    def related_uin_count(self) -> _builtins.int:
+        """
+        Number of associated accounts.
+        """
+        return pulumi.get(self, "related_uin_count")
+
+    @_builtins.property
+    @pulumi.getter(name="riskTitle")
+    def risk_title(self) -> _builtins.str:
+        """
+        Risk title.
+        """
+        return pulumi.get(self, "risk_title")
+
+    @_builtins.property
+    @pulumi.getter(name="ruleId")
+    def rule_id(self) -> _builtins.str:
+        """
+        Risk rule ID.
+        """
+        return pulumi.get(self, "rule_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def severity(self) -> _builtins.str:
+        """
+        Risk level.
+        """
+        return pulumi.get(self, "severity")
+
+    @_builtins.property
+    @pulumi.getter(name="standardTerms")
+    def standard_terms(self) -> Sequence['outputs.GetCustomRiskRulesRiskRuleListStandardTermResult']:
+        """
+        Security standard terms.
+        """
+        return pulumi.get(self, "standard_terms")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        Risk rule enable status.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesRiskRuleListStandardTermResult(dict):
+    def __init__(__self__, *,
+                 tag: _builtins.str,
+                 terms: Sequence[_builtins.str]):
+        """
+        :param _builtins.str tag: Tag.
+        :param Sequence[_builtins.str] terms: Terms.
+        """
+        pulumi.set(__self__, "tag", tag)
+        pulumi.set(__self__, "terms", terms)
+
+    @_builtins.property
+    @pulumi.getter
+    def tag(self) -> _builtins.str:
+        """
+        Tag.
+        """
+        return pulumi.get(self, "tag")
+
+    @_builtins.property
+    @pulumi.getter
+    def terms(self) -> Sequence[_builtins.str]:
+        """
+        Terms.
+        """
+        return pulumi.get(self, "terms")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesRuleSeverityListResult(dict):
+    def __init__(__self__, *,
+                 count: _builtins.str,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str count: Statistics information.
+        :param _builtins.str text: Name.
+        :param _builtins.str value: Value.
+        """
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> _builtins.str:
+        """
+        Statistics information.
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        Name.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesStandardListResult(dict):
+    def __init__(__self__, *,
+                 count: _builtins.str,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str count: Statistics information.
+        :param _builtins.str text: Name.
+        :param _builtins.str value: Value.
+        """
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> _builtins.str:
+        """
+        Statistics information.
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        Name.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        Value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetCustomRiskRulesStandardNameListResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.int,
+                 name: _builtins.str):
+        """
+        :param _builtins.int id: ID of the data source, a random token.
+        :param _builtins.str name: Standard name.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.int:
+        """
+        ID of the data source, a random token.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Standard name.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class GetOrganizationUserInfoCloudTypeLstResult(dict):
+    def __init__(__self__, *,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str text: Chinese translation.
+        :param _builtins.str value: English translation.
+        """
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        Chinese translation.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        English translation.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetOrganizationUserInfoDataResult(dict):
+    def __init__(__self__, *,
+                 app_id: _builtins.str,
+                 asset_count: _builtins.int,
+                 attack_count: _builtins.int,
+                 auth_type: _builtins.int,
+                 cfw_protect: _builtins.str,
+                 cloud_type: _builtins.int,
+                 csip_protect: _builtins.str,
+                 cwp_protect: _builtins.str,
+                 enable: _builtins.int,
+                 is_expired: _builtins.bool,
+                 join_type: _builtins.str,
+                 join_type_info: _builtins.str,
+                 member_id: _builtins.str,
+                 nick_name: _builtins.str,
+                 node_name: _builtins.str,
+                 permission_lists: Sequence[_builtins.str],
+                 quota_consumer: _builtins.int,
+                 risk_count: _builtins.int,
+                 role: _builtins.str,
+                 security_score: _builtins.int,
+                 shared_modules: Sequence[_builtins.str],
+                 sub_user_count: _builtins.int,
+                 sync_frequency: _builtins.int,
+                 tc_member_type: _builtins.int,
+                 uin: _builtins.str,
+                 waf_protect: _builtins.str):
+        """
+        :param _builtins.str app_id: Member account AppId.
+        :param _builtins.int asset_count: Number of assets.
+        :param _builtins.int attack_count: Number of attacks.
+        :param _builtins.int auth_type: Account permission type. Enumerated values: 1: authentication type - root account AKSK; 2: authentication type - sub-account AKSK; 3: authentication type - role.
+        :param _builtins.str cfw_protect: Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+        :param _builtins.int cloud_type: Account type, 0 for Tencent Cloud account, 1 for AWS account.
+        :param _builtins.str csip_protect: "Free" // free edition, "Advanced" // advanced edition, "Enterprise" // enterprise edition, "Ultimate" // flagship edition.
+        :param _builtins.str cwp_protect: Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+        :param _builtins.int enable: 1 enabled, 0 not enabled.
+        :param _builtins.bool is_expired: Whether the multi-cloud account has expired.
+        :param _builtins.str join_type: How the account joined, create/invite.
+        :param _builtins.str join_type_info: Detailed join information.
+        :param _builtins.str member_id: Member IDs of the organization account.
+        :param _builtins.str nick_name: Member account name.
+        :param _builtins.str node_name: Department node name, the department the account belongs to.
+        :param Sequence[_builtins.str] permission_lists: Permission list of the multi-cloud account.
+        :param _builtins.int quota_consumer: 1 means quota consumer.
+        :param _builtins.int risk_count: Number of risks.
+        :param _builtins.str role: Member/Admin/; member or administrator.
+        :param _builtins.int security_score: Security score.
+        :param Sequence[_builtins.str] shared_modules: List of shared modules.
+        :param _builtins.int sub_user_count: Number of sub-accounts.
+        :param _builtins.int sync_frequency: 0 is the default value, 1 is 10 minutes, 2 is 1 hour, 3 is 24 hours.
+        :param _builtins.int tc_member_type: 0 Tencent Cloud organization account, 1 Tencent Cloud connected account, 2 non-Tencent Cloud.
+        :param _builtins.str uin: Member account Uin.
+        :param _builtins.str waf_protect: Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+        """
+        pulumi.set(__self__, "app_id", app_id)
+        pulumi.set(__self__, "asset_count", asset_count)
+        pulumi.set(__self__, "attack_count", attack_count)
+        pulumi.set(__self__, "auth_type", auth_type)
+        pulumi.set(__self__, "cfw_protect", cfw_protect)
+        pulumi.set(__self__, "cloud_type", cloud_type)
+        pulumi.set(__self__, "csip_protect", csip_protect)
+        pulumi.set(__self__, "cwp_protect", cwp_protect)
+        pulumi.set(__self__, "enable", enable)
+        pulumi.set(__self__, "is_expired", is_expired)
+        pulumi.set(__self__, "join_type", join_type)
+        pulumi.set(__self__, "join_type_info", join_type_info)
+        pulumi.set(__self__, "member_id", member_id)
+        pulumi.set(__self__, "nick_name", nick_name)
+        pulumi.set(__self__, "node_name", node_name)
+        pulumi.set(__self__, "permission_lists", permission_lists)
+        pulumi.set(__self__, "quota_consumer", quota_consumer)
+        pulumi.set(__self__, "risk_count", risk_count)
+        pulumi.set(__self__, "role", role)
+        pulumi.set(__self__, "security_score", security_score)
+        pulumi.set(__self__, "shared_modules", shared_modules)
+        pulumi.set(__self__, "sub_user_count", sub_user_count)
+        pulumi.set(__self__, "sync_frequency", sync_frequency)
+        pulumi.set(__self__, "tc_member_type", tc_member_type)
+        pulumi.set(__self__, "uin", uin)
+        pulumi.set(__self__, "waf_protect", waf_protect)
+
+    @_builtins.property
+    @pulumi.getter(name="appId")
+    def app_id(self) -> _builtins.str:
+        """
+        Member account AppId.
+        """
+        return pulumi.get(self, "app_id")
+
+    @_builtins.property
+    @pulumi.getter(name="assetCount")
+    def asset_count(self) -> _builtins.int:
+        """
+        Number of assets.
+        """
+        return pulumi.get(self, "asset_count")
+
+    @_builtins.property
+    @pulumi.getter(name="attackCount")
+    def attack_count(self) -> _builtins.int:
+        """
+        Number of attacks.
+        """
+        return pulumi.get(self, "attack_count")
+
+    @_builtins.property
+    @pulumi.getter(name="authType")
+    def auth_type(self) -> _builtins.int:
+        """
+        Account permission type. Enumerated values: 1: authentication type - root account AKSK; 2: authentication type - sub-account AKSK; 3: authentication type - role.
+        """
+        return pulumi.get(self, "auth_type")
+
+    @_builtins.property
+    @pulumi.getter(name="cfwProtect")
+    def cfw_protect(self) -> _builtins.str:
+        """
+        Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+        """
+        return pulumi.get(self, "cfw_protect")
+
+    @_builtins.property
+    @pulumi.getter(name="cloudType")
+    def cloud_type(self) -> _builtins.int:
+        """
+        Account type, 0 for Tencent Cloud account, 1 for AWS account.
+        """
+        return pulumi.get(self, "cloud_type")
+
+    @_builtins.property
+    @pulumi.getter(name="csipProtect")
+    def csip_protect(self) -> _builtins.str:
+        """
+        "Free" // free edition, "Advanced" // advanced edition, "Enterprise" // enterprise edition, "Ultimate" // flagship edition.
+        """
+        return pulumi.get(self, "csip_protect")
+
+    @_builtins.property
+    @pulumi.getter(name="cwpProtect")
+    def cwp_protect(self) -> _builtins.str:
+        """
+        Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+        """
+        return pulumi.get(self, "cwp_protect")
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> _builtins.int:
+        """
+        1 enabled, 0 not enabled.
+        """
+        return pulumi.get(self, "enable")
+
+    @_builtins.property
+    @pulumi.getter(name="isExpired")
+    def is_expired(self) -> _builtins.bool:
+        """
+        Whether the multi-cloud account has expired.
+        """
+        return pulumi.get(self, "is_expired")
+
+    @_builtins.property
+    @pulumi.getter(name="joinType")
+    def join_type(self) -> _builtins.str:
+        """
+        How the account joined, create/invite.
+        """
+        return pulumi.get(self, "join_type")
+
+    @_builtins.property
+    @pulumi.getter(name="joinTypeInfo")
+    def join_type_info(self) -> _builtins.str:
+        """
+        Detailed join information.
+        """
+        return pulumi.get(self, "join_type_info")
+
+    @_builtins.property
+    @pulumi.getter(name="memberId")
+    def member_id(self) -> _builtins.str:
+        """
+        Member IDs of the organization account.
+        """
+        return pulumi.get(self, "member_id")
+
+    @_builtins.property
+    @pulumi.getter(name="nickName")
+    def nick_name(self) -> _builtins.str:
+        """
+        Member account name.
+        """
+        return pulumi.get(self, "nick_name")
+
+    @_builtins.property
+    @pulumi.getter(name="nodeName")
+    def node_name(self) -> _builtins.str:
+        """
+        Department node name, the department the account belongs to.
+        """
+        return pulumi.get(self, "node_name")
+
+    @_builtins.property
+    @pulumi.getter(name="permissionLists")
+    def permission_lists(self) -> Sequence[_builtins.str]:
+        """
+        Permission list of the multi-cloud account.
+        """
+        return pulumi.get(self, "permission_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="quotaConsumer")
+    def quota_consumer(self) -> _builtins.int:
+        """
+        1 means quota consumer.
+        """
+        return pulumi.get(self, "quota_consumer")
+
+    @_builtins.property
+    @pulumi.getter(name="riskCount")
+    def risk_count(self) -> _builtins.int:
+        """
+        Number of risks.
+        """
+        return pulumi.get(self, "risk_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def role(self) -> _builtins.str:
+        """
+        Member/Admin/; member or administrator.
+        """
+        return pulumi.get(self, "role")
+
+    @_builtins.property
+    @pulumi.getter(name="securityScore")
+    def security_score(self) -> _builtins.int:
+        """
+        Security score.
+        """
+        return pulumi.get(self, "security_score")
+
+    @_builtins.property
+    @pulumi.getter(name="sharedModules")
+    def shared_modules(self) -> Sequence[_builtins.str]:
+        """
+        List of shared modules.
+        """
+        return pulumi.get(self, "shared_modules")
+
+    @_builtins.property
+    @pulumi.getter(name="subUserCount")
+    def sub_user_count(self) -> _builtins.int:
+        """
+        Number of sub-accounts.
+        """
+        return pulumi.get(self, "sub_user_count")
+
+    @_builtins.property
+    @pulumi.getter(name="syncFrequency")
+    def sync_frequency(self) -> _builtins.int:
+        """
+        0 is the default value, 1 is 10 minutes, 2 is 1 hour, 3 is 24 hours.
+        """
+        return pulumi.get(self, "sync_frequency")
+
+    @_builtins.property
+    @pulumi.getter(name="tcMemberType")
+    def tc_member_type(self) -> _builtins.int:
+        """
+        0 Tencent Cloud organization account, 1 Tencent Cloud connected account, 2 non-Tencent Cloud.
+        """
+        return pulumi.get(self, "tc_member_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def uin(self) -> _builtins.str:
+        """
+        Member account Uin.
+        """
+        return pulumi.get(self, "uin")
+
+    @_builtins.property
+    @pulumi.getter(name="wafProtect")
+    def waf_protect(self) -> _builtins.str:
+        """
+        Empty means not enabled; otherwise different strings correspond to different versions, common is universal and does not distinguish versions.
+        """
+        return pulumi.get(self, "waf_protect")
+
+
+@pulumi.output_type
+class GetOrganizationUserInfoFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 values: Sequence[_builtins.str],
+                 operator_type: Optional[_builtins.int] = None):
+        """
+        :param _builtins.str name: Item to filter.
+        :param Sequence[_builtins.str] values: Values to filter.
+        :param _builtins.int operator_type: Middle-platform definition: 1 equal to, 2 greater than, 3 less than, 4 greater than or equal to, 5 less than or equal to, 6 not equal to, 9 fuzzy match, 13 non-fuzzy match, 14 bitwise AND. Fill in 7 for exact match and 9 for fuzzy match.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "values", values)
+        if operator_type is not None:
+            pulumi.set(__self__, "operator_type", operator_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        Item to filter.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        Values to filter.
+        """
+        return pulumi.get(self, "values")
+
+    @_builtins.property
+    @pulumi.getter(name="operatorType")
+    def operator_type(self) -> Optional[_builtins.int]:
+        """
+        Middle-platform definition: 1 equal to, 2 greater than, 3 less than, 4 greater than or equal to, 5 less than or equal to, 6 not equal to, 9 fuzzy match, 13 non-fuzzy match, 14 bitwise AND. Fill in 7 for exact match and 9 for fuzzy match.
+        """
+        return pulumi.get(self, "operator_type")
+
+
+@pulumi.output_type
+class GetOrganizationUserInfoJoinTypeLstResult(dict):
+    def __init__(__self__, *,
+                 text: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str text: Chinese translation.
+        :param _builtins.str value: English translation.
+        """
+        pulumi.set(__self__, "text", text)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def text(self) -> _builtins.str:
+        """
+        Chinese translation.
+        """
+        return pulumi.get(self, "text")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        English translation.
+        """
+        return pulumi.get(self, "value")
 
 

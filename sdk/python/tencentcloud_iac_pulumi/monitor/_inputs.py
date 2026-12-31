@@ -73,6 +73,8 @@ __all__ = [
     'GetDataDimensionArgsDict',
     'GetProductEventDimensionArgs',
     'GetProductEventDimensionArgsDict',
+    'GetPrometheusTargetsTmpFilterArgs',
+    'GetPrometheusTargetsTmpFilterArgsDict',
     'GetStatisticDataConditionArgs',
     'GetStatisticDataConditionArgsDict',
     'GetTmpInstancesTagFilterArgs',
@@ -7551,6 +7553,115 @@ class GetProductEventDimensionArgs:
     @value.setter
     def value(self, value: Optional[_builtins.str]):
         pulumi.set(self, "value", value)
+
+
+class GetPrometheusTargetsTmpFilterArgsDict(TypedDict):
+    key: NotRequired[_builtins.str]
+    """
+    Filter dimension name.
+    """
+    name: NotRequired[_builtins.str]
+    """
+    Filter name.
+    """
+    type: NotRequired[_builtins.str]
+    """
+    Filter method. Valid values: `=`, `!=`, `in`.
+    """
+    value: NotRequired[_builtins.str]
+    """
+    Filter value. For the `in` filter method, separate multiple values by comma.
+    """
+    values: NotRequired[Sequence[_builtins.str]]
+    """
+    Filter value range.
+    """
+
+@pulumi.input_type
+class GetPrometheusTargetsTmpFilterArgs:
+    def __init__(__self__, *,
+                 key: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 type: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None,
+                 values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str key: Filter dimension name.
+        :param _builtins.str name: Filter name.
+        :param _builtins.str type: Filter method. Valid values: `=`, `!=`, `in`.
+        :param _builtins.str value: Filter value. For the `in` filter method, separate multiple values by comma.
+        :param Sequence[_builtins.str] values: Filter value range.
+        """
+        if key is not None:
+            pulumi.set(__self__, "key", key)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+        if values is not None:
+            pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> Optional[_builtins.str]:
+        """
+        Filter dimension name.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Filter name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        Filter method. Valid values: `=`, `!=`, `in`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Filter value. For the `in` filter method, separate multiple values by comma.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: Optional[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Filter value range.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: Optional[Sequence[_builtins.str]]):
+        pulumi.set(self, "values", value)
 
 
 class GetStatisticDataConditionArgsDict(TypedDict):

@@ -13,6 +13,1446 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type HealthCheckTemplateTag struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// HealthCheckTemplateTagInput is an input type that accepts HealthCheckTemplateTagArgs and HealthCheckTemplateTagOutput values.
+// You can construct a concrete instance of `HealthCheckTemplateTagInput` via:
+//
+//	HealthCheckTemplateTagArgs{...}
+type HealthCheckTemplateTagInput interface {
+	pulumi.Input
+
+	ToHealthCheckTemplateTagOutput() HealthCheckTemplateTagOutput
+	ToHealthCheckTemplateTagOutputWithContext(context.Context) HealthCheckTemplateTagOutput
+}
+
+type HealthCheckTemplateTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (HealthCheckTemplateTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*HealthCheckTemplateTag)(nil)).Elem()
+}
+
+func (i HealthCheckTemplateTagArgs) ToHealthCheckTemplateTagOutput() HealthCheckTemplateTagOutput {
+	return i.ToHealthCheckTemplateTagOutputWithContext(context.Background())
+}
+
+func (i HealthCheckTemplateTagArgs) ToHealthCheckTemplateTagOutputWithContext(ctx context.Context) HealthCheckTemplateTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(HealthCheckTemplateTagOutput)
+}
+
+// HealthCheckTemplateTagArrayInput is an input type that accepts HealthCheckTemplateTagArray and HealthCheckTemplateTagArrayOutput values.
+// You can construct a concrete instance of `HealthCheckTemplateTagArrayInput` via:
+//
+//	HealthCheckTemplateTagArray{ HealthCheckTemplateTagArgs{...} }
+type HealthCheckTemplateTagArrayInput interface {
+	pulumi.Input
+
+	ToHealthCheckTemplateTagArrayOutput() HealthCheckTemplateTagArrayOutput
+	ToHealthCheckTemplateTagArrayOutputWithContext(context.Context) HealthCheckTemplateTagArrayOutput
+}
+
+type HealthCheckTemplateTagArray []HealthCheckTemplateTagInput
+
+func (HealthCheckTemplateTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]HealthCheckTemplateTag)(nil)).Elem()
+}
+
+func (i HealthCheckTemplateTagArray) ToHealthCheckTemplateTagArrayOutput() HealthCheckTemplateTagArrayOutput {
+	return i.ToHealthCheckTemplateTagArrayOutputWithContext(context.Background())
+}
+
+func (i HealthCheckTemplateTagArray) ToHealthCheckTemplateTagArrayOutputWithContext(ctx context.Context) HealthCheckTemplateTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(HealthCheckTemplateTagArrayOutput)
+}
+
+type HealthCheckTemplateTagOutput struct{ *pulumi.OutputState }
+
+func (HealthCheckTemplateTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*HealthCheckTemplateTag)(nil)).Elem()
+}
+
+func (o HealthCheckTemplateTagOutput) ToHealthCheckTemplateTagOutput() HealthCheckTemplateTagOutput {
+	return o
+}
+
+func (o HealthCheckTemplateTagOutput) ToHealthCheckTemplateTagOutputWithContext(ctx context.Context) HealthCheckTemplateTagOutput {
+	return o
+}
+
+// Tag key.
+func (o HealthCheckTemplateTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v HealthCheckTemplateTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o HealthCheckTemplateTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v HealthCheckTemplateTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type HealthCheckTemplateTagArrayOutput struct{ *pulumi.OutputState }
+
+func (HealthCheckTemplateTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]HealthCheckTemplateTag)(nil)).Elem()
+}
+
+func (o HealthCheckTemplateTagArrayOutput) ToHealthCheckTemplateTagArrayOutput() HealthCheckTemplateTagArrayOutput {
+	return o
+}
+
+func (o HealthCheckTemplateTagArrayOutput) ToHealthCheckTemplateTagArrayOutputWithContext(ctx context.Context) HealthCheckTemplateTagArrayOutput {
+	return o
+}
+
+func (o HealthCheckTemplateTagArrayOutput) Index(i pulumi.IntInput) HealthCheckTemplateTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) HealthCheckTemplateTag {
+		return vs[0].([]HealthCheckTemplateTag)[vs[1].(int)]
+	}).(HealthCheckTemplateTagOutput)
+}
+
+type ListenerAdditionalCertificateAttachmentTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete *string `pulumi:"delete"`
+}
+
+// ListenerAdditionalCertificateAttachmentTimeoutsInput is an input type that accepts ListenerAdditionalCertificateAttachmentTimeoutsArgs and ListenerAdditionalCertificateAttachmentTimeoutsOutput values.
+// You can construct a concrete instance of `ListenerAdditionalCertificateAttachmentTimeoutsInput` via:
+//
+//	ListenerAdditionalCertificateAttachmentTimeoutsArgs{...}
+type ListenerAdditionalCertificateAttachmentTimeoutsInput interface {
+	pulumi.Input
+
+	ToListenerAdditionalCertificateAttachmentTimeoutsOutput() ListenerAdditionalCertificateAttachmentTimeoutsOutput
+	ToListenerAdditionalCertificateAttachmentTimeoutsOutputWithContext(context.Context) ListenerAdditionalCertificateAttachmentTimeoutsOutput
+}
+
+type ListenerAdditionalCertificateAttachmentTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (ListenerAdditionalCertificateAttachmentTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerAdditionalCertificateAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i ListenerAdditionalCertificateAttachmentTimeoutsArgs) ToListenerAdditionalCertificateAttachmentTimeoutsOutput() ListenerAdditionalCertificateAttachmentTimeoutsOutput {
+	return i.ToListenerAdditionalCertificateAttachmentTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ListenerAdditionalCertificateAttachmentTimeoutsArgs) ToListenerAdditionalCertificateAttachmentTimeoutsOutputWithContext(ctx context.Context) ListenerAdditionalCertificateAttachmentTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerAdditionalCertificateAttachmentTimeoutsOutput)
+}
+
+func (i ListenerAdditionalCertificateAttachmentTimeoutsArgs) ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutput() ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput {
+	return i.ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ListenerAdditionalCertificateAttachmentTimeoutsArgs) ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerAdditionalCertificateAttachmentTimeoutsOutput).ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ListenerAdditionalCertificateAttachmentTimeoutsPtrInput is an input type that accepts ListenerAdditionalCertificateAttachmentTimeoutsArgs, ListenerAdditionalCertificateAttachmentTimeoutsPtr and ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ListenerAdditionalCertificateAttachmentTimeoutsPtrInput` via:
+//
+//	        ListenerAdditionalCertificateAttachmentTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListenerAdditionalCertificateAttachmentTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutput() ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput
+	ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutputWithContext(context.Context) ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput
+}
+
+type listenerAdditionalCertificateAttachmentTimeoutsPtrType ListenerAdditionalCertificateAttachmentTimeoutsArgs
+
+func ListenerAdditionalCertificateAttachmentTimeoutsPtr(v *ListenerAdditionalCertificateAttachmentTimeoutsArgs) ListenerAdditionalCertificateAttachmentTimeoutsPtrInput {
+	return (*listenerAdditionalCertificateAttachmentTimeoutsPtrType)(v)
+}
+
+func (*listenerAdditionalCertificateAttachmentTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerAdditionalCertificateAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i *listenerAdditionalCertificateAttachmentTimeoutsPtrType) ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutput() ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput {
+	return i.ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *listenerAdditionalCertificateAttachmentTimeoutsPtrType) ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput)
+}
+
+type ListenerAdditionalCertificateAttachmentTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ListenerAdditionalCertificateAttachmentTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerAdditionalCertificateAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o ListenerAdditionalCertificateAttachmentTimeoutsOutput) ToListenerAdditionalCertificateAttachmentTimeoutsOutput() ListenerAdditionalCertificateAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o ListenerAdditionalCertificateAttachmentTimeoutsOutput) ToListenerAdditionalCertificateAttachmentTimeoutsOutputWithContext(ctx context.Context) ListenerAdditionalCertificateAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o ListenerAdditionalCertificateAttachmentTimeoutsOutput) ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutput() ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput {
+	return o.ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ListenerAdditionalCertificateAttachmentTimeoutsOutput) ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListenerAdditionalCertificateAttachmentTimeouts) *ListenerAdditionalCertificateAttachmentTimeouts {
+		return &v
+	}).(ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o ListenerAdditionalCertificateAttachmentTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListenerAdditionalCertificateAttachmentTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o ListenerAdditionalCertificateAttachmentTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListenerAdditionalCertificateAttachmentTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerAdditionalCertificateAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput) ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutput() ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput) ToListenerAdditionalCertificateAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput) Elem() ListenerAdditionalCertificateAttachmentTimeoutsOutput {
+	return o.ApplyT(func(v *ListenerAdditionalCertificateAttachmentTimeouts) ListenerAdditionalCertificateAttachmentTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ListenerAdditionalCertificateAttachmentTimeouts
+		return ret
+	}).(ListenerAdditionalCertificateAttachmentTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListenerAdditionalCertificateAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `15m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListenerAdditionalCertificateAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+type ListenerDefaultAction struct {
+	// Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+	TargetGroupConfig ListenerDefaultActionTargetGroupConfig `pulumi:"targetGroupConfig"`
+	// Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+	Type string `pulumi:"type"`
+}
+
+// ListenerDefaultActionInput is an input type that accepts ListenerDefaultActionArgs and ListenerDefaultActionOutput values.
+// You can construct a concrete instance of `ListenerDefaultActionInput` via:
+//
+//	ListenerDefaultActionArgs{...}
+type ListenerDefaultActionInput interface {
+	pulumi.Input
+
+	ToListenerDefaultActionOutput() ListenerDefaultActionOutput
+	ToListenerDefaultActionOutputWithContext(context.Context) ListenerDefaultActionOutput
+}
+
+type ListenerDefaultActionArgs struct {
+	// Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+	TargetGroupConfig ListenerDefaultActionTargetGroupConfigInput `pulumi:"targetGroupConfig"`
+	// Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (ListenerDefaultActionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerDefaultAction)(nil)).Elem()
+}
+
+func (i ListenerDefaultActionArgs) ToListenerDefaultActionOutput() ListenerDefaultActionOutput {
+	return i.ToListenerDefaultActionOutputWithContext(context.Background())
+}
+
+func (i ListenerDefaultActionArgs) ToListenerDefaultActionOutputWithContext(ctx context.Context) ListenerDefaultActionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerDefaultActionOutput)
+}
+
+// ListenerDefaultActionArrayInput is an input type that accepts ListenerDefaultActionArray and ListenerDefaultActionArrayOutput values.
+// You can construct a concrete instance of `ListenerDefaultActionArrayInput` via:
+//
+//	ListenerDefaultActionArray{ ListenerDefaultActionArgs{...} }
+type ListenerDefaultActionArrayInput interface {
+	pulumi.Input
+
+	ToListenerDefaultActionArrayOutput() ListenerDefaultActionArrayOutput
+	ToListenerDefaultActionArrayOutputWithContext(context.Context) ListenerDefaultActionArrayOutput
+}
+
+type ListenerDefaultActionArray []ListenerDefaultActionInput
+
+func (ListenerDefaultActionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ListenerDefaultAction)(nil)).Elem()
+}
+
+func (i ListenerDefaultActionArray) ToListenerDefaultActionArrayOutput() ListenerDefaultActionArrayOutput {
+	return i.ToListenerDefaultActionArrayOutputWithContext(context.Background())
+}
+
+func (i ListenerDefaultActionArray) ToListenerDefaultActionArrayOutputWithContext(ctx context.Context) ListenerDefaultActionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerDefaultActionArrayOutput)
+}
+
+type ListenerDefaultActionOutput struct{ *pulumi.OutputState }
+
+func (ListenerDefaultActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerDefaultAction)(nil)).Elem()
+}
+
+func (o ListenerDefaultActionOutput) ToListenerDefaultActionOutput() ListenerDefaultActionOutput {
+	return o
+}
+
+func (o ListenerDefaultActionOutput) ToListenerDefaultActionOutputWithContext(ctx context.Context) ListenerDefaultActionOutput {
+	return o
+}
+
+// Forwarding target group configuration. When a listener is created, the target group configuration in the forwarding action enables only a single target group.
+func (o ListenerDefaultActionOutput) TargetGroupConfig() ListenerDefaultActionTargetGroupConfigOutput {
+	return o.ApplyT(func(v ListenerDefaultAction) ListenerDefaultActionTargetGroupConfig { return v.TargetGroupConfig }).(ListenerDefaultActionTargetGroupConfigOutput)
+}
+
+// Forward action type. When a listener is created, the default forward action type only supports forwarding to a target group.
+func (o ListenerDefaultActionOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v ListenerDefaultAction) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type ListenerDefaultActionArrayOutput struct{ *pulumi.OutputState }
+
+func (ListenerDefaultActionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ListenerDefaultAction)(nil)).Elem()
+}
+
+func (o ListenerDefaultActionArrayOutput) ToListenerDefaultActionArrayOutput() ListenerDefaultActionArrayOutput {
+	return o
+}
+
+func (o ListenerDefaultActionArrayOutput) ToListenerDefaultActionArrayOutputWithContext(ctx context.Context) ListenerDefaultActionArrayOutput {
+	return o
+}
+
+func (o ListenerDefaultActionArrayOutput) Index(i pulumi.IntInput) ListenerDefaultActionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ListenerDefaultAction {
+		return vs[0].([]ListenerDefaultAction)[vs[1].(int)]
+	}).(ListenerDefaultActionOutput)
+}
+
+type ListenerDefaultActionTargetGroupConfig struct {
+	// Session persistence between target groups.
+	TargetGroupStickySession *ListenerDefaultActionTargetGroupConfigTargetGroupStickySession `pulumi:"targetGroupStickySession"`
+	// Target group list.
+	TargetGroups []ListenerDefaultActionTargetGroupConfigTargetGroup `pulumi:"targetGroups"`
+}
+
+// ListenerDefaultActionTargetGroupConfigInput is an input type that accepts ListenerDefaultActionTargetGroupConfigArgs and ListenerDefaultActionTargetGroupConfigOutput values.
+// You can construct a concrete instance of `ListenerDefaultActionTargetGroupConfigInput` via:
+//
+//	ListenerDefaultActionTargetGroupConfigArgs{...}
+type ListenerDefaultActionTargetGroupConfigInput interface {
+	pulumi.Input
+
+	ToListenerDefaultActionTargetGroupConfigOutput() ListenerDefaultActionTargetGroupConfigOutput
+	ToListenerDefaultActionTargetGroupConfigOutputWithContext(context.Context) ListenerDefaultActionTargetGroupConfigOutput
+}
+
+type ListenerDefaultActionTargetGroupConfigArgs struct {
+	// Session persistence between target groups.
+	TargetGroupStickySession ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrInput `pulumi:"targetGroupStickySession"`
+	// Target group list.
+	TargetGroups ListenerDefaultActionTargetGroupConfigTargetGroupArrayInput `pulumi:"targetGroups"`
+}
+
+func (ListenerDefaultActionTargetGroupConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerDefaultActionTargetGroupConfig)(nil)).Elem()
+}
+
+func (i ListenerDefaultActionTargetGroupConfigArgs) ToListenerDefaultActionTargetGroupConfigOutput() ListenerDefaultActionTargetGroupConfigOutput {
+	return i.ToListenerDefaultActionTargetGroupConfigOutputWithContext(context.Background())
+}
+
+func (i ListenerDefaultActionTargetGroupConfigArgs) ToListenerDefaultActionTargetGroupConfigOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerDefaultActionTargetGroupConfigOutput)
+}
+
+type ListenerDefaultActionTargetGroupConfigOutput struct{ *pulumi.OutputState }
+
+func (ListenerDefaultActionTargetGroupConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerDefaultActionTargetGroupConfig)(nil)).Elem()
+}
+
+func (o ListenerDefaultActionTargetGroupConfigOutput) ToListenerDefaultActionTargetGroupConfigOutput() ListenerDefaultActionTargetGroupConfigOutput {
+	return o
+}
+
+func (o ListenerDefaultActionTargetGroupConfigOutput) ToListenerDefaultActionTargetGroupConfigOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigOutput {
+	return o
+}
+
+// Session persistence between target groups.
+func (o ListenerDefaultActionTargetGroupConfigOutput) TargetGroupStickySession() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o.ApplyT(func(v ListenerDefaultActionTargetGroupConfig) *ListenerDefaultActionTargetGroupConfigTargetGroupStickySession {
+		return v.TargetGroupStickySession
+	}).(ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput)
+}
+
+// Target group list.
+func (o ListenerDefaultActionTargetGroupConfigOutput) TargetGroups() ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput {
+	return o.ApplyT(func(v ListenerDefaultActionTargetGroupConfig) []ListenerDefaultActionTargetGroupConfigTargetGroup {
+		return v.TargetGroups
+	}).(ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput)
+}
+
+type ListenerDefaultActionTargetGroupConfigTargetGroup struct {
+	// Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+	TargetGroupId string `pulumi:"targetGroupId"`
+	// Weight. Value range: [0, 100]. Default value: 10.
+	Weight *int `pulumi:"weight"`
+}
+
+// ListenerDefaultActionTargetGroupConfigTargetGroupInput is an input type that accepts ListenerDefaultActionTargetGroupConfigTargetGroupArgs and ListenerDefaultActionTargetGroupConfigTargetGroupOutput values.
+// You can construct a concrete instance of `ListenerDefaultActionTargetGroupConfigTargetGroupInput` via:
+//
+//	ListenerDefaultActionTargetGroupConfigTargetGroupArgs{...}
+type ListenerDefaultActionTargetGroupConfigTargetGroupInput interface {
+	pulumi.Input
+
+	ToListenerDefaultActionTargetGroupConfigTargetGroupOutput() ListenerDefaultActionTargetGroupConfigTargetGroupOutput
+	ToListenerDefaultActionTargetGroupConfigTargetGroupOutputWithContext(context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupOutput
+}
+
+type ListenerDefaultActionTargetGroupConfigTargetGroupArgs struct {
+	// Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+	TargetGroupId pulumi.StringInput `pulumi:"targetGroupId"`
+	// Weight. Value range: [0, 100]. Default value: 10.
+	Weight pulumi.IntPtrInput `pulumi:"weight"`
+}
+
+func (ListenerDefaultActionTargetGroupConfigTargetGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerDefaultActionTargetGroupConfigTargetGroup)(nil)).Elem()
+}
+
+func (i ListenerDefaultActionTargetGroupConfigTargetGroupArgs) ToListenerDefaultActionTargetGroupConfigTargetGroupOutput() ListenerDefaultActionTargetGroupConfigTargetGroupOutput {
+	return i.ToListenerDefaultActionTargetGroupConfigTargetGroupOutputWithContext(context.Background())
+}
+
+func (i ListenerDefaultActionTargetGroupConfigTargetGroupArgs) ToListenerDefaultActionTargetGroupConfigTargetGroupOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerDefaultActionTargetGroupConfigTargetGroupOutput)
+}
+
+// ListenerDefaultActionTargetGroupConfigTargetGroupArrayInput is an input type that accepts ListenerDefaultActionTargetGroupConfigTargetGroupArray and ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput values.
+// You can construct a concrete instance of `ListenerDefaultActionTargetGroupConfigTargetGroupArrayInput` via:
+//
+//	ListenerDefaultActionTargetGroupConfigTargetGroupArray{ ListenerDefaultActionTargetGroupConfigTargetGroupArgs{...} }
+type ListenerDefaultActionTargetGroupConfigTargetGroupArrayInput interface {
+	pulumi.Input
+
+	ToListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput() ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput
+	ToListenerDefaultActionTargetGroupConfigTargetGroupArrayOutputWithContext(context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput
+}
+
+type ListenerDefaultActionTargetGroupConfigTargetGroupArray []ListenerDefaultActionTargetGroupConfigTargetGroupInput
+
+func (ListenerDefaultActionTargetGroupConfigTargetGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ListenerDefaultActionTargetGroupConfigTargetGroup)(nil)).Elem()
+}
+
+func (i ListenerDefaultActionTargetGroupConfigTargetGroupArray) ToListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput() ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput {
+	return i.ToListenerDefaultActionTargetGroupConfigTargetGroupArrayOutputWithContext(context.Background())
+}
+
+func (i ListenerDefaultActionTargetGroupConfigTargetGroupArray) ToListenerDefaultActionTargetGroupConfigTargetGroupArrayOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput)
+}
+
+type ListenerDefaultActionTargetGroupConfigTargetGroupOutput struct{ *pulumi.OutputState }
+
+func (ListenerDefaultActionTargetGroupConfigTargetGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerDefaultActionTargetGroupConfigTargetGroup)(nil)).Elem()
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupOutput() ListenerDefaultActionTargetGroupConfigTargetGroupOutput {
+	return o
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupOutput {
+	return o
+}
+
+// Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupOutput) TargetGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v ListenerDefaultActionTargetGroupConfigTargetGroup) string { return v.TargetGroupId }).(pulumi.StringOutput)
+}
+
+// Weight. Value range: [0, 100]. Default value: 10.
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListenerDefaultActionTargetGroupConfigTargetGroup) *int { return v.Weight }).(pulumi.IntPtrOutput)
+}
+
+type ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ListenerDefaultActionTargetGroupConfigTargetGroup)(nil)).Elem()
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput() ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput {
+	return o
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupArrayOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput {
+	return o
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput) Index(i pulumi.IntInput) ListenerDefaultActionTargetGroupConfigTargetGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ListenerDefaultActionTargetGroupConfigTargetGroup {
+		return vs[0].([]ListenerDefaultActionTargetGroupConfigTargetGroup)[vs[1].(int)]
+	}).(ListenerDefaultActionTargetGroupConfigTargetGroupOutput)
+}
+
+type ListenerDefaultActionTargetGroupConfigTargetGroupStickySession struct {
+	// Whether to enable session persistence. Off by default.
+	Enabled bool `pulumi:"enabled"`
+	// Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+	Timeout *int `pulumi:"timeout"`
+}
+
+// ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionInput is an input type that accepts ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs and ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput values.
+// You can construct a concrete instance of `ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionInput` via:
+//
+//	ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs{...}
+type ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionInput interface {
+	pulumi.Input
+
+	ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput
+	ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutputWithContext(context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput
+}
+
+type ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs struct {
+	// Whether to enable session persistence. Off by default.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+	Timeout pulumi.IntPtrInput `pulumi:"timeout"`
+}
+
+func (ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerDefaultActionTargetGroupConfigTargetGroupStickySession)(nil)).Elem()
+}
+
+func (i ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return i.ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutputWithContext(context.Background())
+}
+
+func (i ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput)
+}
+
+func (i ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return i.ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(context.Background())
+}
+
+func (i ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput).ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx)
+}
+
+// ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrInput is an input type that accepts ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs, ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtr and ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput values.
+// You can construct a concrete instance of `ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrInput` via:
+//
+//	        ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrInput interface {
+	pulumi.Input
+
+	ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput
+	ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput
+}
+
+type listenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrType ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs
+
+func ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtr(v *ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs) ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrInput {
+	return (*listenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrType)(v)
+}
+
+func (*listenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerDefaultActionTargetGroupConfigTargetGroupStickySession)(nil)).Elem()
+}
+
+func (i *listenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrType) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return i.ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(context.Background())
+}
+
+func (i *listenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrType) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput)
+}
+
+type ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput struct{ *pulumi.OutputState }
+
+func (ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerDefaultActionTargetGroupConfigTargetGroupStickySession)(nil)).Elem()
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return o
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return o
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o.ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(context.Background())
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListenerDefaultActionTargetGroupConfigTargetGroupStickySession) *ListenerDefaultActionTargetGroupConfigTargetGroupStickySession {
+		return &v
+	}).(ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput)
+}
+
+// Whether to enable session persistence. Off by default.
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v ListenerDefaultActionTargetGroupConfigTargetGroupStickySession) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput) Timeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ListenerDefaultActionTargetGroupConfigTargetGroupStickySession) *int { return v.Timeout }).(pulumi.IntPtrOutput)
+}
+
+type ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput struct{ *pulumi.OutputState }
+
+func (ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerDefaultActionTargetGroupConfigTargetGroupStickySession)(nil)).Elem()
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput) ToListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx context.Context) ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o
+}
+
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput) Elem() ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return o.ApplyT(func(v *ListenerDefaultActionTargetGroupConfigTargetGroupStickySession) ListenerDefaultActionTargetGroupConfigTargetGroupStickySession {
+		if v != nil {
+			return *v
+		}
+		var ret ListenerDefaultActionTargetGroupConfigTargetGroupStickySession
+		return ret
+	}).(ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput)
+}
+
+// Whether to enable session persistence. Off by default.
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerDefaultActionTargetGroupConfigTargetGroupStickySession) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+func (o ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput) Timeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ListenerDefaultActionTargetGroupConfigTargetGroupStickySession) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Timeout
+	}).(pulumi.IntPtrOutput)
+}
+
+type ListenerTag struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// ListenerTagInput is an input type that accepts ListenerTagArgs and ListenerTagOutput values.
+// You can construct a concrete instance of `ListenerTagInput` via:
+//
+//	ListenerTagArgs{...}
+type ListenerTagInput interface {
+	pulumi.Input
+
+	ToListenerTagOutput() ListenerTagOutput
+	ToListenerTagOutputWithContext(context.Context) ListenerTagOutput
+}
+
+type ListenerTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (ListenerTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerTag)(nil)).Elem()
+}
+
+func (i ListenerTagArgs) ToListenerTagOutput() ListenerTagOutput {
+	return i.ToListenerTagOutputWithContext(context.Background())
+}
+
+func (i ListenerTagArgs) ToListenerTagOutputWithContext(ctx context.Context) ListenerTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerTagOutput)
+}
+
+// ListenerTagArrayInput is an input type that accepts ListenerTagArray and ListenerTagArrayOutput values.
+// You can construct a concrete instance of `ListenerTagArrayInput` via:
+//
+//	ListenerTagArray{ ListenerTagArgs{...} }
+type ListenerTagArrayInput interface {
+	pulumi.Input
+
+	ToListenerTagArrayOutput() ListenerTagArrayOutput
+	ToListenerTagArrayOutputWithContext(context.Context) ListenerTagArrayOutput
+}
+
+type ListenerTagArray []ListenerTagInput
+
+func (ListenerTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ListenerTag)(nil)).Elem()
+}
+
+func (i ListenerTagArray) ToListenerTagArrayOutput() ListenerTagArrayOutput {
+	return i.ToListenerTagArrayOutputWithContext(context.Background())
+}
+
+func (i ListenerTagArray) ToListenerTagArrayOutputWithContext(ctx context.Context) ListenerTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerTagArrayOutput)
+}
+
+type ListenerTagOutput struct{ *pulumi.OutputState }
+
+func (ListenerTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerTag)(nil)).Elem()
+}
+
+func (o ListenerTagOutput) ToListenerTagOutput() ListenerTagOutput {
+	return o
+}
+
+func (o ListenerTagOutput) ToListenerTagOutputWithContext(ctx context.Context) ListenerTagOutput {
+	return o
+}
+
+// Tag key.
+func (o ListenerTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v ListenerTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o ListenerTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v ListenerTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type ListenerTagArrayOutput struct{ *pulumi.OutputState }
+
+func (ListenerTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ListenerTag)(nil)).Elem()
+}
+
+func (o ListenerTagArrayOutput) ToListenerTagArrayOutput() ListenerTagArrayOutput {
+	return o
+}
+
+func (o ListenerTagArrayOutput) ToListenerTagArrayOutputWithContext(ctx context.Context) ListenerTagArrayOutput {
+	return o
+}
+
+func (o ListenerTagArrayOutput) Index(i pulumi.IntInput) ListenerTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ListenerTag {
+		return vs[0].([]ListenerTag)[vs[1].(int)]
+	}).(ListenerTagOutput)
+}
+
+type ListenerTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete *string `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+	Update *string `pulumi:"update"`
+}
+
+// ListenerTimeoutsInput is an input type that accepts ListenerTimeoutsArgs and ListenerTimeoutsOutput values.
+// You can construct a concrete instance of `ListenerTimeoutsInput` via:
+//
+//	ListenerTimeoutsArgs{...}
+type ListenerTimeoutsInput interface {
+	pulumi.Input
+
+	ToListenerTimeoutsOutput() ListenerTimeoutsOutput
+	ToListenerTimeoutsOutputWithContext(context.Context) ListenerTimeoutsOutput
+}
+
+type ListenerTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ListenerTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerTimeouts)(nil)).Elem()
+}
+
+func (i ListenerTimeoutsArgs) ToListenerTimeoutsOutput() ListenerTimeoutsOutput {
+	return i.ToListenerTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ListenerTimeoutsArgs) ToListenerTimeoutsOutputWithContext(ctx context.Context) ListenerTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerTimeoutsOutput)
+}
+
+func (i ListenerTimeoutsArgs) ToListenerTimeoutsPtrOutput() ListenerTimeoutsPtrOutput {
+	return i.ToListenerTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ListenerTimeoutsArgs) ToListenerTimeoutsPtrOutputWithContext(ctx context.Context) ListenerTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerTimeoutsOutput).ToListenerTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ListenerTimeoutsPtrInput is an input type that accepts ListenerTimeoutsArgs, ListenerTimeoutsPtr and ListenerTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ListenerTimeoutsPtrInput` via:
+//
+//	        ListenerTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListenerTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToListenerTimeoutsPtrOutput() ListenerTimeoutsPtrOutput
+	ToListenerTimeoutsPtrOutputWithContext(context.Context) ListenerTimeoutsPtrOutput
+}
+
+type listenerTimeoutsPtrType ListenerTimeoutsArgs
+
+func ListenerTimeoutsPtr(v *ListenerTimeoutsArgs) ListenerTimeoutsPtrInput {
+	return (*listenerTimeoutsPtrType)(v)
+}
+
+func (*listenerTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerTimeouts)(nil)).Elem()
+}
+
+func (i *listenerTimeoutsPtrType) ToListenerTimeoutsPtrOutput() ListenerTimeoutsPtrOutput {
+	return i.ToListenerTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *listenerTimeoutsPtrType) ToListenerTimeoutsPtrOutputWithContext(ctx context.Context) ListenerTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerTimeoutsPtrOutput)
+}
+
+type ListenerTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ListenerTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerTimeouts)(nil)).Elem()
+}
+
+func (o ListenerTimeoutsOutput) ToListenerTimeoutsOutput() ListenerTimeoutsOutput {
+	return o
+}
+
+func (o ListenerTimeoutsOutput) ToListenerTimeoutsOutputWithContext(ctx context.Context) ListenerTimeoutsOutput {
+	return o
+}
+
+func (o ListenerTimeoutsOutput) ToListenerTimeoutsPtrOutput() ListenerTimeoutsPtrOutput {
+	return o.ToListenerTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ListenerTimeoutsOutput) ToListenerTimeoutsPtrOutputWithContext(ctx context.Context) ListenerTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListenerTimeouts) *ListenerTimeouts {
+		return &v
+	}).(ListenerTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o ListenerTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListenerTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o ListenerTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListenerTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+func (o ListenerTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListenerTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ListenerTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ListenerTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerTimeouts)(nil)).Elem()
+}
+
+func (o ListenerTimeoutsPtrOutput) ToListenerTimeoutsPtrOutput() ListenerTimeoutsPtrOutput {
+	return o
+}
+
+func (o ListenerTimeoutsPtrOutput) ToListenerTimeoutsPtrOutputWithContext(ctx context.Context) ListenerTimeoutsPtrOutput {
+	return o
+}
+
+func (o ListenerTimeoutsPtrOutput) Elem() ListenerTimeoutsOutput {
+	return o.ApplyT(func(v *ListenerTimeouts) ListenerTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ListenerTimeouts
+		return ret
+	}).(ListenerTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o ListenerTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListenerTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o ListenerTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListenerTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+func (o ListenerTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListenerTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type ListenerXForwardedForConfig struct {
+	// Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+	XForwardedForAlbIdEnabled *bool `pulumi:"xForwardedForAlbIdEnabled"`
+	// Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+	XForwardedForClientSrcPortEnabled *bool `pulumi:"xForwardedForClientSrcPortEnabled"`
+	// Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+	XForwardedForHostEnabled *bool `pulumi:"xForwardedForHostEnabled"`
+	// Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+	XForwardedForMode *string `pulumi:"xForwardedForMode"`
+	// Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+	XForwardedForPortEnabled *bool `pulumi:"xForwardedForPortEnabled"`
+	// Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+	XForwardedForProtoEnabled *bool `pulumi:"xForwardedForProtoEnabled"`
+	// Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+	XTencentClientIdnEnabled *bool `pulumi:"xTencentClientIdnEnabled"`
+	// Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+	XTencentClientSdnEnabled *bool `pulumi:"xTencentClientSdnEnabled"`
+	// Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+	XTencentClientSerialEnabled *bool `pulumi:"xTencentClientSerialEnabled"`
+	// Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+	XTencentClientVerifyEnabled *bool `pulumi:"xTencentClientVerifyEnabled"`
+}
+
+// ListenerXForwardedForConfigInput is an input type that accepts ListenerXForwardedForConfigArgs and ListenerXForwardedForConfigOutput values.
+// You can construct a concrete instance of `ListenerXForwardedForConfigInput` via:
+//
+//	ListenerXForwardedForConfigArgs{...}
+type ListenerXForwardedForConfigInput interface {
+	pulumi.Input
+
+	ToListenerXForwardedForConfigOutput() ListenerXForwardedForConfigOutput
+	ToListenerXForwardedForConfigOutputWithContext(context.Context) ListenerXForwardedForConfigOutput
+}
+
+type ListenerXForwardedForConfigArgs struct {
+	// Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+	XForwardedForAlbIdEnabled pulumi.BoolPtrInput `pulumi:"xForwardedForAlbIdEnabled"`
+	// Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+	XForwardedForClientSrcPortEnabled pulumi.BoolPtrInput `pulumi:"xForwardedForClientSrcPortEnabled"`
+	// Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+	XForwardedForHostEnabled pulumi.BoolPtrInput `pulumi:"xForwardedForHostEnabled"`
+	// Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+	XForwardedForMode pulumi.StringPtrInput `pulumi:"xForwardedForMode"`
+	// Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+	XForwardedForPortEnabled pulumi.BoolPtrInput `pulumi:"xForwardedForPortEnabled"`
+	// Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+	XForwardedForProtoEnabled pulumi.BoolPtrInput `pulumi:"xForwardedForProtoEnabled"`
+	// Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+	XTencentClientIdnEnabled pulumi.BoolPtrInput `pulumi:"xTencentClientIdnEnabled"`
+	// Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+	XTencentClientSdnEnabled pulumi.BoolPtrInput `pulumi:"xTencentClientSdnEnabled"`
+	// Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+	XTencentClientSerialEnabled pulumi.BoolPtrInput `pulumi:"xTencentClientSerialEnabled"`
+	// Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+	XTencentClientVerifyEnabled pulumi.BoolPtrInput `pulumi:"xTencentClientVerifyEnabled"`
+}
+
+func (ListenerXForwardedForConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerXForwardedForConfig)(nil)).Elem()
+}
+
+func (i ListenerXForwardedForConfigArgs) ToListenerXForwardedForConfigOutput() ListenerXForwardedForConfigOutput {
+	return i.ToListenerXForwardedForConfigOutputWithContext(context.Background())
+}
+
+func (i ListenerXForwardedForConfigArgs) ToListenerXForwardedForConfigOutputWithContext(ctx context.Context) ListenerXForwardedForConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerXForwardedForConfigOutput)
+}
+
+func (i ListenerXForwardedForConfigArgs) ToListenerXForwardedForConfigPtrOutput() ListenerXForwardedForConfigPtrOutput {
+	return i.ToListenerXForwardedForConfigPtrOutputWithContext(context.Background())
+}
+
+func (i ListenerXForwardedForConfigArgs) ToListenerXForwardedForConfigPtrOutputWithContext(ctx context.Context) ListenerXForwardedForConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerXForwardedForConfigOutput).ToListenerXForwardedForConfigPtrOutputWithContext(ctx)
+}
+
+// ListenerXForwardedForConfigPtrInput is an input type that accepts ListenerXForwardedForConfigArgs, ListenerXForwardedForConfigPtr and ListenerXForwardedForConfigPtrOutput values.
+// You can construct a concrete instance of `ListenerXForwardedForConfigPtrInput` via:
+//
+//	        ListenerXForwardedForConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type ListenerXForwardedForConfigPtrInput interface {
+	pulumi.Input
+
+	ToListenerXForwardedForConfigPtrOutput() ListenerXForwardedForConfigPtrOutput
+	ToListenerXForwardedForConfigPtrOutputWithContext(context.Context) ListenerXForwardedForConfigPtrOutput
+}
+
+type listenerXForwardedForConfigPtrType ListenerXForwardedForConfigArgs
+
+func ListenerXForwardedForConfigPtr(v *ListenerXForwardedForConfigArgs) ListenerXForwardedForConfigPtrInput {
+	return (*listenerXForwardedForConfigPtrType)(v)
+}
+
+func (*listenerXForwardedForConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerXForwardedForConfig)(nil)).Elem()
+}
+
+func (i *listenerXForwardedForConfigPtrType) ToListenerXForwardedForConfigPtrOutput() ListenerXForwardedForConfigPtrOutput {
+	return i.ToListenerXForwardedForConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *listenerXForwardedForConfigPtrType) ToListenerXForwardedForConfigPtrOutputWithContext(ctx context.Context) ListenerXForwardedForConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ListenerXForwardedForConfigPtrOutput)
+}
+
+type ListenerXForwardedForConfigOutput struct{ *pulumi.OutputState }
+
+func (ListenerXForwardedForConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ListenerXForwardedForConfig)(nil)).Elem()
+}
+
+func (o ListenerXForwardedForConfigOutput) ToListenerXForwardedForConfigOutput() ListenerXForwardedForConfigOutput {
+	return o
+}
+
+func (o ListenerXForwardedForConfigOutput) ToListenerXForwardedForConfigOutputWithContext(ctx context.Context) ListenerXForwardedForConfigOutput {
+	return o
+}
+
+func (o ListenerXForwardedForConfigOutput) ToListenerXForwardedForConfigPtrOutput() ListenerXForwardedForConfigPtrOutput {
+	return o.ToListenerXForwardedForConfigPtrOutputWithContext(context.Background())
+}
+
+func (o ListenerXForwardedForConfigOutput) ToListenerXForwardedForConfigPtrOutputWithContext(ctx context.Context) ListenerXForwardedForConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ListenerXForwardedForConfig) *ListenerXForwardedForConfig {
+		return &v
+	}).(ListenerXForwardedForConfigPtrOutput)
+}
+
+// Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+func (o ListenerXForwardedForConfigOutput) XForwardedForAlbIdEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *bool { return v.XForwardedForAlbIdEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+func (o ListenerXForwardedForConfigOutput) XForwardedForClientSrcPortEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *bool { return v.XForwardedForClientSrcPortEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigOutput) XForwardedForHostEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *bool { return v.XForwardedForHostEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+func (o ListenerXForwardedForConfigOutput) XForwardedForMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *string { return v.XForwardedForMode }).(pulumi.StringPtrOutput)
+}
+
+// Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigOutput) XForwardedForPortEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *bool { return v.XForwardedForPortEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigOutput) XForwardedForProtoEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *bool { return v.XForwardedForProtoEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigOutput) XTencentClientIdnEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *bool { return v.XTencentClientIdnEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigOutput) XTencentClientSdnEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *bool { return v.XTencentClientSdnEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigOutput) XTencentClientSerialEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *bool { return v.XTencentClientSerialEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigOutput) XTencentClientVerifyEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ListenerXForwardedForConfig) *bool { return v.XTencentClientVerifyEnabled }).(pulumi.BoolPtrOutput)
+}
+
+type ListenerXForwardedForConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ListenerXForwardedForConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ListenerXForwardedForConfig)(nil)).Elem()
+}
+
+func (o ListenerXForwardedForConfigPtrOutput) ToListenerXForwardedForConfigPtrOutput() ListenerXForwardedForConfigPtrOutput {
+	return o
+}
+
+func (o ListenerXForwardedForConfigPtrOutput) ToListenerXForwardedForConfigPtrOutputWithContext(ctx context.Context) ListenerXForwardedForConfigPtrOutput {
+	return o
+}
+
+func (o ListenerXForwardedForConfigPtrOutput) Elem() ListenerXForwardedForConfigOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) ListenerXForwardedForConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ListenerXForwardedForConfig
+		return ret
+	}).(ListenerXForwardedForConfigOutput)
+}
+
+// Whether to get the CLB instance ID through the ALB-ID header field. - **true**: Yes. - **false**: No.
+func (o ListenerXForwardedForConfigPtrOutput) XForwardedForAlbIdEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedForAlbIdEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to obtain the port of the client accessing the load balancing instance through the X-Forwarded-Client-srcport header field. - **true**: Yes. - **false**: No.
+func (o ListenerXForwardedForConfigPtrOutput) XForwardedForClientSrcPortEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedForClientSrcPortEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable obtaining the client domain name that accesses the load balancing instance through the X-Forwarded-Host header field. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigPtrOutput) XForwardedForHostEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedForHostEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Specify how to handle the X-Forwarded-For (XFF) HTTP header field. - **append**: Append mode (default). Appends the real IP of the client to the end of the X-Forwarded-For header, retaining the original XFF link information. -**remove**: Deletion mode. Remove the X-Forwarded-For header field and do not pass this header to the real server. - **passthrough**: Passthrough mode. The X-Forwarded-For header remains unchanged and is directly passed through to the real server without any modification.
+func (o ListenerXForwardedForConfigPtrOutput) XForwardedForMode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedForMode
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to obtain the listening port of the load balancing instance through the X-Forwarded-Port header field. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigPtrOutput) XForwardedForPortEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedForPortEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to obtain the listening protocol of the load balancing instance through the X-Forwarded-Proto header field. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigPtrOutput) XForwardedForProtoEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.XForwardedForProtoEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to access the issuer of the client certificate $ssl_client_i_dn through the X-Tencent-Client-IDN header. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigPtrOutput) XTencentClientIdnEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.XTencentClientIdnEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to access the subject of the client certificate $ssl_client_s_dn through the X-Tencent-Client-SDN header. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigPtrOutput) XTencentClientSdnEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.XTencentClientSdnEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to access the serial number $ssl_client_serial of the client certificate through the X-Tencent-Client-Serial header. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigPtrOutput) XTencentClientSerialEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.XTencentClientSerialEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Access the verification result $ssl_client_verify of the client certificate through the X-Tencent-Client-Verify header. - **true**: yes. - **false**: No.
+func (o ListenerXForwardedForConfigPtrOutput) XTencentClientVerifyEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ListenerXForwardedForConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.XTencentClientVerifyEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type LoadBalancerBandwidthPackageAttachmentTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete *string `pulumi:"delete"`
+}
+
+// LoadBalancerBandwidthPackageAttachmentTimeoutsInput is an input type that accepts LoadBalancerBandwidthPackageAttachmentTimeoutsArgs and LoadBalancerBandwidthPackageAttachmentTimeoutsOutput values.
+// You can construct a concrete instance of `LoadBalancerBandwidthPackageAttachmentTimeoutsInput` via:
+//
+//	LoadBalancerBandwidthPackageAttachmentTimeoutsArgs{...}
+type LoadBalancerBandwidthPackageAttachmentTimeoutsInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBandwidthPackageAttachmentTimeoutsOutput() LoadBalancerBandwidthPackageAttachmentTimeoutsOutput
+	ToLoadBalancerBandwidthPackageAttachmentTimeoutsOutputWithContext(context.Context) LoadBalancerBandwidthPackageAttachmentTimeoutsOutput
+}
+
+type LoadBalancerBandwidthPackageAttachmentTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (LoadBalancerBandwidthPackageAttachmentTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBandwidthPackageAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i LoadBalancerBandwidthPackageAttachmentTimeoutsArgs) ToLoadBalancerBandwidthPackageAttachmentTimeoutsOutput() LoadBalancerBandwidthPackageAttachmentTimeoutsOutput {
+	return i.ToLoadBalancerBandwidthPackageAttachmentTimeoutsOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerBandwidthPackageAttachmentTimeoutsArgs) ToLoadBalancerBandwidthPackageAttachmentTimeoutsOutputWithContext(ctx context.Context) LoadBalancerBandwidthPackageAttachmentTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerBandwidthPackageAttachmentTimeoutsOutput)
+}
+
+func (i LoadBalancerBandwidthPackageAttachmentTimeoutsArgs) ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput() LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput {
+	return i.ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i LoadBalancerBandwidthPackageAttachmentTimeoutsArgs) ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerBandwidthPackageAttachmentTimeoutsOutput).ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutputWithContext(ctx)
+}
+
+// LoadBalancerBandwidthPackageAttachmentTimeoutsPtrInput is an input type that accepts LoadBalancerBandwidthPackageAttachmentTimeoutsArgs, LoadBalancerBandwidthPackageAttachmentTimeoutsPtr and LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput values.
+// You can construct a concrete instance of `LoadBalancerBandwidthPackageAttachmentTimeoutsPtrInput` via:
+//
+//	        LoadBalancerBandwidthPackageAttachmentTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoadBalancerBandwidthPackageAttachmentTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput() LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput
+	ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutputWithContext(context.Context) LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput
+}
+
+type loadBalancerBandwidthPackageAttachmentTimeoutsPtrType LoadBalancerBandwidthPackageAttachmentTimeoutsArgs
+
+func LoadBalancerBandwidthPackageAttachmentTimeoutsPtr(v *LoadBalancerBandwidthPackageAttachmentTimeoutsArgs) LoadBalancerBandwidthPackageAttachmentTimeoutsPtrInput {
+	return (*loadBalancerBandwidthPackageAttachmentTimeoutsPtrType)(v)
+}
+
+func (*loadBalancerBandwidthPackageAttachmentTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerBandwidthPackageAttachmentTimeouts)(nil)).Elem()
+}
+
+func (i *loadBalancerBandwidthPackageAttachmentTimeoutsPtrType) ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput() LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput {
+	return i.ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *loadBalancerBandwidthPackageAttachmentTimeoutsPtrType) ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput)
+}
+
+type LoadBalancerBandwidthPackageAttachmentTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBandwidthPackageAttachmentTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoadBalancerBandwidthPackageAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsOutput) ToLoadBalancerBandwidthPackageAttachmentTimeoutsOutput() LoadBalancerBandwidthPackageAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsOutput) ToLoadBalancerBandwidthPackageAttachmentTimeoutsOutputWithContext(ctx context.Context) LoadBalancerBandwidthPackageAttachmentTimeoutsOutput {
+	return o
+}
+
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsOutput) ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput() LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput {
+	return o.ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsOutput) ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoadBalancerBandwidthPackageAttachmentTimeouts) *LoadBalancerBandwidthPackageAttachmentTimeouts {
+		return &v
+	}).(LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerBandwidthPackageAttachmentTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoadBalancerBandwidthPackageAttachmentTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoadBalancerBandwidthPackageAttachmentTimeouts)(nil)).Elem()
+}
+
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput) ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput() LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput) ToLoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutputWithContext(ctx context.Context) LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput {
+	return o
+}
+
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput) Elem() LoadBalancerBandwidthPackageAttachmentTimeoutsOutput {
+	return o.ApplyT(func(v *LoadBalancerBandwidthPackageAttachmentTimeouts) LoadBalancerBandwidthPackageAttachmentTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret LoadBalancerBandwidthPackageAttachmentTimeouts
+		return ret
+	}).(LoadBalancerBandwidthPackageAttachmentTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerBandwidthPackageAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoadBalancerBandwidthPackageAttachmentTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
 type LoadBalancerDeletionProtection struct {
 	// Whether to enable deletion protection. Once enabled, the instance is protected from accidental deletion. `true`: enable deletion protection; `false`: disable deletion protection.
 	DeletionProtectionEnabled *bool `pulumi:"deletionProtectionEnabled"`
@@ -170,7 +1610,7 @@ func (o LoadBalancerDeletionProtectionPtrOutput) Reason() pulumi.StringPtrOutput
 }
 
 type LoadBalancerLoadBalancerBillingConfig struct {
-	// ID of the bandwidth package.
+	// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
 	BandwidthPackageId *string `pulumi:"bandwidthPackageId"`
 	// Billing type of the instance. Valid value: `POSTPAID_BY_HOUR` (pay as you go). Note: this field may return null, indicating that no valid value can be obtained.
 	ChargeType string `pulumi:"chargeType"`
@@ -188,7 +1628,7 @@ type LoadBalancerLoadBalancerBillingConfigInput interface {
 }
 
 type LoadBalancerLoadBalancerBillingConfigArgs struct {
-	// ID of the bandwidth package.
+	// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
 	BandwidthPackageId pulumi.StringPtrInput `pulumi:"bandwidthPackageId"`
 	// Billing type of the instance. Valid value: `POSTPAID_BY_HOUR` (pay as you go). Note: this field may return null, indicating that no valid value can be obtained.
 	ChargeType pulumi.StringInput `pulumi:"chargeType"`
@@ -271,7 +1711,7 @@ func (o LoadBalancerLoadBalancerBillingConfigOutput) ToLoadBalancerLoadBalancerB
 	}).(LoadBalancerLoadBalancerBillingConfigPtrOutput)
 }
 
-// ID of the bandwidth package.
+// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
 func (o LoadBalancerLoadBalancerBillingConfigOutput) BandwidthPackageId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LoadBalancerLoadBalancerBillingConfig) *string { return v.BandwidthPackageId }).(pulumi.StringPtrOutput)
 }
@@ -305,7 +1745,7 @@ func (o LoadBalancerLoadBalancerBillingConfigPtrOutput) Elem() LoadBalancerLoadB
 	}).(LoadBalancerLoadBalancerBillingConfigOutput)
 }
 
-// ID of the bandwidth package.
+// ID of the bandwidth package. The cloud answers the bound package id, so the attribute is Optional+Computed: a configuration that omits it keeps the cloud value instead of planning a diff back to null. A configured change forces recreation.
 func (o LoadBalancerLoadBalancerBillingConfigPtrOutput) BandwidthPackageId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerLoadBalancerBillingConfig) *string {
 		if v == nil {
@@ -887,7 +2327,3785 @@ func (o LoadBalancerZoneMappingArrayOutput) Index(i pulumi.IntInput) LoadBalance
 	}).(LoadBalancerZoneMappingOutput)
 }
 
+type RuleAction struct {
+	// Fixed response content configuration.
+	FixedResponseConfig *RuleActionFixedResponseConfig `pulumi:"fixedResponseConfig"`
+	// Insert HTTP Header configuration.
+	InsertHeaderConfig *RuleActionInsertHeaderConfig `pulumi:"insertHeaderConfig"`
+	// Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+	Order int `pulumi:"order"`
+	// Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+	RedirectConfig *RuleActionRedirectConfig `pulumi:"redirectConfig"`
+	// Delete HTTP Header configuration.
+	RemoveHeaderConfig *RuleActionRemoveHeaderConfig `pulumi:"removeHeaderConfig"`
+	// Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+	RewriteConfig *RuleActionRewriteConfig `pulumi:"rewriteConfig"`
+	// Forwarding target group configuration.
+	TargetGroupConfig *RuleActionTargetGroupConfig `pulumi:"targetGroupConfig"`
+	// Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+	Type string `pulumi:"type"`
+}
+
+// RuleActionInput is an input type that accepts RuleActionArgs and RuleActionOutput values.
+// You can construct a concrete instance of `RuleActionInput` via:
+//
+//	RuleActionArgs{...}
+type RuleActionInput interface {
+	pulumi.Input
+
+	ToRuleActionOutput() RuleActionOutput
+	ToRuleActionOutputWithContext(context.Context) RuleActionOutput
+}
+
+type RuleActionArgs struct {
+	// Fixed response content configuration.
+	FixedResponseConfig RuleActionFixedResponseConfigPtrInput `pulumi:"fixedResponseConfig"`
+	// Insert HTTP Header configuration.
+	InsertHeaderConfig RuleActionInsertHeaderConfigPtrInput `pulumi:"insertHeaderConfig"`
+	// Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+	Order pulumi.IntInput `pulumi:"order"`
+	// Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+	RedirectConfig RuleActionRedirectConfigPtrInput `pulumi:"redirectConfig"`
+	// Delete HTTP Header configuration.
+	RemoveHeaderConfig RuleActionRemoveHeaderConfigPtrInput `pulumi:"removeHeaderConfig"`
+	// Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+	RewriteConfig RuleActionRewriteConfigPtrInput `pulumi:"rewriteConfig"`
+	// Forwarding target group configuration.
+	TargetGroupConfig RuleActionTargetGroupConfigPtrInput `pulumi:"targetGroupConfig"`
+	// Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (RuleActionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAction)(nil)).Elem()
+}
+
+func (i RuleActionArgs) ToRuleActionOutput() RuleActionOutput {
+	return i.ToRuleActionOutputWithContext(context.Background())
+}
+
+func (i RuleActionArgs) ToRuleActionOutputWithContext(ctx context.Context) RuleActionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionOutput)
+}
+
+// RuleActionArrayInput is an input type that accepts RuleActionArray and RuleActionArrayOutput values.
+// You can construct a concrete instance of `RuleActionArrayInput` via:
+//
+//	RuleActionArray{ RuleActionArgs{...} }
+type RuleActionArrayInput interface {
+	pulumi.Input
+
+	ToRuleActionArrayOutput() RuleActionArrayOutput
+	ToRuleActionArrayOutputWithContext(context.Context) RuleActionArrayOutput
+}
+
+type RuleActionArray []RuleActionInput
+
+func (RuleActionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleAction)(nil)).Elem()
+}
+
+func (i RuleActionArray) ToRuleActionArrayOutput() RuleActionArrayOutput {
+	return i.ToRuleActionArrayOutputWithContext(context.Background())
+}
+
+func (i RuleActionArray) ToRuleActionArrayOutputWithContext(ctx context.Context) RuleActionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionArrayOutput)
+}
+
+type RuleActionOutput struct{ *pulumi.OutputState }
+
+func (RuleActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAction)(nil)).Elem()
+}
+
+func (o RuleActionOutput) ToRuleActionOutput() RuleActionOutput {
+	return o
+}
+
+func (o RuleActionOutput) ToRuleActionOutputWithContext(ctx context.Context) RuleActionOutput {
+	return o
+}
+
+// Fixed response content configuration.
+func (o RuleActionOutput) FixedResponseConfig() RuleActionFixedResponseConfigPtrOutput {
+	return o.ApplyT(func(v RuleAction) *RuleActionFixedResponseConfig { return v.FixedResponseConfig }).(RuleActionFixedResponseConfigPtrOutput)
+}
+
+// Insert HTTP Header configuration.
+func (o RuleActionOutput) InsertHeaderConfig() RuleActionInsertHeaderConfigPtrOutput {
+	return o.ApplyT(func(v RuleAction) *RuleActionInsertHeaderConfig { return v.InsertHeaderConfig }).(RuleActionInsertHeaderConfigPtrOutput)
+}
+
+// Forward action execution sequence. Must be unique and in ascending order. Value range: 1-50000.
+func (o RuleActionOutput) Order() pulumi.IntOutput {
+	return o.ApplyT(func(v RuleAction) int { return v.Order }).(pulumi.IntOutput)
+}
+
+// Redirection configuration. Except for HttpCode, other configuration cannot all use default values.
+func (o RuleActionOutput) RedirectConfig() RuleActionRedirectConfigPtrOutput {
+	return o.ApplyT(func(v RuleAction) *RuleActionRedirectConfig { return v.RedirectConfig }).(RuleActionRedirectConfigPtrOutput)
+}
+
+// Delete HTTP Header configuration.
+func (o RuleActionOutput) RemoveHeaderConfig() RuleActionRemoveHeaderConfigPtrOutput {
+	return o.ApplyT(func(v RuleAction) *RuleActionRemoveHeaderConfig { return v.RemoveHeaderConfig }).(RuleActionRemoveHeaderConfigPtrOutput)
+}
+
+// Rewrite the configuration. Host, Path and Query cannot all use default values (${host}, ${path}, ${query}); at least one field must be non-default.
+func (o RuleActionOutput) RewriteConfig() RuleActionRewriteConfigPtrOutput {
+	return o.ApplyT(func(v RuleAction) *RuleActionRewriteConfig { return v.RewriteConfig }).(RuleActionRewriteConfigPtrOutput)
+}
+
+// Forwarding target group configuration.
+func (o RuleActionOutput) TargetGroupConfig() RuleActionTargetGroupConfigPtrOutput {
+	return o.ApplyT(func(v RuleAction) *RuleActionTargetGroupConfig { return v.TargetGroupConfig }).(RuleActionTargetGroupConfigPtrOutput)
+}
+
+// Forwarding action type. Valid values: TargetGroup: Forward to a target group. Redirect: Redirection. FixedResponse: returns fixed content. Rewrite: Rewrite. InsertHeader: Write to HTTP Header. RemoveHeader: Delete HTTP Header. The forward action must include one of TargetGroup, Redirect, or FixedResponse, and the execution order must be placed last.
+func (o RuleActionOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleAction) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type RuleActionArrayOutput struct{ *pulumi.OutputState }
+
+func (RuleActionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleAction)(nil)).Elem()
+}
+
+func (o RuleActionArrayOutput) ToRuleActionArrayOutput() RuleActionArrayOutput {
+	return o
+}
+
+func (o RuleActionArrayOutput) ToRuleActionArrayOutputWithContext(ctx context.Context) RuleActionArrayOutput {
+	return o
+}
+
+func (o RuleActionArrayOutput) Index(i pulumi.IntInput) RuleActionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleAction {
+		return vs[0].([]RuleAction)[vs[1].(int)]
+	}).(RuleActionOutput)
+}
+
+type RuleActionFixedResponseConfig struct {
+	// Fixed content returned. Supports only ASCII characters, up to 1 KB.
+	Content *string `pulumi:"content"`
+	// Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+	ContentType *string `pulumi:"contentType"`
+	// HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+	HttpCode int `pulumi:"httpCode"`
+}
+
+// RuleActionFixedResponseConfigInput is an input type that accepts RuleActionFixedResponseConfigArgs and RuleActionFixedResponseConfigOutput values.
+// You can construct a concrete instance of `RuleActionFixedResponseConfigInput` via:
+//
+//	RuleActionFixedResponseConfigArgs{...}
+type RuleActionFixedResponseConfigInput interface {
+	pulumi.Input
+
+	ToRuleActionFixedResponseConfigOutput() RuleActionFixedResponseConfigOutput
+	ToRuleActionFixedResponseConfigOutputWithContext(context.Context) RuleActionFixedResponseConfigOutput
+}
+
+type RuleActionFixedResponseConfigArgs struct {
+	// Fixed content returned. Supports only ASCII characters, up to 1 KB.
+	Content pulumi.StringPtrInput `pulumi:"content"`
+	// Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+	ContentType pulumi.StringPtrInput `pulumi:"contentType"`
+	// HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+	HttpCode pulumi.IntInput `pulumi:"httpCode"`
+}
+
+func (RuleActionFixedResponseConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionFixedResponseConfig)(nil)).Elem()
+}
+
+func (i RuleActionFixedResponseConfigArgs) ToRuleActionFixedResponseConfigOutput() RuleActionFixedResponseConfigOutput {
+	return i.ToRuleActionFixedResponseConfigOutputWithContext(context.Background())
+}
+
+func (i RuleActionFixedResponseConfigArgs) ToRuleActionFixedResponseConfigOutputWithContext(ctx context.Context) RuleActionFixedResponseConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionFixedResponseConfigOutput)
+}
+
+func (i RuleActionFixedResponseConfigArgs) ToRuleActionFixedResponseConfigPtrOutput() RuleActionFixedResponseConfigPtrOutput {
+	return i.ToRuleActionFixedResponseConfigPtrOutputWithContext(context.Background())
+}
+
+func (i RuleActionFixedResponseConfigArgs) ToRuleActionFixedResponseConfigPtrOutputWithContext(ctx context.Context) RuleActionFixedResponseConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionFixedResponseConfigOutput).ToRuleActionFixedResponseConfigPtrOutputWithContext(ctx)
+}
+
+// RuleActionFixedResponseConfigPtrInput is an input type that accepts RuleActionFixedResponseConfigArgs, RuleActionFixedResponseConfigPtr and RuleActionFixedResponseConfigPtrOutput values.
+// You can construct a concrete instance of `RuleActionFixedResponseConfigPtrInput` via:
+//
+//	        RuleActionFixedResponseConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleActionFixedResponseConfigPtrInput interface {
+	pulumi.Input
+
+	ToRuleActionFixedResponseConfigPtrOutput() RuleActionFixedResponseConfigPtrOutput
+	ToRuleActionFixedResponseConfigPtrOutputWithContext(context.Context) RuleActionFixedResponseConfigPtrOutput
+}
+
+type ruleActionFixedResponseConfigPtrType RuleActionFixedResponseConfigArgs
+
+func RuleActionFixedResponseConfigPtr(v *RuleActionFixedResponseConfigArgs) RuleActionFixedResponseConfigPtrInput {
+	return (*ruleActionFixedResponseConfigPtrType)(v)
+}
+
+func (*ruleActionFixedResponseConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionFixedResponseConfig)(nil)).Elem()
+}
+
+func (i *ruleActionFixedResponseConfigPtrType) ToRuleActionFixedResponseConfigPtrOutput() RuleActionFixedResponseConfigPtrOutput {
+	return i.ToRuleActionFixedResponseConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleActionFixedResponseConfigPtrType) ToRuleActionFixedResponseConfigPtrOutputWithContext(ctx context.Context) RuleActionFixedResponseConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionFixedResponseConfigPtrOutput)
+}
+
+type RuleActionFixedResponseConfigOutput struct{ *pulumi.OutputState }
+
+func (RuleActionFixedResponseConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionFixedResponseConfig)(nil)).Elem()
+}
+
+func (o RuleActionFixedResponseConfigOutput) ToRuleActionFixedResponseConfigOutput() RuleActionFixedResponseConfigOutput {
+	return o
+}
+
+func (o RuleActionFixedResponseConfigOutput) ToRuleActionFixedResponseConfigOutputWithContext(ctx context.Context) RuleActionFixedResponseConfigOutput {
+	return o
+}
+
+func (o RuleActionFixedResponseConfigOutput) ToRuleActionFixedResponseConfigPtrOutput() RuleActionFixedResponseConfigPtrOutput {
+	return o.ToRuleActionFixedResponseConfigPtrOutputWithContext(context.Background())
+}
+
+func (o RuleActionFixedResponseConfigOutput) ToRuleActionFixedResponseConfigPtrOutputWithContext(ctx context.Context) RuleActionFixedResponseConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleActionFixedResponseConfig) *RuleActionFixedResponseConfig {
+		return &v
+	}).(RuleActionFixedResponseConfigPtrOutput)
+}
+
+// Fixed content returned. Supports only ASCII characters, up to 1 KB.
+func (o RuleActionFixedResponseConfigOutput) Content() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionFixedResponseConfig) *string { return v.Content }).(pulumi.StringPtrOutput)
+}
+
+// Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+func (o RuleActionFixedResponseConfigOutput) ContentType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionFixedResponseConfig) *string { return v.ContentType }).(pulumi.StringPtrOutput)
+}
+
+// HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+func (o RuleActionFixedResponseConfigOutput) HttpCode() pulumi.IntOutput {
+	return o.ApplyT(func(v RuleActionFixedResponseConfig) int { return v.HttpCode }).(pulumi.IntOutput)
+}
+
+type RuleActionFixedResponseConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleActionFixedResponseConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionFixedResponseConfig)(nil)).Elem()
+}
+
+func (o RuleActionFixedResponseConfigPtrOutput) ToRuleActionFixedResponseConfigPtrOutput() RuleActionFixedResponseConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionFixedResponseConfigPtrOutput) ToRuleActionFixedResponseConfigPtrOutputWithContext(ctx context.Context) RuleActionFixedResponseConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionFixedResponseConfigPtrOutput) Elem() RuleActionFixedResponseConfigOutput {
+	return o.ApplyT(func(v *RuleActionFixedResponseConfig) RuleActionFixedResponseConfig {
+		if v != nil {
+			return *v
+		}
+		var ret RuleActionFixedResponseConfig
+		return ret
+	}).(RuleActionFixedResponseConfigOutput)
+}
+
+// Fixed content returned. Supports only ASCII characters, up to 1 KB.
+func (o RuleActionFixedResponseConfigPtrOutput) Content() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionFixedResponseConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Content
+	}).(pulumi.StringPtrOutput)
+}
+
+// Format of the returned fixed content. Value: text/plain, text/css, text/html, application/javascript, or application/json.
+func (o RuleActionFixedResponseConfigPtrOutput) ContentType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionFixedResponseConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ContentType
+	}).(pulumi.StringPtrOutput)
+}
+
+// HTTP response code returned. 2xx, 4xx, and 5xx are supported.
+func (o RuleActionFixedResponseConfigPtrOutput) HttpCode() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *RuleActionFixedResponseConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.HttpCode
+	}).(pulumi.IntPtrOutput)
+}
+
+type RuleActionInsertHeaderConfig struct {
+	// Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+	Key string `pulumi:"key"`
+	// Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \.
+	Value string `pulumi:"value"`
+	// Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+	ValueType string `pulumi:"valueType"`
+}
+
+// RuleActionInsertHeaderConfigInput is an input type that accepts RuleActionInsertHeaderConfigArgs and RuleActionInsertHeaderConfigOutput values.
+// You can construct a concrete instance of `RuleActionInsertHeaderConfigInput` via:
+//
+//	RuleActionInsertHeaderConfigArgs{...}
+type RuleActionInsertHeaderConfigInput interface {
+	pulumi.Input
+
+	ToRuleActionInsertHeaderConfigOutput() RuleActionInsertHeaderConfigOutput
+	ToRuleActionInsertHeaderConfigOutputWithContext(context.Context) RuleActionInsertHeaderConfigOutput
+}
+
+type RuleActionInsertHeaderConfigArgs struct {
+	// Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \.
+	Value pulumi.StringInput `pulumi:"value"`
+	// Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+	ValueType pulumi.StringInput `pulumi:"valueType"`
+}
+
+func (RuleActionInsertHeaderConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionInsertHeaderConfig)(nil)).Elem()
+}
+
+func (i RuleActionInsertHeaderConfigArgs) ToRuleActionInsertHeaderConfigOutput() RuleActionInsertHeaderConfigOutput {
+	return i.ToRuleActionInsertHeaderConfigOutputWithContext(context.Background())
+}
+
+func (i RuleActionInsertHeaderConfigArgs) ToRuleActionInsertHeaderConfigOutputWithContext(ctx context.Context) RuleActionInsertHeaderConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionInsertHeaderConfigOutput)
+}
+
+func (i RuleActionInsertHeaderConfigArgs) ToRuleActionInsertHeaderConfigPtrOutput() RuleActionInsertHeaderConfigPtrOutput {
+	return i.ToRuleActionInsertHeaderConfigPtrOutputWithContext(context.Background())
+}
+
+func (i RuleActionInsertHeaderConfigArgs) ToRuleActionInsertHeaderConfigPtrOutputWithContext(ctx context.Context) RuleActionInsertHeaderConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionInsertHeaderConfigOutput).ToRuleActionInsertHeaderConfigPtrOutputWithContext(ctx)
+}
+
+// RuleActionInsertHeaderConfigPtrInput is an input type that accepts RuleActionInsertHeaderConfigArgs, RuleActionInsertHeaderConfigPtr and RuleActionInsertHeaderConfigPtrOutput values.
+// You can construct a concrete instance of `RuleActionInsertHeaderConfigPtrInput` via:
+//
+//	        RuleActionInsertHeaderConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleActionInsertHeaderConfigPtrInput interface {
+	pulumi.Input
+
+	ToRuleActionInsertHeaderConfigPtrOutput() RuleActionInsertHeaderConfigPtrOutput
+	ToRuleActionInsertHeaderConfigPtrOutputWithContext(context.Context) RuleActionInsertHeaderConfigPtrOutput
+}
+
+type ruleActionInsertHeaderConfigPtrType RuleActionInsertHeaderConfigArgs
+
+func RuleActionInsertHeaderConfigPtr(v *RuleActionInsertHeaderConfigArgs) RuleActionInsertHeaderConfigPtrInput {
+	return (*ruleActionInsertHeaderConfigPtrType)(v)
+}
+
+func (*ruleActionInsertHeaderConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionInsertHeaderConfig)(nil)).Elem()
+}
+
+func (i *ruleActionInsertHeaderConfigPtrType) ToRuleActionInsertHeaderConfigPtrOutput() RuleActionInsertHeaderConfigPtrOutput {
+	return i.ToRuleActionInsertHeaderConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleActionInsertHeaderConfigPtrType) ToRuleActionInsertHeaderConfigPtrOutputWithContext(ctx context.Context) RuleActionInsertHeaderConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionInsertHeaderConfigPtrOutput)
+}
+
+type RuleActionInsertHeaderConfigOutput struct{ *pulumi.OutputState }
+
+func (RuleActionInsertHeaderConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionInsertHeaderConfig)(nil)).Elem()
+}
+
+func (o RuleActionInsertHeaderConfigOutput) ToRuleActionInsertHeaderConfigOutput() RuleActionInsertHeaderConfigOutput {
+	return o
+}
+
+func (o RuleActionInsertHeaderConfigOutput) ToRuleActionInsertHeaderConfigOutputWithContext(ctx context.Context) RuleActionInsertHeaderConfigOutput {
+	return o
+}
+
+func (o RuleActionInsertHeaderConfigOutput) ToRuleActionInsertHeaderConfigPtrOutput() RuleActionInsertHeaderConfigPtrOutput {
+	return o.ToRuleActionInsertHeaderConfigPtrOutputWithContext(context.Background())
+}
+
+func (o RuleActionInsertHeaderConfigOutput) ToRuleActionInsertHeaderConfigPtrOutputWithContext(ctx context.Context) RuleActionInsertHeaderConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleActionInsertHeaderConfig) *RuleActionInsertHeaderConfig {
+		return &v
+	}).(RuleActionInsertHeaderConfigPtrOutput)
+}
+
+// Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+func (o RuleActionInsertHeaderConfigOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleActionInsertHeaderConfig) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \.
+func (o RuleActionInsertHeaderConfigOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleActionInsertHeaderConfig) string { return v.Value }).(pulumi.StringOutput)
+}
+
+// Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+func (o RuleActionInsertHeaderConfigOutput) ValueType() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleActionInsertHeaderConfig) string { return v.ValueType }).(pulumi.StringOutput)
+}
+
+type RuleActionInsertHeaderConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleActionInsertHeaderConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionInsertHeaderConfig)(nil)).Elem()
+}
+
+func (o RuleActionInsertHeaderConfigPtrOutput) ToRuleActionInsertHeaderConfigPtrOutput() RuleActionInsertHeaderConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionInsertHeaderConfigPtrOutput) ToRuleActionInsertHeaderConfigPtrOutputWithContext(ctx context.Context) RuleActionInsertHeaderConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionInsertHeaderConfigPtrOutput) Elem() RuleActionInsertHeaderConfigOutput {
+	return o.ApplyT(func(v *RuleActionInsertHeaderConfig) RuleActionInsertHeaderConfig {
+		if v != nil {
+			return *v
+		}
+		var ret RuleActionInsertHeaderConfig
+		return ret
+	}).(RuleActionInsertHeaderConfigOutput)
+}
+
+// Key of the inserted HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. Chinese characters are not allowed. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, and x-forwarded-port.
+func (o RuleActionInsertHeaderConfigPtrOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionInsertHeaderConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Key
+	}).(pulumi.StringPtrOutput)
+}
+
+// Type of the HTTP Header value. When ValueType is SystemDefined, the value range is as follows: ClientPort: client port, ClientIp: client IP address, Protocol: protocol of client requests, CLBPort: listening port of the load balancing instance. When ValueType is UserDefined, it is a printable character of 1 to 128 characters in length. It does not support ". It cannot be space at the beginning and ending, and cannot be \ at the end. When ValueType is ReferenceHeader, refer to a header in the request header. It must be 1-128 printable characters. It does not support ". It cannot begin or end with a space, and cannot end with \.
+func (o RuleActionInsertHeaderConfigPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionInsertHeaderConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+// Type of the HTTP Header value. Value: SystemDefined: system defined header. UserDefined: user-defined header. ReferenceHeader: refers to one header in the request header.
+func (o RuleActionInsertHeaderConfigPtrOutput) ValueType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionInsertHeaderConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ValueType
+	}).(pulumi.StringPtrOutput)
+}
+
+type RuleActionRedirectConfig struct {
+	// Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+	Host *string `pulumi:"host"`
+	// HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+	HttpCode int `pulumi:"httpCode"`
+	// Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+	Path *string `pulumi:"path"`
+	// The port for redirection. Default value: ${port}. Value range: 1-65535.
+	Port *string `pulumi:"port"`
+	// Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+	Protocol *string `pulumi:"protocol"`
+	// Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+	Query *string `pulumi:"query"`
+}
+
+// RuleActionRedirectConfigInput is an input type that accepts RuleActionRedirectConfigArgs and RuleActionRedirectConfigOutput values.
+// You can construct a concrete instance of `RuleActionRedirectConfigInput` via:
+//
+//	RuleActionRedirectConfigArgs{...}
+type RuleActionRedirectConfigInput interface {
+	pulumi.Input
+
+	ToRuleActionRedirectConfigOutput() RuleActionRedirectConfigOutput
+	ToRuleActionRedirectConfigOutputWithContext(context.Context) RuleActionRedirectConfigOutput
+}
+
+type RuleActionRedirectConfigArgs struct {
+	// Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+	Host pulumi.StringPtrInput `pulumi:"host"`
+	// HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+	HttpCode pulumi.IntInput `pulumi:"httpCode"`
+	// Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// The port for redirection. Default value: ${port}. Value range: 1-65535.
+	Port pulumi.StringPtrInput `pulumi:"port"`
+	// Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+	Query pulumi.StringPtrInput `pulumi:"query"`
+}
+
+func (RuleActionRedirectConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionRedirectConfig)(nil)).Elem()
+}
+
+func (i RuleActionRedirectConfigArgs) ToRuleActionRedirectConfigOutput() RuleActionRedirectConfigOutput {
+	return i.ToRuleActionRedirectConfigOutputWithContext(context.Background())
+}
+
+func (i RuleActionRedirectConfigArgs) ToRuleActionRedirectConfigOutputWithContext(ctx context.Context) RuleActionRedirectConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionRedirectConfigOutput)
+}
+
+func (i RuleActionRedirectConfigArgs) ToRuleActionRedirectConfigPtrOutput() RuleActionRedirectConfigPtrOutput {
+	return i.ToRuleActionRedirectConfigPtrOutputWithContext(context.Background())
+}
+
+func (i RuleActionRedirectConfigArgs) ToRuleActionRedirectConfigPtrOutputWithContext(ctx context.Context) RuleActionRedirectConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionRedirectConfigOutput).ToRuleActionRedirectConfigPtrOutputWithContext(ctx)
+}
+
+// RuleActionRedirectConfigPtrInput is an input type that accepts RuleActionRedirectConfigArgs, RuleActionRedirectConfigPtr and RuleActionRedirectConfigPtrOutput values.
+// You can construct a concrete instance of `RuleActionRedirectConfigPtrInput` via:
+//
+//	        RuleActionRedirectConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleActionRedirectConfigPtrInput interface {
+	pulumi.Input
+
+	ToRuleActionRedirectConfigPtrOutput() RuleActionRedirectConfigPtrOutput
+	ToRuleActionRedirectConfigPtrOutputWithContext(context.Context) RuleActionRedirectConfigPtrOutput
+}
+
+type ruleActionRedirectConfigPtrType RuleActionRedirectConfigArgs
+
+func RuleActionRedirectConfigPtr(v *RuleActionRedirectConfigArgs) RuleActionRedirectConfigPtrInput {
+	return (*ruleActionRedirectConfigPtrType)(v)
+}
+
+func (*ruleActionRedirectConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionRedirectConfig)(nil)).Elem()
+}
+
+func (i *ruleActionRedirectConfigPtrType) ToRuleActionRedirectConfigPtrOutput() RuleActionRedirectConfigPtrOutput {
+	return i.ToRuleActionRedirectConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleActionRedirectConfigPtrType) ToRuleActionRedirectConfigPtrOutputWithContext(ctx context.Context) RuleActionRedirectConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionRedirectConfigPtrOutput)
+}
+
+type RuleActionRedirectConfigOutput struct{ *pulumi.OutputState }
+
+func (RuleActionRedirectConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionRedirectConfig)(nil)).Elem()
+}
+
+func (o RuleActionRedirectConfigOutput) ToRuleActionRedirectConfigOutput() RuleActionRedirectConfigOutput {
+	return o
+}
+
+func (o RuleActionRedirectConfigOutput) ToRuleActionRedirectConfigOutputWithContext(ctx context.Context) RuleActionRedirectConfigOutput {
+	return o
+}
+
+func (o RuleActionRedirectConfigOutput) ToRuleActionRedirectConfigPtrOutput() RuleActionRedirectConfigPtrOutput {
+	return o.ToRuleActionRedirectConfigPtrOutputWithContext(context.Background())
+}
+
+func (o RuleActionRedirectConfigOutput) ToRuleActionRedirectConfigPtrOutputWithContext(ctx context.Context) RuleActionRedirectConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleActionRedirectConfig) *RuleActionRedirectConfig {
+		return &v
+	}).(RuleActionRedirectConfigPtrOutput)
+}
+
+// Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+func (o RuleActionRedirectConfigOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionRedirectConfig) *string { return v.Host }).(pulumi.StringPtrOutput)
+}
+
+// HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+func (o RuleActionRedirectConfigOutput) HttpCode() pulumi.IntOutput {
+	return o.ApplyT(func(v RuleActionRedirectConfig) int { return v.HttpCode }).(pulumi.IntOutput)
+}
+
+// Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+func (o RuleActionRedirectConfigOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionRedirectConfig) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// The port for redirection. Default value: ${port}. Value range: 1-65535.
+func (o RuleActionRedirectConfigOutput) Port() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionRedirectConfig) *string { return v.Port }).(pulumi.StringPtrOutput)
+}
+
+// Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+func (o RuleActionRedirectConfigOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionRedirectConfig) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+func (o RuleActionRedirectConfigOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionRedirectConfig) *string { return v.Query }).(pulumi.StringPtrOutput)
+}
+
+type RuleActionRedirectConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleActionRedirectConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionRedirectConfig)(nil)).Elem()
+}
+
+func (o RuleActionRedirectConfigPtrOutput) ToRuleActionRedirectConfigPtrOutput() RuleActionRedirectConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionRedirectConfigPtrOutput) ToRuleActionRedirectConfigPtrOutputWithContext(ctx context.Context) RuleActionRedirectConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionRedirectConfigPtrOutput) Elem() RuleActionRedirectConfigOutput {
+	return o.ApplyT(func(v *RuleActionRedirectConfig) RuleActionRedirectConfig {
+		if v != nil {
+			return *v
+		}
+		var ret RuleActionRedirectConfig
+		return ret
+	}).(RuleActionRedirectConfigOutput)
+}
+
+// Redirected host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+func (o RuleActionRedirectConfigPtrOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionRedirectConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Host
+	}).(pulumi.StringPtrOutput)
+}
+
+// HTTP code for redirection. Supports 301, 302, 303, 307, and 308.
+func (o RuleActionRedirectConfigPtrOutput) HttpCode() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *RuleActionRedirectConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.HttpCode
+	}).(pulumi.IntPtrOutput)
+}
+
+// Redirect path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+func (o RuleActionRedirectConfigPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionRedirectConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// The port for redirection. Default value: ${port}. Value range: 1-65535.
+func (o RuleActionRedirectConfigPtrOutput) Port() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionRedirectConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.StringPtrOutput)
+}
+
+// Protocol for redirection. Valid values: HTTP and HTTPS. Default value: ${protocol}.
+func (o RuleActionRedirectConfigPtrOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionRedirectConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Protocol
+	}).(pulumi.StringPtrOutput)
+}
+
+// Query string for redirect. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}<>& and spaces.
+func (o RuleActionRedirectConfigPtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionRedirectConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+type RuleActionRemoveHeaderConfig struct {
+	// Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+	Key string `pulumi:"key"`
+}
+
+// RuleActionRemoveHeaderConfigInput is an input type that accepts RuleActionRemoveHeaderConfigArgs and RuleActionRemoveHeaderConfigOutput values.
+// You can construct a concrete instance of `RuleActionRemoveHeaderConfigInput` via:
+//
+//	RuleActionRemoveHeaderConfigArgs{...}
+type RuleActionRemoveHeaderConfigInput interface {
+	pulumi.Input
+
+	ToRuleActionRemoveHeaderConfigOutput() RuleActionRemoveHeaderConfigOutput
+	ToRuleActionRemoveHeaderConfigOutputWithContext(context.Context) RuleActionRemoveHeaderConfigOutput
+}
+
+type RuleActionRemoveHeaderConfigArgs struct {
+	// Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+	Key pulumi.StringInput `pulumi:"key"`
+}
+
+func (RuleActionRemoveHeaderConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionRemoveHeaderConfig)(nil)).Elem()
+}
+
+func (i RuleActionRemoveHeaderConfigArgs) ToRuleActionRemoveHeaderConfigOutput() RuleActionRemoveHeaderConfigOutput {
+	return i.ToRuleActionRemoveHeaderConfigOutputWithContext(context.Background())
+}
+
+func (i RuleActionRemoveHeaderConfigArgs) ToRuleActionRemoveHeaderConfigOutputWithContext(ctx context.Context) RuleActionRemoveHeaderConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionRemoveHeaderConfigOutput)
+}
+
+func (i RuleActionRemoveHeaderConfigArgs) ToRuleActionRemoveHeaderConfigPtrOutput() RuleActionRemoveHeaderConfigPtrOutput {
+	return i.ToRuleActionRemoveHeaderConfigPtrOutputWithContext(context.Background())
+}
+
+func (i RuleActionRemoveHeaderConfigArgs) ToRuleActionRemoveHeaderConfigPtrOutputWithContext(ctx context.Context) RuleActionRemoveHeaderConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionRemoveHeaderConfigOutput).ToRuleActionRemoveHeaderConfigPtrOutputWithContext(ctx)
+}
+
+// RuleActionRemoveHeaderConfigPtrInput is an input type that accepts RuleActionRemoveHeaderConfigArgs, RuleActionRemoveHeaderConfigPtr and RuleActionRemoveHeaderConfigPtrOutput values.
+// You can construct a concrete instance of `RuleActionRemoveHeaderConfigPtrInput` via:
+//
+//	        RuleActionRemoveHeaderConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleActionRemoveHeaderConfigPtrInput interface {
+	pulumi.Input
+
+	ToRuleActionRemoveHeaderConfigPtrOutput() RuleActionRemoveHeaderConfigPtrOutput
+	ToRuleActionRemoveHeaderConfigPtrOutputWithContext(context.Context) RuleActionRemoveHeaderConfigPtrOutput
+}
+
+type ruleActionRemoveHeaderConfigPtrType RuleActionRemoveHeaderConfigArgs
+
+func RuleActionRemoveHeaderConfigPtr(v *RuleActionRemoveHeaderConfigArgs) RuleActionRemoveHeaderConfigPtrInput {
+	return (*ruleActionRemoveHeaderConfigPtrType)(v)
+}
+
+func (*ruleActionRemoveHeaderConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionRemoveHeaderConfig)(nil)).Elem()
+}
+
+func (i *ruleActionRemoveHeaderConfigPtrType) ToRuleActionRemoveHeaderConfigPtrOutput() RuleActionRemoveHeaderConfigPtrOutput {
+	return i.ToRuleActionRemoveHeaderConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleActionRemoveHeaderConfigPtrType) ToRuleActionRemoveHeaderConfigPtrOutputWithContext(ctx context.Context) RuleActionRemoveHeaderConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionRemoveHeaderConfigPtrOutput)
+}
+
+type RuleActionRemoveHeaderConfigOutput struct{ *pulumi.OutputState }
+
+func (RuleActionRemoveHeaderConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionRemoveHeaderConfig)(nil)).Elem()
+}
+
+func (o RuleActionRemoveHeaderConfigOutput) ToRuleActionRemoveHeaderConfigOutput() RuleActionRemoveHeaderConfigOutput {
+	return o
+}
+
+func (o RuleActionRemoveHeaderConfigOutput) ToRuleActionRemoveHeaderConfigOutputWithContext(ctx context.Context) RuleActionRemoveHeaderConfigOutput {
+	return o
+}
+
+func (o RuleActionRemoveHeaderConfigOutput) ToRuleActionRemoveHeaderConfigPtrOutput() RuleActionRemoveHeaderConfigPtrOutput {
+	return o.ToRuleActionRemoveHeaderConfigPtrOutputWithContext(context.Background())
+}
+
+func (o RuleActionRemoveHeaderConfigOutput) ToRuleActionRemoveHeaderConfigPtrOutputWithContext(ctx context.Context) RuleActionRemoveHeaderConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleActionRemoveHeaderConfig) *RuleActionRemoveHeaderConfig {
+		return &v
+	}).(RuleActionRemoveHeaderConfigPtrOutput)
+}
+
+// Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+func (o RuleActionRemoveHeaderConfigOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleActionRemoveHeaderConfig) string { return v.Key }).(pulumi.StringOutput)
+}
+
+type RuleActionRemoveHeaderConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleActionRemoveHeaderConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionRemoveHeaderConfig)(nil)).Elem()
+}
+
+func (o RuleActionRemoveHeaderConfigPtrOutput) ToRuleActionRemoveHeaderConfigPtrOutput() RuleActionRemoveHeaderConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionRemoveHeaderConfigPtrOutput) ToRuleActionRemoveHeaderConfigPtrOutputWithContext(ctx context.Context) RuleActionRemoveHeaderConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionRemoveHeaderConfigPtrOutput) Elem() RuleActionRemoveHeaderConfigOutput {
+	return o.ApplyT(func(v *RuleActionRemoveHeaderConfig) RuleActionRemoveHeaderConfig {
+		if v != nil {
+			return *v
+		}
+		var ret RuleActionRemoveHeaderConfig
+		return ret
+	}).(RuleActionRemoveHeaderConfigOutput)
+}
+
+// Key of the HTTP Header to delete. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, and _. No support for Cookie, Host, Content-Length, Connection, Upgrade, transfer-encoding, keep-alive, te, authority, x-forwarded-for, x-forwarded-proto, x-forwarded-host, x-forwarded-port, and server.
+func (o RuleActionRemoveHeaderConfigPtrOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionRemoveHeaderConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Key
+	}).(pulumi.StringPtrOutput)
+}
+
+type RuleActionRewriteConfig struct {
+	// Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+	Host *string `pulumi:"host"`
+	// Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+	Path *string `pulumi:"path"`
+	// Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+	Query *string `pulumi:"query"`
+}
+
+// RuleActionRewriteConfigInput is an input type that accepts RuleActionRewriteConfigArgs and RuleActionRewriteConfigOutput values.
+// You can construct a concrete instance of `RuleActionRewriteConfigInput` via:
+//
+//	RuleActionRewriteConfigArgs{...}
+type RuleActionRewriteConfigInput interface {
+	pulumi.Input
+
+	ToRuleActionRewriteConfigOutput() RuleActionRewriteConfigOutput
+	ToRuleActionRewriteConfigOutputWithContext(context.Context) RuleActionRewriteConfigOutput
+}
+
+type RuleActionRewriteConfigArgs struct {
+	// Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+	Host pulumi.StringPtrInput `pulumi:"host"`
+	// Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+	Query pulumi.StringPtrInput `pulumi:"query"`
+}
+
+func (RuleActionRewriteConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionRewriteConfig)(nil)).Elem()
+}
+
+func (i RuleActionRewriteConfigArgs) ToRuleActionRewriteConfigOutput() RuleActionRewriteConfigOutput {
+	return i.ToRuleActionRewriteConfigOutputWithContext(context.Background())
+}
+
+func (i RuleActionRewriteConfigArgs) ToRuleActionRewriteConfigOutputWithContext(ctx context.Context) RuleActionRewriteConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionRewriteConfigOutput)
+}
+
+func (i RuleActionRewriteConfigArgs) ToRuleActionRewriteConfigPtrOutput() RuleActionRewriteConfigPtrOutput {
+	return i.ToRuleActionRewriteConfigPtrOutputWithContext(context.Background())
+}
+
+func (i RuleActionRewriteConfigArgs) ToRuleActionRewriteConfigPtrOutputWithContext(ctx context.Context) RuleActionRewriteConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionRewriteConfigOutput).ToRuleActionRewriteConfigPtrOutputWithContext(ctx)
+}
+
+// RuleActionRewriteConfigPtrInput is an input type that accepts RuleActionRewriteConfigArgs, RuleActionRewriteConfigPtr and RuleActionRewriteConfigPtrOutput values.
+// You can construct a concrete instance of `RuleActionRewriteConfigPtrInput` via:
+//
+//	        RuleActionRewriteConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleActionRewriteConfigPtrInput interface {
+	pulumi.Input
+
+	ToRuleActionRewriteConfigPtrOutput() RuleActionRewriteConfigPtrOutput
+	ToRuleActionRewriteConfigPtrOutputWithContext(context.Context) RuleActionRewriteConfigPtrOutput
+}
+
+type ruleActionRewriteConfigPtrType RuleActionRewriteConfigArgs
+
+func RuleActionRewriteConfigPtr(v *RuleActionRewriteConfigArgs) RuleActionRewriteConfigPtrInput {
+	return (*ruleActionRewriteConfigPtrType)(v)
+}
+
+func (*ruleActionRewriteConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionRewriteConfig)(nil)).Elem()
+}
+
+func (i *ruleActionRewriteConfigPtrType) ToRuleActionRewriteConfigPtrOutput() RuleActionRewriteConfigPtrOutput {
+	return i.ToRuleActionRewriteConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleActionRewriteConfigPtrType) ToRuleActionRewriteConfigPtrOutputWithContext(ctx context.Context) RuleActionRewriteConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionRewriteConfigPtrOutput)
+}
+
+type RuleActionRewriteConfigOutput struct{ *pulumi.OutputState }
+
+func (RuleActionRewriteConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionRewriteConfig)(nil)).Elem()
+}
+
+func (o RuleActionRewriteConfigOutput) ToRuleActionRewriteConfigOutput() RuleActionRewriteConfigOutput {
+	return o
+}
+
+func (o RuleActionRewriteConfigOutput) ToRuleActionRewriteConfigOutputWithContext(ctx context.Context) RuleActionRewriteConfigOutput {
+	return o
+}
+
+func (o RuleActionRewriteConfigOutput) ToRuleActionRewriteConfigPtrOutput() RuleActionRewriteConfigPtrOutput {
+	return o.ToRuleActionRewriteConfigPtrOutputWithContext(context.Background())
+}
+
+func (o RuleActionRewriteConfigOutput) ToRuleActionRewriteConfigPtrOutputWithContext(ctx context.Context) RuleActionRewriteConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleActionRewriteConfig) *RuleActionRewriteConfig {
+		return &v
+	}).(RuleActionRewriteConfigPtrOutput)
+}
+
+// Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+func (o RuleActionRewriteConfigOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionRewriteConfig) *string { return v.Host }).(pulumi.StringPtrOutput)
+}
+
+// Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+func (o RuleActionRewriteConfigOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionRewriteConfig) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+func (o RuleActionRewriteConfigOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleActionRewriteConfig) *string { return v.Query }).(pulumi.StringPtrOutput)
+}
+
+type RuleActionRewriteConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleActionRewriteConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionRewriteConfig)(nil)).Elem()
+}
+
+func (o RuleActionRewriteConfigPtrOutput) ToRuleActionRewriteConfigPtrOutput() RuleActionRewriteConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionRewriteConfigPtrOutput) ToRuleActionRewriteConfigPtrOutputWithContext(ctx context.Context) RuleActionRewriteConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionRewriteConfigPtrOutput) Elem() RuleActionRewriteConfigOutput {
+	return o.ApplyT(func(v *RuleActionRewriteConfig) RuleActionRewriteConfig {
+		if v != nil {
+			return *v
+		}
+		var ret RuleActionRewriteConfig
+		return ret
+	}).(RuleActionRewriteConfigOutput)
+}
+
+// Rewritten host address. Default value: ${host}. Length: 3-128 characters. Supported character sets: a-z 0-9 _. -.
+func (o RuleActionRewriteConfigPtrOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionRewriteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Host
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rewrite path. Default value: ${path}. Length: 1-128 characters. Supported character sets: a-z, A-Z, 0-9, ?, =, _, ., -, /, :
+func (o RuleActionRewriteConfigPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionRewriteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Rewritten query string. Default value: ${query}. Length: 1-128 characters. Supports printable characters. Does not support #[]{}|<>& or spaces.
+func (o RuleActionRewriteConfigPtrOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleActionRewriteConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Query
+	}).(pulumi.StringPtrOutput)
+}
+
+type RuleActionTargetGroupConfig struct {
+	// Session persistence between target groups.
+	TargetGroupStickySession *RuleActionTargetGroupConfigTargetGroupStickySession `pulumi:"targetGroupStickySession"`
+	// Target group list.
+	TargetGroups []RuleActionTargetGroupConfigTargetGroup `pulumi:"targetGroups"`
+}
+
+// RuleActionTargetGroupConfigInput is an input type that accepts RuleActionTargetGroupConfigArgs and RuleActionTargetGroupConfigOutput values.
+// You can construct a concrete instance of `RuleActionTargetGroupConfigInput` via:
+//
+//	RuleActionTargetGroupConfigArgs{...}
+type RuleActionTargetGroupConfigInput interface {
+	pulumi.Input
+
+	ToRuleActionTargetGroupConfigOutput() RuleActionTargetGroupConfigOutput
+	ToRuleActionTargetGroupConfigOutputWithContext(context.Context) RuleActionTargetGroupConfigOutput
+}
+
+type RuleActionTargetGroupConfigArgs struct {
+	// Session persistence between target groups.
+	TargetGroupStickySession RuleActionTargetGroupConfigTargetGroupStickySessionPtrInput `pulumi:"targetGroupStickySession"`
+	// Target group list.
+	TargetGroups RuleActionTargetGroupConfigTargetGroupArrayInput `pulumi:"targetGroups"`
+}
+
+func (RuleActionTargetGroupConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionTargetGroupConfig)(nil)).Elem()
+}
+
+func (i RuleActionTargetGroupConfigArgs) ToRuleActionTargetGroupConfigOutput() RuleActionTargetGroupConfigOutput {
+	return i.ToRuleActionTargetGroupConfigOutputWithContext(context.Background())
+}
+
+func (i RuleActionTargetGroupConfigArgs) ToRuleActionTargetGroupConfigOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionTargetGroupConfigOutput)
+}
+
+func (i RuleActionTargetGroupConfigArgs) ToRuleActionTargetGroupConfigPtrOutput() RuleActionTargetGroupConfigPtrOutput {
+	return i.ToRuleActionTargetGroupConfigPtrOutputWithContext(context.Background())
+}
+
+func (i RuleActionTargetGroupConfigArgs) ToRuleActionTargetGroupConfigPtrOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionTargetGroupConfigOutput).ToRuleActionTargetGroupConfigPtrOutputWithContext(ctx)
+}
+
+// RuleActionTargetGroupConfigPtrInput is an input type that accepts RuleActionTargetGroupConfigArgs, RuleActionTargetGroupConfigPtr and RuleActionTargetGroupConfigPtrOutput values.
+// You can construct a concrete instance of `RuleActionTargetGroupConfigPtrInput` via:
+//
+//	        RuleActionTargetGroupConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleActionTargetGroupConfigPtrInput interface {
+	pulumi.Input
+
+	ToRuleActionTargetGroupConfigPtrOutput() RuleActionTargetGroupConfigPtrOutput
+	ToRuleActionTargetGroupConfigPtrOutputWithContext(context.Context) RuleActionTargetGroupConfigPtrOutput
+}
+
+type ruleActionTargetGroupConfigPtrType RuleActionTargetGroupConfigArgs
+
+func RuleActionTargetGroupConfigPtr(v *RuleActionTargetGroupConfigArgs) RuleActionTargetGroupConfigPtrInput {
+	return (*ruleActionTargetGroupConfigPtrType)(v)
+}
+
+func (*ruleActionTargetGroupConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionTargetGroupConfig)(nil)).Elem()
+}
+
+func (i *ruleActionTargetGroupConfigPtrType) ToRuleActionTargetGroupConfigPtrOutput() RuleActionTargetGroupConfigPtrOutput {
+	return i.ToRuleActionTargetGroupConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleActionTargetGroupConfigPtrType) ToRuleActionTargetGroupConfigPtrOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionTargetGroupConfigPtrOutput)
+}
+
+type RuleActionTargetGroupConfigOutput struct{ *pulumi.OutputState }
+
+func (RuleActionTargetGroupConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionTargetGroupConfig)(nil)).Elem()
+}
+
+func (o RuleActionTargetGroupConfigOutput) ToRuleActionTargetGroupConfigOutput() RuleActionTargetGroupConfigOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigOutput) ToRuleActionTargetGroupConfigOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigOutput) ToRuleActionTargetGroupConfigPtrOutput() RuleActionTargetGroupConfigPtrOutput {
+	return o.ToRuleActionTargetGroupConfigPtrOutputWithContext(context.Background())
+}
+
+func (o RuleActionTargetGroupConfigOutput) ToRuleActionTargetGroupConfigPtrOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleActionTargetGroupConfig) *RuleActionTargetGroupConfig {
+		return &v
+	}).(RuleActionTargetGroupConfigPtrOutput)
+}
+
+// Session persistence between target groups.
+func (o RuleActionTargetGroupConfigOutput) TargetGroupStickySession() RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o.ApplyT(func(v RuleActionTargetGroupConfig) *RuleActionTargetGroupConfigTargetGroupStickySession {
+		return v.TargetGroupStickySession
+	}).(RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput)
+}
+
+// Target group list.
+func (o RuleActionTargetGroupConfigOutput) TargetGroups() RuleActionTargetGroupConfigTargetGroupArrayOutput {
+	return o.ApplyT(func(v RuleActionTargetGroupConfig) []RuleActionTargetGroupConfigTargetGroup { return v.TargetGroups }).(RuleActionTargetGroupConfigTargetGroupArrayOutput)
+}
+
+type RuleActionTargetGroupConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleActionTargetGroupConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionTargetGroupConfig)(nil)).Elem()
+}
+
+func (o RuleActionTargetGroupConfigPtrOutput) ToRuleActionTargetGroupConfigPtrOutput() RuleActionTargetGroupConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigPtrOutput) ToRuleActionTargetGroupConfigPtrOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigPtrOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigPtrOutput) Elem() RuleActionTargetGroupConfigOutput {
+	return o.ApplyT(func(v *RuleActionTargetGroupConfig) RuleActionTargetGroupConfig {
+		if v != nil {
+			return *v
+		}
+		var ret RuleActionTargetGroupConfig
+		return ret
+	}).(RuleActionTargetGroupConfigOutput)
+}
+
+// Session persistence between target groups.
+func (o RuleActionTargetGroupConfigPtrOutput) TargetGroupStickySession() RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o.ApplyT(func(v *RuleActionTargetGroupConfig) *RuleActionTargetGroupConfigTargetGroupStickySession {
+		if v == nil {
+			return nil
+		}
+		return v.TargetGroupStickySession
+	}).(RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput)
+}
+
+// Target group list.
+func (o RuleActionTargetGroupConfigPtrOutput) TargetGroups() RuleActionTargetGroupConfigTargetGroupArrayOutput {
+	return o.ApplyT(func(v *RuleActionTargetGroupConfig) []RuleActionTargetGroupConfigTargetGroup {
+		if v == nil {
+			return nil
+		}
+		return v.TargetGroups
+	}).(RuleActionTargetGroupConfigTargetGroupArrayOutput)
+}
+
+type RuleActionTargetGroupConfigTargetGroup struct {
+	// Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+	TargetGroupId string `pulumi:"targetGroupId"`
+	// Weight. Value range: [0, 100]. Default value: 10.
+	Weight *int `pulumi:"weight"`
+}
+
+// RuleActionTargetGroupConfigTargetGroupInput is an input type that accepts RuleActionTargetGroupConfigTargetGroupArgs and RuleActionTargetGroupConfigTargetGroupOutput values.
+// You can construct a concrete instance of `RuleActionTargetGroupConfigTargetGroupInput` via:
+//
+//	RuleActionTargetGroupConfigTargetGroupArgs{...}
+type RuleActionTargetGroupConfigTargetGroupInput interface {
+	pulumi.Input
+
+	ToRuleActionTargetGroupConfigTargetGroupOutput() RuleActionTargetGroupConfigTargetGroupOutput
+	ToRuleActionTargetGroupConfigTargetGroupOutputWithContext(context.Context) RuleActionTargetGroupConfigTargetGroupOutput
+}
+
+type RuleActionTargetGroupConfigTargetGroupArgs struct {
+	// Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+	TargetGroupId pulumi.StringInput `pulumi:"targetGroupId"`
+	// Weight. Value range: [0, 100]. Default value: 10.
+	Weight pulumi.IntPtrInput `pulumi:"weight"`
+}
+
+func (RuleActionTargetGroupConfigTargetGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionTargetGroupConfigTargetGroup)(nil)).Elem()
+}
+
+func (i RuleActionTargetGroupConfigTargetGroupArgs) ToRuleActionTargetGroupConfigTargetGroupOutput() RuleActionTargetGroupConfigTargetGroupOutput {
+	return i.ToRuleActionTargetGroupConfigTargetGroupOutputWithContext(context.Background())
+}
+
+func (i RuleActionTargetGroupConfigTargetGroupArgs) ToRuleActionTargetGroupConfigTargetGroupOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionTargetGroupConfigTargetGroupOutput)
+}
+
+// RuleActionTargetGroupConfigTargetGroupArrayInput is an input type that accepts RuleActionTargetGroupConfigTargetGroupArray and RuleActionTargetGroupConfigTargetGroupArrayOutput values.
+// You can construct a concrete instance of `RuleActionTargetGroupConfigTargetGroupArrayInput` via:
+//
+//	RuleActionTargetGroupConfigTargetGroupArray{ RuleActionTargetGroupConfigTargetGroupArgs{...} }
+type RuleActionTargetGroupConfigTargetGroupArrayInput interface {
+	pulumi.Input
+
+	ToRuleActionTargetGroupConfigTargetGroupArrayOutput() RuleActionTargetGroupConfigTargetGroupArrayOutput
+	ToRuleActionTargetGroupConfigTargetGroupArrayOutputWithContext(context.Context) RuleActionTargetGroupConfigTargetGroupArrayOutput
+}
+
+type RuleActionTargetGroupConfigTargetGroupArray []RuleActionTargetGroupConfigTargetGroupInput
+
+func (RuleActionTargetGroupConfigTargetGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleActionTargetGroupConfigTargetGroup)(nil)).Elem()
+}
+
+func (i RuleActionTargetGroupConfigTargetGroupArray) ToRuleActionTargetGroupConfigTargetGroupArrayOutput() RuleActionTargetGroupConfigTargetGroupArrayOutput {
+	return i.ToRuleActionTargetGroupConfigTargetGroupArrayOutputWithContext(context.Background())
+}
+
+func (i RuleActionTargetGroupConfigTargetGroupArray) ToRuleActionTargetGroupConfigTargetGroupArrayOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionTargetGroupConfigTargetGroupArrayOutput)
+}
+
+type RuleActionTargetGroupConfigTargetGroupOutput struct{ *pulumi.OutputState }
+
+func (RuleActionTargetGroupConfigTargetGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionTargetGroupConfigTargetGroup)(nil)).Elem()
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupOutput) ToRuleActionTargetGroupConfigTargetGroupOutput() RuleActionTargetGroupConfigTargetGroupOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupOutput) ToRuleActionTargetGroupConfigTargetGroupOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupOutput {
+	return o
+}
+
+// Target group ID in the format of lbtg- followed by 8 alphanumeric characters.
+func (o RuleActionTargetGroupConfigTargetGroupOutput) TargetGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleActionTargetGroupConfigTargetGroup) string { return v.TargetGroupId }).(pulumi.StringOutput)
+}
+
+// Weight. Value range: [0, 100]. Default value: 10.
+func (o RuleActionTargetGroupConfigTargetGroupOutput) Weight() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v RuleActionTargetGroupConfigTargetGroup) *int { return v.Weight }).(pulumi.IntPtrOutput)
+}
+
+type RuleActionTargetGroupConfigTargetGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (RuleActionTargetGroupConfigTargetGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleActionTargetGroupConfigTargetGroup)(nil)).Elem()
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupArrayOutput) ToRuleActionTargetGroupConfigTargetGroupArrayOutput() RuleActionTargetGroupConfigTargetGroupArrayOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupArrayOutput) ToRuleActionTargetGroupConfigTargetGroupArrayOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupArrayOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupArrayOutput) Index(i pulumi.IntInput) RuleActionTargetGroupConfigTargetGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleActionTargetGroupConfigTargetGroup {
+		return vs[0].([]RuleActionTargetGroupConfigTargetGroup)[vs[1].(int)]
+	}).(RuleActionTargetGroupConfigTargetGroupOutput)
+}
+
+type RuleActionTargetGroupConfigTargetGroupStickySession struct {
+	// Whether to enable session persistence. Off by default.
+	Enabled bool `pulumi:"enabled"`
+	// Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+	Timeout *int `pulumi:"timeout"`
+}
+
+// RuleActionTargetGroupConfigTargetGroupStickySessionInput is an input type that accepts RuleActionTargetGroupConfigTargetGroupStickySessionArgs and RuleActionTargetGroupConfigTargetGroupStickySessionOutput values.
+// You can construct a concrete instance of `RuleActionTargetGroupConfigTargetGroupStickySessionInput` via:
+//
+//	RuleActionTargetGroupConfigTargetGroupStickySessionArgs{...}
+type RuleActionTargetGroupConfigTargetGroupStickySessionInput interface {
+	pulumi.Input
+
+	ToRuleActionTargetGroupConfigTargetGroupStickySessionOutput() RuleActionTargetGroupConfigTargetGroupStickySessionOutput
+	ToRuleActionTargetGroupConfigTargetGroupStickySessionOutputWithContext(context.Context) RuleActionTargetGroupConfigTargetGroupStickySessionOutput
+}
+
+type RuleActionTargetGroupConfigTargetGroupStickySessionArgs struct {
+	// Whether to enable session persistence. Off by default.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+	// Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+	Timeout pulumi.IntPtrInput `pulumi:"timeout"`
+}
+
+func (RuleActionTargetGroupConfigTargetGroupStickySessionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionTargetGroupConfigTargetGroupStickySession)(nil)).Elem()
+}
+
+func (i RuleActionTargetGroupConfigTargetGroupStickySessionArgs) ToRuleActionTargetGroupConfigTargetGroupStickySessionOutput() RuleActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return i.ToRuleActionTargetGroupConfigTargetGroupStickySessionOutputWithContext(context.Background())
+}
+
+func (i RuleActionTargetGroupConfigTargetGroupStickySessionArgs) ToRuleActionTargetGroupConfigTargetGroupStickySessionOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionTargetGroupConfigTargetGroupStickySessionOutput)
+}
+
+func (i RuleActionTargetGroupConfigTargetGroupStickySessionArgs) ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput() RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return i.ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(context.Background())
+}
+
+func (i RuleActionTargetGroupConfigTargetGroupStickySessionArgs) ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionTargetGroupConfigTargetGroupStickySessionOutput).ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx)
+}
+
+// RuleActionTargetGroupConfigTargetGroupStickySessionPtrInput is an input type that accepts RuleActionTargetGroupConfigTargetGroupStickySessionArgs, RuleActionTargetGroupConfigTargetGroupStickySessionPtr and RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput values.
+// You can construct a concrete instance of `RuleActionTargetGroupConfigTargetGroupStickySessionPtrInput` via:
+//
+//	        RuleActionTargetGroupConfigTargetGroupStickySessionArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleActionTargetGroupConfigTargetGroupStickySessionPtrInput interface {
+	pulumi.Input
+
+	ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput() RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput
+	ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(context.Context) RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput
+}
+
+type ruleActionTargetGroupConfigTargetGroupStickySessionPtrType RuleActionTargetGroupConfigTargetGroupStickySessionArgs
+
+func RuleActionTargetGroupConfigTargetGroupStickySessionPtr(v *RuleActionTargetGroupConfigTargetGroupStickySessionArgs) RuleActionTargetGroupConfigTargetGroupStickySessionPtrInput {
+	return (*ruleActionTargetGroupConfigTargetGroupStickySessionPtrType)(v)
+}
+
+func (*ruleActionTargetGroupConfigTargetGroupStickySessionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionTargetGroupConfigTargetGroupStickySession)(nil)).Elem()
+}
+
+func (i *ruleActionTargetGroupConfigTargetGroupStickySessionPtrType) ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput() RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return i.ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleActionTargetGroupConfigTargetGroupStickySessionPtrType) ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput)
+}
+
+type RuleActionTargetGroupConfigTargetGroupStickySessionOutput struct{ *pulumi.OutputState }
+
+func (RuleActionTargetGroupConfigTargetGroupStickySessionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleActionTargetGroupConfigTargetGroupStickySession)(nil)).Elem()
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionOutput) ToRuleActionTargetGroupConfigTargetGroupStickySessionOutput() RuleActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionOutput) ToRuleActionTargetGroupConfigTargetGroupStickySessionOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionOutput) ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput() RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o.ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(context.Background())
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionOutput) ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleActionTargetGroupConfigTargetGroupStickySession) *RuleActionTargetGroupConfigTargetGroupStickySession {
+		return &v
+	}).(RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput)
+}
+
+// Whether to enable session persistence. Off by default.
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v RuleActionTargetGroupConfigTargetGroupStickySession) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+// Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionOutput) Timeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v RuleActionTargetGroupConfigTargetGroupStickySession) *int { return v.Timeout }).(pulumi.IntPtrOutput)
+}
+
+type RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleActionTargetGroupConfigTargetGroupStickySession)(nil)).Elem()
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput) ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput() RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput) ToRuleActionTargetGroupConfigTargetGroupStickySessionPtrOutputWithContext(ctx context.Context) RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput {
+	return o
+}
+
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput) Elem() RuleActionTargetGroupConfigTargetGroupStickySessionOutput {
+	return o.ApplyT(func(v *RuleActionTargetGroupConfigTargetGroupStickySession) RuleActionTargetGroupConfigTargetGroupStickySession {
+		if v != nil {
+			return *v
+		}
+		var ret RuleActionTargetGroupConfigTargetGroupStickySession
+		return ret
+	}).(RuleActionTargetGroupConfigTargetGroupStickySessionOutput)
+}
+
+// Whether to enable session persistence. Off by default.
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *RuleActionTargetGroupConfigTargetGroupStickySession) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Timeout period in seconds. Value range: 1-86400. Default value: 1000.
+func (o RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput) Timeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *RuleActionTargetGroupConfigTargetGroupStickySession) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Timeout
+	}).(pulumi.IntPtrOutput)
+}
+
+type RuleCondition struct {
+	// Cookie configuration.
+	CookieConfigs []RuleConditionCookieConfig `pulumi:"cookieConfigs"`
+	// HTTP Header configuration.
+	HeaderConfig *RuleConditionHeaderConfig `pulumi:"headerConfig"`
+	// Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ *! $ & | ( ) [ ]. Wildcard matching. An asterisk (*) matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+	HostConfigs []string `pulumi:"hostConfigs"`
+	// Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+	MethodConfigs []string `pulumi:"methodConfigs"`
+	// Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with `~`. A `~` at the beginning means case-sensitive, and `~*` at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+	PathConfigs []string `pulumi:"pathConfigs"`
+	// Query string configuration.
+	QueryStringConfigs []RuleConditionQueryStringConfig `pulumi:"queryStringConfigs"`
+	// Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+	SourceIpConfigs []string `pulumi:"sourceIpConfigs"`
+	// Forwarding condition type. Valid values: Host: host. Path: Path. Header: HTTP header field. QueryString: HTTP query string. Method: Request method. Cookie:Cookie. SourceIp: Source IP.
+	Type string `pulumi:"type"`
+}
+
+// RuleConditionInput is an input type that accepts RuleConditionArgs and RuleConditionOutput values.
+// You can construct a concrete instance of `RuleConditionInput` via:
+//
+//	RuleConditionArgs{...}
+type RuleConditionInput interface {
+	pulumi.Input
+
+	ToRuleConditionOutput() RuleConditionOutput
+	ToRuleConditionOutputWithContext(context.Context) RuleConditionOutput
+}
+
+type RuleConditionArgs struct {
+	// Cookie configuration.
+	CookieConfigs RuleConditionCookieConfigArrayInput `pulumi:"cookieConfigs"`
+	// HTTP Header configuration.
+	HeaderConfig RuleConditionHeaderConfigPtrInput `pulumi:"headerConfig"`
+	// Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ *! $ & | ( ) [ ]. Wildcard matching. An asterisk (*) matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+	HostConfigs pulumi.StringArrayInput `pulumi:"hostConfigs"`
+	// Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+	MethodConfigs pulumi.StringArrayInput `pulumi:"methodConfigs"`
+	// Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with `~`. A `~` at the beginning means case-sensitive, and `~*` at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+	PathConfigs pulumi.StringArrayInput `pulumi:"pathConfigs"`
+	// Query string configuration.
+	QueryStringConfigs RuleConditionQueryStringConfigArrayInput `pulumi:"queryStringConfigs"`
+	// Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+	SourceIpConfigs pulumi.StringArrayInput `pulumi:"sourceIpConfigs"`
+	// Forwarding condition type. Valid values: Host: host. Path: Path. Header: HTTP header field. QueryString: HTTP query string. Method: Request method. Cookie:Cookie. SourceIp: Source IP.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (RuleConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleCondition)(nil)).Elem()
+}
+
+func (i RuleConditionArgs) ToRuleConditionOutput() RuleConditionOutput {
+	return i.ToRuleConditionOutputWithContext(context.Background())
+}
+
+func (i RuleConditionArgs) ToRuleConditionOutputWithContext(ctx context.Context) RuleConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleConditionOutput)
+}
+
+// RuleConditionArrayInput is an input type that accepts RuleConditionArray and RuleConditionArrayOutput values.
+// You can construct a concrete instance of `RuleConditionArrayInput` via:
+//
+//	RuleConditionArray{ RuleConditionArgs{...} }
+type RuleConditionArrayInput interface {
+	pulumi.Input
+
+	ToRuleConditionArrayOutput() RuleConditionArrayOutput
+	ToRuleConditionArrayOutputWithContext(context.Context) RuleConditionArrayOutput
+}
+
+type RuleConditionArray []RuleConditionInput
+
+func (RuleConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleCondition)(nil)).Elem()
+}
+
+func (i RuleConditionArray) ToRuleConditionArrayOutput() RuleConditionArrayOutput {
+	return i.ToRuleConditionArrayOutputWithContext(context.Background())
+}
+
+func (i RuleConditionArray) ToRuleConditionArrayOutputWithContext(ctx context.Context) RuleConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleConditionArrayOutput)
+}
+
+type RuleConditionOutput struct{ *pulumi.OutputState }
+
+func (RuleConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleCondition)(nil)).Elem()
+}
+
+func (o RuleConditionOutput) ToRuleConditionOutput() RuleConditionOutput {
+	return o
+}
+
+func (o RuleConditionOutput) ToRuleConditionOutputWithContext(ctx context.Context) RuleConditionOutput {
+	return o
+}
+
+// Cookie configuration.
+func (o RuleConditionOutput) CookieConfigs() RuleConditionCookieConfigArrayOutput {
+	return o.ApplyT(func(v RuleCondition) []RuleConditionCookieConfig { return v.CookieConfigs }).(RuleConditionCookieConfigArrayOutput)
+}
+
+// HTTP Header configuration.
+func (o RuleConditionOutput) HeaderConfig() RuleConditionHeaderConfigPtrOutput {
+	return o.ApplyT(func(v RuleCondition) *RuleConditionHeaderConfig { return v.HeaderConfig }).(RuleConditionHeaderConfigPtrOutput)
+}
+
+// Host name. The host configuration can only appear once in a rule, with a length of 3 to 128 characters. It supports exact match, regular expression matching, and wildcard matching. It cannot start or end with a half-width period (.) or underscore (_). Exact match. Supported character sets: a-z 0-9. - _. Regular expression matching. A value that begins with a tilde (~) indicates regular expression matching. Supported character sets: a-z 0-9. -? = ~ _ - + \ ^ *! $ & | ( ) [ ]. Wildcard matching. An asterisk (*) matches multiple characters, and a half-width question mark (?) matches any single character. Supported character sets: a-z 0-9. - _ *?.
+func (o RuleConditionOutput) HostConfigs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RuleCondition) []string { return v.HostConfigs }).(pulumi.StringArrayOutput)
+}
+
+// Request method. Parameter values: HEAD, GET, POST, OPTIONS, PUT, PATCH, DELETE.
+func (o RuleConditionOutput) MethodConfigs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RuleCondition) []string { return v.MethodConfigs }).(pulumi.StringArrayOutput)
+}
+
+// Forwarding path. Length: 1-128 characters. Supports exact matching, regular expression matching, and wildcard matching. Exact match. Supported character sets: a-z A-Z 0-9. - _ / =:. For regular expression matching, it must start with `~`. A `~` at the beginning means case-sensitive, and `~*` at the beginning means case-insensitive. Supported character sets: a-z A-Z 0-9. - _ / =? ~ ^ * $: ( ) [ ] + |. Wildcard matching. * means multiple character wildcard, and? means any single character wildcard. Supported character sets: a-z A-Z 0-9. - _ / =:
+func (o RuleConditionOutput) PathConfigs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RuleCondition) []string { return v.PathConfigs }).(pulumi.StringArrayOutput)
+}
+
+// Query string configuration.
+func (o RuleConditionOutput) QueryStringConfigs() RuleConditionQueryStringConfigArrayOutput {
+	return o.ApplyT(func(v RuleCondition) []RuleConditionQueryStringConfig { return v.QueryStringConfigs }).(RuleConditionQueryStringConfigArrayOutput)
+}
+
+// Source IP matching configuration. CIDR format, IP address x.x.x.x/32, IP range x.x.x.x/24.
+func (o RuleConditionOutput) SourceIpConfigs() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RuleCondition) []string { return v.SourceIpConfigs }).(pulumi.StringArrayOutput)
+}
+
+// Forwarding condition type. Valid values: Host: host. Path: Path. Header: HTTP header field. QueryString: HTTP query string. Method: Request method. Cookie:Cookie. SourceIp: Source IP.
+func (o RuleConditionOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleCondition) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type RuleConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (RuleConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleCondition)(nil)).Elem()
+}
+
+func (o RuleConditionArrayOutput) ToRuleConditionArrayOutput() RuleConditionArrayOutput {
+	return o
+}
+
+func (o RuleConditionArrayOutput) ToRuleConditionArrayOutputWithContext(ctx context.Context) RuleConditionArrayOutput {
+	return o
+}
+
+func (o RuleConditionArrayOutput) Index(i pulumi.IntInput) RuleConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleCondition {
+		return vs[0].([]RuleCondition)[vs[1].(int)]
+	}).(RuleConditionOutput)
+}
+
+type RuleConditionCookieConfig struct {
+	// Key of the Cookie, 1-64 characters, supporting letters, digits, and underscores.
+	Key string `pulumi:"key"`
+	// Cookie value, 1-128 characters in length, supporting printable characters.
+	Value string `pulumi:"value"`
+}
+
+// RuleConditionCookieConfigInput is an input type that accepts RuleConditionCookieConfigArgs and RuleConditionCookieConfigOutput values.
+// You can construct a concrete instance of `RuleConditionCookieConfigInput` via:
+//
+//	RuleConditionCookieConfigArgs{...}
+type RuleConditionCookieConfigInput interface {
+	pulumi.Input
+
+	ToRuleConditionCookieConfigOutput() RuleConditionCookieConfigOutput
+	ToRuleConditionCookieConfigOutputWithContext(context.Context) RuleConditionCookieConfigOutput
+}
+
+type RuleConditionCookieConfigArgs struct {
+	// Key of the Cookie, 1-64 characters, supporting letters, digits, and underscores.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Cookie value, 1-128 characters in length, supporting printable characters.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (RuleConditionCookieConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleConditionCookieConfig)(nil)).Elem()
+}
+
+func (i RuleConditionCookieConfigArgs) ToRuleConditionCookieConfigOutput() RuleConditionCookieConfigOutput {
+	return i.ToRuleConditionCookieConfigOutputWithContext(context.Background())
+}
+
+func (i RuleConditionCookieConfigArgs) ToRuleConditionCookieConfigOutputWithContext(ctx context.Context) RuleConditionCookieConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleConditionCookieConfigOutput)
+}
+
+// RuleConditionCookieConfigArrayInput is an input type that accepts RuleConditionCookieConfigArray and RuleConditionCookieConfigArrayOutput values.
+// You can construct a concrete instance of `RuleConditionCookieConfigArrayInput` via:
+//
+//	RuleConditionCookieConfigArray{ RuleConditionCookieConfigArgs{...} }
+type RuleConditionCookieConfigArrayInput interface {
+	pulumi.Input
+
+	ToRuleConditionCookieConfigArrayOutput() RuleConditionCookieConfigArrayOutput
+	ToRuleConditionCookieConfigArrayOutputWithContext(context.Context) RuleConditionCookieConfigArrayOutput
+}
+
+type RuleConditionCookieConfigArray []RuleConditionCookieConfigInput
+
+func (RuleConditionCookieConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleConditionCookieConfig)(nil)).Elem()
+}
+
+func (i RuleConditionCookieConfigArray) ToRuleConditionCookieConfigArrayOutput() RuleConditionCookieConfigArrayOutput {
+	return i.ToRuleConditionCookieConfigArrayOutputWithContext(context.Background())
+}
+
+func (i RuleConditionCookieConfigArray) ToRuleConditionCookieConfigArrayOutputWithContext(ctx context.Context) RuleConditionCookieConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleConditionCookieConfigArrayOutput)
+}
+
+type RuleConditionCookieConfigOutput struct{ *pulumi.OutputState }
+
+func (RuleConditionCookieConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleConditionCookieConfig)(nil)).Elem()
+}
+
+func (o RuleConditionCookieConfigOutput) ToRuleConditionCookieConfigOutput() RuleConditionCookieConfigOutput {
+	return o
+}
+
+func (o RuleConditionCookieConfigOutput) ToRuleConditionCookieConfigOutputWithContext(ctx context.Context) RuleConditionCookieConfigOutput {
+	return o
+}
+
+// Key of the Cookie, 1-64 characters, supporting letters, digits, and underscores.
+func (o RuleConditionCookieConfigOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleConditionCookieConfig) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Cookie value, 1-128 characters in length, supporting printable characters.
+func (o RuleConditionCookieConfigOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleConditionCookieConfig) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type RuleConditionCookieConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (RuleConditionCookieConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleConditionCookieConfig)(nil)).Elem()
+}
+
+func (o RuleConditionCookieConfigArrayOutput) ToRuleConditionCookieConfigArrayOutput() RuleConditionCookieConfigArrayOutput {
+	return o
+}
+
+func (o RuleConditionCookieConfigArrayOutput) ToRuleConditionCookieConfigArrayOutputWithContext(ctx context.Context) RuleConditionCookieConfigArrayOutput {
+	return o
+}
+
+func (o RuleConditionCookieConfigArrayOutput) Index(i pulumi.IntInput) RuleConditionCookieConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleConditionCookieConfig {
+		return vs[0].([]RuleConditionCookieConfig)[vs[1].(int)]
+	}).(RuleConditionCookieConfigOutput)
+}
+
+type RuleConditionHeaderConfig struct {
+	// Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+	Key string `pulumi:"key"`
+	// Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+	Values []string `pulumi:"values"`
+}
+
+// RuleConditionHeaderConfigInput is an input type that accepts RuleConditionHeaderConfigArgs and RuleConditionHeaderConfigOutput values.
+// You can construct a concrete instance of `RuleConditionHeaderConfigInput` via:
+//
+//	RuleConditionHeaderConfigArgs{...}
+type RuleConditionHeaderConfigInput interface {
+	pulumi.Input
+
+	ToRuleConditionHeaderConfigOutput() RuleConditionHeaderConfigOutput
+	ToRuleConditionHeaderConfigOutputWithContext(context.Context) RuleConditionHeaderConfigOutput
+}
+
+type RuleConditionHeaderConfigArgs struct {
+	// Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (RuleConditionHeaderConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleConditionHeaderConfig)(nil)).Elem()
+}
+
+func (i RuleConditionHeaderConfigArgs) ToRuleConditionHeaderConfigOutput() RuleConditionHeaderConfigOutput {
+	return i.ToRuleConditionHeaderConfigOutputWithContext(context.Background())
+}
+
+func (i RuleConditionHeaderConfigArgs) ToRuleConditionHeaderConfigOutputWithContext(ctx context.Context) RuleConditionHeaderConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleConditionHeaderConfigOutput)
+}
+
+func (i RuleConditionHeaderConfigArgs) ToRuleConditionHeaderConfigPtrOutput() RuleConditionHeaderConfigPtrOutput {
+	return i.ToRuleConditionHeaderConfigPtrOutputWithContext(context.Background())
+}
+
+func (i RuleConditionHeaderConfigArgs) ToRuleConditionHeaderConfigPtrOutputWithContext(ctx context.Context) RuleConditionHeaderConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleConditionHeaderConfigOutput).ToRuleConditionHeaderConfigPtrOutputWithContext(ctx)
+}
+
+// RuleConditionHeaderConfigPtrInput is an input type that accepts RuleConditionHeaderConfigArgs, RuleConditionHeaderConfigPtr and RuleConditionHeaderConfigPtrOutput values.
+// You can construct a concrete instance of `RuleConditionHeaderConfigPtrInput` via:
+//
+//	        RuleConditionHeaderConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleConditionHeaderConfigPtrInput interface {
+	pulumi.Input
+
+	ToRuleConditionHeaderConfigPtrOutput() RuleConditionHeaderConfigPtrOutput
+	ToRuleConditionHeaderConfigPtrOutputWithContext(context.Context) RuleConditionHeaderConfigPtrOutput
+}
+
+type ruleConditionHeaderConfigPtrType RuleConditionHeaderConfigArgs
+
+func RuleConditionHeaderConfigPtr(v *RuleConditionHeaderConfigArgs) RuleConditionHeaderConfigPtrInput {
+	return (*ruleConditionHeaderConfigPtrType)(v)
+}
+
+func (*ruleConditionHeaderConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleConditionHeaderConfig)(nil)).Elem()
+}
+
+func (i *ruleConditionHeaderConfigPtrType) ToRuleConditionHeaderConfigPtrOutput() RuleConditionHeaderConfigPtrOutput {
+	return i.ToRuleConditionHeaderConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleConditionHeaderConfigPtrType) ToRuleConditionHeaderConfigPtrOutputWithContext(ctx context.Context) RuleConditionHeaderConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleConditionHeaderConfigPtrOutput)
+}
+
+type RuleConditionHeaderConfigOutput struct{ *pulumi.OutputState }
+
+func (RuleConditionHeaderConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleConditionHeaderConfig)(nil)).Elem()
+}
+
+func (o RuleConditionHeaderConfigOutput) ToRuleConditionHeaderConfigOutput() RuleConditionHeaderConfigOutput {
+	return o
+}
+
+func (o RuleConditionHeaderConfigOutput) ToRuleConditionHeaderConfigOutputWithContext(ctx context.Context) RuleConditionHeaderConfigOutput {
+	return o
+}
+
+func (o RuleConditionHeaderConfigOutput) ToRuleConditionHeaderConfigPtrOutput() RuleConditionHeaderConfigPtrOutput {
+	return o.ToRuleConditionHeaderConfigPtrOutputWithContext(context.Background())
+}
+
+func (o RuleConditionHeaderConfigOutput) ToRuleConditionHeaderConfigPtrOutputWithContext(ctx context.Context) RuleConditionHeaderConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleConditionHeaderConfig) *RuleConditionHeaderConfig {
+		return &v
+	}).(RuleConditionHeaderConfigPtrOutput)
+}
+
+// Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+func (o RuleConditionHeaderConfigOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleConditionHeaderConfig) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+func (o RuleConditionHeaderConfigOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RuleConditionHeaderConfig) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type RuleConditionHeaderConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleConditionHeaderConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleConditionHeaderConfig)(nil)).Elem()
+}
+
+func (o RuleConditionHeaderConfigPtrOutput) ToRuleConditionHeaderConfigPtrOutput() RuleConditionHeaderConfigPtrOutput {
+	return o
+}
+
+func (o RuleConditionHeaderConfigPtrOutput) ToRuleConditionHeaderConfigPtrOutputWithContext(ctx context.Context) RuleConditionHeaderConfigPtrOutput {
+	return o
+}
+
+func (o RuleConditionHeaderConfigPtrOutput) Elem() RuleConditionHeaderConfigOutput {
+	return o.ApplyT(func(v *RuleConditionHeaderConfig) RuleConditionHeaderConfig {
+		if v != nil {
+			return *v
+		}
+		var ret RuleConditionHeaderConfig
+		return ret
+	}).(RuleConditionHeaderConfigOutput)
+}
+
+// Key of the HTTP Header. Length: 1-40 characters. Supported character sets: a-z, A-Z, 0-9, -, _. Chinese characters are not allowed. No support for Host and Cookie.
+func (o RuleConditionHeaderConfigPtrOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleConditionHeaderConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Key
+	}).(pulumi.StringPtrOutput)
+}
+
+// Value of the HTTP Header. Length: 1-128 characters. Printable characters supported. It cannot begin or end with a space, and cannot end with a backslash.
+func (o RuleConditionHeaderConfigPtrOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RuleConditionHeaderConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Values
+	}).(pulumi.StringArrayOutput)
+}
+
+type RuleConditionQueryStringConfig struct {
+	// Key of the query string. Length: 1-16 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+	Key string `pulumi:"key"`
+	// Value of the query string. Length: 1-128 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+	Value string `pulumi:"value"`
+}
+
+// RuleConditionQueryStringConfigInput is an input type that accepts RuleConditionQueryStringConfigArgs and RuleConditionQueryStringConfigOutput values.
+// You can construct a concrete instance of `RuleConditionQueryStringConfigInput` via:
+//
+//	RuleConditionQueryStringConfigArgs{...}
+type RuleConditionQueryStringConfigInput interface {
+	pulumi.Input
+
+	ToRuleConditionQueryStringConfigOutput() RuleConditionQueryStringConfigOutput
+	ToRuleConditionQueryStringConfigOutputWithContext(context.Context) RuleConditionQueryStringConfigOutput
+}
+
+type RuleConditionQueryStringConfigArgs struct {
+	// Key of the query string. Length: 1-16 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+	Key pulumi.StringInput `pulumi:"key"`
+	// Value of the query string. Length: 1-128 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (RuleConditionQueryStringConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleConditionQueryStringConfig)(nil)).Elem()
+}
+
+func (i RuleConditionQueryStringConfigArgs) ToRuleConditionQueryStringConfigOutput() RuleConditionQueryStringConfigOutput {
+	return i.ToRuleConditionQueryStringConfigOutputWithContext(context.Background())
+}
+
+func (i RuleConditionQueryStringConfigArgs) ToRuleConditionQueryStringConfigOutputWithContext(ctx context.Context) RuleConditionQueryStringConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleConditionQueryStringConfigOutput)
+}
+
+// RuleConditionQueryStringConfigArrayInput is an input type that accepts RuleConditionQueryStringConfigArray and RuleConditionQueryStringConfigArrayOutput values.
+// You can construct a concrete instance of `RuleConditionQueryStringConfigArrayInput` via:
+//
+//	RuleConditionQueryStringConfigArray{ RuleConditionQueryStringConfigArgs{...} }
+type RuleConditionQueryStringConfigArrayInput interface {
+	pulumi.Input
+
+	ToRuleConditionQueryStringConfigArrayOutput() RuleConditionQueryStringConfigArrayOutput
+	ToRuleConditionQueryStringConfigArrayOutputWithContext(context.Context) RuleConditionQueryStringConfigArrayOutput
+}
+
+type RuleConditionQueryStringConfigArray []RuleConditionQueryStringConfigInput
+
+func (RuleConditionQueryStringConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleConditionQueryStringConfig)(nil)).Elem()
+}
+
+func (i RuleConditionQueryStringConfigArray) ToRuleConditionQueryStringConfigArrayOutput() RuleConditionQueryStringConfigArrayOutput {
+	return i.ToRuleConditionQueryStringConfigArrayOutputWithContext(context.Background())
+}
+
+func (i RuleConditionQueryStringConfigArray) ToRuleConditionQueryStringConfigArrayOutputWithContext(ctx context.Context) RuleConditionQueryStringConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleConditionQueryStringConfigArrayOutput)
+}
+
+type RuleConditionQueryStringConfigOutput struct{ *pulumi.OutputState }
+
+func (RuleConditionQueryStringConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleConditionQueryStringConfig)(nil)).Elem()
+}
+
+func (o RuleConditionQueryStringConfigOutput) ToRuleConditionQueryStringConfigOutput() RuleConditionQueryStringConfigOutput {
+	return o
+}
+
+func (o RuleConditionQueryStringConfigOutput) ToRuleConditionQueryStringConfigOutputWithContext(ctx context.Context) RuleConditionQueryStringConfigOutput {
+	return o
+}
+
+// Key of the query string. Length: 1-16 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+func (o RuleConditionQueryStringConfigOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleConditionQueryStringConfig) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// Value of the query string. Length: 1-128 characters. Supports printable characters. Does not support spaces or #[]{}\|<>&. Supports * as a multi-character wildcard and? as a single-character wildcard.
+func (o RuleConditionQueryStringConfigOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleConditionQueryStringConfig) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type RuleConditionQueryStringConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (RuleConditionQueryStringConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleConditionQueryStringConfig)(nil)).Elem()
+}
+
+func (o RuleConditionQueryStringConfigArrayOutput) ToRuleConditionQueryStringConfigArrayOutput() RuleConditionQueryStringConfigArrayOutput {
+	return o
+}
+
+func (o RuleConditionQueryStringConfigArrayOutput) ToRuleConditionQueryStringConfigArrayOutputWithContext(ctx context.Context) RuleConditionQueryStringConfigArrayOutput {
+	return o
+}
+
+func (o RuleConditionQueryStringConfigArrayOutput) Index(i pulumi.IntInput) RuleConditionQueryStringConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleConditionQueryStringConfig {
+		return vs[0].([]RuleConditionQueryStringConfig)[vs[1].(int)]
+	}).(RuleConditionQueryStringConfigOutput)
+}
+
+type RuleTag struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// RuleTagInput is an input type that accepts RuleTagArgs and RuleTagOutput values.
+// You can construct a concrete instance of `RuleTagInput` via:
+//
+//	RuleTagArgs{...}
+type RuleTagInput interface {
+	pulumi.Input
+
+	ToRuleTagOutput() RuleTagOutput
+	ToRuleTagOutputWithContext(context.Context) RuleTagOutput
+}
+
+type RuleTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (RuleTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleTag)(nil)).Elem()
+}
+
+func (i RuleTagArgs) ToRuleTagOutput() RuleTagOutput {
+	return i.ToRuleTagOutputWithContext(context.Background())
+}
+
+func (i RuleTagArgs) ToRuleTagOutputWithContext(ctx context.Context) RuleTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleTagOutput)
+}
+
+// RuleTagArrayInput is an input type that accepts RuleTagArray and RuleTagArrayOutput values.
+// You can construct a concrete instance of `RuleTagArrayInput` via:
+//
+//	RuleTagArray{ RuleTagArgs{...} }
+type RuleTagArrayInput interface {
+	pulumi.Input
+
+	ToRuleTagArrayOutput() RuleTagArrayOutput
+	ToRuleTagArrayOutputWithContext(context.Context) RuleTagArrayOutput
+}
+
+type RuleTagArray []RuleTagInput
+
+func (RuleTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleTag)(nil)).Elem()
+}
+
+func (i RuleTagArray) ToRuleTagArrayOutput() RuleTagArrayOutput {
+	return i.ToRuleTagArrayOutputWithContext(context.Background())
+}
+
+func (i RuleTagArray) ToRuleTagArrayOutputWithContext(ctx context.Context) RuleTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleTagArrayOutput)
+}
+
+type RuleTagOutput struct{ *pulumi.OutputState }
+
+func (RuleTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleTag)(nil)).Elem()
+}
+
+func (o RuleTagOutput) ToRuleTagOutput() RuleTagOutput {
+	return o
+}
+
+func (o RuleTagOutput) ToRuleTagOutputWithContext(ctx context.Context) RuleTagOutput {
+	return o
+}
+
+// Tag key.
+func (o RuleTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o RuleTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v RuleTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type RuleTagArrayOutput struct{ *pulumi.OutputState }
+
+func (RuleTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleTag)(nil)).Elem()
+}
+
+func (o RuleTagArrayOutput) ToRuleTagArrayOutput() RuleTagArrayOutput {
+	return o
+}
+
+func (o RuleTagArrayOutput) ToRuleTagArrayOutputWithContext(ctx context.Context) RuleTagArrayOutput {
+	return o
+}
+
+func (o RuleTagArrayOutput) Index(i pulumi.IntInput) RuleTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleTag {
+		return vs[0].([]RuleTag)[vs[1].(int)]
+	}).(RuleTagOutput)
+}
+
+type RuleTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete *string `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+	Update *string `pulumi:"update"`
+}
+
+// RuleTimeoutsInput is an input type that accepts RuleTimeoutsArgs and RuleTimeoutsOutput values.
+// You can construct a concrete instance of `RuleTimeoutsInput` via:
+//
+//	RuleTimeoutsArgs{...}
+type RuleTimeoutsInput interface {
+	pulumi.Input
+
+	ToRuleTimeoutsOutput() RuleTimeoutsOutput
+	ToRuleTimeoutsOutputWithContext(context.Context) RuleTimeoutsOutput
+}
+
+type RuleTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (RuleTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleTimeouts)(nil)).Elem()
+}
+
+func (i RuleTimeoutsArgs) ToRuleTimeoutsOutput() RuleTimeoutsOutput {
+	return i.ToRuleTimeoutsOutputWithContext(context.Background())
+}
+
+func (i RuleTimeoutsArgs) ToRuleTimeoutsOutputWithContext(ctx context.Context) RuleTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleTimeoutsOutput)
+}
+
+func (i RuleTimeoutsArgs) ToRuleTimeoutsPtrOutput() RuleTimeoutsPtrOutput {
+	return i.ToRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i RuleTimeoutsArgs) ToRuleTimeoutsPtrOutputWithContext(ctx context.Context) RuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleTimeoutsOutput).ToRuleTimeoutsPtrOutputWithContext(ctx)
+}
+
+// RuleTimeoutsPtrInput is an input type that accepts RuleTimeoutsArgs, RuleTimeoutsPtr and RuleTimeoutsPtrOutput values.
+// You can construct a concrete instance of `RuleTimeoutsPtrInput` via:
+//
+//	        RuleTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToRuleTimeoutsPtrOutput() RuleTimeoutsPtrOutput
+	ToRuleTimeoutsPtrOutputWithContext(context.Context) RuleTimeoutsPtrOutput
+}
+
+type ruleTimeoutsPtrType RuleTimeoutsArgs
+
+func RuleTimeoutsPtr(v *RuleTimeoutsArgs) RuleTimeoutsPtrInput {
+	return (*ruleTimeoutsPtrType)(v)
+}
+
+func (*ruleTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleTimeouts)(nil)).Elem()
+}
+
+func (i *ruleTimeoutsPtrType) ToRuleTimeoutsPtrOutput() RuleTimeoutsPtrOutput {
+	return i.ToRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleTimeoutsPtrType) ToRuleTimeoutsPtrOutputWithContext(ctx context.Context) RuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleTimeoutsPtrOutput)
+}
+
+type RuleTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (RuleTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleTimeouts)(nil)).Elem()
+}
+
+func (o RuleTimeoutsOutput) ToRuleTimeoutsOutput() RuleTimeoutsOutput {
+	return o
+}
+
+func (o RuleTimeoutsOutput) ToRuleTimeoutsOutputWithContext(ctx context.Context) RuleTimeoutsOutput {
+	return o
+}
+
+func (o RuleTimeoutsOutput) ToRuleTimeoutsPtrOutput() RuleTimeoutsPtrOutput {
+	return o.ToRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o RuleTimeoutsOutput) ToRuleTimeoutsPtrOutputWithContext(ctx context.Context) RuleTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleTimeouts) *RuleTimeouts {
+		return &v
+	}).(RuleTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o RuleTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o RuleTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+func (o RuleTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuleTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type RuleTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleTimeouts)(nil)).Elem()
+}
+
+func (o RuleTimeoutsPtrOutput) ToRuleTimeoutsPtrOutput() RuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o RuleTimeoutsPtrOutput) ToRuleTimeoutsPtrOutputWithContext(ctx context.Context) RuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o RuleTimeoutsPtrOutput) Elem() RuleTimeoutsOutput {
+	return o.ApplyT(func(v *RuleTimeouts) RuleTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret RuleTimeouts
+		return ret
+	}).(RuleTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o RuleTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o RuleTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+func (o RuleTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type TargetGroupHealthCheckConfig struct {
+	// Health check status code. Value: - When the health check protocol is **HTTP/HTTPS**: - **http_1xx** - **http_2xx** (default value) - **http_3xx** - **http_4xx** - **http_5xx** - When the health check protocol is **gRPC**: default value: 12, value range: 0-99. The input value can be a numerical value, multiple values, a range, or a composite of these, for example: - **"20"** - **"0-99"** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+	HealthCheckCodes []string `pulumi:"healthCheckCodes"`
+	// Whether to enable the health check. - **true**: enable. - **false**: not enabled.
+	HealthCheckEnabled bool `pulumi:"healthCheckEnabled"`
+	// Threshold for determining backend service health. After the number of consecutive successful health checks reaches this value, the backend service status changes from **unhealthy** to **healthy**. Value range: **2**-**10**. Default value: **2**.
+	HealthCheckHealthyThreshold *int `pulumi:"healthCheckHealthyThreshold"`
+	// Health check domain. If this parameter is not set, the intranet IP of the backend service is used as the health check address by default. Domain restriction: -Length limit: **1-255** characters. - It can contain lowercase letters, digits, hyphens (-), and half-width periods (.). -At least one half-width period (.) is required, and it cannot appear at the beginning or end. -The rightmost domain tag can only contain letters. It cannot contain digits or en dashes (-). -En dash (-) cannot appear at the beginning or end. >This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+	HealthCheckHost *string `pulumi:"healthCheckHost"`
+	// HTTP version for health check. - **HTTP1.1** (default) - **HTTP1.0** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+	HealthCheckHttpVersion *string `pulumi:"healthCheckHttpVersion"`
+	// Health check interval. Unit: second. Valid values: **2**-**300**. Default value: **5**.
+	HealthCheckInterval *int `pulumi:"healthCheckInterval"`
+	// Health check method. Valid values: - **GET** - **HEAD** (default value) > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+	HealthCheckMethod *string `pulumi:"healthCheckMethod"`
+	// Forwarding rule path for health check. Length: 1-80 characters. Only letters, digits, characters `-/.%?#&=` and extended characters `_;~!()*[]@$^:',+` can be used. The URL must start with a forward slash (/). > The forwarding rule path parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+	HealthCheckPath *string `pulumi:"healthCheckPath"`
+	// Health check accesses the backend server port. Valid values: **0-65535**. Default value: **0**, which indicates the backend server port.
+	HealthCheckPort *int `pulumi:"healthCheckPort"`
+	// Health check protocol. Valid values: - **HTTP** (default): Simulate browser access requests by sending HEAD or GET requests to check whether the server application is healthy. - **HTTPS**: Checks the health of a server application by sending HEAD or GET requests to simulate browser access requests. (Encrypts data and is more secure compared with HTTP.) - **TCP**: Detect whether the server port is alive by sending SYN handshake messages. - **GRPC**: Check whether the server application is healthy by sending a POST request. - **GRPCS**: Send a POST request to check whether the server application is healthy.
+	HealthCheckProtocol *string `pulumi:"healthCheckProtocol"`
+	// timeout period for health check. Unit: seconds. Valid values: **2**-**60**. Default value: **2**.
+	HealthCheckTimeout *int `pulumi:"healthCheckTimeout"`
+	// Threshold for determining an unhealthy backend service. The backend service status changes from **healthy** to **unhealthy** after the health check fails this number of consecutive times. Value range: **2**-**10**. Default value: **2**.
+	HealthCheckUnhealthyThreshold *int `pulumi:"healthCheckUnhealthyThreshold"`
+}
+
+// TargetGroupHealthCheckConfigInput is an input type that accepts TargetGroupHealthCheckConfigArgs and TargetGroupHealthCheckConfigOutput values.
+// You can construct a concrete instance of `TargetGroupHealthCheckConfigInput` via:
+//
+//	TargetGroupHealthCheckConfigArgs{...}
+type TargetGroupHealthCheckConfigInput interface {
+	pulumi.Input
+
+	ToTargetGroupHealthCheckConfigOutput() TargetGroupHealthCheckConfigOutput
+	ToTargetGroupHealthCheckConfigOutputWithContext(context.Context) TargetGroupHealthCheckConfigOutput
+}
+
+type TargetGroupHealthCheckConfigArgs struct {
+	// Health check status code. Value: - When the health check protocol is **HTTP/HTTPS**: - **http_1xx** - **http_2xx** (default value) - **http_3xx** - **http_4xx** - **http_5xx** - When the health check protocol is **gRPC**: default value: 12, value range: 0-99. The input value can be a numerical value, multiple values, a range, or a composite of these, for example: - **"20"** - **"0-99"** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+	HealthCheckCodes pulumi.StringArrayInput `pulumi:"healthCheckCodes"`
+	// Whether to enable the health check. - **true**: enable. - **false**: not enabled.
+	HealthCheckEnabled pulumi.BoolInput `pulumi:"healthCheckEnabled"`
+	// Threshold for determining backend service health. After the number of consecutive successful health checks reaches this value, the backend service status changes from **unhealthy** to **healthy**. Value range: **2**-**10**. Default value: **2**.
+	HealthCheckHealthyThreshold pulumi.IntPtrInput `pulumi:"healthCheckHealthyThreshold"`
+	// Health check domain. If this parameter is not set, the intranet IP of the backend service is used as the health check address by default. Domain restriction: -Length limit: **1-255** characters. - It can contain lowercase letters, digits, hyphens (-), and half-width periods (.). -At least one half-width period (.) is required, and it cannot appear at the beginning or end. -The rightmost domain tag can only contain letters. It cannot contain digits or en dashes (-). -En dash (-) cannot appear at the beginning or end. >This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+	HealthCheckHost pulumi.StringPtrInput `pulumi:"healthCheckHost"`
+	// HTTP version for health check. - **HTTP1.1** (default) - **HTTP1.0** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+	HealthCheckHttpVersion pulumi.StringPtrInput `pulumi:"healthCheckHttpVersion"`
+	// Health check interval. Unit: second. Valid values: **2**-**300**. Default value: **5**.
+	HealthCheckInterval pulumi.IntPtrInput `pulumi:"healthCheckInterval"`
+	// Health check method. Valid values: - **GET** - **HEAD** (default value) > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+	HealthCheckMethod pulumi.StringPtrInput `pulumi:"healthCheckMethod"`
+	// Forwarding rule path for health check. Length: 1-80 characters. Only letters, digits, characters `-/.%?#&=` and extended characters `_;~!()*[]@$^:',+` can be used. The URL must start with a forward slash (/). > The forwarding rule path parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+	HealthCheckPath pulumi.StringPtrInput `pulumi:"healthCheckPath"`
+	// Health check accesses the backend server port. Valid values: **0-65535**. Default value: **0**, which indicates the backend server port.
+	HealthCheckPort pulumi.IntPtrInput `pulumi:"healthCheckPort"`
+	// Health check protocol. Valid values: - **HTTP** (default): Simulate browser access requests by sending HEAD or GET requests to check whether the server application is healthy. - **HTTPS**: Checks the health of a server application by sending HEAD or GET requests to simulate browser access requests. (Encrypts data and is more secure compared with HTTP.) - **TCP**: Detect whether the server port is alive by sending SYN handshake messages. - **GRPC**: Check whether the server application is healthy by sending a POST request. - **GRPCS**: Send a POST request to check whether the server application is healthy.
+	HealthCheckProtocol pulumi.StringPtrInput `pulumi:"healthCheckProtocol"`
+	// timeout period for health check. Unit: seconds. Valid values: **2**-**60**. Default value: **2**.
+	HealthCheckTimeout pulumi.IntPtrInput `pulumi:"healthCheckTimeout"`
+	// Threshold for determining an unhealthy backend service. The backend service status changes from **healthy** to **unhealthy** after the health check fails this number of consecutive times. Value range: **2**-**10**. Default value: **2**.
+	HealthCheckUnhealthyThreshold pulumi.IntPtrInput `pulumi:"healthCheckUnhealthyThreshold"`
+}
+
+func (TargetGroupHealthCheckConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupHealthCheckConfig)(nil)).Elem()
+}
+
+func (i TargetGroupHealthCheckConfigArgs) ToTargetGroupHealthCheckConfigOutput() TargetGroupHealthCheckConfigOutput {
+	return i.ToTargetGroupHealthCheckConfigOutputWithContext(context.Background())
+}
+
+func (i TargetGroupHealthCheckConfigArgs) ToTargetGroupHealthCheckConfigOutputWithContext(ctx context.Context) TargetGroupHealthCheckConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupHealthCheckConfigOutput)
+}
+
+func (i TargetGroupHealthCheckConfigArgs) ToTargetGroupHealthCheckConfigPtrOutput() TargetGroupHealthCheckConfigPtrOutput {
+	return i.ToTargetGroupHealthCheckConfigPtrOutputWithContext(context.Background())
+}
+
+func (i TargetGroupHealthCheckConfigArgs) ToTargetGroupHealthCheckConfigPtrOutputWithContext(ctx context.Context) TargetGroupHealthCheckConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupHealthCheckConfigOutput).ToTargetGroupHealthCheckConfigPtrOutputWithContext(ctx)
+}
+
+// TargetGroupHealthCheckConfigPtrInput is an input type that accepts TargetGroupHealthCheckConfigArgs, TargetGroupHealthCheckConfigPtr and TargetGroupHealthCheckConfigPtrOutput values.
+// You can construct a concrete instance of `TargetGroupHealthCheckConfigPtrInput` via:
+//
+//	        TargetGroupHealthCheckConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type TargetGroupHealthCheckConfigPtrInput interface {
+	pulumi.Input
+
+	ToTargetGroupHealthCheckConfigPtrOutput() TargetGroupHealthCheckConfigPtrOutput
+	ToTargetGroupHealthCheckConfigPtrOutputWithContext(context.Context) TargetGroupHealthCheckConfigPtrOutput
+}
+
+type targetGroupHealthCheckConfigPtrType TargetGroupHealthCheckConfigArgs
+
+func TargetGroupHealthCheckConfigPtr(v *TargetGroupHealthCheckConfigArgs) TargetGroupHealthCheckConfigPtrInput {
+	return (*targetGroupHealthCheckConfigPtrType)(v)
+}
+
+func (*targetGroupHealthCheckConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupHealthCheckConfig)(nil)).Elem()
+}
+
+func (i *targetGroupHealthCheckConfigPtrType) ToTargetGroupHealthCheckConfigPtrOutput() TargetGroupHealthCheckConfigPtrOutput {
+	return i.ToTargetGroupHealthCheckConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *targetGroupHealthCheckConfigPtrType) ToTargetGroupHealthCheckConfigPtrOutputWithContext(ctx context.Context) TargetGroupHealthCheckConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupHealthCheckConfigPtrOutput)
+}
+
+type TargetGroupHealthCheckConfigOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupHealthCheckConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupHealthCheckConfig)(nil)).Elem()
+}
+
+func (o TargetGroupHealthCheckConfigOutput) ToTargetGroupHealthCheckConfigOutput() TargetGroupHealthCheckConfigOutput {
+	return o
+}
+
+func (o TargetGroupHealthCheckConfigOutput) ToTargetGroupHealthCheckConfigOutputWithContext(ctx context.Context) TargetGroupHealthCheckConfigOutput {
+	return o
+}
+
+func (o TargetGroupHealthCheckConfigOutput) ToTargetGroupHealthCheckConfigPtrOutput() TargetGroupHealthCheckConfigPtrOutput {
+	return o.ToTargetGroupHealthCheckConfigPtrOutputWithContext(context.Background())
+}
+
+func (o TargetGroupHealthCheckConfigOutput) ToTargetGroupHealthCheckConfigPtrOutputWithContext(ctx context.Context) TargetGroupHealthCheckConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TargetGroupHealthCheckConfig) *TargetGroupHealthCheckConfig {
+		return &v
+	}).(TargetGroupHealthCheckConfigPtrOutput)
+}
+
+// Health check status code. Value: - When the health check protocol is **HTTP/HTTPS**: - **http_1xx** - **http_2xx** (default value) - **http_3xx** - **http_4xx** - **http_5xx** - When the health check protocol is **gRPC**: default value: 12, value range: 0-99. The input value can be a numerical value, multiple values, a range, or a composite of these, for example: - **"20"** - **"0-99"** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckCodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) []string { return v.HealthCheckCodes }).(pulumi.StringArrayOutput)
+}
+
+// Whether to enable the health check. - **true**: enable. - **false**: not enabled.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) bool { return v.HealthCheckEnabled }).(pulumi.BoolOutput)
+}
+
+// Threshold for determining backend service health. After the number of consecutive successful health checks reaches this value, the backend service status changes from **unhealthy** to **healthy**. Value range: **2**-**10**. Default value: **2**.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckHealthyThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *int { return v.HealthCheckHealthyThreshold }).(pulumi.IntPtrOutput)
+}
+
+// Health check domain. If this parameter is not set, the intranet IP of the backend service is used as the health check address by default. Domain restriction: -Length limit: **1-255** characters. - It can contain lowercase letters, digits, hyphens (-), and half-width periods (.). -At least one half-width period (.) is required, and it cannot appear at the beginning or end. -The rightmost domain tag can only contain letters. It cannot contain digits or en dashes (-). -En dash (-) cannot appear at the beginning or end. >This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *string { return v.HealthCheckHost }).(pulumi.StringPtrOutput)
+}
+
+// HTTP version for health check. - **HTTP1.1** (default) - **HTTP1.0** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckHttpVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *string { return v.HealthCheckHttpVersion }).(pulumi.StringPtrOutput)
+}
+
+// Health check interval. Unit: second. Valid values: **2**-**300**. Default value: **5**.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckInterval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *int { return v.HealthCheckInterval }).(pulumi.IntPtrOutput)
+}
+
+// Health check method. Valid values: - **GET** - **HEAD** (default value) > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckMethod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *string { return v.HealthCheckMethod }).(pulumi.StringPtrOutput)
+}
+
+// Forwarding rule path for health check. Length: 1-80 characters. Only letters, digits, characters `-/.%?#&=` and extended characters `_;~!()*[]@$^:',+` can be used. The URL must start with a forward slash (/). > The forwarding rule path parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *string { return v.HealthCheckPath }).(pulumi.StringPtrOutput)
+}
+
+// Health check accesses the backend server port. Valid values: **0-65535**. Default value: **0**, which indicates the backend server port.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *int { return v.HealthCheckPort }).(pulumi.IntPtrOutput)
+}
+
+// Health check protocol. Valid values: - **HTTP** (default): Simulate browser access requests by sending HEAD or GET requests to check whether the server application is healthy. - **HTTPS**: Checks the health of a server application by sending HEAD or GET requests to simulate browser access requests. (Encrypts data and is more secure compared with HTTP.) - **TCP**: Detect whether the server port is alive by sending SYN handshake messages. - **GRPC**: Check whether the server application is healthy by sending a POST request. - **GRPCS**: Send a POST request to check whether the server application is healthy.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *string { return v.HealthCheckProtocol }).(pulumi.StringPtrOutput)
+}
+
+// timeout period for health check. Unit: seconds. Valid values: **2**-**60**. Default value: **2**.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *int { return v.HealthCheckTimeout }).(pulumi.IntPtrOutput)
+}
+
+// Threshold for determining an unhealthy backend service. The backend service status changes from **healthy** to **unhealthy** after the health check fails this number of consecutive times. Value range: **2**-**10**. Default value: **2**.
+func (o TargetGroupHealthCheckConfigOutput) HealthCheckUnhealthyThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TargetGroupHealthCheckConfig) *int { return v.HealthCheckUnhealthyThreshold }).(pulumi.IntPtrOutput)
+}
+
+type TargetGroupHealthCheckConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupHealthCheckConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupHealthCheckConfig)(nil)).Elem()
+}
+
+func (o TargetGroupHealthCheckConfigPtrOutput) ToTargetGroupHealthCheckConfigPtrOutput() TargetGroupHealthCheckConfigPtrOutput {
+	return o
+}
+
+func (o TargetGroupHealthCheckConfigPtrOutput) ToTargetGroupHealthCheckConfigPtrOutputWithContext(ctx context.Context) TargetGroupHealthCheckConfigPtrOutput {
+	return o
+}
+
+func (o TargetGroupHealthCheckConfigPtrOutput) Elem() TargetGroupHealthCheckConfigOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) TargetGroupHealthCheckConfig {
+		if v != nil {
+			return *v
+		}
+		var ret TargetGroupHealthCheckConfig
+		return ret
+	}).(TargetGroupHealthCheckConfigOutput)
+}
+
+// Health check status code. Value: - When the health check protocol is **HTTP/HTTPS**: - **http_1xx** - **http_2xx** (default value) - **http_3xx** - **http_4xx** - **http_5xx** - When the health check protocol is **gRPC**: default value: 12, value range: 0-99. The input value can be a numerical value, multiple values, a range, or a composite of these, for example: - **"20"** - **"0-99"** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckCodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckCodes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Whether to enable the health check. - **true**: enable. - **false**: not enabled.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.HealthCheckEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Threshold for determining backend service health. After the number of consecutive successful health checks reaches this value, the backend service status changes from **unhealthy** to **healthy**. Value range: **2**-**10**. Default value: **2**.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckHealthyThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckHealthyThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+// Health check domain. If this parameter is not set, the intranet IP of the backend service is used as the health check address by default. Domain restriction: -Length limit: **1-255** characters. - It can contain lowercase letters, digits, hyphens (-), and half-width periods (.). -At least one half-width period (.) is required, and it cannot appear at the beginning or end. -The rightmost domain tag can only contain letters. It cannot contain digits or en dashes (-). -En dash (-) cannot appear at the beginning or end. >This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckHost
+	}).(pulumi.StringPtrOutput)
+}
+
+// HTTP version for health check. - **HTTP1.1** (default) - **HTTP1.0** > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckHttpVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckHttpVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// Health check interval. Unit: second. Valid values: **2**-**300**. Default value: **5**.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckInterval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckInterval
+	}).(pulumi.IntPtrOutput)
+}
+
+// Health check method. Valid values: - **GET** - **HEAD** (default value) > This parameter takes effect only when **HealthCheckProtocol** is set to **HTTP** or **HTTPS**.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckMethod() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckMethod
+	}).(pulumi.StringPtrOutput)
+}
+
+// Forwarding rule path for health check. Length: 1-80 characters. Only letters, digits, characters `-/.%?#&=` and extended characters `_;~!()*[]@$^:',+` can be used. The URL must start with a forward slash (/). > The forwarding rule path parameter takes effect only when **HealthCheckProtocol** is set to **HTTP**, **HTTPS**, **GRPC**, or **GRPCS**.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckPath
+	}).(pulumi.StringPtrOutput)
+}
+
+// Health check accesses the backend server port. Valid values: **0-65535**. Default value: **0**, which indicates the backend server port.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckPort
+	}).(pulumi.IntPtrOutput)
+}
+
+// Health check protocol. Valid values: - **HTTP** (default): Simulate browser access requests by sending HEAD or GET requests to check whether the server application is healthy. - **HTTPS**: Checks the health of a server application by sending HEAD or GET requests to simulate browser access requests. (Encrypts data and is more secure compared with HTTP.) - **TCP**: Detect whether the server port is alive by sending SYN handshake messages. - **GRPC**: Check whether the server application is healthy by sending a POST request. - **GRPCS**: Send a POST request to check whether the server application is healthy.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckProtocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckProtocol
+	}).(pulumi.StringPtrOutput)
+}
+
+// timeout period for health check. Unit: seconds. Valid values: **2**-**60**. Default value: **2**.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckTimeout
+	}).(pulumi.IntPtrOutput)
+}
+
+// Threshold for determining an unhealthy backend service. The backend service status changes from **healthy** to **unhealthy** after the health check fails this number of consecutive times. Value range: **2**-**10**. Default value: **2**.
+func (o TargetGroupHealthCheckConfigPtrOutput) HealthCheckUnhealthyThreshold() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TargetGroupHealthCheckConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.HealthCheckUnhealthyThreshold
+	}).(pulumi.IntPtrOutput)
+}
+
+type TargetGroupStickySessionConfig struct {
+	// Custom Cookie name. Length: 1-255 characters. It can only contain English letters and digits, and cannot be `tgwL7TgRoute`. This field is a reserved field for the session persistence Cookie between target groups. >This parameter takes effect only when **StickySessionEnabled** is **true**. Note: `DescribeTargetGroups` never echoes this field back (in either session-persistence state), so a refreshed state keeps the configured value and an imported resource cannot recover it: after `pulumi import` the state holds no cookie and the plan is kept free of a diff, so the configured value is only sent on the next write. Once the state holds a cookie, a change to it shows up as a normal diff.
+	Cookie *string `pulumi:"cookie"`
+	// Session hold time. Value range: **1-86400**. Unit: **seconds**. Default value: **1000**. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+	CookieTimeout *int `pulumi:"cookieTimeout"`
+	// Whether to enable session persistence. - **true**: enabled. - **false**: not enabled.
+	StickySessionEnabled bool `pulumi:"stickySessionEnabled"`
+	// Session persistence type (the way cookies are handled). - **Insert** (default value): Embed a Cookie. When a client accesses the backend service for the first time, the application CLB will embed a Cookie in the Return Request. The next time the client carries this Cookie in a request, load balancing will forward the request to the same backend service as last time. - **Rewrite**: Rewrite the Cookie. Load balancing rewrites the user-defined Cookie. The next client request carries the Cookie, and load balancing forwards the request to the same backend service as the last request. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+	StickySessionType *string `pulumi:"stickySessionType"`
+}
+
+// TargetGroupStickySessionConfigInput is an input type that accepts TargetGroupStickySessionConfigArgs and TargetGroupStickySessionConfigOutput values.
+// You can construct a concrete instance of `TargetGroupStickySessionConfigInput` via:
+//
+//	TargetGroupStickySessionConfigArgs{...}
+type TargetGroupStickySessionConfigInput interface {
+	pulumi.Input
+
+	ToTargetGroupStickySessionConfigOutput() TargetGroupStickySessionConfigOutput
+	ToTargetGroupStickySessionConfigOutputWithContext(context.Context) TargetGroupStickySessionConfigOutput
+}
+
+type TargetGroupStickySessionConfigArgs struct {
+	// Custom Cookie name. Length: 1-255 characters. It can only contain English letters and digits, and cannot be `tgwL7TgRoute`. This field is a reserved field for the session persistence Cookie between target groups. >This parameter takes effect only when **StickySessionEnabled** is **true**. Note: `DescribeTargetGroups` never echoes this field back (in either session-persistence state), so a refreshed state keeps the configured value and an imported resource cannot recover it: after `pulumi import` the state holds no cookie and the plan is kept free of a diff, so the configured value is only sent on the next write. Once the state holds a cookie, a change to it shows up as a normal diff.
+	Cookie pulumi.StringPtrInput `pulumi:"cookie"`
+	// Session hold time. Value range: **1-86400**. Unit: **seconds**. Default value: **1000**. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+	CookieTimeout pulumi.IntPtrInput `pulumi:"cookieTimeout"`
+	// Whether to enable session persistence. - **true**: enabled. - **false**: not enabled.
+	StickySessionEnabled pulumi.BoolInput `pulumi:"stickySessionEnabled"`
+	// Session persistence type (the way cookies are handled). - **Insert** (default value): Embed a Cookie. When a client accesses the backend service for the first time, the application CLB will embed a Cookie in the Return Request. The next time the client carries this Cookie in a request, load balancing will forward the request to the same backend service as last time. - **Rewrite**: Rewrite the Cookie. Load balancing rewrites the user-defined Cookie. The next client request carries the Cookie, and load balancing forwards the request to the same backend service as the last request. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+	StickySessionType pulumi.StringPtrInput `pulumi:"stickySessionType"`
+}
+
+func (TargetGroupStickySessionConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupStickySessionConfig)(nil)).Elem()
+}
+
+func (i TargetGroupStickySessionConfigArgs) ToTargetGroupStickySessionConfigOutput() TargetGroupStickySessionConfigOutput {
+	return i.ToTargetGroupStickySessionConfigOutputWithContext(context.Background())
+}
+
+func (i TargetGroupStickySessionConfigArgs) ToTargetGroupStickySessionConfigOutputWithContext(ctx context.Context) TargetGroupStickySessionConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupStickySessionConfigOutput)
+}
+
+func (i TargetGroupStickySessionConfigArgs) ToTargetGroupStickySessionConfigPtrOutput() TargetGroupStickySessionConfigPtrOutput {
+	return i.ToTargetGroupStickySessionConfigPtrOutputWithContext(context.Background())
+}
+
+func (i TargetGroupStickySessionConfigArgs) ToTargetGroupStickySessionConfigPtrOutputWithContext(ctx context.Context) TargetGroupStickySessionConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupStickySessionConfigOutput).ToTargetGroupStickySessionConfigPtrOutputWithContext(ctx)
+}
+
+// TargetGroupStickySessionConfigPtrInput is an input type that accepts TargetGroupStickySessionConfigArgs, TargetGroupStickySessionConfigPtr and TargetGroupStickySessionConfigPtrOutput values.
+// You can construct a concrete instance of `TargetGroupStickySessionConfigPtrInput` via:
+//
+//	        TargetGroupStickySessionConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type TargetGroupStickySessionConfigPtrInput interface {
+	pulumi.Input
+
+	ToTargetGroupStickySessionConfigPtrOutput() TargetGroupStickySessionConfigPtrOutput
+	ToTargetGroupStickySessionConfigPtrOutputWithContext(context.Context) TargetGroupStickySessionConfigPtrOutput
+}
+
+type targetGroupStickySessionConfigPtrType TargetGroupStickySessionConfigArgs
+
+func TargetGroupStickySessionConfigPtr(v *TargetGroupStickySessionConfigArgs) TargetGroupStickySessionConfigPtrInput {
+	return (*targetGroupStickySessionConfigPtrType)(v)
+}
+
+func (*targetGroupStickySessionConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupStickySessionConfig)(nil)).Elem()
+}
+
+func (i *targetGroupStickySessionConfigPtrType) ToTargetGroupStickySessionConfigPtrOutput() TargetGroupStickySessionConfigPtrOutput {
+	return i.ToTargetGroupStickySessionConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *targetGroupStickySessionConfigPtrType) ToTargetGroupStickySessionConfigPtrOutputWithContext(ctx context.Context) TargetGroupStickySessionConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupStickySessionConfigPtrOutput)
+}
+
+type TargetGroupStickySessionConfigOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupStickySessionConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupStickySessionConfig)(nil)).Elem()
+}
+
+func (o TargetGroupStickySessionConfigOutput) ToTargetGroupStickySessionConfigOutput() TargetGroupStickySessionConfigOutput {
+	return o
+}
+
+func (o TargetGroupStickySessionConfigOutput) ToTargetGroupStickySessionConfigOutputWithContext(ctx context.Context) TargetGroupStickySessionConfigOutput {
+	return o
+}
+
+func (o TargetGroupStickySessionConfigOutput) ToTargetGroupStickySessionConfigPtrOutput() TargetGroupStickySessionConfigPtrOutput {
+	return o.ToTargetGroupStickySessionConfigPtrOutputWithContext(context.Background())
+}
+
+func (o TargetGroupStickySessionConfigOutput) ToTargetGroupStickySessionConfigPtrOutputWithContext(ctx context.Context) TargetGroupStickySessionConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TargetGroupStickySessionConfig) *TargetGroupStickySessionConfig {
+		return &v
+	}).(TargetGroupStickySessionConfigPtrOutput)
+}
+
+// Custom Cookie name. Length: 1-255 characters. It can only contain English letters and digits, and cannot be `tgwL7TgRoute`. This field is a reserved field for the session persistence Cookie between target groups. >This parameter takes effect only when **StickySessionEnabled** is **true**. Note: `DescribeTargetGroups` never echoes this field back (in either session-persistence state), so a refreshed state keeps the configured value and an imported resource cannot recover it: after `pulumi import` the state holds no cookie and the plan is kept free of a diff, so the configured value is only sent on the next write. Once the state holds a cookie, a change to it shows up as a normal diff.
+func (o TargetGroupStickySessionConfigOutput) Cookie() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupStickySessionConfig) *string { return v.Cookie }).(pulumi.StringPtrOutput)
+}
+
+// Session hold time. Value range: **1-86400**. Unit: **seconds**. Default value: **1000**. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+func (o TargetGroupStickySessionConfigOutput) CookieTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TargetGroupStickySessionConfig) *int { return v.CookieTimeout }).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable session persistence. - **true**: enabled. - **false**: not enabled.
+func (o TargetGroupStickySessionConfigOutput) StickySessionEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v TargetGroupStickySessionConfig) bool { return v.StickySessionEnabled }).(pulumi.BoolOutput)
+}
+
+// Session persistence type (the way cookies are handled). - **Insert** (default value): Embed a Cookie. When a client accesses the backend service for the first time, the application CLB will embed a Cookie in the Return Request. The next time the client carries this Cookie in a request, load balancing will forward the request to the same backend service as last time. - **Rewrite**: Rewrite the Cookie. Load balancing rewrites the user-defined Cookie. The next client request carries the Cookie, and load balancing forwards the request to the same backend service as the last request. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+func (o TargetGroupStickySessionConfigOutput) StickySessionType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupStickySessionConfig) *string { return v.StickySessionType }).(pulumi.StringPtrOutput)
+}
+
+type TargetGroupStickySessionConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupStickySessionConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupStickySessionConfig)(nil)).Elem()
+}
+
+func (o TargetGroupStickySessionConfigPtrOutput) ToTargetGroupStickySessionConfigPtrOutput() TargetGroupStickySessionConfigPtrOutput {
+	return o
+}
+
+func (o TargetGroupStickySessionConfigPtrOutput) ToTargetGroupStickySessionConfigPtrOutputWithContext(ctx context.Context) TargetGroupStickySessionConfigPtrOutput {
+	return o
+}
+
+func (o TargetGroupStickySessionConfigPtrOutput) Elem() TargetGroupStickySessionConfigOutput {
+	return o.ApplyT(func(v *TargetGroupStickySessionConfig) TargetGroupStickySessionConfig {
+		if v != nil {
+			return *v
+		}
+		var ret TargetGroupStickySessionConfig
+		return ret
+	}).(TargetGroupStickySessionConfigOutput)
+}
+
+// Custom Cookie name. Length: 1-255 characters. It can only contain English letters and digits, and cannot be `tgwL7TgRoute`. This field is a reserved field for the session persistence Cookie between target groups. >This parameter takes effect only when **StickySessionEnabled** is **true**. Note: `DescribeTargetGroups` never echoes this field back (in either session-persistence state), so a refreshed state keeps the configured value and an imported resource cannot recover it: after `pulumi import` the state holds no cookie and the plan is kept free of a diff, so the configured value is only sent on the next write. Once the state holds a cookie, a change to it shows up as a normal diff.
+func (o TargetGroupStickySessionConfigPtrOutput) Cookie() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupStickySessionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Cookie
+	}).(pulumi.StringPtrOutput)
+}
+
+// Session hold time. Value range: **1-86400**. Unit: **seconds**. Default value: **1000**. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+func (o TargetGroupStickySessionConfigPtrOutput) CookieTimeout() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TargetGroupStickySessionConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CookieTimeout
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable session persistence. - **true**: enabled. - **false**: not enabled.
+func (o TargetGroupStickySessionConfigPtrOutput) StickySessionEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TargetGroupStickySessionConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.StickySessionEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Session persistence type (the way cookies are handled). - **Insert** (default value): Embed a Cookie. When a client accesses the backend service for the first time, the application CLB will embed a Cookie in the Return Request. The next time the client carries this Cookie in a request, load balancing will forward the request to the same backend service as last time. - **Rewrite**: Rewrite the Cookie. Load balancing rewrites the user-defined Cookie. The next client request carries the Cookie, and load balancing forwards the request to the same backend service as the last request. >This parameter takes effect only when **StickySessionEnabled** is **true**.
+func (o TargetGroupStickySessionConfigPtrOutput) StickySessionType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupStickySessionConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StickySessionType
+	}).(pulumi.StringPtrOutput)
+}
+
+type TargetGroupTag struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// TargetGroupTagInput is an input type that accepts TargetGroupTagArgs and TargetGroupTagOutput values.
+// You can construct a concrete instance of `TargetGroupTagInput` via:
+//
+//	TargetGroupTagArgs{...}
+type TargetGroupTagInput interface {
+	pulumi.Input
+
+	ToTargetGroupTagOutput() TargetGroupTagOutput
+	ToTargetGroupTagOutputWithContext(context.Context) TargetGroupTagOutput
+}
+
+type TargetGroupTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (TargetGroupTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupTag)(nil)).Elem()
+}
+
+func (i TargetGroupTagArgs) ToTargetGroupTagOutput() TargetGroupTagOutput {
+	return i.ToTargetGroupTagOutputWithContext(context.Background())
+}
+
+func (i TargetGroupTagArgs) ToTargetGroupTagOutputWithContext(ctx context.Context) TargetGroupTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupTagOutput)
+}
+
+// TargetGroupTagArrayInput is an input type that accepts TargetGroupTagArray and TargetGroupTagArrayOutput values.
+// You can construct a concrete instance of `TargetGroupTagArrayInput` via:
+//
+//	TargetGroupTagArray{ TargetGroupTagArgs{...} }
+type TargetGroupTagArrayInput interface {
+	pulumi.Input
+
+	ToTargetGroupTagArrayOutput() TargetGroupTagArrayOutput
+	ToTargetGroupTagArrayOutputWithContext(context.Context) TargetGroupTagArrayOutput
+}
+
+type TargetGroupTagArray []TargetGroupTagInput
+
+func (TargetGroupTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TargetGroupTag)(nil)).Elem()
+}
+
+func (i TargetGroupTagArray) ToTargetGroupTagArrayOutput() TargetGroupTagArrayOutput {
+	return i.ToTargetGroupTagArrayOutputWithContext(context.Background())
+}
+
+func (i TargetGroupTagArray) ToTargetGroupTagArrayOutputWithContext(ctx context.Context) TargetGroupTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupTagArrayOutput)
+}
+
+type TargetGroupTagOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupTag)(nil)).Elem()
+}
+
+func (o TargetGroupTagOutput) ToTargetGroupTagOutput() TargetGroupTagOutput {
+	return o
+}
+
+func (o TargetGroupTagOutput) ToTargetGroupTagOutputWithContext(ctx context.Context) TargetGroupTagOutput {
+	return o
+}
+
+// Tag key.
+func (o TargetGroupTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v TargetGroupTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o TargetGroupTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v TargetGroupTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type TargetGroupTagArrayOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TargetGroupTag)(nil)).Elem()
+}
+
+func (o TargetGroupTagArrayOutput) ToTargetGroupTagArrayOutput() TargetGroupTagArrayOutput {
+	return o
+}
+
+func (o TargetGroupTagArrayOutput) ToTargetGroupTagArrayOutputWithContext(ctx context.Context) TargetGroupTagArrayOutput {
+	return o
+}
+
+func (o TargetGroupTagArrayOutput) Index(i pulumi.IntInput) TargetGroupTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TargetGroupTag {
+		return vs[0].([]TargetGroupTag)[vs[1].(int)]
+	}).(TargetGroupTagOutput)
+}
+
+type TargetGroupTargetTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete *string `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+	Update *string `pulumi:"update"`
+}
+
+// TargetGroupTargetTimeoutsInput is an input type that accepts TargetGroupTargetTimeoutsArgs and TargetGroupTargetTimeoutsOutput values.
+// You can construct a concrete instance of `TargetGroupTargetTimeoutsInput` via:
+//
+//	TargetGroupTargetTimeoutsArgs{...}
+type TargetGroupTargetTimeoutsInput interface {
+	pulumi.Input
+
+	ToTargetGroupTargetTimeoutsOutput() TargetGroupTargetTimeoutsOutput
+	ToTargetGroupTargetTimeoutsOutputWithContext(context.Context) TargetGroupTargetTimeoutsOutput
+}
+
+type TargetGroupTargetTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (TargetGroupTargetTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupTargetTimeouts)(nil)).Elem()
+}
+
+func (i TargetGroupTargetTimeoutsArgs) ToTargetGroupTargetTimeoutsOutput() TargetGroupTargetTimeoutsOutput {
+	return i.ToTargetGroupTargetTimeoutsOutputWithContext(context.Background())
+}
+
+func (i TargetGroupTargetTimeoutsArgs) ToTargetGroupTargetTimeoutsOutputWithContext(ctx context.Context) TargetGroupTargetTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupTargetTimeoutsOutput)
+}
+
+func (i TargetGroupTargetTimeoutsArgs) ToTargetGroupTargetTimeoutsPtrOutput() TargetGroupTargetTimeoutsPtrOutput {
+	return i.ToTargetGroupTargetTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i TargetGroupTargetTimeoutsArgs) ToTargetGroupTargetTimeoutsPtrOutputWithContext(ctx context.Context) TargetGroupTargetTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupTargetTimeoutsOutput).ToTargetGroupTargetTimeoutsPtrOutputWithContext(ctx)
+}
+
+// TargetGroupTargetTimeoutsPtrInput is an input type that accepts TargetGroupTargetTimeoutsArgs, TargetGroupTargetTimeoutsPtr and TargetGroupTargetTimeoutsPtrOutput values.
+// You can construct a concrete instance of `TargetGroupTargetTimeoutsPtrInput` via:
+//
+//	        TargetGroupTargetTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type TargetGroupTargetTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToTargetGroupTargetTimeoutsPtrOutput() TargetGroupTargetTimeoutsPtrOutput
+	ToTargetGroupTargetTimeoutsPtrOutputWithContext(context.Context) TargetGroupTargetTimeoutsPtrOutput
+}
+
+type targetGroupTargetTimeoutsPtrType TargetGroupTargetTimeoutsArgs
+
+func TargetGroupTargetTimeoutsPtr(v *TargetGroupTargetTimeoutsArgs) TargetGroupTargetTimeoutsPtrInput {
+	return (*targetGroupTargetTimeoutsPtrType)(v)
+}
+
+func (*targetGroupTargetTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupTargetTimeouts)(nil)).Elem()
+}
+
+func (i *targetGroupTargetTimeoutsPtrType) ToTargetGroupTargetTimeoutsPtrOutput() TargetGroupTargetTimeoutsPtrOutput {
+	return i.ToTargetGroupTargetTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *targetGroupTargetTimeoutsPtrType) ToTargetGroupTargetTimeoutsPtrOutputWithContext(ctx context.Context) TargetGroupTargetTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupTargetTimeoutsPtrOutput)
+}
+
+type TargetGroupTargetTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupTargetTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupTargetTimeouts)(nil)).Elem()
+}
+
+func (o TargetGroupTargetTimeoutsOutput) ToTargetGroupTargetTimeoutsOutput() TargetGroupTargetTimeoutsOutput {
+	return o
+}
+
+func (o TargetGroupTargetTimeoutsOutput) ToTargetGroupTargetTimeoutsOutputWithContext(ctx context.Context) TargetGroupTargetTimeoutsOutput {
+	return o
+}
+
+func (o TargetGroupTargetTimeoutsOutput) ToTargetGroupTargetTimeoutsPtrOutput() TargetGroupTargetTimeoutsPtrOutput {
+	return o.ToTargetGroupTargetTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o TargetGroupTargetTimeoutsOutput) ToTargetGroupTargetTimeoutsPtrOutputWithContext(ctx context.Context) TargetGroupTargetTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TargetGroupTargetTimeouts) *TargetGroupTargetTimeouts {
+		return &v
+	}).(TargetGroupTargetTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o TargetGroupTargetTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupTargetTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o TargetGroupTargetTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupTargetTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+func (o TargetGroupTargetTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupTargetTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type TargetGroupTargetTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupTargetTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupTargetTimeouts)(nil)).Elem()
+}
+
+func (o TargetGroupTargetTimeoutsPtrOutput) ToTargetGroupTargetTimeoutsPtrOutput() TargetGroupTargetTimeoutsPtrOutput {
+	return o
+}
+
+func (o TargetGroupTargetTimeoutsPtrOutput) ToTargetGroupTargetTimeoutsPtrOutputWithContext(ctx context.Context) TargetGroupTargetTimeoutsPtrOutput {
+	return o
+}
+
+func (o TargetGroupTargetTimeoutsPtrOutput) Elem() TargetGroupTargetTimeoutsOutput {
+	return o.ApplyT(func(v *TargetGroupTargetTimeouts) TargetGroupTargetTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret TargetGroupTargetTimeouts
+		return ret
+	}).(TargetGroupTargetTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o TargetGroupTargetTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupTargetTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o TargetGroupTargetTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupTargetTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `20m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+func (o TargetGroupTargetTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupTargetTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type TargetGroupTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete *string `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+	Update *string `pulumi:"update"`
+}
+
+// TargetGroupTimeoutsInput is an input type that accepts TargetGroupTimeoutsArgs and TargetGroupTimeoutsOutput values.
+// You can construct a concrete instance of `TargetGroupTimeoutsInput` via:
+//
+//	TargetGroupTimeoutsArgs{...}
+type TargetGroupTimeoutsInput interface {
+	pulumi.Input
+
+	ToTargetGroupTimeoutsOutput() TargetGroupTimeoutsOutput
+	ToTargetGroupTimeoutsOutputWithContext(context.Context) TargetGroupTimeoutsOutput
+}
+
+type TargetGroupTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (TargetGroupTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupTimeouts)(nil)).Elem()
+}
+
+func (i TargetGroupTimeoutsArgs) ToTargetGroupTimeoutsOutput() TargetGroupTimeoutsOutput {
+	return i.ToTargetGroupTimeoutsOutputWithContext(context.Background())
+}
+
+func (i TargetGroupTimeoutsArgs) ToTargetGroupTimeoutsOutputWithContext(ctx context.Context) TargetGroupTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupTimeoutsOutput)
+}
+
+func (i TargetGroupTimeoutsArgs) ToTargetGroupTimeoutsPtrOutput() TargetGroupTimeoutsPtrOutput {
+	return i.ToTargetGroupTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i TargetGroupTimeoutsArgs) ToTargetGroupTimeoutsPtrOutputWithContext(ctx context.Context) TargetGroupTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupTimeoutsOutput).ToTargetGroupTimeoutsPtrOutputWithContext(ctx)
+}
+
+// TargetGroupTimeoutsPtrInput is an input type that accepts TargetGroupTimeoutsArgs, TargetGroupTimeoutsPtr and TargetGroupTimeoutsPtrOutput values.
+// You can construct a concrete instance of `TargetGroupTimeoutsPtrInput` via:
+//
+//	        TargetGroupTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type TargetGroupTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToTargetGroupTimeoutsPtrOutput() TargetGroupTimeoutsPtrOutput
+	ToTargetGroupTimeoutsPtrOutputWithContext(context.Context) TargetGroupTimeoutsPtrOutput
+}
+
+type targetGroupTimeoutsPtrType TargetGroupTimeoutsArgs
+
+func TargetGroupTimeoutsPtr(v *TargetGroupTimeoutsArgs) TargetGroupTimeoutsPtrInput {
+	return (*targetGroupTimeoutsPtrType)(v)
+}
+
+func (*targetGroupTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupTimeouts)(nil)).Elem()
+}
+
+func (i *targetGroupTimeoutsPtrType) ToTargetGroupTimeoutsPtrOutput() TargetGroupTimeoutsPtrOutput {
+	return i.ToTargetGroupTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *targetGroupTimeoutsPtrType) ToTargetGroupTimeoutsPtrOutputWithContext(ctx context.Context) TargetGroupTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TargetGroupTimeoutsPtrOutput)
+}
+
+type TargetGroupTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TargetGroupTimeouts)(nil)).Elem()
+}
+
+func (o TargetGroupTimeoutsOutput) ToTargetGroupTimeoutsOutput() TargetGroupTimeoutsOutput {
+	return o
+}
+
+func (o TargetGroupTimeoutsOutput) ToTargetGroupTimeoutsOutputWithContext(ctx context.Context) TargetGroupTimeoutsOutput {
+	return o
+}
+
+func (o TargetGroupTimeoutsOutput) ToTargetGroupTimeoutsPtrOutput() TargetGroupTimeoutsPtrOutput {
+	return o.ToTargetGroupTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o TargetGroupTimeoutsOutput) ToTargetGroupTimeoutsPtrOutputWithContext(ctx context.Context) TargetGroupTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TargetGroupTimeouts) *TargetGroupTimeouts {
+		return &v
+	}).(TargetGroupTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o TargetGroupTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o TargetGroupTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+func (o TargetGroupTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TargetGroupTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type TargetGroupTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (TargetGroupTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TargetGroupTimeouts)(nil)).Elem()
+}
+
+func (o TargetGroupTimeoutsPtrOutput) ToTargetGroupTimeoutsPtrOutput() TargetGroupTimeoutsPtrOutput {
+	return o
+}
+
+func (o TargetGroupTimeoutsPtrOutput) ToTargetGroupTimeoutsPtrOutputWithContext(ctx context.Context) TargetGroupTimeoutsPtrOutput {
+	return o
+}
+
+func (o TargetGroupTimeoutsPtrOutput) Elem() TargetGroupTimeoutsOutput {
+	return o.ApplyT(func(v *TargetGroupTimeouts) TargetGroupTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret TargetGroupTimeouts
+		return ret
+	}).(TargetGroupTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `15m`.
+func (o TargetGroupTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `15m`.
+func (o TargetGroupTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `15m`.
+func (o TargetGroupTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TargetGroupTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetSecurityPolicyCapabilitiesSecurityPolicyCapability struct {
+	// List of supported cipher suites.
+	Ciphers []string `pulumi:"ciphers"`
+	// Supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3.
+	TlsVersion string `pulumi:"tlsVersion"`
+}
+
+// GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityInput is an input type that accepts GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArgs and GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput values.
+// You can construct a concrete instance of `GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityInput` via:
+//
+//	GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArgs{...}
+type GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityInput interface {
+	pulumi.Input
+
+	ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput() GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput
+	ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutputWithContext(context.Context) GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput
+}
+
+type GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArgs struct {
+	// List of supported cipher suites.
+	Ciphers pulumi.StringArrayInput `pulumi:"ciphers"`
+	// Supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3.
+	TlsVersion pulumi.StringInput `pulumi:"tlsVersion"`
+}
+
+func (GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityPolicyCapabilitiesSecurityPolicyCapability)(nil)).Elem()
+}
+
+func (i GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArgs) ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput() GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput {
+	return i.ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutputWithContext(context.Background())
+}
+
+func (i GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArgs) ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutputWithContext(ctx context.Context) GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput)
+}
+
+// GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayInput is an input type that accepts GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArray and GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput values.
+// You can construct a concrete instance of `GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayInput` via:
+//
+//	GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArray{ GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArgs{...} }
+type GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayInput interface {
+	pulumi.Input
+
+	ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput() GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput
+	ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutputWithContext(context.Context) GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput
+}
+
+type GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArray []GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityInput
+
+func (GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityPolicyCapabilitiesSecurityPolicyCapability)(nil)).Elem()
+}
+
+func (i GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArray) ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput() GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput {
+	return i.ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutputWithContext(context.Background())
+}
+
+func (i GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArray) ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutputWithContext(ctx context.Context) GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput)
+}
+
+type GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSecurityPolicyCapabilitiesSecurityPolicyCapability)(nil)).Elem()
+}
+
+func (o GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput) ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput() GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput {
+	return o
+}
+
+func (o GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput) ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutputWithContext(ctx context.Context) GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput {
+	return o
+}
+
+// List of supported cipher suites.
+func (o GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput) Ciphers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSecurityPolicyCapabilitiesSecurityPolicyCapability) []string { return v.Ciphers }).(pulumi.StringArrayOutput)
+}
+
+// Supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3.
+func (o GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput) TlsVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSecurityPolicyCapabilitiesSecurityPolicyCapability) string { return v.TlsVersion }).(pulumi.StringOutput)
+}
+
+type GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSecurityPolicyCapabilitiesSecurityPolicyCapability)(nil)).Elem()
+}
+
+func (o GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput) ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput() GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput {
+	return o
+}
+
+func (o GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput) ToGetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutputWithContext(ctx context.Context) GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput {
+	return o
+}
+
+func (o GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput) Index(i pulumi.IntInput) GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSecurityPolicyCapabilitiesSecurityPolicyCapability {
+		return vs[0].([]GetSecurityPolicyCapabilitiesSecurityPolicyCapability)[vs[1].(int)]
+	}).(GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput)
+}
+
+type GetSystemSecurityPoliciesSecurityPolicy struct {
+	// Set of supported cipher suites. Supported encryption suite, which depends on the TLSVersions value. Cipher only needs to be supported by any passed-in TLSVersions. Description: If TLSv1.3 is selected, the Cipher list must contain ciphers supported by TLSv1.3. Call the DescribeSecurityPolicyCapabilities API to get the supported encryption suite list. The order of the returned cipher suites is not significant.
+	Ciphers []string `pulumi:"ciphers"`
+	// Creation time.
+	CreateTime string `pulumi:"createTime"`
+	// Security policy ID. System security policies use fixed names such as tls-cipher-policy(default); the tls- followed by 8 alphanumeric characters format only applies to custom security policies.
+	SecurityPolicyId string `pulumi:"securityPolicyId"`
+	// Security policy name. It must be 2-128 English or Chinese characters, starting with letters or Chinese characters. It can consist of digits, half-width periods (.), underscores (_), and dashes (-).
+	SecurityPolicyName string `pulumi:"securityPolicyName"`
+	// Security policy status. The current API most often returns Active, which means the security policy is in available status.
+	Status string `pulumi:"status"`
+	// Tag information.
+	Tags []GetSystemSecurityPoliciesSecurityPolicyTag `pulumi:"tags"`
+	// Set of supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. The order of the returned versions is not significant.
+	TlsVersions []string `pulumi:"tlsVersions"`
+}
+
+// GetSystemSecurityPoliciesSecurityPolicyInput is an input type that accepts GetSystemSecurityPoliciesSecurityPolicyArgs and GetSystemSecurityPoliciesSecurityPolicyOutput values.
+// You can construct a concrete instance of `GetSystemSecurityPoliciesSecurityPolicyInput` via:
+//
+//	GetSystemSecurityPoliciesSecurityPolicyArgs{...}
+type GetSystemSecurityPoliciesSecurityPolicyInput interface {
+	pulumi.Input
+
+	ToGetSystemSecurityPoliciesSecurityPolicyOutput() GetSystemSecurityPoliciesSecurityPolicyOutput
+	ToGetSystemSecurityPoliciesSecurityPolicyOutputWithContext(context.Context) GetSystemSecurityPoliciesSecurityPolicyOutput
+}
+
+type GetSystemSecurityPoliciesSecurityPolicyArgs struct {
+	// Set of supported cipher suites. Supported encryption suite, which depends on the TLSVersions value. Cipher only needs to be supported by any passed-in TLSVersions. Description: If TLSv1.3 is selected, the Cipher list must contain ciphers supported by TLSv1.3. Call the DescribeSecurityPolicyCapabilities API to get the supported encryption suite list. The order of the returned cipher suites is not significant.
+	Ciphers pulumi.StringArrayInput `pulumi:"ciphers"`
+	// Creation time.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// Security policy ID. System security policies use fixed names such as tls-cipher-policy(default); the tls- followed by 8 alphanumeric characters format only applies to custom security policies.
+	SecurityPolicyId pulumi.StringInput `pulumi:"securityPolicyId"`
+	// Security policy name. It must be 2-128 English or Chinese characters, starting with letters or Chinese characters. It can consist of digits, half-width periods (.), underscores (_), and dashes (-).
+	SecurityPolicyName pulumi.StringInput `pulumi:"securityPolicyName"`
+	// Security policy status. The current API most often returns Active, which means the security policy is in available status.
+	Status pulumi.StringInput `pulumi:"status"`
+	// Tag information.
+	Tags GetSystemSecurityPoliciesSecurityPolicyTagArrayInput `pulumi:"tags"`
+	// Set of supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. The order of the returned versions is not significant.
+	TlsVersions pulumi.StringArrayInput `pulumi:"tlsVersions"`
+}
+
+func (GetSystemSecurityPoliciesSecurityPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSystemSecurityPoliciesSecurityPolicy)(nil)).Elem()
+}
+
+func (i GetSystemSecurityPoliciesSecurityPolicyArgs) ToGetSystemSecurityPoliciesSecurityPolicyOutput() GetSystemSecurityPoliciesSecurityPolicyOutput {
+	return i.ToGetSystemSecurityPoliciesSecurityPolicyOutputWithContext(context.Background())
+}
+
+func (i GetSystemSecurityPoliciesSecurityPolicyArgs) ToGetSystemSecurityPoliciesSecurityPolicyOutputWithContext(ctx context.Context) GetSystemSecurityPoliciesSecurityPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSystemSecurityPoliciesSecurityPolicyOutput)
+}
+
+// GetSystemSecurityPoliciesSecurityPolicyArrayInput is an input type that accepts GetSystemSecurityPoliciesSecurityPolicyArray and GetSystemSecurityPoliciesSecurityPolicyArrayOutput values.
+// You can construct a concrete instance of `GetSystemSecurityPoliciesSecurityPolicyArrayInput` via:
+//
+//	GetSystemSecurityPoliciesSecurityPolicyArray{ GetSystemSecurityPoliciesSecurityPolicyArgs{...} }
+type GetSystemSecurityPoliciesSecurityPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetSystemSecurityPoliciesSecurityPolicyArrayOutput() GetSystemSecurityPoliciesSecurityPolicyArrayOutput
+	ToGetSystemSecurityPoliciesSecurityPolicyArrayOutputWithContext(context.Context) GetSystemSecurityPoliciesSecurityPolicyArrayOutput
+}
+
+type GetSystemSecurityPoliciesSecurityPolicyArray []GetSystemSecurityPoliciesSecurityPolicyInput
+
+func (GetSystemSecurityPoliciesSecurityPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSystemSecurityPoliciesSecurityPolicy)(nil)).Elem()
+}
+
+func (i GetSystemSecurityPoliciesSecurityPolicyArray) ToGetSystemSecurityPoliciesSecurityPolicyArrayOutput() GetSystemSecurityPoliciesSecurityPolicyArrayOutput {
+	return i.ToGetSystemSecurityPoliciesSecurityPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetSystemSecurityPoliciesSecurityPolicyArray) ToGetSystemSecurityPoliciesSecurityPolicyArrayOutputWithContext(ctx context.Context) GetSystemSecurityPoliciesSecurityPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSystemSecurityPoliciesSecurityPolicyArrayOutput)
+}
+
+type GetSystemSecurityPoliciesSecurityPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetSystemSecurityPoliciesSecurityPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSystemSecurityPoliciesSecurityPolicy)(nil)).Elem()
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyOutput) ToGetSystemSecurityPoliciesSecurityPolicyOutput() GetSystemSecurityPoliciesSecurityPolicyOutput {
+	return o
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyOutput) ToGetSystemSecurityPoliciesSecurityPolicyOutputWithContext(ctx context.Context) GetSystemSecurityPoliciesSecurityPolicyOutput {
+	return o
+}
+
+// Set of supported cipher suites. Supported encryption suite, which depends on the TLSVersions value. Cipher only needs to be supported by any passed-in TLSVersions. Description: If TLSv1.3 is selected, the Cipher list must contain ciphers supported by TLSv1.3. Call the DescribeSecurityPolicyCapabilities API to get the supported encryption suite list. The order of the returned cipher suites is not significant.
+func (o GetSystemSecurityPoliciesSecurityPolicyOutput) Ciphers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSystemSecurityPoliciesSecurityPolicy) []string { return v.Ciphers }).(pulumi.StringArrayOutput)
+}
+
+// Creation time.
+func (o GetSystemSecurityPoliciesSecurityPolicyOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSystemSecurityPoliciesSecurityPolicy) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Security policy ID. System security policies use fixed names such as tls-cipher-policy(default); the tls- followed by 8 alphanumeric characters format only applies to custom security policies.
+func (o GetSystemSecurityPoliciesSecurityPolicyOutput) SecurityPolicyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSystemSecurityPoliciesSecurityPolicy) string { return v.SecurityPolicyId }).(pulumi.StringOutput)
+}
+
+// Security policy name. It must be 2-128 English or Chinese characters, starting with letters or Chinese characters. It can consist of digits, half-width periods (.), underscores (_), and dashes (-).
+func (o GetSystemSecurityPoliciesSecurityPolicyOutput) SecurityPolicyName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSystemSecurityPoliciesSecurityPolicy) string { return v.SecurityPolicyName }).(pulumi.StringOutput)
+}
+
+// Security policy status. The current API most often returns Active, which means the security policy is in available status.
+func (o GetSystemSecurityPoliciesSecurityPolicyOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSystemSecurityPoliciesSecurityPolicy) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// Tag information.
+func (o GetSystemSecurityPoliciesSecurityPolicyOutput) Tags() GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput {
+	return o.ApplyT(func(v GetSystemSecurityPoliciesSecurityPolicy) []GetSystemSecurityPoliciesSecurityPolicyTag {
+		return v.Tags
+	}).(GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput)
+}
+
+// Set of supported TLS protocol versions. Optional values include: TLSv1.0, TLSv1.1, TLSv1.2, TLSv1.3. The order of the returned versions is not significant.
+func (o GetSystemSecurityPoliciesSecurityPolicyOutput) TlsVersions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetSystemSecurityPoliciesSecurityPolicy) []string { return v.TlsVersions }).(pulumi.StringArrayOutput)
+}
+
+type GetSystemSecurityPoliciesSecurityPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSystemSecurityPoliciesSecurityPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSystemSecurityPoliciesSecurityPolicy)(nil)).Elem()
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyArrayOutput) ToGetSystemSecurityPoliciesSecurityPolicyArrayOutput() GetSystemSecurityPoliciesSecurityPolicyArrayOutput {
+	return o
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyArrayOutput) ToGetSystemSecurityPoliciesSecurityPolicyArrayOutputWithContext(ctx context.Context) GetSystemSecurityPoliciesSecurityPolicyArrayOutput {
+	return o
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyArrayOutput) Index(i pulumi.IntInput) GetSystemSecurityPoliciesSecurityPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSystemSecurityPoliciesSecurityPolicy {
+		return vs[0].([]GetSystemSecurityPoliciesSecurityPolicy)[vs[1].(int)]
+	}).(GetSystemSecurityPoliciesSecurityPolicyOutput)
+}
+
+type GetSystemSecurityPoliciesSecurityPolicyTag struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// GetSystemSecurityPoliciesSecurityPolicyTagInput is an input type that accepts GetSystemSecurityPoliciesSecurityPolicyTagArgs and GetSystemSecurityPoliciesSecurityPolicyTagOutput values.
+// You can construct a concrete instance of `GetSystemSecurityPoliciesSecurityPolicyTagInput` via:
+//
+//	GetSystemSecurityPoliciesSecurityPolicyTagArgs{...}
+type GetSystemSecurityPoliciesSecurityPolicyTagInput interface {
+	pulumi.Input
+
+	ToGetSystemSecurityPoliciesSecurityPolicyTagOutput() GetSystemSecurityPoliciesSecurityPolicyTagOutput
+	ToGetSystemSecurityPoliciesSecurityPolicyTagOutputWithContext(context.Context) GetSystemSecurityPoliciesSecurityPolicyTagOutput
+}
+
+type GetSystemSecurityPoliciesSecurityPolicyTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (GetSystemSecurityPoliciesSecurityPolicyTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSystemSecurityPoliciesSecurityPolicyTag)(nil)).Elem()
+}
+
+func (i GetSystemSecurityPoliciesSecurityPolicyTagArgs) ToGetSystemSecurityPoliciesSecurityPolicyTagOutput() GetSystemSecurityPoliciesSecurityPolicyTagOutput {
+	return i.ToGetSystemSecurityPoliciesSecurityPolicyTagOutputWithContext(context.Background())
+}
+
+func (i GetSystemSecurityPoliciesSecurityPolicyTagArgs) ToGetSystemSecurityPoliciesSecurityPolicyTagOutputWithContext(ctx context.Context) GetSystemSecurityPoliciesSecurityPolicyTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSystemSecurityPoliciesSecurityPolicyTagOutput)
+}
+
+// GetSystemSecurityPoliciesSecurityPolicyTagArrayInput is an input type that accepts GetSystemSecurityPoliciesSecurityPolicyTagArray and GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput values.
+// You can construct a concrete instance of `GetSystemSecurityPoliciesSecurityPolicyTagArrayInput` via:
+//
+//	GetSystemSecurityPoliciesSecurityPolicyTagArray{ GetSystemSecurityPoliciesSecurityPolicyTagArgs{...} }
+type GetSystemSecurityPoliciesSecurityPolicyTagArrayInput interface {
+	pulumi.Input
+
+	ToGetSystemSecurityPoliciesSecurityPolicyTagArrayOutput() GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput
+	ToGetSystemSecurityPoliciesSecurityPolicyTagArrayOutputWithContext(context.Context) GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput
+}
+
+type GetSystemSecurityPoliciesSecurityPolicyTagArray []GetSystemSecurityPoliciesSecurityPolicyTagInput
+
+func (GetSystemSecurityPoliciesSecurityPolicyTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSystemSecurityPoliciesSecurityPolicyTag)(nil)).Elem()
+}
+
+func (i GetSystemSecurityPoliciesSecurityPolicyTagArray) ToGetSystemSecurityPoliciesSecurityPolicyTagArrayOutput() GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput {
+	return i.ToGetSystemSecurityPoliciesSecurityPolicyTagArrayOutputWithContext(context.Background())
+}
+
+func (i GetSystemSecurityPoliciesSecurityPolicyTagArray) ToGetSystemSecurityPoliciesSecurityPolicyTagArrayOutputWithContext(ctx context.Context) GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput)
+}
+
+type GetSystemSecurityPoliciesSecurityPolicyTagOutput struct{ *pulumi.OutputState }
+
+func (GetSystemSecurityPoliciesSecurityPolicyTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSystemSecurityPoliciesSecurityPolicyTag)(nil)).Elem()
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyTagOutput) ToGetSystemSecurityPoliciesSecurityPolicyTagOutput() GetSystemSecurityPoliciesSecurityPolicyTagOutput {
+	return o
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyTagOutput) ToGetSystemSecurityPoliciesSecurityPolicyTagOutputWithContext(ctx context.Context) GetSystemSecurityPoliciesSecurityPolicyTagOutput {
+	return o
+}
+
+// Tag key.
+func (o GetSystemSecurityPoliciesSecurityPolicyTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSystemSecurityPoliciesSecurityPolicyTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.
+func (o GetSystemSecurityPoliciesSecurityPolicyTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSystemSecurityPoliciesSecurityPolicyTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSystemSecurityPoliciesSecurityPolicyTag)(nil)).Elem()
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput) ToGetSystemSecurityPoliciesSecurityPolicyTagArrayOutput() GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput {
+	return o
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput) ToGetSystemSecurityPoliciesSecurityPolicyTagArrayOutputWithContext(ctx context.Context) GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput {
+	return o
+}
+
+func (o GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput) Index(i pulumi.IntInput) GetSystemSecurityPoliciesSecurityPolicyTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSystemSecurityPoliciesSecurityPolicyTag {
+		return vs[0].([]GetSystemSecurityPoliciesSecurityPolicyTag)[vs[1].(int)]
+	}).(GetSystemSecurityPoliciesSecurityPolicyTagOutput)
+}
+
+type GetZonesZone struct {
+	// AZ name.
+	LocalName string `pulumi:"localName"`
+	// AZ ID.
+	ZoneId string `pulumi:"zoneId"`
+	// Availability zone status.
+	ZoneStatus string `pulumi:"zoneStatus"`
+}
+
+// GetZonesZoneInput is an input type that accepts GetZonesZoneArgs and GetZonesZoneOutput values.
+// You can construct a concrete instance of `GetZonesZoneInput` via:
+//
+//	GetZonesZoneArgs{...}
+type GetZonesZoneInput interface {
+	pulumi.Input
+
+	ToGetZonesZoneOutput() GetZonesZoneOutput
+	ToGetZonesZoneOutputWithContext(context.Context) GetZonesZoneOutput
+}
+
+type GetZonesZoneArgs struct {
+	// AZ name.
+	LocalName pulumi.StringInput `pulumi:"localName"`
+	// AZ ID.
+	ZoneId pulumi.StringInput `pulumi:"zoneId"`
+	// Availability zone status.
+	ZoneStatus pulumi.StringInput `pulumi:"zoneStatus"`
+}
+
+func (GetZonesZoneArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZonesZone)(nil)).Elem()
+}
+
+func (i GetZonesZoneArgs) ToGetZonesZoneOutput() GetZonesZoneOutput {
+	return i.ToGetZonesZoneOutputWithContext(context.Background())
+}
+
+func (i GetZonesZoneArgs) ToGetZonesZoneOutputWithContext(ctx context.Context) GetZonesZoneOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZonesZoneOutput)
+}
+
+// GetZonesZoneArrayInput is an input type that accepts GetZonesZoneArray and GetZonesZoneArrayOutput values.
+// You can construct a concrete instance of `GetZonesZoneArrayInput` via:
+//
+//	GetZonesZoneArray{ GetZonesZoneArgs{...} }
+type GetZonesZoneArrayInput interface {
+	pulumi.Input
+
+	ToGetZonesZoneArrayOutput() GetZonesZoneArrayOutput
+	ToGetZonesZoneArrayOutputWithContext(context.Context) GetZonesZoneArrayOutput
+}
+
+type GetZonesZoneArray []GetZonesZoneInput
+
+func (GetZonesZoneArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetZonesZone)(nil)).Elem()
+}
+
+func (i GetZonesZoneArray) ToGetZonesZoneArrayOutput() GetZonesZoneArrayOutput {
+	return i.ToGetZonesZoneArrayOutputWithContext(context.Background())
+}
+
+func (i GetZonesZoneArray) ToGetZonesZoneArrayOutputWithContext(ctx context.Context) GetZonesZoneArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetZonesZoneArrayOutput)
+}
+
+type GetZonesZoneOutput struct{ *pulumi.OutputState }
+
+func (GetZonesZoneOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetZonesZone)(nil)).Elem()
+}
+
+func (o GetZonesZoneOutput) ToGetZonesZoneOutput() GetZonesZoneOutput {
+	return o
+}
+
+func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context) GetZonesZoneOutput {
+	return o
+}
+
+// AZ name.
+func (o GetZonesZoneOutput) LocalName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZonesZone) string { return v.LocalName }).(pulumi.StringOutput)
+}
+
+// AZ ID.
+func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
+}
+
+// Availability zone status.
+func (o GetZonesZoneOutput) ZoneStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneStatus }).(pulumi.StringOutput)
+}
+
+type GetZonesZoneArrayOutput struct{ *pulumi.OutputState }
+
+func (GetZonesZoneArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetZonesZone)(nil)).Elem()
+}
+
+func (o GetZonesZoneArrayOutput) ToGetZonesZoneArrayOutput() GetZonesZoneArrayOutput {
+	return o
+}
+
+func (o GetZonesZoneArrayOutput) ToGetZonesZoneArrayOutputWithContext(ctx context.Context) GetZonesZoneArrayOutput {
+	return o
+}
+
+func (o GetZonesZoneArrayOutput) Index(i pulumi.IntInput) GetZonesZoneOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetZonesZone {
+		return vs[0].([]GetZonesZone)[vs[1].(int)]
+	}).(GetZonesZoneOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*HealthCheckTemplateTagInput)(nil)).Elem(), HealthCheckTemplateTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*HealthCheckTemplateTagArrayInput)(nil)).Elem(), HealthCheckTemplateTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerAdditionalCertificateAttachmentTimeoutsInput)(nil)).Elem(), ListenerAdditionalCertificateAttachmentTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerAdditionalCertificateAttachmentTimeoutsPtrInput)(nil)).Elem(), ListenerAdditionalCertificateAttachmentTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionInput)(nil)).Elem(), ListenerDefaultActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionArrayInput)(nil)).Elem(), ListenerDefaultActionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionTargetGroupConfigInput)(nil)).Elem(), ListenerDefaultActionTargetGroupConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionTargetGroupConfigTargetGroupInput)(nil)).Elem(), ListenerDefaultActionTargetGroupConfigTargetGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionTargetGroupConfigTargetGroupArrayInput)(nil)).Elem(), ListenerDefaultActionTargetGroupConfigTargetGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionInput)(nil)).Elem(), ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrInput)(nil)).Elem(), ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerTagInput)(nil)).Elem(), ListenerTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerTagArrayInput)(nil)).Elem(), ListenerTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerTimeoutsInput)(nil)).Elem(), ListenerTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerTimeoutsPtrInput)(nil)).Elem(), ListenerTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerXForwardedForConfigInput)(nil)).Elem(), ListenerXForwardedForConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ListenerXForwardedForConfigPtrInput)(nil)).Elem(), ListenerXForwardedForConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBandwidthPackageAttachmentTimeoutsInput)(nil)).Elem(), LoadBalancerBandwidthPackageAttachmentTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerBandwidthPackageAttachmentTimeoutsPtrInput)(nil)).Elem(), LoadBalancerBandwidthPackageAttachmentTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerDeletionProtectionInput)(nil)).Elem(), LoadBalancerDeletionProtectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerDeletionProtectionPtrInput)(nil)).Elem(), LoadBalancerDeletionProtectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerLoadBalancerBillingConfigInput)(nil)).Elem(), LoadBalancerLoadBalancerBillingConfigArgs{})
@@ -900,6 +6118,73 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerTimeoutsPtrInput)(nil)).Elem(), LoadBalancerTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerZoneMappingInput)(nil)).Elem(), LoadBalancerZoneMappingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LoadBalancerZoneMappingArrayInput)(nil)).Elem(), LoadBalancerZoneMappingArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionInput)(nil)).Elem(), RuleActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionArrayInput)(nil)).Elem(), RuleActionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionFixedResponseConfigInput)(nil)).Elem(), RuleActionFixedResponseConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionFixedResponseConfigPtrInput)(nil)).Elem(), RuleActionFixedResponseConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionInsertHeaderConfigInput)(nil)).Elem(), RuleActionInsertHeaderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionInsertHeaderConfigPtrInput)(nil)).Elem(), RuleActionInsertHeaderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionRedirectConfigInput)(nil)).Elem(), RuleActionRedirectConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionRedirectConfigPtrInput)(nil)).Elem(), RuleActionRedirectConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionRemoveHeaderConfigInput)(nil)).Elem(), RuleActionRemoveHeaderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionRemoveHeaderConfigPtrInput)(nil)).Elem(), RuleActionRemoveHeaderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionRewriteConfigInput)(nil)).Elem(), RuleActionRewriteConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionRewriteConfigPtrInput)(nil)).Elem(), RuleActionRewriteConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionTargetGroupConfigInput)(nil)).Elem(), RuleActionTargetGroupConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionTargetGroupConfigPtrInput)(nil)).Elem(), RuleActionTargetGroupConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionTargetGroupConfigTargetGroupInput)(nil)).Elem(), RuleActionTargetGroupConfigTargetGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionTargetGroupConfigTargetGroupArrayInput)(nil)).Elem(), RuleActionTargetGroupConfigTargetGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionTargetGroupConfigTargetGroupStickySessionInput)(nil)).Elem(), RuleActionTargetGroupConfigTargetGroupStickySessionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleActionTargetGroupConfigTargetGroupStickySessionPtrInput)(nil)).Elem(), RuleActionTargetGroupConfigTargetGroupStickySessionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleConditionInput)(nil)).Elem(), RuleConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleConditionArrayInput)(nil)).Elem(), RuleConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleConditionCookieConfigInput)(nil)).Elem(), RuleConditionCookieConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleConditionCookieConfigArrayInput)(nil)).Elem(), RuleConditionCookieConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleConditionHeaderConfigInput)(nil)).Elem(), RuleConditionHeaderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleConditionHeaderConfigPtrInput)(nil)).Elem(), RuleConditionHeaderConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleConditionQueryStringConfigInput)(nil)).Elem(), RuleConditionQueryStringConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleConditionQueryStringConfigArrayInput)(nil)).Elem(), RuleConditionQueryStringConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleTagInput)(nil)).Elem(), RuleTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleTagArrayInput)(nil)).Elem(), RuleTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleTimeoutsInput)(nil)).Elem(), RuleTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleTimeoutsPtrInput)(nil)).Elem(), RuleTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupHealthCheckConfigInput)(nil)).Elem(), TargetGroupHealthCheckConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupHealthCheckConfigPtrInput)(nil)).Elem(), TargetGroupHealthCheckConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupStickySessionConfigInput)(nil)).Elem(), TargetGroupStickySessionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupStickySessionConfigPtrInput)(nil)).Elem(), TargetGroupStickySessionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupTagInput)(nil)).Elem(), TargetGroupTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupTagArrayInput)(nil)).Elem(), TargetGroupTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupTargetTimeoutsInput)(nil)).Elem(), TargetGroupTargetTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupTargetTimeoutsPtrInput)(nil)).Elem(), TargetGroupTargetTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupTimeoutsInput)(nil)).Elem(), TargetGroupTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TargetGroupTimeoutsPtrInput)(nil)).Elem(), TargetGroupTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityInput)(nil)).Elem(), GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayInput)(nil)).Elem(), GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSystemSecurityPoliciesSecurityPolicyInput)(nil)).Elem(), GetSystemSecurityPoliciesSecurityPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSystemSecurityPoliciesSecurityPolicyArrayInput)(nil)).Elem(), GetSystemSecurityPoliciesSecurityPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSystemSecurityPoliciesSecurityPolicyTagInput)(nil)).Elem(), GetSystemSecurityPoliciesSecurityPolicyTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSystemSecurityPoliciesSecurityPolicyTagArrayInput)(nil)).Elem(), GetSystemSecurityPoliciesSecurityPolicyTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneInput)(nil)).Elem(), GetZonesZoneArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneArrayInput)(nil)).Elem(), GetZonesZoneArray{})
+	pulumi.RegisterOutputType(HealthCheckTemplateTagOutput{})
+	pulumi.RegisterOutputType(HealthCheckTemplateTagArrayOutput{})
+	pulumi.RegisterOutputType(ListenerAdditionalCertificateAttachmentTimeoutsOutput{})
+	pulumi.RegisterOutputType(ListenerAdditionalCertificateAttachmentTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(ListenerDefaultActionOutput{})
+	pulumi.RegisterOutputType(ListenerDefaultActionArrayOutput{})
+	pulumi.RegisterOutputType(ListenerDefaultActionTargetGroupConfigOutput{})
+	pulumi.RegisterOutputType(ListenerDefaultActionTargetGroupConfigTargetGroupOutput{})
+	pulumi.RegisterOutputType(ListenerDefaultActionTargetGroupConfigTargetGroupArrayOutput{})
+	pulumi.RegisterOutputType(ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionOutput{})
+	pulumi.RegisterOutputType(ListenerDefaultActionTargetGroupConfigTargetGroupStickySessionPtrOutput{})
+	pulumi.RegisterOutputType(ListenerTagOutput{})
+	pulumi.RegisterOutputType(ListenerTagArrayOutput{})
+	pulumi.RegisterOutputType(ListenerTimeoutsOutput{})
+	pulumi.RegisterOutputType(ListenerTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(ListenerXForwardedForConfigOutput{})
+	pulumi.RegisterOutputType(ListenerXForwardedForConfigPtrOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBandwidthPackageAttachmentTimeoutsOutput{})
+	pulumi.RegisterOutputType(LoadBalancerBandwidthPackageAttachmentTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerDeletionProtectionOutput{})
 	pulumi.RegisterOutputType(LoadBalancerDeletionProtectionPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerLoadBalancerBillingConfigOutput{})
@@ -912,4 +6197,52 @@ func init() {
 	pulumi.RegisterOutputType(LoadBalancerTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(LoadBalancerZoneMappingOutput{})
 	pulumi.RegisterOutputType(LoadBalancerZoneMappingArrayOutput{})
+	pulumi.RegisterOutputType(RuleActionOutput{})
+	pulumi.RegisterOutputType(RuleActionArrayOutput{})
+	pulumi.RegisterOutputType(RuleActionFixedResponseConfigOutput{})
+	pulumi.RegisterOutputType(RuleActionFixedResponseConfigPtrOutput{})
+	pulumi.RegisterOutputType(RuleActionInsertHeaderConfigOutput{})
+	pulumi.RegisterOutputType(RuleActionInsertHeaderConfigPtrOutput{})
+	pulumi.RegisterOutputType(RuleActionRedirectConfigOutput{})
+	pulumi.RegisterOutputType(RuleActionRedirectConfigPtrOutput{})
+	pulumi.RegisterOutputType(RuleActionRemoveHeaderConfigOutput{})
+	pulumi.RegisterOutputType(RuleActionRemoveHeaderConfigPtrOutput{})
+	pulumi.RegisterOutputType(RuleActionRewriteConfigOutput{})
+	pulumi.RegisterOutputType(RuleActionRewriteConfigPtrOutput{})
+	pulumi.RegisterOutputType(RuleActionTargetGroupConfigOutput{})
+	pulumi.RegisterOutputType(RuleActionTargetGroupConfigPtrOutput{})
+	pulumi.RegisterOutputType(RuleActionTargetGroupConfigTargetGroupOutput{})
+	pulumi.RegisterOutputType(RuleActionTargetGroupConfigTargetGroupArrayOutput{})
+	pulumi.RegisterOutputType(RuleActionTargetGroupConfigTargetGroupStickySessionOutput{})
+	pulumi.RegisterOutputType(RuleActionTargetGroupConfigTargetGroupStickySessionPtrOutput{})
+	pulumi.RegisterOutputType(RuleConditionOutput{})
+	pulumi.RegisterOutputType(RuleConditionArrayOutput{})
+	pulumi.RegisterOutputType(RuleConditionCookieConfigOutput{})
+	pulumi.RegisterOutputType(RuleConditionCookieConfigArrayOutput{})
+	pulumi.RegisterOutputType(RuleConditionHeaderConfigOutput{})
+	pulumi.RegisterOutputType(RuleConditionHeaderConfigPtrOutput{})
+	pulumi.RegisterOutputType(RuleConditionQueryStringConfigOutput{})
+	pulumi.RegisterOutputType(RuleConditionQueryStringConfigArrayOutput{})
+	pulumi.RegisterOutputType(RuleTagOutput{})
+	pulumi.RegisterOutputType(RuleTagArrayOutput{})
+	pulumi.RegisterOutputType(RuleTimeoutsOutput{})
+	pulumi.RegisterOutputType(RuleTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(TargetGroupHealthCheckConfigOutput{})
+	pulumi.RegisterOutputType(TargetGroupHealthCheckConfigPtrOutput{})
+	pulumi.RegisterOutputType(TargetGroupStickySessionConfigOutput{})
+	pulumi.RegisterOutputType(TargetGroupStickySessionConfigPtrOutput{})
+	pulumi.RegisterOutputType(TargetGroupTagOutput{})
+	pulumi.RegisterOutputType(TargetGroupTagArrayOutput{})
+	pulumi.RegisterOutputType(TargetGroupTargetTimeoutsOutput{})
+	pulumi.RegisterOutputType(TargetGroupTargetTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(TargetGroupTimeoutsOutput{})
+	pulumi.RegisterOutputType(TargetGroupTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityOutput{})
+	pulumi.RegisterOutputType(GetSecurityPolicyCapabilitiesSecurityPolicyCapabilityArrayOutput{})
+	pulumi.RegisterOutputType(GetSystemSecurityPoliciesSecurityPolicyOutput{})
+	pulumi.RegisterOutputType(GetSystemSecurityPoliciesSecurityPolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetSystemSecurityPoliciesSecurityPolicyTagOutput{})
+	pulumi.RegisterOutputType(GetSystemSecurityPoliciesSecurityPolicyTagArrayOutput{})
+	pulumi.RegisterOutputType(GetZonesZoneOutput{})
+	pulumi.RegisterOutputType(GetZonesZoneArrayOutput{})
 }

@@ -329,6 +329,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
         public Output<int?> AutoRenewFlag { get; private set; } = null!;
 
         /// <summary>
+        /// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+        /// </summary>
+        [Output("autoVoucher")]
+        public Output<int?> AutoVoucher { get; private set; } = null!;
+
+        /// <summary>
         /// The available zone of the CynosDB Cluster.
         /// </summary>
         [Output("availableZone")]
@@ -704,6 +710,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
         public Input<int>? AutoRenewFlag { get; set; }
 
         /// <summary>
+        /// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+        /// </summary>
+        [Input("autoVoucher")]
+        public Input<int>? AutoVoucher { get; set; }
+
+        /// <summary>
         /// The available zone of the CynosDB Cluster.
         /// </summary>
         [Input("availableZone", required: true)]
@@ -996,6 +1008,12 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cynosdb
         /// </summary>
         [Input("autoRenewFlag")]
         public Input<int>? AutoRenewFlag { get; set; }
+
+        /// <summary>
+        /// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+        /// </summary>
+        [Input("autoVoucher")]
+        public Input<int>? AutoVoucher { get; set; }
 
         /// <summary>
         /// The available zone of the CynosDB Cluster.

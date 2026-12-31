@@ -39,7 +39,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Rum
     /// * Create:
     ///   - [ResumeInstance](https://www.tencentcloud.com/document/api/1131/45296)
     ///   - [StopInstance](https://www.tencentcloud.com/document/api/1131/45295)
-    /// * Read: [DescribeTawInstances](https://www.tencentcloud.com/document/api/1131/45302)
+    /// * Read: [DescribeTawInstances](https://www.tencentcloud.com/search/?wd=DescribeTawInstances&amp;type=document&amp;lang=en)
     /// * Update:
     ///   - [ResumeInstance](https://www.tencentcloud.com/document/api/1131/45296)
     ///   - [StopInstance](https://www.tencentcloud.com/document/api/1131/45295)

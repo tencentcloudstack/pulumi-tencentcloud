@@ -14,10 +14,22 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris.Inputs
     public sealed class InstanceFeSpecGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Quantities.
+        /// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
         /// </summary>
         [Input("count", required: true)]
         public Input<int> Count { get; set; } = null!;
+
+        [Input("delHosts")]
+        private InputList<string>? _delHosts;
+
+        /// <summary>
+        /// Node IP list to delete on scale-in, only valid when `Count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `Count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+        /// </summary>
+        public InputList<string> DelHosts
+        {
+            get => _delHosts ?? (_delHosts = new InputList<string>());
+            set => _delHosts = value;
+        }
 
         /// <summary>
         /// Cloud disk size.
@@ -26,7 +38,7 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris.Inputs
         public Input<int> DiskSize { get; set; } = null!;
 
         /// <summary>
-        /// Specification name.
+        /// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
         /// </summary>
         [Input("specName", required: true)]
         public Input<string> SpecName { get; set; } = null!;

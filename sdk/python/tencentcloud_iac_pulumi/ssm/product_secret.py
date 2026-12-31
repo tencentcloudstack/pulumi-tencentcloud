@@ -28,6 +28,7 @@ class ProductSecretArgs:
                  product_name: pulumi.Input[_builtins.str],
                  secret_name: pulumi.Input[_builtins.str],
                  user_name_prefix: pulumi.Input[_builtins.str],
+                 delete_mode: pulumi.Input[Optional[_builtins.int]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -44,6 +45,7 @@ class ProductSecretArgs:
         :param pulumi.Input[_builtins.str] product_name: Name of the Tencent Cloud service bound to the credential, such as `Mysql`, `Tdsql-mysql`, `Tdsql_C_Mysql`. you can use dataSource `ssm_get_products` to query supported products.
         :param pulumi.Input[_builtins.str] secret_name: Credential name, which must be unique in the same region. It can contain 128 bytes of letters, digits, hyphens, and underscores and must begin with a letter or digit.
         :param pulumi.Input[_builtins.str] user_name_prefix: Prefix of the user account name, which is specified by you and can contain up to 8 characters.Supported character sets include:Digits: [0, 9].Lowercase letters: [a, z].Uppercase letters: [A, Z].Special symbols: underscore.The prefix must begin with a letter.
+        :param pulumi.Input[_builtins.int] delete_mode: Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
         :param pulumi.Input[_builtins.str] description: Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
         :param pulumi.Input[_builtins.bool] enable_rotation: Specifies whether to enable rotation, when secret status is `Disabled`, rotation will be disabled. `True` - enable, `False` - do not enable. If this parameter is not specified, `False` will be used by default.
         :param pulumi.Input[_builtins.str] kms_key_id: Specifies the KMS CMK that encrypts the credential. If this parameter is left empty, the CMK created by Secrets Manager by default will be used for encryption.You can also specify a custom KMS CMK created in the same region for encryption.
@@ -58,6 +60,8 @@ class ProductSecretArgs:
         pulumi.set(__self__, "product_name", product_name)
         pulumi.set(__self__, "secret_name", secret_name)
         pulumi.set(__self__, "user_name_prefix", user_name_prefix)
+        if delete_mode is not None:
+            pulumi.set(__self__, "delete_mode", delete_mode)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if enable_rotation is not None:
@@ -144,6 +148,18 @@ class ProductSecretArgs:
     @user_name_prefix.setter
     def user_name_prefix(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "user_name_prefix", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deleteMode")
+    def delete_mode(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+        """
+        return pulumi.get(self, "delete_mode")
+
+    @delete_mode.setter
+    def delete_mode(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "delete_mode", value)
 
     @_builtins.property
     @pulumi.getter
@@ -234,6 +250,7 @@ class ProductSecretArgs:
 class _ProductSecretState:
     def __init__(__self__, *,
                  create_time: pulumi.Input[Optional[_builtins.int]] = None,
+                 delete_mode: pulumi.Input[Optional[_builtins.int]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  enable_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -252,6 +269,7 @@ class _ProductSecretState:
         Input properties used for looking up and filtering ProductSecret resources.
 
         :param pulumi.Input[_builtins.int] create_time: Credential creation time in UNIX timestamp format.
+        :param pulumi.Input[_builtins.int] delete_mode: Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
         :param pulumi.Input[_builtins.str] description: Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domains: Domain name of the account in the form of IP. You can enter `%`.
         :param pulumi.Input[_builtins.bool] enable_rotation: Specifies whether to enable rotation, when secret status is `Disabled`, rotation will be disabled. `True` - enable, `False` - do not enable. If this parameter is not specified, `False` will be used by default.
@@ -269,6 +287,8 @@ class _ProductSecretState:
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
+        if delete_mode is not None:
+            pulumi.set(__self__, "delete_mode", delete_mode)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if domains is not None:
@@ -309,6 +329,18 @@ class _ProductSecretState:
     @create_time.setter
     def create_time(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "create_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deleteMode")
+    def delete_mode(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+        """
+        return pulumi.get(self, "delete_mode")
+
+    @delete_mode.setter
+    def delete_mode(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "delete_mode", value)
 
     @_builtins.property
     @pulumi.getter
@@ -485,6 +517,7 @@ class ProductSecret(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 delete_mode: pulumi.Input[Optional[_builtins.int]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  enable_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -679,6 +712,7 @@ class ProductSecret(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] delete_mode: Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
         :param pulumi.Input[_builtins.str] description: Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domains: Domain name of the account in the form of IP. You can enter `%`.
         :param pulumi.Input[_builtins.bool] enable_rotation: Specifies whether to enable rotation, when secret status is `Disabled`, rotation will be disabled. `True` - enable, `False` - do not enable. If this parameter is not specified, `False` will be used by default.
@@ -892,6 +926,7 @@ class ProductSecret(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 delete_mode: pulumi.Input[Optional[_builtins.int]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  enable_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -914,6 +949,7 @@ class ProductSecret(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ProductSecretArgs.__new__(ProductSecretArgs)
 
+            __props__.__dict__["delete_mode"] = delete_mode
             __props__.__dict__["description"] = description
             if domains is None and not opts.urn:
                 raise TypeError("Missing required property 'domains'")
@@ -952,6 +988,7 @@ class ProductSecret(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             create_time: pulumi.Input[Optional[_builtins.int]] = None,
+            delete_mode: pulumi.Input[Optional[_builtins.int]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             enable_rotation: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -974,6 +1011,7 @@ class ProductSecret(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] create_time: Credential creation time in UNIX timestamp format.
+        :param pulumi.Input[_builtins.int] delete_mode: Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
         :param pulumi.Input[_builtins.str] description: Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] domains: Domain name of the account in the form of IP. You can enter `%`.
         :param pulumi.Input[_builtins.bool] enable_rotation: Specifies whether to enable rotation, when secret status is `Disabled`, rotation will be disabled. `True` - enable, `False` - do not enable. If this parameter is not specified, `False` will be used by default.
@@ -994,6 +1032,7 @@ class ProductSecret(pulumi.CustomResource):
         __props__ = _ProductSecretState.__new__(_ProductSecretState)
 
         __props__.__dict__["create_time"] = create_time
+        __props__.__dict__["delete_mode"] = delete_mode
         __props__.__dict__["description"] = description
         __props__.__dict__["domains"] = domains
         __props__.__dict__["enable_rotation"] = enable_rotation
@@ -1017,6 +1056,14 @@ class ProductSecret(pulumi.CustomResource):
         Credential creation time in UNIX timestamp format.
         """
         return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="deleteMode")
+    def delete_mode(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+        """
+        return pulumi.get(self, "delete_mode")
 
     @_builtins.property
     @pulumi.getter

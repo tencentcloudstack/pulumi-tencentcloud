@@ -35,6 +35,7 @@ class InstanceArgs:
                  zone: pulumi.Input[_builtins.str],
                  case_sensitive: pulumi.Input[Optional[_builtins.int]] = None,
                  disk_encrypt: pulumi.Input[Optional[_builtins.int]] = None,
+                 eip: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_multi_zones: pulumi.Input[Optional[_builtins.bool]] = None,
                  ha_type: pulumi.Input[Optional[_builtins.int]] = None,
                  is_ssc: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -44,10 +45,10 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
-        :param pulumi.Input['InstanceBeSpecArgs'] be_spec: BE specifications.
+        :param pulumi.Input['InstanceBeSpecArgs'] be_spec: BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         :param pulumi.Input['InstanceChargePropertiesArgs'] charge_properties: Payment type.
         :param pulumi.Input[_builtins.str] doris_user_pwd: Database password.
-        :param pulumi.Input['InstanceFeSpecArgs'] fe_spec: FE specifications.
+        :param pulumi.Input['InstanceFeSpecArgs'] fe_spec: FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         :param pulumi.Input[_builtins.bool] ha_flag: Whether it is highly available.
         :param pulumi.Input[_builtins.str] instance_name: Instance name.
         :param pulumi.Input[_builtins.str] product_version: Product version number.
@@ -57,6 +58,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] zone: Availability zone.
         :param pulumi.Input[_builtins.int] case_sensitive: Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
         :param pulumi.Input[_builtins.int] disk_encrypt: Disk encryption. Immutable after creation. `0` - disable, `1` - enable. Default is `0`.
+        :param pulumi.Input[_builtins.str] eip: Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
         :param pulumi.Input[_builtins.bool] enable_multi_zones: Whether to enable multi-availability zone.
         :param pulumi.Input[_builtins.int] ha_type: High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
         :param pulumi.Input[_builtins.bool] is_ssc: Whether it is storage-compute separation. Default is false.
@@ -79,6 +81,8 @@ class InstanceArgs:
             pulumi.set(__self__, "case_sensitive", case_sensitive)
         if disk_encrypt is not None:
             pulumi.set(__self__, "disk_encrypt", disk_encrypt)
+        if eip is not None:
+            pulumi.set(__self__, "eip", eip)
         if enable_multi_zones is not None:
             pulumi.set(__self__, "enable_multi_zones", enable_multi_zones)
         if ha_type is not None:
@@ -96,7 +100,7 @@ class InstanceArgs:
     @pulumi.getter(name="beSpec")
     def be_spec(self) -> pulumi.Input['InstanceBeSpecArgs']:
         """
-        BE specifications.
+        BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         """
         return pulumi.get(self, "be_spec")
 
@@ -132,7 +136,7 @@ class InstanceArgs:
     @pulumi.getter(name="feSpec")
     def fe_spec(self) -> pulumi.Input['InstanceFeSpecArgs']:
         """
-        FE specifications.
+        FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         """
         return pulumi.get(self, "fe_spec")
 
@@ -249,6 +253,18 @@ class InstanceArgs:
         pulumi.set(self, "disk_encrypt", value)
 
     @_builtins.property
+    @pulumi.getter
+    def eip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "eip")
+
+    @eip.setter
+    def eip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "eip", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableMultiZones")
     def enable_multi_zones(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -329,6 +345,7 @@ class _InstanceState:
                  charge_properties: pulumi.Input[Optional['InstanceChargePropertiesArgs']] = None,
                  disk_encrypt: pulumi.Input[Optional[_builtins.int]] = None,
                  doris_user_pwd: pulumi.Input[Optional[_builtins.str]] = None,
+                 eip: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_multi_zones: pulumi.Input[Optional[_builtins.bool]] = None,
                  fe_spec: pulumi.Input[Optional['InstanceFeSpecArgs']] = None,
                  ha_flag: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -346,13 +363,14 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
-        :param pulumi.Input['InstanceBeSpecArgs'] be_spec: BE specifications.
+        :param pulumi.Input['InstanceBeSpecArgs'] be_spec: BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         :param pulumi.Input[_builtins.int] case_sensitive: Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
         :param pulumi.Input['InstanceChargePropertiesArgs'] charge_properties: Payment type.
         :param pulumi.Input[_builtins.int] disk_encrypt: Disk encryption. Immutable after creation. `0` - disable, `1` - enable. Default is `0`.
         :param pulumi.Input[_builtins.str] doris_user_pwd: Database password.
+        :param pulumi.Input[_builtins.str] eip: Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
         :param pulumi.Input[_builtins.bool] enable_multi_zones: Whether to enable multi-availability zone.
-        :param pulumi.Input['InstanceFeSpecArgs'] fe_spec: FE specifications.
+        :param pulumi.Input['InstanceFeSpecArgs'] fe_spec: FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         :param pulumi.Input[_builtins.bool] ha_flag: Whether it is highly available.
         :param pulumi.Input[_builtins.int] ha_type: High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
         :param pulumi.Input[_builtins.str] instance_name: Instance name.
@@ -376,6 +394,8 @@ class _InstanceState:
             pulumi.set(__self__, "disk_encrypt", disk_encrypt)
         if doris_user_pwd is not None:
             pulumi.set(__self__, "doris_user_pwd", doris_user_pwd)
+        if eip is not None:
+            pulumi.set(__self__, "eip", eip)
         if enable_multi_zones is not None:
             pulumi.set(__self__, "enable_multi_zones", enable_multi_zones)
         if fe_spec is not None:
@@ -409,7 +429,7 @@ class _InstanceState:
     @pulumi.getter(name="beSpec")
     def be_spec(self) -> pulumi.Input[Optional['InstanceBeSpecArgs']]:
         """
-        BE specifications.
+        BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         """
         return pulumi.get(self, "be_spec")
 
@@ -466,6 +486,18 @@ class _InstanceState:
         pulumi.set(self, "doris_user_pwd", value)
 
     @_builtins.property
+    @pulumi.getter
+    def eip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "eip")
+
+    @eip.setter
+    def eip(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "eip", value)
+
+    @_builtins.property
     @pulumi.getter(name="enableMultiZones")
     def enable_multi_zones(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -481,7 +513,7 @@ class _InstanceState:
     @pulumi.getter(name="feSpec")
     def fe_spec(self) -> pulumi.Input[Optional['InstanceFeSpecArgs']]:
         """
-        FE specifications.
+        FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         """
         return pulumi.get(self, "fe_spec")
 
@@ -645,6 +677,7 @@ class Instance(pulumi.CustomResource):
                  charge_properties: pulumi.Input[Optional[Union['InstanceChargePropertiesArgs', 'InstanceChargePropertiesArgsDict']]] = None,
                  disk_encrypt: pulumi.Input[Optional[_builtins.int]] = None,
                  doris_user_pwd: pulumi.Input[Optional[_builtins.str]] = None,
+                 eip: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_multi_zones: pulumi.Input[Optional[_builtins.bool]] = None,
                  fe_spec: pulumi.Input[Optional[Union['InstanceFeSpecArgs', 'InstanceFeSpecArgsDict']]] = None,
                  ha_flag: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -662,6 +695,20 @@ class Instance(pulumi.CustomResource):
                  __props__=None):
         """
         Provides a resource to create a CDWDoris instance
+
+        > **NOTE:** Modifying `fe_spec` and `be_spec` (scale out, scale in and `spec_name` change) is only supported for instances with `is_ssc = false`.
+        **NOTE:** `ha_flag`, `ha_type` and `fe_spec.count` are coupled and must be consistent, otherwise the cloud API rejects the request with an invalid parameter error.
+
+        | `ha_flag` | `ha_type` | Meaning | `fe_spec.count` |
+        | --------- | --------- | ------- | --------------- |
+        | `false`   | `0`       | Non-high availability, only one FE is deployed | must be `1` |
+        | `true`    | `1`       | Read high availability | `>= 3` and odd |
+        | `true`    | `2`       | Read and write high availability | `>= 5` and odd |
+
+        - `ha_flag` tells whether high availability is enabled: use `false` together with `ha_type = 0`, and `true` together with `ha_type = 1` or `2`.
+        - `ha_type` decides how many FEs have to be deployed, while `fe_spec.count` is the FE count of the instance, so it must satisfy the requirement of the `ha_type` in use.
+        - `ha_flag` is immutable after creation. `ha_type` has no dedicated update API, it is only sent on creation and along with FE scale out/in.
+        - When `fe_spec.count` is changed later (scale out/in), the resulting FE count must still satisfy the `ha_type` in use and stay odd for `ha_type = 1`/`2`.
 
         ## Example Usage
 
@@ -804,10 +851,14 @@ class Instance(pulumi.CustomResource):
           - [DescribeInstance](https://www.tencentcloud.com/search/?wd=DescribeInstance&type=document&lang=en)
           - [DescribeWorkloadGroup](https://www.tencentcloud.com/search/?wd=DescribeWorkloadGroup&type=document&lang=en)
         * Update:
+          - [DescribeInstanceNodes](https://www.tencentcloud.com/search/?wd=DescribeInstanceNodes&type=document&lang=en)
           - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
           - [ModifyInstance](https://www.tencentcloud.com/search/?wd=ModifyInstance&type=document&lang=en)
           - [ModifySecurityGroups](https://www.tencentcloud.com/search/?wd=ModifySecurityGroups&type=document&lang=en)
           - [ModifyWorkloadGroupStatus](https://www.tencentcloud.com/search/?wd=ModifyWorkloadGroupStatus&type=document&lang=en)
+          - [ReduceInstance](https://www.tencentcloud.com/search/?wd=ReduceInstance&type=document&lang=en)
+          - [ScaleOutInstance](https://www.tencentcloud.com/search/?wd=ScaleOutInstance&type=document&lang=en)
+          - [ScaleUpInstance](https://www.tencentcloud.com/search/?wd=ScaleUpInstance&type=document&lang=en)
         * Delete:
           - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
           - [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
@@ -816,13 +867,14 @@ class Instance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['InstanceBeSpecArgs', 'InstanceBeSpecArgsDict']] be_spec: BE specifications.
+        :param pulumi.Input[Union['InstanceBeSpecArgs', 'InstanceBeSpecArgsDict']] be_spec: BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         :param pulumi.Input[_builtins.int] case_sensitive: Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
         :param pulumi.Input[Union['InstanceChargePropertiesArgs', 'InstanceChargePropertiesArgsDict']] charge_properties: Payment type.
         :param pulumi.Input[_builtins.int] disk_encrypt: Disk encryption. Immutable after creation. `0` - disable, `1` - enable. Default is `0`.
         :param pulumi.Input[_builtins.str] doris_user_pwd: Database password.
+        :param pulumi.Input[_builtins.str] eip: Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
         :param pulumi.Input[_builtins.bool] enable_multi_zones: Whether to enable multi-availability zone.
-        :param pulumi.Input[Union['InstanceFeSpecArgs', 'InstanceFeSpecArgsDict']] fe_spec: FE specifications.
+        :param pulumi.Input[Union['InstanceFeSpecArgs', 'InstanceFeSpecArgsDict']] fe_spec: FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         :param pulumi.Input[_builtins.bool] ha_flag: Whether it is highly available.
         :param pulumi.Input[_builtins.int] ha_type: High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
         :param pulumi.Input[_builtins.str] instance_name: Instance name.
@@ -845,6 +897,20 @@ class Instance(pulumi.CustomResource):
         """
         Provides a resource to create a CDWDoris instance
 
+        > **NOTE:** Modifying `fe_spec` and `be_spec` (scale out, scale in and `spec_name` change) is only supported for instances with `is_ssc = false`.
+        **NOTE:** `ha_flag`, `ha_type` and `fe_spec.count` are coupled and must be consistent, otherwise the cloud API rejects the request with an invalid parameter error.
+
+        | `ha_flag` | `ha_type` | Meaning | `fe_spec.count` |
+        | --------- | --------- | ------- | --------------- |
+        | `false`   | `0`       | Non-high availability, only one FE is deployed | must be `1` |
+        | `true`    | `1`       | Read high availability | `>= 3` and odd |
+        | `true`    | `2`       | Read and write high availability | `>= 5` and odd |
+
+        - `ha_flag` tells whether high availability is enabled: use `false` together with `ha_type = 0`, and `true` together with `ha_type = 1` or `2`.
+        - `ha_type` decides how many FEs have to be deployed, while `fe_spec.count` is the FE count of the instance, so it must satisfy the requirement of the `ha_type` in use.
+        - `ha_flag` is immutable after creation. `ha_type` has no dedicated update API, it is only sent on creation and along with FE scale out/in.
+        - When `fe_spec.count` is changed later (scale out/in), the resulting FE count must still satisfy the `ha_type` in use and stay odd for `ha_type = 1`/`2`.
+
         ## Example Usage
 
         ### Create a POSTPAID instance(SSC)
@@ -986,10 +1052,14 @@ class Instance(pulumi.CustomResource):
           - [DescribeInstance](https://www.tencentcloud.com/search/?wd=DescribeInstance&type=document&lang=en)
           - [DescribeWorkloadGroup](https://www.tencentcloud.com/search/?wd=DescribeWorkloadGroup&type=document&lang=en)
         * Update:
+          - [DescribeInstanceNodes](https://www.tencentcloud.com/search/?wd=DescribeInstanceNodes&type=document&lang=en)
           - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
           - [ModifyInstance](https://www.tencentcloud.com/search/?wd=ModifyInstance&type=document&lang=en)
           - [ModifySecurityGroups](https://www.tencentcloud.com/search/?wd=ModifySecurityGroups&type=document&lang=en)
           - [ModifyWorkloadGroupStatus](https://www.tencentcloud.com/search/?wd=ModifyWorkloadGroupStatus&type=document&lang=en)
+          - [ReduceInstance](https://www.tencentcloud.com/search/?wd=ReduceInstance&type=document&lang=en)
+          - [ScaleOutInstance](https://www.tencentcloud.com/search/?wd=ScaleOutInstance&type=document&lang=en)
+          - [ScaleUpInstance](https://www.tencentcloud.com/search/?wd=ScaleUpInstance&type=document&lang=en)
         * Delete:
           - [DescribeInstanceState](https://www.tencentcloud.com/search/?wd=DescribeInstanceState&type=document&lang=en)
           - [DescribeInstances](https://www.tencentcloud.com/search/?wd=DescribeInstances&type=document&lang=en)
@@ -1016,6 +1086,7 @@ class Instance(pulumi.CustomResource):
                  charge_properties: pulumi.Input[Optional[Union['InstanceChargePropertiesArgs', 'InstanceChargePropertiesArgsDict']]] = None,
                  disk_encrypt: pulumi.Input[Optional[_builtins.int]] = None,
                  doris_user_pwd: pulumi.Input[Optional[_builtins.str]] = None,
+                 eip: pulumi.Input[Optional[_builtins.str]] = None,
                  enable_multi_zones: pulumi.Input[Optional[_builtins.bool]] = None,
                  fe_spec: pulumi.Input[Optional[Union['InstanceFeSpecArgs', 'InstanceFeSpecArgsDict']]] = None,
                  ha_flag: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1050,6 +1121,7 @@ class Instance(pulumi.CustomResource):
             if doris_user_pwd is None and not opts.urn:
                 raise TypeError("Missing required property 'doris_user_pwd'")
             __props__.__dict__["doris_user_pwd"] = None if doris_user_pwd is None else pulumi.Output.secret(doris_user_pwd)
+            __props__.__dict__["eip"] = eip
             __props__.__dict__["enable_multi_zones"] = enable_multi_zones
             if fe_spec is None and not opts.urn:
                 raise TypeError("Missing required property 'fe_spec'")
@@ -1097,6 +1169,7 @@ class Instance(pulumi.CustomResource):
             charge_properties: pulumi.Input[Optional[Union['InstanceChargePropertiesArgs', 'InstanceChargePropertiesArgsDict']]] = None,
             disk_encrypt: pulumi.Input[Optional[_builtins.int]] = None,
             doris_user_pwd: pulumi.Input[Optional[_builtins.str]] = None,
+            eip: pulumi.Input[Optional[_builtins.str]] = None,
             enable_multi_zones: pulumi.Input[Optional[_builtins.bool]] = None,
             fe_spec: pulumi.Input[Optional[Union['InstanceFeSpecArgs', 'InstanceFeSpecArgsDict']]] = None,
             ha_flag: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1118,13 +1191,14 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['InstanceBeSpecArgs', 'InstanceBeSpecArgsDict']] be_spec: BE specifications.
+        :param pulumi.Input[Union['InstanceBeSpecArgs', 'InstanceBeSpecArgsDict']] be_spec: BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         :param pulumi.Input[_builtins.int] case_sensitive: Whether the table name is case sensitive, 0 refers to sensitive, 1 refers to insensitive, compared in lowercase; 2 refers to insensitive, and the table name is changed to lowercase for storage.
         :param pulumi.Input[Union['InstanceChargePropertiesArgs', 'InstanceChargePropertiesArgsDict']] charge_properties: Payment type.
         :param pulumi.Input[_builtins.int] disk_encrypt: Disk encryption. Immutable after creation. `0` - disable, `1` - enable. Default is `0`.
         :param pulumi.Input[_builtins.str] doris_user_pwd: Database password.
+        :param pulumi.Input[_builtins.str] eip: Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
         :param pulumi.Input[_builtins.bool] enable_multi_zones: Whether to enable multi-availability zone.
-        :param pulumi.Input[Union['InstanceFeSpecArgs', 'InstanceFeSpecArgsDict']] fe_spec: FE specifications.
+        :param pulumi.Input[Union['InstanceFeSpecArgs', 'InstanceFeSpecArgsDict']] fe_spec: FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         :param pulumi.Input[_builtins.bool] ha_flag: Whether it is highly available.
         :param pulumi.Input[_builtins.int] ha_type: High availability type: 0 indicates non-high availability (only one FE, FeSpec.CreateInstanceSpec.Count=1), 1 indicates read high availability (at least 3 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=3, and it must be an odd number), 2 indicates read and write high availability (at least 5 FEs must be deployed, FeSpec.CreateInstanceSpec.Count>=5, and it must be an odd number).
         :param pulumi.Input[_builtins.str] instance_name: Instance name.
@@ -1147,6 +1221,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["charge_properties"] = charge_properties
         __props__.__dict__["disk_encrypt"] = disk_encrypt
         __props__.__dict__["doris_user_pwd"] = doris_user_pwd
+        __props__.__dict__["eip"] = eip
         __props__.__dict__["enable_multi_zones"] = enable_multi_zones
         __props__.__dict__["fe_spec"] = fe_spec
         __props__.__dict__["ha_flag"] = ha_flag
@@ -1167,7 +1242,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="beSpec")
     def be_spec(self) -> pulumi.Output['outputs.InstanceBeSpec']:
         """
-        BE specifications.
+        BE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=BE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         """
         return pulumi.get(self, "be_spec")
 
@@ -1204,6 +1279,14 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "doris_user_pwd")
 
     @_builtins.property
+    @pulumi.getter
+    def eip(self) -> pulumi.Output[_builtins.str]:
+        """
+        Elastic network interface address. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "eip")
+
+    @_builtins.property
     @pulumi.getter(name="enableMultiZones")
     def enable_multi_zones(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
@@ -1215,7 +1298,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="feSpec")
     def fe_spec(self) -> pulumi.Output['outputs.InstanceFeSpec']:
         """
-        FE specifications.
+        FE specifications. Note: `spec_name` and `count` are mutable after creation. Changing `spec_name` calls `ScaleUpInstance` (product docs 102606) to modify the node specification; when `count` increases, `ScaleOutInstance` (product docs 102607) is called with `InstanceId`, `Type=FE`, `NodeCount` and `HaType`; when `count` decreases, `ReduceInstance` (product docs 109429) is called for scale-in. The `del_hosts` field is only valid on scale-in: if `del_hosts` is set, the specified node IPs are removed directly; otherwise `DescribeInstanceNodes` (product docs 102616) is called to fetch node IPs and the nodes exceeding the new `count` are removed.
         """
         return pulumi.get(self, "fe_spec")
 

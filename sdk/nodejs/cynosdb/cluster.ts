@@ -294,6 +294,10 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public readonly autoRenewFlag: pulumi.Output<number | undefined>;
     /**
+     * Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+     */
+    declare public readonly autoVoucher: pulumi.Output<number | undefined>;
+    /**
      * The available zone of the CynosDB Cluster.
      */
     declare public readonly availableZone: pulumi.Output<string>;
@@ -516,6 +520,7 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["autoPause"] = state?.autoPause;
             resourceInputs["autoPauseDelay"] = state?.autoPauseDelay;
             resourceInputs["autoRenewFlag"] = state?.autoRenewFlag;
+            resourceInputs["autoVoucher"] = state?.autoVoucher;
             resourceInputs["availableZone"] = state?.availableZone;
             resourceInputs["chargeType"] = state?.chargeType;
             resourceInputs["charset"] = state?.charset;
@@ -593,6 +598,7 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["autoPause"] = args?.autoPause;
             resourceInputs["autoPauseDelay"] = args?.autoPauseDelay;
             resourceInputs["autoRenewFlag"] = args?.autoRenewFlag;
+            resourceInputs["autoVoucher"] = args?.autoVoucher;
             resourceInputs["availableZone"] = args?.availableZone;
             resourceInputs["chargeType"] = args?.chargeType;
             resourceInputs["clusterName"] = args?.clusterName;
@@ -668,6 +674,10 @@ export interface ClusterState {
      * Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
      */
     autoRenewFlag?: pulumi.Input<number | undefined>;
+    /**
+     * Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+     */
+    autoVoucher?: pulumi.Input<number | undefined>;
     /**
      * The available zone of the CynosDB Cluster.
      */
@@ -892,6 +902,10 @@ export interface ClusterArgs {
      * Auto renew flag. Valid values are `0`(MANUAL_RENEW), `1`(AUTO_RENEW). Default value is `0`. Only works for PREPAID cluster.
      */
     autoRenewFlag?: pulumi.Input<number | undefined>;
+    /**
+     * Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0. Enumeration values: 1: Yes; 0: No Default value: 0.
+     */
+    autoVoucher?: pulumi.Input<number | undefined>;
     /**
      * The available zone of the CynosDB Cluster.
      */

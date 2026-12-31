@@ -22,6 +22,7 @@ class ReadonlyInstanceArgs:
     def __init__(__self__, *,
                  cluster_id: pulumi.Input[_builtins.str],
                  instance_name: pulumi.Input[_builtins.str],
+                 auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
                  force_delete: pulumi.Input[Optional[_builtins.bool]] = None,
                  instance_cpu_core: pulumi.Input[Optional[_builtins.int]] = None,
                  instance_maintain_duration: pulumi.Input[Optional[_builtins.int]] = None,
@@ -35,6 +36,7 @@ class ReadonlyInstanceArgs:
 
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID which the readonly instance belongs to.
         :param pulumi.Input[_builtins.str] instance_name: Instance name.
+        :param pulumi.Input[_builtins.int] auto_voucher: Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
         :param pulumi.Input[_builtins.bool] force_delete: Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both `PREPAID` and `POSTPAID_BY_HOUR` cluster.
         :param pulumi.Input[_builtins.int] instance_cpu_core: The number of CPU cores of read-write type instance in the CynosDB cluster. Required while creating normal cluster. Note: modification of this field will take effect immediately, if want to upgrade on maintenance window, please upgrade from console.
         :param pulumi.Input[_builtins.int] instance_maintain_duration: Duration time for maintenance, unit in second. `3600` by default.
@@ -46,6 +48,8 @@ class ReadonlyInstanceArgs:
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "instance_name", instance_name)
+        if auto_voucher is not None:
+            pulumi.set(__self__, "auto_voucher", auto_voucher)
         if force_delete is not None:
             pulumi.set(__self__, "force_delete", force_delete)
         if instance_cpu_core is not None:
@@ -86,6 +90,18 @@ class ReadonlyInstanceArgs:
     @instance_name.setter
     def instance_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "instance_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoVoucher")
+    def auto_voucher(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+        """
+        return pulumi.get(self, "auto_voucher")
+
+    @auto_voucher.setter
+    def auto_voucher(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "auto_voucher", value)
 
     @_builtins.property
     @pulumi.getter(name="forceDelete")
@@ -187,6 +203,7 @@ class ReadonlyInstanceArgs:
 @pulumi.input_type
 class _ReadonlyInstanceState:
     def __init__(__self__, *,
+                 auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  force_delete: pulumi.Input[Optional[_builtins.bool]] = None,
                  instance_cpu_core: pulumi.Input[Optional[_builtins.int]] = None,
@@ -202,6 +219,7 @@ class _ReadonlyInstanceState:
         """
         Input properties used for looking up and filtering ReadonlyInstance resources.
 
+        :param pulumi.Input[_builtins.int] auto_voucher: Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID which the readonly instance belongs to.
         :param pulumi.Input[_builtins.bool] force_delete: Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both `PREPAID` and `POSTPAID_BY_HOUR` cluster.
         :param pulumi.Input[_builtins.int] instance_cpu_core: The number of CPU cores of read-write type instance in the CynosDB cluster. Required while creating normal cluster. Note: modification of this field will take effect immediately, if want to upgrade on maintenance window, please upgrade from console.
@@ -215,6 +233,8 @@ class _ReadonlyInstanceState:
         :param pulumi.Input[_builtins.str] subnet_id: ID of the subnet within this VPC.
         :param pulumi.Input[_builtins.str] vpc_id: ID of the VPC.
         """
+        if auto_voucher is not None:
+            pulumi.set(__self__, "auto_voucher", auto_voucher)
         if cluster_id is not None:
             pulumi.set(__self__, "cluster_id", cluster_id)
         if force_delete is not None:
@@ -239,6 +259,18 @@ class _ReadonlyInstanceState:
             pulumi.set(__self__, "subnet_id", subnet_id)
         if vpc_id is not None:
             pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="autoVoucher")
+    def auto_voucher(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+        """
+        return pulumi.get(self, "auto_voucher")
+
+    @auto_voucher.setter
+    def auto_voucher(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "auto_voucher", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
@@ -391,6 +423,7 @@ class ReadonlyInstance(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  force_delete: pulumi.Input[Optional[_builtins.bool]] = None,
                  instance_cpu_core: pulumi.Input[Optional[_builtins.int]] = None,
@@ -465,6 +498,7 @@ class ReadonlyInstance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] auto_voucher: Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID which the readonly instance belongs to.
         :param pulumi.Input[_builtins.bool] force_delete: Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both `PREPAID` and `POSTPAID_BY_HOUR` cluster.
         :param pulumi.Input[_builtins.int] instance_cpu_core: The number of CPU cores of read-write type instance in the CynosDB cluster. Required while creating normal cluster. Note: modification of this field will take effect immediately, if want to upgrade on maintenance window, please upgrade from console.
@@ -558,6 +592,7 @@ class ReadonlyInstance(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  force_delete: pulumi.Input[Optional[_builtins.bool]] = None,
                  instance_cpu_core: pulumi.Input[Optional[_builtins.int]] = None,
@@ -577,6 +612,7 @@ class ReadonlyInstance(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ReadonlyInstanceArgs.__new__(ReadonlyInstanceArgs)
 
+            __props__.__dict__["auto_voucher"] = auto_voucher
             if cluster_id is None and not opts.urn:
                 raise TypeError("Missing required property 'cluster_id'")
             __props__.__dict__["cluster_id"] = cluster_id
@@ -603,6 +639,7 @@ class ReadonlyInstance(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            auto_voucher: pulumi.Input[Optional[_builtins.int]] = None,
             cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
             force_delete: pulumi.Input[Optional[_builtins.bool]] = None,
             instance_cpu_core: pulumi.Input[Optional[_builtins.int]] = None,
@@ -622,6 +659,7 @@ class ReadonlyInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.int] auto_voucher: Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID which the readonly instance belongs to.
         :param pulumi.Input[_builtins.bool] force_delete: Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both `PREPAID` and `POSTPAID_BY_HOUR` cluster.
         :param pulumi.Input[_builtins.int] instance_cpu_core: The number of CPU cores of read-write type instance in the CynosDB cluster. Required while creating normal cluster. Note: modification of this field will take effect immediately, if want to upgrade on maintenance window, please upgrade from console.
@@ -639,6 +677,7 @@ class ReadonlyInstance(pulumi.CustomResource):
 
         __props__ = _ReadonlyInstanceState.__new__(_ReadonlyInstanceState)
 
+        __props__.__dict__["auto_voucher"] = auto_voucher
         __props__.__dict__["cluster_id"] = cluster_id
         __props__.__dict__["force_delete"] = force_delete
         __props__.__dict__["instance_cpu_core"] = instance_cpu_core
@@ -652,6 +691,14 @@ class ReadonlyInstance(pulumi.CustomResource):
         __props__.__dict__["subnet_id"] = subnet_id
         __props__.__dict__["vpc_id"] = vpc_id
         return ReadonlyInstance(resource_name, opts=opts, __props__=__props__)
+
+    @_builtins.property
+    @pulumi.getter(name="autoVoucher")
+    def auto_voucher(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+        """
+        return pulumi.get(self, "auto_voucher")
 
     @_builtins.property
     @pulumi.getter(name="clusterId")

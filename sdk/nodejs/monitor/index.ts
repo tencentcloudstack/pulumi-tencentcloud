@@ -100,6 +100,11 @@ export const getDispenseRegion: typeof import("./getDispenseRegion").getDispense
 export const getDispenseRegionOutput: typeof import("./getDispenseRegion").getDispenseRegionOutput = null as any;
 utilities.lazyLoad(exports, ["getDispenseRegion","getDispenseRegionOutput"], () => require("./getDispenseRegion"));
 
+export { GetExporterIntegrationsArgs, GetExporterIntegrationsResult, GetExporterIntegrationsOutputArgs } from "./getExporterIntegrations";
+export const getExporterIntegrations: typeof import("./getExporterIntegrations").getExporterIntegrations = null as any;
+export const getExporterIntegrationsOutput: typeof import("./getExporterIntegrations").getExporterIntegrationsOutput = null as any;
+utilities.lazyLoad(exports, ["getExporterIntegrations","getExporterIntegrationsOutput"], () => require("./getExporterIntegrations"));
+
 export { GetExtMetricArgs, GetExtMetricResult, GetExtMetricOutputArgs } from "./getExtMetric";
 export const getExtMetric: typeof import("./getExtMetric").getExtMetric = null as any;
 export const getExtMetricOutput: typeof import("./getExtMetric").getExtMetricOutput = null as any;
@@ -149,6 +154,11 @@ export { GetProductNamespaceArgs, GetProductNamespaceResult, GetProductNamespace
 export const getProductNamespace: typeof import("./getProductNamespace").getProductNamespace = null as any;
 export const getProductNamespaceOutput: typeof import("./getProductNamespace").getProductNamespaceOutput = null as any;
 utilities.lazyLoad(exports, ["getProductNamespace","getProductNamespaceOutput"], () => require("./getProductNamespace"));
+
+export { GetPrometheusTargetsTmpArgs, GetPrometheusTargetsTmpResult, GetPrometheusTargetsTmpOutputArgs } from "./getPrometheusTargetsTmp";
+export const getPrometheusTargetsTmp: typeof import("./getPrometheusTargetsTmp").getPrometheusTargetsTmp = null as any;
+export const getPrometheusTargetsTmpOutput: typeof import("./getPrometheusTargetsTmp").getPrometheusTargetsTmpOutput = null as any;
+utilities.lazyLoad(exports, ["getPrometheusTargetsTmp","getPrometheusTargetsTmpOutput"], () => require("./getPrometheusTargetsTmp"));
 
 export { GetStatisticDataArgs, GetStatisticDataResult, GetStatisticDataOutputArgs } from "./getStatisticData";
 export const getStatisticData: typeof import("./getStatisticData").getStatisticData = null as any;

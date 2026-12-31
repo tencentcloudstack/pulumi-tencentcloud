@@ -20,6 +20,11 @@ export type DiskBackupRollbackOperation = import("./diskBackupRollbackOperation"
 export const DiskBackupRollbackOperation: typeof import("./diskBackupRollbackOperation").DiskBackupRollbackOperation = null as any;
 utilities.lazyLoad(exports, ["DiskBackupRollbackOperation"], () => require("./diskBackupRollbackOperation"));
 
+export { DiskSecurityConfigurationArgs, DiskSecurityConfigurationState } from "./diskSecurityConfiguration";
+export type DiskSecurityConfiguration = import("./diskSecurityConfiguration").DiskSecurityConfiguration;
+export const DiskSecurityConfiguration: typeof import("./diskSecurityConfiguration").DiskSecurityConfiguration = null as any;
+utilities.lazyLoad(exports, ["DiskSecurityConfiguration"], () => require("./diskSecurityConfiguration"));
+
 export { GetSnapshotPoliciesArgs, GetSnapshotPoliciesResult, GetSnapshotPoliciesOutputArgs } from "./getSnapshotPolicies";
 export const getSnapshotPolicies: typeof import("./getSnapshotPolicies").getSnapshotPolicies = null as any;
 export const getSnapshotPoliciesOutput: typeof import("./getSnapshotPolicies").getSnapshotPoliciesOutput = null as any;
@@ -91,6 +96,8 @@ const _module = {
                 return new DiskBackup(name, <any>undefined, { urn })
             case "tencentcloud:Cbs/diskBackupRollbackOperation:DiskBackupRollbackOperation":
                 return new DiskBackupRollbackOperation(name, <any>undefined, { urn })
+            case "tencentcloud:Cbs/diskSecurityConfiguration:DiskSecurityConfiguration":
+                return new DiskSecurityConfiguration(name, <any>undefined, { urn })
             case "tencentcloud:Cbs/snapshot:Snapshot":
                 return new Snapshot(name, <any>undefined, { urn })
             case "tencentcloud:Cbs/snapshotPolicy:SnapshotPolicy":
@@ -115,6 +122,7 @@ const _module = {
 pulumi.runtime.registerResourceModule("tencentcloud", "Cbs/copySnapshotCrossRegion", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cbs/diskBackup", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cbs/diskBackupRollbackOperation", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Cbs/diskSecurityConfiguration", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cbs/snapshot", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cbs/snapshotPolicy", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Cbs/snapshotPolicyAttachment", _module)

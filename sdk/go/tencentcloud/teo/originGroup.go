@@ -12,13 +12,13 @@ import (
 	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/internal"
 )
 
-// Provides a resource to create a TEO originGroup
+// Provides a resource to create a TEO origin group
 //
 // > **NOTE:** Please note that `Teo.OriginGroup` had to undergo incompatible changes in version v1.81.96.
 //
 // ## Example Usage
 //
-// ### Self origin group
+// ### If type is HTTP
 //
 // ```go
 // package main
@@ -32,22 +32,49 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := teo.NewOriginGroup(ctx, "basic", &teo.OriginGroupArgs{
-//				Name:   pulumi.String("keep-group-1"),
-//				Type:   pulumi.String("GENERAL"),
-//				ZoneId: pulumi.String("zone-197z8rf93cfw"),
+//			_, err := teo.NewOriginGroup(ctx, "example", &teo.OriginGroupArgs{
+//				Name:   pulumi.String("tf-example"),
+//				Type:   pulumi.String("HTTP"),
+//				ZoneId: pulumi.String("zone-3fkff38fyw8s"),
 //				Records: teo.OriginGroupRecordArray{
 //					&teo.OriginGroupRecordArgs{
-//						Record:  pulumi.String("tf-teo.xyz"),
-//						Type:    pulumi.String("IP_DOMAIN"),
-//						Weight:  pulumi.Int(100),
-//						Private: pulumi.Bool(true),
-//						PrivateParameters: teo.OriginGroupRecordPrivateParameterArray{
-//							&teo.OriginGroupRecordPrivateParameterArgs{
-//								Name:  pulumi.String("SecretAccessKey"),
-//								Value: pulumi.String("test"),
-//							},
-//						},
+//						Record: pulumi.String("1.1.1.1"),
+//						Type:   pulumi.String("IP_DOMAIN"),
+//						Weight: pulumi.Int(10),
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// ### If type is GENERAL
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/tencentcloudstack/pulumi-tencentcloud/sdk/go/tencentcloud/teo"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := teo.NewOriginGroup(ctx, "example", &teo.OriginGroupArgs{
+//				Name:   pulumi.String("tf-example"),
+//				Type:   pulumi.String("GENERAL"),
+//				ZoneId: pulumi.String("zone-3fkff38fyw8s"),
+//				Records: teo.OriginGroupRecordArray{
+//					&teo.OriginGroupRecordArgs{
+//						Record: pulumi.String("domain.com"),
+//						Type:   pulumi.String("IP_DOMAIN"),
 //					},
 //				},
 //			})
@@ -71,7 +98,7 @@ import (
 //
 // ## Import
 //
-// teo originGroup can be imported using the zone_id#originGroup_id, e.g.
+// TEO origin group can be imported using the zone_id#originGroup_id, e.g.
 type OriginGroup struct {
 	pulumi.CustomResourceState
 

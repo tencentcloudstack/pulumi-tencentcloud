@@ -15,6 +15,16 @@ export const getBillingResourceGroup: typeof import("./getBillingResourceGroup")
 export const getBillingResourceGroupOutput: typeof import("./getBillingResourceGroup").getBillingResourceGroupOutput = null as any;
 utilities.lazyLoad(exports, ["getBillingResourceGroup","getBillingResourceGroupOutput"], () => require("./getBillingResourceGroup"));
 
+export { GetBillingResourceGroupAttachedWorkspacesArgs, GetBillingResourceGroupAttachedWorkspacesResult, GetBillingResourceGroupAttachedWorkspacesOutputArgs } from "./getBillingResourceGroupAttachedWorkspaces";
+export const getBillingResourceGroupAttachedWorkspaces: typeof import("./getBillingResourceGroupAttachedWorkspaces").getBillingResourceGroupAttachedWorkspaces = null as any;
+export const getBillingResourceGroupAttachedWorkspacesOutput: typeof import("./getBillingResourceGroupAttachedWorkspaces").getBillingResourceGroupAttachedWorkspacesOutput = null as any;
+utilities.lazyLoad(exports, ["getBillingResourceGroupAttachedWorkspaces","getBillingResourceGroupAttachedWorkspacesOutput"], () => require("./getBillingResourceGroupAttachedWorkspaces"));
+
+export { GetBillingResourceGroupsArgs, GetBillingResourceGroupsResult, GetBillingResourceGroupsOutputArgs } from "./getBillingResourceGroups";
+export const getBillingResourceGroups: typeof import("./getBillingResourceGroups").getBillingResourceGroups = null as any;
+export const getBillingResourceGroupsOutput: typeof import("./getBillingResourceGroups").getBillingResourceGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getBillingResourceGroups","getBillingResourceGroupsOutput"], () => require("./getBillingResourceGroups"));
+
 export { GetEventsArgs, GetEventsResult, GetEventsOutputArgs } from "./getEvents";
 export const getEvents: typeof import("./getEvents").getEvents = null as any;
 export const getEventsOutput: typeof import("./getEvents").getEventsOutput = null as any;
@@ -45,6 +55,16 @@ export type ModelService = import("./modelService").ModelService;
 export const ModelService: typeof import("./modelService").ModelService = null as any;
 utilities.lazyLoad(exports, ["ModelService"], () => require("./modelService"));
 
+export { NotebookArgs, NotebookState } from "./notebook";
+export type Notebook = import("./notebook").Notebook;
+export const Notebook: typeof import("./notebook").Notebook = null as any;
+utilities.lazyLoad(exports, ["Notebook"], () => require("./notebook"));
+
+export { TrainingTaskArgs, TrainingTaskState } from "./trainingTask";
+export type TrainingTask = import("./trainingTask").TrainingTask;
+export const TrainingTask: typeof import("./trainingTask").TrainingTask = null as any;
+utilities.lazyLoad(exports, ["TrainingTask"], () => require("./trainingTask"));
+
 
 const _module = {
     version: utilities.getVersion(),
@@ -54,6 +74,10 @@ const _module = {
                 return new Export(name, <any>undefined, { urn })
             case "tencentcloud:Tione/modelService:ModelService":
                 return new ModelService(name, <any>undefined, { urn })
+            case "tencentcloud:Tione/notebook:Notebook":
+                return new Notebook(name, <any>undefined, { urn })
+            case "tencentcloud:Tione/trainingTask:TrainingTask":
+                return new TrainingTask(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
@@ -61,3 +85,5 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("tencentcloud", "Tione/export", _module)
 pulumi.runtime.registerResourceModule("tencentcloud", "Tione/modelService", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Tione/notebook", _module)
+pulumi.runtime.registerResourceModule("tencentcloud", "Tione/trainingTask", _module)

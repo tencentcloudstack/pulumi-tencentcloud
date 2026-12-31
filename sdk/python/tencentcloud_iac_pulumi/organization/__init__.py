@@ -3,7 +3,11 @@
 
 # Export this package's modules as members:
 from ._inputs import *
+from .attach_policy import *
+from .enable_policy_type import *
 from .external_saml_identity_provider import *
+from .get_list_policies_for_target import *
+from .get_list_targets_for_policy import *
 from .get_members import *
 from .get_nodes import *
 from .get_org_auth_node import *
@@ -16,6 +20,7 @@ from .get_org_share_unit_nodes import *
 from .get_org_share_unit_resources import *
 from .get_org_share_units import *
 from .get_permission_policies_in_role_configuration import *
+from .get_policies import *
 from .get_resource_to_share_member import *
 from .get_services import *
 from .instance import *
@@ -34,6 +39,7 @@ from .org_share_unit import *
 from .org_share_unit_member_v2 import *
 from .org_share_unit_node import *
 from .org_share_unit_resource import *
+from .policy import *
 from .policy_sub_account_attachment import *
 from .quit_organization_operation import *
 from .service_assign import *

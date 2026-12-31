@@ -15,15 +15,19 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris.Outputs
     public sealed class InstanceFeSpec
     {
         /// <summary>
-        /// Quantities.
+        /// Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
         /// </summary>
         public readonly int Count;
+        /// <summary>
+        /// Node IP list to delete on scale-in, only valid when `Count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `Count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+        /// </summary>
+        public readonly ImmutableArray<string> DelHosts;
         /// <summary>
         /// Cloud disk size.
         /// </summary>
         public readonly int DiskSize;
         /// <summary>
-        /// Specification name.
+        /// Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
         /// </summary>
         public readonly string SpecName;
 
@@ -31,11 +35,14 @@ namespace TencentCloudIAC.PulumiPackage.Tencentcloud.Cdwdoris.Outputs
         private InstanceFeSpec(
             int count,
 
+            ImmutableArray<string> delHosts,
+
             int diskSize,
 
             string specName)
         {
             Count = count;
+            DelHosts = delHosts;
             DiskSize = diskSize;
             SpecName = specName;
         }

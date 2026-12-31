@@ -3,6 +3,9 @@
 
 # Export this package's modules as members:
 from ._inputs import *
+from .etcd_instance import *
+from .etcd_snapshot import *
+from .etcd_snapshot_policy import *
 from .get_available_versions import *
 from .get_instances import *
 from .get_quota import *

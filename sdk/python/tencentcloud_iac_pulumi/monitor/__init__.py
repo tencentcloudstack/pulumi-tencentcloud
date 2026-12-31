@@ -22,6 +22,7 @@ from .get_alarm_policy import *
 from .get_binding_objects import *
 from .get_data import *
 from .get_dispense_region import *
+from .get_exporter_integrations import *
 from .get_ext_metric import *
 from .get_ext_namespace import *
 from .get_external_cluster_register_command import *
@@ -32,6 +33,7 @@ from .get_policy_conditions import *
 from .get_policy_groups import *
 from .get_product_event import *
 from .get_product_namespace import *
+from .get_prometheus_targets_tmp import *
 from .get_statistic_data import *
 from .get_tmp_instances import *
 from .get_tmp_regions import *

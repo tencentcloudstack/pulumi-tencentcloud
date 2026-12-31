@@ -446,6 +446,317 @@ func (o OrgShareUnitMemberV2MemberArrayOutput) Index(i pulumi.IntInput) OrgShare
 	}).(OrgShareUnitMemberV2MemberOutput)
 }
 
+type GetListPoliciesForTargetList struct {
+	// Policy creation time.
+	AddTime string `pulumi:"addTime"`
+	// Policy binding time.
+	AttachTime string `pulumi:"attachTime"`
+	// Department name.
+	Name string `pulumi:"name"`
+	// Remarks.
+	Remark string `pulumi:"remark"`
+	// Policy ID.
+	StrategyId int `pulumi:"strategyId"`
+	// Policy name.
+	StrategyName string `pulumi:"strategyName"`
+	// Association type. 1: node association; 2: user association.
+	Type int `pulumi:"type"`
+	// Associated account or node.
+	Uin int `pulumi:"uin"`
+	// Policy update time.
+	UpdateTime string `pulumi:"updateTime"`
+}
+
+// GetListPoliciesForTargetListInput is an input type that accepts GetListPoliciesForTargetListArgs and GetListPoliciesForTargetListOutput values.
+// You can construct a concrete instance of `GetListPoliciesForTargetListInput` via:
+//
+//	GetListPoliciesForTargetListArgs{...}
+type GetListPoliciesForTargetListInput interface {
+	pulumi.Input
+
+	ToGetListPoliciesForTargetListOutput() GetListPoliciesForTargetListOutput
+	ToGetListPoliciesForTargetListOutputWithContext(context.Context) GetListPoliciesForTargetListOutput
+}
+
+type GetListPoliciesForTargetListArgs struct {
+	// Policy creation time.
+	AddTime pulumi.StringInput `pulumi:"addTime"`
+	// Policy binding time.
+	AttachTime pulumi.StringInput `pulumi:"attachTime"`
+	// Department name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Remarks.
+	Remark pulumi.StringInput `pulumi:"remark"`
+	// Policy ID.
+	StrategyId pulumi.IntInput `pulumi:"strategyId"`
+	// Policy name.
+	StrategyName pulumi.StringInput `pulumi:"strategyName"`
+	// Association type. 1: node association; 2: user association.
+	Type pulumi.IntInput `pulumi:"type"`
+	// Associated account or node.
+	Uin pulumi.IntInput `pulumi:"uin"`
+	// Policy update time.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+}
+
+func (GetListPoliciesForTargetListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetListPoliciesForTargetList)(nil)).Elem()
+}
+
+func (i GetListPoliciesForTargetListArgs) ToGetListPoliciesForTargetListOutput() GetListPoliciesForTargetListOutput {
+	return i.ToGetListPoliciesForTargetListOutputWithContext(context.Background())
+}
+
+func (i GetListPoliciesForTargetListArgs) ToGetListPoliciesForTargetListOutputWithContext(ctx context.Context) GetListPoliciesForTargetListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetListPoliciesForTargetListOutput)
+}
+
+// GetListPoliciesForTargetListArrayInput is an input type that accepts GetListPoliciesForTargetListArray and GetListPoliciesForTargetListArrayOutput values.
+// You can construct a concrete instance of `GetListPoliciesForTargetListArrayInput` via:
+//
+//	GetListPoliciesForTargetListArray{ GetListPoliciesForTargetListArgs{...} }
+type GetListPoliciesForTargetListArrayInput interface {
+	pulumi.Input
+
+	ToGetListPoliciesForTargetListArrayOutput() GetListPoliciesForTargetListArrayOutput
+	ToGetListPoliciesForTargetListArrayOutputWithContext(context.Context) GetListPoliciesForTargetListArrayOutput
+}
+
+type GetListPoliciesForTargetListArray []GetListPoliciesForTargetListInput
+
+func (GetListPoliciesForTargetListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetListPoliciesForTargetList)(nil)).Elem()
+}
+
+func (i GetListPoliciesForTargetListArray) ToGetListPoliciesForTargetListArrayOutput() GetListPoliciesForTargetListArrayOutput {
+	return i.ToGetListPoliciesForTargetListArrayOutputWithContext(context.Background())
+}
+
+func (i GetListPoliciesForTargetListArray) ToGetListPoliciesForTargetListArrayOutputWithContext(ctx context.Context) GetListPoliciesForTargetListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetListPoliciesForTargetListArrayOutput)
+}
+
+type GetListPoliciesForTargetListOutput struct{ *pulumi.OutputState }
+
+func (GetListPoliciesForTargetListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetListPoliciesForTargetList)(nil)).Elem()
+}
+
+func (o GetListPoliciesForTargetListOutput) ToGetListPoliciesForTargetListOutput() GetListPoliciesForTargetListOutput {
+	return o
+}
+
+func (o GetListPoliciesForTargetListOutput) ToGetListPoliciesForTargetListOutputWithContext(ctx context.Context) GetListPoliciesForTargetListOutput {
+	return o
+}
+
+// Policy creation time.
+func (o GetListPoliciesForTargetListOutput) AddTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetListPoliciesForTargetList) string { return v.AddTime }).(pulumi.StringOutput)
+}
+
+// Policy binding time.
+func (o GetListPoliciesForTargetListOutput) AttachTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetListPoliciesForTargetList) string { return v.AttachTime }).(pulumi.StringOutput)
+}
+
+// Department name.
+func (o GetListPoliciesForTargetListOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetListPoliciesForTargetList) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Remarks.
+func (o GetListPoliciesForTargetListOutput) Remark() pulumi.StringOutput {
+	return o.ApplyT(func(v GetListPoliciesForTargetList) string { return v.Remark }).(pulumi.StringOutput)
+}
+
+// Policy ID.
+func (o GetListPoliciesForTargetListOutput) StrategyId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetListPoliciesForTargetList) int { return v.StrategyId }).(pulumi.IntOutput)
+}
+
+// Policy name.
+func (o GetListPoliciesForTargetListOutput) StrategyName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetListPoliciesForTargetList) string { return v.StrategyName }).(pulumi.StringOutput)
+}
+
+// Association type. 1: node association; 2: user association.
+func (o GetListPoliciesForTargetListOutput) Type() pulumi.IntOutput {
+	return o.ApplyT(func(v GetListPoliciesForTargetList) int { return v.Type }).(pulumi.IntOutput)
+}
+
+// Associated account or node.
+func (o GetListPoliciesForTargetListOutput) Uin() pulumi.IntOutput {
+	return o.ApplyT(func(v GetListPoliciesForTargetList) int { return v.Uin }).(pulumi.IntOutput)
+}
+
+// Policy update time.
+func (o GetListPoliciesForTargetListOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetListPoliciesForTargetList) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+type GetListPoliciesForTargetListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetListPoliciesForTargetListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetListPoliciesForTargetList)(nil)).Elem()
+}
+
+func (o GetListPoliciesForTargetListArrayOutput) ToGetListPoliciesForTargetListArrayOutput() GetListPoliciesForTargetListArrayOutput {
+	return o
+}
+
+func (o GetListPoliciesForTargetListArrayOutput) ToGetListPoliciesForTargetListArrayOutputWithContext(ctx context.Context) GetListPoliciesForTargetListArrayOutput {
+	return o
+}
+
+func (o GetListPoliciesForTargetListArrayOutput) Index(i pulumi.IntInput) GetListPoliciesForTargetListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetListPoliciesForTargetList {
+		return vs[0].([]GetListPoliciesForTargetList)[vs[1].(int)]
+	}).(GetListPoliciesForTargetListOutput)
+}
+
+type GetListTargetsForPolicyList struct {
+	// Binding time.
+	AddTime string `pulumi:"addTime"`
+	// Account or node name.
+	Name string `pulumi:"name"`
+	// ID path of the organization levels the target belongs to.
+	NodePathIds []int `pulumi:"nodePathIds"`
+	// Name path of the organization levels the target belongs to.
+	NodePaths []string `pulumi:"nodePaths"`
+	// Association type. 1: node association; 2: user association.
+	RelatedType int `pulumi:"relatedType"`
+	// SCP account UIN or node ID.
+	Uin int `pulumi:"uin"`
+}
+
+// GetListTargetsForPolicyListInput is an input type that accepts GetListTargetsForPolicyListArgs and GetListTargetsForPolicyListOutput values.
+// You can construct a concrete instance of `GetListTargetsForPolicyListInput` via:
+//
+//	GetListTargetsForPolicyListArgs{...}
+type GetListTargetsForPolicyListInput interface {
+	pulumi.Input
+
+	ToGetListTargetsForPolicyListOutput() GetListTargetsForPolicyListOutput
+	ToGetListTargetsForPolicyListOutputWithContext(context.Context) GetListTargetsForPolicyListOutput
+}
+
+type GetListTargetsForPolicyListArgs struct {
+	// Binding time.
+	AddTime pulumi.StringInput `pulumi:"addTime"`
+	// Account or node name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// ID path of the organization levels the target belongs to.
+	NodePathIds pulumi.IntArrayInput `pulumi:"nodePathIds"`
+	// Name path of the organization levels the target belongs to.
+	NodePaths pulumi.StringArrayInput `pulumi:"nodePaths"`
+	// Association type. 1: node association; 2: user association.
+	RelatedType pulumi.IntInput `pulumi:"relatedType"`
+	// SCP account UIN or node ID.
+	Uin pulumi.IntInput `pulumi:"uin"`
+}
+
+func (GetListTargetsForPolicyListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetListTargetsForPolicyList)(nil)).Elem()
+}
+
+func (i GetListTargetsForPolicyListArgs) ToGetListTargetsForPolicyListOutput() GetListTargetsForPolicyListOutput {
+	return i.ToGetListTargetsForPolicyListOutputWithContext(context.Background())
+}
+
+func (i GetListTargetsForPolicyListArgs) ToGetListTargetsForPolicyListOutputWithContext(ctx context.Context) GetListTargetsForPolicyListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetListTargetsForPolicyListOutput)
+}
+
+// GetListTargetsForPolicyListArrayInput is an input type that accepts GetListTargetsForPolicyListArray and GetListTargetsForPolicyListArrayOutput values.
+// You can construct a concrete instance of `GetListTargetsForPolicyListArrayInput` via:
+//
+//	GetListTargetsForPolicyListArray{ GetListTargetsForPolicyListArgs{...} }
+type GetListTargetsForPolicyListArrayInput interface {
+	pulumi.Input
+
+	ToGetListTargetsForPolicyListArrayOutput() GetListTargetsForPolicyListArrayOutput
+	ToGetListTargetsForPolicyListArrayOutputWithContext(context.Context) GetListTargetsForPolicyListArrayOutput
+}
+
+type GetListTargetsForPolicyListArray []GetListTargetsForPolicyListInput
+
+func (GetListTargetsForPolicyListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetListTargetsForPolicyList)(nil)).Elem()
+}
+
+func (i GetListTargetsForPolicyListArray) ToGetListTargetsForPolicyListArrayOutput() GetListTargetsForPolicyListArrayOutput {
+	return i.ToGetListTargetsForPolicyListArrayOutputWithContext(context.Background())
+}
+
+func (i GetListTargetsForPolicyListArray) ToGetListTargetsForPolicyListArrayOutputWithContext(ctx context.Context) GetListTargetsForPolicyListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetListTargetsForPolicyListArrayOutput)
+}
+
+type GetListTargetsForPolicyListOutput struct{ *pulumi.OutputState }
+
+func (GetListTargetsForPolicyListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetListTargetsForPolicyList)(nil)).Elem()
+}
+
+func (o GetListTargetsForPolicyListOutput) ToGetListTargetsForPolicyListOutput() GetListTargetsForPolicyListOutput {
+	return o
+}
+
+func (o GetListTargetsForPolicyListOutput) ToGetListTargetsForPolicyListOutputWithContext(ctx context.Context) GetListTargetsForPolicyListOutput {
+	return o
+}
+
+// Binding time.
+func (o GetListTargetsForPolicyListOutput) AddTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetListTargetsForPolicyList) string { return v.AddTime }).(pulumi.StringOutput)
+}
+
+// Account or node name.
+func (o GetListTargetsForPolicyListOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetListTargetsForPolicyList) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// ID path of the organization levels the target belongs to.
+func (o GetListTargetsForPolicyListOutput) NodePathIds() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v GetListTargetsForPolicyList) []int { return v.NodePathIds }).(pulumi.IntArrayOutput)
+}
+
+// Name path of the organization levels the target belongs to.
+func (o GetListTargetsForPolicyListOutput) NodePaths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetListTargetsForPolicyList) []string { return v.NodePaths }).(pulumi.StringArrayOutput)
+}
+
+// Association type. 1: node association; 2: user association.
+func (o GetListTargetsForPolicyListOutput) RelatedType() pulumi.IntOutput {
+	return o.ApplyT(func(v GetListTargetsForPolicyList) int { return v.RelatedType }).(pulumi.IntOutput)
+}
+
+// SCP account UIN or node ID.
+func (o GetListTargetsForPolicyListOutput) Uin() pulumi.IntOutput {
+	return o.ApplyT(func(v GetListTargetsForPolicyList) int { return v.Uin }).(pulumi.IntOutput)
+}
+
+type GetListTargetsForPolicyListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetListTargetsForPolicyListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetListTargetsForPolicyList)(nil)).Elem()
+}
+
+func (o GetListTargetsForPolicyListArrayOutput) ToGetListTargetsForPolicyListArrayOutput() GetListTargetsForPolicyListArrayOutput {
+	return o
+}
+
+func (o GetListTargetsForPolicyListArrayOutput) ToGetListTargetsForPolicyListArrayOutputWithContext(ctx context.Context) GetListTargetsForPolicyListArrayOutput {
+	return o
+}
+
+func (o GetListTargetsForPolicyListArrayOutput) Index(i pulumi.IntInput) GetListTargetsForPolicyListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetListTargetsForPolicyList {
+		return vs[0].([]GetListTargetsForPolicyList)[vs[1].(int)]
+	}).(GetListTargetsForPolicyListOutput)
+}
+
 type GetMembersItem struct {
 	// Security information binding status. Valid values: `Unbound`, `Valid`, `Success`, `Failed`.Note: This field may return null, indicating that no valid values can be obtained.
 	BindStatus string `pulumi:"bindStatus"`
@@ -2653,6 +2964,157 @@ func (o GetPermissionPoliciesInRoleConfigurationRolePolicyArrayOutput) Index(i p
 	}).(GetPermissionPoliciesInRoleConfigurationRolePolicyOutput)
 }
 
+type GetPoliciesList struct {
+	// Policy creation time.
+	AddTime string `pulumi:"addTime"`
+	// Policy binding count.
+	AttachedTimes int `pulumi:"attachedTimes"`
+	// Policy description information.
+	Description string `pulumi:"description"`
+	// Policy ID.
+	PolicyId int `pulumi:"policyId"`
+	// Policy name.
+	PolicyName string `pulumi:"policyName"`
+	// Policy type. 1: custom; 2: preset.
+	Type int `pulumi:"type"`
+	// Policy update time.
+	UpdateTime string `pulumi:"updateTime"`
+}
+
+// GetPoliciesListInput is an input type that accepts GetPoliciesListArgs and GetPoliciesListOutput values.
+// You can construct a concrete instance of `GetPoliciesListInput` via:
+//
+//	GetPoliciesListArgs{...}
+type GetPoliciesListInput interface {
+	pulumi.Input
+
+	ToGetPoliciesListOutput() GetPoliciesListOutput
+	ToGetPoliciesListOutputWithContext(context.Context) GetPoliciesListOutput
+}
+
+type GetPoliciesListArgs struct {
+	// Policy creation time.
+	AddTime pulumi.StringInput `pulumi:"addTime"`
+	// Policy binding count.
+	AttachedTimes pulumi.IntInput `pulumi:"attachedTimes"`
+	// Policy description information.
+	Description pulumi.StringInput `pulumi:"description"`
+	// Policy ID.
+	PolicyId pulumi.IntInput `pulumi:"policyId"`
+	// Policy name.
+	PolicyName pulumi.StringInput `pulumi:"policyName"`
+	// Policy type. 1: custom; 2: preset.
+	Type pulumi.IntInput `pulumi:"type"`
+	// Policy update time.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+}
+
+func (GetPoliciesListArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPoliciesList)(nil)).Elem()
+}
+
+func (i GetPoliciesListArgs) ToGetPoliciesListOutput() GetPoliciesListOutput {
+	return i.ToGetPoliciesListOutputWithContext(context.Background())
+}
+
+func (i GetPoliciesListArgs) ToGetPoliciesListOutputWithContext(ctx context.Context) GetPoliciesListOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPoliciesListOutput)
+}
+
+// GetPoliciesListArrayInput is an input type that accepts GetPoliciesListArray and GetPoliciesListArrayOutput values.
+// You can construct a concrete instance of `GetPoliciesListArrayInput` via:
+//
+//	GetPoliciesListArray{ GetPoliciesListArgs{...} }
+type GetPoliciesListArrayInput interface {
+	pulumi.Input
+
+	ToGetPoliciesListArrayOutput() GetPoliciesListArrayOutput
+	ToGetPoliciesListArrayOutputWithContext(context.Context) GetPoliciesListArrayOutput
+}
+
+type GetPoliciesListArray []GetPoliciesListInput
+
+func (GetPoliciesListArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPoliciesList)(nil)).Elem()
+}
+
+func (i GetPoliciesListArray) ToGetPoliciesListArrayOutput() GetPoliciesListArrayOutput {
+	return i.ToGetPoliciesListArrayOutputWithContext(context.Background())
+}
+
+func (i GetPoliciesListArray) ToGetPoliciesListArrayOutputWithContext(ctx context.Context) GetPoliciesListArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPoliciesListArrayOutput)
+}
+
+type GetPoliciesListOutput struct{ *pulumi.OutputState }
+
+func (GetPoliciesListOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPoliciesList)(nil)).Elem()
+}
+
+func (o GetPoliciesListOutput) ToGetPoliciesListOutput() GetPoliciesListOutput {
+	return o
+}
+
+func (o GetPoliciesListOutput) ToGetPoliciesListOutputWithContext(ctx context.Context) GetPoliciesListOutput {
+	return o
+}
+
+// Policy creation time.
+func (o GetPoliciesListOutput) AddTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPoliciesList) string { return v.AddTime }).(pulumi.StringOutput)
+}
+
+// Policy binding count.
+func (o GetPoliciesListOutput) AttachedTimes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPoliciesList) int { return v.AttachedTimes }).(pulumi.IntOutput)
+}
+
+// Policy description information.
+func (o GetPoliciesListOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPoliciesList) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// Policy ID.
+func (o GetPoliciesListOutput) PolicyId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPoliciesList) int { return v.PolicyId }).(pulumi.IntOutput)
+}
+
+// Policy name.
+func (o GetPoliciesListOutput) PolicyName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPoliciesList) string { return v.PolicyName }).(pulumi.StringOutput)
+}
+
+// Policy type. 1: custom; 2: preset.
+func (o GetPoliciesListOutput) Type() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPoliciesList) int { return v.Type }).(pulumi.IntOutput)
+}
+
+// Policy update time.
+func (o GetPoliciesListOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPoliciesList) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+type GetPoliciesListArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPoliciesListArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPoliciesList)(nil)).Elem()
+}
+
+func (o GetPoliciesListArrayOutput) ToGetPoliciesListArrayOutput() GetPoliciesListArrayOutput {
+	return o
+}
+
+func (o GetPoliciesListArrayOutput) ToGetPoliciesListArrayOutputWithContext(ctx context.Context) GetPoliciesListArrayOutput {
+	return o
+}
+
+func (o GetPoliciesListArrayOutput) Index(i pulumi.IntInput) GetPoliciesListOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPoliciesList {
+		return vs[0].([]GetPoliciesList)[vs[1].(int)]
+	}).(GetPoliciesListOutput)
+}
+
 type GetResourceToShareMemberItem struct {
 	// Create time.
 	CreateTime string `pulumi:"createTime"`
@@ -3021,6 +3483,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OrgMemberOrgPermissionArrayInput)(nil)).Elem(), OrgMemberOrgPermissionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrgShareUnitMemberV2MemberInput)(nil)).Elem(), OrgShareUnitMemberV2MemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrgShareUnitMemberV2MemberArrayInput)(nil)).Elem(), OrgShareUnitMemberV2MemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetListPoliciesForTargetListInput)(nil)).Elem(), GetListPoliciesForTargetListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetListPoliciesForTargetListArrayInput)(nil)).Elem(), GetListPoliciesForTargetListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetListTargetsForPolicyListInput)(nil)).Elem(), GetListTargetsForPolicyListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetListTargetsForPolicyListArrayInput)(nil)).Elem(), GetListTargetsForPolicyListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMembersItemInput)(nil)).Elem(), GetMembersItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMembersItemArrayInput)(nil)).Elem(), GetMembersItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMembersItemOrgIdentityInput)(nil)).Elem(), GetMembersItemOrgIdentityArgs{})
@@ -3055,6 +3521,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOrgShareUnitsItemArrayInput)(nil)).Elem(), GetOrgShareUnitsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPermissionPoliciesInRoleConfigurationRolePolicyInput)(nil)).Elem(), GetPermissionPoliciesInRoleConfigurationRolePolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetPermissionPoliciesInRoleConfigurationRolePolicyArrayInput)(nil)).Elem(), GetPermissionPoliciesInRoleConfigurationRolePolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPoliciesListInput)(nil)).Elem(), GetPoliciesListArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPoliciesListArrayInput)(nil)).Elem(), GetPoliciesListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceToShareMemberItemInput)(nil)).Elem(), GetResourceToShareMemberItemArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetResourceToShareMemberItemArrayInput)(nil)).Elem(), GetResourceToShareMemberItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesItemInput)(nil)).Elem(), GetServicesItemArgs{})
@@ -3067,6 +3535,10 @@ func init() {
 	pulumi.RegisterOutputType(OrgMemberOrgPermissionArrayOutput{})
 	pulumi.RegisterOutputType(OrgShareUnitMemberV2MemberOutput{})
 	pulumi.RegisterOutputType(OrgShareUnitMemberV2MemberArrayOutput{})
+	pulumi.RegisterOutputType(GetListPoliciesForTargetListOutput{})
+	pulumi.RegisterOutputType(GetListPoliciesForTargetListArrayOutput{})
+	pulumi.RegisterOutputType(GetListTargetsForPolicyListOutput{})
+	pulumi.RegisterOutputType(GetListTargetsForPolicyListArrayOutput{})
 	pulumi.RegisterOutputType(GetMembersItemOutput{})
 	pulumi.RegisterOutputType(GetMembersItemArrayOutput{})
 	pulumi.RegisterOutputType(GetMembersItemOrgIdentityOutput{})
@@ -3101,6 +3573,8 @@ func init() {
 	pulumi.RegisterOutputType(GetOrgShareUnitsItemArrayOutput{})
 	pulumi.RegisterOutputType(GetPermissionPoliciesInRoleConfigurationRolePolicyOutput{})
 	pulumi.RegisterOutputType(GetPermissionPoliciesInRoleConfigurationRolePolicyArrayOutput{})
+	pulumi.RegisterOutputType(GetPoliciesListOutput{})
+	pulumi.RegisterOutputType(GetPoliciesListArrayOutput{})
 	pulumi.RegisterOutputType(GetResourceToShareMemberItemOutput{})
 	pulumi.RegisterOutputType(GetResourceToShareMemberItemArrayOutput{})
 	pulumi.RegisterOutputType(GetServicesItemOutput{})

@@ -22014,6 +22014,175 @@ func (o GetDispenseRegionRegionListArrayOutput) Index(i pulumi.IntInput) GetDisp
 	}).(GetDispenseRegionRegionListOutput)
 }
 
+type GetExporterIntegrationsIntegrationSet struct {
+	// Instance type.
+	Category string `pulumi:"category"`
+	// Content.
+	Content string `pulumi:"content"`
+	// Dashboard URL.
+	GrafanaDashboardUrl string `pulumi:"grafanaDashboardUrl"`
+	// Instance description.
+	InstanceDesc string `pulumi:"instanceDesc"`
+	// Type.
+	Kind string `pulumi:"kind"`
+	// Target name.
+	MonitorName string `pulumi:"monitorName"`
+	// Monitor type. Valid values: `PodMonitor`, `ServiceMonitor`, `Probe`, `RawJob`.
+	MonitorType string `pulumi:"monitorType"`
+	// Name.
+	Name string `pulumi:"name"`
+	// Status.
+	Status int `pulumi:"status"`
+}
+
+// GetExporterIntegrationsIntegrationSetInput is an input type that accepts GetExporterIntegrationsIntegrationSetArgs and GetExporterIntegrationsIntegrationSetOutput values.
+// You can construct a concrete instance of `GetExporterIntegrationsIntegrationSetInput` via:
+//
+//	GetExporterIntegrationsIntegrationSetArgs{...}
+type GetExporterIntegrationsIntegrationSetInput interface {
+	pulumi.Input
+
+	ToGetExporterIntegrationsIntegrationSetOutput() GetExporterIntegrationsIntegrationSetOutput
+	ToGetExporterIntegrationsIntegrationSetOutputWithContext(context.Context) GetExporterIntegrationsIntegrationSetOutput
+}
+
+type GetExporterIntegrationsIntegrationSetArgs struct {
+	// Instance type.
+	Category pulumi.StringInput `pulumi:"category"`
+	// Content.
+	Content pulumi.StringInput `pulumi:"content"`
+	// Dashboard URL.
+	GrafanaDashboardUrl pulumi.StringInput `pulumi:"grafanaDashboardUrl"`
+	// Instance description.
+	InstanceDesc pulumi.StringInput `pulumi:"instanceDesc"`
+	// Type.
+	Kind pulumi.StringInput `pulumi:"kind"`
+	// Target name.
+	MonitorName pulumi.StringInput `pulumi:"monitorName"`
+	// Monitor type. Valid values: `PodMonitor`, `ServiceMonitor`, `Probe`, `RawJob`.
+	MonitorType pulumi.StringInput `pulumi:"monitorType"`
+	// Name.
+	Name pulumi.StringInput `pulumi:"name"`
+	// Status.
+	Status pulumi.IntInput `pulumi:"status"`
+}
+
+func (GetExporterIntegrationsIntegrationSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetExporterIntegrationsIntegrationSet)(nil)).Elem()
+}
+
+func (i GetExporterIntegrationsIntegrationSetArgs) ToGetExporterIntegrationsIntegrationSetOutput() GetExporterIntegrationsIntegrationSetOutput {
+	return i.ToGetExporterIntegrationsIntegrationSetOutputWithContext(context.Background())
+}
+
+func (i GetExporterIntegrationsIntegrationSetArgs) ToGetExporterIntegrationsIntegrationSetOutputWithContext(ctx context.Context) GetExporterIntegrationsIntegrationSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetExporterIntegrationsIntegrationSetOutput)
+}
+
+// GetExporterIntegrationsIntegrationSetArrayInput is an input type that accepts GetExporterIntegrationsIntegrationSetArray and GetExporterIntegrationsIntegrationSetArrayOutput values.
+// You can construct a concrete instance of `GetExporterIntegrationsIntegrationSetArrayInput` via:
+//
+//	GetExporterIntegrationsIntegrationSetArray{ GetExporterIntegrationsIntegrationSetArgs{...} }
+type GetExporterIntegrationsIntegrationSetArrayInput interface {
+	pulumi.Input
+
+	ToGetExporterIntegrationsIntegrationSetArrayOutput() GetExporterIntegrationsIntegrationSetArrayOutput
+	ToGetExporterIntegrationsIntegrationSetArrayOutputWithContext(context.Context) GetExporterIntegrationsIntegrationSetArrayOutput
+}
+
+type GetExporterIntegrationsIntegrationSetArray []GetExporterIntegrationsIntegrationSetInput
+
+func (GetExporterIntegrationsIntegrationSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetExporterIntegrationsIntegrationSet)(nil)).Elem()
+}
+
+func (i GetExporterIntegrationsIntegrationSetArray) ToGetExporterIntegrationsIntegrationSetArrayOutput() GetExporterIntegrationsIntegrationSetArrayOutput {
+	return i.ToGetExporterIntegrationsIntegrationSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetExporterIntegrationsIntegrationSetArray) ToGetExporterIntegrationsIntegrationSetArrayOutputWithContext(ctx context.Context) GetExporterIntegrationsIntegrationSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetExporterIntegrationsIntegrationSetArrayOutput)
+}
+
+type GetExporterIntegrationsIntegrationSetOutput struct{ *pulumi.OutputState }
+
+func (GetExporterIntegrationsIntegrationSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetExporterIntegrationsIntegrationSet)(nil)).Elem()
+}
+
+func (o GetExporterIntegrationsIntegrationSetOutput) ToGetExporterIntegrationsIntegrationSetOutput() GetExporterIntegrationsIntegrationSetOutput {
+	return o
+}
+
+func (o GetExporterIntegrationsIntegrationSetOutput) ToGetExporterIntegrationsIntegrationSetOutputWithContext(ctx context.Context) GetExporterIntegrationsIntegrationSetOutput {
+	return o
+}
+
+// Instance type.
+func (o GetExporterIntegrationsIntegrationSetOutput) Category() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExporterIntegrationsIntegrationSet) string { return v.Category }).(pulumi.StringOutput)
+}
+
+// Content.
+func (o GetExporterIntegrationsIntegrationSetOutput) Content() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExporterIntegrationsIntegrationSet) string { return v.Content }).(pulumi.StringOutput)
+}
+
+// Dashboard URL.
+func (o GetExporterIntegrationsIntegrationSetOutput) GrafanaDashboardUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExporterIntegrationsIntegrationSet) string { return v.GrafanaDashboardUrl }).(pulumi.StringOutput)
+}
+
+// Instance description.
+func (o GetExporterIntegrationsIntegrationSetOutput) InstanceDesc() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExporterIntegrationsIntegrationSet) string { return v.InstanceDesc }).(pulumi.StringOutput)
+}
+
+// Type.
+func (o GetExporterIntegrationsIntegrationSetOutput) Kind() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExporterIntegrationsIntegrationSet) string { return v.Kind }).(pulumi.StringOutput)
+}
+
+// Target name.
+func (o GetExporterIntegrationsIntegrationSetOutput) MonitorName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExporterIntegrationsIntegrationSet) string { return v.MonitorName }).(pulumi.StringOutput)
+}
+
+// Monitor type. Valid values: `PodMonitor`, `ServiceMonitor`, `Probe`, `RawJob`.
+func (o GetExporterIntegrationsIntegrationSetOutput) MonitorType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExporterIntegrationsIntegrationSet) string { return v.MonitorType }).(pulumi.StringOutput)
+}
+
+// Name.
+func (o GetExporterIntegrationsIntegrationSetOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetExporterIntegrationsIntegrationSet) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// Status.
+func (o GetExporterIntegrationsIntegrationSetOutput) Status() pulumi.IntOutput {
+	return o.ApplyT(func(v GetExporterIntegrationsIntegrationSet) int { return v.Status }).(pulumi.IntOutput)
+}
+
+type GetExporterIntegrationsIntegrationSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetExporterIntegrationsIntegrationSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetExporterIntegrationsIntegrationSet)(nil)).Elem()
+}
+
+func (o GetExporterIntegrationsIntegrationSetArrayOutput) ToGetExporterIntegrationsIntegrationSetArrayOutput() GetExporterIntegrationsIntegrationSetArrayOutput {
+	return o
+}
+
+func (o GetExporterIntegrationsIntegrationSetArrayOutput) ToGetExporterIntegrationsIntegrationSetArrayOutputWithContext(ctx context.Context) GetExporterIntegrationsIntegrationSetArrayOutput {
+	return o
+}
+
+func (o GetExporterIntegrationsIntegrationSetArrayOutput) Index(i pulumi.IntInput) GetExporterIntegrationsIntegrationSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetExporterIntegrationsIntegrationSet {
+		return vs[0].([]GetExporterIntegrationsIntegrationSet)[vs[1].(int)]
+	}).(GetExporterIntegrationsIntegrationSetOutput)
+}
+
 type GetExtMetricExtMetricList struct {
 	// Chinese meaning of the metric. This field may return null, which means no valid value is available.
 	CnMeaning string `pulumi:"cnMeaning"`
@@ -24707,6 +24876,369 @@ func (o GetProductNamespaceListArrayOutput) Index(i pulumi.IntInput) GetProductN
 	}).(GetProductNamespaceListOutput)
 }
 
+type GetPrometheusTargetsTmpFilter struct {
+	// Filter dimension name.
+	Key *string `pulumi:"key"`
+	// Filter name.
+	Name *string `pulumi:"name"`
+	// Filter method. Valid values: `=`, `!=`, `in`.
+	Type *string `pulumi:"type"`
+	// Filter value. For the `in` filter method, separate multiple values by comma.
+	Value *string `pulumi:"value"`
+	// Filter value range.
+	Values []string `pulumi:"values"`
+}
+
+// GetPrometheusTargetsTmpFilterInput is an input type that accepts GetPrometheusTargetsTmpFilterArgs and GetPrometheusTargetsTmpFilterOutput values.
+// You can construct a concrete instance of `GetPrometheusTargetsTmpFilterInput` via:
+//
+//	GetPrometheusTargetsTmpFilterArgs{...}
+type GetPrometheusTargetsTmpFilterInput interface {
+	pulumi.Input
+
+	ToGetPrometheusTargetsTmpFilterOutput() GetPrometheusTargetsTmpFilterOutput
+	ToGetPrometheusTargetsTmpFilterOutputWithContext(context.Context) GetPrometheusTargetsTmpFilterOutput
+}
+
+type GetPrometheusTargetsTmpFilterArgs struct {
+	// Filter dimension name.
+	Key pulumi.StringPtrInput `pulumi:"key"`
+	// Filter name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Filter method. Valid values: `=`, `!=`, `in`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// Filter value. For the `in` filter method, separate multiple values by comma.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+	// Filter value range.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetPrometheusTargetsTmpFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPrometheusTargetsTmpFilter)(nil)).Elem()
+}
+
+func (i GetPrometheusTargetsTmpFilterArgs) ToGetPrometheusTargetsTmpFilterOutput() GetPrometheusTargetsTmpFilterOutput {
+	return i.ToGetPrometheusTargetsTmpFilterOutputWithContext(context.Background())
+}
+
+func (i GetPrometheusTargetsTmpFilterArgs) ToGetPrometheusTargetsTmpFilterOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPrometheusTargetsTmpFilterOutput)
+}
+
+// GetPrometheusTargetsTmpFilterArrayInput is an input type that accepts GetPrometheusTargetsTmpFilterArray and GetPrometheusTargetsTmpFilterArrayOutput values.
+// You can construct a concrete instance of `GetPrometheusTargetsTmpFilterArrayInput` via:
+//
+//	GetPrometheusTargetsTmpFilterArray{ GetPrometheusTargetsTmpFilterArgs{...} }
+type GetPrometheusTargetsTmpFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetPrometheusTargetsTmpFilterArrayOutput() GetPrometheusTargetsTmpFilterArrayOutput
+	ToGetPrometheusTargetsTmpFilterArrayOutputWithContext(context.Context) GetPrometheusTargetsTmpFilterArrayOutput
+}
+
+type GetPrometheusTargetsTmpFilterArray []GetPrometheusTargetsTmpFilterInput
+
+func (GetPrometheusTargetsTmpFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPrometheusTargetsTmpFilter)(nil)).Elem()
+}
+
+func (i GetPrometheusTargetsTmpFilterArray) ToGetPrometheusTargetsTmpFilterArrayOutput() GetPrometheusTargetsTmpFilterArrayOutput {
+	return i.ToGetPrometheusTargetsTmpFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetPrometheusTargetsTmpFilterArray) ToGetPrometheusTargetsTmpFilterArrayOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPrometheusTargetsTmpFilterArrayOutput)
+}
+
+type GetPrometheusTargetsTmpFilterOutput struct{ *pulumi.OutputState }
+
+func (GetPrometheusTargetsTmpFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPrometheusTargetsTmpFilter)(nil)).Elem()
+}
+
+func (o GetPrometheusTargetsTmpFilterOutput) ToGetPrometheusTargetsTmpFilterOutput() GetPrometheusTargetsTmpFilterOutput {
+	return o
+}
+
+func (o GetPrometheusTargetsTmpFilterOutput) ToGetPrometheusTargetsTmpFilterOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpFilterOutput {
+	return o
+}
+
+// Filter dimension name.
+func (o GetPrometheusTargetsTmpFilterOutput) Key() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpFilter) *string { return v.Key }).(pulumi.StringPtrOutput)
+}
+
+// Filter name.
+func (o GetPrometheusTargetsTmpFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Filter method. Valid values: `=`, `!=`, `in`.
+func (o GetPrometheusTargetsTmpFilterOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpFilter) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// Filter value. For the `in` filter method, separate multiple values by comma.
+func (o GetPrometheusTargetsTmpFilterOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpFilter) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+// Filter value range.
+func (o GetPrometheusTargetsTmpFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetPrometheusTargetsTmpFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPrometheusTargetsTmpFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPrometheusTargetsTmpFilter)(nil)).Elem()
+}
+
+func (o GetPrometheusTargetsTmpFilterArrayOutput) ToGetPrometheusTargetsTmpFilterArrayOutput() GetPrometheusTargetsTmpFilterArrayOutput {
+	return o
+}
+
+func (o GetPrometheusTargetsTmpFilterArrayOutput) ToGetPrometheusTargetsTmpFilterArrayOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpFilterArrayOutput {
+	return o
+}
+
+func (o GetPrometheusTargetsTmpFilterArrayOutput) Index(i pulumi.IntInput) GetPrometheusTargetsTmpFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPrometheusTargetsTmpFilter {
+		return vs[0].([]GetPrometheusTargetsTmpFilter)[vs[1].(int)]
+	}).(GetPrometheusTargetsTmpFilterOutput)
+}
+
+type GetPrometheusTargetsTmpJob struct {
+	// Name of the job.
+	JobName string `pulumi:"jobName"`
+	// List of targets of the job.
+	Targets []GetPrometheusTargetsTmpJobTarget `pulumi:"targets"`
+	// Total number of targets.
+	Total int `pulumi:"total"`
+	// Total number of healthy targets.
+	Up int `pulumi:"up"`
+}
+
+// GetPrometheusTargetsTmpJobInput is an input type that accepts GetPrometheusTargetsTmpJobArgs and GetPrometheusTargetsTmpJobOutput values.
+// You can construct a concrete instance of `GetPrometheusTargetsTmpJobInput` via:
+//
+//	GetPrometheusTargetsTmpJobArgs{...}
+type GetPrometheusTargetsTmpJobInput interface {
+	pulumi.Input
+
+	ToGetPrometheusTargetsTmpJobOutput() GetPrometheusTargetsTmpJobOutput
+	ToGetPrometheusTargetsTmpJobOutputWithContext(context.Context) GetPrometheusTargetsTmpJobOutput
+}
+
+type GetPrometheusTargetsTmpJobArgs struct {
+	// Name of the job.
+	JobName pulumi.StringInput `pulumi:"jobName"`
+	// List of targets of the job.
+	Targets GetPrometheusTargetsTmpJobTargetArrayInput `pulumi:"targets"`
+	// Total number of targets.
+	Total pulumi.IntInput `pulumi:"total"`
+	// Total number of healthy targets.
+	Up pulumi.IntInput `pulumi:"up"`
+}
+
+func (GetPrometheusTargetsTmpJobArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPrometheusTargetsTmpJob)(nil)).Elem()
+}
+
+func (i GetPrometheusTargetsTmpJobArgs) ToGetPrometheusTargetsTmpJobOutput() GetPrometheusTargetsTmpJobOutput {
+	return i.ToGetPrometheusTargetsTmpJobOutputWithContext(context.Background())
+}
+
+func (i GetPrometheusTargetsTmpJobArgs) ToGetPrometheusTargetsTmpJobOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpJobOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPrometheusTargetsTmpJobOutput)
+}
+
+// GetPrometheusTargetsTmpJobArrayInput is an input type that accepts GetPrometheusTargetsTmpJobArray and GetPrometheusTargetsTmpJobArrayOutput values.
+// You can construct a concrete instance of `GetPrometheusTargetsTmpJobArrayInput` via:
+//
+//	GetPrometheusTargetsTmpJobArray{ GetPrometheusTargetsTmpJobArgs{...} }
+type GetPrometheusTargetsTmpJobArrayInput interface {
+	pulumi.Input
+
+	ToGetPrometheusTargetsTmpJobArrayOutput() GetPrometheusTargetsTmpJobArrayOutput
+	ToGetPrometheusTargetsTmpJobArrayOutputWithContext(context.Context) GetPrometheusTargetsTmpJobArrayOutput
+}
+
+type GetPrometheusTargetsTmpJobArray []GetPrometheusTargetsTmpJobInput
+
+func (GetPrometheusTargetsTmpJobArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPrometheusTargetsTmpJob)(nil)).Elem()
+}
+
+func (i GetPrometheusTargetsTmpJobArray) ToGetPrometheusTargetsTmpJobArrayOutput() GetPrometheusTargetsTmpJobArrayOutput {
+	return i.ToGetPrometheusTargetsTmpJobArrayOutputWithContext(context.Background())
+}
+
+func (i GetPrometheusTargetsTmpJobArray) ToGetPrometheusTargetsTmpJobArrayOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpJobArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPrometheusTargetsTmpJobArrayOutput)
+}
+
+type GetPrometheusTargetsTmpJobOutput struct{ *pulumi.OutputState }
+
+func (GetPrometheusTargetsTmpJobOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPrometheusTargetsTmpJob)(nil)).Elem()
+}
+
+func (o GetPrometheusTargetsTmpJobOutput) ToGetPrometheusTargetsTmpJobOutput() GetPrometheusTargetsTmpJobOutput {
+	return o
+}
+
+func (o GetPrometheusTargetsTmpJobOutput) ToGetPrometheusTargetsTmpJobOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpJobOutput {
+	return o
+}
+
+// Name of the job.
+func (o GetPrometheusTargetsTmpJobOutput) JobName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpJob) string { return v.JobName }).(pulumi.StringOutput)
+}
+
+// List of targets of the job.
+func (o GetPrometheusTargetsTmpJobOutput) Targets() GetPrometheusTargetsTmpJobTargetArrayOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpJob) []GetPrometheusTargetsTmpJobTarget { return v.Targets }).(GetPrometheusTargetsTmpJobTargetArrayOutput)
+}
+
+// Total number of targets.
+func (o GetPrometheusTargetsTmpJobOutput) Total() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpJob) int { return v.Total }).(pulumi.IntOutput)
+}
+
+// Total number of healthy targets.
+func (o GetPrometheusTargetsTmpJobOutput) Up() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpJob) int { return v.Up }).(pulumi.IntOutput)
+}
+
+type GetPrometheusTargetsTmpJobArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPrometheusTargetsTmpJobArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPrometheusTargetsTmpJob)(nil)).Elem()
+}
+
+func (o GetPrometheusTargetsTmpJobArrayOutput) ToGetPrometheusTargetsTmpJobArrayOutput() GetPrometheusTargetsTmpJobArrayOutput {
+	return o
+}
+
+func (o GetPrometheusTargetsTmpJobArrayOutput) ToGetPrometheusTargetsTmpJobArrayOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpJobArrayOutput {
+	return o
+}
+
+func (o GetPrometheusTargetsTmpJobArrayOutput) Index(i pulumi.IntInput) GetPrometheusTargetsTmpJobOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPrometheusTargetsTmpJob {
+		return vs[0].([]GetPrometheusTargetsTmpJob)[vs[1].(int)]
+	}).(GetPrometheusTargetsTmpJobOutput)
+}
+
+type GetPrometheusTargetsTmpJobTarget struct {
+	// Current status of the target. Supported values: up (healthy), down (unhealthy), unknown (unknown).
+	State string `pulumi:"state"`
+	// URL of the scrape target.
+	Url string `pulumi:"url"`
+}
+
+// GetPrometheusTargetsTmpJobTargetInput is an input type that accepts GetPrometheusTargetsTmpJobTargetArgs and GetPrometheusTargetsTmpJobTargetOutput values.
+// You can construct a concrete instance of `GetPrometheusTargetsTmpJobTargetInput` via:
+//
+//	GetPrometheusTargetsTmpJobTargetArgs{...}
+type GetPrometheusTargetsTmpJobTargetInput interface {
+	pulumi.Input
+
+	ToGetPrometheusTargetsTmpJobTargetOutput() GetPrometheusTargetsTmpJobTargetOutput
+	ToGetPrometheusTargetsTmpJobTargetOutputWithContext(context.Context) GetPrometheusTargetsTmpJobTargetOutput
+}
+
+type GetPrometheusTargetsTmpJobTargetArgs struct {
+	// Current status of the target. Supported values: up (healthy), down (unhealthy), unknown (unknown).
+	State pulumi.StringInput `pulumi:"state"`
+	// URL of the scrape target.
+	Url pulumi.StringInput `pulumi:"url"`
+}
+
+func (GetPrometheusTargetsTmpJobTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPrometheusTargetsTmpJobTarget)(nil)).Elem()
+}
+
+func (i GetPrometheusTargetsTmpJobTargetArgs) ToGetPrometheusTargetsTmpJobTargetOutput() GetPrometheusTargetsTmpJobTargetOutput {
+	return i.ToGetPrometheusTargetsTmpJobTargetOutputWithContext(context.Background())
+}
+
+func (i GetPrometheusTargetsTmpJobTargetArgs) ToGetPrometheusTargetsTmpJobTargetOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpJobTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPrometheusTargetsTmpJobTargetOutput)
+}
+
+// GetPrometheusTargetsTmpJobTargetArrayInput is an input type that accepts GetPrometheusTargetsTmpJobTargetArray and GetPrometheusTargetsTmpJobTargetArrayOutput values.
+// You can construct a concrete instance of `GetPrometheusTargetsTmpJobTargetArrayInput` via:
+//
+//	GetPrometheusTargetsTmpJobTargetArray{ GetPrometheusTargetsTmpJobTargetArgs{...} }
+type GetPrometheusTargetsTmpJobTargetArrayInput interface {
+	pulumi.Input
+
+	ToGetPrometheusTargetsTmpJobTargetArrayOutput() GetPrometheusTargetsTmpJobTargetArrayOutput
+	ToGetPrometheusTargetsTmpJobTargetArrayOutputWithContext(context.Context) GetPrometheusTargetsTmpJobTargetArrayOutput
+}
+
+type GetPrometheusTargetsTmpJobTargetArray []GetPrometheusTargetsTmpJobTargetInput
+
+func (GetPrometheusTargetsTmpJobTargetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPrometheusTargetsTmpJobTarget)(nil)).Elem()
+}
+
+func (i GetPrometheusTargetsTmpJobTargetArray) ToGetPrometheusTargetsTmpJobTargetArrayOutput() GetPrometheusTargetsTmpJobTargetArrayOutput {
+	return i.ToGetPrometheusTargetsTmpJobTargetArrayOutputWithContext(context.Background())
+}
+
+func (i GetPrometheusTargetsTmpJobTargetArray) ToGetPrometheusTargetsTmpJobTargetArrayOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpJobTargetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPrometheusTargetsTmpJobTargetArrayOutput)
+}
+
+type GetPrometheusTargetsTmpJobTargetOutput struct{ *pulumi.OutputState }
+
+func (GetPrometheusTargetsTmpJobTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPrometheusTargetsTmpJobTarget)(nil)).Elem()
+}
+
+func (o GetPrometheusTargetsTmpJobTargetOutput) ToGetPrometheusTargetsTmpJobTargetOutput() GetPrometheusTargetsTmpJobTargetOutput {
+	return o
+}
+
+func (o GetPrometheusTargetsTmpJobTargetOutput) ToGetPrometheusTargetsTmpJobTargetOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpJobTargetOutput {
+	return o
+}
+
+// Current status of the target. Supported values: up (healthy), down (unhealthy), unknown (unknown).
+func (o GetPrometheusTargetsTmpJobTargetOutput) State() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpJobTarget) string { return v.State }).(pulumi.StringOutput)
+}
+
+// URL of the scrape target.
+func (o GetPrometheusTargetsTmpJobTargetOutput) Url() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPrometheusTargetsTmpJobTarget) string { return v.Url }).(pulumi.StringOutput)
+}
+
+type GetPrometheusTargetsTmpJobTargetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPrometheusTargetsTmpJobTargetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPrometheusTargetsTmpJobTarget)(nil)).Elem()
+}
+
+func (o GetPrometheusTargetsTmpJobTargetArrayOutput) ToGetPrometheusTargetsTmpJobTargetArrayOutput() GetPrometheusTargetsTmpJobTargetArrayOutput {
+	return o
+}
+
+func (o GetPrometheusTargetsTmpJobTargetArrayOutput) ToGetPrometheusTargetsTmpJobTargetArrayOutputWithContext(ctx context.Context) GetPrometheusTargetsTmpJobTargetArrayOutput {
+	return o
+}
+
+func (o GetPrometheusTargetsTmpJobTargetArrayOutput) Index(i pulumi.IntInput) GetPrometheusTargetsTmpJobTargetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPrometheusTargetsTmpJobTarget {
+		return vs[0].([]GetPrometheusTargetsTmpJobTarget)[vs[1].(int)]
+	}).(GetPrometheusTargetsTmpJobTargetOutput)
+}
+
 type GetStatisticDataCondition struct {
 	// Dimension.
 	Key string `pulumi:"key"`
@@ -26493,6 +27025,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDataListArrayInput)(nil)).Elem(), GetDataListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDispenseRegionRegionListInput)(nil)).Elem(), GetDispenseRegionRegionListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetDispenseRegionRegionListArrayInput)(nil)).Elem(), GetDispenseRegionRegionListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetExporterIntegrationsIntegrationSetInput)(nil)).Elem(), GetExporterIntegrationsIntegrationSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetExporterIntegrationsIntegrationSetArrayInput)(nil)).Elem(), GetExporterIntegrationsIntegrationSetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExtMetricExtMetricListInput)(nil)).Elem(), GetExtMetricExtMetricListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetExtMetricExtMetricListArrayInput)(nil)).Elem(), GetExtMetricExtMetricListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetGrafanaPluginOverviewsPluginSetInput)(nil)).Elem(), GetGrafanaPluginOverviewsPluginSetArgs{})
@@ -26527,6 +27061,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProductEventListGroupInfoArrayInput)(nil)).Elem(), GetProductEventListGroupInfoArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProductNamespaceListInput)(nil)).Elem(), GetProductNamespaceListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProductNamespaceListArrayInput)(nil)).Elem(), GetProductNamespaceListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPrometheusTargetsTmpFilterInput)(nil)).Elem(), GetPrometheusTargetsTmpFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPrometheusTargetsTmpFilterArrayInput)(nil)).Elem(), GetPrometheusTargetsTmpFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPrometheusTargetsTmpJobInput)(nil)).Elem(), GetPrometheusTargetsTmpJobArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPrometheusTargetsTmpJobArrayInput)(nil)).Elem(), GetPrometheusTargetsTmpJobArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPrometheusTargetsTmpJobTargetInput)(nil)).Elem(), GetPrometheusTargetsTmpJobTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPrometheusTargetsTmpJobTargetArrayInput)(nil)).Elem(), GetPrometheusTargetsTmpJobTargetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStatisticDataConditionInput)(nil)).Elem(), GetStatisticDataConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStatisticDataConditionArrayInput)(nil)).Elem(), GetStatisticDataConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStatisticDataDataInput)(nil)).Elem(), GetStatisticDataDataArgs{})
@@ -26829,6 +27369,8 @@ func init() {
 	pulumi.RegisterOutputType(GetDataListArrayOutput{})
 	pulumi.RegisterOutputType(GetDispenseRegionRegionListOutput{})
 	pulumi.RegisterOutputType(GetDispenseRegionRegionListArrayOutput{})
+	pulumi.RegisterOutputType(GetExporterIntegrationsIntegrationSetOutput{})
+	pulumi.RegisterOutputType(GetExporterIntegrationsIntegrationSetArrayOutput{})
 	pulumi.RegisterOutputType(GetExtMetricExtMetricListOutput{})
 	pulumi.RegisterOutputType(GetExtMetricExtMetricListArrayOutput{})
 	pulumi.RegisterOutputType(GetGrafanaPluginOverviewsPluginSetOutput{})
@@ -26863,6 +27405,12 @@ func init() {
 	pulumi.RegisterOutputType(GetProductEventListGroupInfoArrayOutput{})
 	pulumi.RegisterOutputType(GetProductNamespaceListOutput{})
 	pulumi.RegisterOutputType(GetProductNamespaceListArrayOutput{})
+	pulumi.RegisterOutputType(GetPrometheusTargetsTmpFilterOutput{})
+	pulumi.RegisterOutputType(GetPrometheusTargetsTmpFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetPrometheusTargetsTmpJobOutput{})
+	pulumi.RegisterOutputType(GetPrometheusTargetsTmpJobArrayOutput{})
+	pulumi.RegisterOutputType(GetPrometheusTargetsTmpJobTargetOutput{})
+	pulumi.RegisterOutputType(GetPrometheusTargetsTmpJobTargetArrayOutput{})
 	pulumi.RegisterOutputType(GetStatisticDataConditionOutput{})
 	pulumi.RegisterOutputType(GetStatisticDataConditionArrayOutput{})
 	pulumi.RegisterOutputType(GetStatisticDataDataOutput{})

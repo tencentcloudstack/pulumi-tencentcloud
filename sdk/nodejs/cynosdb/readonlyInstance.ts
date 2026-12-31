@@ -94,6 +94,10 @@ export class ReadonlyInstance extends pulumi.CustomResource {
     }
 
     /**
+     * Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+     */
+    declare public readonly autoVoucher: pulumi.Output<number | undefined>;
+    /**
      * Cluster ID which the readonly instance belongs to.
      */
     declare public readonly clusterId: pulumi.Output<string>;
@@ -155,6 +159,7 @@ export class ReadonlyInstance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as ReadonlyInstanceState | undefined;
+            resourceInputs["autoVoucher"] = state?.autoVoucher;
             resourceInputs["clusterId"] = state?.clusterId;
             resourceInputs["forceDelete"] = state?.forceDelete;
             resourceInputs["instanceCpuCore"] = state?.instanceCpuCore;
@@ -175,6 +180,7 @@ export class ReadonlyInstance extends pulumi.CustomResource {
             if (args?.instanceName === undefined && !opts.urn) {
                 throw new Error("Missing required property 'instanceName'");
             }
+            resourceInputs["autoVoucher"] = args?.autoVoucher;
             resourceInputs["clusterId"] = args?.clusterId;
             resourceInputs["forceDelete"] = args?.forceDelete;
             resourceInputs["instanceCpuCore"] = args?.instanceCpuCore;
@@ -197,6 +203,10 @@ export class ReadonlyInstance extends pulumi.CustomResource {
  * Input properties used for looking up and filtering ReadonlyInstance resources.
  */
 export interface ReadonlyInstanceState {
+    /**
+     * Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+     */
+    autoVoucher?: pulumi.Input<number | undefined>;
     /**
      * Cluster ID which the readonly instance belongs to.
      */
@@ -251,6 +261,10 @@ export interface ReadonlyInstanceState {
  * The set of arguments for constructing a ReadonlyInstance resource.
  */
 export interface ReadonlyInstanceArgs {
+    /**
+     * Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+     */
+    autoVoucher?: pulumi.Input<number | undefined>;
     /**
      * Cluster ID which the readonly instance belongs to.
      */

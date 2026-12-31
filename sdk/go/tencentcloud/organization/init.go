@@ -21,6 +21,10 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "tencentcloud:Organization/attachPolicy:AttachPolicy":
+		r = &AttachPolicy{}
+	case "tencentcloud:Organization/enablePolicyType:EnablePolicyType":
+		r = &EnablePolicyType{}
 	case "tencentcloud:Organization/externalSamlIdentityProvider:ExternalSamlIdentityProvider":
 		r = &ExternalSamlIdentityProvider{}
 	case "tencentcloud:Organization/instance:Instance":
@@ -55,6 +59,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &OrgShareUnitNode{}
 	case "tencentcloud:Organization/orgShareUnitResource:OrgShareUnitResource":
 		r = &OrgShareUnitResource{}
+	case "tencentcloud:Organization/policy:Policy":
+		r = &Policy{}
 	case "tencentcloud:Organization/policySubAccountAttachment:PolicySubAccountAttachment":
 		r = &PolicySubAccountAttachment{}
 	case "tencentcloud:Organization/quitOrganizationOperation:QuitOrganizationOperation":
@@ -74,6 +80,16 @@ func init() {
 	if err != nil {
 		version = semver.Version{Major: 1}
 	}
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Organization/attachPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Organization/enablePolicyType",
+		&module{version},
+	)
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Organization/externalSamlIdentityProvider",
@@ -157,6 +173,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"tencentcloud",
 		"Organization/orgShareUnitResource",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"tencentcloud",
+		"Organization/policy",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

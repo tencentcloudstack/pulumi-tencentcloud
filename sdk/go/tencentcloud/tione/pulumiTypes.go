@@ -8370,6 +8370,11777 @@ func (o ModelServiceVolumeMountPublicDataSourcePtrOutput) SubPath() pulumi.Strin
 	}).(pulumi.StringPtrOutput)
 }
 
+type NotebookDataConfig struct {
+	// CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+	CbsSource *NotebookDataConfigCbsSource `pulumi:"cbsSource"`
+	// Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+	CfsSource *NotebookDataConfigCfsSource `pulumi:"cfsSource"`
+	// TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+	CfsTurboSource *NotebookDataConfigCfsTurboSource `pulumi:"cfsTurboSource"`
+	// Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+	CosSource *NotebookDataConfigCosSource `pulumi:"cosSource"`
+	// Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+	DataSetSource *NotebookDataConfigDataSetSource `pulumi:"dataSetSource"`
+	// DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+	DataSourceType string `pulumi:"dataSourceType"`
+	// Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+	DataSourceUsage *string `pulumi:"dataSourceUsage"`
+	// GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+	GooseFsSource *NotebookDataConfigGooseFsSource `pulumi:"gooseFsSource"`
+	// goosefsx client id.
+	GooseFsxClientClusterId *string `pulumi:"gooseFsxClientClusterId"`
+	// Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+	HdfsSource *NotebookDataConfigHdfsSource `pulumi:"hdfsSource"`
+	// Host path information.
+	HostPathSource *NotebookDataConfigHostPathSource `pulumi:"hostPathSource"`
+	// Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+	LocalDiskSource *NotebookDataConfigLocalDiskSource `pulumi:"localDiskSource"`
+	// Mapping path.
+	MappingPath string `pulumi:"mappingPath"`
+	// Preloaded file.
+	PreloadFileSource *NotebookDataConfigPreloadFileSource `pulumi:"preloadFileSource"`
+	// Public cloud data source.
+	PublicDataSource *NotebookDataConfigPublicDataSource `pulumi:"publicDataSource"`
+	// Whether it is a read-only storage.
+	ReadOnly *bool `pulumi:"readOnly"`
+}
+
+// NotebookDataConfigInput is an input type that accepts NotebookDataConfigArgs and NotebookDataConfigOutput values.
+// You can construct a concrete instance of `NotebookDataConfigInput` via:
+//
+//	NotebookDataConfigArgs{...}
+type NotebookDataConfigInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigOutput() NotebookDataConfigOutput
+	ToNotebookDataConfigOutputWithContext(context.Context) NotebookDataConfigOutput
+}
+
+type NotebookDataConfigArgs struct {
+	// CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+	CbsSource NotebookDataConfigCbsSourcePtrInput `pulumi:"cbsSource"`
+	// Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+	CfsSource NotebookDataConfigCfsSourcePtrInput `pulumi:"cfsSource"`
+	// TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+	CfsTurboSource NotebookDataConfigCfsTurboSourcePtrInput `pulumi:"cfsTurboSource"`
+	// Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+	CosSource NotebookDataConfigCosSourcePtrInput `pulumi:"cosSource"`
+	// Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+	DataSetSource NotebookDataConfigDataSetSourcePtrInput `pulumi:"dataSetSource"`
+	// DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+	DataSourceType pulumi.StringInput `pulumi:"dataSourceType"`
+	// Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+	DataSourceUsage pulumi.StringPtrInput `pulumi:"dataSourceUsage"`
+	// GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+	GooseFsSource NotebookDataConfigGooseFsSourcePtrInput `pulumi:"gooseFsSource"`
+	// goosefsx client id.
+	GooseFsxClientClusterId pulumi.StringPtrInput `pulumi:"gooseFsxClientClusterId"`
+	// Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+	HdfsSource NotebookDataConfigHdfsSourcePtrInput `pulumi:"hdfsSource"`
+	// Host path information.
+	HostPathSource NotebookDataConfigHostPathSourcePtrInput `pulumi:"hostPathSource"`
+	// Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+	LocalDiskSource NotebookDataConfigLocalDiskSourcePtrInput `pulumi:"localDiskSource"`
+	// Mapping path.
+	MappingPath pulumi.StringInput `pulumi:"mappingPath"`
+	// Preloaded file.
+	PreloadFileSource NotebookDataConfigPreloadFileSourcePtrInput `pulumi:"preloadFileSource"`
+	// Public cloud data source.
+	PublicDataSource NotebookDataConfigPublicDataSourcePtrInput `pulumi:"publicDataSource"`
+	// Whether it is a read-only storage.
+	ReadOnly pulumi.BoolPtrInput `pulumi:"readOnly"`
+}
+
+func (NotebookDataConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfig)(nil)).Elem()
+}
+
+func (i NotebookDataConfigArgs) ToNotebookDataConfigOutput() NotebookDataConfigOutput {
+	return i.ToNotebookDataConfigOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigArgs) ToNotebookDataConfigOutputWithContext(ctx context.Context) NotebookDataConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigOutput)
+}
+
+// NotebookDataConfigArrayInput is an input type that accepts NotebookDataConfigArray and NotebookDataConfigArrayOutput values.
+// You can construct a concrete instance of `NotebookDataConfigArrayInput` via:
+//
+//	NotebookDataConfigArray{ NotebookDataConfigArgs{...} }
+type NotebookDataConfigArrayInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigArrayOutput() NotebookDataConfigArrayOutput
+	ToNotebookDataConfigArrayOutputWithContext(context.Context) NotebookDataConfigArrayOutput
+}
+
+type NotebookDataConfigArray []NotebookDataConfigInput
+
+func (NotebookDataConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotebookDataConfig)(nil)).Elem()
+}
+
+func (i NotebookDataConfigArray) ToNotebookDataConfigArrayOutput() NotebookDataConfigArrayOutput {
+	return i.ToNotebookDataConfigArrayOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigArray) ToNotebookDataConfigArrayOutputWithContext(ctx context.Context) NotebookDataConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigArrayOutput)
+}
+
+type NotebookDataConfigOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfig)(nil)).Elem()
+}
+
+func (o NotebookDataConfigOutput) ToNotebookDataConfigOutput() NotebookDataConfigOutput {
+	return o
+}
+
+func (o NotebookDataConfigOutput) ToNotebookDataConfigOutputWithContext(ctx context.Context) NotebookDataConfigOutput {
+	return o
+}
+
+// CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) CbsSource() NotebookDataConfigCbsSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigCbsSource { return v.CbsSource }).(NotebookDataConfigCbsSourcePtrOutput)
+}
+
+// Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) CfsSource() NotebookDataConfigCfsSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigCfsSource { return v.CfsSource }).(NotebookDataConfigCfsSourcePtrOutput)
+}
+
+// TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) CfsTurboSource() NotebookDataConfigCfsTurboSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigCfsTurboSource { return v.CfsTurboSource }).(NotebookDataConfigCfsTurboSourcePtrOutput)
+}
+
+// Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) CosSource() NotebookDataConfigCosSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigCosSource { return v.CosSource }).(NotebookDataConfigCosSourcePtrOutput)
+}
+
+// Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) DataSetSource() NotebookDataConfigDataSetSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigDataSetSource { return v.DataSetSource }).(NotebookDataConfigDataSetSourcePtrOutput)
+}
+
+// DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) DataSourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfig) string { return v.DataSourceType }).(pulumi.StringOutput)
+}
+
+// Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) DataSourceUsage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *string { return v.DataSourceUsage }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) GooseFsSource() NotebookDataConfigGooseFsSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigGooseFsSource { return v.GooseFsSource }).(NotebookDataConfigGooseFsSourcePtrOutput)
+}
+
+// goosefsx client id.
+func (o NotebookDataConfigOutput) GooseFsxClientClusterId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *string { return v.GooseFsxClientClusterId }).(pulumi.StringPtrOutput)
+}
+
+// Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) HdfsSource() NotebookDataConfigHdfsSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigHdfsSource { return v.HdfsSource }).(NotebookDataConfigHdfsSourcePtrOutput)
+}
+
+// Host path information.
+func (o NotebookDataConfigOutput) HostPathSource() NotebookDataConfigHostPathSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigHostPathSource { return v.HostPathSource }).(NotebookDataConfigHostPathSourcePtrOutput)
+}
+
+// Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigOutput) LocalDiskSource() NotebookDataConfigLocalDiskSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigLocalDiskSource { return v.LocalDiskSource }).(NotebookDataConfigLocalDiskSourcePtrOutput)
+}
+
+// Mapping path.
+func (o NotebookDataConfigOutput) MappingPath() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfig) string { return v.MappingPath }).(pulumi.StringOutput)
+}
+
+// Preloaded file.
+func (o NotebookDataConfigOutput) PreloadFileSource() NotebookDataConfigPreloadFileSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigPreloadFileSource { return v.PreloadFileSource }).(NotebookDataConfigPreloadFileSourcePtrOutput)
+}
+
+// Public cloud data source.
+func (o NotebookDataConfigOutput) PublicDataSource() NotebookDataConfigPublicDataSourcePtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *NotebookDataConfigPublicDataSource { return v.PublicDataSource }).(NotebookDataConfigPublicDataSourcePtrOutput)
+}
+
+// Whether it is a read-only storage.
+func (o NotebookDataConfigOutput) ReadOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfig) *bool { return v.ReadOnly }).(pulumi.BoolPtrOutput)
+}
+
+type NotebookDataConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotebookDataConfig)(nil)).Elem()
+}
+
+func (o NotebookDataConfigArrayOutput) ToNotebookDataConfigArrayOutput() NotebookDataConfigArrayOutput {
+	return o
+}
+
+func (o NotebookDataConfigArrayOutput) ToNotebookDataConfigArrayOutputWithContext(ctx context.Context) NotebookDataConfigArrayOutput {
+	return o
+}
+
+func (o NotebookDataConfigArrayOutput) Index(i pulumi.IntInput) NotebookDataConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotebookDataConfig {
+		return vs[0].([]NotebookDataConfig)[vs[1].(int)]
+	}).(NotebookDataConfigOutput)
+}
+
+type NotebookDataConfigCbsSource struct {
+	// Storage size.
+	VolumeSizeInGb int `pulumi:"volumeSizeInGb"`
+}
+
+// NotebookDataConfigCbsSourceInput is an input type that accepts NotebookDataConfigCbsSourceArgs and NotebookDataConfigCbsSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigCbsSourceInput` via:
+//
+//	NotebookDataConfigCbsSourceArgs{...}
+type NotebookDataConfigCbsSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigCbsSourceOutput() NotebookDataConfigCbsSourceOutput
+	ToNotebookDataConfigCbsSourceOutputWithContext(context.Context) NotebookDataConfigCbsSourceOutput
+}
+
+type NotebookDataConfigCbsSourceArgs struct {
+	// Storage size.
+	VolumeSizeInGb pulumi.IntInput `pulumi:"volumeSizeInGb"`
+}
+
+func (NotebookDataConfigCbsSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigCbsSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigCbsSourceArgs) ToNotebookDataConfigCbsSourceOutput() NotebookDataConfigCbsSourceOutput {
+	return i.ToNotebookDataConfigCbsSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigCbsSourceArgs) ToNotebookDataConfigCbsSourceOutputWithContext(ctx context.Context) NotebookDataConfigCbsSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCbsSourceOutput)
+}
+
+func (i NotebookDataConfigCbsSourceArgs) ToNotebookDataConfigCbsSourcePtrOutput() NotebookDataConfigCbsSourcePtrOutput {
+	return i.ToNotebookDataConfigCbsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigCbsSourceArgs) ToNotebookDataConfigCbsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCbsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCbsSourceOutput).ToNotebookDataConfigCbsSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigCbsSourcePtrInput is an input type that accepts NotebookDataConfigCbsSourceArgs, NotebookDataConfigCbsSourcePtr and NotebookDataConfigCbsSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigCbsSourcePtrInput` via:
+//
+//	        NotebookDataConfigCbsSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigCbsSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigCbsSourcePtrOutput() NotebookDataConfigCbsSourcePtrOutput
+	ToNotebookDataConfigCbsSourcePtrOutputWithContext(context.Context) NotebookDataConfigCbsSourcePtrOutput
+}
+
+type notebookDataConfigCbsSourcePtrType NotebookDataConfigCbsSourceArgs
+
+func NotebookDataConfigCbsSourcePtr(v *NotebookDataConfigCbsSourceArgs) NotebookDataConfigCbsSourcePtrInput {
+	return (*notebookDataConfigCbsSourcePtrType)(v)
+}
+
+func (*notebookDataConfigCbsSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigCbsSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigCbsSourcePtrType) ToNotebookDataConfigCbsSourcePtrOutput() NotebookDataConfigCbsSourcePtrOutput {
+	return i.ToNotebookDataConfigCbsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigCbsSourcePtrType) ToNotebookDataConfigCbsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCbsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCbsSourcePtrOutput)
+}
+
+type NotebookDataConfigCbsSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigCbsSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigCbsSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigCbsSourceOutput) ToNotebookDataConfigCbsSourceOutput() NotebookDataConfigCbsSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigCbsSourceOutput) ToNotebookDataConfigCbsSourceOutputWithContext(ctx context.Context) NotebookDataConfigCbsSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigCbsSourceOutput) ToNotebookDataConfigCbsSourcePtrOutput() NotebookDataConfigCbsSourcePtrOutput {
+	return o.ToNotebookDataConfigCbsSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigCbsSourceOutput) ToNotebookDataConfigCbsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCbsSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigCbsSource) *NotebookDataConfigCbsSource {
+		return &v
+	}).(NotebookDataConfigCbsSourcePtrOutput)
+}
+
+// Storage size.
+func (o NotebookDataConfigCbsSourceOutput) VolumeSizeInGb() pulumi.IntOutput {
+	return o.ApplyT(func(v NotebookDataConfigCbsSource) int { return v.VolumeSizeInGb }).(pulumi.IntOutput)
+}
+
+type NotebookDataConfigCbsSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigCbsSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigCbsSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigCbsSourcePtrOutput) ToNotebookDataConfigCbsSourcePtrOutput() NotebookDataConfigCbsSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigCbsSourcePtrOutput) ToNotebookDataConfigCbsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCbsSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigCbsSourcePtrOutput) Elem() NotebookDataConfigCbsSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCbsSource) NotebookDataConfigCbsSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigCbsSource
+		return ret
+	}).(NotebookDataConfigCbsSourceOutput)
+}
+
+// Storage size.
+func (o NotebookDataConfigCbsSourcePtrOutput) VolumeSizeInGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCbsSource) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.VolumeSizeInGb
+	}).(pulumi.IntPtrOutput)
+}
+
+type NotebookDataConfigCfsSource struct {
+	// CFS instance ID.
+	Id string `pulumi:"id"`
+	// Whether it is a platform preset storage.
+	IsPresetStorage *bool `pulumi:"isPresetStorage"`
+	// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+	MountType *string `pulumi:"mountType"`
+	// Storage path.
+	Path string `pulumi:"path"`
+	// Protocol. Valid values: NFS and TURBO.
+	Protocol *string `pulumi:"protocol"`
+}
+
+// NotebookDataConfigCfsSourceInput is an input type that accepts NotebookDataConfigCfsSourceArgs and NotebookDataConfigCfsSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigCfsSourceInput` via:
+//
+//	NotebookDataConfigCfsSourceArgs{...}
+type NotebookDataConfigCfsSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigCfsSourceOutput() NotebookDataConfigCfsSourceOutput
+	ToNotebookDataConfigCfsSourceOutputWithContext(context.Context) NotebookDataConfigCfsSourceOutput
+}
+
+type NotebookDataConfigCfsSourceArgs struct {
+	// CFS instance ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Whether it is a platform preset storage.
+	IsPresetStorage pulumi.BoolPtrInput `pulumi:"isPresetStorage"`
+	// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+	MountType pulumi.StringPtrInput `pulumi:"mountType"`
+	// Storage path.
+	Path pulumi.StringInput `pulumi:"path"`
+	// Protocol. Valid values: NFS and TURBO.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+}
+
+func (NotebookDataConfigCfsSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigCfsSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigCfsSourceArgs) ToNotebookDataConfigCfsSourceOutput() NotebookDataConfigCfsSourceOutput {
+	return i.ToNotebookDataConfigCfsSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigCfsSourceArgs) ToNotebookDataConfigCfsSourceOutputWithContext(ctx context.Context) NotebookDataConfigCfsSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCfsSourceOutput)
+}
+
+func (i NotebookDataConfigCfsSourceArgs) ToNotebookDataConfigCfsSourcePtrOutput() NotebookDataConfigCfsSourcePtrOutput {
+	return i.ToNotebookDataConfigCfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigCfsSourceArgs) ToNotebookDataConfigCfsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCfsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCfsSourceOutput).ToNotebookDataConfigCfsSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigCfsSourcePtrInput is an input type that accepts NotebookDataConfigCfsSourceArgs, NotebookDataConfigCfsSourcePtr and NotebookDataConfigCfsSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigCfsSourcePtrInput` via:
+//
+//	        NotebookDataConfigCfsSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigCfsSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigCfsSourcePtrOutput() NotebookDataConfigCfsSourcePtrOutput
+	ToNotebookDataConfigCfsSourcePtrOutputWithContext(context.Context) NotebookDataConfigCfsSourcePtrOutput
+}
+
+type notebookDataConfigCfsSourcePtrType NotebookDataConfigCfsSourceArgs
+
+func NotebookDataConfigCfsSourcePtr(v *NotebookDataConfigCfsSourceArgs) NotebookDataConfigCfsSourcePtrInput {
+	return (*notebookDataConfigCfsSourcePtrType)(v)
+}
+
+func (*notebookDataConfigCfsSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigCfsSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigCfsSourcePtrType) ToNotebookDataConfigCfsSourcePtrOutput() NotebookDataConfigCfsSourcePtrOutput {
+	return i.ToNotebookDataConfigCfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigCfsSourcePtrType) ToNotebookDataConfigCfsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCfsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCfsSourcePtrOutput)
+}
+
+type NotebookDataConfigCfsSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigCfsSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigCfsSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigCfsSourceOutput) ToNotebookDataConfigCfsSourceOutput() NotebookDataConfigCfsSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigCfsSourceOutput) ToNotebookDataConfigCfsSourceOutputWithContext(ctx context.Context) NotebookDataConfigCfsSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigCfsSourceOutput) ToNotebookDataConfigCfsSourcePtrOutput() NotebookDataConfigCfsSourcePtrOutput {
+	return o.ToNotebookDataConfigCfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigCfsSourceOutput) ToNotebookDataConfigCfsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCfsSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigCfsSource) *NotebookDataConfigCfsSource {
+		return &v
+	}).(NotebookDataConfigCfsSourcePtrOutput)
+}
+
+// CFS instance ID.
+func (o NotebookDataConfigCfsSourceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfigCfsSource) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether it is a platform preset storage.
+func (o NotebookDataConfigCfsSourceOutput) IsPresetStorage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigCfsSource) *bool { return v.IsPresetStorage }).(pulumi.BoolPtrOutput)
+}
+
+// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigCfsSourceOutput) MountType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigCfsSource) *string { return v.MountType }).(pulumi.StringPtrOutput)
+}
+
+// Storage path.
+func (o NotebookDataConfigCfsSourceOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfigCfsSource) string { return v.Path }).(pulumi.StringOutput)
+}
+
+// Protocol. Valid values: NFS and TURBO.
+func (o NotebookDataConfigCfsSourceOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigCfsSource) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigCfsSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigCfsSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigCfsSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigCfsSourcePtrOutput) ToNotebookDataConfigCfsSourcePtrOutput() NotebookDataConfigCfsSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigCfsSourcePtrOutput) ToNotebookDataConfigCfsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCfsSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigCfsSourcePtrOutput) Elem() NotebookDataConfigCfsSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCfsSource) NotebookDataConfigCfsSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigCfsSource
+		return ret
+	}).(NotebookDataConfigCfsSourceOutput)
+}
+
+// CFS instance ID.
+func (o NotebookDataConfigCfsSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether it is a platform preset storage.
+func (o NotebookDataConfigCfsSourcePtrOutput) IsPresetStorage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCfsSource) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsPresetStorage
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigCfsSourcePtrOutput) MountType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Storage path.
+func (o NotebookDataConfigCfsSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Protocol. Valid values: NFS and TURBO.
+func (o NotebookDataConfigCfsSourcePtrOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Protocol
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigCfsTurboSource struct {
+	// CFSTurbo instance ID.
+	Id *string `pulumi:"id"`
+	// CFSTurbo path.
+	Path *string `pulumi:"path"`
+}
+
+// NotebookDataConfigCfsTurboSourceInput is an input type that accepts NotebookDataConfigCfsTurboSourceArgs and NotebookDataConfigCfsTurboSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigCfsTurboSourceInput` via:
+//
+//	NotebookDataConfigCfsTurboSourceArgs{...}
+type NotebookDataConfigCfsTurboSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigCfsTurboSourceOutput() NotebookDataConfigCfsTurboSourceOutput
+	ToNotebookDataConfigCfsTurboSourceOutputWithContext(context.Context) NotebookDataConfigCfsTurboSourceOutput
+}
+
+type NotebookDataConfigCfsTurboSourceArgs struct {
+	// CFSTurbo instance ID.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// CFSTurbo path.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+}
+
+func (NotebookDataConfigCfsTurboSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigCfsTurboSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigCfsTurboSourceArgs) ToNotebookDataConfigCfsTurboSourceOutput() NotebookDataConfigCfsTurboSourceOutput {
+	return i.ToNotebookDataConfigCfsTurboSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigCfsTurboSourceArgs) ToNotebookDataConfigCfsTurboSourceOutputWithContext(ctx context.Context) NotebookDataConfigCfsTurboSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCfsTurboSourceOutput)
+}
+
+func (i NotebookDataConfigCfsTurboSourceArgs) ToNotebookDataConfigCfsTurboSourcePtrOutput() NotebookDataConfigCfsTurboSourcePtrOutput {
+	return i.ToNotebookDataConfigCfsTurboSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigCfsTurboSourceArgs) ToNotebookDataConfigCfsTurboSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCfsTurboSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCfsTurboSourceOutput).ToNotebookDataConfigCfsTurboSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigCfsTurboSourcePtrInput is an input type that accepts NotebookDataConfigCfsTurboSourceArgs, NotebookDataConfigCfsTurboSourcePtr and NotebookDataConfigCfsTurboSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigCfsTurboSourcePtrInput` via:
+//
+//	        NotebookDataConfigCfsTurboSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigCfsTurboSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigCfsTurboSourcePtrOutput() NotebookDataConfigCfsTurboSourcePtrOutput
+	ToNotebookDataConfigCfsTurboSourcePtrOutputWithContext(context.Context) NotebookDataConfigCfsTurboSourcePtrOutput
+}
+
+type notebookDataConfigCfsTurboSourcePtrType NotebookDataConfigCfsTurboSourceArgs
+
+func NotebookDataConfigCfsTurboSourcePtr(v *NotebookDataConfigCfsTurboSourceArgs) NotebookDataConfigCfsTurboSourcePtrInput {
+	return (*notebookDataConfigCfsTurboSourcePtrType)(v)
+}
+
+func (*notebookDataConfigCfsTurboSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigCfsTurboSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigCfsTurboSourcePtrType) ToNotebookDataConfigCfsTurboSourcePtrOutput() NotebookDataConfigCfsTurboSourcePtrOutput {
+	return i.ToNotebookDataConfigCfsTurboSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigCfsTurboSourcePtrType) ToNotebookDataConfigCfsTurboSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCfsTurboSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCfsTurboSourcePtrOutput)
+}
+
+type NotebookDataConfigCfsTurboSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigCfsTurboSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigCfsTurboSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigCfsTurboSourceOutput) ToNotebookDataConfigCfsTurboSourceOutput() NotebookDataConfigCfsTurboSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigCfsTurboSourceOutput) ToNotebookDataConfigCfsTurboSourceOutputWithContext(ctx context.Context) NotebookDataConfigCfsTurboSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigCfsTurboSourceOutput) ToNotebookDataConfigCfsTurboSourcePtrOutput() NotebookDataConfigCfsTurboSourcePtrOutput {
+	return o.ToNotebookDataConfigCfsTurboSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigCfsTurboSourceOutput) ToNotebookDataConfigCfsTurboSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCfsTurboSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigCfsTurboSource) *NotebookDataConfigCfsTurboSource {
+		return &v
+	}).(NotebookDataConfigCfsTurboSourcePtrOutput)
+}
+
+// CFSTurbo instance ID.
+func (o NotebookDataConfigCfsTurboSourceOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigCfsTurboSource) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// CFSTurbo path.
+func (o NotebookDataConfigCfsTurboSourceOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigCfsTurboSource) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigCfsTurboSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigCfsTurboSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigCfsTurboSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigCfsTurboSourcePtrOutput) ToNotebookDataConfigCfsTurboSourcePtrOutput() NotebookDataConfigCfsTurboSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigCfsTurboSourcePtrOutput) ToNotebookDataConfigCfsTurboSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCfsTurboSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigCfsTurboSourcePtrOutput) Elem() NotebookDataConfigCfsTurboSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCfsTurboSource) NotebookDataConfigCfsTurboSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigCfsTurboSource
+		return ret
+	}).(NotebookDataConfigCfsTurboSourceOutput)
+}
+
+// CFSTurbo instance ID.
+func (o NotebookDataConfigCfsTurboSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCfsTurboSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// CFSTurbo path.
+func (o NotebookDataConfigCfsTurboSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCfsTurboSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigCosSource struct {
+	// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+	Bucket string `pulumi:"bucket"`
+	// COSFS custom mount parameters, used to override the cosfs2 default configuration.
+	MountParams *string `pulumi:"mountParams"`
+	// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+	Paths []string `pulumi:"paths"`
+	// Region.Note: This field may return null, indicating that no valid values can be obtained.
+	Region string `pulumi:"region"`
+}
+
+// NotebookDataConfigCosSourceInput is an input type that accepts NotebookDataConfigCosSourceArgs and NotebookDataConfigCosSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigCosSourceInput` via:
+//
+//	NotebookDataConfigCosSourceArgs{...}
+type NotebookDataConfigCosSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigCosSourceOutput() NotebookDataConfigCosSourceOutput
+	ToNotebookDataConfigCosSourceOutputWithContext(context.Context) NotebookDataConfigCosSourceOutput
+}
+
+type NotebookDataConfigCosSourceArgs struct {
+	// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+	Bucket pulumi.StringInput `pulumi:"bucket"`
+	// COSFS custom mount parameters, used to override the cosfs2 default configuration.
+	MountParams pulumi.StringPtrInput `pulumi:"mountParams"`
+	// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+	Paths pulumi.StringArrayInput `pulumi:"paths"`
+	// Region.Note: This field may return null, indicating that no valid values can be obtained.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (NotebookDataConfigCosSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigCosSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigCosSourceArgs) ToNotebookDataConfigCosSourceOutput() NotebookDataConfigCosSourceOutput {
+	return i.ToNotebookDataConfigCosSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigCosSourceArgs) ToNotebookDataConfigCosSourceOutputWithContext(ctx context.Context) NotebookDataConfigCosSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCosSourceOutput)
+}
+
+func (i NotebookDataConfigCosSourceArgs) ToNotebookDataConfigCosSourcePtrOutput() NotebookDataConfigCosSourcePtrOutput {
+	return i.ToNotebookDataConfigCosSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigCosSourceArgs) ToNotebookDataConfigCosSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCosSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCosSourceOutput).ToNotebookDataConfigCosSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigCosSourcePtrInput is an input type that accepts NotebookDataConfigCosSourceArgs, NotebookDataConfigCosSourcePtr and NotebookDataConfigCosSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigCosSourcePtrInput` via:
+//
+//	        NotebookDataConfigCosSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigCosSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigCosSourcePtrOutput() NotebookDataConfigCosSourcePtrOutput
+	ToNotebookDataConfigCosSourcePtrOutputWithContext(context.Context) NotebookDataConfigCosSourcePtrOutput
+}
+
+type notebookDataConfigCosSourcePtrType NotebookDataConfigCosSourceArgs
+
+func NotebookDataConfigCosSourcePtr(v *NotebookDataConfigCosSourceArgs) NotebookDataConfigCosSourcePtrInput {
+	return (*notebookDataConfigCosSourcePtrType)(v)
+}
+
+func (*notebookDataConfigCosSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigCosSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigCosSourcePtrType) ToNotebookDataConfigCosSourcePtrOutput() NotebookDataConfigCosSourcePtrOutput {
+	return i.ToNotebookDataConfigCosSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigCosSourcePtrType) ToNotebookDataConfigCosSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCosSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigCosSourcePtrOutput)
+}
+
+type NotebookDataConfigCosSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigCosSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigCosSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigCosSourceOutput) ToNotebookDataConfigCosSourceOutput() NotebookDataConfigCosSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigCosSourceOutput) ToNotebookDataConfigCosSourceOutputWithContext(ctx context.Context) NotebookDataConfigCosSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigCosSourceOutput) ToNotebookDataConfigCosSourcePtrOutput() NotebookDataConfigCosSourcePtrOutput {
+	return o.ToNotebookDataConfigCosSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigCosSourceOutput) ToNotebookDataConfigCosSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCosSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigCosSource) *NotebookDataConfigCosSource {
+		return &v
+	}).(NotebookDataConfigCosSourcePtrOutput)
+}
+
+// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigCosSourceOutput) Bucket() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfigCosSource) string { return v.Bucket }).(pulumi.StringOutput)
+}
+
+// COSFS custom mount parameters, used to override the cosfs2 default configuration.
+func (o NotebookDataConfigCosSourceOutput) MountParams() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigCosSource) *string { return v.MountParams }).(pulumi.StringPtrOutput)
+}
+
+// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigCosSourceOutput) Paths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotebookDataConfigCosSource) []string { return v.Paths }).(pulumi.StringArrayOutput)
+}
+
+// Region.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigCosSourceOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfigCosSource) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type NotebookDataConfigCosSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigCosSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigCosSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigCosSourcePtrOutput) ToNotebookDataConfigCosSourcePtrOutput() NotebookDataConfigCosSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigCosSourcePtrOutput) ToNotebookDataConfigCosSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigCosSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigCosSourcePtrOutput) Elem() NotebookDataConfigCosSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCosSource) NotebookDataConfigCosSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigCosSource
+		return ret
+	}).(NotebookDataConfigCosSourceOutput)
+}
+
+// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigCosSourcePtrOutput) Bucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCosSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Bucket
+	}).(pulumi.StringPtrOutput)
+}
+
+// COSFS custom mount parameters, used to override the cosfs2 default configuration.
+func (o NotebookDataConfigCosSourcePtrOutput) MountParams() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCosSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountParams
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigCosSourcePtrOutput) Paths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCosSource) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Paths
+	}).(pulumi.StringArrayOutput)
+}
+
+// Region.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigCosSourcePtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigCosSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigDataSetSource struct {
+	// Data set ID.
+	Id string `pulumi:"id"`
+}
+
+// NotebookDataConfigDataSetSourceInput is an input type that accepts NotebookDataConfigDataSetSourceArgs and NotebookDataConfigDataSetSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigDataSetSourceInput` via:
+//
+//	NotebookDataConfigDataSetSourceArgs{...}
+type NotebookDataConfigDataSetSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigDataSetSourceOutput() NotebookDataConfigDataSetSourceOutput
+	ToNotebookDataConfigDataSetSourceOutputWithContext(context.Context) NotebookDataConfigDataSetSourceOutput
+}
+
+type NotebookDataConfigDataSetSourceArgs struct {
+	// Data set ID.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (NotebookDataConfigDataSetSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigDataSetSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigDataSetSourceArgs) ToNotebookDataConfigDataSetSourceOutput() NotebookDataConfigDataSetSourceOutput {
+	return i.ToNotebookDataConfigDataSetSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigDataSetSourceArgs) ToNotebookDataConfigDataSetSourceOutputWithContext(ctx context.Context) NotebookDataConfigDataSetSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigDataSetSourceOutput)
+}
+
+func (i NotebookDataConfigDataSetSourceArgs) ToNotebookDataConfigDataSetSourcePtrOutput() NotebookDataConfigDataSetSourcePtrOutput {
+	return i.ToNotebookDataConfigDataSetSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigDataSetSourceArgs) ToNotebookDataConfigDataSetSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigDataSetSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigDataSetSourceOutput).ToNotebookDataConfigDataSetSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigDataSetSourcePtrInput is an input type that accepts NotebookDataConfigDataSetSourceArgs, NotebookDataConfigDataSetSourcePtr and NotebookDataConfigDataSetSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigDataSetSourcePtrInput` via:
+//
+//	        NotebookDataConfigDataSetSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigDataSetSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigDataSetSourcePtrOutput() NotebookDataConfigDataSetSourcePtrOutput
+	ToNotebookDataConfigDataSetSourcePtrOutputWithContext(context.Context) NotebookDataConfigDataSetSourcePtrOutput
+}
+
+type notebookDataConfigDataSetSourcePtrType NotebookDataConfigDataSetSourceArgs
+
+func NotebookDataConfigDataSetSourcePtr(v *NotebookDataConfigDataSetSourceArgs) NotebookDataConfigDataSetSourcePtrInput {
+	return (*notebookDataConfigDataSetSourcePtrType)(v)
+}
+
+func (*notebookDataConfigDataSetSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigDataSetSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigDataSetSourcePtrType) ToNotebookDataConfigDataSetSourcePtrOutput() NotebookDataConfigDataSetSourcePtrOutput {
+	return i.ToNotebookDataConfigDataSetSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigDataSetSourcePtrType) ToNotebookDataConfigDataSetSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigDataSetSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigDataSetSourcePtrOutput)
+}
+
+type NotebookDataConfigDataSetSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigDataSetSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigDataSetSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigDataSetSourceOutput) ToNotebookDataConfigDataSetSourceOutput() NotebookDataConfigDataSetSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigDataSetSourceOutput) ToNotebookDataConfigDataSetSourceOutputWithContext(ctx context.Context) NotebookDataConfigDataSetSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigDataSetSourceOutput) ToNotebookDataConfigDataSetSourcePtrOutput() NotebookDataConfigDataSetSourcePtrOutput {
+	return o.ToNotebookDataConfigDataSetSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigDataSetSourceOutput) ToNotebookDataConfigDataSetSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigDataSetSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigDataSetSource) *NotebookDataConfigDataSetSource {
+		return &v
+	}).(NotebookDataConfigDataSetSourcePtrOutput)
+}
+
+// Data set ID.
+func (o NotebookDataConfigDataSetSourceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfigDataSetSource) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type NotebookDataConfigDataSetSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigDataSetSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigDataSetSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigDataSetSourcePtrOutput) ToNotebookDataConfigDataSetSourcePtrOutput() NotebookDataConfigDataSetSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigDataSetSourcePtrOutput) ToNotebookDataConfigDataSetSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigDataSetSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigDataSetSourcePtrOutput) Elem() NotebookDataConfigDataSetSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigDataSetSource) NotebookDataConfigDataSetSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigDataSetSource
+		return ret
+	}).(NotebookDataConfigDataSetSourceOutput)
+}
+
+// Data set ID.
+func (o NotebookDataConfigDataSetSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigDataSetSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigGooseFsSource struct {
+	// GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+	FuseOptions *string `pulumi:"fuseOptions"`
+	// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+	Id *string `pulumi:"id"`
+	// Mount parameters of the client, comma separated parameter names.
+	MountOptions *string `pulumi:"mountOptions"`
+	// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+	NameSpace *string `pulumi:"nameSpace"`
+	// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+	Path *string `pulumi:"path"`
+	// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+	Type *string `pulumi:"type"`
+}
+
+// NotebookDataConfigGooseFsSourceInput is an input type that accepts NotebookDataConfigGooseFsSourceArgs and NotebookDataConfigGooseFsSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigGooseFsSourceInput` via:
+//
+//	NotebookDataConfigGooseFsSourceArgs{...}
+type NotebookDataConfigGooseFsSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigGooseFsSourceOutput() NotebookDataConfigGooseFsSourceOutput
+	ToNotebookDataConfigGooseFsSourceOutputWithContext(context.Context) NotebookDataConfigGooseFsSourceOutput
+}
+
+type NotebookDataConfigGooseFsSourceArgs struct {
+	// GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+	FuseOptions pulumi.StringPtrInput `pulumi:"fuseOptions"`
+	// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Mount parameters of the client, comma separated parameter names.
+	MountOptions pulumi.StringPtrInput `pulumi:"mountOptions"`
+	// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+	NameSpace pulumi.StringPtrInput `pulumi:"nameSpace"`
+	// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotebookDataConfigGooseFsSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigGooseFsSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigGooseFsSourceArgs) ToNotebookDataConfigGooseFsSourceOutput() NotebookDataConfigGooseFsSourceOutput {
+	return i.ToNotebookDataConfigGooseFsSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigGooseFsSourceArgs) ToNotebookDataConfigGooseFsSourceOutputWithContext(ctx context.Context) NotebookDataConfigGooseFsSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigGooseFsSourceOutput)
+}
+
+func (i NotebookDataConfigGooseFsSourceArgs) ToNotebookDataConfigGooseFsSourcePtrOutput() NotebookDataConfigGooseFsSourcePtrOutput {
+	return i.ToNotebookDataConfigGooseFsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigGooseFsSourceArgs) ToNotebookDataConfigGooseFsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigGooseFsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigGooseFsSourceOutput).ToNotebookDataConfigGooseFsSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigGooseFsSourcePtrInput is an input type that accepts NotebookDataConfigGooseFsSourceArgs, NotebookDataConfigGooseFsSourcePtr and NotebookDataConfigGooseFsSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigGooseFsSourcePtrInput` via:
+//
+//	        NotebookDataConfigGooseFsSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigGooseFsSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigGooseFsSourcePtrOutput() NotebookDataConfigGooseFsSourcePtrOutput
+	ToNotebookDataConfigGooseFsSourcePtrOutputWithContext(context.Context) NotebookDataConfigGooseFsSourcePtrOutput
+}
+
+type notebookDataConfigGooseFsSourcePtrType NotebookDataConfigGooseFsSourceArgs
+
+func NotebookDataConfigGooseFsSourcePtr(v *NotebookDataConfigGooseFsSourceArgs) NotebookDataConfigGooseFsSourcePtrInput {
+	return (*notebookDataConfigGooseFsSourcePtrType)(v)
+}
+
+func (*notebookDataConfigGooseFsSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigGooseFsSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigGooseFsSourcePtrType) ToNotebookDataConfigGooseFsSourcePtrOutput() NotebookDataConfigGooseFsSourcePtrOutput {
+	return i.ToNotebookDataConfigGooseFsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigGooseFsSourcePtrType) ToNotebookDataConfigGooseFsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigGooseFsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigGooseFsSourcePtrOutput)
+}
+
+type NotebookDataConfigGooseFsSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigGooseFsSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigGooseFsSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigGooseFsSourceOutput) ToNotebookDataConfigGooseFsSourceOutput() NotebookDataConfigGooseFsSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigGooseFsSourceOutput) ToNotebookDataConfigGooseFsSourceOutputWithContext(ctx context.Context) NotebookDataConfigGooseFsSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigGooseFsSourceOutput) ToNotebookDataConfigGooseFsSourcePtrOutput() NotebookDataConfigGooseFsSourcePtrOutput {
+	return o.ToNotebookDataConfigGooseFsSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigGooseFsSourceOutput) ToNotebookDataConfigGooseFsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigGooseFsSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigGooseFsSource) *NotebookDataConfigGooseFsSource {
+		return &v
+	}).(NotebookDataConfigGooseFsSourcePtrOutput)
+}
+
+// GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+func (o NotebookDataConfigGooseFsSourceOutput) FuseOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigGooseFsSource) *string { return v.FuseOptions }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigGooseFsSourceOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigGooseFsSource) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// Mount parameters of the client, comma separated parameter names.
+func (o NotebookDataConfigGooseFsSourceOutput) MountOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigGooseFsSource) *string { return v.MountOptions }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigGooseFsSourceOutput) NameSpace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigGooseFsSource) *string { return v.NameSpace }).(pulumi.StringPtrOutput)
+}
+
+// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigGooseFsSourceOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigGooseFsSource) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigGooseFsSourceOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigGooseFsSource) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigGooseFsSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigGooseFsSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigGooseFsSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigGooseFsSourcePtrOutput) ToNotebookDataConfigGooseFsSourcePtrOutput() NotebookDataConfigGooseFsSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigGooseFsSourcePtrOutput) ToNotebookDataConfigGooseFsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigGooseFsSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigGooseFsSourcePtrOutput) Elem() NotebookDataConfigGooseFsSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigGooseFsSource) NotebookDataConfigGooseFsSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigGooseFsSource
+		return ret
+	}).(NotebookDataConfigGooseFsSourceOutput)
+}
+
+// GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+func (o NotebookDataConfigGooseFsSourcePtrOutput) FuseOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FuseOptions
+	}).(pulumi.StringPtrOutput)
+}
+
+// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigGooseFsSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Mount parameters of the client, comma separated parameter names.
+func (o NotebookDataConfigGooseFsSourcePtrOutput) MountOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountOptions
+	}).(pulumi.StringPtrOutput)
+}
+
+// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigGooseFsSourcePtrOutput) NameSpace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NameSpace
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigGooseFsSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigGooseFsSourcePtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigHdfsSource struct {
+	// Cluster instance ID, such as emr-xxxxxxxx.
+	Id string `pulumi:"id"`
+	// Path.
+	Path string `pulumi:"path"`
+}
+
+// NotebookDataConfigHdfsSourceInput is an input type that accepts NotebookDataConfigHdfsSourceArgs and NotebookDataConfigHdfsSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigHdfsSourceInput` via:
+//
+//	NotebookDataConfigHdfsSourceArgs{...}
+type NotebookDataConfigHdfsSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigHdfsSourceOutput() NotebookDataConfigHdfsSourceOutput
+	ToNotebookDataConfigHdfsSourceOutputWithContext(context.Context) NotebookDataConfigHdfsSourceOutput
+}
+
+type NotebookDataConfigHdfsSourceArgs struct {
+	// Cluster instance ID, such as emr-xxxxxxxx.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Path.
+	Path pulumi.StringInput `pulumi:"path"`
+}
+
+func (NotebookDataConfigHdfsSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigHdfsSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigHdfsSourceArgs) ToNotebookDataConfigHdfsSourceOutput() NotebookDataConfigHdfsSourceOutput {
+	return i.ToNotebookDataConfigHdfsSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigHdfsSourceArgs) ToNotebookDataConfigHdfsSourceOutputWithContext(ctx context.Context) NotebookDataConfigHdfsSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigHdfsSourceOutput)
+}
+
+func (i NotebookDataConfigHdfsSourceArgs) ToNotebookDataConfigHdfsSourcePtrOutput() NotebookDataConfigHdfsSourcePtrOutput {
+	return i.ToNotebookDataConfigHdfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigHdfsSourceArgs) ToNotebookDataConfigHdfsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigHdfsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigHdfsSourceOutput).ToNotebookDataConfigHdfsSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigHdfsSourcePtrInput is an input type that accepts NotebookDataConfigHdfsSourceArgs, NotebookDataConfigHdfsSourcePtr and NotebookDataConfigHdfsSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigHdfsSourcePtrInput` via:
+//
+//	        NotebookDataConfigHdfsSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigHdfsSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigHdfsSourcePtrOutput() NotebookDataConfigHdfsSourcePtrOutput
+	ToNotebookDataConfigHdfsSourcePtrOutputWithContext(context.Context) NotebookDataConfigHdfsSourcePtrOutput
+}
+
+type notebookDataConfigHdfsSourcePtrType NotebookDataConfigHdfsSourceArgs
+
+func NotebookDataConfigHdfsSourcePtr(v *NotebookDataConfigHdfsSourceArgs) NotebookDataConfigHdfsSourcePtrInput {
+	return (*notebookDataConfigHdfsSourcePtrType)(v)
+}
+
+func (*notebookDataConfigHdfsSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigHdfsSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigHdfsSourcePtrType) ToNotebookDataConfigHdfsSourcePtrOutput() NotebookDataConfigHdfsSourcePtrOutput {
+	return i.ToNotebookDataConfigHdfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigHdfsSourcePtrType) ToNotebookDataConfigHdfsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigHdfsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigHdfsSourcePtrOutput)
+}
+
+type NotebookDataConfigHdfsSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigHdfsSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigHdfsSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigHdfsSourceOutput) ToNotebookDataConfigHdfsSourceOutput() NotebookDataConfigHdfsSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigHdfsSourceOutput) ToNotebookDataConfigHdfsSourceOutputWithContext(ctx context.Context) NotebookDataConfigHdfsSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigHdfsSourceOutput) ToNotebookDataConfigHdfsSourcePtrOutput() NotebookDataConfigHdfsSourcePtrOutput {
+	return o.ToNotebookDataConfigHdfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigHdfsSourceOutput) ToNotebookDataConfigHdfsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigHdfsSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigHdfsSource) *NotebookDataConfigHdfsSource {
+		return &v
+	}).(NotebookDataConfigHdfsSourcePtrOutput)
+}
+
+// Cluster instance ID, such as emr-xxxxxxxx.
+func (o NotebookDataConfigHdfsSourceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfigHdfsSource) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Path.
+func (o NotebookDataConfigHdfsSourceOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfigHdfsSource) string { return v.Path }).(pulumi.StringOutput)
+}
+
+type NotebookDataConfigHdfsSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigHdfsSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigHdfsSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigHdfsSourcePtrOutput) ToNotebookDataConfigHdfsSourcePtrOutput() NotebookDataConfigHdfsSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigHdfsSourcePtrOutput) ToNotebookDataConfigHdfsSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigHdfsSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigHdfsSourcePtrOutput) Elem() NotebookDataConfigHdfsSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigHdfsSource) NotebookDataConfigHdfsSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigHdfsSource
+		return ret
+	}).(NotebookDataConfigHdfsSourceOutput)
+}
+
+// Cluster instance ID, such as emr-xxxxxxxx.
+func (o NotebookDataConfigHdfsSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigHdfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path.
+func (o NotebookDataConfigHdfsSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigHdfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigHostPathSource struct {
+	// Host path to be mounted.
+	Path *string `pulumi:"path"`
+}
+
+// NotebookDataConfigHostPathSourceInput is an input type that accepts NotebookDataConfigHostPathSourceArgs and NotebookDataConfigHostPathSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigHostPathSourceInput` via:
+//
+//	NotebookDataConfigHostPathSourceArgs{...}
+type NotebookDataConfigHostPathSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigHostPathSourceOutput() NotebookDataConfigHostPathSourceOutput
+	ToNotebookDataConfigHostPathSourceOutputWithContext(context.Context) NotebookDataConfigHostPathSourceOutput
+}
+
+type NotebookDataConfigHostPathSourceArgs struct {
+	// Host path to be mounted.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+}
+
+func (NotebookDataConfigHostPathSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigHostPathSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigHostPathSourceArgs) ToNotebookDataConfigHostPathSourceOutput() NotebookDataConfigHostPathSourceOutput {
+	return i.ToNotebookDataConfigHostPathSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigHostPathSourceArgs) ToNotebookDataConfigHostPathSourceOutputWithContext(ctx context.Context) NotebookDataConfigHostPathSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigHostPathSourceOutput)
+}
+
+func (i NotebookDataConfigHostPathSourceArgs) ToNotebookDataConfigHostPathSourcePtrOutput() NotebookDataConfigHostPathSourcePtrOutput {
+	return i.ToNotebookDataConfigHostPathSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigHostPathSourceArgs) ToNotebookDataConfigHostPathSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigHostPathSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigHostPathSourceOutput).ToNotebookDataConfigHostPathSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigHostPathSourcePtrInput is an input type that accepts NotebookDataConfigHostPathSourceArgs, NotebookDataConfigHostPathSourcePtr and NotebookDataConfigHostPathSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigHostPathSourcePtrInput` via:
+//
+//	        NotebookDataConfigHostPathSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigHostPathSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigHostPathSourcePtrOutput() NotebookDataConfigHostPathSourcePtrOutput
+	ToNotebookDataConfigHostPathSourcePtrOutputWithContext(context.Context) NotebookDataConfigHostPathSourcePtrOutput
+}
+
+type notebookDataConfigHostPathSourcePtrType NotebookDataConfigHostPathSourceArgs
+
+func NotebookDataConfigHostPathSourcePtr(v *NotebookDataConfigHostPathSourceArgs) NotebookDataConfigHostPathSourcePtrInput {
+	return (*notebookDataConfigHostPathSourcePtrType)(v)
+}
+
+func (*notebookDataConfigHostPathSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigHostPathSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigHostPathSourcePtrType) ToNotebookDataConfigHostPathSourcePtrOutput() NotebookDataConfigHostPathSourcePtrOutput {
+	return i.ToNotebookDataConfigHostPathSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigHostPathSourcePtrType) ToNotebookDataConfigHostPathSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigHostPathSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigHostPathSourcePtrOutput)
+}
+
+type NotebookDataConfigHostPathSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigHostPathSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigHostPathSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigHostPathSourceOutput) ToNotebookDataConfigHostPathSourceOutput() NotebookDataConfigHostPathSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigHostPathSourceOutput) ToNotebookDataConfigHostPathSourceOutputWithContext(ctx context.Context) NotebookDataConfigHostPathSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigHostPathSourceOutput) ToNotebookDataConfigHostPathSourcePtrOutput() NotebookDataConfigHostPathSourcePtrOutput {
+	return o.ToNotebookDataConfigHostPathSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigHostPathSourceOutput) ToNotebookDataConfigHostPathSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigHostPathSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigHostPathSource) *NotebookDataConfigHostPathSource {
+		return &v
+	}).(NotebookDataConfigHostPathSourcePtrOutput)
+}
+
+// Host path to be mounted.
+func (o NotebookDataConfigHostPathSourceOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigHostPathSource) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigHostPathSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigHostPathSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigHostPathSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigHostPathSourcePtrOutput) ToNotebookDataConfigHostPathSourcePtrOutput() NotebookDataConfigHostPathSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigHostPathSourcePtrOutput) ToNotebookDataConfigHostPathSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigHostPathSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigHostPathSourcePtrOutput) Elem() NotebookDataConfigHostPathSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigHostPathSource) NotebookDataConfigHostPathSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigHostPathSource
+		return ret
+	}).(NotebookDataConfigHostPathSourceOutput)
+}
+
+// Host path to be mounted.
+func (o NotebookDataConfigHostPathSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigHostPathSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigLocalDiskSource struct {
+	// Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+	InstanceId string `pulumi:"instanceId"`
+	// Local path. Note: This field may return null, indicating that no valid values can be obtained.
+	LocalPath *string `pulumi:"localPath"`
+}
+
+// NotebookDataConfigLocalDiskSourceInput is an input type that accepts NotebookDataConfigLocalDiskSourceArgs and NotebookDataConfigLocalDiskSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigLocalDiskSourceInput` via:
+//
+//	NotebookDataConfigLocalDiskSourceArgs{...}
+type NotebookDataConfigLocalDiskSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigLocalDiskSourceOutput() NotebookDataConfigLocalDiskSourceOutput
+	ToNotebookDataConfigLocalDiskSourceOutputWithContext(context.Context) NotebookDataConfigLocalDiskSourceOutput
+}
+
+type NotebookDataConfigLocalDiskSourceArgs struct {
+	// Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Local path. Note: This field may return null, indicating that no valid values can be obtained.
+	LocalPath pulumi.StringPtrInput `pulumi:"localPath"`
+}
+
+func (NotebookDataConfigLocalDiskSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigLocalDiskSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigLocalDiskSourceArgs) ToNotebookDataConfigLocalDiskSourceOutput() NotebookDataConfigLocalDiskSourceOutput {
+	return i.ToNotebookDataConfigLocalDiskSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigLocalDiskSourceArgs) ToNotebookDataConfigLocalDiskSourceOutputWithContext(ctx context.Context) NotebookDataConfigLocalDiskSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigLocalDiskSourceOutput)
+}
+
+func (i NotebookDataConfigLocalDiskSourceArgs) ToNotebookDataConfigLocalDiskSourcePtrOutput() NotebookDataConfigLocalDiskSourcePtrOutput {
+	return i.ToNotebookDataConfigLocalDiskSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigLocalDiskSourceArgs) ToNotebookDataConfigLocalDiskSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigLocalDiskSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigLocalDiskSourceOutput).ToNotebookDataConfigLocalDiskSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigLocalDiskSourcePtrInput is an input type that accepts NotebookDataConfigLocalDiskSourceArgs, NotebookDataConfigLocalDiskSourcePtr and NotebookDataConfigLocalDiskSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigLocalDiskSourcePtrInput` via:
+//
+//	        NotebookDataConfigLocalDiskSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigLocalDiskSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigLocalDiskSourcePtrOutput() NotebookDataConfigLocalDiskSourcePtrOutput
+	ToNotebookDataConfigLocalDiskSourcePtrOutputWithContext(context.Context) NotebookDataConfigLocalDiskSourcePtrOutput
+}
+
+type notebookDataConfigLocalDiskSourcePtrType NotebookDataConfigLocalDiskSourceArgs
+
+func NotebookDataConfigLocalDiskSourcePtr(v *NotebookDataConfigLocalDiskSourceArgs) NotebookDataConfigLocalDiskSourcePtrInput {
+	return (*notebookDataConfigLocalDiskSourcePtrType)(v)
+}
+
+func (*notebookDataConfigLocalDiskSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigLocalDiskSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigLocalDiskSourcePtrType) ToNotebookDataConfigLocalDiskSourcePtrOutput() NotebookDataConfigLocalDiskSourcePtrOutput {
+	return i.ToNotebookDataConfigLocalDiskSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigLocalDiskSourcePtrType) ToNotebookDataConfigLocalDiskSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigLocalDiskSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigLocalDiskSourcePtrOutput)
+}
+
+type NotebookDataConfigLocalDiskSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigLocalDiskSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigLocalDiskSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigLocalDiskSourceOutput) ToNotebookDataConfigLocalDiskSourceOutput() NotebookDataConfigLocalDiskSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigLocalDiskSourceOutput) ToNotebookDataConfigLocalDiskSourceOutputWithContext(ctx context.Context) NotebookDataConfigLocalDiskSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigLocalDiskSourceOutput) ToNotebookDataConfigLocalDiskSourcePtrOutput() NotebookDataConfigLocalDiskSourcePtrOutput {
+	return o.ToNotebookDataConfigLocalDiskSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigLocalDiskSourceOutput) ToNotebookDataConfigLocalDiskSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigLocalDiskSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigLocalDiskSource) *NotebookDataConfigLocalDiskSource {
+		return &v
+	}).(NotebookDataConfigLocalDiskSourcePtrOutput)
+}
+
+// Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigLocalDiskSourceOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookDataConfigLocalDiskSource) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// Local path. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigLocalDiskSourceOutput) LocalPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigLocalDiskSource) *string { return v.LocalPath }).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigLocalDiskSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigLocalDiskSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigLocalDiskSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigLocalDiskSourcePtrOutput) ToNotebookDataConfigLocalDiskSourcePtrOutput() NotebookDataConfigLocalDiskSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigLocalDiskSourcePtrOutput) ToNotebookDataConfigLocalDiskSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigLocalDiskSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigLocalDiskSourcePtrOutput) Elem() NotebookDataConfigLocalDiskSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigLocalDiskSource) NotebookDataConfigLocalDiskSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigLocalDiskSource
+		return ret
+	}).(NotebookDataConfigLocalDiskSourceOutput)
+}
+
+// Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigLocalDiskSourcePtrOutput) InstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigLocalDiskSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.InstanceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Local path. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookDataConfigLocalDiskSourcePtrOutput) LocalPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigLocalDiskSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LocalPath
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigPreloadFileSource struct {
+	// File cache id.
+	FileId *string `pulumi:"fileId"`
+	// Preloaded file type.
+	PreloadFileType *string `pulumi:"preloadFileType"`
+}
+
+// NotebookDataConfigPreloadFileSourceInput is an input type that accepts NotebookDataConfigPreloadFileSourceArgs and NotebookDataConfigPreloadFileSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigPreloadFileSourceInput` via:
+//
+//	NotebookDataConfigPreloadFileSourceArgs{...}
+type NotebookDataConfigPreloadFileSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigPreloadFileSourceOutput() NotebookDataConfigPreloadFileSourceOutput
+	ToNotebookDataConfigPreloadFileSourceOutputWithContext(context.Context) NotebookDataConfigPreloadFileSourceOutput
+}
+
+type NotebookDataConfigPreloadFileSourceArgs struct {
+	// File cache id.
+	FileId pulumi.StringPtrInput `pulumi:"fileId"`
+	// Preloaded file type.
+	PreloadFileType pulumi.StringPtrInput `pulumi:"preloadFileType"`
+}
+
+func (NotebookDataConfigPreloadFileSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigPreloadFileSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigPreloadFileSourceArgs) ToNotebookDataConfigPreloadFileSourceOutput() NotebookDataConfigPreloadFileSourceOutput {
+	return i.ToNotebookDataConfigPreloadFileSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigPreloadFileSourceArgs) ToNotebookDataConfigPreloadFileSourceOutputWithContext(ctx context.Context) NotebookDataConfigPreloadFileSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigPreloadFileSourceOutput)
+}
+
+func (i NotebookDataConfigPreloadFileSourceArgs) ToNotebookDataConfigPreloadFileSourcePtrOutput() NotebookDataConfigPreloadFileSourcePtrOutput {
+	return i.ToNotebookDataConfigPreloadFileSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigPreloadFileSourceArgs) ToNotebookDataConfigPreloadFileSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigPreloadFileSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigPreloadFileSourceOutput).ToNotebookDataConfigPreloadFileSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigPreloadFileSourcePtrInput is an input type that accepts NotebookDataConfigPreloadFileSourceArgs, NotebookDataConfigPreloadFileSourcePtr and NotebookDataConfigPreloadFileSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigPreloadFileSourcePtrInput` via:
+//
+//	        NotebookDataConfigPreloadFileSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigPreloadFileSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigPreloadFileSourcePtrOutput() NotebookDataConfigPreloadFileSourcePtrOutput
+	ToNotebookDataConfigPreloadFileSourcePtrOutputWithContext(context.Context) NotebookDataConfigPreloadFileSourcePtrOutput
+}
+
+type notebookDataConfigPreloadFileSourcePtrType NotebookDataConfigPreloadFileSourceArgs
+
+func NotebookDataConfigPreloadFileSourcePtr(v *NotebookDataConfigPreloadFileSourceArgs) NotebookDataConfigPreloadFileSourcePtrInput {
+	return (*notebookDataConfigPreloadFileSourcePtrType)(v)
+}
+
+func (*notebookDataConfigPreloadFileSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigPreloadFileSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigPreloadFileSourcePtrType) ToNotebookDataConfigPreloadFileSourcePtrOutput() NotebookDataConfigPreloadFileSourcePtrOutput {
+	return i.ToNotebookDataConfigPreloadFileSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigPreloadFileSourcePtrType) ToNotebookDataConfigPreloadFileSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigPreloadFileSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigPreloadFileSourcePtrOutput)
+}
+
+type NotebookDataConfigPreloadFileSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigPreloadFileSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigPreloadFileSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigPreloadFileSourceOutput) ToNotebookDataConfigPreloadFileSourceOutput() NotebookDataConfigPreloadFileSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigPreloadFileSourceOutput) ToNotebookDataConfigPreloadFileSourceOutputWithContext(ctx context.Context) NotebookDataConfigPreloadFileSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigPreloadFileSourceOutput) ToNotebookDataConfigPreloadFileSourcePtrOutput() NotebookDataConfigPreloadFileSourcePtrOutput {
+	return o.ToNotebookDataConfigPreloadFileSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigPreloadFileSourceOutput) ToNotebookDataConfigPreloadFileSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigPreloadFileSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigPreloadFileSource) *NotebookDataConfigPreloadFileSource {
+		return &v
+	}).(NotebookDataConfigPreloadFileSourcePtrOutput)
+}
+
+// File cache id.
+func (o NotebookDataConfigPreloadFileSourceOutput) FileId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigPreloadFileSource) *string { return v.FileId }).(pulumi.StringPtrOutput)
+}
+
+// Preloaded file type.
+func (o NotebookDataConfigPreloadFileSourceOutput) PreloadFileType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigPreloadFileSource) *string { return v.PreloadFileType }).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigPreloadFileSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigPreloadFileSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigPreloadFileSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigPreloadFileSourcePtrOutput) ToNotebookDataConfigPreloadFileSourcePtrOutput() NotebookDataConfigPreloadFileSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigPreloadFileSourcePtrOutput) ToNotebookDataConfigPreloadFileSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigPreloadFileSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigPreloadFileSourcePtrOutput) Elem() NotebookDataConfigPreloadFileSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigPreloadFileSource) NotebookDataConfigPreloadFileSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigPreloadFileSource
+		return ret
+	}).(NotebookDataConfigPreloadFileSourceOutput)
+}
+
+// File cache id.
+func (o NotebookDataConfigPreloadFileSourcePtrOutput) FileId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigPreloadFileSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FileId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Preloaded file type.
+func (o NotebookDataConfigPreloadFileSourcePtrOutput) PreloadFileType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigPreloadFileSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PreloadFileType
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigPublicDataSource struct {
+	// Data source ID.
+	DataSourceId *string `pulumi:"dataSourceId"`
+	// Relative subpath to the data source.
+	SubPath *string `pulumi:"subPath"`
+}
+
+// NotebookDataConfigPublicDataSourceInput is an input type that accepts NotebookDataConfigPublicDataSourceArgs and NotebookDataConfigPublicDataSourceOutput values.
+// You can construct a concrete instance of `NotebookDataConfigPublicDataSourceInput` via:
+//
+//	NotebookDataConfigPublicDataSourceArgs{...}
+type NotebookDataConfigPublicDataSourceInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigPublicDataSourceOutput() NotebookDataConfigPublicDataSourceOutput
+	ToNotebookDataConfigPublicDataSourceOutputWithContext(context.Context) NotebookDataConfigPublicDataSourceOutput
+}
+
+type NotebookDataConfigPublicDataSourceArgs struct {
+	// Data source ID.
+	DataSourceId pulumi.StringPtrInput `pulumi:"dataSourceId"`
+	// Relative subpath to the data source.
+	SubPath pulumi.StringPtrInput `pulumi:"subPath"`
+}
+
+func (NotebookDataConfigPublicDataSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigPublicDataSource)(nil)).Elem()
+}
+
+func (i NotebookDataConfigPublicDataSourceArgs) ToNotebookDataConfigPublicDataSourceOutput() NotebookDataConfigPublicDataSourceOutput {
+	return i.ToNotebookDataConfigPublicDataSourceOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigPublicDataSourceArgs) ToNotebookDataConfigPublicDataSourceOutputWithContext(ctx context.Context) NotebookDataConfigPublicDataSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigPublicDataSourceOutput)
+}
+
+func (i NotebookDataConfigPublicDataSourceArgs) ToNotebookDataConfigPublicDataSourcePtrOutput() NotebookDataConfigPublicDataSourcePtrOutput {
+	return i.ToNotebookDataConfigPublicDataSourcePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookDataConfigPublicDataSourceArgs) ToNotebookDataConfigPublicDataSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigPublicDataSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigPublicDataSourceOutput).ToNotebookDataConfigPublicDataSourcePtrOutputWithContext(ctx)
+}
+
+// NotebookDataConfigPublicDataSourcePtrInput is an input type that accepts NotebookDataConfigPublicDataSourceArgs, NotebookDataConfigPublicDataSourcePtr and NotebookDataConfigPublicDataSourcePtrOutput values.
+// You can construct a concrete instance of `NotebookDataConfigPublicDataSourcePtrInput` via:
+//
+//	        NotebookDataConfigPublicDataSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookDataConfigPublicDataSourcePtrInput interface {
+	pulumi.Input
+
+	ToNotebookDataConfigPublicDataSourcePtrOutput() NotebookDataConfigPublicDataSourcePtrOutput
+	ToNotebookDataConfigPublicDataSourcePtrOutputWithContext(context.Context) NotebookDataConfigPublicDataSourcePtrOutput
+}
+
+type notebookDataConfigPublicDataSourcePtrType NotebookDataConfigPublicDataSourceArgs
+
+func NotebookDataConfigPublicDataSourcePtr(v *NotebookDataConfigPublicDataSourceArgs) NotebookDataConfigPublicDataSourcePtrInput {
+	return (*notebookDataConfigPublicDataSourcePtrType)(v)
+}
+
+func (*notebookDataConfigPublicDataSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigPublicDataSource)(nil)).Elem()
+}
+
+func (i *notebookDataConfigPublicDataSourcePtrType) ToNotebookDataConfigPublicDataSourcePtrOutput() NotebookDataConfigPublicDataSourcePtrOutput {
+	return i.ToNotebookDataConfigPublicDataSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookDataConfigPublicDataSourcePtrType) ToNotebookDataConfigPublicDataSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigPublicDataSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookDataConfigPublicDataSourcePtrOutput)
+}
+
+type NotebookDataConfigPublicDataSourceOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigPublicDataSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookDataConfigPublicDataSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigPublicDataSourceOutput) ToNotebookDataConfigPublicDataSourceOutput() NotebookDataConfigPublicDataSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigPublicDataSourceOutput) ToNotebookDataConfigPublicDataSourceOutputWithContext(ctx context.Context) NotebookDataConfigPublicDataSourceOutput {
+	return o
+}
+
+func (o NotebookDataConfigPublicDataSourceOutput) ToNotebookDataConfigPublicDataSourcePtrOutput() NotebookDataConfigPublicDataSourcePtrOutput {
+	return o.ToNotebookDataConfigPublicDataSourcePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookDataConfigPublicDataSourceOutput) ToNotebookDataConfigPublicDataSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigPublicDataSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookDataConfigPublicDataSource) *NotebookDataConfigPublicDataSource {
+		return &v
+	}).(NotebookDataConfigPublicDataSourcePtrOutput)
+}
+
+// Data source ID.
+func (o NotebookDataConfigPublicDataSourceOutput) DataSourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigPublicDataSource) *string { return v.DataSourceId }).(pulumi.StringPtrOutput)
+}
+
+// Relative subpath to the data source.
+func (o NotebookDataConfigPublicDataSourceOutput) SubPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookDataConfigPublicDataSource) *string { return v.SubPath }).(pulumi.StringPtrOutput)
+}
+
+type NotebookDataConfigPublicDataSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookDataConfigPublicDataSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookDataConfigPublicDataSource)(nil)).Elem()
+}
+
+func (o NotebookDataConfigPublicDataSourcePtrOutput) ToNotebookDataConfigPublicDataSourcePtrOutput() NotebookDataConfigPublicDataSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigPublicDataSourcePtrOutput) ToNotebookDataConfigPublicDataSourcePtrOutputWithContext(ctx context.Context) NotebookDataConfigPublicDataSourcePtrOutput {
+	return o
+}
+
+func (o NotebookDataConfigPublicDataSourcePtrOutput) Elem() NotebookDataConfigPublicDataSourceOutput {
+	return o.ApplyT(func(v *NotebookDataConfigPublicDataSource) NotebookDataConfigPublicDataSource {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookDataConfigPublicDataSource
+		return ret
+	}).(NotebookDataConfigPublicDataSourceOutput)
+}
+
+// Data source ID.
+func (o NotebookDataConfigPublicDataSourcePtrOutput) DataSourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigPublicDataSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DataSourceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Relative subpath to the data source.
+func (o NotebookDataConfigPublicDataSourcePtrOutput) SubPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookDataConfigPublicDataSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubPath
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookEnv struct {
+	// Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+	IsPrivate *bool `pulumi:"isPrivate"`
+	// Environment variable key.
+	Name *string `pulumi:"name"`
+	// Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+	Value *string `pulumi:"value"`
+}
+
+// NotebookEnvInput is an input type that accepts NotebookEnvArgs and NotebookEnvOutput values.
+// You can construct a concrete instance of `NotebookEnvInput` via:
+//
+//	NotebookEnvArgs{...}
+type NotebookEnvInput interface {
+	pulumi.Input
+
+	ToNotebookEnvOutput() NotebookEnvOutput
+	ToNotebookEnvOutputWithContext(context.Context) NotebookEnvOutput
+}
+
+type NotebookEnvArgs struct {
+	// Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+	IsPrivate pulumi.BoolPtrInput `pulumi:"isPrivate"`
+	// Environment variable key.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (NotebookEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookEnv)(nil)).Elem()
+}
+
+func (i NotebookEnvArgs) ToNotebookEnvOutput() NotebookEnvOutput {
+	return i.ToNotebookEnvOutputWithContext(context.Background())
+}
+
+func (i NotebookEnvArgs) ToNotebookEnvOutputWithContext(ctx context.Context) NotebookEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookEnvOutput)
+}
+
+// NotebookEnvArrayInput is an input type that accepts NotebookEnvArray and NotebookEnvArrayOutput values.
+// You can construct a concrete instance of `NotebookEnvArrayInput` via:
+//
+//	NotebookEnvArray{ NotebookEnvArgs{...} }
+type NotebookEnvArrayInput interface {
+	pulumi.Input
+
+	ToNotebookEnvArrayOutput() NotebookEnvArrayOutput
+	ToNotebookEnvArrayOutputWithContext(context.Context) NotebookEnvArrayOutput
+}
+
+type NotebookEnvArray []NotebookEnvInput
+
+func (NotebookEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotebookEnv)(nil)).Elem()
+}
+
+func (i NotebookEnvArray) ToNotebookEnvArrayOutput() NotebookEnvArrayOutput {
+	return i.ToNotebookEnvArrayOutputWithContext(context.Background())
+}
+
+func (i NotebookEnvArray) ToNotebookEnvArrayOutputWithContext(ctx context.Context) NotebookEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookEnvArrayOutput)
+}
+
+type NotebookEnvOutput struct{ *pulumi.OutputState }
+
+func (NotebookEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookEnv)(nil)).Elem()
+}
+
+func (o NotebookEnvOutput) ToNotebookEnvOutput() NotebookEnvOutput {
+	return o
+}
+
+func (o NotebookEnvOutput) ToNotebookEnvOutputWithContext(ctx context.Context) NotebookEnvOutput {
+	return o
+}
+
+// Whether it is invisible externally, true means the Value of this environment variable is a sensitive value.
+func (o NotebookEnvOutput) IsPrivate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookEnv) *bool { return v.IsPrivate }).(pulumi.BoolPtrOutput)
+}
+
+// Environment variable key.
+func (o NotebookEnvOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookEnv) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookEnvOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type NotebookEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (NotebookEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotebookEnv)(nil)).Elem()
+}
+
+func (o NotebookEnvArrayOutput) ToNotebookEnvArrayOutput() NotebookEnvArrayOutput {
+	return o
+}
+
+func (o NotebookEnvArrayOutput) ToNotebookEnvArrayOutputWithContext(ctx context.Context) NotebookEnvArrayOutput {
+	return o
+}
+
+func (o NotebookEnvArrayOutput) Index(i pulumi.IntInput) NotebookEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotebookEnv {
+		return vs[0].([]NotebookEnv)[vs[1].(int)]
+	}).(NotebookEnvOutput)
+}
+
+type NotebookExposePortConfig struct {
+	// clb domain.
+	ClbHost *string `pulumi:"clbHost"`
+	// clb id.
+	ClbId *string `pulumi:"clbId"`
+	// Whether to enable exposing the container service ports.
+	Enable *bool `pulumi:"enable"`
+	// Single exposed port information.
+	PortElements []NotebookExposePortConfigPortElement `pulumi:"portElements"`
+	// vpc id.
+	VpcId *string `pulumi:"vpcId"`
+}
+
+// NotebookExposePortConfigInput is an input type that accepts NotebookExposePortConfigArgs and NotebookExposePortConfigOutput values.
+// You can construct a concrete instance of `NotebookExposePortConfigInput` via:
+//
+//	NotebookExposePortConfigArgs{...}
+type NotebookExposePortConfigInput interface {
+	pulumi.Input
+
+	ToNotebookExposePortConfigOutput() NotebookExposePortConfigOutput
+	ToNotebookExposePortConfigOutputWithContext(context.Context) NotebookExposePortConfigOutput
+}
+
+type NotebookExposePortConfigArgs struct {
+	// clb domain.
+	ClbHost pulumi.StringPtrInput `pulumi:"clbHost"`
+	// clb id.
+	ClbId pulumi.StringPtrInput `pulumi:"clbId"`
+	// Whether to enable exposing the container service ports.
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Single exposed port information.
+	PortElements NotebookExposePortConfigPortElementArrayInput `pulumi:"portElements"`
+	// vpc id.
+	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
+}
+
+func (NotebookExposePortConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookExposePortConfig)(nil)).Elem()
+}
+
+func (i NotebookExposePortConfigArgs) ToNotebookExposePortConfigOutput() NotebookExposePortConfigOutput {
+	return i.ToNotebookExposePortConfigOutputWithContext(context.Background())
+}
+
+func (i NotebookExposePortConfigArgs) ToNotebookExposePortConfigOutputWithContext(ctx context.Context) NotebookExposePortConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookExposePortConfigOutput)
+}
+
+func (i NotebookExposePortConfigArgs) ToNotebookExposePortConfigPtrOutput() NotebookExposePortConfigPtrOutput {
+	return i.ToNotebookExposePortConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookExposePortConfigArgs) ToNotebookExposePortConfigPtrOutputWithContext(ctx context.Context) NotebookExposePortConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookExposePortConfigOutput).ToNotebookExposePortConfigPtrOutputWithContext(ctx)
+}
+
+// NotebookExposePortConfigPtrInput is an input type that accepts NotebookExposePortConfigArgs, NotebookExposePortConfigPtr and NotebookExposePortConfigPtrOutput values.
+// You can construct a concrete instance of `NotebookExposePortConfigPtrInput` via:
+//
+//	        NotebookExposePortConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookExposePortConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotebookExposePortConfigPtrOutput() NotebookExposePortConfigPtrOutput
+	ToNotebookExposePortConfigPtrOutputWithContext(context.Context) NotebookExposePortConfigPtrOutput
+}
+
+type notebookExposePortConfigPtrType NotebookExposePortConfigArgs
+
+func NotebookExposePortConfigPtr(v *NotebookExposePortConfigArgs) NotebookExposePortConfigPtrInput {
+	return (*notebookExposePortConfigPtrType)(v)
+}
+
+func (*notebookExposePortConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookExposePortConfig)(nil)).Elem()
+}
+
+func (i *notebookExposePortConfigPtrType) ToNotebookExposePortConfigPtrOutput() NotebookExposePortConfigPtrOutput {
+	return i.ToNotebookExposePortConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookExposePortConfigPtrType) ToNotebookExposePortConfigPtrOutputWithContext(ctx context.Context) NotebookExposePortConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookExposePortConfigPtrOutput)
+}
+
+type NotebookExposePortConfigOutput struct{ *pulumi.OutputState }
+
+func (NotebookExposePortConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookExposePortConfig)(nil)).Elem()
+}
+
+func (o NotebookExposePortConfigOutput) ToNotebookExposePortConfigOutput() NotebookExposePortConfigOutput {
+	return o
+}
+
+func (o NotebookExposePortConfigOutput) ToNotebookExposePortConfigOutputWithContext(ctx context.Context) NotebookExposePortConfigOutput {
+	return o
+}
+
+func (o NotebookExposePortConfigOutput) ToNotebookExposePortConfigPtrOutput() NotebookExposePortConfigPtrOutput {
+	return o.ToNotebookExposePortConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookExposePortConfigOutput) ToNotebookExposePortConfigPtrOutputWithContext(ctx context.Context) NotebookExposePortConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookExposePortConfig) *NotebookExposePortConfig {
+		return &v
+	}).(NotebookExposePortConfigPtrOutput)
+}
+
+// clb domain.
+func (o NotebookExposePortConfigOutput) ClbHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfig) *string { return v.ClbHost }).(pulumi.StringPtrOutput)
+}
+
+// clb id.
+func (o NotebookExposePortConfigOutput) ClbId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfig) *string { return v.ClbId }).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable exposing the container service ports.
+func (o NotebookExposePortConfigOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Single exposed port information.
+func (o NotebookExposePortConfigOutput) PortElements() NotebookExposePortConfigPortElementArrayOutput {
+	return o.ApplyT(func(v NotebookExposePortConfig) []NotebookExposePortConfigPortElement { return v.PortElements }).(NotebookExposePortConfigPortElementArrayOutput)
+}
+
+// vpc id.
+func (o NotebookExposePortConfigOutput) VpcId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfig) *string { return v.VpcId }).(pulumi.StringPtrOutput)
+}
+
+type NotebookExposePortConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookExposePortConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookExposePortConfig)(nil)).Elem()
+}
+
+func (o NotebookExposePortConfigPtrOutput) ToNotebookExposePortConfigPtrOutput() NotebookExposePortConfigPtrOutput {
+	return o
+}
+
+func (o NotebookExposePortConfigPtrOutput) ToNotebookExposePortConfigPtrOutputWithContext(ctx context.Context) NotebookExposePortConfigPtrOutput {
+	return o
+}
+
+func (o NotebookExposePortConfigPtrOutput) Elem() NotebookExposePortConfigOutput {
+	return o.ApplyT(func(v *NotebookExposePortConfig) NotebookExposePortConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookExposePortConfig
+		return ret
+	}).(NotebookExposePortConfigOutput)
+}
+
+// clb domain.
+func (o NotebookExposePortConfigPtrOutput) ClbHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookExposePortConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClbHost
+	}).(pulumi.StringPtrOutput)
+}
+
+// clb id.
+func (o NotebookExposePortConfigPtrOutput) ClbId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookExposePortConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClbId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable exposing the container service ports.
+func (o NotebookExposePortConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookExposePortConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Single exposed port information.
+func (o NotebookExposePortConfigPtrOutput) PortElements() NotebookExposePortConfigPortElementArrayOutput {
+	return o.ApplyT(func(v *NotebookExposePortConfig) []NotebookExposePortConfigPortElement {
+		if v == nil {
+			return nil
+		}
+		return v.PortElements
+	}).(NotebookExposePortConfigPortElementArrayOutput)
+}
+
+// vpc id.
+func (o NotebookExposePortConfigPtrOutput) VpcId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookExposePortConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.VpcId
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookExposePortConfigPortElement struct {
+	// Port binding status.
+	BindStatus *string `pulumi:"bindStatus"`
+	// Any string that meets the conditions.
+	Name *string `pulumi:"name"`
+	// Protocol.
+	Protocol *string `pulumi:"protocol"`
+	// CLB listening exposed port number.
+	PublicVisitPort *int `pulumi:"publicVisitPort"`
+	// Container service listening port number.
+	ServiceListenPort *int `pulumi:"serviceListenPort"`
+	// Whether to unbind Clb.
+	UnbindClb *bool `pulumi:"unbindClb"`
+}
+
+// NotebookExposePortConfigPortElementInput is an input type that accepts NotebookExposePortConfigPortElementArgs and NotebookExposePortConfigPortElementOutput values.
+// You can construct a concrete instance of `NotebookExposePortConfigPortElementInput` via:
+//
+//	NotebookExposePortConfigPortElementArgs{...}
+type NotebookExposePortConfigPortElementInput interface {
+	pulumi.Input
+
+	ToNotebookExposePortConfigPortElementOutput() NotebookExposePortConfigPortElementOutput
+	ToNotebookExposePortConfigPortElementOutputWithContext(context.Context) NotebookExposePortConfigPortElementOutput
+}
+
+type NotebookExposePortConfigPortElementArgs struct {
+	// Port binding status.
+	BindStatus pulumi.StringPtrInput `pulumi:"bindStatus"`
+	// Any string that meets the conditions.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Protocol.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// CLB listening exposed port number.
+	PublicVisitPort pulumi.IntPtrInput `pulumi:"publicVisitPort"`
+	// Container service listening port number.
+	ServiceListenPort pulumi.IntPtrInput `pulumi:"serviceListenPort"`
+	// Whether to unbind Clb.
+	UnbindClb pulumi.BoolPtrInput `pulumi:"unbindClb"`
+}
+
+func (NotebookExposePortConfigPortElementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookExposePortConfigPortElement)(nil)).Elem()
+}
+
+func (i NotebookExposePortConfigPortElementArgs) ToNotebookExposePortConfigPortElementOutput() NotebookExposePortConfigPortElementOutput {
+	return i.ToNotebookExposePortConfigPortElementOutputWithContext(context.Background())
+}
+
+func (i NotebookExposePortConfigPortElementArgs) ToNotebookExposePortConfigPortElementOutputWithContext(ctx context.Context) NotebookExposePortConfigPortElementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookExposePortConfigPortElementOutput)
+}
+
+// NotebookExposePortConfigPortElementArrayInput is an input type that accepts NotebookExposePortConfigPortElementArray and NotebookExposePortConfigPortElementArrayOutput values.
+// You can construct a concrete instance of `NotebookExposePortConfigPortElementArrayInput` via:
+//
+//	NotebookExposePortConfigPortElementArray{ NotebookExposePortConfigPortElementArgs{...} }
+type NotebookExposePortConfigPortElementArrayInput interface {
+	pulumi.Input
+
+	ToNotebookExposePortConfigPortElementArrayOutput() NotebookExposePortConfigPortElementArrayOutput
+	ToNotebookExposePortConfigPortElementArrayOutputWithContext(context.Context) NotebookExposePortConfigPortElementArrayOutput
+}
+
+type NotebookExposePortConfigPortElementArray []NotebookExposePortConfigPortElementInput
+
+func (NotebookExposePortConfigPortElementArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotebookExposePortConfigPortElement)(nil)).Elem()
+}
+
+func (i NotebookExposePortConfigPortElementArray) ToNotebookExposePortConfigPortElementArrayOutput() NotebookExposePortConfigPortElementArrayOutput {
+	return i.ToNotebookExposePortConfigPortElementArrayOutputWithContext(context.Background())
+}
+
+func (i NotebookExposePortConfigPortElementArray) ToNotebookExposePortConfigPortElementArrayOutputWithContext(ctx context.Context) NotebookExposePortConfigPortElementArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookExposePortConfigPortElementArrayOutput)
+}
+
+type NotebookExposePortConfigPortElementOutput struct{ *pulumi.OutputState }
+
+func (NotebookExposePortConfigPortElementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookExposePortConfigPortElement)(nil)).Elem()
+}
+
+func (o NotebookExposePortConfigPortElementOutput) ToNotebookExposePortConfigPortElementOutput() NotebookExposePortConfigPortElementOutput {
+	return o
+}
+
+func (o NotebookExposePortConfigPortElementOutput) ToNotebookExposePortConfigPortElementOutputWithContext(ctx context.Context) NotebookExposePortConfigPortElementOutput {
+	return o
+}
+
+// Port binding status.
+func (o NotebookExposePortConfigPortElementOutput) BindStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfigPortElement) *string { return v.BindStatus }).(pulumi.StringPtrOutput)
+}
+
+// Any string that meets the conditions.
+func (o NotebookExposePortConfigPortElementOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfigPortElement) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Protocol.
+func (o NotebookExposePortConfigPortElementOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfigPortElement) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// CLB listening exposed port number.
+func (o NotebookExposePortConfigPortElementOutput) PublicVisitPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfigPortElement) *int { return v.PublicVisitPort }).(pulumi.IntPtrOutput)
+}
+
+// Container service listening port number.
+func (o NotebookExposePortConfigPortElementOutput) ServiceListenPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfigPortElement) *int { return v.ServiceListenPort }).(pulumi.IntPtrOutput)
+}
+
+// Whether to unbind Clb.
+func (o NotebookExposePortConfigPortElementOutput) UnbindClb() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookExposePortConfigPortElement) *bool { return v.UnbindClb }).(pulumi.BoolPtrOutput)
+}
+
+type NotebookExposePortConfigPortElementArrayOutput struct{ *pulumi.OutputState }
+
+func (NotebookExposePortConfigPortElementArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotebookExposePortConfigPortElement)(nil)).Elem()
+}
+
+func (o NotebookExposePortConfigPortElementArrayOutput) ToNotebookExposePortConfigPortElementArrayOutput() NotebookExposePortConfigPortElementArrayOutput {
+	return o
+}
+
+func (o NotebookExposePortConfigPortElementArrayOutput) ToNotebookExposePortConfigPortElementArrayOutputWithContext(ctx context.Context) NotebookExposePortConfigPortElementArrayOutput {
+	return o
+}
+
+func (o NotebookExposePortConfigPortElementArrayOutput) Index(i pulumi.IntInput) NotebookExposePortConfigPortElementOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotebookExposePortConfigPortElement {
+		return vs[0].([]NotebookExposePortConfigPortElement)[vs[1].(int)]
+	}).(NotebookExposePortConfigPortElementOutput)
+}
+
+type NotebookImageInfo struct {
+	// Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+	AllowSaveAllContent *bool `pulumi:"allowSaveAllContent"`
+	// Image ID.
+	ImageId *string `pulumi:"imageId"`
+	// Image name.Note: This field may return null, indicating that no valid values can be obtained.
+	ImageName *string `pulumi:"imageName"`
+	// Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+	ImageSecret *NotebookImageInfoImageSecret `pulumi:"imageSecret"`
+	// Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+	ImageType string `pulumi:"imageType"`
+	// Image address.
+	ImageUrl string `pulumi:"imageUrl"`
+	// Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+	RegistryId *string `pulumi:"registryId"`
+	// Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+	RegistryRegion *string `pulumi:"registryRegion"`
+	// Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+	SupportDataPipeline *bool `pulumi:"supportDataPipeline"`
+}
+
+// NotebookImageInfoInput is an input type that accepts NotebookImageInfoArgs and NotebookImageInfoOutput values.
+// You can construct a concrete instance of `NotebookImageInfoInput` via:
+//
+//	NotebookImageInfoArgs{...}
+type NotebookImageInfoInput interface {
+	pulumi.Input
+
+	ToNotebookImageInfoOutput() NotebookImageInfoOutput
+	ToNotebookImageInfoOutputWithContext(context.Context) NotebookImageInfoOutput
+}
+
+type NotebookImageInfoArgs struct {
+	// Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+	AllowSaveAllContent pulumi.BoolPtrInput `pulumi:"allowSaveAllContent"`
+	// Image ID.
+	ImageId pulumi.StringPtrInput `pulumi:"imageId"`
+	// Image name.Note: This field may return null, indicating that no valid values can be obtained.
+	ImageName pulumi.StringPtrInput `pulumi:"imageName"`
+	// Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+	ImageSecret NotebookImageInfoImageSecretPtrInput `pulumi:"imageSecret"`
+	// Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+	ImageType pulumi.StringInput `pulumi:"imageType"`
+	// Image address.
+	ImageUrl pulumi.StringInput `pulumi:"imageUrl"`
+	// Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+	RegistryId pulumi.StringPtrInput `pulumi:"registryId"`
+	// Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+	RegistryRegion pulumi.StringPtrInput `pulumi:"registryRegion"`
+	// Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+	SupportDataPipeline pulumi.BoolPtrInput `pulumi:"supportDataPipeline"`
+}
+
+func (NotebookImageInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookImageInfo)(nil)).Elem()
+}
+
+func (i NotebookImageInfoArgs) ToNotebookImageInfoOutput() NotebookImageInfoOutput {
+	return i.ToNotebookImageInfoOutputWithContext(context.Background())
+}
+
+func (i NotebookImageInfoArgs) ToNotebookImageInfoOutputWithContext(ctx context.Context) NotebookImageInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookImageInfoOutput)
+}
+
+func (i NotebookImageInfoArgs) ToNotebookImageInfoPtrOutput() NotebookImageInfoPtrOutput {
+	return i.ToNotebookImageInfoPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookImageInfoArgs) ToNotebookImageInfoPtrOutputWithContext(ctx context.Context) NotebookImageInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookImageInfoOutput).ToNotebookImageInfoPtrOutputWithContext(ctx)
+}
+
+// NotebookImageInfoPtrInput is an input type that accepts NotebookImageInfoArgs, NotebookImageInfoPtr and NotebookImageInfoPtrOutput values.
+// You can construct a concrete instance of `NotebookImageInfoPtrInput` via:
+//
+//	        NotebookImageInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookImageInfoPtrInput interface {
+	pulumi.Input
+
+	ToNotebookImageInfoPtrOutput() NotebookImageInfoPtrOutput
+	ToNotebookImageInfoPtrOutputWithContext(context.Context) NotebookImageInfoPtrOutput
+}
+
+type notebookImageInfoPtrType NotebookImageInfoArgs
+
+func NotebookImageInfoPtr(v *NotebookImageInfoArgs) NotebookImageInfoPtrInput {
+	return (*notebookImageInfoPtrType)(v)
+}
+
+func (*notebookImageInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookImageInfo)(nil)).Elem()
+}
+
+func (i *notebookImageInfoPtrType) ToNotebookImageInfoPtrOutput() NotebookImageInfoPtrOutput {
+	return i.ToNotebookImageInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookImageInfoPtrType) ToNotebookImageInfoPtrOutputWithContext(ctx context.Context) NotebookImageInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookImageInfoPtrOutput)
+}
+
+type NotebookImageInfoOutput struct{ *pulumi.OutputState }
+
+func (NotebookImageInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookImageInfo)(nil)).Elem()
+}
+
+func (o NotebookImageInfoOutput) ToNotebookImageInfoOutput() NotebookImageInfoOutput {
+	return o
+}
+
+func (o NotebookImageInfoOutput) ToNotebookImageInfoOutputWithContext(ctx context.Context) NotebookImageInfoOutput {
+	return o
+}
+
+func (o NotebookImageInfoOutput) ToNotebookImageInfoPtrOutput() NotebookImageInfoPtrOutput {
+	return o.ToNotebookImageInfoPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookImageInfoOutput) ToNotebookImageInfoPtrOutputWithContext(ctx context.Context) NotebookImageInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookImageInfo) *NotebookImageInfo {
+		return &v
+	}).(NotebookImageInfoPtrOutput)
+}
+
+// Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoOutput) AllowSaveAllContent() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfo) *bool { return v.AllowSaveAllContent }).(pulumi.BoolPtrOutput)
+}
+
+// Image ID.
+func (o NotebookImageInfoOutput) ImageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfo) *string { return v.ImageId }).(pulumi.StringPtrOutput)
+}
+
+// Image name.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoOutput) ImageName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfo) *string { return v.ImageName }).(pulumi.StringPtrOutput)
+}
+
+// Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+func (o NotebookImageInfoOutput) ImageSecret() NotebookImageInfoImageSecretPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfo) *NotebookImageInfoImageSecret { return v.ImageSecret }).(NotebookImageInfoImageSecretPtrOutput)
+}
+
+// Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+func (o NotebookImageInfoOutput) ImageType() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookImageInfo) string { return v.ImageType }).(pulumi.StringOutput)
+}
+
+// Image address.
+func (o NotebookImageInfoOutput) ImageUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookImageInfo) string { return v.ImageUrl }).(pulumi.StringOutput)
+}
+
+// Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoOutput) RegistryId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfo) *string { return v.RegistryId }).(pulumi.StringPtrOutput)
+}
+
+// Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoOutput) RegistryRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfo) *string { return v.RegistryRegion }).(pulumi.StringPtrOutput)
+}
+
+// Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoOutput) SupportDataPipeline() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfo) *bool { return v.SupportDataPipeline }).(pulumi.BoolPtrOutput)
+}
+
+type NotebookImageInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookImageInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookImageInfo)(nil)).Elem()
+}
+
+func (o NotebookImageInfoPtrOutput) ToNotebookImageInfoPtrOutput() NotebookImageInfoPtrOutput {
+	return o
+}
+
+func (o NotebookImageInfoPtrOutput) ToNotebookImageInfoPtrOutputWithContext(ctx context.Context) NotebookImageInfoPtrOutput {
+	return o
+}
+
+func (o NotebookImageInfoPtrOutput) Elem() NotebookImageInfoOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) NotebookImageInfo {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookImageInfo
+		return ret
+	}).(NotebookImageInfoOutput)
+}
+
+// Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoPtrOutput) AllowSaveAllContent() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowSaveAllContent
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Image ID.
+func (o NotebookImageInfoPtrOutput) ImageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ImageId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Image name.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoPtrOutput) ImageName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ImageName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Image repository username and password information (only required when ImageType is CUSTOM third-party image).
+func (o NotebookImageInfoPtrOutput) ImageSecret() NotebookImageInfoImageSecretPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) *NotebookImageInfoImageSecret {
+		if v == nil {
+			return nil
+		}
+		return v.ImageSecret
+	}).(NotebookImageInfoImageSecretPtrOutput)
+}
+
+// Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+func (o NotebookImageInfoPtrOutput) ImageType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ImageType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Image address.
+func (o NotebookImageInfoPtrOutput) ImageUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ImageUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoPtrOutput) RegistryId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RegistryId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoPtrOutput) RegistryRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RegistryRegion
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookImageInfoPtrOutput) SupportDataPipeline() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfo) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SupportDataPipeline
+	}).(pulumi.BoolPtrOutput)
+}
+
+type NotebookImageInfoImageSecret struct {
+	// KMS public key ID used to encrypt the password.
+	KeyId *string `pulumi:"keyId"`
+	// Password, base64 encoded. When keyId is not empty, the password is encrypted.
+	Password *string `pulumi:"password"`
+	// User credential ID.
+	SecretId *string `pulumi:"secretId"`
+	// Username.
+	Username *string `pulumi:"username"`
+}
+
+// NotebookImageInfoImageSecretInput is an input type that accepts NotebookImageInfoImageSecretArgs and NotebookImageInfoImageSecretOutput values.
+// You can construct a concrete instance of `NotebookImageInfoImageSecretInput` via:
+//
+//	NotebookImageInfoImageSecretArgs{...}
+type NotebookImageInfoImageSecretInput interface {
+	pulumi.Input
+
+	ToNotebookImageInfoImageSecretOutput() NotebookImageInfoImageSecretOutput
+	ToNotebookImageInfoImageSecretOutputWithContext(context.Context) NotebookImageInfoImageSecretOutput
+}
+
+type NotebookImageInfoImageSecretArgs struct {
+	// KMS public key ID used to encrypt the password.
+	KeyId pulumi.StringPtrInput `pulumi:"keyId"`
+	// Password, base64 encoded. When keyId is not empty, the password is encrypted.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// User credential ID.
+	SecretId pulumi.StringPtrInput `pulumi:"secretId"`
+	// Username.
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (NotebookImageInfoImageSecretArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookImageInfoImageSecret)(nil)).Elem()
+}
+
+func (i NotebookImageInfoImageSecretArgs) ToNotebookImageInfoImageSecretOutput() NotebookImageInfoImageSecretOutput {
+	return i.ToNotebookImageInfoImageSecretOutputWithContext(context.Background())
+}
+
+func (i NotebookImageInfoImageSecretArgs) ToNotebookImageInfoImageSecretOutputWithContext(ctx context.Context) NotebookImageInfoImageSecretOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookImageInfoImageSecretOutput)
+}
+
+func (i NotebookImageInfoImageSecretArgs) ToNotebookImageInfoImageSecretPtrOutput() NotebookImageInfoImageSecretPtrOutput {
+	return i.ToNotebookImageInfoImageSecretPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookImageInfoImageSecretArgs) ToNotebookImageInfoImageSecretPtrOutputWithContext(ctx context.Context) NotebookImageInfoImageSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookImageInfoImageSecretOutput).ToNotebookImageInfoImageSecretPtrOutputWithContext(ctx)
+}
+
+// NotebookImageInfoImageSecretPtrInput is an input type that accepts NotebookImageInfoImageSecretArgs, NotebookImageInfoImageSecretPtr and NotebookImageInfoImageSecretPtrOutput values.
+// You can construct a concrete instance of `NotebookImageInfoImageSecretPtrInput` via:
+//
+//	        NotebookImageInfoImageSecretArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookImageInfoImageSecretPtrInput interface {
+	pulumi.Input
+
+	ToNotebookImageInfoImageSecretPtrOutput() NotebookImageInfoImageSecretPtrOutput
+	ToNotebookImageInfoImageSecretPtrOutputWithContext(context.Context) NotebookImageInfoImageSecretPtrOutput
+}
+
+type notebookImageInfoImageSecretPtrType NotebookImageInfoImageSecretArgs
+
+func NotebookImageInfoImageSecretPtr(v *NotebookImageInfoImageSecretArgs) NotebookImageInfoImageSecretPtrInput {
+	return (*notebookImageInfoImageSecretPtrType)(v)
+}
+
+func (*notebookImageInfoImageSecretPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookImageInfoImageSecret)(nil)).Elem()
+}
+
+func (i *notebookImageInfoImageSecretPtrType) ToNotebookImageInfoImageSecretPtrOutput() NotebookImageInfoImageSecretPtrOutput {
+	return i.ToNotebookImageInfoImageSecretPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookImageInfoImageSecretPtrType) ToNotebookImageInfoImageSecretPtrOutputWithContext(ctx context.Context) NotebookImageInfoImageSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookImageInfoImageSecretPtrOutput)
+}
+
+type NotebookImageInfoImageSecretOutput struct{ *pulumi.OutputState }
+
+func (NotebookImageInfoImageSecretOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookImageInfoImageSecret)(nil)).Elem()
+}
+
+func (o NotebookImageInfoImageSecretOutput) ToNotebookImageInfoImageSecretOutput() NotebookImageInfoImageSecretOutput {
+	return o
+}
+
+func (o NotebookImageInfoImageSecretOutput) ToNotebookImageInfoImageSecretOutputWithContext(ctx context.Context) NotebookImageInfoImageSecretOutput {
+	return o
+}
+
+func (o NotebookImageInfoImageSecretOutput) ToNotebookImageInfoImageSecretPtrOutput() NotebookImageInfoImageSecretPtrOutput {
+	return o.ToNotebookImageInfoImageSecretPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookImageInfoImageSecretOutput) ToNotebookImageInfoImageSecretPtrOutputWithContext(ctx context.Context) NotebookImageInfoImageSecretPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookImageInfoImageSecret) *NotebookImageInfoImageSecret {
+		return &v
+	}).(NotebookImageInfoImageSecretPtrOutput)
+}
+
+// KMS public key ID used to encrypt the password.
+func (o NotebookImageInfoImageSecretOutput) KeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfoImageSecret) *string { return v.KeyId }).(pulumi.StringPtrOutput)
+}
+
+// Password, base64 encoded. When keyId is not empty, the password is encrypted.
+func (o NotebookImageInfoImageSecretOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfoImageSecret) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// User credential ID.
+func (o NotebookImageInfoImageSecretOutput) SecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfoImageSecret) *string { return v.SecretId }).(pulumi.StringPtrOutput)
+}
+
+// Username.
+func (o NotebookImageInfoImageSecretOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookImageInfoImageSecret) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type NotebookImageInfoImageSecretPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookImageInfoImageSecretPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookImageInfoImageSecret)(nil)).Elem()
+}
+
+func (o NotebookImageInfoImageSecretPtrOutput) ToNotebookImageInfoImageSecretPtrOutput() NotebookImageInfoImageSecretPtrOutput {
+	return o
+}
+
+func (o NotebookImageInfoImageSecretPtrOutput) ToNotebookImageInfoImageSecretPtrOutputWithContext(ctx context.Context) NotebookImageInfoImageSecretPtrOutput {
+	return o
+}
+
+func (o NotebookImageInfoImageSecretPtrOutput) Elem() NotebookImageInfoImageSecretOutput {
+	return o.ApplyT(func(v *NotebookImageInfoImageSecret) NotebookImageInfoImageSecret {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookImageInfoImageSecret
+		return ret
+	}).(NotebookImageInfoImageSecretOutput)
+}
+
+// KMS public key ID used to encrypt the password.
+func (o NotebookImageInfoImageSecretPtrOutput) KeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfoImageSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KeyId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Password, base64 encoded. When keyId is not empty, the password is encrypted.
+func (o NotebookImageInfoImageSecretPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfoImageSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// User credential ID.
+func (o NotebookImageInfoImageSecretPtrOutput) SecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfoImageSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecretId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Username.
+func (o NotebookImageInfoImageSecretPtrOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookImageInfoImageSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Username
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookIsaacSimConfig struct {
+	// Access method: BROWSER (browser access) / STREAMING (streaming access).
+	AccessType *string `pulumi:"accessType"`
+	// Whether to enable.
+	Enable *bool `pulumi:"enable"`
+}
+
+// NotebookIsaacSimConfigInput is an input type that accepts NotebookIsaacSimConfigArgs and NotebookIsaacSimConfigOutput values.
+// You can construct a concrete instance of `NotebookIsaacSimConfigInput` via:
+//
+//	NotebookIsaacSimConfigArgs{...}
+type NotebookIsaacSimConfigInput interface {
+	pulumi.Input
+
+	ToNotebookIsaacSimConfigOutput() NotebookIsaacSimConfigOutput
+	ToNotebookIsaacSimConfigOutputWithContext(context.Context) NotebookIsaacSimConfigOutput
+}
+
+type NotebookIsaacSimConfigArgs struct {
+	// Access method: BROWSER (browser access) / STREAMING (streaming access).
+	AccessType pulumi.StringPtrInput `pulumi:"accessType"`
+	// Whether to enable.
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+}
+
+func (NotebookIsaacSimConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookIsaacSimConfig)(nil)).Elem()
+}
+
+func (i NotebookIsaacSimConfigArgs) ToNotebookIsaacSimConfigOutput() NotebookIsaacSimConfigOutput {
+	return i.ToNotebookIsaacSimConfigOutputWithContext(context.Background())
+}
+
+func (i NotebookIsaacSimConfigArgs) ToNotebookIsaacSimConfigOutputWithContext(ctx context.Context) NotebookIsaacSimConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookIsaacSimConfigOutput)
+}
+
+func (i NotebookIsaacSimConfigArgs) ToNotebookIsaacSimConfigPtrOutput() NotebookIsaacSimConfigPtrOutput {
+	return i.ToNotebookIsaacSimConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookIsaacSimConfigArgs) ToNotebookIsaacSimConfigPtrOutputWithContext(ctx context.Context) NotebookIsaacSimConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookIsaacSimConfigOutput).ToNotebookIsaacSimConfigPtrOutputWithContext(ctx)
+}
+
+// NotebookIsaacSimConfigPtrInput is an input type that accepts NotebookIsaacSimConfigArgs, NotebookIsaacSimConfigPtr and NotebookIsaacSimConfigPtrOutput values.
+// You can construct a concrete instance of `NotebookIsaacSimConfigPtrInput` via:
+//
+//	        NotebookIsaacSimConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookIsaacSimConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotebookIsaacSimConfigPtrOutput() NotebookIsaacSimConfigPtrOutput
+	ToNotebookIsaacSimConfigPtrOutputWithContext(context.Context) NotebookIsaacSimConfigPtrOutput
+}
+
+type notebookIsaacSimConfigPtrType NotebookIsaacSimConfigArgs
+
+func NotebookIsaacSimConfigPtr(v *NotebookIsaacSimConfigArgs) NotebookIsaacSimConfigPtrInput {
+	return (*notebookIsaacSimConfigPtrType)(v)
+}
+
+func (*notebookIsaacSimConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookIsaacSimConfig)(nil)).Elem()
+}
+
+func (i *notebookIsaacSimConfigPtrType) ToNotebookIsaacSimConfigPtrOutput() NotebookIsaacSimConfigPtrOutput {
+	return i.ToNotebookIsaacSimConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookIsaacSimConfigPtrType) ToNotebookIsaacSimConfigPtrOutputWithContext(ctx context.Context) NotebookIsaacSimConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookIsaacSimConfigPtrOutput)
+}
+
+type NotebookIsaacSimConfigOutput struct{ *pulumi.OutputState }
+
+func (NotebookIsaacSimConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookIsaacSimConfig)(nil)).Elem()
+}
+
+func (o NotebookIsaacSimConfigOutput) ToNotebookIsaacSimConfigOutput() NotebookIsaacSimConfigOutput {
+	return o
+}
+
+func (o NotebookIsaacSimConfigOutput) ToNotebookIsaacSimConfigOutputWithContext(ctx context.Context) NotebookIsaacSimConfigOutput {
+	return o
+}
+
+func (o NotebookIsaacSimConfigOutput) ToNotebookIsaacSimConfigPtrOutput() NotebookIsaacSimConfigPtrOutput {
+	return o.ToNotebookIsaacSimConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookIsaacSimConfigOutput) ToNotebookIsaacSimConfigPtrOutputWithContext(ctx context.Context) NotebookIsaacSimConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookIsaacSimConfig) *NotebookIsaacSimConfig {
+		return &v
+	}).(NotebookIsaacSimConfigPtrOutput)
+}
+
+// Access method: BROWSER (browser access) / STREAMING (streaming access).
+func (o NotebookIsaacSimConfigOutput) AccessType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookIsaacSimConfig) *string { return v.AccessType }).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable.
+func (o NotebookIsaacSimConfigOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookIsaacSimConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+type NotebookIsaacSimConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookIsaacSimConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookIsaacSimConfig)(nil)).Elem()
+}
+
+func (o NotebookIsaacSimConfigPtrOutput) ToNotebookIsaacSimConfigPtrOutput() NotebookIsaacSimConfigPtrOutput {
+	return o
+}
+
+func (o NotebookIsaacSimConfigPtrOutput) ToNotebookIsaacSimConfigPtrOutputWithContext(ctx context.Context) NotebookIsaacSimConfigPtrOutput {
+	return o
+}
+
+func (o NotebookIsaacSimConfigPtrOutput) Elem() NotebookIsaacSimConfigOutput {
+	return o.ApplyT(func(v *NotebookIsaacSimConfig) NotebookIsaacSimConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookIsaacSimConfig
+		return ret
+	}).(NotebookIsaacSimConfigOutput)
+}
+
+// Access method: BROWSER (browser access) / STREAMING (streaming access).
+func (o NotebookIsaacSimConfigPtrOutput) AccessType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookIsaacSimConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AccessType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable.
+func (o NotebookIsaacSimConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookIsaacSimConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+type NotebookLogConfig struct {
+	// Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+	LogsetId string `pulumi:"logsetId"`
+	// Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+	TopicId string `pulumi:"topicId"`
+}
+
+// NotebookLogConfigInput is an input type that accepts NotebookLogConfigArgs and NotebookLogConfigOutput values.
+// You can construct a concrete instance of `NotebookLogConfigInput` via:
+//
+//	NotebookLogConfigArgs{...}
+type NotebookLogConfigInput interface {
+	pulumi.Input
+
+	ToNotebookLogConfigOutput() NotebookLogConfigOutput
+	ToNotebookLogConfigOutputWithContext(context.Context) NotebookLogConfigOutput
+}
+
+type NotebookLogConfigArgs struct {
+	// Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+	LogsetId pulumi.StringInput `pulumi:"logsetId"`
+	// Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+	TopicId pulumi.StringInput `pulumi:"topicId"`
+}
+
+func (NotebookLogConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookLogConfig)(nil)).Elem()
+}
+
+func (i NotebookLogConfigArgs) ToNotebookLogConfigOutput() NotebookLogConfigOutput {
+	return i.ToNotebookLogConfigOutputWithContext(context.Background())
+}
+
+func (i NotebookLogConfigArgs) ToNotebookLogConfigOutputWithContext(ctx context.Context) NotebookLogConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookLogConfigOutput)
+}
+
+func (i NotebookLogConfigArgs) ToNotebookLogConfigPtrOutput() NotebookLogConfigPtrOutput {
+	return i.ToNotebookLogConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookLogConfigArgs) ToNotebookLogConfigPtrOutputWithContext(ctx context.Context) NotebookLogConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookLogConfigOutput).ToNotebookLogConfigPtrOutputWithContext(ctx)
+}
+
+// NotebookLogConfigPtrInput is an input type that accepts NotebookLogConfigArgs, NotebookLogConfigPtr and NotebookLogConfigPtrOutput values.
+// You can construct a concrete instance of `NotebookLogConfigPtrInput` via:
+//
+//	        NotebookLogConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookLogConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotebookLogConfigPtrOutput() NotebookLogConfigPtrOutput
+	ToNotebookLogConfigPtrOutputWithContext(context.Context) NotebookLogConfigPtrOutput
+}
+
+type notebookLogConfigPtrType NotebookLogConfigArgs
+
+func NotebookLogConfigPtr(v *NotebookLogConfigArgs) NotebookLogConfigPtrInput {
+	return (*notebookLogConfigPtrType)(v)
+}
+
+func (*notebookLogConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookLogConfig)(nil)).Elem()
+}
+
+func (i *notebookLogConfigPtrType) ToNotebookLogConfigPtrOutput() NotebookLogConfigPtrOutput {
+	return i.ToNotebookLogConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookLogConfigPtrType) ToNotebookLogConfigPtrOutputWithContext(ctx context.Context) NotebookLogConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookLogConfigPtrOutput)
+}
+
+type NotebookLogConfigOutput struct{ *pulumi.OutputState }
+
+func (NotebookLogConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookLogConfig)(nil)).Elem()
+}
+
+func (o NotebookLogConfigOutput) ToNotebookLogConfigOutput() NotebookLogConfigOutput {
+	return o
+}
+
+func (o NotebookLogConfigOutput) ToNotebookLogConfigOutputWithContext(ctx context.Context) NotebookLogConfigOutput {
+	return o
+}
+
+func (o NotebookLogConfigOutput) ToNotebookLogConfigPtrOutput() NotebookLogConfigPtrOutput {
+	return o.ToNotebookLogConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookLogConfigOutput) ToNotebookLogConfigPtrOutputWithContext(ctx context.Context) NotebookLogConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookLogConfig) *NotebookLogConfig {
+		return &v
+	}).(NotebookLogConfigPtrOutput)
+}
+
+// Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookLogConfigOutput) LogsetId() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookLogConfig) string { return v.LogsetId }).(pulumi.StringOutput)
+}
+
+// Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookLogConfigOutput) TopicId() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookLogConfig) string { return v.TopicId }).(pulumi.StringOutput)
+}
+
+type NotebookLogConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookLogConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookLogConfig)(nil)).Elem()
+}
+
+func (o NotebookLogConfigPtrOutput) ToNotebookLogConfigPtrOutput() NotebookLogConfigPtrOutput {
+	return o
+}
+
+func (o NotebookLogConfigPtrOutput) ToNotebookLogConfigPtrOutputWithContext(ctx context.Context) NotebookLogConfigPtrOutput {
+	return o
+}
+
+func (o NotebookLogConfigPtrOutput) Elem() NotebookLogConfigOutput {
+	return o.ApplyT(func(v *NotebookLogConfig) NotebookLogConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookLogConfig
+		return ret
+	}).(NotebookLogConfigOutput)
+}
+
+// Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookLogConfigPtrOutput) LogsetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookLogConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.LogsetId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookLogConfigPtrOutput) TopicId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookLogConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TopicId
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookResourceConf struct {
+	// Cpu resource, in 1/1000 core (for prepaid).
+	Cpu *int `pulumi:"cpu"`
+	// Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+	Gpu *int `pulumi:"gpu"`
+	// GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+	GpuType *string `pulumi:"gpuType"`
+	// Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+	InstanceType *string `pulumi:"instanceType"`
+	// Memory resource, in 1 MB (for prepaid).
+	Memory *int `pulumi:"memory"`
+	// Spec template id.
+	SpecTemplateId *string `pulumi:"specTemplateId"`
+}
+
+// NotebookResourceConfInput is an input type that accepts NotebookResourceConfArgs and NotebookResourceConfOutput values.
+// You can construct a concrete instance of `NotebookResourceConfInput` via:
+//
+//	NotebookResourceConfArgs{...}
+type NotebookResourceConfInput interface {
+	pulumi.Input
+
+	ToNotebookResourceConfOutput() NotebookResourceConfOutput
+	ToNotebookResourceConfOutputWithContext(context.Context) NotebookResourceConfOutput
+}
+
+type NotebookResourceConfArgs struct {
+	// Cpu resource, in 1/1000 core (for prepaid).
+	Cpu pulumi.IntPtrInput `pulumi:"cpu"`
+	// Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+	Gpu pulumi.IntPtrInput `pulumi:"gpu"`
+	// GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+	GpuType pulumi.StringPtrInput `pulumi:"gpuType"`
+	// Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
+	// Memory resource, in 1 MB (for prepaid).
+	Memory pulumi.IntPtrInput `pulumi:"memory"`
+	// Spec template id.
+	SpecTemplateId pulumi.StringPtrInput `pulumi:"specTemplateId"`
+}
+
+func (NotebookResourceConfArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookResourceConf)(nil)).Elem()
+}
+
+func (i NotebookResourceConfArgs) ToNotebookResourceConfOutput() NotebookResourceConfOutput {
+	return i.ToNotebookResourceConfOutputWithContext(context.Background())
+}
+
+func (i NotebookResourceConfArgs) ToNotebookResourceConfOutputWithContext(ctx context.Context) NotebookResourceConfOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookResourceConfOutput)
+}
+
+func (i NotebookResourceConfArgs) ToNotebookResourceConfPtrOutput() NotebookResourceConfPtrOutput {
+	return i.ToNotebookResourceConfPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookResourceConfArgs) ToNotebookResourceConfPtrOutputWithContext(ctx context.Context) NotebookResourceConfPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookResourceConfOutput).ToNotebookResourceConfPtrOutputWithContext(ctx)
+}
+
+// NotebookResourceConfPtrInput is an input type that accepts NotebookResourceConfArgs, NotebookResourceConfPtr and NotebookResourceConfPtrOutput values.
+// You can construct a concrete instance of `NotebookResourceConfPtrInput` via:
+//
+//	        NotebookResourceConfArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookResourceConfPtrInput interface {
+	pulumi.Input
+
+	ToNotebookResourceConfPtrOutput() NotebookResourceConfPtrOutput
+	ToNotebookResourceConfPtrOutputWithContext(context.Context) NotebookResourceConfPtrOutput
+}
+
+type notebookResourceConfPtrType NotebookResourceConfArgs
+
+func NotebookResourceConfPtr(v *NotebookResourceConfArgs) NotebookResourceConfPtrInput {
+	return (*notebookResourceConfPtrType)(v)
+}
+
+func (*notebookResourceConfPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookResourceConf)(nil)).Elem()
+}
+
+func (i *notebookResourceConfPtrType) ToNotebookResourceConfPtrOutput() NotebookResourceConfPtrOutput {
+	return i.ToNotebookResourceConfPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookResourceConfPtrType) ToNotebookResourceConfPtrOutputWithContext(ctx context.Context) NotebookResourceConfPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookResourceConfPtrOutput)
+}
+
+type NotebookResourceConfOutput struct{ *pulumi.OutputState }
+
+func (NotebookResourceConfOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookResourceConf)(nil)).Elem()
+}
+
+func (o NotebookResourceConfOutput) ToNotebookResourceConfOutput() NotebookResourceConfOutput {
+	return o
+}
+
+func (o NotebookResourceConfOutput) ToNotebookResourceConfOutputWithContext(ctx context.Context) NotebookResourceConfOutput {
+	return o
+}
+
+func (o NotebookResourceConfOutput) ToNotebookResourceConfPtrOutput() NotebookResourceConfPtrOutput {
+	return o.ToNotebookResourceConfPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookResourceConfOutput) ToNotebookResourceConfPtrOutputWithContext(ctx context.Context) NotebookResourceConfPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookResourceConf) *NotebookResourceConf {
+		return &v
+	}).(NotebookResourceConfPtrOutput)
+}
+
+// Cpu resource, in 1/1000 core (for prepaid).
+func (o NotebookResourceConfOutput) Cpu() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotebookResourceConf) *int { return v.Cpu }).(pulumi.IntPtrOutput)
+}
+
+// Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+func (o NotebookResourceConfOutput) Gpu() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotebookResourceConf) *int { return v.Gpu }).(pulumi.IntPtrOutput)
+}
+
+// GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+func (o NotebookResourceConfOutput) GpuType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookResourceConf) *string { return v.GpuType }).(pulumi.StringPtrOutput)
+}
+
+// Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+func (o NotebookResourceConfOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookResourceConf) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
+}
+
+// Memory resource, in 1 MB (for prepaid).
+func (o NotebookResourceConfOutput) Memory() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotebookResourceConf) *int { return v.Memory }).(pulumi.IntPtrOutput)
+}
+
+// Spec template id.
+func (o NotebookResourceConfOutput) SpecTemplateId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookResourceConf) *string { return v.SpecTemplateId }).(pulumi.StringPtrOutput)
+}
+
+type NotebookResourceConfPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookResourceConfPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookResourceConf)(nil)).Elem()
+}
+
+func (o NotebookResourceConfPtrOutput) ToNotebookResourceConfPtrOutput() NotebookResourceConfPtrOutput {
+	return o
+}
+
+func (o NotebookResourceConfPtrOutput) ToNotebookResourceConfPtrOutputWithContext(ctx context.Context) NotebookResourceConfPtrOutput {
+	return o
+}
+
+func (o NotebookResourceConfPtrOutput) Elem() NotebookResourceConfOutput {
+	return o.ApplyT(func(v *NotebookResourceConf) NotebookResourceConf {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookResourceConf
+		return ret
+	}).(NotebookResourceConfOutput)
+}
+
+// Cpu resource, in 1/1000 core (for prepaid).
+func (o NotebookResourceConfPtrOutput) Cpu() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotebookResourceConf) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Cpu
+	}).(pulumi.IntPtrOutput)
+}
+
+// Gpu resource, in 1/100 card, e.g. when GpuType=T4, 1 Gpu = 1/100 T4 card (for prepaid).
+func (o NotebookResourceConfPtrOutput) Gpu() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotebookResourceConf) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Gpu
+	}).(pulumi.IntPtrOutput)
+}
+
+// GpuType card type, refer to the card types on the resource group. e.g. H800, A800, A100, T4, P4, V100, etc. (for prepaid).
+func (o NotebookResourceConfPtrOutput) GpuType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookResourceConf) *string {
+		if v == nil {
+			return nil
+		}
+		return v.GpuType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Compute spec (for postpaid), valid values: TI.S.LARGE.POST: 4C8G, TI.S.2XLARGE16.POST: 8C16G, TI.S.2XLARGE32.POST: 8C32G, TI.S.4XLARGE32.POST: 16C32G, TI.S.4XLARGE64.POST: 16C64G, TI.S.6XLARGE48.POST: 24C48G, TI.S.6XLARGE96.POST: 24C96G, TI.S.8XLARGE64.POST: 32C64G, TI.S.8XLARGE128.POST: 32C128G, TI.GN10.2XLARGE40.POST: 8C40G V100*1, TI.GN10.5XLARGE80.POST: 18C80G V100*2, TI.GN10.10XLARGE160.POST: 32C160G V100*4, TI.GN10.20XLARGE320.POST: 72C320G V100*8, TI.GN7.8XLARGE128.POST: 32C128G T4*1, TI.GN7.10XLARGE160.POST: 40C160G T4*2, TI.GN7.20XLARGE320.POST: 80C320G T4*4.
+func (o NotebookResourceConfPtrOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookResourceConf) *string {
+		if v == nil {
+			return nil
+		}
+		return v.InstanceType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Memory resource, in 1 MB (for prepaid).
+func (o NotebookResourceConfPtrOutput) Memory() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotebookResourceConf) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Memory
+	}).(pulumi.IntPtrOutput)
+}
+
+// Spec template id.
+func (o NotebookResourceConfPtrOutput) SpecTemplateId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookResourceConf) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SpecTemplateId
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookResourceSupplyAttribute struct {
+	// Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+	ClusterType *string `pulumi:"clusterType"`
+	// Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+	SupplyType *string `pulumi:"supplyType"`
+}
+
+// NotebookResourceSupplyAttributeInput is an input type that accepts NotebookResourceSupplyAttributeArgs and NotebookResourceSupplyAttributeOutput values.
+// You can construct a concrete instance of `NotebookResourceSupplyAttributeInput` via:
+//
+//	NotebookResourceSupplyAttributeArgs{...}
+type NotebookResourceSupplyAttributeInput interface {
+	pulumi.Input
+
+	ToNotebookResourceSupplyAttributeOutput() NotebookResourceSupplyAttributeOutput
+	ToNotebookResourceSupplyAttributeOutputWithContext(context.Context) NotebookResourceSupplyAttributeOutput
+}
+
+type NotebookResourceSupplyAttributeArgs struct {
+	// Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+	ClusterType pulumi.StringPtrInput `pulumi:"clusterType"`
+	// Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+	SupplyType pulumi.StringPtrInput `pulumi:"supplyType"`
+}
+
+func (NotebookResourceSupplyAttributeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookResourceSupplyAttribute)(nil)).Elem()
+}
+
+func (i NotebookResourceSupplyAttributeArgs) ToNotebookResourceSupplyAttributeOutput() NotebookResourceSupplyAttributeOutput {
+	return i.ToNotebookResourceSupplyAttributeOutputWithContext(context.Background())
+}
+
+func (i NotebookResourceSupplyAttributeArgs) ToNotebookResourceSupplyAttributeOutputWithContext(ctx context.Context) NotebookResourceSupplyAttributeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookResourceSupplyAttributeOutput)
+}
+
+func (i NotebookResourceSupplyAttributeArgs) ToNotebookResourceSupplyAttributePtrOutput() NotebookResourceSupplyAttributePtrOutput {
+	return i.ToNotebookResourceSupplyAttributePtrOutputWithContext(context.Background())
+}
+
+func (i NotebookResourceSupplyAttributeArgs) ToNotebookResourceSupplyAttributePtrOutputWithContext(ctx context.Context) NotebookResourceSupplyAttributePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookResourceSupplyAttributeOutput).ToNotebookResourceSupplyAttributePtrOutputWithContext(ctx)
+}
+
+// NotebookResourceSupplyAttributePtrInput is an input type that accepts NotebookResourceSupplyAttributeArgs, NotebookResourceSupplyAttributePtr and NotebookResourceSupplyAttributePtrOutput values.
+// You can construct a concrete instance of `NotebookResourceSupplyAttributePtrInput` via:
+//
+//	        NotebookResourceSupplyAttributeArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookResourceSupplyAttributePtrInput interface {
+	pulumi.Input
+
+	ToNotebookResourceSupplyAttributePtrOutput() NotebookResourceSupplyAttributePtrOutput
+	ToNotebookResourceSupplyAttributePtrOutputWithContext(context.Context) NotebookResourceSupplyAttributePtrOutput
+}
+
+type notebookResourceSupplyAttributePtrType NotebookResourceSupplyAttributeArgs
+
+func NotebookResourceSupplyAttributePtr(v *NotebookResourceSupplyAttributeArgs) NotebookResourceSupplyAttributePtrInput {
+	return (*notebookResourceSupplyAttributePtrType)(v)
+}
+
+func (*notebookResourceSupplyAttributePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookResourceSupplyAttribute)(nil)).Elem()
+}
+
+func (i *notebookResourceSupplyAttributePtrType) ToNotebookResourceSupplyAttributePtrOutput() NotebookResourceSupplyAttributePtrOutput {
+	return i.ToNotebookResourceSupplyAttributePtrOutputWithContext(context.Background())
+}
+
+func (i *notebookResourceSupplyAttributePtrType) ToNotebookResourceSupplyAttributePtrOutputWithContext(ctx context.Context) NotebookResourceSupplyAttributePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookResourceSupplyAttributePtrOutput)
+}
+
+type NotebookResourceSupplyAttributeOutput struct{ *pulumi.OutputState }
+
+func (NotebookResourceSupplyAttributeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookResourceSupplyAttribute)(nil)).Elem()
+}
+
+func (o NotebookResourceSupplyAttributeOutput) ToNotebookResourceSupplyAttributeOutput() NotebookResourceSupplyAttributeOutput {
+	return o
+}
+
+func (o NotebookResourceSupplyAttributeOutput) ToNotebookResourceSupplyAttributeOutputWithContext(ctx context.Context) NotebookResourceSupplyAttributeOutput {
+	return o
+}
+
+func (o NotebookResourceSupplyAttributeOutput) ToNotebookResourceSupplyAttributePtrOutput() NotebookResourceSupplyAttributePtrOutput {
+	return o.ToNotebookResourceSupplyAttributePtrOutputWithContext(context.Background())
+}
+
+func (o NotebookResourceSupplyAttributeOutput) ToNotebookResourceSupplyAttributePtrOutputWithContext(ctx context.Context) NotebookResourceSupplyAttributePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookResourceSupplyAttribute) *NotebookResourceSupplyAttribute {
+		return &v
+	}).(NotebookResourceSupplyAttributePtrOutput)
+}
+
+// Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+func (o NotebookResourceSupplyAttributeOutput) ClusterType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookResourceSupplyAttribute) *string { return v.ClusterType }).(pulumi.StringPtrOutput)
+}
+
+// Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+func (o NotebookResourceSupplyAttributeOutput) SupplyType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookResourceSupplyAttribute) *string { return v.SupplyType }).(pulumi.StringPtrOutput)
+}
+
+type NotebookResourceSupplyAttributePtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookResourceSupplyAttributePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookResourceSupplyAttribute)(nil)).Elem()
+}
+
+func (o NotebookResourceSupplyAttributePtrOutput) ToNotebookResourceSupplyAttributePtrOutput() NotebookResourceSupplyAttributePtrOutput {
+	return o
+}
+
+func (o NotebookResourceSupplyAttributePtrOutput) ToNotebookResourceSupplyAttributePtrOutputWithContext(ctx context.Context) NotebookResourceSupplyAttributePtrOutput {
+	return o
+}
+
+func (o NotebookResourceSupplyAttributePtrOutput) Elem() NotebookResourceSupplyAttributeOutput {
+	return o.ApplyT(func(v *NotebookResourceSupplyAttribute) NotebookResourceSupplyAttribute {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookResourceSupplyAttribute
+		return ret
+	}).(NotebookResourceSupplyAttributeOutput)
+}
+
+// Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+func (o NotebookResourceSupplyAttributePtrOutput) ClusterType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookResourceSupplyAttribute) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Resource supply type. TIDE: tidal, SPOT: spot, empty: regular postpaid by usage.
+func (o NotebookResourceSupplyAttributePtrOutput) SupplyType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookResourceSupplyAttribute) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SupplyType
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookSshConfig struct {
+	// Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+	DisableSharedPublicAccess *bool `pulumi:"disableSharedPublicAccess"`
+	// Whether to enable SSH.
+	Enable *bool `pulumi:"enable"`
+	// Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+	IsAddressChanged *bool `pulumi:"isAddressChanged"`
+	// SSH access command.
+	LoginCommand *string `pulumi:"loginCommand"`
+	// Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+	PodSshInfo *NotebookSshConfigPodSshInfo `pulumi:"podSshInfo"`
+	// SSH port of the Pod.
+	Port *int `pulumi:"port"`
+	// Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+	PublicKey *string `pulumi:"publicKey"`
+	// SSH credential list.
+	UserCredentialIdLists []string `pulumi:"userCredentialIdLists"`
+}
+
+// NotebookSshConfigInput is an input type that accepts NotebookSshConfigArgs and NotebookSshConfigOutput values.
+// You can construct a concrete instance of `NotebookSshConfigInput` via:
+//
+//	NotebookSshConfigArgs{...}
+type NotebookSshConfigInput interface {
+	pulumi.Input
+
+	ToNotebookSshConfigOutput() NotebookSshConfigOutput
+	ToNotebookSshConfigOutputWithContext(context.Context) NotebookSshConfigOutput
+}
+
+type NotebookSshConfigArgs struct {
+	// Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+	DisableSharedPublicAccess pulumi.BoolPtrInput `pulumi:"disableSharedPublicAccess"`
+	// Whether to enable SSH.
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+	IsAddressChanged pulumi.BoolPtrInput `pulumi:"isAddressChanged"`
+	// SSH access command.
+	LoginCommand pulumi.StringPtrInput `pulumi:"loginCommand"`
+	// Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+	PodSshInfo NotebookSshConfigPodSshInfoPtrInput `pulumi:"podSshInfo"`
+	// SSH port of the Pod.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+	PublicKey pulumi.StringPtrInput `pulumi:"publicKey"`
+	// SSH credential list.
+	UserCredentialIdLists pulumi.StringArrayInput `pulumi:"userCredentialIdLists"`
+}
+
+func (NotebookSshConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookSshConfig)(nil)).Elem()
+}
+
+func (i NotebookSshConfigArgs) ToNotebookSshConfigOutput() NotebookSshConfigOutput {
+	return i.ToNotebookSshConfigOutputWithContext(context.Background())
+}
+
+func (i NotebookSshConfigArgs) ToNotebookSshConfigOutputWithContext(ctx context.Context) NotebookSshConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSshConfigOutput)
+}
+
+func (i NotebookSshConfigArgs) ToNotebookSshConfigPtrOutput() NotebookSshConfigPtrOutput {
+	return i.ToNotebookSshConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookSshConfigArgs) ToNotebookSshConfigPtrOutputWithContext(ctx context.Context) NotebookSshConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSshConfigOutput).ToNotebookSshConfigPtrOutputWithContext(ctx)
+}
+
+// NotebookSshConfigPtrInput is an input type that accepts NotebookSshConfigArgs, NotebookSshConfigPtr and NotebookSshConfigPtrOutput values.
+// You can construct a concrete instance of `NotebookSshConfigPtrInput` via:
+//
+//	        NotebookSshConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookSshConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotebookSshConfigPtrOutput() NotebookSshConfigPtrOutput
+	ToNotebookSshConfigPtrOutputWithContext(context.Context) NotebookSshConfigPtrOutput
+}
+
+type notebookSshConfigPtrType NotebookSshConfigArgs
+
+func NotebookSshConfigPtr(v *NotebookSshConfigArgs) NotebookSshConfigPtrInput {
+	return (*notebookSshConfigPtrType)(v)
+}
+
+func (*notebookSshConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookSshConfig)(nil)).Elem()
+}
+
+func (i *notebookSshConfigPtrType) ToNotebookSshConfigPtrOutput() NotebookSshConfigPtrOutput {
+	return i.ToNotebookSshConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookSshConfigPtrType) ToNotebookSshConfigPtrOutputWithContext(ctx context.Context) NotebookSshConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSshConfigPtrOutput)
+}
+
+type NotebookSshConfigOutput struct{ *pulumi.OutputState }
+
+func (NotebookSshConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookSshConfig)(nil)).Elem()
+}
+
+func (o NotebookSshConfigOutput) ToNotebookSshConfigOutput() NotebookSshConfigOutput {
+	return o
+}
+
+func (o NotebookSshConfigOutput) ToNotebookSshConfigOutputWithContext(ctx context.Context) NotebookSshConfigOutput {
+	return o
+}
+
+func (o NotebookSshConfigOutput) ToNotebookSshConfigPtrOutput() NotebookSshConfigPtrOutput {
+	return o.ToNotebookSshConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookSshConfigOutput) ToNotebookSshConfigPtrOutputWithContext(ctx context.Context) NotebookSshConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookSshConfig) *NotebookSshConfig {
+		return &v
+	}).(NotebookSshConfigPtrOutput)
+}
+
+// Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+func (o NotebookSshConfigOutput) DisableSharedPublicAccess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfig) *bool { return v.DisableSharedPublicAccess }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable SSH.
+func (o NotebookSshConfigOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookSshConfigOutput) IsAddressChanged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfig) *bool { return v.IsAddressChanged }).(pulumi.BoolPtrOutput)
+}
+
+// SSH access command.
+func (o NotebookSshConfigOutput) LoginCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfig) *string { return v.LoginCommand }).(pulumi.StringPtrOutput)
+}
+
+// Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookSshConfigOutput) PodSshInfo() NotebookSshConfigPodSshInfoPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfig) *NotebookSshConfigPodSshInfo { return v.PodSshInfo }).(NotebookSshConfigPodSshInfoPtrOutput)
+}
+
+// SSH port of the Pod.
+func (o NotebookSshConfigOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfig) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookSshConfigOutput) PublicKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfig) *string { return v.PublicKey }).(pulumi.StringPtrOutput)
+}
+
+// SSH credential list.
+func (o NotebookSshConfigOutput) UserCredentialIdLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v NotebookSshConfig) []string { return v.UserCredentialIdLists }).(pulumi.StringArrayOutput)
+}
+
+type NotebookSshConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookSshConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookSshConfig)(nil)).Elem()
+}
+
+func (o NotebookSshConfigPtrOutput) ToNotebookSshConfigPtrOutput() NotebookSshConfigPtrOutput {
+	return o
+}
+
+func (o NotebookSshConfigPtrOutput) ToNotebookSshConfigPtrOutputWithContext(ctx context.Context) NotebookSshConfigPtrOutput {
+	return o
+}
+
+func (o NotebookSshConfigPtrOutput) Elem() NotebookSshConfigOutput {
+	return o.ApplyT(func(v *NotebookSshConfig) NotebookSshConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookSshConfig
+		return ret
+	}).(NotebookSshConfigOutput)
+}
+
+// Whether to disable SSH shared public network access. Only effective when SSHConfig.Enable=true. false or not passed means using the shared public network entrance. true means only enabling task SSH and not applying for a shared public network entrance. Default value: false.
+func (o NotebookSshConfigPtrOutput) DisableSharedPublicAccess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableSharedPublicAccess
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable SSH.
+func (o NotebookSshConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookSshConfigPtrOutput) IsAddressChanged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsAddressChanged
+	}).(pulumi.BoolPtrOutput)
+}
+
+// SSH access command.
+func (o NotebookSshConfigPtrOutput) LoginCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LoginCommand
+	}).(pulumi.StringPtrOutput)
+}
+
+// Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookSshConfigPtrOutput) PodSshInfo() NotebookSshConfigPodSshInfoPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfig) *NotebookSshConfigPodSshInfo {
+		if v == nil {
+			return nil
+		}
+		return v.PodSshInfo
+	}).(NotebookSshConfigPodSshInfoPtrOutput)
+}
+
+// SSH port of the Pod.
+func (o NotebookSshConfigPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookSshConfigPtrOutput) PublicKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublicKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// SSH credential list.
+func (o NotebookSshConfigPtrOutput) UserCredentialIdLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *NotebookSshConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.UserCredentialIdLists
+	}).(pulumi.StringArrayOutput)
+}
+
+type NotebookSshConfigPodSshInfo struct {
+	// IP address of the Pod.
+	Host *string `pulumi:"host"`
+	// SSH access command.
+	LoginCommand *string `pulumi:"loginCommand"`
+	// SSH port of the Pod.
+	Port *int `pulumi:"port"`
+}
+
+// NotebookSshConfigPodSshInfoInput is an input type that accepts NotebookSshConfigPodSshInfoArgs and NotebookSshConfigPodSshInfoOutput values.
+// You can construct a concrete instance of `NotebookSshConfigPodSshInfoInput` via:
+//
+//	NotebookSshConfigPodSshInfoArgs{...}
+type NotebookSshConfigPodSshInfoInput interface {
+	pulumi.Input
+
+	ToNotebookSshConfigPodSshInfoOutput() NotebookSshConfigPodSshInfoOutput
+	ToNotebookSshConfigPodSshInfoOutputWithContext(context.Context) NotebookSshConfigPodSshInfoOutput
+}
+
+type NotebookSshConfigPodSshInfoArgs struct {
+	// IP address of the Pod.
+	Host pulumi.StringPtrInput `pulumi:"host"`
+	// SSH access command.
+	LoginCommand pulumi.StringPtrInput `pulumi:"loginCommand"`
+	// SSH port of the Pod.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+}
+
+func (NotebookSshConfigPodSshInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookSshConfigPodSshInfo)(nil)).Elem()
+}
+
+func (i NotebookSshConfigPodSshInfoArgs) ToNotebookSshConfigPodSshInfoOutput() NotebookSshConfigPodSshInfoOutput {
+	return i.ToNotebookSshConfigPodSshInfoOutputWithContext(context.Background())
+}
+
+func (i NotebookSshConfigPodSshInfoArgs) ToNotebookSshConfigPodSshInfoOutputWithContext(ctx context.Context) NotebookSshConfigPodSshInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSshConfigPodSshInfoOutput)
+}
+
+func (i NotebookSshConfigPodSshInfoArgs) ToNotebookSshConfigPodSshInfoPtrOutput() NotebookSshConfigPodSshInfoPtrOutput {
+	return i.ToNotebookSshConfigPodSshInfoPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookSshConfigPodSshInfoArgs) ToNotebookSshConfigPodSshInfoPtrOutputWithContext(ctx context.Context) NotebookSshConfigPodSshInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSshConfigPodSshInfoOutput).ToNotebookSshConfigPodSshInfoPtrOutputWithContext(ctx)
+}
+
+// NotebookSshConfigPodSshInfoPtrInput is an input type that accepts NotebookSshConfigPodSshInfoArgs, NotebookSshConfigPodSshInfoPtr and NotebookSshConfigPodSshInfoPtrOutput values.
+// You can construct a concrete instance of `NotebookSshConfigPodSshInfoPtrInput` via:
+//
+//	        NotebookSshConfigPodSshInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookSshConfigPodSshInfoPtrInput interface {
+	pulumi.Input
+
+	ToNotebookSshConfigPodSshInfoPtrOutput() NotebookSshConfigPodSshInfoPtrOutput
+	ToNotebookSshConfigPodSshInfoPtrOutputWithContext(context.Context) NotebookSshConfigPodSshInfoPtrOutput
+}
+
+type notebookSshConfigPodSshInfoPtrType NotebookSshConfigPodSshInfoArgs
+
+func NotebookSshConfigPodSshInfoPtr(v *NotebookSshConfigPodSshInfoArgs) NotebookSshConfigPodSshInfoPtrInput {
+	return (*notebookSshConfigPodSshInfoPtrType)(v)
+}
+
+func (*notebookSshConfigPodSshInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookSshConfigPodSshInfo)(nil)).Elem()
+}
+
+func (i *notebookSshConfigPodSshInfoPtrType) ToNotebookSshConfigPodSshInfoPtrOutput() NotebookSshConfigPodSshInfoPtrOutput {
+	return i.ToNotebookSshConfigPodSshInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookSshConfigPodSshInfoPtrType) ToNotebookSshConfigPodSshInfoPtrOutputWithContext(ctx context.Context) NotebookSshConfigPodSshInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSshConfigPodSshInfoPtrOutput)
+}
+
+type NotebookSshConfigPodSshInfoOutput struct{ *pulumi.OutputState }
+
+func (NotebookSshConfigPodSshInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookSshConfigPodSshInfo)(nil)).Elem()
+}
+
+func (o NotebookSshConfigPodSshInfoOutput) ToNotebookSshConfigPodSshInfoOutput() NotebookSshConfigPodSshInfoOutput {
+	return o
+}
+
+func (o NotebookSshConfigPodSshInfoOutput) ToNotebookSshConfigPodSshInfoOutputWithContext(ctx context.Context) NotebookSshConfigPodSshInfoOutput {
+	return o
+}
+
+func (o NotebookSshConfigPodSshInfoOutput) ToNotebookSshConfigPodSshInfoPtrOutput() NotebookSshConfigPodSshInfoPtrOutput {
+	return o.ToNotebookSshConfigPodSshInfoPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookSshConfigPodSshInfoOutput) ToNotebookSshConfigPodSshInfoPtrOutputWithContext(ctx context.Context) NotebookSshConfigPodSshInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookSshConfigPodSshInfo) *NotebookSshConfigPodSshInfo {
+		return &v
+	}).(NotebookSshConfigPodSshInfoPtrOutput)
+}
+
+// IP address of the Pod.
+func (o NotebookSshConfigPodSshInfoOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfigPodSshInfo) *string { return v.Host }).(pulumi.StringPtrOutput)
+}
+
+// SSH access command.
+func (o NotebookSshConfigPodSshInfoOutput) LoginCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfigPodSshInfo) *string { return v.LoginCommand }).(pulumi.StringPtrOutput)
+}
+
+// SSH port of the Pod.
+func (o NotebookSshConfigPodSshInfoOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotebookSshConfigPodSshInfo) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+type NotebookSshConfigPodSshInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookSshConfigPodSshInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookSshConfigPodSshInfo)(nil)).Elem()
+}
+
+func (o NotebookSshConfigPodSshInfoPtrOutput) ToNotebookSshConfigPodSshInfoPtrOutput() NotebookSshConfigPodSshInfoPtrOutput {
+	return o
+}
+
+func (o NotebookSshConfigPodSshInfoPtrOutput) ToNotebookSshConfigPodSshInfoPtrOutputWithContext(ctx context.Context) NotebookSshConfigPodSshInfoPtrOutput {
+	return o
+}
+
+func (o NotebookSshConfigPodSshInfoPtrOutput) Elem() NotebookSshConfigPodSshInfoOutput {
+	return o.ApplyT(func(v *NotebookSshConfigPodSshInfo) NotebookSshConfigPodSshInfo {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookSshConfigPodSshInfo
+		return ret
+	}).(NotebookSshConfigPodSshInfoOutput)
+}
+
+// IP address of the Pod.
+func (o NotebookSshConfigPodSshInfoPtrOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfigPodSshInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Host
+	}).(pulumi.StringPtrOutput)
+}
+
+// SSH access command.
+func (o NotebookSshConfigPodSshInfoPtrOutput) LoginCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfigPodSshInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LoginCommand
+	}).(pulumi.StringPtrOutput)
+}
+
+// SSH port of the Pod.
+func (o NotebookSshConfigPodSshInfoPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotebookSshConfigPodSshInfo) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+type NotebookSystemDiskConfig struct {
+	// Cloud disk information.
+	CbsDisk *NotebookSystemDiskConfigCbsDisk `pulumi:"cbsDisk"`
+	// System disk type: 1-cloud disk, 0-temporary storage.
+	SystemDiskType *int `pulumi:"systemDiskType"`
+}
+
+// NotebookSystemDiskConfigInput is an input type that accepts NotebookSystemDiskConfigArgs and NotebookSystemDiskConfigOutput values.
+// You can construct a concrete instance of `NotebookSystemDiskConfigInput` via:
+//
+//	NotebookSystemDiskConfigArgs{...}
+type NotebookSystemDiskConfigInput interface {
+	pulumi.Input
+
+	ToNotebookSystemDiskConfigOutput() NotebookSystemDiskConfigOutput
+	ToNotebookSystemDiskConfigOutputWithContext(context.Context) NotebookSystemDiskConfigOutput
+}
+
+type NotebookSystemDiskConfigArgs struct {
+	// Cloud disk information.
+	CbsDisk NotebookSystemDiskConfigCbsDiskPtrInput `pulumi:"cbsDisk"`
+	// System disk type: 1-cloud disk, 0-temporary storage.
+	SystemDiskType pulumi.IntPtrInput `pulumi:"systemDiskType"`
+}
+
+func (NotebookSystemDiskConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookSystemDiskConfig)(nil)).Elem()
+}
+
+func (i NotebookSystemDiskConfigArgs) ToNotebookSystemDiskConfigOutput() NotebookSystemDiskConfigOutput {
+	return i.ToNotebookSystemDiskConfigOutputWithContext(context.Background())
+}
+
+func (i NotebookSystemDiskConfigArgs) ToNotebookSystemDiskConfigOutputWithContext(ctx context.Context) NotebookSystemDiskConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSystemDiskConfigOutput)
+}
+
+func (i NotebookSystemDiskConfigArgs) ToNotebookSystemDiskConfigPtrOutput() NotebookSystemDiskConfigPtrOutput {
+	return i.ToNotebookSystemDiskConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookSystemDiskConfigArgs) ToNotebookSystemDiskConfigPtrOutputWithContext(ctx context.Context) NotebookSystemDiskConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSystemDiskConfigOutput).ToNotebookSystemDiskConfigPtrOutputWithContext(ctx)
+}
+
+// NotebookSystemDiskConfigPtrInput is an input type that accepts NotebookSystemDiskConfigArgs, NotebookSystemDiskConfigPtr and NotebookSystemDiskConfigPtrOutput values.
+// You can construct a concrete instance of `NotebookSystemDiskConfigPtrInput` via:
+//
+//	        NotebookSystemDiskConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookSystemDiskConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotebookSystemDiskConfigPtrOutput() NotebookSystemDiskConfigPtrOutput
+	ToNotebookSystemDiskConfigPtrOutputWithContext(context.Context) NotebookSystemDiskConfigPtrOutput
+}
+
+type notebookSystemDiskConfigPtrType NotebookSystemDiskConfigArgs
+
+func NotebookSystemDiskConfigPtr(v *NotebookSystemDiskConfigArgs) NotebookSystemDiskConfigPtrInput {
+	return (*notebookSystemDiskConfigPtrType)(v)
+}
+
+func (*notebookSystemDiskConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookSystemDiskConfig)(nil)).Elem()
+}
+
+func (i *notebookSystemDiskConfigPtrType) ToNotebookSystemDiskConfigPtrOutput() NotebookSystemDiskConfigPtrOutput {
+	return i.ToNotebookSystemDiskConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookSystemDiskConfigPtrType) ToNotebookSystemDiskConfigPtrOutputWithContext(ctx context.Context) NotebookSystemDiskConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSystemDiskConfigPtrOutput)
+}
+
+type NotebookSystemDiskConfigOutput struct{ *pulumi.OutputState }
+
+func (NotebookSystemDiskConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookSystemDiskConfig)(nil)).Elem()
+}
+
+func (o NotebookSystemDiskConfigOutput) ToNotebookSystemDiskConfigOutput() NotebookSystemDiskConfigOutput {
+	return o
+}
+
+func (o NotebookSystemDiskConfigOutput) ToNotebookSystemDiskConfigOutputWithContext(ctx context.Context) NotebookSystemDiskConfigOutput {
+	return o
+}
+
+func (o NotebookSystemDiskConfigOutput) ToNotebookSystemDiskConfigPtrOutput() NotebookSystemDiskConfigPtrOutput {
+	return o.ToNotebookSystemDiskConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookSystemDiskConfigOutput) ToNotebookSystemDiskConfigPtrOutputWithContext(ctx context.Context) NotebookSystemDiskConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookSystemDiskConfig) *NotebookSystemDiskConfig {
+		return &v
+	}).(NotebookSystemDiskConfigPtrOutput)
+}
+
+// Cloud disk information.
+func (o NotebookSystemDiskConfigOutput) CbsDisk() NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return o.ApplyT(func(v NotebookSystemDiskConfig) *NotebookSystemDiskConfigCbsDisk { return v.CbsDisk }).(NotebookSystemDiskConfigCbsDiskPtrOutput)
+}
+
+// System disk type: 1-cloud disk, 0-temporary storage.
+func (o NotebookSystemDiskConfigOutput) SystemDiskType() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotebookSystemDiskConfig) *int { return v.SystemDiskType }).(pulumi.IntPtrOutput)
+}
+
+type NotebookSystemDiskConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookSystemDiskConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookSystemDiskConfig)(nil)).Elem()
+}
+
+func (o NotebookSystemDiskConfigPtrOutput) ToNotebookSystemDiskConfigPtrOutput() NotebookSystemDiskConfigPtrOutput {
+	return o
+}
+
+func (o NotebookSystemDiskConfigPtrOutput) ToNotebookSystemDiskConfigPtrOutputWithContext(ctx context.Context) NotebookSystemDiskConfigPtrOutput {
+	return o
+}
+
+func (o NotebookSystemDiskConfigPtrOutput) Elem() NotebookSystemDiskConfigOutput {
+	return o.ApplyT(func(v *NotebookSystemDiskConfig) NotebookSystemDiskConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookSystemDiskConfig
+		return ret
+	}).(NotebookSystemDiskConfigOutput)
+}
+
+// Cloud disk information.
+func (o NotebookSystemDiskConfigPtrOutput) CbsDisk() NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return o.ApplyT(func(v *NotebookSystemDiskConfig) *NotebookSystemDiskConfigCbsDisk {
+		if v == nil {
+			return nil
+		}
+		return v.CbsDisk
+	}).(NotebookSystemDiskConfigCbsDiskPtrOutput)
+}
+
+// System disk type: 1-cloud disk, 0-temporary storage.
+func (o NotebookSystemDiskConfigPtrOutput) SystemDiskType() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotebookSystemDiskConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.SystemDiskType
+	}).(pulumi.IntPtrOutput)
+}
+
+type NotebookSystemDiskConfigCbsDisk struct {
+	// CBS type.
+	DiskType *string `pulumi:"diskType"`
+	// CBS size.
+	VolumeSizeInGb *int `pulumi:"volumeSizeInGb"`
+}
+
+// NotebookSystemDiskConfigCbsDiskInput is an input type that accepts NotebookSystemDiskConfigCbsDiskArgs and NotebookSystemDiskConfigCbsDiskOutput values.
+// You can construct a concrete instance of `NotebookSystemDiskConfigCbsDiskInput` via:
+//
+//	NotebookSystemDiskConfigCbsDiskArgs{...}
+type NotebookSystemDiskConfigCbsDiskInput interface {
+	pulumi.Input
+
+	ToNotebookSystemDiskConfigCbsDiskOutput() NotebookSystemDiskConfigCbsDiskOutput
+	ToNotebookSystemDiskConfigCbsDiskOutputWithContext(context.Context) NotebookSystemDiskConfigCbsDiskOutput
+}
+
+type NotebookSystemDiskConfigCbsDiskArgs struct {
+	// CBS type.
+	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
+	// CBS size.
+	VolumeSizeInGb pulumi.IntPtrInput `pulumi:"volumeSizeInGb"`
+}
+
+func (NotebookSystemDiskConfigCbsDiskArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookSystemDiskConfigCbsDisk)(nil)).Elem()
+}
+
+func (i NotebookSystemDiskConfigCbsDiskArgs) ToNotebookSystemDiskConfigCbsDiskOutput() NotebookSystemDiskConfigCbsDiskOutput {
+	return i.ToNotebookSystemDiskConfigCbsDiskOutputWithContext(context.Background())
+}
+
+func (i NotebookSystemDiskConfigCbsDiskArgs) ToNotebookSystemDiskConfigCbsDiskOutputWithContext(ctx context.Context) NotebookSystemDiskConfigCbsDiskOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSystemDiskConfigCbsDiskOutput)
+}
+
+func (i NotebookSystemDiskConfigCbsDiskArgs) ToNotebookSystemDiskConfigCbsDiskPtrOutput() NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return i.ToNotebookSystemDiskConfigCbsDiskPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookSystemDiskConfigCbsDiskArgs) ToNotebookSystemDiskConfigCbsDiskPtrOutputWithContext(ctx context.Context) NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSystemDiskConfigCbsDiskOutput).ToNotebookSystemDiskConfigCbsDiskPtrOutputWithContext(ctx)
+}
+
+// NotebookSystemDiskConfigCbsDiskPtrInput is an input type that accepts NotebookSystemDiskConfigCbsDiskArgs, NotebookSystemDiskConfigCbsDiskPtr and NotebookSystemDiskConfigCbsDiskPtrOutput values.
+// You can construct a concrete instance of `NotebookSystemDiskConfigCbsDiskPtrInput` via:
+//
+//	        NotebookSystemDiskConfigCbsDiskArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookSystemDiskConfigCbsDiskPtrInput interface {
+	pulumi.Input
+
+	ToNotebookSystemDiskConfigCbsDiskPtrOutput() NotebookSystemDiskConfigCbsDiskPtrOutput
+	ToNotebookSystemDiskConfigCbsDiskPtrOutputWithContext(context.Context) NotebookSystemDiskConfigCbsDiskPtrOutput
+}
+
+type notebookSystemDiskConfigCbsDiskPtrType NotebookSystemDiskConfigCbsDiskArgs
+
+func NotebookSystemDiskConfigCbsDiskPtr(v *NotebookSystemDiskConfigCbsDiskArgs) NotebookSystemDiskConfigCbsDiskPtrInput {
+	return (*notebookSystemDiskConfigCbsDiskPtrType)(v)
+}
+
+func (*notebookSystemDiskConfigCbsDiskPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookSystemDiskConfigCbsDisk)(nil)).Elem()
+}
+
+func (i *notebookSystemDiskConfigCbsDiskPtrType) ToNotebookSystemDiskConfigCbsDiskPtrOutput() NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return i.ToNotebookSystemDiskConfigCbsDiskPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookSystemDiskConfigCbsDiskPtrType) ToNotebookSystemDiskConfigCbsDiskPtrOutputWithContext(ctx context.Context) NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookSystemDiskConfigCbsDiskPtrOutput)
+}
+
+type NotebookSystemDiskConfigCbsDiskOutput struct{ *pulumi.OutputState }
+
+func (NotebookSystemDiskConfigCbsDiskOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookSystemDiskConfigCbsDisk)(nil)).Elem()
+}
+
+func (o NotebookSystemDiskConfigCbsDiskOutput) ToNotebookSystemDiskConfigCbsDiskOutput() NotebookSystemDiskConfigCbsDiskOutput {
+	return o
+}
+
+func (o NotebookSystemDiskConfigCbsDiskOutput) ToNotebookSystemDiskConfigCbsDiskOutputWithContext(ctx context.Context) NotebookSystemDiskConfigCbsDiskOutput {
+	return o
+}
+
+func (o NotebookSystemDiskConfigCbsDiskOutput) ToNotebookSystemDiskConfigCbsDiskPtrOutput() NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return o.ToNotebookSystemDiskConfigCbsDiskPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookSystemDiskConfigCbsDiskOutput) ToNotebookSystemDiskConfigCbsDiskPtrOutputWithContext(ctx context.Context) NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookSystemDiskConfigCbsDisk) *NotebookSystemDiskConfigCbsDisk {
+		return &v
+	}).(NotebookSystemDiskConfigCbsDiskPtrOutput)
+}
+
+// CBS type.
+func (o NotebookSystemDiskConfigCbsDiskOutput) DiskType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookSystemDiskConfigCbsDisk) *string { return v.DiskType }).(pulumi.StringPtrOutput)
+}
+
+// CBS size.
+func (o NotebookSystemDiskConfigCbsDiskOutput) VolumeSizeInGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NotebookSystemDiskConfigCbsDisk) *int { return v.VolumeSizeInGb }).(pulumi.IntPtrOutput)
+}
+
+type NotebookSystemDiskConfigCbsDiskPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookSystemDiskConfigCbsDiskPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookSystemDiskConfigCbsDisk)(nil)).Elem()
+}
+
+func (o NotebookSystemDiskConfigCbsDiskPtrOutput) ToNotebookSystemDiskConfigCbsDiskPtrOutput() NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return o
+}
+
+func (o NotebookSystemDiskConfigCbsDiskPtrOutput) ToNotebookSystemDiskConfigCbsDiskPtrOutputWithContext(ctx context.Context) NotebookSystemDiskConfigCbsDiskPtrOutput {
+	return o
+}
+
+func (o NotebookSystemDiskConfigCbsDiskPtrOutput) Elem() NotebookSystemDiskConfigCbsDiskOutput {
+	return o.ApplyT(func(v *NotebookSystemDiskConfigCbsDisk) NotebookSystemDiskConfigCbsDisk {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookSystemDiskConfigCbsDisk
+		return ret
+	}).(NotebookSystemDiskConfigCbsDiskOutput)
+}
+
+// CBS type.
+func (o NotebookSystemDiskConfigCbsDiskPtrOutput) DiskType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookSystemDiskConfigCbsDisk) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DiskType
+	}).(pulumi.StringPtrOutput)
+}
+
+// CBS size.
+func (o NotebookSystemDiskConfigCbsDiskPtrOutput) VolumeSizeInGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NotebookSystemDiskConfigCbsDisk) *int {
+		if v == nil {
+			return nil
+		}
+		return v.VolumeSizeInGb
+	}).(pulumi.IntPtrOutput)
+}
+
+type NotebookTag struct {
+	// Tag key.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// NotebookTagInput is an input type that accepts NotebookTagArgs and NotebookTagOutput values.
+// You can construct a concrete instance of `NotebookTagInput` via:
+//
+//	NotebookTagArgs{...}
+type NotebookTagInput interface {
+	pulumi.Input
+
+	ToNotebookTagOutput() NotebookTagOutput
+	ToNotebookTagOutputWithContext(context.Context) NotebookTagOutput
+}
+
+type NotebookTagArgs struct {
+	// Tag key.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (NotebookTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookTag)(nil)).Elem()
+}
+
+func (i NotebookTagArgs) ToNotebookTagOutput() NotebookTagOutput {
+	return i.ToNotebookTagOutputWithContext(context.Background())
+}
+
+func (i NotebookTagArgs) ToNotebookTagOutputWithContext(ctx context.Context) NotebookTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookTagOutput)
+}
+
+// NotebookTagArrayInput is an input type that accepts NotebookTagArray and NotebookTagArrayOutput values.
+// You can construct a concrete instance of `NotebookTagArrayInput` via:
+//
+//	NotebookTagArray{ NotebookTagArgs{...} }
+type NotebookTagArrayInput interface {
+	pulumi.Input
+
+	ToNotebookTagArrayOutput() NotebookTagArrayOutput
+	ToNotebookTagArrayOutputWithContext(context.Context) NotebookTagArrayOutput
+}
+
+type NotebookTagArray []NotebookTagInput
+
+func (NotebookTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotebookTag)(nil)).Elem()
+}
+
+func (i NotebookTagArray) ToNotebookTagArrayOutput() NotebookTagArrayOutput {
+	return i.ToNotebookTagArrayOutputWithContext(context.Background())
+}
+
+func (i NotebookTagArray) ToNotebookTagArrayOutputWithContext(ctx context.Context) NotebookTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookTagArrayOutput)
+}
+
+type NotebookTagOutput struct{ *pulumi.OutputState }
+
+func (NotebookTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookTag)(nil)).Elem()
+}
+
+func (o NotebookTagOutput) ToNotebookTagOutput() NotebookTagOutput {
+	return o
+}
+
+func (o NotebookTagOutput) ToNotebookTagOutputWithContext(ctx context.Context) NotebookTagOutput {
+	return o
+}
+
+// Tag key.
+func (o NotebookTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type NotebookTagArrayOutput struct{ *pulumi.OutputState }
+
+func (NotebookTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NotebookTag)(nil)).Elem()
+}
+
+func (o NotebookTagArrayOutput) ToNotebookTagArrayOutput() NotebookTagArrayOutput {
+	return o
+}
+
+func (o NotebookTagArrayOutput) ToNotebookTagArrayOutputWithContext(ctx context.Context) NotebookTagArrayOutput {
+	return o
+}
+
+func (o NotebookTagArrayOutput) Index(i pulumi.IntInput) NotebookTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NotebookTag {
+		return vs[0].([]NotebookTag)[vs[1].(int)]
+	}).(NotebookTagOutput)
+}
+
+type NotebookTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+	Create *string `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+	Delete *string `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+	Update *string `pulumi:"update"`
+}
+
+// NotebookTimeoutsInput is an input type that accepts NotebookTimeoutsArgs and NotebookTimeoutsOutput values.
+// You can construct a concrete instance of `NotebookTimeoutsInput` via:
+//
+//	NotebookTimeoutsArgs{...}
+type NotebookTimeoutsInput interface {
+	pulumi.Input
+
+	ToNotebookTimeoutsOutput() NotebookTimeoutsOutput
+	ToNotebookTimeoutsOutputWithContext(context.Context) NotebookTimeoutsOutput
+}
+
+type NotebookTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (NotebookTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookTimeouts)(nil)).Elem()
+}
+
+func (i NotebookTimeoutsArgs) ToNotebookTimeoutsOutput() NotebookTimeoutsOutput {
+	return i.ToNotebookTimeoutsOutputWithContext(context.Background())
+}
+
+func (i NotebookTimeoutsArgs) ToNotebookTimeoutsOutputWithContext(ctx context.Context) NotebookTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookTimeoutsOutput)
+}
+
+func (i NotebookTimeoutsArgs) ToNotebookTimeoutsPtrOutput() NotebookTimeoutsPtrOutput {
+	return i.ToNotebookTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookTimeoutsArgs) ToNotebookTimeoutsPtrOutputWithContext(ctx context.Context) NotebookTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookTimeoutsOutput).ToNotebookTimeoutsPtrOutputWithContext(ctx)
+}
+
+// NotebookTimeoutsPtrInput is an input type that accepts NotebookTimeoutsArgs, NotebookTimeoutsPtr and NotebookTimeoutsPtrOutput values.
+// You can construct a concrete instance of `NotebookTimeoutsPtrInput` via:
+//
+//	        NotebookTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToNotebookTimeoutsPtrOutput() NotebookTimeoutsPtrOutput
+	ToNotebookTimeoutsPtrOutputWithContext(context.Context) NotebookTimeoutsPtrOutput
+}
+
+type notebookTimeoutsPtrType NotebookTimeoutsArgs
+
+func NotebookTimeoutsPtr(v *NotebookTimeoutsArgs) NotebookTimeoutsPtrInput {
+	return (*notebookTimeoutsPtrType)(v)
+}
+
+func (*notebookTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookTimeouts)(nil)).Elem()
+}
+
+func (i *notebookTimeoutsPtrType) ToNotebookTimeoutsPtrOutput() NotebookTimeoutsPtrOutput {
+	return i.ToNotebookTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookTimeoutsPtrType) ToNotebookTimeoutsPtrOutputWithContext(ctx context.Context) NotebookTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookTimeoutsPtrOutput)
+}
+
+type NotebookTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (NotebookTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookTimeouts)(nil)).Elem()
+}
+
+func (o NotebookTimeoutsOutput) ToNotebookTimeoutsOutput() NotebookTimeoutsOutput {
+	return o
+}
+
+func (o NotebookTimeoutsOutput) ToNotebookTimeoutsOutputWithContext(ctx context.Context) NotebookTimeoutsOutput {
+	return o
+}
+
+func (o NotebookTimeoutsOutput) ToNotebookTimeoutsPtrOutput() NotebookTimeoutsPtrOutput {
+	return o.ToNotebookTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookTimeoutsOutput) ToNotebookTimeoutsPtrOutputWithContext(ctx context.Context) NotebookTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookTimeouts) *NotebookTimeouts {
+		return &v
+	}).(NotebookTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+func (o NotebookTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+func (o NotebookTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+func (o NotebookTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type NotebookTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookTimeouts)(nil)).Elem()
+}
+
+func (o NotebookTimeoutsPtrOutput) ToNotebookTimeoutsPtrOutput() NotebookTimeoutsPtrOutput {
+	return o
+}
+
+func (o NotebookTimeoutsPtrOutput) ToNotebookTimeoutsPtrOutputWithContext(ctx context.Context) NotebookTimeoutsPtrOutput {
+	return o
+}
+
+func (o NotebookTimeoutsPtrOutput) Elem() NotebookTimeoutsOutput {
+	return o.ApplyT(func(v *NotebookTimeouts) NotebookTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookTimeouts
+		return ret
+	}).(NotebookTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+func (o NotebookTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+func (o NotebookTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+func (o NotebookTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookVolumeSourceCfs struct {
+	// CFS instance ID.
+	Id string `pulumi:"id"`
+	// Whether it is a platform preset storage.
+	IsPresetStorage *bool `pulumi:"isPresetStorage"`
+	// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+	MountType *string `pulumi:"mountType"`
+	// Storage path.
+	Path string `pulumi:"path"`
+	// Protocol. Valid values: NFS and TURBO.
+	Protocol *string `pulumi:"protocol"`
+}
+
+// NotebookVolumeSourceCfsInput is an input type that accepts NotebookVolumeSourceCfsArgs and NotebookVolumeSourceCfsOutput values.
+// You can construct a concrete instance of `NotebookVolumeSourceCfsInput` via:
+//
+//	NotebookVolumeSourceCfsArgs{...}
+type NotebookVolumeSourceCfsInput interface {
+	pulumi.Input
+
+	ToNotebookVolumeSourceCfsOutput() NotebookVolumeSourceCfsOutput
+	ToNotebookVolumeSourceCfsOutputWithContext(context.Context) NotebookVolumeSourceCfsOutput
+}
+
+type NotebookVolumeSourceCfsArgs struct {
+	// CFS instance ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Whether it is a platform preset storage.
+	IsPresetStorage pulumi.BoolPtrInput `pulumi:"isPresetStorage"`
+	// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+	MountType pulumi.StringPtrInput `pulumi:"mountType"`
+	// Storage path.
+	Path pulumi.StringInput `pulumi:"path"`
+	// Protocol. Valid values: NFS and TURBO.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+}
+
+func (NotebookVolumeSourceCfsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookVolumeSourceCfs)(nil)).Elem()
+}
+
+func (i NotebookVolumeSourceCfsArgs) ToNotebookVolumeSourceCfsOutput() NotebookVolumeSourceCfsOutput {
+	return i.ToNotebookVolumeSourceCfsOutputWithContext(context.Background())
+}
+
+func (i NotebookVolumeSourceCfsArgs) ToNotebookVolumeSourceCfsOutputWithContext(ctx context.Context) NotebookVolumeSourceCfsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookVolumeSourceCfsOutput)
+}
+
+func (i NotebookVolumeSourceCfsArgs) ToNotebookVolumeSourceCfsPtrOutput() NotebookVolumeSourceCfsPtrOutput {
+	return i.ToNotebookVolumeSourceCfsPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookVolumeSourceCfsArgs) ToNotebookVolumeSourceCfsPtrOutputWithContext(ctx context.Context) NotebookVolumeSourceCfsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookVolumeSourceCfsOutput).ToNotebookVolumeSourceCfsPtrOutputWithContext(ctx)
+}
+
+// NotebookVolumeSourceCfsPtrInput is an input type that accepts NotebookVolumeSourceCfsArgs, NotebookVolumeSourceCfsPtr and NotebookVolumeSourceCfsPtrOutput values.
+// You can construct a concrete instance of `NotebookVolumeSourceCfsPtrInput` via:
+//
+//	        NotebookVolumeSourceCfsArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookVolumeSourceCfsPtrInput interface {
+	pulumi.Input
+
+	ToNotebookVolumeSourceCfsPtrOutput() NotebookVolumeSourceCfsPtrOutput
+	ToNotebookVolumeSourceCfsPtrOutputWithContext(context.Context) NotebookVolumeSourceCfsPtrOutput
+}
+
+type notebookVolumeSourceCfsPtrType NotebookVolumeSourceCfsArgs
+
+func NotebookVolumeSourceCfsPtr(v *NotebookVolumeSourceCfsArgs) NotebookVolumeSourceCfsPtrInput {
+	return (*notebookVolumeSourceCfsPtrType)(v)
+}
+
+func (*notebookVolumeSourceCfsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookVolumeSourceCfs)(nil)).Elem()
+}
+
+func (i *notebookVolumeSourceCfsPtrType) ToNotebookVolumeSourceCfsPtrOutput() NotebookVolumeSourceCfsPtrOutput {
+	return i.ToNotebookVolumeSourceCfsPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookVolumeSourceCfsPtrType) ToNotebookVolumeSourceCfsPtrOutputWithContext(ctx context.Context) NotebookVolumeSourceCfsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookVolumeSourceCfsPtrOutput)
+}
+
+type NotebookVolumeSourceCfsOutput struct{ *pulumi.OutputState }
+
+func (NotebookVolumeSourceCfsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookVolumeSourceCfs)(nil)).Elem()
+}
+
+func (o NotebookVolumeSourceCfsOutput) ToNotebookVolumeSourceCfsOutput() NotebookVolumeSourceCfsOutput {
+	return o
+}
+
+func (o NotebookVolumeSourceCfsOutput) ToNotebookVolumeSourceCfsOutputWithContext(ctx context.Context) NotebookVolumeSourceCfsOutput {
+	return o
+}
+
+func (o NotebookVolumeSourceCfsOutput) ToNotebookVolumeSourceCfsPtrOutput() NotebookVolumeSourceCfsPtrOutput {
+	return o.ToNotebookVolumeSourceCfsPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookVolumeSourceCfsOutput) ToNotebookVolumeSourceCfsPtrOutputWithContext(ctx context.Context) NotebookVolumeSourceCfsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookVolumeSourceCfs) *NotebookVolumeSourceCfs {
+		return &v
+	}).(NotebookVolumeSourceCfsPtrOutput)
+}
+
+// CFS instance ID.
+func (o NotebookVolumeSourceCfsOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceCfs) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether it is a platform preset storage.
+func (o NotebookVolumeSourceCfsOutput) IsPresetStorage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceCfs) *bool { return v.IsPresetStorage }).(pulumi.BoolPtrOutput)
+}
+
+// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceCfsOutput) MountType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceCfs) *string { return v.MountType }).(pulumi.StringPtrOutput)
+}
+
+// Storage path.
+func (o NotebookVolumeSourceCfsOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceCfs) string { return v.Path }).(pulumi.StringOutput)
+}
+
+// Protocol. Valid values: NFS and TURBO.
+func (o NotebookVolumeSourceCfsOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceCfs) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+type NotebookVolumeSourceCfsPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookVolumeSourceCfsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookVolumeSourceCfs)(nil)).Elem()
+}
+
+func (o NotebookVolumeSourceCfsPtrOutput) ToNotebookVolumeSourceCfsPtrOutput() NotebookVolumeSourceCfsPtrOutput {
+	return o
+}
+
+func (o NotebookVolumeSourceCfsPtrOutput) ToNotebookVolumeSourceCfsPtrOutputWithContext(ctx context.Context) NotebookVolumeSourceCfsPtrOutput {
+	return o
+}
+
+func (o NotebookVolumeSourceCfsPtrOutput) Elem() NotebookVolumeSourceCfsOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceCfs) NotebookVolumeSourceCfs {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookVolumeSourceCfs
+		return ret
+	}).(NotebookVolumeSourceCfsOutput)
+}
+
+// CFS instance ID.
+func (o NotebookVolumeSourceCfsPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceCfs) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether it is a platform preset storage.
+func (o NotebookVolumeSourceCfsPtrOutput) IsPresetStorage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceCfs) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsPresetStorage
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceCfsPtrOutput) MountType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceCfs) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Storage path.
+func (o NotebookVolumeSourceCfsPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceCfs) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Protocol. Valid values: NFS and TURBO.
+func (o NotebookVolumeSourceCfsPtrOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceCfs) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Protocol
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookVolumeSourceGooseFs struct {
+	// GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+	FuseOptions *string `pulumi:"fuseOptions"`
+	// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+	Id *string `pulumi:"id"`
+	// Mount parameters of the client, comma separated parameter names.
+	MountOptions *string `pulumi:"mountOptions"`
+	// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+	NameSpace *string `pulumi:"nameSpace"`
+	// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+	Path *string `pulumi:"path"`
+	// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+	Type *string `pulumi:"type"`
+}
+
+// NotebookVolumeSourceGooseFsInput is an input type that accepts NotebookVolumeSourceGooseFsArgs and NotebookVolumeSourceGooseFsOutput values.
+// You can construct a concrete instance of `NotebookVolumeSourceGooseFsInput` via:
+//
+//	NotebookVolumeSourceGooseFsArgs{...}
+type NotebookVolumeSourceGooseFsInput interface {
+	pulumi.Input
+
+	ToNotebookVolumeSourceGooseFsOutput() NotebookVolumeSourceGooseFsOutput
+	ToNotebookVolumeSourceGooseFsOutputWithContext(context.Context) NotebookVolumeSourceGooseFsOutput
+}
+
+type NotebookVolumeSourceGooseFsArgs struct {
+	// GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+	FuseOptions pulumi.StringPtrInput `pulumi:"fuseOptions"`
+	// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Mount parameters of the client, comma separated parameter names.
+	MountOptions pulumi.StringPtrInput `pulumi:"mountOptions"`
+	// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+	NameSpace pulumi.StringPtrInput `pulumi:"nameSpace"`
+	// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (NotebookVolumeSourceGooseFsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookVolumeSourceGooseFs)(nil)).Elem()
+}
+
+func (i NotebookVolumeSourceGooseFsArgs) ToNotebookVolumeSourceGooseFsOutput() NotebookVolumeSourceGooseFsOutput {
+	return i.ToNotebookVolumeSourceGooseFsOutputWithContext(context.Background())
+}
+
+func (i NotebookVolumeSourceGooseFsArgs) ToNotebookVolumeSourceGooseFsOutputWithContext(ctx context.Context) NotebookVolumeSourceGooseFsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookVolumeSourceGooseFsOutput)
+}
+
+func (i NotebookVolumeSourceGooseFsArgs) ToNotebookVolumeSourceGooseFsPtrOutput() NotebookVolumeSourceGooseFsPtrOutput {
+	return i.ToNotebookVolumeSourceGooseFsPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookVolumeSourceGooseFsArgs) ToNotebookVolumeSourceGooseFsPtrOutputWithContext(ctx context.Context) NotebookVolumeSourceGooseFsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookVolumeSourceGooseFsOutput).ToNotebookVolumeSourceGooseFsPtrOutputWithContext(ctx)
+}
+
+// NotebookVolumeSourceGooseFsPtrInput is an input type that accepts NotebookVolumeSourceGooseFsArgs, NotebookVolumeSourceGooseFsPtr and NotebookVolumeSourceGooseFsPtrOutput values.
+// You can construct a concrete instance of `NotebookVolumeSourceGooseFsPtrInput` via:
+//
+//	        NotebookVolumeSourceGooseFsArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookVolumeSourceGooseFsPtrInput interface {
+	pulumi.Input
+
+	ToNotebookVolumeSourceGooseFsPtrOutput() NotebookVolumeSourceGooseFsPtrOutput
+	ToNotebookVolumeSourceGooseFsPtrOutputWithContext(context.Context) NotebookVolumeSourceGooseFsPtrOutput
+}
+
+type notebookVolumeSourceGooseFsPtrType NotebookVolumeSourceGooseFsArgs
+
+func NotebookVolumeSourceGooseFsPtr(v *NotebookVolumeSourceGooseFsArgs) NotebookVolumeSourceGooseFsPtrInput {
+	return (*notebookVolumeSourceGooseFsPtrType)(v)
+}
+
+func (*notebookVolumeSourceGooseFsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookVolumeSourceGooseFs)(nil)).Elem()
+}
+
+func (i *notebookVolumeSourceGooseFsPtrType) ToNotebookVolumeSourceGooseFsPtrOutput() NotebookVolumeSourceGooseFsPtrOutput {
+	return i.ToNotebookVolumeSourceGooseFsPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookVolumeSourceGooseFsPtrType) ToNotebookVolumeSourceGooseFsPtrOutputWithContext(ctx context.Context) NotebookVolumeSourceGooseFsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookVolumeSourceGooseFsPtrOutput)
+}
+
+type NotebookVolumeSourceGooseFsOutput struct{ *pulumi.OutputState }
+
+func (NotebookVolumeSourceGooseFsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookVolumeSourceGooseFs)(nil)).Elem()
+}
+
+func (o NotebookVolumeSourceGooseFsOutput) ToNotebookVolumeSourceGooseFsOutput() NotebookVolumeSourceGooseFsOutput {
+	return o
+}
+
+func (o NotebookVolumeSourceGooseFsOutput) ToNotebookVolumeSourceGooseFsOutputWithContext(ctx context.Context) NotebookVolumeSourceGooseFsOutput {
+	return o
+}
+
+func (o NotebookVolumeSourceGooseFsOutput) ToNotebookVolumeSourceGooseFsPtrOutput() NotebookVolumeSourceGooseFsPtrOutput {
+	return o.ToNotebookVolumeSourceGooseFsPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookVolumeSourceGooseFsOutput) ToNotebookVolumeSourceGooseFsPtrOutputWithContext(ctx context.Context) NotebookVolumeSourceGooseFsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookVolumeSourceGooseFs) *NotebookVolumeSourceGooseFs {
+		return &v
+	}).(NotebookVolumeSourceGooseFsPtrOutput)
+}
+
+// GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+func (o NotebookVolumeSourceGooseFsOutput) FuseOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceGooseFs) *string { return v.FuseOptions }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceGooseFsOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceGooseFs) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// Mount parameters of the client, comma separated parameter names.
+func (o NotebookVolumeSourceGooseFsOutput) MountOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceGooseFs) *string { return v.MountOptions }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceGooseFsOutput) NameSpace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceGooseFs) *string { return v.NameSpace }).(pulumi.StringPtrOutput)
+}
+
+// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceGooseFsOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceGooseFs) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceGooseFsOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NotebookVolumeSourceGooseFs) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type NotebookVolumeSourceGooseFsPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookVolumeSourceGooseFsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookVolumeSourceGooseFs)(nil)).Elem()
+}
+
+func (o NotebookVolumeSourceGooseFsPtrOutput) ToNotebookVolumeSourceGooseFsPtrOutput() NotebookVolumeSourceGooseFsPtrOutput {
+	return o
+}
+
+func (o NotebookVolumeSourceGooseFsPtrOutput) ToNotebookVolumeSourceGooseFsPtrOutputWithContext(ctx context.Context) NotebookVolumeSourceGooseFsPtrOutput {
+	return o
+}
+
+func (o NotebookVolumeSourceGooseFsPtrOutput) Elem() NotebookVolumeSourceGooseFsOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceGooseFs) NotebookVolumeSourceGooseFs {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookVolumeSourceGooseFs
+		return ret
+	}).(NotebookVolumeSourceGooseFsOutput)
+}
+
+// GooseFS FUSE, custom configuration is supported, the input format is parameter names separated by "space".
+func (o NotebookVolumeSourceGooseFsPtrOutput) FuseOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceGooseFs) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FuseOptions
+	}).(pulumi.StringPtrOutput)
+}
+
+// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceGooseFsPtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceGooseFs) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Mount parameters of the client, comma separated parameter names.
+func (o NotebookVolumeSourceGooseFsPtrOutput) MountOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceGooseFs) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountOptions
+	}).(pulumi.StringPtrOutput)
+}
+
+// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceGooseFsPtrOutput) NameSpace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceGooseFs) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NameSpace
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceGooseFsPtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceGooseFs) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+func (o NotebookVolumeSourceGooseFsPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NotebookVolumeSourceGooseFs) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type NotebookWorkerConfig struct {
+	// Enable.
+	Enable *bool `pulumi:"enable"`
+}
+
+// NotebookWorkerConfigInput is an input type that accepts NotebookWorkerConfigArgs and NotebookWorkerConfigOutput values.
+// You can construct a concrete instance of `NotebookWorkerConfigInput` via:
+//
+//	NotebookWorkerConfigArgs{...}
+type NotebookWorkerConfigInput interface {
+	pulumi.Input
+
+	ToNotebookWorkerConfigOutput() NotebookWorkerConfigOutput
+	ToNotebookWorkerConfigOutputWithContext(context.Context) NotebookWorkerConfigOutput
+}
+
+type NotebookWorkerConfigArgs struct {
+	// Enable.
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+}
+
+func (NotebookWorkerConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookWorkerConfig)(nil)).Elem()
+}
+
+func (i NotebookWorkerConfigArgs) ToNotebookWorkerConfigOutput() NotebookWorkerConfigOutput {
+	return i.ToNotebookWorkerConfigOutputWithContext(context.Background())
+}
+
+func (i NotebookWorkerConfigArgs) ToNotebookWorkerConfigOutputWithContext(ctx context.Context) NotebookWorkerConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookWorkerConfigOutput)
+}
+
+func (i NotebookWorkerConfigArgs) ToNotebookWorkerConfigPtrOutput() NotebookWorkerConfigPtrOutput {
+	return i.ToNotebookWorkerConfigPtrOutputWithContext(context.Background())
+}
+
+func (i NotebookWorkerConfigArgs) ToNotebookWorkerConfigPtrOutputWithContext(ctx context.Context) NotebookWorkerConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookWorkerConfigOutput).ToNotebookWorkerConfigPtrOutputWithContext(ctx)
+}
+
+// NotebookWorkerConfigPtrInput is an input type that accepts NotebookWorkerConfigArgs, NotebookWorkerConfigPtr and NotebookWorkerConfigPtrOutput values.
+// You can construct a concrete instance of `NotebookWorkerConfigPtrInput` via:
+//
+//	        NotebookWorkerConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type NotebookWorkerConfigPtrInput interface {
+	pulumi.Input
+
+	ToNotebookWorkerConfigPtrOutput() NotebookWorkerConfigPtrOutput
+	ToNotebookWorkerConfigPtrOutputWithContext(context.Context) NotebookWorkerConfigPtrOutput
+}
+
+type notebookWorkerConfigPtrType NotebookWorkerConfigArgs
+
+func NotebookWorkerConfigPtr(v *NotebookWorkerConfigArgs) NotebookWorkerConfigPtrInput {
+	return (*notebookWorkerConfigPtrType)(v)
+}
+
+func (*notebookWorkerConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookWorkerConfig)(nil)).Elem()
+}
+
+func (i *notebookWorkerConfigPtrType) ToNotebookWorkerConfigPtrOutput() NotebookWorkerConfigPtrOutput {
+	return i.ToNotebookWorkerConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *notebookWorkerConfigPtrType) ToNotebookWorkerConfigPtrOutputWithContext(ctx context.Context) NotebookWorkerConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NotebookWorkerConfigPtrOutput)
+}
+
+type NotebookWorkerConfigOutput struct{ *pulumi.OutputState }
+
+func (NotebookWorkerConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NotebookWorkerConfig)(nil)).Elem()
+}
+
+func (o NotebookWorkerConfigOutput) ToNotebookWorkerConfigOutput() NotebookWorkerConfigOutput {
+	return o
+}
+
+func (o NotebookWorkerConfigOutput) ToNotebookWorkerConfigOutputWithContext(ctx context.Context) NotebookWorkerConfigOutput {
+	return o
+}
+
+func (o NotebookWorkerConfigOutput) ToNotebookWorkerConfigPtrOutput() NotebookWorkerConfigPtrOutput {
+	return o.ToNotebookWorkerConfigPtrOutputWithContext(context.Background())
+}
+
+func (o NotebookWorkerConfigOutput) ToNotebookWorkerConfigPtrOutputWithContext(ctx context.Context) NotebookWorkerConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NotebookWorkerConfig) *NotebookWorkerConfig {
+		return &v
+	}).(NotebookWorkerConfigPtrOutput)
+}
+
+// Enable.
+func (o NotebookWorkerConfigOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v NotebookWorkerConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+type NotebookWorkerConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (NotebookWorkerConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NotebookWorkerConfig)(nil)).Elem()
+}
+
+func (o NotebookWorkerConfigPtrOutput) ToNotebookWorkerConfigPtrOutput() NotebookWorkerConfigPtrOutput {
+	return o
+}
+
+func (o NotebookWorkerConfigPtrOutput) ToNotebookWorkerConfigPtrOutputWithContext(ctx context.Context) NotebookWorkerConfigPtrOutput {
+	return o
+}
+
+func (o NotebookWorkerConfigPtrOutput) Elem() NotebookWorkerConfigOutput {
+	return o.ApplyT(func(v *NotebookWorkerConfig) NotebookWorkerConfig {
+		if v != nil {
+			return *v
+		}
+		var ret NotebookWorkerConfig
+		return ret
+	}).(NotebookWorkerConfigOutput)
+}
+
+// Enable.
+func (o NotebookWorkerConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *NotebookWorkerConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+type TrainingTaskCodePackagePath struct {
+	// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+	Bucket string `pulumi:"bucket"`
+	// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+	MountParams *string `pulumi:"mountParams"`
+	// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+	Paths []string `pulumi:"paths"`
+	// Region.Note: This field may return null, indicating that no valid values can be obtained.
+	Region string `pulumi:"region"`
+}
+
+// TrainingTaskCodePackagePathInput is an input type that accepts TrainingTaskCodePackagePathArgs and TrainingTaskCodePackagePathOutput values.
+// You can construct a concrete instance of `TrainingTaskCodePackagePathInput` via:
+//
+//	TrainingTaskCodePackagePathArgs{...}
+type TrainingTaskCodePackagePathInput interface {
+	pulumi.Input
+
+	ToTrainingTaskCodePackagePathOutput() TrainingTaskCodePackagePathOutput
+	ToTrainingTaskCodePackagePathOutputWithContext(context.Context) TrainingTaskCodePackagePathOutput
+}
+
+type TrainingTaskCodePackagePathArgs struct {
+	// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+	Bucket pulumi.StringInput `pulumi:"bucket"`
+	// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+	MountParams pulumi.StringPtrInput `pulumi:"mountParams"`
+	// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+	Paths pulumi.StringArrayInput `pulumi:"paths"`
+	// Region.Note: This field may return null, indicating that no valid values can be obtained.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (TrainingTaskCodePackagePathArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskCodePackagePath)(nil)).Elem()
+}
+
+func (i TrainingTaskCodePackagePathArgs) ToTrainingTaskCodePackagePathOutput() TrainingTaskCodePackagePathOutput {
+	return i.ToTrainingTaskCodePackagePathOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskCodePackagePathArgs) ToTrainingTaskCodePackagePathOutputWithContext(ctx context.Context) TrainingTaskCodePackagePathOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskCodePackagePathOutput)
+}
+
+func (i TrainingTaskCodePackagePathArgs) ToTrainingTaskCodePackagePathPtrOutput() TrainingTaskCodePackagePathPtrOutput {
+	return i.ToTrainingTaskCodePackagePathPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskCodePackagePathArgs) ToTrainingTaskCodePackagePathPtrOutputWithContext(ctx context.Context) TrainingTaskCodePackagePathPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskCodePackagePathOutput).ToTrainingTaskCodePackagePathPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskCodePackagePathPtrInput is an input type that accepts TrainingTaskCodePackagePathArgs, TrainingTaskCodePackagePathPtr and TrainingTaskCodePackagePathPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskCodePackagePathPtrInput` via:
+//
+//	        TrainingTaskCodePackagePathArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskCodePackagePathPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskCodePackagePathPtrOutput() TrainingTaskCodePackagePathPtrOutput
+	ToTrainingTaskCodePackagePathPtrOutputWithContext(context.Context) TrainingTaskCodePackagePathPtrOutput
+}
+
+type trainingTaskCodePackagePathPtrType TrainingTaskCodePackagePathArgs
+
+func TrainingTaskCodePackagePathPtr(v *TrainingTaskCodePackagePathArgs) TrainingTaskCodePackagePathPtrInput {
+	return (*trainingTaskCodePackagePathPtrType)(v)
+}
+
+func (*trainingTaskCodePackagePathPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskCodePackagePath)(nil)).Elem()
+}
+
+func (i *trainingTaskCodePackagePathPtrType) ToTrainingTaskCodePackagePathPtrOutput() TrainingTaskCodePackagePathPtrOutput {
+	return i.ToTrainingTaskCodePackagePathPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskCodePackagePathPtrType) ToTrainingTaskCodePackagePathPtrOutputWithContext(ctx context.Context) TrainingTaskCodePackagePathPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskCodePackagePathPtrOutput)
+}
+
+type TrainingTaskCodePackagePathOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskCodePackagePathOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskCodePackagePath)(nil)).Elem()
+}
+
+func (o TrainingTaskCodePackagePathOutput) ToTrainingTaskCodePackagePathOutput() TrainingTaskCodePackagePathOutput {
+	return o
+}
+
+func (o TrainingTaskCodePackagePathOutput) ToTrainingTaskCodePackagePathOutputWithContext(ctx context.Context) TrainingTaskCodePackagePathOutput {
+	return o
+}
+
+func (o TrainingTaskCodePackagePathOutput) ToTrainingTaskCodePackagePathPtrOutput() TrainingTaskCodePackagePathPtrOutput {
+	return o.ToTrainingTaskCodePackagePathPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskCodePackagePathOutput) ToTrainingTaskCodePackagePathPtrOutputWithContext(ctx context.Context) TrainingTaskCodePackagePathPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskCodePackagePath) *TrainingTaskCodePackagePath {
+		return &v
+	}).(TrainingTaskCodePackagePathPtrOutput)
+}
+
+// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskCodePackagePathOutput) Bucket() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskCodePackagePath) string { return v.Bucket }).(pulumi.StringOutput)
+}
+
+// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+func (o TrainingTaskCodePackagePathOutput) MountParams() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskCodePackagePath) *string { return v.MountParams }).(pulumi.StringPtrOutput)
+}
+
+// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskCodePackagePathOutput) Paths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TrainingTaskCodePackagePath) []string { return v.Paths }).(pulumi.StringArrayOutput)
+}
+
+// Region.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskCodePackagePathOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskCodePackagePath) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type TrainingTaskCodePackagePathPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskCodePackagePathPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskCodePackagePath)(nil)).Elem()
+}
+
+func (o TrainingTaskCodePackagePathPtrOutput) ToTrainingTaskCodePackagePathPtrOutput() TrainingTaskCodePackagePathPtrOutput {
+	return o
+}
+
+func (o TrainingTaskCodePackagePathPtrOutput) ToTrainingTaskCodePackagePathPtrOutputWithContext(ctx context.Context) TrainingTaskCodePackagePathPtrOutput {
+	return o
+}
+
+func (o TrainingTaskCodePackagePathPtrOutput) Elem() TrainingTaskCodePackagePathOutput {
+	return o.ApplyT(func(v *TrainingTaskCodePackagePath) TrainingTaskCodePackagePath {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskCodePackagePath
+		return ret
+	}).(TrainingTaskCodePackagePathOutput)
+}
+
+// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskCodePackagePathPtrOutput) Bucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskCodePackagePath) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Bucket
+	}).(pulumi.StringPtrOutput)
+}
+
+// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+func (o TrainingTaskCodePackagePathPtrOutput) MountParams() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskCodePackagePath) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountParams
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskCodePackagePathPtrOutput) Paths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TrainingTaskCodePackagePath) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Paths
+	}).(pulumi.StringArrayOutput)
+}
+
+// Region.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskCodePackagePathPtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskCodePackagePath) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskCodeRepo struct {
+	// Code repository ID.
+	Id string `pulumi:"id"`
+	// Target address for the code repository download.
+	TargetPath string `pulumi:"targetPath"`
+}
+
+// TrainingTaskCodeRepoInput is an input type that accepts TrainingTaskCodeRepoArgs and TrainingTaskCodeRepoOutput values.
+// You can construct a concrete instance of `TrainingTaskCodeRepoInput` via:
+//
+//	TrainingTaskCodeRepoArgs{...}
+type TrainingTaskCodeRepoInput interface {
+	pulumi.Input
+
+	ToTrainingTaskCodeRepoOutput() TrainingTaskCodeRepoOutput
+	ToTrainingTaskCodeRepoOutputWithContext(context.Context) TrainingTaskCodeRepoOutput
+}
+
+type TrainingTaskCodeRepoArgs struct {
+	// Code repository ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Target address for the code repository download.
+	TargetPath pulumi.StringInput `pulumi:"targetPath"`
+}
+
+func (TrainingTaskCodeRepoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskCodeRepo)(nil)).Elem()
+}
+
+func (i TrainingTaskCodeRepoArgs) ToTrainingTaskCodeRepoOutput() TrainingTaskCodeRepoOutput {
+	return i.ToTrainingTaskCodeRepoOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskCodeRepoArgs) ToTrainingTaskCodeRepoOutputWithContext(ctx context.Context) TrainingTaskCodeRepoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskCodeRepoOutput)
+}
+
+// TrainingTaskCodeRepoArrayInput is an input type that accepts TrainingTaskCodeRepoArray and TrainingTaskCodeRepoArrayOutput values.
+// You can construct a concrete instance of `TrainingTaskCodeRepoArrayInput` via:
+//
+//	TrainingTaskCodeRepoArray{ TrainingTaskCodeRepoArgs{...} }
+type TrainingTaskCodeRepoArrayInput interface {
+	pulumi.Input
+
+	ToTrainingTaskCodeRepoArrayOutput() TrainingTaskCodeRepoArrayOutput
+	ToTrainingTaskCodeRepoArrayOutputWithContext(context.Context) TrainingTaskCodeRepoArrayOutput
+}
+
+type TrainingTaskCodeRepoArray []TrainingTaskCodeRepoInput
+
+func (TrainingTaskCodeRepoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskCodeRepo)(nil)).Elem()
+}
+
+func (i TrainingTaskCodeRepoArray) ToTrainingTaskCodeRepoArrayOutput() TrainingTaskCodeRepoArrayOutput {
+	return i.ToTrainingTaskCodeRepoArrayOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskCodeRepoArray) ToTrainingTaskCodeRepoArrayOutputWithContext(ctx context.Context) TrainingTaskCodeRepoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskCodeRepoArrayOutput)
+}
+
+type TrainingTaskCodeRepoOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskCodeRepoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskCodeRepo)(nil)).Elem()
+}
+
+func (o TrainingTaskCodeRepoOutput) ToTrainingTaskCodeRepoOutput() TrainingTaskCodeRepoOutput {
+	return o
+}
+
+func (o TrainingTaskCodeRepoOutput) ToTrainingTaskCodeRepoOutputWithContext(ctx context.Context) TrainingTaskCodeRepoOutput {
+	return o
+}
+
+// Code repository ID.
+func (o TrainingTaskCodeRepoOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskCodeRepo) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Target address for the code repository download.
+func (o TrainingTaskCodeRepoOutput) TargetPath() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskCodeRepo) string { return v.TargetPath }).(pulumi.StringOutput)
+}
+
+type TrainingTaskCodeRepoArrayOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskCodeRepoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskCodeRepo)(nil)).Elem()
+}
+
+func (o TrainingTaskCodeRepoArrayOutput) ToTrainingTaskCodeRepoArrayOutput() TrainingTaskCodeRepoArrayOutput {
+	return o
+}
+
+func (o TrainingTaskCodeRepoArrayOutput) ToTrainingTaskCodeRepoArrayOutputWithContext(ctx context.Context) TrainingTaskCodeRepoArrayOutput {
+	return o
+}
+
+func (o TrainingTaskCodeRepoArrayOutput) Index(i pulumi.IntInput) TrainingTaskCodeRepoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TrainingTaskCodeRepo {
+		return vs[0].([]TrainingTaskCodeRepo)[vs[1].(int)]
+	}).(TrainingTaskCodeRepoOutput)
+}
+
+type TrainingTaskDataConfig struct {
+	// CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+	CbsSource *TrainingTaskDataConfigCbsSource `pulumi:"cbsSource"`
+	// Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+	CfsSource *TrainingTaskDataConfigCfsSource `pulumi:"cfsSource"`
+	// TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+	CfsTurboSource *TrainingTaskDataConfigCfsTurboSource `pulumi:"cfsTurboSource"`
+	// Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+	CosSource *TrainingTaskDataConfigCosSource `pulumi:"cosSource"`
+	// Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+	DataSetSource *TrainingTaskDataConfigDataSetSource `pulumi:"dataSetSource"`
+	// DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+	DataSourceType *string `pulumi:"dataSourceType"`
+	// Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+	DataSourceUsage *string `pulumi:"dataSourceUsage"`
+	// GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+	GooseFsSource *TrainingTaskDataConfigGooseFsSource `pulumi:"gooseFsSource"`
+	// goosefsx client ID.
+	GoosefsxClientClusterId *string `pulumi:"goosefsxClientClusterId"`
+	// Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+	HdfsSource *TrainingTaskDataConfigHdfsSource `pulumi:"hdfsSource"`
+	// Host path information.
+	HostPathSource *TrainingTaskDataConfigHostPathSource `pulumi:"hostPathSource"`
+	// Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+	LocalDiskSource *TrainingTaskDataConfigLocalDiskSource `pulumi:"localDiskSource"`
+	// Mapping path.
+	MappingPath *string `pulumi:"mappingPath"`
+	// Preload file.
+	PreloadFileSource *TrainingTaskDataConfigPreloadFileSource `pulumi:"preloadFileSource"`
+	// Public cloud data source.
+	PublicDataSource *TrainingTaskDataConfigPublicDataSource `pulumi:"publicDataSource"`
+	// Whether the storage is read-only.
+	ReadOnly *bool `pulumi:"readOnly"`
+}
+
+// TrainingTaskDataConfigInput is an input type that accepts TrainingTaskDataConfigArgs and TrainingTaskDataConfigOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigInput` via:
+//
+//	TrainingTaskDataConfigArgs{...}
+type TrainingTaskDataConfigInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigOutput() TrainingTaskDataConfigOutput
+	ToTrainingTaskDataConfigOutputWithContext(context.Context) TrainingTaskDataConfigOutput
+}
+
+type TrainingTaskDataConfigArgs struct {
+	// CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+	CbsSource TrainingTaskDataConfigCbsSourcePtrInput `pulumi:"cbsSource"`
+	// Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+	CfsSource TrainingTaskDataConfigCfsSourcePtrInput `pulumi:"cfsSource"`
+	// TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+	CfsTurboSource TrainingTaskDataConfigCfsTurboSourcePtrInput `pulumi:"cfsTurboSource"`
+	// Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+	CosSource TrainingTaskDataConfigCosSourcePtrInput `pulumi:"cosSource"`
+	// Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+	DataSetSource TrainingTaskDataConfigDataSetSourcePtrInput `pulumi:"dataSetSource"`
+	// DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+	DataSourceType pulumi.StringPtrInput `pulumi:"dataSourceType"`
+	// Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+	DataSourceUsage pulumi.StringPtrInput `pulumi:"dataSourceUsage"`
+	// GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+	GooseFsSource TrainingTaskDataConfigGooseFsSourcePtrInput `pulumi:"gooseFsSource"`
+	// goosefsx client ID.
+	GoosefsxClientClusterId pulumi.StringPtrInput `pulumi:"goosefsxClientClusterId"`
+	// Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+	HdfsSource TrainingTaskDataConfigHdfsSourcePtrInput `pulumi:"hdfsSource"`
+	// Host path information.
+	HostPathSource TrainingTaskDataConfigHostPathSourcePtrInput `pulumi:"hostPathSource"`
+	// Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+	LocalDiskSource TrainingTaskDataConfigLocalDiskSourcePtrInput `pulumi:"localDiskSource"`
+	// Mapping path.
+	MappingPath pulumi.StringPtrInput `pulumi:"mappingPath"`
+	// Preload file.
+	PreloadFileSource TrainingTaskDataConfigPreloadFileSourcePtrInput `pulumi:"preloadFileSource"`
+	// Public cloud data source.
+	PublicDataSource TrainingTaskDataConfigPublicDataSourcePtrInput `pulumi:"publicDataSource"`
+	// Whether the storage is read-only.
+	ReadOnly pulumi.BoolPtrInput `pulumi:"readOnly"`
+}
+
+func (TrainingTaskDataConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfig)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigArgs) ToTrainingTaskDataConfigOutput() TrainingTaskDataConfigOutput {
+	return i.ToTrainingTaskDataConfigOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigArgs) ToTrainingTaskDataConfigOutputWithContext(ctx context.Context) TrainingTaskDataConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigOutput)
+}
+
+// TrainingTaskDataConfigArrayInput is an input type that accepts TrainingTaskDataConfigArray and TrainingTaskDataConfigArrayOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigArrayInput` via:
+//
+//	TrainingTaskDataConfigArray{ TrainingTaskDataConfigArgs{...} }
+type TrainingTaskDataConfigArrayInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigArrayOutput() TrainingTaskDataConfigArrayOutput
+	ToTrainingTaskDataConfigArrayOutputWithContext(context.Context) TrainingTaskDataConfigArrayOutput
+}
+
+type TrainingTaskDataConfigArray []TrainingTaskDataConfigInput
+
+func (TrainingTaskDataConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskDataConfig)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigArray) ToTrainingTaskDataConfigArrayOutput() TrainingTaskDataConfigArrayOutput {
+	return i.ToTrainingTaskDataConfigArrayOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigArray) ToTrainingTaskDataConfigArrayOutputWithContext(ctx context.Context) TrainingTaskDataConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigArrayOutput)
+}
+
+type TrainingTaskDataConfigOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigOutput) ToTrainingTaskDataConfigOutput() TrainingTaskDataConfigOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigOutput) ToTrainingTaskDataConfigOutputWithContext(ctx context.Context) TrainingTaskDataConfigOutput {
+	return o
+}
+
+// CBS configuration information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) CbsSource() TrainingTaskDataConfigCbsSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigCbsSource { return v.CbsSource }).(TrainingTaskDataConfigCbsSourcePtrOutput)
+}
+
+// Data from CFS. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) CfsSource() TrainingTaskDataConfigCfsSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigCfsSource { return v.CfsSource }).(TrainingTaskDataConfigCfsSourcePtrOutput)
+}
+
+// TurboFS data. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) CfsTurboSource() TrainingTaskDataConfigCfsTurboSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigCfsTurboSource { return v.CfsTurboSource }).(TrainingTaskDataConfigCfsTurboSourcePtrOutput)
+}
+
+// Data from COS. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) CosSource() TrainingTaskDataConfigCosSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigCosSource { return v.CosSource }).(TrainingTaskDataConfigCosSourcePtrOutput)
+}
+
+// Data from the data set. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) DataSetSource() TrainingTaskDataConfigDataSetSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigDataSetSource { return v.DataSetSource }).(TrainingTaskDataConfigDataSetSourcePtrOutput)
+}
+
+// DATASET, COS, CFS, CFSTurbo, GooseFSx, HDFS, and WEDATA_HDFS Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) DataSourceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *string { return v.DataSourceType }).(pulumi.StringPtrOutput)
+}
+
+// Storage purpose. Valid values: BUILTIN_CODE, BUILTIN_DATA, BUILTIN_MODEL, USER_DATA, USER_CODE, USER_MODEL, OUTPUT, and OTHER. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) DataSourceUsage() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *string { return v.DataSourceUsage }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS data. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) GooseFsSource() TrainingTaskDataConfigGooseFsSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigGooseFsSource { return v.GooseFsSource }).(TrainingTaskDataConfigGooseFsSourcePtrOutput)
+}
+
+// goosefsx client ID.
+func (o TrainingTaskDataConfigOutput) GoosefsxClientClusterId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *string { return v.GoosefsxClientClusterId }).(pulumi.StringPtrOutput)
+}
+
+// Data from HDFS. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) HdfsSource() TrainingTaskDataConfigHdfsSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigHdfsSource { return v.HdfsSource }).(TrainingTaskDataConfigHdfsSourcePtrOutput)
+}
+
+// Host path information.
+func (o TrainingTaskDataConfigOutput) HostPathSource() TrainingTaskDataConfigHostPathSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigHostPathSource { return v.HostPathSource }).(TrainingTaskDataConfigHostPathSourcePtrOutput)
+}
+
+// Information from local disks. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigOutput) LocalDiskSource() TrainingTaskDataConfigLocalDiskSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigLocalDiskSource { return v.LocalDiskSource }).(TrainingTaskDataConfigLocalDiskSourcePtrOutput)
+}
+
+// Mapping path.
+func (o TrainingTaskDataConfigOutput) MappingPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *string { return v.MappingPath }).(pulumi.StringPtrOutput)
+}
+
+// Preload file.
+func (o TrainingTaskDataConfigOutput) PreloadFileSource() TrainingTaskDataConfigPreloadFileSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigPreloadFileSource { return v.PreloadFileSource }).(TrainingTaskDataConfigPreloadFileSourcePtrOutput)
+}
+
+// Public cloud data source.
+func (o TrainingTaskDataConfigOutput) PublicDataSource() TrainingTaskDataConfigPublicDataSourcePtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *TrainingTaskDataConfigPublicDataSource { return v.PublicDataSource }).(TrainingTaskDataConfigPublicDataSourcePtrOutput)
+}
+
+// Whether the storage is read-only.
+func (o TrainingTaskDataConfigOutput) ReadOnly() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfig) *bool { return v.ReadOnly }).(pulumi.BoolPtrOutput)
+}
+
+type TrainingTaskDataConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskDataConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigArrayOutput) ToTrainingTaskDataConfigArrayOutput() TrainingTaskDataConfigArrayOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigArrayOutput) ToTrainingTaskDataConfigArrayOutputWithContext(ctx context.Context) TrainingTaskDataConfigArrayOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigArrayOutput) Index(i pulumi.IntInput) TrainingTaskDataConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TrainingTaskDataConfig {
+		return vs[0].([]TrainingTaskDataConfig)[vs[1].(int)]
+	}).(TrainingTaskDataConfigOutput)
+}
+
+type TrainingTaskDataConfigCbsSource struct {
+	// Storage size. Note: This field may return null, indicating that no valid values can be obtained.
+	VolumeSizeInGb int `pulumi:"volumeSizeInGb"`
+}
+
+// TrainingTaskDataConfigCbsSourceInput is an input type that accepts TrainingTaskDataConfigCbsSourceArgs and TrainingTaskDataConfigCbsSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigCbsSourceInput` via:
+//
+//	TrainingTaskDataConfigCbsSourceArgs{...}
+type TrainingTaskDataConfigCbsSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigCbsSourceOutput() TrainingTaskDataConfigCbsSourceOutput
+	ToTrainingTaskDataConfigCbsSourceOutputWithContext(context.Context) TrainingTaskDataConfigCbsSourceOutput
+}
+
+type TrainingTaskDataConfigCbsSourceArgs struct {
+	// Storage size. Note: This field may return null, indicating that no valid values can be obtained.
+	VolumeSizeInGb pulumi.IntInput `pulumi:"volumeSizeInGb"`
+}
+
+func (TrainingTaskDataConfigCbsSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigCbsSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigCbsSourceArgs) ToTrainingTaskDataConfigCbsSourceOutput() TrainingTaskDataConfigCbsSourceOutput {
+	return i.ToTrainingTaskDataConfigCbsSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigCbsSourceArgs) ToTrainingTaskDataConfigCbsSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigCbsSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCbsSourceOutput)
+}
+
+func (i TrainingTaskDataConfigCbsSourceArgs) ToTrainingTaskDataConfigCbsSourcePtrOutput() TrainingTaskDataConfigCbsSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigCbsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigCbsSourceArgs) ToTrainingTaskDataConfigCbsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCbsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCbsSourceOutput).ToTrainingTaskDataConfigCbsSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigCbsSourcePtrInput is an input type that accepts TrainingTaskDataConfigCbsSourceArgs, TrainingTaskDataConfigCbsSourcePtr and TrainingTaskDataConfigCbsSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigCbsSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigCbsSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigCbsSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigCbsSourcePtrOutput() TrainingTaskDataConfigCbsSourcePtrOutput
+	ToTrainingTaskDataConfigCbsSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigCbsSourcePtrOutput
+}
+
+type trainingTaskDataConfigCbsSourcePtrType TrainingTaskDataConfigCbsSourceArgs
+
+func TrainingTaskDataConfigCbsSourcePtr(v *TrainingTaskDataConfigCbsSourceArgs) TrainingTaskDataConfigCbsSourcePtrInput {
+	return (*trainingTaskDataConfigCbsSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigCbsSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigCbsSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigCbsSourcePtrType) ToTrainingTaskDataConfigCbsSourcePtrOutput() TrainingTaskDataConfigCbsSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigCbsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigCbsSourcePtrType) ToTrainingTaskDataConfigCbsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCbsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCbsSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigCbsSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigCbsSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigCbsSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigCbsSourceOutput) ToTrainingTaskDataConfigCbsSourceOutput() TrainingTaskDataConfigCbsSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCbsSourceOutput) ToTrainingTaskDataConfigCbsSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigCbsSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCbsSourceOutput) ToTrainingTaskDataConfigCbsSourcePtrOutput() TrainingTaskDataConfigCbsSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigCbsSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigCbsSourceOutput) ToTrainingTaskDataConfigCbsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCbsSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigCbsSource) *TrainingTaskDataConfigCbsSource {
+		return &v
+	}).(TrainingTaskDataConfigCbsSourcePtrOutput)
+}
+
+// Storage size. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCbsSourceOutput) VolumeSizeInGb() pulumi.IntOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCbsSource) int { return v.VolumeSizeInGb }).(pulumi.IntOutput)
+}
+
+type TrainingTaskDataConfigCbsSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigCbsSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigCbsSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigCbsSourcePtrOutput) ToTrainingTaskDataConfigCbsSourcePtrOutput() TrainingTaskDataConfigCbsSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCbsSourcePtrOutput) ToTrainingTaskDataConfigCbsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCbsSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCbsSourcePtrOutput) Elem() TrainingTaskDataConfigCbsSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCbsSource) TrainingTaskDataConfigCbsSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigCbsSource
+		return ret
+	}).(TrainingTaskDataConfigCbsSourceOutput)
+}
+
+// Storage size. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCbsSourcePtrOutput) VolumeSizeInGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCbsSource) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.VolumeSizeInGb
+	}).(pulumi.IntPtrOutput)
+}
+
+type TrainingTaskDataConfigCfsSource struct {
+	// CFS instance ID.
+	Id string `pulumi:"id"`
+	// Whether it is platform preset storage.
+	IsPresetStorage *bool `pulumi:"isPresetStorage"`
+	// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+	MountType *string `pulumi:"mountType"`
+	// Storage path.
+	Path string `pulumi:"path"`
+	// Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+	Protocol *string `pulumi:"protocol"`
+}
+
+// TrainingTaskDataConfigCfsSourceInput is an input type that accepts TrainingTaskDataConfigCfsSourceArgs and TrainingTaskDataConfigCfsSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigCfsSourceInput` via:
+//
+//	TrainingTaskDataConfigCfsSourceArgs{...}
+type TrainingTaskDataConfigCfsSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigCfsSourceOutput() TrainingTaskDataConfigCfsSourceOutput
+	ToTrainingTaskDataConfigCfsSourceOutputWithContext(context.Context) TrainingTaskDataConfigCfsSourceOutput
+}
+
+type TrainingTaskDataConfigCfsSourceArgs struct {
+	// CFS instance ID.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Whether it is platform preset storage.
+	IsPresetStorage pulumi.BoolPtrInput `pulumi:"isPresetStorage"`
+	// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+	MountType pulumi.StringPtrInput `pulumi:"mountType"`
+	// Storage path.
+	Path pulumi.StringInput `pulumi:"path"`
+	// Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+}
+
+func (TrainingTaskDataConfigCfsSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigCfsSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigCfsSourceArgs) ToTrainingTaskDataConfigCfsSourceOutput() TrainingTaskDataConfigCfsSourceOutput {
+	return i.ToTrainingTaskDataConfigCfsSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigCfsSourceArgs) ToTrainingTaskDataConfigCfsSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCfsSourceOutput)
+}
+
+func (i TrainingTaskDataConfigCfsSourceArgs) ToTrainingTaskDataConfigCfsSourcePtrOutput() TrainingTaskDataConfigCfsSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigCfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigCfsSourceArgs) ToTrainingTaskDataConfigCfsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCfsSourceOutput).ToTrainingTaskDataConfigCfsSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigCfsSourcePtrInput is an input type that accepts TrainingTaskDataConfigCfsSourceArgs, TrainingTaskDataConfigCfsSourcePtr and TrainingTaskDataConfigCfsSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigCfsSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigCfsSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigCfsSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigCfsSourcePtrOutput() TrainingTaskDataConfigCfsSourcePtrOutput
+	ToTrainingTaskDataConfigCfsSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigCfsSourcePtrOutput
+}
+
+type trainingTaskDataConfigCfsSourcePtrType TrainingTaskDataConfigCfsSourceArgs
+
+func TrainingTaskDataConfigCfsSourcePtr(v *TrainingTaskDataConfigCfsSourceArgs) TrainingTaskDataConfigCfsSourcePtrInput {
+	return (*trainingTaskDataConfigCfsSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigCfsSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigCfsSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigCfsSourcePtrType) ToTrainingTaskDataConfigCfsSourcePtrOutput() TrainingTaskDataConfigCfsSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigCfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigCfsSourcePtrType) ToTrainingTaskDataConfigCfsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCfsSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigCfsSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigCfsSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigCfsSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigCfsSourceOutput) ToTrainingTaskDataConfigCfsSourceOutput() TrainingTaskDataConfigCfsSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCfsSourceOutput) ToTrainingTaskDataConfigCfsSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCfsSourceOutput) ToTrainingTaskDataConfigCfsSourcePtrOutput() TrainingTaskDataConfigCfsSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigCfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigCfsSourceOutput) ToTrainingTaskDataConfigCfsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigCfsSource) *TrainingTaskDataConfigCfsSource {
+		return &v
+	}).(TrainingTaskDataConfigCfsSourcePtrOutput)
+}
+
+// CFS instance ID.
+func (o TrainingTaskDataConfigCfsSourceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCfsSource) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Whether it is platform preset storage.
+func (o TrainingTaskDataConfigCfsSourceOutput) IsPresetStorage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCfsSource) *bool { return v.IsPresetStorage }).(pulumi.BoolPtrOutput)
+}
+
+// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCfsSourceOutput) MountType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCfsSource) *string { return v.MountType }).(pulumi.StringPtrOutput)
+}
+
+// Storage path.
+func (o TrainingTaskDataConfigCfsSourceOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCfsSource) string { return v.Path }).(pulumi.StringOutput)
+}
+
+// Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCfsSourceOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCfsSource) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigCfsSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigCfsSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigCfsSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigCfsSourcePtrOutput) ToTrainingTaskDataConfigCfsSourcePtrOutput() TrainingTaskDataConfigCfsSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCfsSourcePtrOutput) ToTrainingTaskDataConfigCfsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCfsSourcePtrOutput) Elem() TrainingTaskDataConfigCfsSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCfsSource) TrainingTaskDataConfigCfsSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigCfsSource
+		return ret
+	}).(TrainingTaskDataConfigCfsSourceOutput)
+}
+
+// CFS instance ID.
+func (o TrainingTaskDataConfigCfsSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether it is platform preset storage.
+func (o TrainingTaskDataConfigCfsSourcePtrOutput) IsPresetStorage() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCfsSource) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsPresetStorage
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Mounting type of CFS. Valid values: STORAGE and SOURCE, which respectively indicate the storage expansion mode and the data source mode. The default value is STORAGE.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCfsSourcePtrOutput) MountType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Storage path.
+func (o TrainingTaskDataConfigCfsSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// Protocol. Valid values: NFS and TURBO.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCfsSourcePtrOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Protocol
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigCfsTurboSource struct {
+	// CFSTurbo instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+	Id *string `pulumi:"id"`
+	// CFSTurbo path. Note: This field may return null, indicating that no valid values can be obtained.
+	Path *string `pulumi:"path"`
+}
+
+// TrainingTaskDataConfigCfsTurboSourceInput is an input type that accepts TrainingTaskDataConfigCfsTurboSourceArgs and TrainingTaskDataConfigCfsTurboSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigCfsTurboSourceInput` via:
+//
+//	TrainingTaskDataConfigCfsTurboSourceArgs{...}
+type TrainingTaskDataConfigCfsTurboSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigCfsTurboSourceOutput() TrainingTaskDataConfigCfsTurboSourceOutput
+	ToTrainingTaskDataConfigCfsTurboSourceOutputWithContext(context.Context) TrainingTaskDataConfigCfsTurboSourceOutput
+}
+
+type TrainingTaskDataConfigCfsTurboSourceArgs struct {
+	// CFSTurbo instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// CFSTurbo path. Note: This field may return null, indicating that no valid values can be obtained.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+}
+
+func (TrainingTaskDataConfigCfsTurboSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigCfsTurboSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigCfsTurboSourceArgs) ToTrainingTaskDataConfigCfsTurboSourceOutput() TrainingTaskDataConfigCfsTurboSourceOutput {
+	return i.ToTrainingTaskDataConfigCfsTurboSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigCfsTurboSourceArgs) ToTrainingTaskDataConfigCfsTurboSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsTurboSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCfsTurboSourceOutput)
+}
+
+func (i TrainingTaskDataConfigCfsTurboSourceArgs) ToTrainingTaskDataConfigCfsTurboSourcePtrOutput() TrainingTaskDataConfigCfsTurboSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigCfsTurboSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigCfsTurboSourceArgs) ToTrainingTaskDataConfigCfsTurboSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsTurboSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCfsTurboSourceOutput).ToTrainingTaskDataConfigCfsTurboSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigCfsTurboSourcePtrInput is an input type that accepts TrainingTaskDataConfigCfsTurboSourceArgs, TrainingTaskDataConfigCfsTurboSourcePtr and TrainingTaskDataConfigCfsTurboSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigCfsTurboSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigCfsTurboSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigCfsTurboSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigCfsTurboSourcePtrOutput() TrainingTaskDataConfigCfsTurboSourcePtrOutput
+	ToTrainingTaskDataConfigCfsTurboSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigCfsTurboSourcePtrOutput
+}
+
+type trainingTaskDataConfigCfsTurboSourcePtrType TrainingTaskDataConfigCfsTurboSourceArgs
+
+func TrainingTaskDataConfigCfsTurboSourcePtr(v *TrainingTaskDataConfigCfsTurboSourceArgs) TrainingTaskDataConfigCfsTurboSourcePtrInput {
+	return (*trainingTaskDataConfigCfsTurboSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigCfsTurboSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigCfsTurboSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigCfsTurboSourcePtrType) ToTrainingTaskDataConfigCfsTurboSourcePtrOutput() TrainingTaskDataConfigCfsTurboSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigCfsTurboSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigCfsTurboSourcePtrType) ToTrainingTaskDataConfigCfsTurboSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsTurboSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCfsTurboSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigCfsTurboSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigCfsTurboSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigCfsTurboSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigCfsTurboSourceOutput) ToTrainingTaskDataConfigCfsTurboSourceOutput() TrainingTaskDataConfigCfsTurboSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCfsTurboSourceOutput) ToTrainingTaskDataConfigCfsTurboSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsTurboSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCfsTurboSourceOutput) ToTrainingTaskDataConfigCfsTurboSourcePtrOutput() TrainingTaskDataConfigCfsTurboSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigCfsTurboSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigCfsTurboSourceOutput) ToTrainingTaskDataConfigCfsTurboSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsTurboSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigCfsTurboSource) *TrainingTaskDataConfigCfsTurboSource {
+		return &v
+	}).(TrainingTaskDataConfigCfsTurboSourcePtrOutput)
+}
+
+// CFSTurbo instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCfsTurboSourceOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCfsTurboSource) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// CFSTurbo path. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCfsTurboSourceOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCfsTurboSource) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigCfsTurboSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigCfsTurboSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigCfsTurboSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigCfsTurboSourcePtrOutput) ToTrainingTaskDataConfigCfsTurboSourcePtrOutput() TrainingTaskDataConfigCfsTurboSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCfsTurboSourcePtrOutput) ToTrainingTaskDataConfigCfsTurboSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCfsTurboSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCfsTurboSourcePtrOutput) Elem() TrainingTaskDataConfigCfsTurboSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCfsTurboSource) TrainingTaskDataConfigCfsTurboSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigCfsTurboSource
+		return ret
+	}).(TrainingTaskDataConfigCfsTurboSourceOutput)
+}
+
+// CFSTurbo instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCfsTurboSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCfsTurboSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// CFSTurbo path. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCfsTurboSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCfsTurboSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigCosSource struct {
+	// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+	Bucket string `pulumi:"bucket"`
+	// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+	MountParams *string `pulumi:"mountParams"`
+	// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+	Paths []string `pulumi:"paths"`
+	// Region.Note: This field may return null, indicating that no valid values can be obtained.
+	Region string `pulumi:"region"`
+}
+
+// TrainingTaskDataConfigCosSourceInput is an input type that accepts TrainingTaskDataConfigCosSourceArgs and TrainingTaskDataConfigCosSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigCosSourceInput` via:
+//
+//	TrainingTaskDataConfigCosSourceArgs{...}
+type TrainingTaskDataConfigCosSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigCosSourceOutput() TrainingTaskDataConfigCosSourceOutput
+	ToTrainingTaskDataConfigCosSourceOutputWithContext(context.Context) TrainingTaskDataConfigCosSourceOutput
+}
+
+type TrainingTaskDataConfigCosSourceArgs struct {
+	// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+	Bucket pulumi.StringInput `pulumi:"bucket"`
+	// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+	MountParams pulumi.StringPtrInput `pulumi:"mountParams"`
+	// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+	Paths pulumi.StringArrayInput `pulumi:"paths"`
+	// Region.Note: This field may return null, indicating that no valid values can be obtained.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (TrainingTaskDataConfigCosSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigCosSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigCosSourceArgs) ToTrainingTaskDataConfigCosSourceOutput() TrainingTaskDataConfigCosSourceOutput {
+	return i.ToTrainingTaskDataConfigCosSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigCosSourceArgs) ToTrainingTaskDataConfigCosSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigCosSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCosSourceOutput)
+}
+
+func (i TrainingTaskDataConfigCosSourceArgs) ToTrainingTaskDataConfigCosSourcePtrOutput() TrainingTaskDataConfigCosSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigCosSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigCosSourceArgs) ToTrainingTaskDataConfigCosSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCosSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCosSourceOutput).ToTrainingTaskDataConfigCosSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigCosSourcePtrInput is an input type that accepts TrainingTaskDataConfigCosSourceArgs, TrainingTaskDataConfigCosSourcePtr and TrainingTaskDataConfigCosSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigCosSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigCosSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigCosSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigCosSourcePtrOutput() TrainingTaskDataConfigCosSourcePtrOutput
+	ToTrainingTaskDataConfigCosSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigCosSourcePtrOutput
+}
+
+type trainingTaskDataConfigCosSourcePtrType TrainingTaskDataConfigCosSourceArgs
+
+func TrainingTaskDataConfigCosSourcePtr(v *TrainingTaskDataConfigCosSourceArgs) TrainingTaskDataConfigCosSourcePtrInput {
+	return (*trainingTaskDataConfigCosSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigCosSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigCosSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigCosSourcePtrType) ToTrainingTaskDataConfigCosSourcePtrOutput() TrainingTaskDataConfigCosSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigCosSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigCosSourcePtrType) ToTrainingTaskDataConfigCosSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCosSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigCosSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigCosSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigCosSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigCosSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigCosSourceOutput) ToTrainingTaskDataConfigCosSourceOutput() TrainingTaskDataConfigCosSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCosSourceOutput) ToTrainingTaskDataConfigCosSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigCosSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCosSourceOutput) ToTrainingTaskDataConfigCosSourcePtrOutput() TrainingTaskDataConfigCosSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigCosSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigCosSourceOutput) ToTrainingTaskDataConfigCosSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCosSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigCosSource) *TrainingTaskDataConfigCosSource {
+		return &v
+	}).(TrainingTaskDataConfigCosSourcePtrOutput)
+}
+
+// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCosSourceOutput) Bucket() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCosSource) string { return v.Bucket }).(pulumi.StringOutput)
+}
+
+// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+func (o TrainingTaskDataConfigCosSourceOutput) MountParams() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCosSource) *string { return v.MountParams }).(pulumi.StringPtrOutput)
+}
+
+// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCosSourceOutput) Paths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCosSource) []string { return v.Paths }).(pulumi.StringArrayOutput)
+}
+
+// Region.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCosSourceOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigCosSource) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type TrainingTaskDataConfigCosSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigCosSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigCosSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigCosSourcePtrOutput) ToTrainingTaskDataConfigCosSourcePtrOutput() TrainingTaskDataConfigCosSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCosSourcePtrOutput) ToTrainingTaskDataConfigCosSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigCosSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigCosSourcePtrOutput) Elem() TrainingTaskDataConfigCosSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCosSource) TrainingTaskDataConfigCosSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigCosSource
+		return ret
+	}).(TrainingTaskDataConfigCosSourceOutput)
+}
+
+// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCosSourcePtrOutput) Bucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCosSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Bucket
+	}).(pulumi.StringPtrOutput)
+}
+
+// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+func (o TrainingTaskDataConfigCosSourcePtrOutput) MountParams() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCosSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountParams
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCosSourcePtrOutput) Paths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCosSource) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Paths
+	}).(pulumi.StringArrayOutput)
+}
+
+// Region.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigCosSourcePtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigCosSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigDataSetSource struct {
+	// Data set ID.
+	Id string `pulumi:"id"`
+}
+
+// TrainingTaskDataConfigDataSetSourceInput is an input type that accepts TrainingTaskDataConfigDataSetSourceArgs and TrainingTaskDataConfigDataSetSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigDataSetSourceInput` via:
+//
+//	TrainingTaskDataConfigDataSetSourceArgs{...}
+type TrainingTaskDataConfigDataSetSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigDataSetSourceOutput() TrainingTaskDataConfigDataSetSourceOutput
+	ToTrainingTaskDataConfigDataSetSourceOutputWithContext(context.Context) TrainingTaskDataConfigDataSetSourceOutput
+}
+
+type TrainingTaskDataConfigDataSetSourceArgs struct {
+	// Data set ID.
+	Id pulumi.StringInput `pulumi:"id"`
+}
+
+func (TrainingTaskDataConfigDataSetSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigDataSetSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigDataSetSourceArgs) ToTrainingTaskDataConfigDataSetSourceOutput() TrainingTaskDataConfigDataSetSourceOutput {
+	return i.ToTrainingTaskDataConfigDataSetSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigDataSetSourceArgs) ToTrainingTaskDataConfigDataSetSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigDataSetSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigDataSetSourceOutput)
+}
+
+func (i TrainingTaskDataConfigDataSetSourceArgs) ToTrainingTaskDataConfigDataSetSourcePtrOutput() TrainingTaskDataConfigDataSetSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigDataSetSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigDataSetSourceArgs) ToTrainingTaskDataConfigDataSetSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigDataSetSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigDataSetSourceOutput).ToTrainingTaskDataConfigDataSetSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigDataSetSourcePtrInput is an input type that accepts TrainingTaskDataConfigDataSetSourceArgs, TrainingTaskDataConfigDataSetSourcePtr and TrainingTaskDataConfigDataSetSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigDataSetSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigDataSetSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigDataSetSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigDataSetSourcePtrOutput() TrainingTaskDataConfigDataSetSourcePtrOutput
+	ToTrainingTaskDataConfigDataSetSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigDataSetSourcePtrOutput
+}
+
+type trainingTaskDataConfigDataSetSourcePtrType TrainingTaskDataConfigDataSetSourceArgs
+
+func TrainingTaskDataConfigDataSetSourcePtr(v *TrainingTaskDataConfigDataSetSourceArgs) TrainingTaskDataConfigDataSetSourcePtrInput {
+	return (*trainingTaskDataConfigDataSetSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigDataSetSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigDataSetSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigDataSetSourcePtrType) ToTrainingTaskDataConfigDataSetSourcePtrOutput() TrainingTaskDataConfigDataSetSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigDataSetSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigDataSetSourcePtrType) ToTrainingTaskDataConfigDataSetSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigDataSetSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigDataSetSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigDataSetSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigDataSetSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigDataSetSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigDataSetSourceOutput) ToTrainingTaskDataConfigDataSetSourceOutput() TrainingTaskDataConfigDataSetSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigDataSetSourceOutput) ToTrainingTaskDataConfigDataSetSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigDataSetSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigDataSetSourceOutput) ToTrainingTaskDataConfigDataSetSourcePtrOutput() TrainingTaskDataConfigDataSetSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigDataSetSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigDataSetSourceOutput) ToTrainingTaskDataConfigDataSetSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigDataSetSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigDataSetSource) *TrainingTaskDataConfigDataSetSource {
+		return &v
+	}).(TrainingTaskDataConfigDataSetSourcePtrOutput)
+}
+
+// Data set ID.
+func (o TrainingTaskDataConfigDataSetSourceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigDataSetSource) string { return v.Id }).(pulumi.StringOutput)
+}
+
+type TrainingTaskDataConfigDataSetSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigDataSetSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigDataSetSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigDataSetSourcePtrOutput) ToTrainingTaskDataConfigDataSetSourcePtrOutput() TrainingTaskDataConfigDataSetSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigDataSetSourcePtrOutput) ToTrainingTaskDataConfigDataSetSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigDataSetSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigDataSetSourcePtrOutput) Elem() TrainingTaskDataConfigDataSetSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigDataSetSource) TrainingTaskDataConfigDataSetSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigDataSetSource
+		return ret
+	}).(TrainingTaskDataConfigDataSetSourceOutput)
+}
+
+// Data set ID.
+func (o TrainingTaskDataConfigDataSetSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigDataSetSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigGooseFsSource struct {
+	// GooseFS FUSE supports custom configuration; the input format is parameter names separated by spaces.
+	FuseOptions *string `pulumi:"fuseOptions"`
+	// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+	Id *string `pulumi:"id"`
+	// Client mount parameters, comma-separated parameter names.
+	MountOptions *string `pulumi:"mountOptions"`
+	// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+	NameSpace *string `pulumi:"nameSpace"`
+	// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+	Path *string `pulumi:"path"`
+	// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+	Type *string `pulumi:"type"`
+}
+
+// TrainingTaskDataConfigGooseFsSourceInput is an input type that accepts TrainingTaskDataConfigGooseFsSourceArgs and TrainingTaskDataConfigGooseFsSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigGooseFsSourceInput` via:
+//
+//	TrainingTaskDataConfigGooseFsSourceArgs{...}
+type TrainingTaskDataConfigGooseFsSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigGooseFsSourceOutput() TrainingTaskDataConfigGooseFsSourceOutput
+	ToTrainingTaskDataConfigGooseFsSourceOutputWithContext(context.Context) TrainingTaskDataConfigGooseFsSourceOutput
+}
+
+type TrainingTaskDataConfigGooseFsSourceArgs struct {
+	// GooseFS FUSE supports custom configuration; the input format is parameter names separated by spaces.
+	FuseOptions pulumi.StringPtrInput `pulumi:"fuseOptions"`
+	// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+	Id pulumi.StringPtrInput `pulumi:"id"`
+	// Client mount parameters, comma-separated parameter names.
+	MountOptions pulumi.StringPtrInput `pulumi:"mountOptions"`
+	// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+	NameSpace pulumi.StringPtrInput `pulumi:"nameSpace"`
+	// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+	// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+}
+
+func (TrainingTaskDataConfigGooseFsSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigGooseFsSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigGooseFsSourceArgs) ToTrainingTaskDataConfigGooseFsSourceOutput() TrainingTaskDataConfigGooseFsSourceOutput {
+	return i.ToTrainingTaskDataConfigGooseFsSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigGooseFsSourceArgs) ToTrainingTaskDataConfigGooseFsSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigGooseFsSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigGooseFsSourceOutput)
+}
+
+func (i TrainingTaskDataConfigGooseFsSourceArgs) ToTrainingTaskDataConfigGooseFsSourcePtrOutput() TrainingTaskDataConfigGooseFsSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigGooseFsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigGooseFsSourceArgs) ToTrainingTaskDataConfigGooseFsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigGooseFsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigGooseFsSourceOutput).ToTrainingTaskDataConfigGooseFsSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigGooseFsSourcePtrInput is an input type that accepts TrainingTaskDataConfigGooseFsSourceArgs, TrainingTaskDataConfigGooseFsSourcePtr and TrainingTaskDataConfigGooseFsSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigGooseFsSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigGooseFsSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigGooseFsSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigGooseFsSourcePtrOutput() TrainingTaskDataConfigGooseFsSourcePtrOutput
+	ToTrainingTaskDataConfigGooseFsSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigGooseFsSourcePtrOutput
+}
+
+type trainingTaskDataConfigGooseFsSourcePtrType TrainingTaskDataConfigGooseFsSourceArgs
+
+func TrainingTaskDataConfigGooseFsSourcePtr(v *TrainingTaskDataConfigGooseFsSourceArgs) TrainingTaskDataConfigGooseFsSourcePtrInput {
+	return (*trainingTaskDataConfigGooseFsSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigGooseFsSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigGooseFsSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigGooseFsSourcePtrType) ToTrainingTaskDataConfigGooseFsSourcePtrOutput() TrainingTaskDataConfigGooseFsSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigGooseFsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigGooseFsSourcePtrType) ToTrainingTaskDataConfigGooseFsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigGooseFsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigGooseFsSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigGooseFsSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigGooseFsSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigGooseFsSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigGooseFsSourceOutput) ToTrainingTaskDataConfigGooseFsSourceOutput() TrainingTaskDataConfigGooseFsSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigGooseFsSourceOutput) ToTrainingTaskDataConfigGooseFsSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigGooseFsSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigGooseFsSourceOutput) ToTrainingTaskDataConfigGooseFsSourcePtrOutput() TrainingTaskDataConfigGooseFsSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigGooseFsSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigGooseFsSourceOutput) ToTrainingTaskDataConfigGooseFsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigGooseFsSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigGooseFsSource) *TrainingTaskDataConfigGooseFsSource {
+		return &v
+	}).(TrainingTaskDataConfigGooseFsSourcePtrOutput)
+}
+
+// GooseFS FUSE supports custom configuration; the input format is parameter names separated by spaces.
+func (o TrainingTaskDataConfigGooseFsSourceOutput) FuseOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigGooseFsSource) *string { return v.FuseOptions }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigGooseFsSourceOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigGooseFsSource) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+// Client mount parameters, comma-separated parameter names.
+func (o TrainingTaskDataConfigGooseFsSourceOutput) MountOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigGooseFsSource) *string { return v.MountOptions }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigGooseFsSourceOutput) NameSpace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigGooseFsSource) *string { return v.NameSpace }).(pulumi.StringPtrOutput)
+}
+
+// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigGooseFsSourceOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigGooseFsSource) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigGooseFsSourceOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigGooseFsSource) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigGooseFsSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigGooseFsSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigGooseFsSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigGooseFsSourcePtrOutput) ToTrainingTaskDataConfigGooseFsSourcePtrOutput() TrainingTaskDataConfigGooseFsSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigGooseFsSourcePtrOutput) ToTrainingTaskDataConfigGooseFsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigGooseFsSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigGooseFsSourcePtrOutput) Elem() TrainingTaskDataConfigGooseFsSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigGooseFsSource) TrainingTaskDataConfigGooseFsSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigGooseFsSource
+		return ret
+	}).(TrainingTaskDataConfigGooseFsSourceOutput)
+}
+
+// GooseFS FUSE supports custom configuration; the input format is parameter names separated by spaces.
+func (o TrainingTaskDataConfigGooseFsSourcePtrOutput) FuseOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FuseOptions
+	}).(pulumi.StringPtrOutput)
+}
+
+// GooseFS instance ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigGooseFsSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Client mount parameters, comma-separated parameter names.
+func (o TrainingTaskDataConfigGooseFsSourcePtrOutput) MountOptions() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountOptions
+	}).(pulumi.StringPtrOutput)
+}
+
+// GooseFS namespace. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigGooseFsSourcePtrOutput) NameSpace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NameSpace
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path to mount the GooseFSx instance. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigGooseFsSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+// GooseFS type, including GooseFS and GooseFSx. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigGooseFsSourcePtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigGooseFsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigHdfsSource struct {
+	// Cluster instance ID, such as emr-xxxxxxxx.
+	Id string `pulumi:"id"`
+	// Path.
+	Path string `pulumi:"path"`
+}
+
+// TrainingTaskDataConfigHdfsSourceInput is an input type that accepts TrainingTaskDataConfigHdfsSourceArgs and TrainingTaskDataConfigHdfsSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigHdfsSourceInput` via:
+//
+//	TrainingTaskDataConfigHdfsSourceArgs{...}
+type TrainingTaskDataConfigHdfsSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigHdfsSourceOutput() TrainingTaskDataConfigHdfsSourceOutput
+	ToTrainingTaskDataConfigHdfsSourceOutputWithContext(context.Context) TrainingTaskDataConfigHdfsSourceOutput
+}
+
+type TrainingTaskDataConfigHdfsSourceArgs struct {
+	// Cluster instance ID, such as emr-xxxxxxxx.
+	Id pulumi.StringInput `pulumi:"id"`
+	// Path.
+	Path pulumi.StringInput `pulumi:"path"`
+}
+
+func (TrainingTaskDataConfigHdfsSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigHdfsSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigHdfsSourceArgs) ToTrainingTaskDataConfigHdfsSourceOutput() TrainingTaskDataConfigHdfsSourceOutput {
+	return i.ToTrainingTaskDataConfigHdfsSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigHdfsSourceArgs) ToTrainingTaskDataConfigHdfsSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigHdfsSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigHdfsSourceOutput)
+}
+
+func (i TrainingTaskDataConfigHdfsSourceArgs) ToTrainingTaskDataConfigHdfsSourcePtrOutput() TrainingTaskDataConfigHdfsSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigHdfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigHdfsSourceArgs) ToTrainingTaskDataConfigHdfsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigHdfsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigHdfsSourceOutput).ToTrainingTaskDataConfigHdfsSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigHdfsSourcePtrInput is an input type that accepts TrainingTaskDataConfigHdfsSourceArgs, TrainingTaskDataConfigHdfsSourcePtr and TrainingTaskDataConfigHdfsSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigHdfsSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigHdfsSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigHdfsSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigHdfsSourcePtrOutput() TrainingTaskDataConfigHdfsSourcePtrOutput
+	ToTrainingTaskDataConfigHdfsSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigHdfsSourcePtrOutput
+}
+
+type trainingTaskDataConfigHdfsSourcePtrType TrainingTaskDataConfigHdfsSourceArgs
+
+func TrainingTaskDataConfigHdfsSourcePtr(v *TrainingTaskDataConfigHdfsSourceArgs) TrainingTaskDataConfigHdfsSourcePtrInput {
+	return (*trainingTaskDataConfigHdfsSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigHdfsSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigHdfsSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigHdfsSourcePtrType) ToTrainingTaskDataConfigHdfsSourcePtrOutput() TrainingTaskDataConfigHdfsSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigHdfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigHdfsSourcePtrType) ToTrainingTaskDataConfigHdfsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigHdfsSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigHdfsSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigHdfsSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigHdfsSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigHdfsSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigHdfsSourceOutput) ToTrainingTaskDataConfigHdfsSourceOutput() TrainingTaskDataConfigHdfsSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigHdfsSourceOutput) ToTrainingTaskDataConfigHdfsSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigHdfsSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigHdfsSourceOutput) ToTrainingTaskDataConfigHdfsSourcePtrOutput() TrainingTaskDataConfigHdfsSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigHdfsSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigHdfsSourceOutput) ToTrainingTaskDataConfigHdfsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigHdfsSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigHdfsSource) *TrainingTaskDataConfigHdfsSource {
+		return &v
+	}).(TrainingTaskDataConfigHdfsSourcePtrOutput)
+}
+
+// Cluster instance ID, such as emr-xxxxxxxx.
+func (o TrainingTaskDataConfigHdfsSourceOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigHdfsSource) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// Path.
+func (o TrainingTaskDataConfigHdfsSourceOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigHdfsSource) string { return v.Path }).(pulumi.StringOutput)
+}
+
+type TrainingTaskDataConfigHdfsSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigHdfsSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigHdfsSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigHdfsSourcePtrOutput) ToTrainingTaskDataConfigHdfsSourcePtrOutput() TrainingTaskDataConfigHdfsSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigHdfsSourcePtrOutput) ToTrainingTaskDataConfigHdfsSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigHdfsSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigHdfsSourcePtrOutput) Elem() TrainingTaskDataConfigHdfsSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigHdfsSource) TrainingTaskDataConfigHdfsSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigHdfsSource
+		return ret
+	}).(TrainingTaskDataConfigHdfsSourceOutput)
+}
+
+// Cluster instance ID, such as emr-xxxxxxxx.
+func (o TrainingTaskDataConfigHdfsSourcePtrOutput) Id() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigHdfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Id
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path.
+func (o TrainingTaskDataConfigHdfsSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigHdfsSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigHostPathSource struct {
+	// Host path to be mounted.
+	Path *string `pulumi:"path"`
+}
+
+// TrainingTaskDataConfigHostPathSourceInput is an input type that accepts TrainingTaskDataConfigHostPathSourceArgs and TrainingTaskDataConfigHostPathSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigHostPathSourceInput` via:
+//
+//	TrainingTaskDataConfigHostPathSourceArgs{...}
+type TrainingTaskDataConfigHostPathSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigHostPathSourceOutput() TrainingTaskDataConfigHostPathSourceOutput
+	ToTrainingTaskDataConfigHostPathSourceOutputWithContext(context.Context) TrainingTaskDataConfigHostPathSourceOutput
+}
+
+type TrainingTaskDataConfigHostPathSourceArgs struct {
+	// Host path to be mounted.
+	Path pulumi.StringPtrInput `pulumi:"path"`
+}
+
+func (TrainingTaskDataConfigHostPathSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigHostPathSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigHostPathSourceArgs) ToTrainingTaskDataConfigHostPathSourceOutput() TrainingTaskDataConfigHostPathSourceOutput {
+	return i.ToTrainingTaskDataConfigHostPathSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigHostPathSourceArgs) ToTrainingTaskDataConfigHostPathSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigHostPathSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigHostPathSourceOutput)
+}
+
+func (i TrainingTaskDataConfigHostPathSourceArgs) ToTrainingTaskDataConfigHostPathSourcePtrOutput() TrainingTaskDataConfigHostPathSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigHostPathSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigHostPathSourceArgs) ToTrainingTaskDataConfigHostPathSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigHostPathSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigHostPathSourceOutput).ToTrainingTaskDataConfigHostPathSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigHostPathSourcePtrInput is an input type that accepts TrainingTaskDataConfigHostPathSourceArgs, TrainingTaskDataConfigHostPathSourcePtr and TrainingTaskDataConfigHostPathSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigHostPathSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigHostPathSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigHostPathSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigHostPathSourcePtrOutput() TrainingTaskDataConfigHostPathSourcePtrOutput
+	ToTrainingTaskDataConfigHostPathSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigHostPathSourcePtrOutput
+}
+
+type trainingTaskDataConfigHostPathSourcePtrType TrainingTaskDataConfigHostPathSourceArgs
+
+func TrainingTaskDataConfigHostPathSourcePtr(v *TrainingTaskDataConfigHostPathSourceArgs) TrainingTaskDataConfigHostPathSourcePtrInput {
+	return (*trainingTaskDataConfigHostPathSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigHostPathSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigHostPathSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigHostPathSourcePtrType) ToTrainingTaskDataConfigHostPathSourcePtrOutput() TrainingTaskDataConfigHostPathSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigHostPathSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigHostPathSourcePtrType) ToTrainingTaskDataConfigHostPathSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigHostPathSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigHostPathSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigHostPathSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigHostPathSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigHostPathSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigHostPathSourceOutput) ToTrainingTaskDataConfigHostPathSourceOutput() TrainingTaskDataConfigHostPathSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigHostPathSourceOutput) ToTrainingTaskDataConfigHostPathSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigHostPathSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigHostPathSourceOutput) ToTrainingTaskDataConfigHostPathSourcePtrOutput() TrainingTaskDataConfigHostPathSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigHostPathSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigHostPathSourceOutput) ToTrainingTaskDataConfigHostPathSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigHostPathSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigHostPathSource) *TrainingTaskDataConfigHostPathSource {
+		return &v
+	}).(TrainingTaskDataConfigHostPathSourcePtrOutput)
+}
+
+// Host path to be mounted.
+func (o TrainingTaskDataConfigHostPathSourceOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigHostPathSource) *string { return v.Path }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigHostPathSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigHostPathSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigHostPathSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigHostPathSourcePtrOutput) ToTrainingTaskDataConfigHostPathSourcePtrOutput() TrainingTaskDataConfigHostPathSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigHostPathSourcePtrOutput) ToTrainingTaskDataConfigHostPathSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigHostPathSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigHostPathSourcePtrOutput) Elem() TrainingTaskDataConfigHostPathSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigHostPathSource) TrainingTaskDataConfigHostPathSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigHostPathSource
+		return ret
+	}).(TrainingTaskDataConfigHostPathSourceOutput)
+}
+
+// Host path to be mounted.
+func (o TrainingTaskDataConfigHostPathSourcePtrOutput) Path() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigHostPathSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Path
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigLocalDiskSource struct {
+	// Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+	InstanceId string `pulumi:"instanceId"`
+	// Local path. Note: This field may return null, indicating that no valid values can be obtained.
+	LocalPath *string `pulumi:"localPath"`
+}
+
+// TrainingTaskDataConfigLocalDiskSourceInput is an input type that accepts TrainingTaskDataConfigLocalDiskSourceArgs and TrainingTaskDataConfigLocalDiskSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigLocalDiskSourceInput` via:
+//
+//	TrainingTaskDataConfigLocalDiskSourceArgs{...}
+type TrainingTaskDataConfigLocalDiskSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigLocalDiskSourceOutput() TrainingTaskDataConfigLocalDiskSourceOutput
+	ToTrainingTaskDataConfigLocalDiskSourceOutputWithContext(context.Context) TrainingTaskDataConfigLocalDiskSourceOutput
+}
+
+type TrainingTaskDataConfigLocalDiskSourceArgs struct {
+	// Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Local path. Note: This field may return null, indicating that no valid values can be obtained.
+	LocalPath pulumi.StringPtrInput `pulumi:"localPath"`
+}
+
+func (TrainingTaskDataConfigLocalDiskSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigLocalDiskSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigLocalDiskSourceArgs) ToTrainingTaskDataConfigLocalDiskSourceOutput() TrainingTaskDataConfigLocalDiskSourceOutput {
+	return i.ToTrainingTaskDataConfigLocalDiskSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigLocalDiskSourceArgs) ToTrainingTaskDataConfigLocalDiskSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigLocalDiskSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigLocalDiskSourceOutput)
+}
+
+func (i TrainingTaskDataConfigLocalDiskSourceArgs) ToTrainingTaskDataConfigLocalDiskSourcePtrOutput() TrainingTaskDataConfigLocalDiskSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigLocalDiskSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigLocalDiskSourceArgs) ToTrainingTaskDataConfigLocalDiskSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigLocalDiskSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigLocalDiskSourceOutput).ToTrainingTaskDataConfigLocalDiskSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigLocalDiskSourcePtrInput is an input type that accepts TrainingTaskDataConfigLocalDiskSourceArgs, TrainingTaskDataConfigLocalDiskSourcePtr and TrainingTaskDataConfigLocalDiskSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigLocalDiskSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigLocalDiskSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigLocalDiskSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigLocalDiskSourcePtrOutput() TrainingTaskDataConfigLocalDiskSourcePtrOutput
+	ToTrainingTaskDataConfigLocalDiskSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigLocalDiskSourcePtrOutput
+}
+
+type trainingTaskDataConfigLocalDiskSourcePtrType TrainingTaskDataConfigLocalDiskSourceArgs
+
+func TrainingTaskDataConfigLocalDiskSourcePtr(v *TrainingTaskDataConfigLocalDiskSourceArgs) TrainingTaskDataConfigLocalDiskSourcePtrInput {
+	return (*trainingTaskDataConfigLocalDiskSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigLocalDiskSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigLocalDiskSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigLocalDiskSourcePtrType) ToTrainingTaskDataConfigLocalDiskSourcePtrOutput() TrainingTaskDataConfigLocalDiskSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigLocalDiskSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigLocalDiskSourcePtrType) ToTrainingTaskDataConfigLocalDiskSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigLocalDiskSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigLocalDiskSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigLocalDiskSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigLocalDiskSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigLocalDiskSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigLocalDiskSourceOutput) ToTrainingTaskDataConfigLocalDiskSourceOutput() TrainingTaskDataConfigLocalDiskSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigLocalDiskSourceOutput) ToTrainingTaskDataConfigLocalDiskSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigLocalDiskSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigLocalDiskSourceOutput) ToTrainingTaskDataConfigLocalDiskSourcePtrOutput() TrainingTaskDataConfigLocalDiskSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigLocalDiskSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigLocalDiskSourceOutput) ToTrainingTaskDataConfigLocalDiskSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigLocalDiskSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigLocalDiskSource) *TrainingTaskDataConfigLocalDiskSource {
+		return &v
+	}).(TrainingTaskDataConfigLocalDiskSourcePtrOutput)
+}
+
+// Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigLocalDiskSourceOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigLocalDiskSource) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// Local path. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigLocalDiskSourceOutput) LocalPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigLocalDiskSource) *string { return v.LocalPath }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigLocalDiskSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigLocalDiskSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigLocalDiskSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigLocalDiskSourcePtrOutput) ToTrainingTaskDataConfigLocalDiskSourcePtrOutput() TrainingTaskDataConfigLocalDiskSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigLocalDiskSourcePtrOutput) ToTrainingTaskDataConfigLocalDiskSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigLocalDiskSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigLocalDiskSourcePtrOutput) Elem() TrainingTaskDataConfigLocalDiskSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigLocalDiskSource) TrainingTaskDataConfigLocalDiskSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigLocalDiskSource
+		return ret
+	}).(TrainingTaskDataConfigLocalDiskSourceOutput)
+}
+
+// Node ID. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigLocalDiskSourcePtrOutput) InstanceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigLocalDiskSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.InstanceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Local path. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskDataConfigLocalDiskSourcePtrOutput) LocalPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigLocalDiskSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LocalPath
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigPreloadFileSource struct {
+	// File cache ID.
+	FileId *string `pulumi:"fileId"`
+	// Preload file type.
+	PreloadFileType *string `pulumi:"preloadFileType"`
+}
+
+// TrainingTaskDataConfigPreloadFileSourceInput is an input type that accepts TrainingTaskDataConfigPreloadFileSourceArgs and TrainingTaskDataConfigPreloadFileSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigPreloadFileSourceInput` via:
+//
+//	TrainingTaskDataConfigPreloadFileSourceArgs{...}
+type TrainingTaskDataConfigPreloadFileSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigPreloadFileSourceOutput() TrainingTaskDataConfigPreloadFileSourceOutput
+	ToTrainingTaskDataConfigPreloadFileSourceOutputWithContext(context.Context) TrainingTaskDataConfigPreloadFileSourceOutput
+}
+
+type TrainingTaskDataConfigPreloadFileSourceArgs struct {
+	// File cache ID.
+	FileId pulumi.StringPtrInput `pulumi:"fileId"`
+	// Preload file type.
+	PreloadFileType pulumi.StringPtrInput `pulumi:"preloadFileType"`
+}
+
+func (TrainingTaskDataConfigPreloadFileSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigPreloadFileSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigPreloadFileSourceArgs) ToTrainingTaskDataConfigPreloadFileSourceOutput() TrainingTaskDataConfigPreloadFileSourceOutput {
+	return i.ToTrainingTaskDataConfigPreloadFileSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigPreloadFileSourceArgs) ToTrainingTaskDataConfigPreloadFileSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigPreloadFileSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigPreloadFileSourceOutput)
+}
+
+func (i TrainingTaskDataConfigPreloadFileSourceArgs) ToTrainingTaskDataConfigPreloadFileSourcePtrOutput() TrainingTaskDataConfigPreloadFileSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigPreloadFileSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigPreloadFileSourceArgs) ToTrainingTaskDataConfigPreloadFileSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigPreloadFileSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigPreloadFileSourceOutput).ToTrainingTaskDataConfigPreloadFileSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigPreloadFileSourcePtrInput is an input type that accepts TrainingTaskDataConfigPreloadFileSourceArgs, TrainingTaskDataConfigPreloadFileSourcePtr and TrainingTaskDataConfigPreloadFileSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigPreloadFileSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigPreloadFileSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigPreloadFileSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigPreloadFileSourcePtrOutput() TrainingTaskDataConfigPreloadFileSourcePtrOutput
+	ToTrainingTaskDataConfigPreloadFileSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigPreloadFileSourcePtrOutput
+}
+
+type trainingTaskDataConfigPreloadFileSourcePtrType TrainingTaskDataConfigPreloadFileSourceArgs
+
+func TrainingTaskDataConfigPreloadFileSourcePtr(v *TrainingTaskDataConfigPreloadFileSourceArgs) TrainingTaskDataConfigPreloadFileSourcePtrInput {
+	return (*trainingTaskDataConfigPreloadFileSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigPreloadFileSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigPreloadFileSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigPreloadFileSourcePtrType) ToTrainingTaskDataConfigPreloadFileSourcePtrOutput() TrainingTaskDataConfigPreloadFileSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigPreloadFileSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigPreloadFileSourcePtrType) ToTrainingTaskDataConfigPreloadFileSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigPreloadFileSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigPreloadFileSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigPreloadFileSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigPreloadFileSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigPreloadFileSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigPreloadFileSourceOutput) ToTrainingTaskDataConfigPreloadFileSourceOutput() TrainingTaskDataConfigPreloadFileSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigPreloadFileSourceOutput) ToTrainingTaskDataConfigPreloadFileSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigPreloadFileSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigPreloadFileSourceOutput) ToTrainingTaskDataConfigPreloadFileSourcePtrOutput() TrainingTaskDataConfigPreloadFileSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigPreloadFileSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigPreloadFileSourceOutput) ToTrainingTaskDataConfigPreloadFileSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigPreloadFileSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigPreloadFileSource) *TrainingTaskDataConfigPreloadFileSource {
+		return &v
+	}).(TrainingTaskDataConfigPreloadFileSourcePtrOutput)
+}
+
+// File cache ID.
+func (o TrainingTaskDataConfigPreloadFileSourceOutput) FileId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigPreloadFileSource) *string { return v.FileId }).(pulumi.StringPtrOutput)
+}
+
+// Preload file type.
+func (o TrainingTaskDataConfigPreloadFileSourceOutput) PreloadFileType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigPreloadFileSource) *string { return v.PreloadFileType }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigPreloadFileSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigPreloadFileSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigPreloadFileSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigPreloadFileSourcePtrOutput) ToTrainingTaskDataConfigPreloadFileSourcePtrOutput() TrainingTaskDataConfigPreloadFileSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigPreloadFileSourcePtrOutput) ToTrainingTaskDataConfigPreloadFileSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigPreloadFileSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigPreloadFileSourcePtrOutput) Elem() TrainingTaskDataConfigPreloadFileSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigPreloadFileSource) TrainingTaskDataConfigPreloadFileSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigPreloadFileSource
+		return ret
+	}).(TrainingTaskDataConfigPreloadFileSourceOutput)
+}
+
+// File cache ID.
+func (o TrainingTaskDataConfigPreloadFileSourcePtrOutput) FileId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigPreloadFileSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.FileId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Preload file type.
+func (o TrainingTaskDataConfigPreloadFileSourcePtrOutput) PreloadFileType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigPreloadFileSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PreloadFileType
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigPublicDataSource struct {
+	// Data source ID.
+	DataSourceId *string `pulumi:"dataSourceId"`
+	// Relative subpath to the data source.
+	SubPath *string `pulumi:"subPath"`
+}
+
+// TrainingTaskDataConfigPublicDataSourceInput is an input type that accepts TrainingTaskDataConfigPublicDataSourceArgs and TrainingTaskDataConfigPublicDataSourceOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigPublicDataSourceInput` via:
+//
+//	TrainingTaskDataConfigPublicDataSourceArgs{...}
+type TrainingTaskDataConfigPublicDataSourceInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigPublicDataSourceOutput() TrainingTaskDataConfigPublicDataSourceOutput
+	ToTrainingTaskDataConfigPublicDataSourceOutputWithContext(context.Context) TrainingTaskDataConfigPublicDataSourceOutput
+}
+
+type TrainingTaskDataConfigPublicDataSourceArgs struct {
+	// Data source ID.
+	DataSourceId pulumi.StringPtrInput `pulumi:"dataSourceId"`
+	// Relative subpath to the data source.
+	SubPath pulumi.StringPtrInput `pulumi:"subPath"`
+}
+
+func (TrainingTaskDataConfigPublicDataSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigPublicDataSource)(nil)).Elem()
+}
+
+func (i TrainingTaskDataConfigPublicDataSourceArgs) ToTrainingTaskDataConfigPublicDataSourceOutput() TrainingTaskDataConfigPublicDataSourceOutput {
+	return i.ToTrainingTaskDataConfigPublicDataSourceOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigPublicDataSourceArgs) ToTrainingTaskDataConfigPublicDataSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigPublicDataSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigPublicDataSourceOutput)
+}
+
+func (i TrainingTaskDataConfigPublicDataSourceArgs) ToTrainingTaskDataConfigPublicDataSourcePtrOutput() TrainingTaskDataConfigPublicDataSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigPublicDataSourcePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskDataConfigPublicDataSourceArgs) ToTrainingTaskDataConfigPublicDataSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigPublicDataSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigPublicDataSourceOutput).ToTrainingTaskDataConfigPublicDataSourcePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskDataConfigPublicDataSourcePtrInput is an input type that accepts TrainingTaskDataConfigPublicDataSourceArgs, TrainingTaskDataConfigPublicDataSourcePtr and TrainingTaskDataConfigPublicDataSourcePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskDataConfigPublicDataSourcePtrInput` via:
+//
+//	        TrainingTaskDataConfigPublicDataSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskDataConfigPublicDataSourcePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskDataConfigPublicDataSourcePtrOutput() TrainingTaskDataConfigPublicDataSourcePtrOutput
+	ToTrainingTaskDataConfigPublicDataSourcePtrOutputWithContext(context.Context) TrainingTaskDataConfigPublicDataSourcePtrOutput
+}
+
+type trainingTaskDataConfigPublicDataSourcePtrType TrainingTaskDataConfigPublicDataSourceArgs
+
+func TrainingTaskDataConfigPublicDataSourcePtr(v *TrainingTaskDataConfigPublicDataSourceArgs) TrainingTaskDataConfigPublicDataSourcePtrInput {
+	return (*trainingTaskDataConfigPublicDataSourcePtrType)(v)
+}
+
+func (*trainingTaskDataConfigPublicDataSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigPublicDataSource)(nil)).Elem()
+}
+
+func (i *trainingTaskDataConfigPublicDataSourcePtrType) ToTrainingTaskDataConfigPublicDataSourcePtrOutput() TrainingTaskDataConfigPublicDataSourcePtrOutput {
+	return i.ToTrainingTaskDataConfigPublicDataSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskDataConfigPublicDataSourcePtrType) ToTrainingTaskDataConfigPublicDataSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigPublicDataSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskDataConfigPublicDataSourcePtrOutput)
+}
+
+type TrainingTaskDataConfigPublicDataSourceOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigPublicDataSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskDataConfigPublicDataSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigPublicDataSourceOutput) ToTrainingTaskDataConfigPublicDataSourceOutput() TrainingTaskDataConfigPublicDataSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigPublicDataSourceOutput) ToTrainingTaskDataConfigPublicDataSourceOutputWithContext(ctx context.Context) TrainingTaskDataConfigPublicDataSourceOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigPublicDataSourceOutput) ToTrainingTaskDataConfigPublicDataSourcePtrOutput() TrainingTaskDataConfigPublicDataSourcePtrOutput {
+	return o.ToTrainingTaskDataConfigPublicDataSourcePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskDataConfigPublicDataSourceOutput) ToTrainingTaskDataConfigPublicDataSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigPublicDataSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskDataConfigPublicDataSource) *TrainingTaskDataConfigPublicDataSource {
+		return &v
+	}).(TrainingTaskDataConfigPublicDataSourcePtrOutput)
+}
+
+// Data source ID.
+func (o TrainingTaskDataConfigPublicDataSourceOutput) DataSourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigPublicDataSource) *string { return v.DataSourceId }).(pulumi.StringPtrOutput)
+}
+
+// Relative subpath to the data source.
+func (o TrainingTaskDataConfigPublicDataSourceOutput) SubPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskDataConfigPublicDataSource) *string { return v.SubPath }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskDataConfigPublicDataSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskDataConfigPublicDataSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskDataConfigPublicDataSource)(nil)).Elem()
+}
+
+func (o TrainingTaskDataConfigPublicDataSourcePtrOutput) ToTrainingTaskDataConfigPublicDataSourcePtrOutput() TrainingTaskDataConfigPublicDataSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigPublicDataSourcePtrOutput) ToTrainingTaskDataConfigPublicDataSourcePtrOutputWithContext(ctx context.Context) TrainingTaskDataConfigPublicDataSourcePtrOutput {
+	return o
+}
+
+func (o TrainingTaskDataConfigPublicDataSourcePtrOutput) Elem() TrainingTaskDataConfigPublicDataSourceOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigPublicDataSource) TrainingTaskDataConfigPublicDataSource {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskDataConfigPublicDataSource
+		return ret
+	}).(TrainingTaskDataConfigPublicDataSourceOutput)
+}
+
+// Data source ID.
+func (o TrainingTaskDataConfigPublicDataSourcePtrOutput) DataSourceId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigPublicDataSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.DataSourceId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Relative subpath to the data source.
+func (o TrainingTaskDataConfigPublicDataSourcePtrOutput) SubPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskDataConfigPublicDataSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubPath
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskEncodedStartCmdInfo struct {
+	// Startup command of the task, which is input in base64 format. Note that the complete input of {"StartCmd":"","PsStartCmd":"","WorkerStartCmd":""} is required for conversion.
+	StartCmdInfo *string `pulumi:"startCmdInfo"`
+}
+
+// TrainingTaskEncodedStartCmdInfoInput is an input type that accepts TrainingTaskEncodedStartCmdInfoArgs and TrainingTaskEncodedStartCmdInfoOutput values.
+// You can construct a concrete instance of `TrainingTaskEncodedStartCmdInfoInput` via:
+//
+//	TrainingTaskEncodedStartCmdInfoArgs{...}
+type TrainingTaskEncodedStartCmdInfoInput interface {
+	pulumi.Input
+
+	ToTrainingTaskEncodedStartCmdInfoOutput() TrainingTaskEncodedStartCmdInfoOutput
+	ToTrainingTaskEncodedStartCmdInfoOutputWithContext(context.Context) TrainingTaskEncodedStartCmdInfoOutput
+}
+
+type TrainingTaskEncodedStartCmdInfoArgs struct {
+	// Startup command of the task, which is input in base64 format. Note that the complete input of {"StartCmd":"","PsStartCmd":"","WorkerStartCmd":""} is required for conversion.
+	StartCmdInfo pulumi.StringPtrInput `pulumi:"startCmdInfo"`
+}
+
+func (TrainingTaskEncodedStartCmdInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskEncodedStartCmdInfo)(nil)).Elem()
+}
+
+func (i TrainingTaskEncodedStartCmdInfoArgs) ToTrainingTaskEncodedStartCmdInfoOutput() TrainingTaskEncodedStartCmdInfoOutput {
+	return i.ToTrainingTaskEncodedStartCmdInfoOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskEncodedStartCmdInfoArgs) ToTrainingTaskEncodedStartCmdInfoOutputWithContext(ctx context.Context) TrainingTaskEncodedStartCmdInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskEncodedStartCmdInfoOutput)
+}
+
+func (i TrainingTaskEncodedStartCmdInfoArgs) ToTrainingTaskEncodedStartCmdInfoPtrOutput() TrainingTaskEncodedStartCmdInfoPtrOutput {
+	return i.ToTrainingTaskEncodedStartCmdInfoPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskEncodedStartCmdInfoArgs) ToTrainingTaskEncodedStartCmdInfoPtrOutputWithContext(ctx context.Context) TrainingTaskEncodedStartCmdInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskEncodedStartCmdInfoOutput).ToTrainingTaskEncodedStartCmdInfoPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskEncodedStartCmdInfoPtrInput is an input type that accepts TrainingTaskEncodedStartCmdInfoArgs, TrainingTaskEncodedStartCmdInfoPtr and TrainingTaskEncodedStartCmdInfoPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskEncodedStartCmdInfoPtrInput` via:
+//
+//	        TrainingTaskEncodedStartCmdInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskEncodedStartCmdInfoPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskEncodedStartCmdInfoPtrOutput() TrainingTaskEncodedStartCmdInfoPtrOutput
+	ToTrainingTaskEncodedStartCmdInfoPtrOutputWithContext(context.Context) TrainingTaskEncodedStartCmdInfoPtrOutput
+}
+
+type trainingTaskEncodedStartCmdInfoPtrType TrainingTaskEncodedStartCmdInfoArgs
+
+func TrainingTaskEncodedStartCmdInfoPtr(v *TrainingTaskEncodedStartCmdInfoArgs) TrainingTaskEncodedStartCmdInfoPtrInput {
+	return (*trainingTaskEncodedStartCmdInfoPtrType)(v)
+}
+
+func (*trainingTaskEncodedStartCmdInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskEncodedStartCmdInfo)(nil)).Elem()
+}
+
+func (i *trainingTaskEncodedStartCmdInfoPtrType) ToTrainingTaskEncodedStartCmdInfoPtrOutput() TrainingTaskEncodedStartCmdInfoPtrOutput {
+	return i.ToTrainingTaskEncodedStartCmdInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskEncodedStartCmdInfoPtrType) ToTrainingTaskEncodedStartCmdInfoPtrOutputWithContext(ctx context.Context) TrainingTaskEncodedStartCmdInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskEncodedStartCmdInfoPtrOutput)
+}
+
+type TrainingTaskEncodedStartCmdInfoOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskEncodedStartCmdInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskEncodedStartCmdInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskEncodedStartCmdInfoOutput) ToTrainingTaskEncodedStartCmdInfoOutput() TrainingTaskEncodedStartCmdInfoOutput {
+	return o
+}
+
+func (o TrainingTaskEncodedStartCmdInfoOutput) ToTrainingTaskEncodedStartCmdInfoOutputWithContext(ctx context.Context) TrainingTaskEncodedStartCmdInfoOutput {
+	return o
+}
+
+func (o TrainingTaskEncodedStartCmdInfoOutput) ToTrainingTaskEncodedStartCmdInfoPtrOutput() TrainingTaskEncodedStartCmdInfoPtrOutput {
+	return o.ToTrainingTaskEncodedStartCmdInfoPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskEncodedStartCmdInfoOutput) ToTrainingTaskEncodedStartCmdInfoPtrOutputWithContext(ctx context.Context) TrainingTaskEncodedStartCmdInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskEncodedStartCmdInfo) *TrainingTaskEncodedStartCmdInfo {
+		return &v
+	}).(TrainingTaskEncodedStartCmdInfoPtrOutput)
+}
+
+// Startup command of the task, which is input in base64 format. Note that the complete input of {"StartCmd":"","PsStartCmd":"","WorkerStartCmd":""} is required for conversion.
+func (o TrainingTaskEncodedStartCmdInfoOutput) StartCmdInfo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskEncodedStartCmdInfo) *string { return v.StartCmdInfo }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskEncodedStartCmdInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskEncodedStartCmdInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskEncodedStartCmdInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskEncodedStartCmdInfoPtrOutput) ToTrainingTaskEncodedStartCmdInfoPtrOutput() TrainingTaskEncodedStartCmdInfoPtrOutput {
+	return o
+}
+
+func (o TrainingTaskEncodedStartCmdInfoPtrOutput) ToTrainingTaskEncodedStartCmdInfoPtrOutputWithContext(ctx context.Context) TrainingTaskEncodedStartCmdInfoPtrOutput {
+	return o
+}
+
+func (o TrainingTaskEncodedStartCmdInfoPtrOutput) Elem() TrainingTaskEncodedStartCmdInfoOutput {
+	return o.ApplyT(func(v *TrainingTaskEncodedStartCmdInfo) TrainingTaskEncodedStartCmdInfo {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskEncodedStartCmdInfo
+		return ret
+	}).(TrainingTaskEncodedStartCmdInfoOutput)
+}
+
+// Startup command of the task, which is input in base64 format. Note that the complete input of {"StartCmd":"","PsStartCmd":"","WorkerStartCmd":""} is required for conversion.
+func (o TrainingTaskEncodedStartCmdInfoPtrOutput) StartCmdInfo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskEncodedStartCmdInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StartCmdInfo
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskEnv struct {
+	// Whether the environment variable is invisible externally; true means the Value of this environment variable is a sensitive value.
+	IsPrivate *bool `pulumi:"isPrivate"`
+	// Environment variable key.Note: This field may return null, indicating that no valid values can be obtained.
+	Name *string `pulumi:"name"`
+	// Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+	Value *string `pulumi:"value"`
+}
+
+// TrainingTaskEnvInput is an input type that accepts TrainingTaskEnvArgs and TrainingTaskEnvOutput values.
+// You can construct a concrete instance of `TrainingTaskEnvInput` via:
+//
+//	TrainingTaskEnvArgs{...}
+type TrainingTaskEnvInput interface {
+	pulumi.Input
+
+	ToTrainingTaskEnvOutput() TrainingTaskEnvOutput
+	ToTrainingTaskEnvOutputWithContext(context.Context) TrainingTaskEnvOutput
+}
+
+type TrainingTaskEnvArgs struct {
+	// Whether the environment variable is invisible externally; true means the Value of this environment variable is a sensitive value.
+	IsPrivate pulumi.BoolPtrInput `pulumi:"isPrivate"`
+	// Environment variable key.Note: This field may return null, indicating that no valid values can be obtained.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+	Value pulumi.StringPtrInput `pulumi:"value"`
+}
+
+func (TrainingTaskEnvArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskEnv)(nil)).Elem()
+}
+
+func (i TrainingTaskEnvArgs) ToTrainingTaskEnvOutput() TrainingTaskEnvOutput {
+	return i.ToTrainingTaskEnvOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskEnvArgs) ToTrainingTaskEnvOutputWithContext(ctx context.Context) TrainingTaskEnvOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskEnvOutput)
+}
+
+// TrainingTaskEnvArrayInput is an input type that accepts TrainingTaskEnvArray and TrainingTaskEnvArrayOutput values.
+// You can construct a concrete instance of `TrainingTaskEnvArrayInput` via:
+//
+//	TrainingTaskEnvArray{ TrainingTaskEnvArgs{...} }
+type TrainingTaskEnvArrayInput interface {
+	pulumi.Input
+
+	ToTrainingTaskEnvArrayOutput() TrainingTaskEnvArrayOutput
+	ToTrainingTaskEnvArrayOutputWithContext(context.Context) TrainingTaskEnvArrayOutput
+}
+
+type TrainingTaskEnvArray []TrainingTaskEnvInput
+
+func (TrainingTaskEnvArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskEnv)(nil)).Elem()
+}
+
+func (i TrainingTaskEnvArray) ToTrainingTaskEnvArrayOutput() TrainingTaskEnvArrayOutput {
+	return i.ToTrainingTaskEnvArrayOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskEnvArray) ToTrainingTaskEnvArrayOutputWithContext(ctx context.Context) TrainingTaskEnvArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskEnvArrayOutput)
+}
+
+type TrainingTaskEnvOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskEnvOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskEnv)(nil)).Elem()
+}
+
+func (o TrainingTaskEnvOutput) ToTrainingTaskEnvOutput() TrainingTaskEnvOutput {
+	return o
+}
+
+func (o TrainingTaskEnvOutput) ToTrainingTaskEnvOutputWithContext(ctx context.Context) TrainingTaskEnvOutput {
+	return o
+}
+
+// Whether the environment variable is invisible externally; true means the Value of this environment variable is a sensitive value.
+func (o TrainingTaskEnvOutput) IsPrivate() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskEnv) *bool { return v.IsPrivate }).(pulumi.BoolPtrOutput)
+}
+
+// Environment variable key.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskEnvOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskEnv) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Environment variable value.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskEnvOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskEnv) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskEnvArrayOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskEnvArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskEnv)(nil)).Elem()
+}
+
+func (o TrainingTaskEnvArrayOutput) ToTrainingTaskEnvArrayOutput() TrainingTaskEnvArrayOutput {
+	return o
+}
+
+func (o TrainingTaskEnvArrayOutput) ToTrainingTaskEnvArrayOutputWithContext(ctx context.Context) TrainingTaskEnvArrayOutput {
+	return o
+}
+
+func (o TrainingTaskEnvArrayOutput) Index(i pulumi.IntInput) TrainingTaskEnvOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TrainingTaskEnv {
+		return vs[0].([]TrainingTaskEnv)[vs[1].(int)]
+	}).(TrainingTaskEnvOutput)
+}
+
+type TrainingTaskExposeNetworkConfig struct {
+	// Configuration for exposing container ports to the public network.
+	ExposePortConfig *TrainingTaskExposeNetworkConfigExposePortConfig `pulumi:"exposePortConfig"`
+	// SSH configuration.
+	SshConfig *TrainingTaskExposeNetworkConfigSshConfig `pulumi:"sshConfig"`
+}
+
+// TrainingTaskExposeNetworkConfigInput is an input type that accepts TrainingTaskExposeNetworkConfigArgs and TrainingTaskExposeNetworkConfigOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigInput` via:
+//
+//	TrainingTaskExposeNetworkConfigArgs{...}
+type TrainingTaskExposeNetworkConfigInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigOutput() TrainingTaskExposeNetworkConfigOutput
+	ToTrainingTaskExposeNetworkConfigOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigOutput
+}
+
+type TrainingTaskExposeNetworkConfigArgs struct {
+	// Configuration for exposing container ports to the public network.
+	ExposePortConfig TrainingTaskExposeNetworkConfigExposePortConfigPtrInput `pulumi:"exposePortConfig"`
+	// SSH configuration.
+	SshConfig TrainingTaskExposeNetworkConfigSshConfigPtrInput `pulumi:"sshConfig"`
+}
+
+func (TrainingTaskExposeNetworkConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfig)(nil)).Elem()
+}
+
+func (i TrainingTaskExposeNetworkConfigArgs) ToTrainingTaskExposeNetworkConfigOutput() TrainingTaskExposeNetworkConfigOutput {
+	return i.ToTrainingTaskExposeNetworkConfigOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigArgs) ToTrainingTaskExposeNetworkConfigOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigOutput)
+}
+
+func (i TrainingTaskExposeNetworkConfigArgs) ToTrainingTaskExposeNetworkConfigPtrOutput() TrainingTaskExposeNetworkConfigPtrOutput {
+	return i.ToTrainingTaskExposeNetworkConfigPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigArgs) ToTrainingTaskExposeNetworkConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigOutput).ToTrainingTaskExposeNetworkConfigPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskExposeNetworkConfigPtrInput is an input type that accepts TrainingTaskExposeNetworkConfigArgs, TrainingTaskExposeNetworkConfigPtr and TrainingTaskExposeNetworkConfigPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigPtrInput` via:
+//
+//	        TrainingTaskExposeNetworkConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskExposeNetworkConfigPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigPtrOutput() TrainingTaskExposeNetworkConfigPtrOutput
+	ToTrainingTaskExposeNetworkConfigPtrOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigPtrOutput
+}
+
+type trainingTaskExposeNetworkConfigPtrType TrainingTaskExposeNetworkConfigArgs
+
+func TrainingTaskExposeNetworkConfigPtr(v *TrainingTaskExposeNetworkConfigArgs) TrainingTaskExposeNetworkConfigPtrInput {
+	return (*trainingTaskExposeNetworkConfigPtrType)(v)
+}
+
+func (*trainingTaskExposeNetworkConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskExposeNetworkConfig)(nil)).Elem()
+}
+
+func (i *trainingTaskExposeNetworkConfigPtrType) ToTrainingTaskExposeNetworkConfigPtrOutput() TrainingTaskExposeNetworkConfigPtrOutput {
+	return i.ToTrainingTaskExposeNetworkConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskExposeNetworkConfigPtrType) ToTrainingTaskExposeNetworkConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigOutput) ToTrainingTaskExposeNetworkConfigOutput() TrainingTaskExposeNetworkConfigOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigOutput) ToTrainingTaskExposeNetworkConfigOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigOutput) ToTrainingTaskExposeNetworkConfigPtrOutput() TrainingTaskExposeNetworkConfigPtrOutput {
+	return o.ToTrainingTaskExposeNetworkConfigPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskExposeNetworkConfigOutput) ToTrainingTaskExposeNetworkConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskExposeNetworkConfig) *TrainingTaskExposeNetworkConfig {
+		return &v
+	}).(TrainingTaskExposeNetworkConfigPtrOutput)
+}
+
+// Configuration for exposing container ports to the public network.
+func (o TrainingTaskExposeNetworkConfigOutput) ExposePortConfig() TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfig) *TrainingTaskExposeNetworkConfigExposePortConfig {
+		return v.ExposePortConfig
+	}).(TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput)
+}
+
+// SSH configuration.
+func (o TrainingTaskExposeNetworkConfigOutput) SshConfig() TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfig) *TrainingTaskExposeNetworkConfigSshConfig { return v.SshConfig }).(TrainingTaskExposeNetworkConfigSshConfigPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskExposeNetworkConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigPtrOutput) ToTrainingTaskExposeNetworkConfigPtrOutput() TrainingTaskExposeNetworkConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigPtrOutput) ToTrainingTaskExposeNetworkConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigPtrOutput) Elem() TrainingTaskExposeNetworkConfigOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfig) TrainingTaskExposeNetworkConfig {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskExposeNetworkConfig
+		return ret
+	}).(TrainingTaskExposeNetworkConfigOutput)
+}
+
+// Configuration for exposing container ports to the public network.
+func (o TrainingTaskExposeNetworkConfigPtrOutput) ExposePortConfig() TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfig) *TrainingTaskExposeNetworkConfigExposePortConfig {
+		if v == nil {
+			return nil
+		}
+		return v.ExposePortConfig
+	}).(TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput)
+}
+
+// SSH configuration.
+func (o TrainingTaskExposeNetworkConfigPtrOutput) SshConfig() TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfig) *TrainingTaskExposeNetworkConfigSshConfig {
+		if v == nil {
+			return nil
+		}
+		return v.SshConfig
+	}).(TrainingTaskExposeNetworkConfigSshConfigPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigExposePortConfig struct {
+	// CLB domain.
+	ClbHost *string `pulumi:"clbHost"`
+	// CLB id.
+	ClbId *string `pulumi:"clbId"`
+	// Whether to enable exposing container service ports. Note: this field may return null, indicating that no valid values can be obtained.
+	Enable *bool `pulumi:"enable"`
+	// Single exposed port information.Note: This field may return null, indicating that no valid values can be obtained.
+	PortElements []TrainingTaskExposeNetworkConfigExposePortConfigPortElement `pulumi:"portElements"`
+	// VPC Id.
+	VpcId *string `pulumi:"vpcId"`
+}
+
+// TrainingTaskExposeNetworkConfigExposePortConfigInput is an input type that accepts TrainingTaskExposeNetworkConfigExposePortConfigArgs and TrainingTaskExposeNetworkConfigExposePortConfigOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigExposePortConfigInput` via:
+//
+//	TrainingTaskExposeNetworkConfigExposePortConfigArgs{...}
+type TrainingTaskExposeNetworkConfigExposePortConfigInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigExposePortConfigOutput() TrainingTaskExposeNetworkConfigExposePortConfigOutput
+	ToTrainingTaskExposeNetworkConfigExposePortConfigOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigExposePortConfigOutput
+}
+
+type TrainingTaskExposeNetworkConfigExposePortConfigArgs struct {
+	// CLB domain.
+	ClbHost pulumi.StringPtrInput `pulumi:"clbHost"`
+	// CLB id.
+	ClbId pulumi.StringPtrInput `pulumi:"clbId"`
+	// Whether to enable exposing container service ports. Note: this field may return null, indicating that no valid values can be obtained.
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Single exposed port information.Note: This field may return null, indicating that no valid values can be obtained.
+	PortElements TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayInput `pulumi:"portElements"`
+	// VPC Id.
+	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
+}
+
+func (TrainingTaskExposeNetworkConfigExposePortConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfigExposePortConfig)(nil)).Elem()
+}
+
+func (i TrainingTaskExposeNetworkConfigExposePortConfigArgs) ToTrainingTaskExposeNetworkConfigExposePortConfigOutput() TrainingTaskExposeNetworkConfigExposePortConfigOutput {
+	return i.ToTrainingTaskExposeNetworkConfigExposePortConfigOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigExposePortConfigArgs) ToTrainingTaskExposeNetworkConfigExposePortConfigOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigExposePortConfigOutput)
+}
+
+func (i TrainingTaskExposeNetworkConfigExposePortConfigArgs) ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutput() TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return i.ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigExposePortConfigArgs) ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigExposePortConfigOutput).ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskExposeNetworkConfigExposePortConfigPtrInput is an input type that accepts TrainingTaskExposeNetworkConfigExposePortConfigArgs, TrainingTaskExposeNetworkConfigExposePortConfigPtr and TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigExposePortConfigPtrInput` via:
+//
+//	        TrainingTaskExposeNetworkConfigExposePortConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskExposeNetworkConfigExposePortConfigPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutput() TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput
+	ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput
+}
+
+type trainingTaskExposeNetworkConfigExposePortConfigPtrType TrainingTaskExposeNetworkConfigExposePortConfigArgs
+
+func TrainingTaskExposeNetworkConfigExposePortConfigPtr(v *TrainingTaskExposeNetworkConfigExposePortConfigArgs) TrainingTaskExposeNetworkConfigExposePortConfigPtrInput {
+	return (*trainingTaskExposeNetworkConfigExposePortConfigPtrType)(v)
+}
+
+func (*trainingTaskExposeNetworkConfigExposePortConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskExposeNetworkConfigExposePortConfig)(nil)).Elem()
+}
+
+func (i *trainingTaskExposeNetworkConfigExposePortConfigPtrType) ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutput() TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return i.ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskExposeNetworkConfigExposePortConfigPtrType) ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigExposePortConfigOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigExposePortConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfigExposePortConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigOutput() TrainingTaskExposeNetworkConfigExposePortConfigOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutput() TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return o.ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskExposeNetworkConfigExposePortConfig) *TrainingTaskExposeNetworkConfigExposePortConfig {
+		return &v
+	}).(TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput)
+}
+
+// CLB domain.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigOutput) ClbHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfig) *string { return v.ClbHost }).(pulumi.StringPtrOutput)
+}
+
+// CLB id.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigOutput) ClbId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfig) *string { return v.ClbId }).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable exposing container service ports. Note: this field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Single exposed port information.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigOutput) PortElements() TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfig) []TrainingTaskExposeNetworkConfigExposePortConfigPortElement {
+		return v.PortElements
+	}).(TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput)
+}
+
+// VPC Id.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigOutput) VpcId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfig) *string { return v.VpcId }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskExposeNetworkConfigExposePortConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutput() TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput) Elem() TrainingTaskExposeNetworkConfigExposePortConfigOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigExposePortConfig) TrainingTaskExposeNetworkConfigExposePortConfig {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskExposeNetworkConfigExposePortConfig
+		return ret
+	}).(TrainingTaskExposeNetworkConfigExposePortConfigOutput)
+}
+
+// CLB domain.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput) ClbHost() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigExposePortConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClbHost
+	}).(pulumi.StringPtrOutput)
+}
+
+// CLB id.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput) ClbId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigExposePortConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClbId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable exposing container service ports. Note: this field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigExposePortConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Single exposed port information.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput) PortElements() TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigExposePortConfig) []TrainingTaskExposeNetworkConfigExposePortConfigPortElement {
+		if v == nil {
+			return nil
+		}
+		return v.PortElements
+	}).(TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput)
+}
+
+// VPC Id.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput) VpcId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigExposePortConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.VpcId
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigExposePortConfigPortElement struct {
+	// Port binding status.
+	BindStatus *string `pulumi:"bindStatus"`
+	// Any string that meets the conditions.Note: This field may return null, indicating that no valid values can be obtained.
+	Name *string `pulumi:"name"`
+	// Protocol.
+	Protocol *string `pulumi:"protocol"`
+	// CLB listening exposed port.Note: This field may return null, indicating that no valid values can be obtained.
+	PublicVisitPort *int `pulumi:"publicVisitPort"`
+	// Container service listening port.Note: This field may return null, indicating that no valid values can be obtained.
+	ServiceListenPort *int `pulumi:"serviceListenPort"`
+	// Whether to unbind the CLB.
+	UnbindClb *bool `pulumi:"unbindClb"`
+}
+
+// TrainingTaskExposeNetworkConfigExposePortConfigPortElementInput is an input type that accepts TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs and TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigExposePortConfigPortElementInput` via:
+//
+//	TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs{...}
+type TrainingTaskExposeNetworkConfigExposePortConfigPortElementInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput() TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput
+	ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput
+}
+
+type TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs struct {
+	// Port binding status.
+	BindStatus pulumi.StringPtrInput `pulumi:"bindStatus"`
+	// Any string that meets the conditions.Note: This field may return null, indicating that no valid values can be obtained.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Protocol.
+	Protocol pulumi.StringPtrInput `pulumi:"protocol"`
+	// CLB listening exposed port.Note: This field may return null, indicating that no valid values can be obtained.
+	PublicVisitPort pulumi.IntPtrInput `pulumi:"publicVisitPort"`
+	// Container service listening port.Note: This field may return null, indicating that no valid values can be obtained.
+	ServiceListenPort pulumi.IntPtrInput `pulumi:"serviceListenPort"`
+	// Whether to unbind the CLB.
+	UnbindClb pulumi.BoolPtrInput `pulumi:"unbindClb"`
+}
+
+func (TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfigExposePortConfigPortElement)(nil)).Elem()
+}
+
+func (i TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs) ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput() TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput {
+	return i.ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs) ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput)
+}
+
+// TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayInput is an input type that accepts TrainingTaskExposeNetworkConfigExposePortConfigPortElementArray and TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayInput` via:
+//
+//	TrainingTaskExposeNetworkConfigExposePortConfigPortElementArray{ TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs{...} }
+type TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput() TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput
+	ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput
+}
+
+type TrainingTaskExposeNetworkConfigExposePortConfigPortElementArray []TrainingTaskExposeNetworkConfigExposePortConfigPortElementInput
+
+func (TrainingTaskExposeNetworkConfigExposePortConfigPortElementArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskExposeNetworkConfigExposePortConfigPortElement)(nil)).Elem()
+}
+
+func (i TrainingTaskExposeNetworkConfigExposePortConfigPortElementArray) ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput() TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput {
+	return i.ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigExposePortConfigPortElementArray) ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput)
+}
+
+type TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfigExposePortConfigPortElement)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput() TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput {
+	return o
+}
+
+// Port binding status.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput) BindStatus() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfigPortElement) *string { return v.BindStatus }).(pulumi.StringPtrOutput)
+}
+
+// Any string that meets the conditions.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfigPortElement) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Protocol.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput) Protocol() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfigPortElement) *string { return v.Protocol }).(pulumi.StringPtrOutput)
+}
+
+// CLB listening exposed port.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput) PublicVisitPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfigPortElement) *int { return v.PublicVisitPort }).(pulumi.IntPtrOutput)
+}
+
+// Container service listening port.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput) ServiceListenPort() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfigPortElement) *int { return v.ServiceListenPort }).(pulumi.IntPtrOutput)
+}
+
+// Whether to unbind the CLB.
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput) UnbindClb() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigExposePortConfigPortElement) *bool { return v.UnbindClb }).(pulumi.BoolPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskExposeNetworkConfigExposePortConfigPortElement)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput() TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput) ToTrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput) Index(i pulumi.IntInput) TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TrainingTaskExposeNetworkConfigExposePortConfigPortElement {
+		return vs[0].([]TrainingTaskExposeNetworkConfigExposePortConfigPortElement)[vs[1].(int)]
+	}).(TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput)
+}
+
+type TrainingTaskExposeNetworkConfigSshConfig struct {
+	// Whether to disable SSH shared public network access. It takes effect only when SSHConfig.Enable=true. false or unset means the shared public network entrance is used; true means only the task SSH is enabled without applying for a shared public network entrance. Default value: false.
+	DisableSharedPublicAccess *bool `pulumi:"disableSharedPublicAccess"`
+	// Whether to enable SSH. Note: This field may return null, indicating that no valid values can be obtained.
+	Enable *bool `pulumi:"enable"`
+	// Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+	IsAddressChanged *bool `pulumi:"isAddressChanged"`
+	// SSH access command.
+	LoginCommand *string `pulumi:"loginCommand"`
+	// Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+	PodSshInfo *TrainingTaskExposeNetworkConfigSshConfigPodSshInfo `pulumi:"podSshInfo"`
+	// SSH port of the Pod.
+	Port *int `pulumi:"port"`
+	// Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+	PublicKey *string `pulumi:"publicKey"`
+	// List of SSH credentials.
+	UserCredentialIdLists []string `pulumi:"userCredentialIdLists"`
+}
+
+// TrainingTaskExposeNetworkConfigSshConfigInput is an input type that accepts TrainingTaskExposeNetworkConfigSshConfigArgs and TrainingTaskExposeNetworkConfigSshConfigOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigSshConfigInput` via:
+//
+//	TrainingTaskExposeNetworkConfigSshConfigArgs{...}
+type TrainingTaskExposeNetworkConfigSshConfigInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigSshConfigOutput() TrainingTaskExposeNetworkConfigSshConfigOutput
+	ToTrainingTaskExposeNetworkConfigSshConfigOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigSshConfigOutput
+}
+
+type TrainingTaskExposeNetworkConfigSshConfigArgs struct {
+	// Whether to disable SSH shared public network access. It takes effect only when SSHConfig.Enable=true. false or unset means the shared public network entrance is used; true means only the task SSH is enabled without applying for a shared public network entrance. Default value: false.
+	DisableSharedPublicAccess pulumi.BoolPtrInput `pulumi:"disableSharedPublicAccess"`
+	// Whether to enable SSH. Note: This field may return null, indicating that no valid values can be obtained.
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+	// Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+	IsAddressChanged pulumi.BoolPtrInput `pulumi:"isAddressChanged"`
+	// SSH access command.
+	LoginCommand pulumi.StringPtrInput `pulumi:"loginCommand"`
+	// Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+	PodSshInfo TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrInput `pulumi:"podSshInfo"`
+	// SSH port of the Pod.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+	// Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+	PublicKey pulumi.StringPtrInput `pulumi:"publicKey"`
+	// List of SSH credentials.
+	UserCredentialIdLists pulumi.StringArrayInput `pulumi:"userCredentialIdLists"`
+}
+
+func (TrainingTaskExposeNetworkConfigSshConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfigSshConfig)(nil)).Elem()
+}
+
+func (i TrainingTaskExposeNetworkConfigSshConfigArgs) ToTrainingTaskExposeNetworkConfigSshConfigOutput() TrainingTaskExposeNetworkConfigSshConfigOutput {
+	return i.ToTrainingTaskExposeNetworkConfigSshConfigOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigSshConfigArgs) ToTrainingTaskExposeNetworkConfigSshConfigOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigSshConfigOutput)
+}
+
+func (i TrainingTaskExposeNetworkConfigSshConfigArgs) ToTrainingTaskExposeNetworkConfigSshConfigPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return i.ToTrainingTaskExposeNetworkConfigSshConfigPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigSshConfigArgs) ToTrainingTaskExposeNetworkConfigSshConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigSshConfigOutput).ToTrainingTaskExposeNetworkConfigSshConfigPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskExposeNetworkConfigSshConfigPtrInput is an input type that accepts TrainingTaskExposeNetworkConfigSshConfigArgs, TrainingTaskExposeNetworkConfigSshConfigPtr and TrainingTaskExposeNetworkConfigSshConfigPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigSshConfigPtrInput` via:
+//
+//	        TrainingTaskExposeNetworkConfigSshConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskExposeNetworkConfigSshConfigPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigSshConfigPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPtrOutput
+	ToTrainingTaskExposeNetworkConfigSshConfigPtrOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigSshConfigPtrOutput
+}
+
+type trainingTaskExposeNetworkConfigSshConfigPtrType TrainingTaskExposeNetworkConfigSshConfigArgs
+
+func TrainingTaskExposeNetworkConfigSshConfigPtr(v *TrainingTaskExposeNetworkConfigSshConfigArgs) TrainingTaskExposeNetworkConfigSshConfigPtrInput {
+	return (*trainingTaskExposeNetworkConfigSshConfigPtrType)(v)
+}
+
+func (*trainingTaskExposeNetworkConfigSshConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskExposeNetworkConfigSshConfig)(nil)).Elem()
+}
+
+func (i *trainingTaskExposeNetworkConfigSshConfigPtrType) ToTrainingTaskExposeNetworkConfigSshConfigPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return i.ToTrainingTaskExposeNetworkConfigSshConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskExposeNetworkConfigSshConfigPtrType) ToTrainingTaskExposeNetworkConfigSshConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigSshConfigPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigSshConfigOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigSshConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfigSshConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) ToTrainingTaskExposeNetworkConfigSshConfigOutput() TrainingTaskExposeNetworkConfigSshConfigOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) ToTrainingTaskExposeNetworkConfigSshConfigOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) ToTrainingTaskExposeNetworkConfigSshConfigPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return o.ToTrainingTaskExposeNetworkConfigSshConfigPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) ToTrainingTaskExposeNetworkConfigSshConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskExposeNetworkConfigSshConfig) *TrainingTaskExposeNetworkConfigSshConfig {
+		return &v
+	}).(TrainingTaskExposeNetworkConfigSshConfigPtrOutput)
+}
+
+// Whether to disable SSH shared public network access. It takes effect only when SSHConfig.Enable=true. false or unset means the shared public network entrance is used; true means only the task SSH is enabled without applying for a shared public network entrance. Default value: false.
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) DisableSharedPublicAccess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfig) *bool { return v.DisableSharedPublicAccess }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable SSH. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) IsAddressChanged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfig) *bool { return v.IsAddressChanged }).(pulumi.BoolPtrOutput)
+}
+
+// SSH access command.
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) LoginCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfig) *string { return v.LoginCommand }).(pulumi.StringPtrOutput)
+}
+
+// Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) PodSshInfo() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfig) *TrainingTaskExposeNetworkConfigSshConfigPodSshInfo {
+		return v.PodSshInfo
+	}).(TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput)
+}
+
+// SSH port of the Pod.
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfig) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) PublicKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfig) *string { return v.PublicKey }).(pulumi.StringPtrOutput)
+}
+
+// List of SSH credentials.
+func (o TrainingTaskExposeNetworkConfigSshConfigOutput) UserCredentialIdLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfig) []string { return v.UserCredentialIdLists }).(pulumi.StringArrayOutput)
+}
+
+type TrainingTaskExposeNetworkConfigSshConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigSshConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskExposeNetworkConfigSshConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) ToTrainingTaskExposeNetworkConfigSshConfigPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) ToTrainingTaskExposeNetworkConfigSshConfigPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) Elem() TrainingTaskExposeNetworkConfigSshConfigOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfig) TrainingTaskExposeNetworkConfigSshConfig {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskExposeNetworkConfigSshConfig
+		return ret
+	}).(TrainingTaskExposeNetworkConfigSshConfigOutput)
+}
+
+// Whether to disable SSH shared public network access. It takes effect only when SSHConfig.Enable=true. false or unset means the shared public network entrance is used; true means only the task SSH is enabled without applying for a shared public network entrance. Default value: false.
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) DisableSharedPublicAccess() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableSharedPublicAccess
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable SSH. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to change the login address. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) IsAddressChanged() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsAddressChanged
+	}).(pulumi.BoolPtrOutput)
+}
+
+// SSH access command.
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) LoginCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LoginCommand
+	}).(pulumi.StringPtrOutput)
+}
+
+// Pod access information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) PodSshInfo() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfig) *TrainingTaskExposeNetworkConfigSshConfigPodSshInfo {
+		if v == nil {
+			return nil
+		}
+		return v.PodSshInfo
+	}).(TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput)
+}
+
+// SSH port of the Pod.
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+// Public key information. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) PublicKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublicKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// List of SSH credentials.
+func (o TrainingTaskExposeNetworkConfigSshConfigPtrOutput) UserCredentialIdLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.UserCredentialIdLists
+	}).(pulumi.StringArrayOutput)
+}
+
+type TrainingTaskExposeNetworkConfigSshConfigPodSshInfo struct {
+	// IP address of the Pod.
+	Host *string `pulumi:"host"`
+	// SSH access command.
+	LoginCommand *string `pulumi:"loginCommand"`
+	// SSH port of the Pod.
+	Port *int `pulumi:"port"`
+}
+
+// TrainingTaskExposeNetworkConfigSshConfigPodSshInfoInput is an input type that accepts TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs and TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigSshConfigPodSshInfoInput` via:
+//
+//	TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs{...}
+type TrainingTaskExposeNetworkConfigSshConfigPodSshInfoInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput
+	ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput
+}
+
+type TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs struct {
+	// IP address of the Pod.
+	Host pulumi.StringPtrInput `pulumi:"host"`
+	// SSH access command.
+	LoginCommand pulumi.StringPtrInput `pulumi:"loginCommand"`
+	// SSH port of the Pod.
+	Port pulumi.IntPtrInput `pulumi:"port"`
+}
+
+func (TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfigSshConfigPodSshInfo)(nil)).Elem()
+}
+
+func (i TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput {
+	return i.ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput)
+}
+
+func (i TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return i.ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput).ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrInput is an input type that accepts TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs, TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtr and TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrInput` via:
+//
+//	        TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput
+	ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutputWithContext(context.Context) TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput
+}
+
+type trainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrType TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs
+
+func TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtr(v *TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs) TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrInput {
+	return (*trainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrType)(v)
+}
+
+func (*trainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskExposeNetworkConfigSshConfigPodSshInfo)(nil)).Elem()
+}
+
+func (i *trainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrType) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return i.ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrType) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskExposeNetworkConfigSshConfigPodSshInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return o.ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskExposeNetworkConfigSshConfigPodSshInfo) *TrainingTaskExposeNetworkConfigSshConfigPodSshInfo {
+		return &v
+	}).(TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput)
+}
+
+// IP address of the Pod.
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfigPodSshInfo) *string { return v.Host }).(pulumi.StringPtrOutput)
+}
+
+// SSH access command.
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput) LoginCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfigPodSshInfo) *string { return v.LoginCommand }).(pulumi.StringPtrOutput)
+}
+
+// SSH port of the Pod.
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskExposeNetworkConfigSshConfigPodSshInfo) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+type TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskExposeNetworkConfigSshConfigPodSshInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput) ToTrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutputWithContext(ctx context.Context) TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput {
+	return o
+}
+
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput) Elem() TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfigPodSshInfo) TrainingTaskExposeNetworkConfigSshConfigPodSshInfo {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskExposeNetworkConfigSshConfigPodSshInfo
+		return ret
+	}).(TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput)
+}
+
+// IP address of the Pod.
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput) Host() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfigPodSshInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Host
+	}).(pulumi.StringPtrOutput)
+}
+
+// SSH access command.
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput) LoginCommand() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfigPodSshInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.LoginCommand
+	}).(pulumi.StringPtrOutput)
+}
+
+// SSH port of the Pod.
+func (o TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskExposeNetworkConfigSshConfigPodSshInfo) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+type TrainingTaskImageInfo struct {
+	// Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+	AllowSaveAllContent *bool `pulumi:"allowSaveAllContent"`
+	// Image ID.Note: This field may return null, indicating that no valid values can be obtained.
+	ImageId *string `pulumi:"imageId"`
+	// Image name.Note: This field may return null, indicating that no valid values can be obtained.
+	ImageName *string `pulumi:"imageName"`
+	// Image repository username and password information, which is required only when ImageType is CUSTOM (third-party image).
+	ImageSecret *TrainingTaskImageInfoImageSecret `pulumi:"imageSecret"`
+	// Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+	ImageType string `pulumi:"imageType"`
+	// Image address.
+	ImageUrl string `pulumi:"imageUrl"`
+	// Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+	RegistryId *string `pulumi:"registryId"`
+	// Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+	RegistryRegion *string `pulumi:"registryRegion"`
+	// Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+	SupportDataPipeline *bool `pulumi:"supportDataPipeline"`
+}
+
+// TrainingTaskImageInfoInput is an input type that accepts TrainingTaskImageInfoArgs and TrainingTaskImageInfoOutput values.
+// You can construct a concrete instance of `TrainingTaskImageInfoInput` via:
+//
+//	TrainingTaskImageInfoArgs{...}
+type TrainingTaskImageInfoInput interface {
+	pulumi.Input
+
+	ToTrainingTaskImageInfoOutput() TrainingTaskImageInfoOutput
+	ToTrainingTaskImageInfoOutputWithContext(context.Context) TrainingTaskImageInfoOutput
+}
+
+type TrainingTaskImageInfoArgs struct {
+	// Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+	AllowSaveAllContent pulumi.BoolPtrInput `pulumi:"allowSaveAllContent"`
+	// Image ID.Note: This field may return null, indicating that no valid values can be obtained.
+	ImageId pulumi.StringPtrInput `pulumi:"imageId"`
+	// Image name.Note: This field may return null, indicating that no valid values can be obtained.
+	ImageName pulumi.StringPtrInput `pulumi:"imageName"`
+	// Image repository username and password information, which is required only when ImageType is CUSTOM (third-party image).
+	ImageSecret TrainingTaskImageInfoImageSecretPtrInput `pulumi:"imageSecret"`
+	// Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+	ImageType pulumi.StringInput `pulumi:"imageType"`
+	// Image address.
+	ImageUrl pulumi.StringInput `pulumi:"imageUrl"`
+	// Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+	RegistryId pulumi.StringPtrInput `pulumi:"registryId"`
+	// Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+	RegistryRegion pulumi.StringPtrInput `pulumi:"registryRegion"`
+	// Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+	SupportDataPipeline pulumi.BoolPtrInput `pulumi:"supportDataPipeline"`
+}
+
+func (TrainingTaskImageInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskImageInfo)(nil)).Elem()
+}
+
+func (i TrainingTaskImageInfoArgs) ToTrainingTaskImageInfoOutput() TrainingTaskImageInfoOutput {
+	return i.ToTrainingTaskImageInfoOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskImageInfoArgs) ToTrainingTaskImageInfoOutputWithContext(ctx context.Context) TrainingTaskImageInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskImageInfoOutput)
+}
+
+func (i TrainingTaskImageInfoArgs) ToTrainingTaskImageInfoPtrOutput() TrainingTaskImageInfoPtrOutput {
+	return i.ToTrainingTaskImageInfoPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskImageInfoArgs) ToTrainingTaskImageInfoPtrOutputWithContext(ctx context.Context) TrainingTaskImageInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskImageInfoOutput).ToTrainingTaskImageInfoPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskImageInfoPtrInput is an input type that accepts TrainingTaskImageInfoArgs, TrainingTaskImageInfoPtr and TrainingTaskImageInfoPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskImageInfoPtrInput` via:
+//
+//	        TrainingTaskImageInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskImageInfoPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskImageInfoPtrOutput() TrainingTaskImageInfoPtrOutput
+	ToTrainingTaskImageInfoPtrOutputWithContext(context.Context) TrainingTaskImageInfoPtrOutput
+}
+
+type trainingTaskImageInfoPtrType TrainingTaskImageInfoArgs
+
+func TrainingTaskImageInfoPtr(v *TrainingTaskImageInfoArgs) TrainingTaskImageInfoPtrInput {
+	return (*trainingTaskImageInfoPtrType)(v)
+}
+
+func (*trainingTaskImageInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskImageInfo)(nil)).Elem()
+}
+
+func (i *trainingTaskImageInfoPtrType) ToTrainingTaskImageInfoPtrOutput() TrainingTaskImageInfoPtrOutput {
+	return i.ToTrainingTaskImageInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskImageInfoPtrType) ToTrainingTaskImageInfoPtrOutputWithContext(ctx context.Context) TrainingTaskImageInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskImageInfoPtrOutput)
+}
+
+type TrainingTaskImageInfoOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskImageInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskImageInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskImageInfoOutput) ToTrainingTaskImageInfoOutput() TrainingTaskImageInfoOutput {
+	return o
+}
+
+func (o TrainingTaskImageInfoOutput) ToTrainingTaskImageInfoOutputWithContext(ctx context.Context) TrainingTaskImageInfoOutput {
+	return o
+}
+
+func (o TrainingTaskImageInfoOutput) ToTrainingTaskImageInfoPtrOutput() TrainingTaskImageInfoPtrOutput {
+	return o.ToTrainingTaskImageInfoPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskImageInfoOutput) ToTrainingTaskImageInfoPtrOutputWithContext(ctx context.Context) TrainingTaskImageInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskImageInfo) *TrainingTaskImageInfo {
+		return &v
+	}).(TrainingTaskImageInfoPtrOutput)
+}
+
+// Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoOutput) AllowSaveAllContent() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfo) *bool { return v.AllowSaveAllContent }).(pulumi.BoolPtrOutput)
+}
+
+// Image ID.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoOutput) ImageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfo) *string { return v.ImageId }).(pulumi.StringPtrOutput)
+}
+
+// Image name.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoOutput) ImageName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfo) *string { return v.ImageName }).(pulumi.StringPtrOutput)
+}
+
+// Image repository username and password information, which is required only when ImageType is CUSTOM (third-party image).
+func (o TrainingTaskImageInfoOutput) ImageSecret() TrainingTaskImageInfoImageSecretPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfo) *TrainingTaskImageInfoImageSecret { return v.ImageSecret }).(TrainingTaskImageInfoImageSecretPtrOutput)
+}
+
+// Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+func (o TrainingTaskImageInfoOutput) ImageType() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfo) string { return v.ImageType }).(pulumi.StringOutput)
+}
+
+// Image address.
+func (o TrainingTaskImageInfoOutput) ImageUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfo) string { return v.ImageUrl }).(pulumi.StringOutput)
+}
+
+// Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoOutput) RegistryId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfo) *string { return v.RegistryId }).(pulumi.StringPtrOutput)
+}
+
+// Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoOutput) RegistryRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfo) *string { return v.RegistryRegion }).(pulumi.StringPtrOutput)
+}
+
+// Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoOutput) SupportDataPipeline() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfo) *bool { return v.SupportDataPipeline }).(pulumi.BoolPtrOutput)
+}
+
+type TrainingTaskImageInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskImageInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskImageInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskImageInfoPtrOutput) ToTrainingTaskImageInfoPtrOutput() TrainingTaskImageInfoPtrOutput {
+	return o
+}
+
+func (o TrainingTaskImageInfoPtrOutput) ToTrainingTaskImageInfoPtrOutputWithContext(ctx context.Context) TrainingTaskImageInfoPtrOutput {
+	return o
+}
+
+func (o TrainingTaskImageInfoPtrOutput) Elem() TrainingTaskImageInfoOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) TrainingTaskImageInfo {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskImageInfo
+		return ret
+	}).(TrainingTaskImageInfoOutput)
+}
+
+// Whether to allow exporting all content.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoPtrOutput) AllowSaveAllContent() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AllowSaveAllContent
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Image ID.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoPtrOutput) ImageId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ImageId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Image name.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoPtrOutput) ImageName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ImageName
+	}).(pulumi.StringPtrOutput)
+}
+
+// Image repository username and password information, which is required only when ImageType is CUSTOM (third-party image).
+func (o TrainingTaskImageInfoPtrOutput) ImageSecret() TrainingTaskImageInfoImageSecretPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) *TrainingTaskImageInfoImageSecret {
+		if v == nil {
+			return nil
+		}
+		return v.ImageSecret
+	}).(TrainingTaskImageInfoImageSecretPtrOutput)
+}
+
+// Image type. Valid values: TCR ( which indicates a Tencent Container Registry (TCR) image), CCR (which indicates a TCR Personal Edition image), PreSet (which indicates a platform preset image), and CUSTOM (which indicates a third-party custom image).
+func (o TrainingTaskImageInfoPtrOutput) ImageType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ImageType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Image address.
+func (o TrainingTaskImageInfoPtrOutput) ImageUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ImageUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Instance ID corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoPtrOutput) RegistryId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RegistryId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Region corresponding to the TCR image.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoPtrOutput) RegistryRegion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RegistryRegion
+	}).(pulumi.StringPtrOutput)
+}
+
+// Whether to support data generation.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskImageInfoPtrOutput) SupportDataPipeline() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfo) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.SupportDataPipeline
+	}).(pulumi.BoolPtrOutput)
+}
+
+type TrainingTaskImageInfoImageSecret struct {
+	// KMS public key ID used to encrypt the password.
+	KeyId *string `pulumi:"keyId"`
+	// Password, base64-encoded. When keyId is not empty, the password is encrypted.
+	Password *string `pulumi:"password"`
+	// User credential ID.
+	SecretId *string `pulumi:"secretId"`
+	// Username.
+	Username *string `pulumi:"username"`
+}
+
+// TrainingTaskImageInfoImageSecretInput is an input type that accepts TrainingTaskImageInfoImageSecretArgs and TrainingTaskImageInfoImageSecretOutput values.
+// You can construct a concrete instance of `TrainingTaskImageInfoImageSecretInput` via:
+//
+//	TrainingTaskImageInfoImageSecretArgs{...}
+type TrainingTaskImageInfoImageSecretInput interface {
+	pulumi.Input
+
+	ToTrainingTaskImageInfoImageSecretOutput() TrainingTaskImageInfoImageSecretOutput
+	ToTrainingTaskImageInfoImageSecretOutputWithContext(context.Context) TrainingTaskImageInfoImageSecretOutput
+}
+
+type TrainingTaskImageInfoImageSecretArgs struct {
+	// KMS public key ID used to encrypt the password.
+	KeyId pulumi.StringPtrInput `pulumi:"keyId"`
+	// Password, base64-encoded. When keyId is not empty, the password is encrypted.
+	Password pulumi.StringPtrInput `pulumi:"password"`
+	// User credential ID.
+	SecretId pulumi.StringPtrInput `pulumi:"secretId"`
+	// Username.
+	Username pulumi.StringPtrInput `pulumi:"username"`
+}
+
+func (TrainingTaskImageInfoImageSecretArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskImageInfoImageSecret)(nil)).Elem()
+}
+
+func (i TrainingTaskImageInfoImageSecretArgs) ToTrainingTaskImageInfoImageSecretOutput() TrainingTaskImageInfoImageSecretOutput {
+	return i.ToTrainingTaskImageInfoImageSecretOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskImageInfoImageSecretArgs) ToTrainingTaskImageInfoImageSecretOutputWithContext(ctx context.Context) TrainingTaskImageInfoImageSecretOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskImageInfoImageSecretOutput)
+}
+
+func (i TrainingTaskImageInfoImageSecretArgs) ToTrainingTaskImageInfoImageSecretPtrOutput() TrainingTaskImageInfoImageSecretPtrOutput {
+	return i.ToTrainingTaskImageInfoImageSecretPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskImageInfoImageSecretArgs) ToTrainingTaskImageInfoImageSecretPtrOutputWithContext(ctx context.Context) TrainingTaskImageInfoImageSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskImageInfoImageSecretOutput).ToTrainingTaskImageInfoImageSecretPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskImageInfoImageSecretPtrInput is an input type that accepts TrainingTaskImageInfoImageSecretArgs, TrainingTaskImageInfoImageSecretPtr and TrainingTaskImageInfoImageSecretPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskImageInfoImageSecretPtrInput` via:
+//
+//	        TrainingTaskImageInfoImageSecretArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskImageInfoImageSecretPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskImageInfoImageSecretPtrOutput() TrainingTaskImageInfoImageSecretPtrOutput
+	ToTrainingTaskImageInfoImageSecretPtrOutputWithContext(context.Context) TrainingTaskImageInfoImageSecretPtrOutput
+}
+
+type trainingTaskImageInfoImageSecretPtrType TrainingTaskImageInfoImageSecretArgs
+
+func TrainingTaskImageInfoImageSecretPtr(v *TrainingTaskImageInfoImageSecretArgs) TrainingTaskImageInfoImageSecretPtrInput {
+	return (*trainingTaskImageInfoImageSecretPtrType)(v)
+}
+
+func (*trainingTaskImageInfoImageSecretPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskImageInfoImageSecret)(nil)).Elem()
+}
+
+func (i *trainingTaskImageInfoImageSecretPtrType) ToTrainingTaskImageInfoImageSecretPtrOutput() TrainingTaskImageInfoImageSecretPtrOutput {
+	return i.ToTrainingTaskImageInfoImageSecretPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskImageInfoImageSecretPtrType) ToTrainingTaskImageInfoImageSecretPtrOutputWithContext(ctx context.Context) TrainingTaskImageInfoImageSecretPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskImageInfoImageSecretPtrOutput)
+}
+
+type TrainingTaskImageInfoImageSecretOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskImageInfoImageSecretOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskImageInfoImageSecret)(nil)).Elem()
+}
+
+func (o TrainingTaskImageInfoImageSecretOutput) ToTrainingTaskImageInfoImageSecretOutput() TrainingTaskImageInfoImageSecretOutput {
+	return o
+}
+
+func (o TrainingTaskImageInfoImageSecretOutput) ToTrainingTaskImageInfoImageSecretOutputWithContext(ctx context.Context) TrainingTaskImageInfoImageSecretOutput {
+	return o
+}
+
+func (o TrainingTaskImageInfoImageSecretOutput) ToTrainingTaskImageInfoImageSecretPtrOutput() TrainingTaskImageInfoImageSecretPtrOutput {
+	return o.ToTrainingTaskImageInfoImageSecretPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskImageInfoImageSecretOutput) ToTrainingTaskImageInfoImageSecretPtrOutputWithContext(ctx context.Context) TrainingTaskImageInfoImageSecretPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskImageInfoImageSecret) *TrainingTaskImageInfoImageSecret {
+		return &v
+	}).(TrainingTaskImageInfoImageSecretPtrOutput)
+}
+
+// KMS public key ID used to encrypt the password.
+func (o TrainingTaskImageInfoImageSecretOutput) KeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfoImageSecret) *string { return v.KeyId }).(pulumi.StringPtrOutput)
+}
+
+// Password, base64-encoded. When keyId is not empty, the password is encrypted.
+func (o TrainingTaskImageInfoImageSecretOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfoImageSecret) *string { return v.Password }).(pulumi.StringPtrOutput)
+}
+
+// User credential ID.
+func (o TrainingTaskImageInfoImageSecretOutput) SecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfoImageSecret) *string { return v.SecretId }).(pulumi.StringPtrOutput)
+}
+
+// Username.
+func (o TrainingTaskImageInfoImageSecretOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskImageInfoImageSecret) *string { return v.Username }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskImageInfoImageSecretPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskImageInfoImageSecretPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskImageInfoImageSecret)(nil)).Elem()
+}
+
+func (o TrainingTaskImageInfoImageSecretPtrOutput) ToTrainingTaskImageInfoImageSecretPtrOutput() TrainingTaskImageInfoImageSecretPtrOutput {
+	return o
+}
+
+func (o TrainingTaskImageInfoImageSecretPtrOutput) ToTrainingTaskImageInfoImageSecretPtrOutputWithContext(ctx context.Context) TrainingTaskImageInfoImageSecretPtrOutput {
+	return o
+}
+
+func (o TrainingTaskImageInfoImageSecretPtrOutput) Elem() TrainingTaskImageInfoImageSecretOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfoImageSecret) TrainingTaskImageInfoImageSecret {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskImageInfoImageSecret
+		return ret
+	}).(TrainingTaskImageInfoImageSecretOutput)
+}
+
+// KMS public key ID used to encrypt the password.
+func (o TrainingTaskImageInfoImageSecretPtrOutput) KeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfoImageSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KeyId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Password, base64-encoded. When keyId is not empty, the password is encrypted.
+func (o TrainingTaskImageInfoImageSecretPtrOutput) Password() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfoImageSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Password
+	}).(pulumi.StringPtrOutput)
+}
+
+// User credential ID.
+func (o TrainingTaskImageInfoImageSecretPtrOutput) SecretId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfoImageSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SecretId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Username.
+func (o TrainingTaskImageInfoImageSecretPtrOutput) Username() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskImageInfoImageSecret) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Username
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskLogConfig struct {
+	// Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+	LogsetId string `pulumi:"logsetId"`
+	// Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+	TopicId string `pulumi:"topicId"`
+}
+
+// TrainingTaskLogConfigInput is an input type that accepts TrainingTaskLogConfigArgs and TrainingTaskLogConfigOutput values.
+// You can construct a concrete instance of `TrainingTaskLogConfigInput` via:
+//
+//	TrainingTaskLogConfigArgs{...}
+type TrainingTaskLogConfigInput interface {
+	pulumi.Input
+
+	ToTrainingTaskLogConfigOutput() TrainingTaskLogConfigOutput
+	ToTrainingTaskLogConfigOutputWithContext(context.Context) TrainingTaskLogConfigOutput
+}
+
+type TrainingTaskLogConfigArgs struct {
+	// Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+	LogsetId pulumi.StringInput `pulumi:"logsetId"`
+	// Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+	TopicId pulumi.StringInput `pulumi:"topicId"`
+}
+
+func (TrainingTaskLogConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskLogConfig)(nil)).Elem()
+}
+
+func (i TrainingTaskLogConfigArgs) ToTrainingTaskLogConfigOutput() TrainingTaskLogConfigOutput {
+	return i.ToTrainingTaskLogConfigOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskLogConfigArgs) ToTrainingTaskLogConfigOutputWithContext(ctx context.Context) TrainingTaskLogConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskLogConfigOutput)
+}
+
+func (i TrainingTaskLogConfigArgs) ToTrainingTaskLogConfigPtrOutput() TrainingTaskLogConfigPtrOutput {
+	return i.ToTrainingTaskLogConfigPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskLogConfigArgs) ToTrainingTaskLogConfigPtrOutputWithContext(ctx context.Context) TrainingTaskLogConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskLogConfigOutput).ToTrainingTaskLogConfigPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskLogConfigPtrInput is an input type that accepts TrainingTaskLogConfigArgs, TrainingTaskLogConfigPtr and TrainingTaskLogConfigPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskLogConfigPtrInput` via:
+//
+//	        TrainingTaskLogConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskLogConfigPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskLogConfigPtrOutput() TrainingTaskLogConfigPtrOutput
+	ToTrainingTaskLogConfigPtrOutputWithContext(context.Context) TrainingTaskLogConfigPtrOutput
+}
+
+type trainingTaskLogConfigPtrType TrainingTaskLogConfigArgs
+
+func TrainingTaskLogConfigPtr(v *TrainingTaskLogConfigArgs) TrainingTaskLogConfigPtrInput {
+	return (*trainingTaskLogConfigPtrType)(v)
+}
+
+func (*trainingTaskLogConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskLogConfig)(nil)).Elem()
+}
+
+func (i *trainingTaskLogConfigPtrType) ToTrainingTaskLogConfigPtrOutput() TrainingTaskLogConfigPtrOutput {
+	return i.ToTrainingTaskLogConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskLogConfigPtrType) ToTrainingTaskLogConfigPtrOutputWithContext(ctx context.Context) TrainingTaskLogConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskLogConfigPtrOutput)
+}
+
+type TrainingTaskLogConfigOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskLogConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskLogConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskLogConfigOutput) ToTrainingTaskLogConfigOutput() TrainingTaskLogConfigOutput {
+	return o
+}
+
+func (o TrainingTaskLogConfigOutput) ToTrainingTaskLogConfigOutputWithContext(ctx context.Context) TrainingTaskLogConfigOutput {
+	return o
+}
+
+func (o TrainingTaskLogConfigOutput) ToTrainingTaskLogConfigPtrOutput() TrainingTaskLogConfigPtrOutput {
+	return o.ToTrainingTaskLogConfigPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskLogConfigOutput) ToTrainingTaskLogConfigPtrOutputWithContext(ctx context.Context) TrainingTaskLogConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskLogConfig) *TrainingTaskLogConfig {
+		return &v
+	}).(TrainingTaskLogConfigPtrOutput)
+}
+
+// Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskLogConfigOutput) LogsetId() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskLogConfig) string { return v.LogsetId }).(pulumi.StringOutput)
+}
+
+// Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskLogConfigOutput) TopicId() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskLogConfig) string { return v.TopicId }).(pulumi.StringOutput)
+}
+
+type TrainingTaskLogConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskLogConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskLogConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskLogConfigPtrOutput) ToTrainingTaskLogConfigPtrOutput() TrainingTaskLogConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskLogConfigPtrOutput) ToTrainingTaskLogConfigPtrOutputWithContext(ctx context.Context) TrainingTaskLogConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskLogConfigPtrOutput) Elem() TrainingTaskLogConfigOutput {
+	return o.ApplyT(func(v *TrainingTaskLogConfig) TrainingTaskLogConfig {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskLogConfig
+		return ret
+	}).(TrainingTaskLogConfigOutput)
+}
+
+// Logs should be shipped to a Cloud Log Service (CLS) log set.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskLogConfigPtrOutput) LogsetId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskLogConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.LogsetId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Logs should be shipped to a CLS topic.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskLogConfigPtrOutput) TopicId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskLogConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TopicId
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskOutputType struct {
+	// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+	Bucket string `pulumi:"bucket"`
+	// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+	MountParams *string `pulumi:"mountParams"`
+	// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+	Paths []string `pulumi:"paths"`
+	// Region.Note: This field may return null, indicating that no valid values can be obtained.
+	Region string `pulumi:"region"`
+}
+
+// TrainingTaskOutputTypeInput is an input type that accepts TrainingTaskOutputTypeArgs and TrainingTaskOutputTypeOutput values.
+// You can construct a concrete instance of `TrainingTaskOutputTypeInput` via:
+//
+//	TrainingTaskOutputTypeArgs{...}
+type TrainingTaskOutputTypeInput interface {
+	pulumi.Input
+
+	ToTrainingTaskOutputTypeOutput() TrainingTaskOutputTypeOutput
+	ToTrainingTaskOutputTypeOutputWithContext(context.Context) TrainingTaskOutputTypeOutput
+}
+
+type TrainingTaskOutputTypeArgs struct {
+	// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+	Bucket pulumi.StringInput `pulumi:"bucket"`
+	// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+	MountParams pulumi.StringPtrInput `pulumi:"mountParams"`
+	// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+	Paths pulumi.StringArrayInput `pulumi:"paths"`
+	// Region.Note: This field may return null, indicating that no valid values can be obtained.
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (TrainingTaskOutputTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskOutputType)(nil)).Elem()
+}
+
+func (i TrainingTaskOutputTypeArgs) ToTrainingTaskOutputTypeOutput() TrainingTaskOutputTypeOutput {
+	return i.ToTrainingTaskOutputTypeOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskOutputTypeArgs) ToTrainingTaskOutputTypeOutputWithContext(ctx context.Context) TrainingTaskOutputTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskOutputTypeOutput)
+}
+
+func (i TrainingTaskOutputTypeArgs) ToTrainingTaskOutputTypePtrOutput() TrainingTaskOutputTypePtrOutput {
+	return i.ToTrainingTaskOutputTypePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskOutputTypeArgs) ToTrainingTaskOutputTypePtrOutputWithContext(ctx context.Context) TrainingTaskOutputTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskOutputTypeOutput).ToTrainingTaskOutputTypePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskOutputTypePtrInput is an input type that accepts TrainingTaskOutputTypeArgs, TrainingTaskOutputTypePtr and TrainingTaskOutputTypePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskOutputTypePtrInput` via:
+//
+//	        TrainingTaskOutputTypeArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskOutputTypePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskOutputTypePtrOutput() TrainingTaskOutputTypePtrOutput
+	ToTrainingTaskOutputTypePtrOutputWithContext(context.Context) TrainingTaskOutputTypePtrOutput
+}
+
+type trainingTaskOutputTypePtrType TrainingTaskOutputTypeArgs
+
+func TrainingTaskOutputTypePtr(v *TrainingTaskOutputTypeArgs) TrainingTaskOutputTypePtrInput {
+	return (*trainingTaskOutputTypePtrType)(v)
+}
+
+func (*trainingTaskOutputTypePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskOutputType)(nil)).Elem()
+}
+
+func (i *trainingTaskOutputTypePtrType) ToTrainingTaskOutputTypePtrOutput() TrainingTaskOutputTypePtrOutput {
+	return i.ToTrainingTaskOutputTypePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskOutputTypePtrType) ToTrainingTaskOutputTypePtrOutputWithContext(ctx context.Context) TrainingTaskOutputTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskOutputTypePtrOutput)
+}
+
+type TrainingTaskOutputTypeOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskOutputTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskOutputType)(nil)).Elem()
+}
+
+func (o TrainingTaskOutputTypeOutput) ToTrainingTaskOutputTypeOutput() TrainingTaskOutputTypeOutput {
+	return o
+}
+
+func (o TrainingTaskOutputTypeOutput) ToTrainingTaskOutputTypeOutputWithContext(ctx context.Context) TrainingTaskOutputTypeOutput {
+	return o
+}
+
+func (o TrainingTaskOutputTypeOutput) ToTrainingTaskOutputTypePtrOutput() TrainingTaskOutputTypePtrOutput {
+	return o.ToTrainingTaskOutputTypePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskOutputTypeOutput) ToTrainingTaskOutputTypePtrOutputWithContext(ctx context.Context) TrainingTaskOutputTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskOutputType) *TrainingTaskOutputType {
+		return &v
+	}).(TrainingTaskOutputTypePtrOutput)
+}
+
+// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskOutputTypeOutput) Bucket() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskOutputType) string { return v.Bucket }).(pulumi.StringOutput)
+}
+
+// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+func (o TrainingTaskOutputTypeOutput) MountParams() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskOutputType) *string { return v.MountParams }).(pulumi.StringPtrOutput)
+}
+
+// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskOutputTypeOutput) Paths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TrainingTaskOutputType) []string { return v.Paths }).(pulumi.StringArrayOutput)
+}
+
+// Region.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskOutputTypeOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskOutputType) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type TrainingTaskOutputTypePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskOutputTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskOutputType)(nil)).Elem()
+}
+
+func (o TrainingTaskOutputTypePtrOutput) ToTrainingTaskOutputTypePtrOutput() TrainingTaskOutputTypePtrOutput {
+	return o
+}
+
+func (o TrainingTaskOutputTypePtrOutput) ToTrainingTaskOutputTypePtrOutputWithContext(ctx context.Context) TrainingTaskOutputTypePtrOutput {
+	return o
+}
+
+func (o TrainingTaskOutputTypePtrOutput) Elem() TrainingTaskOutputTypeOutput {
+	return o.ApplyT(func(v *TrainingTaskOutputType) TrainingTaskOutputType {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskOutputType
+		return ret
+	}).(TrainingTaskOutputTypeOutput)
+}
+
+// Bucket.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskOutputTypePtrOutput) Bucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskOutputType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Bucket
+	}).(pulumi.StringPtrOutput)
+}
+
+// Custom COSFS mount parameters, used to override the default cosfs2 configuration.
+func (o TrainingTaskOutputTypePtrOutput) MountParams() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskOutputType) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MountParams
+	}).(pulumi.StringPtrOutput)
+}
+
+// Path list. Only one path is supported.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskOutputTypePtrOutput) Paths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TrainingTaskOutputType) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Paths
+	}).(pulumi.StringArrayOutput)
+}
+
+// Region.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskOutputTypePtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskOutputType) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskResourceConfigInfo struct {
+	// Number of CPU cores, which is required to be configured when resource groups are used. Unit: 1/1000, where 1000 represents 1 core.
+	Cpu *int `pulumi:"cpu"`
+	// Number of GPU cards, which is required to be configured when resource groups are used. Unit: 1/100, where 100 represents 1 card.
+	Gpu *int `pulumi:"gpu"`
+	// GPU card type, which is required to be configured when resource groups are used.
+	GpuType *string `pulumi:"gpuType"`
+	// Number of compute nodes.
+	InstanceNum *int `pulumi:"instanceNum"`
+	// CVM instance specification ID. CVM instance specification (for postpaid billing). Valid values: TI.S.LARGE.POST: 4C8G TI.S.2XLARGE16.POST: 8C16G TI.S.2XLARGE32.POST: 8C32G TI.S.4XLARGE32.POST: 16C32G TI.S.4XLARGE64.POST: 16C64G TI.S.6XLARGE48.POST: 24C48G TI.S.6XLARGE96.POST: 24C96G TI.S.8XLARGE64.POST: 32C64G TI.S.8XLARGE128.POST: 32C128G TI.GN10.2XLARGE40.POST: 8C40G V100*1 TI.GN10.5XLARGE80.POST: 18C80G V100*2 TI.GN10.10XLARGE160.POST: 32C160G V100*4 TI.GN10.20XLARGE320.POST: 72C320G V100*8 TI.GN7.8XLARGE128.POST: 32C128G T4*1 TI.GN7.10XLARGE160.POST: 40C160G T4*2 TI.GN7.20XLARGE320.POST: 80C32.
+	InstanceType *string `pulumi:"instanceType"`
+	// CVM instance specification name. CVM instance specification (for postpaid billing). Valid values: 4C8G 8C16G 8C32G 16C32G 6C64G 24C48G 24C96G 32C64G 32C128G 8C40G V100*1 8C80G V100*2 32C160G V100*4 72C320G V100*8 32C128G T4*1 40C160G T4*2 80C32.
+	InstanceTypeAlias *string `pulumi:"instanceTypeAlias"`
+	// Memory size, in MB. This parameter needs to be configured when resource groups are used.
+	Memory *int `pulumi:"memory"`
+	// RDMA configuration. Note: This field may return null, indicating that no valid values can be obtained.
+	RdmaConfig *TrainingTaskResourceConfigInfoRdmaConfig `pulumi:"rdmaConfig"`
+	// Role. For example, PS, WORKER, DRIVER, and EXECUTOR.
+	Role string `pulumi:"role"`
+}
+
+// TrainingTaskResourceConfigInfoInput is an input type that accepts TrainingTaskResourceConfigInfoArgs and TrainingTaskResourceConfigInfoOutput values.
+// You can construct a concrete instance of `TrainingTaskResourceConfigInfoInput` via:
+//
+//	TrainingTaskResourceConfigInfoArgs{...}
+type TrainingTaskResourceConfigInfoInput interface {
+	pulumi.Input
+
+	ToTrainingTaskResourceConfigInfoOutput() TrainingTaskResourceConfigInfoOutput
+	ToTrainingTaskResourceConfigInfoOutputWithContext(context.Context) TrainingTaskResourceConfigInfoOutput
+}
+
+type TrainingTaskResourceConfigInfoArgs struct {
+	// Number of CPU cores, which is required to be configured when resource groups are used. Unit: 1/1000, where 1000 represents 1 core.
+	Cpu pulumi.IntPtrInput `pulumi:"cpu"`
+	// Number of GPU cards, which is required to be configured when resource groups are used. Unit: 1/100, where 100 represents 1 card.
+	Gpu pulumi.IntPtrInput `pulumi:"gpu"`
+	// GPU card type, which is required to be configured when resource groups are used.
+	GpuType pulumi.StringPtrInput `pulumi:"gpuType"`
+	// Number of compute nodes.
+	InstanceNum pulumi.IntPtrInput `pulumi:"instanceNum"`
+	// CVM instance specification ID. CVM instance specification (for postpaid billing). Valid values: TI.S.LARGE.POST: 4C8G TI.S.2XLARGE16.POST: 8C16G TI.S.2XLARGE32.POST: 8C32G TI.S.4XLARGE32.POST: 16C32G TI.S.4XLARGE64.POST: 16C64G TI.S.6XLARGE48.POST: 24C48G TI.S.6XLARGE96.POST: 24C96G TI.S.8XLARGE64.POST: 32C64G TI.S.8XLARGE128.POST: 32C128G TI.GN10.2XLARGE40.POST: 8C40G V100*1 TI.GN10.5XLARGE80.POST: 18C80G V100*2 TI.GN10.10XLARGE160.POST: 32C160G V100*4 TI.GN10.20XLARGE320.POST: 72C320G V100*8 TI.GN7.8XLARGE128.POST: 32C128G T4*1 TI.GN7.10XLARGE160.POST: 40C160G T4*2 TI.GN7.20XLARGE320.POST: 80C32.
+	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
+	// CVM instance specification name. CVM instance specification (for postpaid billing). Valid values: 4C8G 8C16G 8C32G 16C32G 6C64G 24C48G 24C96G 32C64G 32C128G 8C40G V100*1 8C80G V100*2 32C160G V100*4 72C320G V100*8 32C128G T4*1 40C160G T4*2 80C32.
+	InstanceTypeAlias pulumi.StringPtrInput `pulumi:"instanceTypeAlias"`
+	// Memory size, in MB. This parameter needs to be configured when resource groups are used.
+	Memory pulumi.IntPtrInput `pulumi:"memory"`
+	// RDMA configuration. Note: This field may return null, indicating that no valid values can be obtained.
+	RdmaConfig TrainingTaskResourceConfigInfoRdmaConfigPtrInput `pulumi:"rdmaConfig"`
+	// Role. For example, PS, WORKER, DRIVER, and EXECUTOR.
+	Role pulumi.StringInput `pulumi:"role"`
+}
+
+func (TrainingTaskResourceConfigInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskResourceConfigInfo)(nil)).Elem()
+}
+
+func (i TrainingTaskResourceConfigInfoArgs) ToTrainingTaskResourceConfigInfoOutput() TrainingTaskResourceConfigInfoOutput {
+	return i.ToTrainingTaskResourceConfigInfoOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskResourceConfigInfoArgs) ToTrainingTaskResourceConfigInfoOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskResourceConfigInfoOutput)
+}
+
+// TrainingTaskResourceConfigInfoArrayInput is an input type that accepts TrainingTaskResourceConfigInfoArray and TrainingTaskResourceConfigInfoArrayOutput values.
+// You can construct a concrete instance of `TrainingTaskResourceConfigInfoArrayInput` via:
+//
+//	TrainingTaskResourceConfigInfoArray{ TrainingTaskResourceConfigInfoArgs{...} }
+type TrainingTaskResourceConfigInfoArrayInput interface {
+	pulumi.Input
+
+	ToTrainingTaskResourceConfigInfoArrayOutput() TrainingTaskResourceConfigInfoArrayOutput
+	ToTrainingTaskResourceConfigInfoArrayOutputWithContext(context.Context) TrainingTaskResourceConfigInfoArrayOutput
+}
+
+type TrainingTaskResourceConfigInfoArray []TrainingTaskResourceConfigInfoInput
+
+func (TrainingTaskResourceConfigInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskResourceConfigInfo)(nil)).Elem()
+}
+
+func (i TrainingTaskResourceConfigInfoArray) ToTrainingTaskResourceConfigInfoArrayOutput() TrainingTaskResourceConfigInfoArrayOutput {
+	return i.ToTrainingTaskResourceConfigInfoArrayOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskResourceConfigInfoArray) ToTrainingTaskResourceConfigInfoArrayOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskResourceConfigInfoArrayOutput)
+}
+
+type TrainingTaskResourceConfigInfoOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskResourceConfigInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskResourceConfigInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskResourceConfigInfoOutput) ToTrainingTaskResourceConfigInfoOutput() TrainingTaskResourceConfigInfoOutput {
+	return o
+}
+
+func (o TrainingTaskResourceConfigInfoOutput) ToTrainingTaskResourceConfigInfoOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoOutput {
+	return o
+}
+
+// Number of CPU cores, which is required to be configured when resource groups are used. Unit: 1/1000, where 1000 represents 1 core.
+func (o TrainingTaskResourceConfigInfoOutput) Cpu() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfo) *int { return v.Cpu }).(pulumi.IntPtrOutput)
+}
+
+// Number of GPU cards, which is required to be configured when resource groups are used. Unit: 1/100, where 100 represents 1 card.
+func (o TrainingTaskResourceConfigInfoOutput) Gpu() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfo) *int { return v.Gpu }).(pulumi.IntPtrOutput)
+}
+
+// GPU card type, which is required to be configured when resource groups are used.
+func (o TrainingTaskResourceConfigInfoOutput) GpuType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfo) *string { return v.GpuType }).(pulumi.StringPtrOutput)
+}
+
+// Number of compute nodes.
+func (o TrainingTaskResourceConfigInfoOutput) InstanceNum() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfo) *int { return v.InstanceNum }).(pulumi.IntPtrOutput)
+}
+
+// CVM instance specification ID. CVM instance specification (for postpaid billing). Valid values: TI.S.LARGE.POST: 4C8G TI.S.2XLARGE16.POST: 8C16G TI.S.2XLARGE32.POST: 8C32G TI.S.4XLARGE32.POST: 16C32G TI.S.4XLARGE64.POST: 16C64G TI.S.6XLARGE48.POST: 24C48G TI.S.6XLARGE96.POST: 24C96G TI.S.8XLARGE64.POST: 32C64G TI.S.8XLARGE128.POST: 32C128G TI.GN10.2XLARGE40.POST: 8C40G V100*1 TI.GN10.5XLARGE80.POST: 18C80G V100*2 TI.GN10.10XLARGE160.POST: 32C160G V100*4 TI.GN10.20XLARGE320.POST: 72C320G V100*8 TI.GN7.8XLARGE128.POST: 32C128G T4*1 TI.GN7.10XLARGE160.POST: 40C160G T4*2 TI.GN7.20XLARGE320.POST: 80C32.
+func (o TrainingTaskResourceConfigInfoOutput) InstanceType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfo) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
+}
+
+// CVM instance specification name. CVM instance specification (for postpaid billing). Valid values: 4C8G 8C16G 8C32G 16C32G 6C64G 24C48G 24C96G 32C64G 32C128G 8C40G V100*1 8C80G V100*2 32C160G V100*4 72C320G V100*8 32C128G T4*1 40C160G T4*2 80C32.
+func (o TrainingTaskResourceConfigInfoOutput) InstanceTypeAlias() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfo) *string { return v.InstanceTypeAlias }).(pulumi.StringPtrOutput)
+}
+
+// Memory size, in MB. This parameter needs to be configured when resource groups are used.
+func (o TrainingTaskResourceConfigInfoOutput) Memory() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfo) *int { return v.Memory }).(pulumi.IntPtrOutput)
+}
+
+// RDMA configuration. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskResourceConfigInfoOutput) RdmaConfig() TrainingTaskResourceConfigInfoRdmaConfigPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfo) *TrainingTaskResourceConfigInfoRdmaConfig { return v.RdmaConfig }).(TrainingTaskResourceConfigInfoRdmaConfigPtrOutput)
+}
+
+// Role. For example, PS, WORKER, DRIVER, and EXECUTOR.
+func (o TrainingTaskResourceConfigInfoOutput) Role() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfo) string { return v.Role }).(pulumi.StringOutput)
+}
+
+type TrainingTaskResourceConfigInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskResourceConfigInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskResourceConfigInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskResourceConfigInfoArrayOutput) ToTrainingTaskResourceConfigInfoArrayOutput() TrainingTaskResourceConfigInfoArrayOutput {
+	return o
+}
+
+func (o TrainingTaskResourceConfigInfoArrayOutput) ToTrainingTaskResourceConfigInfoArrayOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoArrayOutput {
+	return o
+}
+
+func (o TrainingTaskResourceConfigInfoArrayOutput) Index(i pulumi.IntInput) TrainingTaskResourceConfigInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TrainingTaskResourceConfigInfo {
+		return vs[0].([]TrainingTaskResourceConfigInfo)[vs[1].(int)]
+	}).(TrainingTaskResourceConfigInfoOutput)
+}
+
+type TrainingTaskResourceConfigInfoRdmaConfig struct {
+	// Whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+	Enable *bool `pulumi:"enable"`
+}
+
+// TrainingTaskResourceConfigInfoRdmaConfigInput is an input type that accepts TrainingTaskResourceConfigInfoRdmaConfigArgs and TrainingTaskResourceConfigInfoRdmaConfigOutput values.
+// You can construct a concrete instance of `TrainingTaskResourceConfigInfoRdmaConfigInput` via:
+//
+//	TrainingTaskResourceConfigInfoRdmaConfigArgs{...}
+type TrainingTaskResourceConfigInfoRdmaConfigInput interface {
+	pulumi.Input
+
+	ToTrainingTaskResourceConfigInfoRdmaConfigOutput() TrainingTaskResourceConfigInfoRdmaConfigOutput
+	ToTrainingTaskResourceConfigInfoRdmaConfigOutputWithContext(context.Context) TrainingTaskResourceConfigInfoRdmaConfigOutput
+}
+
+type TrainingTaskResourceConfigInfoRdmaConfigArgs struct {
+	// Whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+	Enable pulumi.BoolPtrInput `pulumi:"enable"`
+}
+
+func (TrainingTaskResourceConfigInfoRdmaConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskResourceConfigInfoRdmaConfig)(nil)).Elem()
+}
+
+func (i TrainingTaskResourceConfigInfoRdmaConfigArgs) ToTrainingTaskResourceConfigInfoRdmaConfigOutput() TrainingTaskResourceConfigInfoRdmaConfigOutput {
+	return i.ToTrainingTaskResourceConfigInfoRdmaConfigOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskResourceConfigInfoRdmaConfigArgs) ToTrainingTaskResourceConfigInfoRdmaConfigOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoRdmaConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskResourceConfigInfoRdmaConfigOutput)
+}
+
+func (i TrainingTaskResourceConfigInfoRdmaConfigArgs) ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutput() TrainingTaskResourceConfigInfoRdmaConfigPtrOutput {
+	return i.ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskResourceConfigInfoRdmaConfigArgs) ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoRdmaConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskResourceConfigInfoRdmaConfigOutput).ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskResourceConfigInfoRdmaConfigPtrInput is an input type that accepts TrainingTaskResourceConfigInfoRdmaConfigArgs, TrainingTaskResourceConfigInfoRdmaConfigPtr and TrainingTaskResourceConfigInfoRdmaConfigPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskResourceConfigInfoRdmaConfigPtrInput` via:
+//
+//	        TrainingTaskResourceConfigInfoRdmaConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskResourceConfigInfoRdmaConfigPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutput() TrainingTaskResourceConfigInfoRdmaConfigPtrOutput
+	ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutputWithContext(context.Context) TrainingTaskResourceConfigInfoRdmaConfigPtrOutput
+}
+
+type trainingTaskResourceConfigInfoRdmaConfigPtrType TrainingTaskResourceConfigInfoRdmaConfigArgs
+
+func TrainingTaskResourceConfigInfoRdmaConfigPtr(v *TrainingTaskResourceConfigInfoRdmaConfigArgs) TrainingTaskResourceConfigInfoRdmaConfigPtrInput {
+	return (*trainingTaskResourceConfigInfoRdmaConfigPtrType)(v)
+}
+
+func (*trainingTaskResourceConfigInfoRdmaConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskResourceConfigInfoRdmaConfig)(nil)).Elem()
+}
+
+func (i *trainingTaskResourceConfigInfoRdmaConfigPtrType) ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutput() TrainingTaskResourceConfigInfoRdmaConfigPtrOutput {
+	return i.ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskResourceConfigInfoRdmaConfigPtrType) ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoRdmaConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskResourceConfigInfoRdmaConfigPtrOutput)
+}
+
+type TrainingTaskResourceConfigInfoRdmaConfigOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskResourceConfigInfoRdmaConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskResourceConfigInfoRdmaConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskResourceConfigInfoRdmaConfigOutput) ToTrainingTaskResourceConfigInfoRdmaConfigOutput() TrainingTaskResourceConfigInfoRdmaConfigOutput {
+	return o
+}
+
+func (o TrainingTaskResourceConfigInfoRdmaConfigOutput) ToTrainingTaskResourceConfigInfoRdmaConfigOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoRdmaConfigOutput {
+	return o
+}
+
+func (o TrainingTaskResourceConfigInfoRdmaConfigOutput) ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutput() TrainingTaskResourceConfigInfoRdmaConfigPtrOutput {
+	return o.ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskResourceConfigInfoRdmaConfigOutput) ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoRdmaConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskResourceConfigInfoRdmaConfig) *TrainingTaskResourceConfigInfoRdmaConfig {
+		return &v
+	}).(TrainingTaskResourceConfigInfoRdmaConfigPtrOutput)
+}
+
+// Whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskResourceConfigInfoRdmaConfigOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceConfigInfoRdmaConfig) *bool { return v.Enable }).(pulumi.BoolPtrOutput)
+}
+
+type TrainingTaskResourceConfigInfoRdmaConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskResourceConfigInfoRdmaConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskResourceConfigInfoRdmaConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskResourceConfigInfoRdmaConfigPtrOutput) ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutput() TrainingTaskResourceConfigInfoRdmaConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskResourceConfigInfoRdmaConfigPtrOutput) ToTrainingTaskResourceConfigInfoRdmaConfigPtrOutputWithContext(ctx context.Context) TrainingTaskResourceConfigInfoRdmaConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskResourceConfigInfoRdmaConfigPtrOutput) Elem() TrainingTaskResourceConfigInfoRdmaConfigOutput {
+	return o.ApplyT(func(v *TrainingTaskResourceConfigInfoRdmaConfig) TrainingTaskResourceConfigInfoRdmaConfig {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskResourceConfigInfoRdmaConfig
+		return ret
+	}).(TrainingTaskResourceConfigInfoRdmaConfigOutput)
+}
+
+// Whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskResourceConfigInfoRdmaConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskResourceConfigInfoRdmaConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+type TrainingTaskResourceSupplyAttribute struct {
+	// Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+	ClusterType *string `pulumi:"clusterType"`
+	// Resource supply type. TIDE: tidal; SPOT: spot; empty: regular pay-as-you-go.
+	SupplyType *string `pulumi:"supplyType"`
+}
+
+// TrainingTaskResourceSupplyAttributeInput is an input type that accepts TrainingTaskResourceSupplyAttributeArgs and TrainingTaskResourceSupplyAttributeOutput values.
+// You can construct a concrete instance of `TrainingTaskResourceSupplyAttributeInput` via:
+//
+//	TrainingTaskResourceSupplyAttributeArgs{...}
+type TrainingTaskResourceSupplyAttributeInput interface {
+	pulumi.Input
+
+	ToTrainingTaskResourceSupplyAttributeOutput() TrainingTaskResourceSupplyAttributeOutput
+	ToTrainingTaskResourceSupplyAttributeOutputWithContext(context.Context) TrainingTaskResourceSupplyAttributeOutput
+}
+
+type TrainingTaskResourceSupplyAttributeArgs struct {
+	// Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+	ClusterType pulumi.StringPtrInput `pulumi:"clusterType"`
+	// Resource supply type. TIDE: tidal; SPOT: spot; empty: regular pay-as-you-go.
+	SupplyType pulumi.StringPtrInput `pulumi:"supplyType"`
+}
+
+func (TrainingTaskResourceSupplyAttributeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskResourceSupplyAttribute)(nil)).Elem()
+}
+
+func (i TrainingTaskResourceSupplyAttributeArgs) ToTrainingTaskResourceSupplyAttributeOutput() TrainingTaskResourceSupplyAttributeOutput {
+	return i.ToTrainingTaskResourceSupplyAttributeOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskResourceSupplyAttributeArgs) ToTrainingTaskResourceSupplyAttributeOutputWithContext(ctx context.Context) TrainingTaskResourceSupplyAttributeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskResourceSupplyAttributeOutput)
+}
+
+func (i TrainingTaskResourceSupplyAttributeArgs) ToTrainingTaskResourceSupplyAttributePtrOutput() TrainingTaskResourceSupplyAttributePtrOutput {
+	return i.ToTrainingTaskResourceSupplyAttributePtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskResourceSupplyAttributeArgs) ToTrainingTaskResourceSupplyAttributePtrOutputWithContext(ctx context.Context) TrainingTaskResourceSupplyAttributePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskResourceSupplyAttributeOutput).ToTrainingTaskResourceSupplyAttributePtrOutputWithContext(ctx)
+}
+
+// TrainingTaskResourceSupplyAttributePtrInput is an input type that accepts TrainingTaskResourceSupplyAttributeArgs, TrainingTaskResourceSupplyAttributePtr and TrainingTaskResourceSupplyAttributePtrOutput values.
+// You can construct a concrete instance of `TrainingTaskResourceSupplyAttributePtrInput` via:
+//
+//	        TrainingTaskResourceSupplyAttributeArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskResourceSupplyAttributePtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskResourceSupplyAttributePtrOutput() TrainingTaskResourceSupplyAttributePtrOutput
+	ToTrainingTaskResourceSupplyAttributePtrOutputWithContext(context.Context) TrainingTaskResourceSupplyAttributePtrOutput
+}
+
+type trainingTaskResourceSupplyAttributePtrType TrainingTaskResourceSupplyAttributeArgs
+
+func TrainingTaskResourceSupplyAttributePtr(v *TrainingTaskResourceSupplyAttributeArgs) TrainingTaskResourceSupplyAttributePtrInput {
+	return (*trainingTaskResourceSupplyAttributePtrType)(v)
+}
+
+func (*trainingTaskResourceSupplyAttributePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskResourceSupplyAttribute)(nil)).Elem()
+}
+
+func (i *trainingTaskResourceSupplyAttributePtrType) ToTrainingTaskResourceSupplyAttributePtrOutput() TrainingTaskResourceSupplyAttributePtrOutput {
+	return i.ToTrainingTaskResourceSupplyAttributePtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskResourceSupplyAttributePtrType) ToTrainingTaskResourceSupplyAttributePtrOutputWithContext(ctx context.Context) TrainingTaskResourceSupplyAttributePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskResourceSupplyAttributePtrOutput)
+}
+
+type TrainingTaskResourceSupplyAttributeOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskResourceSupplyAttributeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskResourceSupplyAttribute)(nil)).Elem()
+}
+
+func (o TrainingTaskResourceSupplyAttributeOutput) ToTrainingTaskResourceSupplyAttributeOutput() TrainingTaskResourceSupplyAttributeOutput {
+	return o
+}
+
+func (o TrainingTaskResourceSupplyAttributeOutput) ToTrainingTaskResourceSupplyAttributeOutputWithContext(ctx context.Context) TrainingTaskResourceSupplyAttributeOutput {
+	return o
+}
+
+func (o TrainingTaskResourceSupplyAttributeOutput) ToTrainingTaskResourceSupplyAttributePtrOutput() TrainingTaskResourceSupplyAttributePtrOutput {
+	return o.ToTrainingTaskResourceSupplyAttributePtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskResourceSupplyAttributeOutput) ToTrainingTaskResourceSupplyAttributePtrOutputWithContext(ctx context.Context) TrainingTaskResourceSupplyAttributePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskResourceSupplyAttribute) *TrainingTaskResourceSupplyAttribute {
+		return &v
+	}).(TrainingTaskResourceSupplyAttributePtrOutput)
+}
+
+// Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+func (o TrainingTaskResourceSupplyAttributeOutput) ClusterType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceSupplyAttribute) *string { return v.ClusterType }).(pulumi.StringPtrOutput)
+}
+
+// Resource supply type. TIDE: tidal; SPOT: spot; empty: regular pay-as-you-go.
+func (o TrainingTaskResourceSupplyAttributeOutput) SupplyType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskResourceSupplyAttribute) *string { return v.SupplyType }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskResourceSupplyAttributePtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskResourceSupplyAttributePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskResourceSupplyAttribute)(nil)).Elem()
+}
+
+func (o TrainingTaskResourceSupplyAttributePtrOutput) ToTrainingTaskResourceSupplyAttributePtrOutput() TrainingTaskResourceSupplyAttributePtrOutput {
+	return o
+}
+
+func (o TrainingTaskResourceSupplyAttributePtrOutput) ToTrainingTaskResourceSupplyAttributePtrOutputWithContext(ctx context.Context) TrainingTaskResourceSupplyAttributePtrOutput {
+	return o
+}
+
+func (o TrainingTaskResourceSupplyAttributePtrOutput) Elem() TrainingTaskResourceSupplyAttributeOutput {
+	return o.ApplyT(func(v *TrainingTaskResourceSupplyAttribute) TrainingTaskResourceSupplyAttribute {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskResourceSupplyAttribute
+		return ret
+	}).(TrainingTaskResourceSupplyAttributeOutput)
+}
+
+// Cluster type. Valid values: DEFAULT (default cluster) and THIRD (third-party cluster). Default value: DEFAULT.
+func (o TrainingTaskResourceSupplyAttributePtrOutput) ClusterType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskResourceSupplyAttribute) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClusterType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Resource supply type. TIDE: tidal; SPOT: spot; empty: regular pay-as-you-go.
+func (o TrainingTaskResourceSupplyAttributePtrOutput) SupplyType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskResourceSupplyAttribute) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SupplyType
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskSchedulePolicy struct {
+	// Number of abnormal restarts. Value range: [0, 100]. Note: this field may return null, indicating that no valid values can be obtained.
+	BackOffLimit *int `pulumi:"backOffLimit"`
+	// Whether to enable node failure as a restart trigger. Default value: false. true means node-failure triggering is enabled; false means disabled (default). Effective condition: it must be true together with DisableTaskFailureAsRestartTrigger. Behavior once effective: on task failure the node failure is confirmed first, and the task restarts only after the confirmation; if the confirmation times out, no restart happens. When not both true (including this field alone being true), the task restarts on failure.
+	CheckNodeFailureAsRestartTrigger *bool `pulumi:"checkNodeFailureAsRestartTrigger"`
+	// Whether to support cross-resource-group scheduling. Default value: false. When enabled, the task scheduling policy carries the cross-resource-group scheduling flag.
+	CrossResourceGroupScheduling *bool `pulumi:"crossResourceGroupScheduling"`
+	// Whether to disable task failure as a restart trigger. Default value: false. true means task-failure-triggered restart is disabled; false means enabled (default: the task restarts on failure). Setting this field alone to true does not disable the restart; the task still restarts on failure. Only when both this field and CheckNodeFailureAsRestartTrigger are true does the trigger change to node failure (see that field for the rule).
+	DisableTaskFailureAsRestartTrigger *bool `pulumi:"disableTaskFailureAsRestartTrigger"`
+	// Task priority. Valid values: p0~p9, where p0 is the highest and p9 is the lowest. Note: this field may return null, indicating that no valid values can be obtained.
+	PriorityClass *string `pulumi:"priorityClass"`
+	// Resource reservation configuration for restarts.
+	ResourceReservationConfig *TrainingTaskSchedulePolicyResourceReservationConfig `pulumi:"resourceReservationConfig"`
+}
+
+// TrainingTaskSchedulePolicyInput is an input type that accepts TrainingTaskSchedulePolicyArgs and TrainingTaskSchedulePolicyOutput values.
+// You can construct a concrete instance of `TrainingTaskSchedulePolicyInput` via:
+//
+//	TrainingTaskSchedulePolicyArgs{...}
+type TrainingTaskSchedulePolicyInput interface {
+	pulumi.Input
+
+	ToTrainingTaskSchedulePolicyOutput() TrainingTaskSchedulePolicyOutput
+	ToTrainingTaskSchedulePolicyOutputWithContext(context.Context) TrainingTaskSchedulePolicyOutput
+}
+
+type TrainingTaskSchedulePolicyArgs struct {
+	// Number of abnormal restarts. Value range: [0, 100]. Note: this field may return null, indicating that no valid values can be obtained.
+	BackOffLimit pulumi.IntPtrInput `pulumi:"backOffLimit"`
+	// Whether to enable node failure as a restart trigger. Default value: false. true means node-failure triggering is enabled; false means disabled (default). Effective condition: it must be true together with DisableTaskFailureAsRestartTrigger. Behavior once effective: on task failure the node failure is confirmed first, and the task restarts only after the confirmation; if the confirmation times out, no restart happens. When not both true (including this field alone being true), the task restarts on failure.
+	CheckNodeFailureAsRestartTrigger pulumi.BoolPtrInput `pulumi:"checkNodeFailureAsRestartTrigger"`
+	// Whether to support cross-resource-group scheduling. Default value: false. When enabled, the task scheduling policy carries the cross-resource-group scheduling flag.
+	CrossResourceGroupScheduling pulumi.BoolPtrInput `pulumi:"crossResourceGroupScheduling"`
+	// Whether to disable task failure as a restart trigger. Default value: false. true means task-failure-triggered restart is disabled; false means enabled (default: the task restarts on failure). Setting this field alone to true does not disable the restart; the task still restarts on failure. Only when both this field and CheckNodeFailureAsRestartTrigger are true does the trigger change to node failure (see that field for the rule).
+	DisableTaskFailureAsRestartTrigger pulumi.BoolPtrInput `pulumi:"disableTaskFailureAsRestartTrigger"`
+	// Task priority. Valid values: p0~p9, where p0 is the highest and p9 is the lowest. Note: this field may return null, indicating that no valid values can be obtained.
+	PriorityClass pulumi.StringPtrInput `pulumi:"priorityClass"`
+	// Resource reservation configuration for restarts.
+	ResourceReservationConfig TrainingTaskSchedulePolicyResourceReservationConfigPtrInput `pulumi:"resourceReservationConfig"`
+}
+
+func (TrainingTaskSchedulePolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskSchedulePolicy)(nil)).Elem()
+}
+
+func (i TrainingTaskSchedulePolicyArgs) ToTrainingTaskSchedulePolicyOutput() TrainingTaskSchedulePolicyOutput {
+	return i.ToTrainingTaskSchedulePolicyOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskSchedulePolicyArgs) ToTrainingTaskSchedulePolicyOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskSchedulePolicyOutput)
+}
+
+func (i TrainingTaskSchedulePolicyArgs) ToTrainingTaskSchedulePolicyPtrOutput() TrainingTaskSchedulePolicyPtrOutput {
+	return i.ToTrainingTaskSchedulePolicyPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskSchedulePolicyArgs) ToTrainingTaskSchedulePolicyPtrOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskSchedulePolicyOutput).ToTrainingTaskSchedulePolicyPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskSchedulePolicyPtrInput is an input type that accepts TrainingTaskSchedulePolicyArgs, TrainingTaskSchedulePolicyPtr and TrainingTaskSchedulePolicyPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskSchedulePolicyPtrInput` via:
+//
+//	        TrainingTaskSchedulePolicyArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskSchedulePolicyPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskSchedulePolicyPtrOutput() TrainingTaskSchedulePolicyPtrOutput
+	ToTrainingTaskSchedulePolicyPtrOutputWithContext(context.Context) TrainingTaskSchedulePolicyPtrOutput
+}
+
+type trainingTaskSchedulePolicyPtrType TrainingTaskSchedulePolicyArgs
+
+func TrainingTaskSchedulePolicyPtr(v *TrainingTaskSchedulePolicyArgs) TrainingTaskSchedulePolicyPtrInput {
+	return (*trainingTaskSchedulePolicyPtrType)(v)
+}
+
+func (*trainingTaskSchedulePolicyPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskSchedulePolicy)(nil)).Elem()
+}
+
+func (i *trainingTaskSchedulePolicyPtrType) ToTrainingTaskSchedulePolicyPtrOutput() TrainingTaskSchedulePolicyPtrOutput {
+	return i.ToTrainingTaskSchedulePolicyPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskSchedulePolicyPtrType) ToTrainingTaskSchedulePolicyPtrOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskSchedulePolicyPtrOutput)
+}
+
+type TrainingTaskSchedulePolicyOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskSchedulePolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskSchedulePolicy)(nil)).Elem()
+}
+
+func (o TrainingTaskSchedulePolicyOutput) ToTrainingTaskSchedulePolicyOutput() TrainingTaskSchedulePolicyOutput {
+	return o
+}
+
+func (o TrainingTaskSchedulePolicyOutput) ToTrainingTaskSchedulePolicyOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyOutput {
+	return o
+}
+
+func (o TrainingTaskSchedulePolicyOutput) ToTrainingTaskSchedulePolicyPtrOutput() TrainingTaskSchedulePolicyPtrOutput {
+	return o.ToTrainingTaskSchedulePolicyPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskSchedulePolicyOutput) ToTrainingTaskSchedulePolicyPtrOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskSchedulePolicy) *TrainingTaskSchedulePolicy {
+		return &v
+	}).(TrainingTaskSchedulePolicyPtrOutput)
+}
+
+// Number of abnormal restarts. Value range: [0, 100]. Note: this field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskSchedulePolicyOutput) BackOffLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskSchedulePolicy) *int { return v.BackOffLimit }).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable node failure as a restart trigger. Default value: false. true means node-failure triggering is enabled; false means disabled (default). Effective condition: it must be true together with DisableTaskFailureAsRestartTrigger. Behavior once effective: on task failure the node failure is confirmed first, and the task restarts only after the confirmation; if the confirmation times out, no restart happens. When not both true (including this field alone being true), the task restarts on failure.
+func (o TrainingTaskSchedulePolicyOutput) CheckNodeFailureAsRestartTrigger() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskSchedulePolicy) *bool { return v.CheckNodeFailureAsRestartTrigger }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to support cross-resource-group scheduling. Default value: false. When enabled, the task scheduling policy carries the cross-resource-group scheduling flag.
+func (o TrainingTaskSchedulePolicyOutput) CrossResourceGroupScheduling() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskSchedulePolicy) *bool { return v.CrossResourceGroupScheduling }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to disable task failure as a restart trigger. Default value: false. true means task-failure-triggered restart is disabled; false means enabled (default: the task restarts on failure). Setting this field alone to true does not disable the restart; the task still restarts on failure. Only when both this field and CheckNodeFailureAsRestartTrigger are true does the trigger change to node failure (see that field for the rule).
+func (o TrainingTaskSchedulePolicyOutput) DisableTaskFailureAsRestartTrigger() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskSchedulePolicy) *bool { return v.DisableTaskFailureAsRestartTrigger }).(pulumi.BoolPtrOutput)
+}
+
+// Task priority. Valid values: p0~p9, where p0 is the highest and p9 is the lowest. Note: this field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskSchedulePolicyOutput) PriorityClass() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskSchedulePolicy) *string { return v.PriorityClass }).(pulumi.StringPtrOutput)
+}
+
+// Resource reservation configuration for restarts.
+func (o TrainingTaskSchedulePolicyOutput) ResourceReservationConfig() TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return o.ApplyT(func(v TrainingTaskSchedulePolicy) *TrainingTaskSchedulePolicyResourceReservationConfig {
+		return v.ResourceReservationConfig
+	}).(TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput)
+}
+
+type TrainingTaskSchedulePolicyPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskSchedulePolicyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskSchedulePolicy)(nil)).Elem()
+}
+
+func (o TrainingTaskSchedulePolicyPtrOutput) ToTrainingTaskSchedulePolicyPtrOutput() TrainingTaskSchedulePolicyPtrOutput {
+	return o
+}
+
+func (o TrainingTaskSchedulePolicyPtrOutput) ToTrainingTaskSchedulePolicyPtrOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyPtrOutput {
+	return o
+}
+
+func (o TrainingTaskSchedulePolicyPtrOutput) Elem() TrainingTaskSchedulePolicyOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicy) TrainingTaskSchedulePolicy {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskSchedulePolicy
+		return ret
+	}).(TrainingTaskSchedulePolicyOutput)
+}
+
+// Number of abnormal restarts. Value range: [0, 100]. Note: this field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskSchedulePolicyPtrOutput) BackOffLimit() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicy) *int {
+		if v == nil {
+			return nil
+		}
+		return v.BackOffLimit
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whether to enable node failure as a restart trigger. Default value: false. true means node-failure triggering is enabled; false means disabled (default). Effective condition: it must be true together with DisableTaskFailureAsRestartTrigger. Behavior once effective: on task failure the node failure is confirmed first, and the task restarts only after the confirmation; if the confirmation times out, no restart happens. When not both true (including this field alone being true), the task restarts on failure.
+func (o TrainingTaskSchedulePolicyPtrOutput) CheckNodeFailureAsRestartTrigger() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CheckNodeFailureAsRestartTrigger
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to support cross-resource-group scheduling. Default value: false. When enabled, the task scheduling policy carries the cross-resource-group scheduling flag.
+func (o TrainingTaskSchedulePolicyPtrOutput) CrossResourceGroupScheduling() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CrossResourceGroupScheduling
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to disable task failure as a restart trigger. Default value: false. true means task-failure-triggered restart is disabled; false means enabled (default: the task restarts on failure). Setting this field alone to true does not disable the restart; the task still restarts on failure. Only when both this field and CheckNodeFailureAsRestartTrigger are true does the trigger change to node failure (see that field for the rule).
+func (o TrainingTaskSchedulePolicyPtrOutput) DisableTaskFailureAsRestartTrigger() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicy) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.DisableTaskFailureAsRestartTrigger
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Task priority. Valid values: p0~p9, where p0 is the highest and p9 is the lowest. Note: this field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskSchedulePolicyPtrOutput) PriorityClass() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicy) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PriorityClass
+	}).(pulumi.StringPtrOutput)
+}
+
+// Resource reservation configuration for restarts.
+func (o TrainingTaskSchedulePolicyPtrOutput) ResourceReservationConfig() TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicy) *TrainingTaskSchedulePolicyResourceReservationConfig {
+		if v == nil {
+			return nil
+		}
+		return v.ResourceReservationConfig
+	}).(TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput)
+}
+
+type TrainingTaskSchedulePolicyResourceReservationConfig struct {
+	// Whether to enable reserving resources on restart. Default value: false. When enabled, the nodes occupied by the original task are reserved for the new task on automatic restart, for the duration specified by ReserveDurationInHours; the reservation is released automatically once the new task starts scheduling.
+	Enable bool `pulumi:"enable"`
+	// Retention duration of the reserved resources. Value range: [1, 9999]. Unit: hours. Effective only when Enable is true; when Enable is true, this value must be greater than 0.
+	ReserveDurationInHours *int `pulumi:"reserveDurationInHours"`
+}
+
+// TrainingTaskSchedulePolicyResourceReservationConfigInput is an input type that accepts TrainingTaskSchedulePolicyResourceReservationConfigArgs and TrainingTaskSchedulePolicyResourceReservationConfigOutput values.
+// You can construct a concrete instance of `TrainingTaskSchedulePolicyResourceReservationConfigInput` via:
+//
+//	TrainingTaskSchedulePolicyResourceReservationConfigArgs{...}
+type TrainingTaskSchedulePolicyResourceReservationConfigInput interface {
+	pulumi.Input
+
+	ToTrainingTaskSchedulePolicyResourceReservationConfigOutput() TrainingTaskSchedulePolicyResourceReservationConfigOutput
+	ToTrainingTaskSchedulePolicyResourceReservationConfigOutputWithContext(context.Context) TrainingTaskSchedulePolicyResourceReservationConfigOutput
+}
+
+type TrainingTaskSchedulePolicyResourceReservationConfigArgs struct {
+	// Whether to enable reserving resources on restart. Default value: false. When enabled, the nodes occupied by the original task are reserved for the new task on automatic restart, for the duration specified by ReserveDurationInHours; the reservation is released automatically once the new task starts scheduling.
+	Enable pulumi.BoolInput `pulumi:"enable"`
+	// Retention duration of the reserved resources. Value range: [1, 9999]. Unit: hours. Effective only when Enable is true; when Enable is true, this value must be greater than 0.
+	ReserveDurationInHours pulumi.IntPtrInput `pulumi:"reserveDurationInHours"`
+}
+
+func (TrainingTaskSchedulePolicyResourceReservationConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskSchedulePolicyResourceReservationConfig)(nil)).Elem()
+}
+
+func (i TrainingTaskSchedulePolicyResourceReservationConfigArgs) ToTrainingTaskSchedulePolicyResourceReservationConfigOutput() TrainingTaskSchedulePolicyResourceReservationConfigOutput {
+	return i.ToTrainingTaskSchedulePolicyResourceReservationConfigOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskSchedulePolicyResourceReservationConfigArgs) ToTrainingTaskSchedulePolicyResourceReservationConfigOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyResourceReservationConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskSchedulePolicyResourceReservationConfigOutput)
+}
+
+func (i TrainingTaskSchedulePolicyResourceReservationConfigArgs) ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutput() TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return i.ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskSchedulePolicyResourceReservationConfigArgs) ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskSchedulePolicyResourceReservationConfigOutput).ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskSchedulePolicyResourceReservationConfigPtrInput is an input type that accepts TrainingTaskSchedulePolicyResourceReservationConfigArgs, TrainingTaskSchedulePolicyResourceReservationConfigPtr and TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskSchedulePolicyResourceReservationConfigPtrInput` via:
+//
+//	        TrainingTaskSchedulePolicyResourceReservationConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskSchedulePolicyResourceReservationConfigPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutput() TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput
+	ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutputWithContext(context.Context) TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput
+}
+
+type trainingTaskSchedulePolicyResourceReservationConfigPtrType TrainingTaskSchedulePolicyResourceReservationConfigArgs
+
+func TrainingTaskSchedulePolicyResourceReservationConfigPtr(v *TrainingTaskSchedulePolicyResourceReservationConfigArgs) TrainingTaskSchedulePolicyResourceReservationConfigPtrInput {
+	return (*trainingTaskSchedulePolicyResourceReservationConfigPtrType)(v)
+}
+
+func (*trainingTaskSchedulePolicyResourceReservationConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskSchedulePolicyResourceReservationConfig)(nil)).Elem()
+}
+
+func (i *trainingTaskSchedulePolicyResourceReservationConfigPtrType) ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutput() TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return i.ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskSchedulePolicyResourceReservationConfigPtrType) ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput)
+}
+
+type TrainingTaskSchedulePolicyResourceReservationConfigOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskSchedulePolicyResourceReservationConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskSchedulePolicyResourceReservationConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskSchedulePolicyResourceReservationConfigOutput) ToTrainingTaskSchedulePolicyResourceReservationConfigOutput() TrainingTaskSchedulePolicyResourceReservationConfigOutput {
+	return o
+}
+
+func (o TrainingTaskSchedulePolicyResourceReservationConfigOutput) ToTrainingTaskSchedulePolicyResourceReservationConfigOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyResourceReservationConfigOutput {
+	return o
+}
+
+func (o TrainingTaskSchedulePolicyResourceReservationConfigOutput) ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutput() TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return o.ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskSchedulePolicyResourceReservationConfigOutput) ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskSchedulePolicyResourceReservationConfig) *TrainingTaskSchedulePolicyResourceReservationConfig {
+		return &v
+	}).(TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput)
+}
+
+// Whether to enable reserving resources on restart. Default value: false. When enabled, the nodes occupied by the original task are reserved for the new task on automatic restart, for the duration specified by ReserveDurationInHours; the reservation is released automatically once the new task starts scheduling.
+func (o TrainingTaskSchedulePolicyResourceReservationConfigOutput) Enable() pulumi.BoolOutput {
+	return o.ApplyT(func(v TrainingTaskSchedulePolicyResourceReservationConfig) bool { return v.Enable }).(pulumi.BoolOutput)
+}
+
+// Retention duration of the reserved resources. Value range: [1, 9999]. Unit: hours. Effective only when Enable is true; when Enable is true, this value must be greater than 0.
+func (o TrainingTaskSchedulePolicyResourceReservationConfigOutput) ReserveDurationInHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskSchedulePolicyResourceReservationConfig) *int { return v.ReserveDurationInHours }).(pulumi.IntPtrOutput)
+}
+
+type TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskSchedulePolicyResourceReservationConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput) ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutput() TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput) ToTrainingTaskSchedulePolicyResourceReservationConfigPtrOutputWithContext(ctx context.Context) TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput) Elem() TrainingTaskSchedulePolicyResourceReservationConfigOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicyResourceReservationConfig) TrainingTaskSchedulePolicyResourceReservationConfig {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskSchedulePolicyResourceReservationConfig
+		return ret
+	}).(TrainingTaskSchedulePolicyResourceReservationConfigOutput)
+}
+
+// Whether to enable reserving resources on restart. Default value: false. When enabled, the nodes occupied by the original task are reserved for the new task on automatic restart, for the duration specified by ReserveDurationInHours; the reservation is released automatically once the new task starts scheduling.
+func (o TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput) Enable() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicyResourceReservationConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enable
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Retention duration of the reserved resources. Value range: [1, 9999]. Unit: hours. Effective only when Enable is true; when Enable is true, this value must be greater than 0.
+func (o TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput) ReserveDurationInHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskSchedulePolicyResourceReservationConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ReserveDurationInHours
+	}).(pulumi.IntPtrOutput)
+}
+
+type TrainingTaskStartCmdInfo struct {
+	// Startup command for ps nodes.
+	PsStartCmd *string `pulumi:"psStartCmd"`
+	// Startup command.
+	StartCmd *string `pulumi:"startCmd"`
+	// Startup command for Worker nodes.
+	WorkerStartCmd *string `pulumi:"workerStartCmd"`
+}
+
+// TrainingTaskStartCmdInfoInput is an input type that accepts TrainingTaskStartCmdInfoArgs and TrainingTaskStartCmdInfoOutput values.
+// You can construct a concrete instance of `TrainingTaskStartCmdInfoInput` via:
+//
+//	TrainingTaskStartCmdInfoArgs{...}
+type TrainingTaskStartCmdInfoInput interface {
+	pulumi.Input
+
+	ToTrainingTaskStartCmdInfoOutput() TrainingTaskStartCmdInfoOutput
+	ToTrainingTaskStartCmdInfoOutputWithContext(context.Context) TrainingTaskStartCmdInfoOutput
+}
+
+type TrainingTaskStartCmdInfoArgs struct {
+	// Startup command for ps nodes.
+	PsStartCmd pulumi.StringPtrInput `pulumi:"psStartCmd"`
+	// Startup command.
+	StartCmd pulumi.StringPtrInput `pulumi:"startCmd"`
+	// Startup command for Worker nodes.
+	WorkerStartCmd pulumi.StringPtrInput `pulumi:"workerStartCmd"`
+}
+
+func (TrainingTaskStartCmdInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskStartCmdInfo)(nil)).Elem()
+}
+
+func (i TrainingTaskStartCmdInfoArgs) ToTrainingTaskStartCmdInfoOutput() TrainingTaskStartCmdInfoOutput {
+	return i.ToTrainingTaskStartCmdInfoOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskStartCmdInfoArgs) ToTrainingTaskStartCmdInfoOutputWithContext(ctx context.Context) TrainingTaskStartCmdInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskStartCmdInfoOutput)
+}
+
+func (i TrainingTaskStartCmdInfoArgs) ToTrainingTaskStartCmdInfoPtrOutput() TrainingTaskStartCmdInfoPtrOutput {
+	return i.ToTrainingTaskStartCmdInfoPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskStartCmdInfoArgs) ToTrainingTaskStartCmdInfoPtrOutputWithContext(ctx context.Context) TrainingTaskStartCmdInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskStartCmdInfoOutput).ToTrainingTaskStartCmdInfoPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskStartCmdInfoPtrInput is an input type that accepts TrainingTaskStartCmdInfoArgs, TrainingTaskStartCmdInfoPtr and TrainingTaskStartCmdInfoPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskStartCmdInfoPtrInput` via:
+//
+//	        TrainingTaskStartCmdInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskStartCmdInfoPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskStartCmdInfoPtrOutput() TrainingTaskStartCmdInfoPtrOutput
+	ToTrainingTaskStartCmdInfoPtrOutputWithContext(context.Context) TrainingTaskStartCmdInfoPtrOutput
+}
+
+type trainingTaskStartCmdInfoPtrType TrainingTaskStartCmdInfoArgs
+
+func TrainingTaskStartCmdInfoPtr(v *TrainingTaskStartCmdInfoArgs) TrainingTaskStartCmdInfoPtrInput {
+	return (*trainingTaskStartCmdInfoPtrType)(v)
+}
+
+func (*trainingTaskStartCmdInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskStartCmdInfo)(nil)).Elem()
+}
+
+func (i *trainingTaskStartCmdInfoPtrType) ToTrainingTaskStartCmdInfoPtrOutput() TrainingTaskStartCmdInfoPtrOutput {
+	return i.ToTrainingTaskStartCmdInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskStartCmdInfoPtrType) ToTrainingTaskStartCmdInfoPtrOutputWithContext(ctx context.Context) TrainingTaskStartCmdInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskStartCmdInfoPtrOutput)
+}
+
+type TrainingTaskStartCmdInfoOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskStartCmdInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskStartCmdInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskStartCmdInfoOutput) ToTrainingTaskStartCmdInfoOutput() TrainingTaskStartCmdInfoOutput {
+	return o
+}
+
+func (o TrainingTaskStartCmdInfoOutput) ToTrainingTaskStartCmdInfoOutputWithContext(ctx context.Context) TrainingTaskStartCmdInfoOutput {
+	return o
+}
+
+func (o TrainingTaskStartCmdInfoOutput) ToTrainingTaskStartCmdInfoPtrOutput() TrainingTaskStartCmdInfoPtrOutput {
+	return o.ToTrainingTaskStartCmdInfoPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskStartCmdInfoOutput) ToTrainingTaskStartCmdInfoPtrOutputWithContext(ctx context.Context) TrainingTaskStartCmdInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskStartCmdInfo) *TrainingTaskStartCmdInfo {
+		return &v
+	}).(TrainingTaskStartCmdInfoPtrOutput)
+}
+
+// Startup command for ps nodes.
+func (o TrainingTaskStartCmdInfoOutput) PsStartCmd() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskStartCmdInfo) *string { return v.PsStartCmd }).(pulumi.StringPtrOutput)
+}
+
+// Startup command.
+func (o TrainingTaskStartCmdInfoOutput) StartCmd() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskStartCmdInfo) *string { return v.StartCmd }).(pulumi.StringPtrOutput)
+}
+
+// Startup command for Worker nodes.
+func (o TrainingTaskStartCmdInfoOutput) WorkerStartCmd() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskStartCmdInfo) *string { return v.WorkerStartCmd }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskStartCmdInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskStartCmdInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskStartCmdInfo)(nil)).Elem()
+}
+
+func (o TrainingTaskStartCmdInfoPtrOutput) ToTrainingTaskStartCmdInfoPtrOutput() TrainingTaskStartCmdInfoPtrOutput {
+	return o
+}
+
+func (o TrainingTaskStartCmdInfoPtrOutput) ToTrainingTaskStartCmdInfoPtrOutputWithContext(ctx context.Context) TrainingTaskStartCmdInfoPtrOutput {
+	return o
+}
+
+func (o TrainingTaskStartCmdInfoPtrOutput) Elem() TrainingTaskStartCmdInfoOutput {
+	return o.ApplyT(func(v *TrainingTaskStartCmdInfo) TrainingTaskStartCmdInfo {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskStartCmdInfo
+		return ret
+	}).(TrainingTaskStartCmdInfoOutput)
+}
+
+// Startup command for ps nodes.
+func (o TrainingTaskStartCmdInfoPtrOutput) PsStartCmd() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskStartCmdInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PsStartCmd
+	}).(pulumi.StringPtrOutput)
+}
+
+// Startup command.
+func (o TrainingTaskStartCmdInfoPtrOutput) StartCmd() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskStartCmdInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StartCmd
+	}).(pulumi.StringPtrOutput)
+}
+
+// Startup command for Worker nodes.
+func (o TrainingTaskStartCmdInfoPtrOutput) WorkerStartCmd() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskStartCmdInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.WorkerStartCmd
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskTag struct {
+	// Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// TrainingTaskTagInput is an input type that accepts TrainingTaskTagArgs and TrainingTaskTagOutput values.
+// You can construct a concrete instance of `TrainingTaskTagInput` via:
+//
+//	TrainingTaskTagArgs{...}
+type TrainingTaskTagInput interface {
+	pulumi.Input
+
+	ToTrainingTaskTagOutput() TrainingTaskTagOutput
+	ToTrainingTaskTagOutputWithContext(context.Context) TrainingTaskTagOutput
+}
+
+type TrainingTaskTagArgs struct {
+	// Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (TrainingTaskTagArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskTag)(nil)).Elem()
+}
+
+func (i TrainingTaskTagArgs) ToTrainingTaskTagOutput() TrainingTaskTagOutput {
+	return i.ToTrainingTaskTagOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskTagArgs) ToTrainingTaskTagOutputWithContext(ctx context.Context) TrainingTaskTagOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskTagOutput)
+}
+
+// TrainingTaskTagArrayInput is an input type that accepts TrainingTaskTagArray and TrainingTaskTagArrayOutput values.
+// You can construct a concrete instance of `TrainingTaskTagArrayInput` via:
+//
+//	TrainingTaskTagArray{ TrainingTaskTagArgs{...} }
+type TrainingTaskTagArrayInput interface {
+	pulumi.Input
+
+	ToTrainingTaskTagArrayOutput() TrainingTaskTagArrayOutput
+	ToTrainingTaskTagArrayOutputWithContext(context.Context) TrainingTaskTagArrayOutput
+}
+
+type TrainingTaskTagArray []TrainingTaskTagInput
+
+func (TrainingTaskTagArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskTag)(nil)).Elem()
+}
+
+func (i TrainingTaskTagArray) ToTrainingTaskTagArrayOutput() TrainingTaskTagArrayOutput {
+	return i.ToTrainingTaskTagArrayOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskTagArray) ToTrainingTaskTagArrayOutputWithContext(ctx context.Context) TrainingTaskTagArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskTagArrayOutput)
+}
+
+type TrainingTaskTagOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskTagOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskTag)(nil)).Elem()
+}
+
+func (o TrainingTaskTagOutput) ToTrainingTaskTagOutput() TrainingTaskTagOutput {
+	return o
+}
+
+func (o TrainingTaskTagOutput) ToTrainingTaskTagOutputWithContext(ctx context.Context) TrainingTaskTagOutput {
+	return o
+}
+
+// Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskTagOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskTag) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+func (o TrainingTaskTagOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v TrainingTaskTag) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type TrainingTaskTagArrayOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskTagArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TrainingTaskTag)(nil)).Elem()
+}
+
+func (o TrainingTaskTagArrayOutput) ToTrainingTaskTagArrayOutput() TrainingTaskTagArrayOutput {
+	return o
+}
+
+func (o TrainingTaskTagArrayOutput) ToTrainingTaskTagArrayOutputWithContext(ctx context.Context) TrainingTaskTagArrayOutput {
+	return o
+}
+
+func (o TrainingTaskTagArrayOutput) Index(i pulumi.IntInput) TrainingTaskTagOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TrainingTaskTag {
+		return vs[0].([]TrainingTaskTag)[vs[1].(int)]
+	}).(TrainingTaskTagOutput)
+}
+
+type TrainingTaskTimeouts struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+	Create *string `pulumi:"create"`
+}
+
+// TrainingTaskTimeoutsInput is an input type that accepts TrainingTaskTimeoutsArgs and TrainingTaskTimeoutsOutput values.
+// You can construct a concrete instance of `TrainingTaskTimeoutsInput` via:
+//
+//	TrainingTaskTimeoutsArgs{...}
+type TrainingTaskTimeoutsInput interface {
+	pulumi.Input
+
+	ToTrainingTaskTimeoutsOutput() TrainingTaskTimeoutsOutput
+	ToTrainingTaskTimeoutsOutputWithContext(context.Context) TrainingTaskTimeoutsOutput
+}
+
+type TrainingTaskTimeoutsArgs struct {
+	// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+}
+
+func (TrainingTaskTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskTimeouts)(nil)).Elem()
+}
+
+func (i TrainingTaskTimeoutsArgs) ToTrainingTaskTimeoutsOutput() TrainingTaskTimeoutsOutput {
+	return i.ToTrainingTaskTimeoutsOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskTimeoutsArgs) ToTrainingTaskTimeoutsOutputWithContext(ctx context.Context) TrainingTaskTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskTimeoutsOutput)
+}
+
+func (i TrainingTaskTimeoutsArgs) ToTrainingTaskTimeoutsPtrOutput() TrainingTaskTimeoutsPtrOutput {
+	return i.ToTrainingTaskTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskTimeoutsArgs) ToTrainingTaskTimeoutsPtrOutputWithContext(ctx context.Context) TrainingTaskTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskTimeoutsOutput).ToTrainingTaskTimeoutsPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskTimeoutsPtrInput is an input type that accepts TrainingTaskTimeoutsArgs, TrainingTaskTimeoutsPtr and TrainingTaskTimeoutsPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskTimeoutsPtrInput` via:
+//
+//	        TrainingTaskTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskTimeoutsPtrOutput() TrainingTaskTimeoutsPtrOutput
+	ToTrainingTaskTimeoutsPtrOutputWithContext(context.Context) TrainingTaskTimeoutsPtrOutput
+}
+
+type trainingTaskTimeoutsPtrType TrainingTaskTimeoutsArgs
+
+func TrainingTaskTimeoutsPtr(v *TrainingTaskTimeoutsArgs) TrainingTaskTimeoutsPtrInput {
+	return (*trainingTaskTimeoutsPtrType)(v)
+}
+
+func (*trainingTaskTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskTimeouts)(nil)).Elem()
+}
+
+func (i *trainingTaskTimeoutsPtrType) ToTrainingTaskTimeoutsPtrOutput() TrainingTaskTimeoutsPtrOutput {
+	return i.ToTrainingTaskTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskTimeoutsPtrType) ToTrainingTaskTimeoutsPtrOutputWithContext(ctx context.Context) TrainingTaskTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskTimeoutsPtrOutput)
+}
+
+type TrainingTaskTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskTimeouts)(nil)).Elem()
+}
+
+func (o TrainingTaskTimeoutsOutput) ToTrainingTaskTimeoutsOutput() TrainingTaskTimeoutsOutput {
+	return o
+}
+
+func (o TrainingTaskTimeoutsOutput) ToTrainingTaskTimeoutsOutputWithContext(ctx context.Context) TrainingTaskTimeoutsOutput {
+	return o
+}
+
+func (o TrainingTaskTimeoutsOutput) ToTrainingTaskTimeoutsPtrOutput() TrainingTaskTimeoutsPtrOutput {
+	return o.ToTrainingTaskTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskTimeoutsOutput) ToTrainingTaskTimeoutsPtrOutputWithContext(ctx context.Context) TrainingTaskTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskTimeouts) *TrainingTaskTimeouts {
+		return &v
+	}).(TrainingTaskTimeoutsPtrOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+func (o TrainingTaskTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrainingTaskTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskTimeouts)(nil)).Elem()
+}
+
+func (o TrainingTaskTimeoutsPtrOutput) ToTrainingTaskTimeoutsPtrOutput() TrainingTaskTimeoutsPtrOutput {
+	return o
+}
+
+func (o TrainingTaskTimeoutsPtrOutput) ToTrainingTaskTimeoutsPtrOutputWithContext(ctx context.Context) TrainingTaskTimeoutsPtrOutput {
+	return o
+}
+
+func (o TrainingTaskTimeoutsPtrOutput) Elem() TrainingTaskTimeoutsOutput {
+	return o.ApplyT(func(v *TrainingTaskTimeouts) TrainingTaskTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskTimeouts
+		return ret
+	}).(TrainingTaskTimeoutsOutput)
+}
+
+// A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+func (o TrainingTaskTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+type TrainingTaskTrainToolConfig struct {
+	// Whether to enable Hang detection. Default value: false.
+	EnableHangMonitor *bool `pulumi:"enableHangMonitor"`
+	// Whether to enable training profiling. Default value: false. It can only be specified when the task is created and cannot be modified while the task is running; task restarts reuse the value specified at creation.
+	EnableProfiling *bool `pulumi:"enableProfiling"`
+	// Node list for Hang detection.
+	HangMonitorNodes []string `pulumi:"hangMonitorNodes"`
+	// Hang timeout. Value range: [1, 14400]. Unit: minutes.
+	LogHangTimeoutInMinute *int `pulumi:"logHangTimeoutInMinute"`
+}
+
+// TrainingTaskTrainToolConfigInput is an input type that accepts TrainingTaskTrainToolConfigArgs and TrainingTaskTrainToolConfigOutput values.
+// You can construct a concrete instance of `TrainingTaskTrainToolConfigInput` via:
+//
+//	TrainingTaskTrainToolConfigArgs{...}
+type TrainingTaskTrainToolConfigInput interface {
+	pulumi.Input
+
+	ToTrainingTaskTrainToolConfigOutput() TrainingTaskTrainToolConfigOutput
+	ToTrainingTaskTrainToolConfigOutputWithContext(context.Context) TrainingTaskTrainToolConfigOutput
+}
+
+type TrainingTaskTrainToolConfigArgs struct {
+	// Whether to enable Hang detection. Default value: false.
+	EnableHangMonitor pulumi.BoolPtrInput `pulumi:"enableHangMonitor"`
+	// Whether to enable training profiling. Default value: false. It can only be specified when the task is created and cannot be modified while the task is running; task restarts reuse the value specified at creation.
+	EnableProfiling pulumi.BoolPtrInput `pulumi:"enableProfiling"`
+	// Node list for Hang detection.
+	HangMonitorNodes pulumi.StringArrayInput `pulumi:"hangMonitorNodes"`
+	// Hang timeout. Value range: [1, 14400]. Unit: minutes.
+	LogHangTimeoutInMinute pulumi.IntPtrInput `pulumi:"logHangTimeoutInMinute"`
+}
+
+func (TrainingTaskTrainToolConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskTrainToolConfig)(nil)).Elem()
+}
+
+func (i TrainingTaskTrainToolConfigArgs) ToTrainingTaskTrainToolConfigOutput() TrainingTaskTrainToolConfigOutput {
+	return i.ToTrainingTaskTrainToolConfigOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskTrainToolConfigArgs) ToTrainingTaskTrainToolConfigOutputWithContext(ctx context.Context) TrainingTaskTrainToolConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskTrainToolConfigOutput)
+}
+
+func (i TrainingTaskTrainToolConfigArgs) ToTrainingTaskTrainToolConfigPtrOutput() TrainingTaskTrainToolConfigPtrOutput {
+	return i.ToTrainingTaskTrainToolConfigPtrOutputWithContext(context.Background())
+}
+
+func (i TrainingTaskTrainToolConfigArgs) ToTrainingTaskTrainToolConfigPtrOutputWithContext(ctx context.Context) TrainingTaskTrainToolConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskTrainToolConfigOutput).ToTrainingTaskTrainToolConfigPtrOutputWithContext(ctx)
+}
+
+// TrainingTaskTrainToolConfigPtrInput is an input type that accepts TrainingTaskTrainToolConfigArgs, TrainingTaskTrainToolConfigPtr and TrainingTaskTrainToolConfigPtrOutput values.
+// You can construct a concrete instance of `TrainingTaskTrainToolConfigPtrInput` via:
+//
+//	        TrainingTaskTrainToolConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type TrainingTaskTrainToolConfigPtrInput interface {
+	pulumi.Input
+
+	ToTrainingTaskTrainToolConfigPtrOutput() TrainingTaskTrainToolConfigPtrOutput
+	ToTrainingTaskTrainToolConfigPtrOutputWithContext(context.Context) TrainingTaskTrainToolConfigPtrOutput
+}
+
+type trainingTaskTrainToolConfigPtrType TrainingTaskTrainToolConfigArgs
+
+func TrainingTaskTrainToolConfigPtr(v *TrainingTaskTrainToolConfigArgs) TrainingTaskTrainToolConfigPtrInput {
+	return (*trainingTaskTrainToolConfigPtrType)(v)
+}
+
+func (*trainingTaskTrainToolConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskTrainToolConfig)(nil)).Elem()
+}
+
+func (i *trainingTaskTrainToolConfigPtrType) ToTrainingTaskTrainToolConfigPtrOutput() TrainingTaskTrainToolConfigPtrOutput {
+	return i.ToTrainingTaskTrainToolConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *trainingTaskTrainToolConfigPtrType) ToTrainingTaskTrainToolConfigPtrOutputWithContext(ctx context.Context) TrainingTaskTrainToolConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TrainingTaskTrainToolConfigPtrOutput)
+}
+
+type TrainingTaskTrainToolConfigOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskTrainToolConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TrainingTaskTrainToolConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskTrainToolConfigOutput) ToTrainingTaskTrainToolConfigOutput() TrainingTaskTrainToolConfigOutput {
+	return o
+}
+
+func (o TrainingTaskTrainToolConfigOutput) ToTrainingTaskTrainToolConfigOutputWithContext(ctx context.Context) TrainingTaskTrainToolConfigOutput {
+	return o
+}
+
+func (o TrainingTaskTrainToolConfigOutput) ToTrainingTaskTrainToolConfigPtrOutput() TrainingTaskTrainToolConfigPtrOutput {
+	return o.ToTrainingTaskTrainToolConfigPtrOutputWithContext(context.Background())
+}
+
+func (o TrainingTaskTrainToolConfigOutput) ToTrainingTaskTrainToolConfigPtrOutputWithContext(ctx context.Context) TrainingTaskTrainToolConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TrainingTaskTrainToolConfig) *TrainingTaskTrainToolConfig {
+		return &v
+	}).(TrainingTaskTrainToolConfigPtrOutput)
+}
+
+// Whether to enable Hang detection. Default value: false.
+func (o TrainingTaskTrainToolConfigOutput) EnableHangMonitor() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskTrainToolConfig) *bool { return v.EnableHangMonitor }).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable training profiling. Default value: false. It can only be specified when the task is created and cannot be modified while the task is running; task restarts reuse the value specified at creation.
+func (o TrainingTaskTrainToolConfigOutput) EnableProfiling() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v TrainingTaskTrainToolConfig) *bool { return v.EnableProfiling }).(pulumi.BoolPtrOutput)
+}
+
+// Node list for Hang detection.
+func (o TrainingTaskTrainToolConfigOutput) HangMonitorNodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TrainingTaskTrainToolConfig) []string { return v.HangMonitorNodes }).(pulumi.StringArrayOutput)
+}
+
+// Hang timeout. Value range: [1, 14400]. Unit: minutes.
+func (o TrainingTaskTrainToolConfigOutput) LogHangTimeoutInMinute() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v TrainingTaskTrainToolConfig) *int { return v.LogHangTimeoutInMinute }).(pulumi.IntPtrOutput)
+}
+
+type TrainingTaskTrainToolConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (TrainingTaskTrainToolConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TrainingTaskTrainToolConfig)(nil)).Elem()
+}
+
+func (o TrainingTaskTrainToolConfigPtrOutput) ToTrainingTaskTrainToolConfigPtrOutput() TrainingTaskTrainToolConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskTrainToolConfigPtrOutput) ToTrainingTaskTrainToolConfigPtrOutputWithContext(ctx context.Context) TrainingTaskTrainToolConfigPtrOutput {
+	return o
+}
+
+func (o TrainingTaskTrainToolConfigPtrOutput) Elem() TrainingTaskTrainToolConfigOutput {
+	return o.ApplyT(func(v *TrainingTaskTrainToolConfig) TrainingTaskTrainToolConfig {
+		if v != nil {
+			return *v
+		}
+		var ret TrainingTaskTrainToolConfig
+		return ret
+	}).(TrainingTaskTrainToolConfigOutput)
+}
+
+// Whether to enable Hang detection. Default value: false.
+func (o TrainingTaskTrainToolConfigPtrOutput) EnableHangMonitor() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskTrainToolConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableHangMonitor
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Whether to enable training profiling. Default value: false. It can only be specified when the task is created and cannot be modified while the task is running; task restarts reuse the value specified at creation.
+func (o TrainingTaskTrainToolConfigPtrOutput) EnableProfiling() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskTrainToolConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnableProfiling
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Node list for Hang detection.
+func (o TrainingTaskTrainToolConfigPtrOutput) HangMonitorNodes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *TrainingTaskTrainToolConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.HangMonitorNodes
+	}).(pulumi.StringArrayOutput)
+}
+
+// Hang timeout. Value range: [1, 14400]. Unit: minutes.
+func (o TrainingTaskTrainToolConfigPtrOutput) LogHangTimeoutInMinute() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *TrainingTaskTrainToolConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return v.LogHangTimeoutInMinute
+	}).(pulumi.IntPtrOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspace struct {
+	// List of tasks occupying resources in the resource group under the current workspace.
+	RunningJobs []GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob `pulumi:"runningJobs"`
+	// TI workspace ID. For a non-default workspace, the workspace ID must be specified; for the default workspace, the workspace ID is not required.
+	TiProjectId string `pulumi:"tiProjectId"`
+	// Workspace name.
+	TiProjectName string `pulumi:"tiProjectName"`
+}
+
+// GetBillingResourceGroupAttachedWorkspacesWorkspaceInput is an input type that accepts GetBillingResourceGroupAttachedWorkspacesWorkspaceArgs and GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupAttachedWorkspacesWorkspaceInput` via:
+//
+//	GetBillingResourceGroupAttachedWorkspacesWorkspaceArgs{...}
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceOutputWithContext(context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceArgs struct {
+	// List of tasks occupying resources in the resource group under the current workspace.
+	RunningJobs GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayInput `pulumi:"runningJobs"`
+	// TI workspace ID. For a non-default workspace, the workspace ID must be specified; for the default workspace, the workspace ID is not required.
+	TiProjectId pulumi.StringInput `pulumi:"tiProjectId"`
+	// Workspace name.
+	TiProjectName pulumi.StringInput `pulumi:"tiProjectName"`
+}
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspace)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceArgs) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput {
+	return i.ToGetBillingResourceGroupAttachedWorkspacesWorkspaceOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceArgs) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput)
+}
+
+// GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayInput is an input type that accepts GetBillingResourceGroupAttachedWorkspacesWorkspaceArray and GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayInput` via:
+//
+//	GetBillingResourceGroupAttachedWorkspacesWorkspaceArray{ GetBillingResourceGroupAttachedWorkspacesWorkspaceArgs{...} }
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutputWithContext(context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceArray []GetBillingResourceGroupAttachedWorkspacesWorkspaceInput
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupAttachedWorkspacesWorkspace)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceArray) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput {
+	return i.ToGetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceArray) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspace)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput {
+	return o
+}
+
+// List of tasks occupying resources in the resource group under the current workspace.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput) RunningJobs() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspace) []GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob {
+		return v.RunningJobs
+	}).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput)
+}
+
+// TI workspace ID. For a non-default workspace, the workspace ID must be specified; for the default workspace, the workspace ID is not required.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput) TiProjectId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspace) string { return v.TiProjectId }).(pulumi.StringOutput)
+}
+
+// Workspace name.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput) TiProjectName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspace) string { return v.TiProjectName }).(pulumi.StringOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupAttachedWorkspacesWorkspace)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupAttachedWorkspacesWorkspace {
+		return vs[0].([]GetBillingResourceGroupAttachedWorkspacesWorkspace)[vs[1].(int)]
+	}).(GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob struct {
+	// Node information to which the task is scheduled.
+	InstanceSets []GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet `pulumi:"instanceSets"`
+	// Names of the Pods started by the task.
+	PodNames []string `pulumi:"podNames"`
+	// Start time.
+	StartTime string `pulumi:"startTime"`
+	// Sub-account UIN of the task creator.
+	SubUin string `pulumi:"subUin"`
+	// Sub-account name of the task creator.
+	SubUinName string `pulumi:"subUinName"`
+	// Task ID.
+	TaskId string `pulumi:"taskId"`
+	// Task name.
+	TaskName string `pulumi:"taskName"`
+	// Resource information occupied by the task.
+	TaskResourceInfos []GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo `pulumi:"taskResourceInfos"`
+	// Task status.
+	TaskStatus string `pulumi:"taskStatus"`
+	// Task type.
+	TaskType string `pulumi:"taskType"`
+}
+
+// GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInput is an input type that accepts GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArgs and GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInput` via:
+//
+//	GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArgs{...}
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutputWithContext(context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArgs struct {
+	// Node information to which the task is scheduled.
+	InstanceSets GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayInput `pulumi:"instanceSets"`
+	// Names of the Pods started by the task.
+	PodNames pulumi.StringArrayInput `pulumi:"podNames"`
+	// Start time.
+	StartTime pulumi.StringInput `pulumi:"startTime"`
+	// Sub-account UIN of the task creator.
+	SubUin pulumi.StringInput `pulumi:"subUin"`
+	// Sub-account name of the task creator.
+	SubUinName pulumi.StringInput `pulumi:"subUinName"`
+	// Task ID.
+	TaskId pulumi.StringInput `pulumi:"taskId"`
+	// Task name.
+	TaskName pulumi.StringInput `pulumi:"taskName"`
+	// Resource information occupied by the task.
+	TaskResourceInfos GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayInput `pulumi:"taskResourceInfos"`
+	// Task status.
+	TaskStatus pulumi.StringInput `pulumi:"taskStatus"`
+	// Task type.
+	TaskType pulumi.StringInput `pulumi:"taskType"`
+}
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArgs) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput {
+	return i.ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArgs) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput)
+}
+
+// GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayInput is an input type that accepts GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArray and GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayInput` via:
+//
+//	GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArray{ GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArgs{...} }
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutputWithContext(context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArray []GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInput
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArray) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput {
+	return i.ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArray) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput {
+	return o
+}
+
+// Node information to which the task is scheduled.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) InstanceSets() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) []GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet {
+		return v.InstanceSets
+	}).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput)
+}
+
+// Names of the Pods started by the task.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) PodNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) []string { return v.PodNames }).(pulumi.StringArrayOutput)
+}
+
+// Start time.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) StartTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) string { return v.StartTime }).(pulumi.StringOutput)
+}
+
+// Sub-account UIN of the task creator.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) SubUin() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) string { return v.SubUin }).(pulumi.StringOutput)
+}
+
+// Sub-account name of the task creator.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) SubUinName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) string { return v.SubUinName }).(pulumi.StringOutput)
+}
+
+// Task ID.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) TaskId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) string { return v.TaskId }).(pulumi.StringOutput)
+}
+
+// Task name.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) TaskName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) string { return v.TaskName }).(pulumi.StringOutput)
+}
+
+// Resource information occupied by the task.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) TaskResourceInfos() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) []GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo {
+		return v.TaskResourceInfos
+	}).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput)
+}
+
+// Task status.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) TaskStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) string { return v.TaskStatus }).(pulumi.StringOutput)
+}
+
+// Task type.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput) TaskType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob) string { return v.TaskType }).(pulumi.StringOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob {
+		return vs[0].([]GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJob)[vs[1].(int)]
+	}).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet struct {
+	// Resource group node ID.
+	InstanceId string `pulumi:"instanceId"`
+	// Resource group node name.
+	InstanceName string `pulumi:"instanceName"`
+}
+
+// GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetInput is an input type that accepts GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArgs and GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetInput` via:
+//
+//	GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArgs{...}
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutputWithContext(context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArgs struct {
+	// Resource group node ID.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// Resource group node name.
+	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+}
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArgs) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput {
+	return i.ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArgs) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput)
+}
+
+// GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayInput is an input type that accepts GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArray and GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayInput` via:
+//
+//	GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArray{ GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArgs{...} }
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutputWithContext(context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArray []GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetInput
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArray) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput {
+	return i.ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArray) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput {
+	return o
+}
+
+// Resource group node ID.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet) string {
+		return v.InstanceId
+	}).(pulumi.StringOutput)
+}
+
+// Resource group node name.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput) InstanceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet) string {
+		return v.InstanceName
+	}).(pulumi.StringOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet {
+		return vs[0].([]GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSet)[vs[1].(int)]
+	}).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo struct {
+	// CPU resource per node, in 1/1000 core.
+	CpuNum int `pulumi:"cpuNum"`
+	// Whether RDMA is enabled.
+	EnableRdma bool `pulumi:"enableRdma"`
+	// Number of GPUs per node, in 1/100 card.
+	GpuNum int `pulumi:"gpuNum"`
+	// GPU type of the node.
+	GpuType string `pulumi:"gpuType"`
+	// Number of nodes.
+	InstanceCount int `pulumi:"instanceCount"`
+	// Memory resource per node, in units of 1 MB.
+	Memory int `pulumi:"memory"`
+}
+
+// GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoInput is an input type that accepts GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArgs and GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoInput` via:
+//
+//	GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArgs{...}
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutputWithContext(context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArgs struct {
+	// CPU resource per node, in 1/1000 core.
+	CpuNum pulumi.IntInput `pulumi:"cpuNum"`
+	// Whether RDMA is enabled.
+	EnableRdma pulumi.BoolInput `pulumi:"enableRdma"`
+	// Number of GPUs per node, in 1/100 card.
+	GpuNum pulumi.IntInput `pulumi:"gpuNum"`
+	// GPU type of the node.
+	GpuType pulumi.StringInput `pulumi:"gpuType"`
+	// Number of nodes.
+	InstanceCount pulumi.IntInput `pulumi:"instanceCount"`
+	// Memory resource per node, in units of 1 MB.
+	Memory pulumi.IntInput `pulumi:"memory"`
+}
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArgs) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput {
+	return i.ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArgs) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput)
+}
+
+// GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayInput is an input type that accepts GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArray and GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayInput` via:
+//
+//	GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArray{ GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArgs{...} }
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput
+	ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutputWithContext(context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArray []GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoInput
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArray) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput {
+	return i.ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArray) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput {
+	return o
+}
+
+// CPU resource per node, in 1/1000 core.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput) CpuNum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo) int {
+		return v.CpuNum
+	}).(pulumi.IntOutput)
+}
+
+// Whether RDMA is enabled.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput) EnableRdma() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo) bool {
+		return v.EnableRdma
+	}).(pulumi.BoolOutput)
+}
+
+// Number of GPUs per node, in 1/100 card.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput) GpuNum() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo) int {
+		return v.GpuNum
+	}).(pulumi.IntOutput)
+}
+
+// GPU type of the node.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput) GpuType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo) string {
+		return v.GpuType
+	}).(pulumi.StringOutput)
+}
+
+// Number of nodes.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput) InstanceCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo) int {
+		return v.InstanceCount
+	}).(pulumi.IntOutput)
+}
+
+// Memory resource per node, in units of 1 MB.
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput) Memory() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo) int {
+		return v.Memory
+	}).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput() GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput) ToGetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo {
+		return vs[0].([]GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfo)[vs[1].(int)]
+	}).(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput)
+}
+
 type GetBillingResourceGroupFilter struct {
 	// Whether to enable fuzzy matching.
 	Fuzzy *bool `pulumi:"fuzzy"`
@@ -9633,6 +21404,2039 @@ func (o GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSetArrayOutpu
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSet {
 		return vs[0].([]GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSet)[vs[1].(int)]
 	}).(GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSetOutput)
+}
+
+type GetBillingResourceGroupsFilter struct {
+	// Whether to enable fuzzy matching.
+	Fuzzy *bool `pulumi:"fuzzy"`
+	// Filter field name.
+	Name *string `pulumi:"name"`
+	// Whether to enable reverse query.
+	Negative *bool `pulumi:"negative"`
+	// Filter field values.
+	Values []string `pulumi:"values"`
+}
+
+// GetBillingResourceGroupsFilterInput is an input type that accepts GetBillingResourceGroupsFilterArgs and GetBillingResourceGroupsFilterOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsFilterInput` via:
+//
+//	GetBillingResourceGroupsFilterArgs{...}
+type GetBillingResourceGroupsFilterInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsFilterOutput() GetBillingResourceGroupsFilterOutput
+	ToGetBillingResourceGroupsFilterOutputWithContext(context.Context) GetBillingResourceGroupsFilterOutput
+}
+
+type GetBillingResourceGroupsFilterArgs struct {
+	// Whether to enable fuzzy matching.
+	Fuzzy pulumi.BoolPtrInput `pulumi:"fuzzy"`
+	// Filter field name.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// Whether to enable reverse query.
+	Negative pulumi.BoolPtrInput `pulumi:"negative"`
+	// Filter field values.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (GetBillingResourceGroupsFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsFilter)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsFilterArgs) ToGetBillingResourceGroupsFilterOutput() GetBillingResourceGroupsFilterOutput {
+	return i.ToGetBillingResourceGroupsFilterOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsFilterArgs) ToGetBillingResourceGroupsFilterOutputWithContext(ctx context.Context) GetBillingResourceGroupsFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsFilterOutput)
+}
+
+// GetBillingResourceGroupsFilterArrayInput is an input type that accepts GetBillingResourceGroupsFilterArray and GetBillingResourceGroupsFilterArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsFilterArrayInput` via:
+//
+//	GetBillingResourceGroupsFilterArray{ GetBillingResourceGroupsFilterArgs{...} }
+type GetBillingResourceGroupsFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsFilterArrayOutput() GetBillingResourceGroupsFilterArrayOutput
+	ToGetBillingResourceGroupsFilterArrayOutputWithContext(context.Context) GetBillingResourceGroupsFilterArrayOutput
+}
+
+type GetBillingResourceGroupsFilterArray []GetBillingResourceGroupsFilterInput
+
+func (GetBillingResourceGroupsFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsFilter)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsFilterArray) ToGetBillingResourceGroupsFilterArrayOutput() GetBillingResourceGroupsFilterArrayOutput {
+	return i.ToGetBillingResourceGroupsFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsFilterArray) ToGetBillingResourceGroupsFilterArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsFilterArrayOutput)
+}
+
+type GetBillingResourceGroupsFilterOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsFilter)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsFilterOutput) ToGetBillingResourceGroupsFilterOutput() GetBillingResourceGroupsFilterOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsFilterOutput) ToGetBillingResourceGroupsFilterOutputWithContext(ctx context.Context) GetBillingResourceGroupsFilterOutput {
+	return o
+}
+
+// Whether to enable fuzzy matching.
+func (o GetBillingResourceGroupsFilterOutput) Fuzzy() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsFilter) *bool { return v.Fuzzy }).(pulumi.BoolPtrOutput)
+}
+
+// Filter field name.
+func (o GetBillingResourceGroupsFilterOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsFilter) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable reverse query.
+func (o GetBillingResourceGroupsFilterOutput) Negative() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsFilter) *bool { return v.Negative }).(pulumi.BoolPtrOutput)
+}
+
+// Filter field values.
+func (o GetBillingResourceGroupsFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type GetBillingResourceGroupsFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsFilter)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsFilterArrayOutput) ToGetBillingResourceGroupsFilterArrayOutput() GetBillingResourceGroupsFilterArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsFilterArrayOutput) ToGetBillingResourceGroupsFilterArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsFilterArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsFilterArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsFilter {
+		return vs[0].([]GetBillingResourceGroupsFilter)[vs[1].(int)]
+	}).(GetBillingResourceGroupsFilterOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSet struct {
+	// Number of available nodes (nodes in running status).
+	FreeInstance int `pulumi:"freeInstance"`
+	// Node information. Note: this field may return null, indicating that no valid values can be obtained.
+	InstanceSets []GetBillingResourceGroupsResourceGroupSetInstanceSet `pulumi:"instanceSets"`
+	// Resource group id.
+	ResourceGroupId string `pulumi:"resourceGroupId"`
+	// Resource group name.
+	ResourceGroupName string `pulumi:"resourceGroupName"`
+	// Tag list. Note: this field may return null, indicating that no valid values can be obtained.
+	TagSets []GetBillingResourceGroupsResourceGroupSetTagSet `pulumi:"tagSets"`
+	// Total number of nodes (all nodes).
+	TotalInstance int `pulumi:"totalInstance"`
+	// Total resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+	TotalResource GetBillingResourceGroupsResourceGroupSetTotalResource `pulumi:"totalResource"`
+	// Used resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+	UsedResource GetBillingResourceGroupsResourceGroupSetUsedResource `pulumi:"usedResource"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetArgs and GetBillingResourceGroupsResourceGroupSetOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetArgs{...}
+type GetBillingResourceGroupsResourceGroupSetInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetOutput() GetBillingResourceGroupsResourceGroupSetOutput
+	ToGetBillingResourceGroupsResourceGroupSetOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetArgs struct {
+	// Number of available nodes (nodes in running status).
+	FreeInstance pulumi.IntInput `pulumi:"freeInstance"`
+	// Node information. Note: this field may return null, indicating that no valid values can be obtained.
+	InstanceSets GetBillingResourceGroupsResourceGroupSetInstanceSetArrayInput `pulumi:"instanceSets"`
+	// Resource group id.
+	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
+	// Resource group name.
+	ResourceGroupName pulumi.StringInput `pulumi:"resourceGroupName"`
+	// Tag list. Note: this field may return null, indicating that no valid values can be obtained.
+	TagSets GetBillingResourceGroupsResourceGroupSetTagSetArrayInput `pulumi:"tagSets"`
+	// Total number of nodes (all nodes).
+	TotalInstance pulumi.IntInput `pulumi:"totalInstance"`
+	// Total resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+	TotalResource GetBillingResourceGroupsResourceGroupSetTotalResourceInput `pulumi:"totalResource"`
+	// Used resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+	UsedResource GetBillingResourceGroupsResourceGroupSetUsedResourceInput `pulumi:"usedResource"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetArgs) ToGetBillingResourceGroupsResourceGroupSetOutput() GetBillingResourceGroupsResourceGroupSetOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetArgs) ToGetBillingResourceGroupsResourceGroupSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetOutput)
+}
+
+// GetBillingResourceGroupsResourceGroupSetArrayInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetArray and GetBillingResourceGroupsResourceGroupSetArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetArrayInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetArray{ GetBillingResourceGroupsResourceGroupSetArgs{...} }
+type GetBillingResourceGroupsResourceGroupSetArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetArrayOutput() GetBillingResourceGroupsResourceGroupSetArrayOutput
+	ToGetBillingResourceGroupsResourceGroupSetArrayOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetArrayOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetArray []GetBillingResourceGroupsResourceGroupSetInput
+
+func (GetBillingResourceGroupsResourceGroupSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetArray) ToGetBillingResourceGroupsResourceGroupSetArrayOutput() GetBillingResourceGroupsResourceGroupSetArrayOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetArray) ToGetBillingResourceGroupsResourceGroupSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetArrayOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetOutput) ToGetBillingResourceGroupsResourceGroupSetOutput() GetBillingResourceGroupsResourceGroupSetOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetOutput) ToGetBillingResourceGroupsResourceGroupSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetOutput {
+	return o
+}
+
+// Number of available nodes (nodes in running status).
+func (o GetBillingResourceGroupsResourceGroupSetOutput) FreeInstance() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSet) int { return v.FreeInstance }).(pulumi.IntOutput)
+}
+
+// Node information. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetOutput) InstanceSets() GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSet) []GetBillingResourceGroupsResourceGroupSetInstanceSet {
+		return v.InstanceSets
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput)
+}
+
+// Resource group id.
+func (o GetBillingResourceGroupsResourceGroupSetOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSet) string { return v.ResourceGroupId }).(pulumi.StringOutput)
+}
+
+// Resource group name.
+func (o GetBillingResourceGroupsResourceGroupSetOutput) ResourceGroupName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSet) string { return v.ResourceGroupName }).(pulumi.StringOutput)
+}
+
+// Tag list. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetOutput) TagSets() GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSet) []GetBillingResourceGroupsResourceGroupSetTagSet {
+		return v.TagSets
+	}).(GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput)
+}
+
+// Total number of nodes (all nodes).
+func (o GetBillingResourceGroupsResourceGroupSetOutput) TotalInstance() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSet) int { return v.TotalInstance }).(pulumi.IntOutput)
+}
+
+// Total resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetOutput) TotalResource() GetBillingResourceGroupsResourceGroupSetTotalResourceOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSet) GetBillingResourceGroupsResourceGroupSetTotalResource {
+		return v.TotalResource
+	}).(GetBillingResourceGroupsResourceGroupSetTotalResourceOutput)
+}
+
+// Used resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetOutput) UsedResource() GetBillingResourceGroupsResourceGroupSetUsedResourceOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSet) GetBillingResourceGroupsResourceGroupSetUsedResource {
+		return v.UsedResource
+	}).(GetBillingResourceGroupsResourceGroupSetUsedResourceOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetArrayOutput() GetBillingResourceGroupsResourceGroupSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsResourceGroupSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsResourceGroupSet {
+		return vs[0].([]GetBillingResourceGroupsResourceGroupSet)[vs[1].(int)]
+	}).(GetBillingResourceGroupsResourceGroupSetOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSet struct {
+	// Whether to auto renew. Note: this field may return null, indicating that no valid values can be obtained.
+	AutoRenew bool `pulumi:"autoRenew"`
+	// Auto renewal flag. Valid values: NOTIFY_AND_MANUAL_RENEW: manual renewal (auto renewal disabled) with expiration notification, NOTIFY_AND_AUTO_RENEW: auto renewal with expiration notification, DISABLE_NOTIFY_AND_MANUAL_RENEW: manual renewal (auto renewal disabled) without expiration notification. Note: this field may return null, indicating that no valid values can be obtained.
+	AutoRenewFlag string `pulumi:"autoRenewFlag"`
+	// Available resources of the node. Note: this field may return null, indicating that no valid values can be obtained.
+	AvailableResource GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource `pulumi:"availableResource"`
+	// Creation time. Note: Beijing time, for example: 2021-12-01 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+	CreateTime string `pulumi:"createTime"`
+	// Managed CVM id.
+	CvmInstanceId string `pulumi:"cvmInstanceId"`
+	// CVM instance type. Note: this field may return null, indicating that no valid values can be obtained.
+	CvmInstanceType string `pulumi:"cvmInstanceType"`
+	// Deployment failure error code. Note: this field may return null, indicating that no valid values can be obtained.
+	ErrCode string `pulumi:"errCode"`
+	// Deployment failure error message. Note: this field may return null, indicating that no valid values can be obtained.
+	ErrMsg string `pulumi:"errMsg"`
+	// Expiration time. Note: Beijing time, for example: 2021-12-11 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+	ExpireTime string `pulumi:"expireTime"`
+	// Resource group node id.
+	InstanceId string `pulumi:"instanceId"`
+	// IP of the resource group node. Note: this field may return null, indicating that no valid values can be obtained.
+	InstanceIp string `pulumi:"instanceIp"`
+	// Name of the resource group node. Note: this field may return null, indicating that no valid values can be obtained.
+	InstanceName string `pulumi:"instanceName"`
+	// Node status. Valid values: DEPLOYING: deploying, RUNNING: running, DEPLOY_FAILED: deployment failed, RELEASING: releasing, RELEASED: released, EXCEPTION: exception, DEBT_OR_EXPIRED: overdue or expired. Note: this field may return null, indicating that no valid values can be obtained.
+	InstanceStatus string `pulumi:"instanceStatus"`
+	// Whether it is isolated.
+	Isolated bool `pulumi:"isolated"`
+	// Repair task information.
+	RepairTaskInfo GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo `pulumi:"repairTaskInfo"`
+	// Billing item alias.
+	SpecAlias string `pulumi:"specAlias"`
+	// Billing item feature list. Note: this field may return null, indicating that no valid values can be obtained.
+	SpecFeatures []string `pulumi:"specFeatures"`
+	// Billing item ID.
+	SpecId string `pulumi:"specId"`
+	// Creator.
+	SubUin string `pulumi:"subUin"`
+	// Total resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+	TotalResource GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource `pulumi:"totalResource"`
+	// Used resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+	UsedResource GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource `pulumi:"usedResource"`
+	// Node availability zone name.
+	ZoneName string `pulumi:"zoneName"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetArgs and GetBillingResourceGroupsResourceGroupSetInstanceSetOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetArgs{...}
+type GetBillingResourceGroupsResourceGroupSetInstanceSetInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetArgs struct {
+	// Whether to auto renew. Note: this field may return null, indicating that no valid values can be obtained.
+	AutoRenew pulumi.BoolInput `pulumi:"autoRenew"`
+	// Auto renewal flag. Valid values: NOTIFY_AND_MANUAL_RENEW: manual renewal (auto renewal disabled) with expiration notification, NOTIFY_AND_AUTO_RENEW: auto renewal with expiration notification, DISABLE_NOTIFY_AND_MANUAL_RENEW: manual renewal (auto renewal disabled) without expiration notification. Note: this field may return null, indicating that no valid values can be obtained.
+	AutoRenewFlag pulumi.StringInput `pulumi:"autoRenewFlag"`
+	// Available resources of the node. Note: this field may return null, indicating that no valid values can be obtained.
+	AvailableResource GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceInput `pulumi:"availableResource"`
+	// Creation time. Note: Beijing time, for example: 2021-12-01 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// Managed CVM id.
+	CvmInstanceId pulumi.StringInput `pulumi:"cvmInstanceId"`
+	// CVM instance type. Note: this field may return null, indicating that no valid values can be obtained.
+	CvmInstanceType pulumi.StringInput `pulumi:"cvmInstanceType"`
+	// Deployment failure error code. Note: this field may return null, indicating that no valid values can be obtained.
+	ErrCode pulumi.StringInput `pulumi:"errCode"`
+	// Deployment failure error message. Note: this field may return null, indicating that no valid values can be obtained.
+	ErrMsg pulumi.StringInput `pulumi:"errMsg"`
+	// Expiration time. Note: Beijing time, for example: 2021-12-11 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
+	// Resource group node id.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// IP of the resource group node. Note: this field may return null, indicating that no valid values can be obtained.
+	InstanceIp pulumi.StringInput `pulumi:"instanceIp"`
+	// Name of the resource group node. Note: this field may return null, indicating that no valid values can be obtained.
+	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// Node status. Valid values: DEPLOYING: deploying, RUNNING: running, DEPLOY_FAILED: deployment failed, RELEASING: releasing, RELEASED: released, EXCEPTION: exception, DEBT_OR_EXPIRED: overdue or expired. Note: this field may return null, indicating that no valid values can be obtained.
+	InstanceStatus pulumi.StringInput `pulumi:"instanceStatus"`
+	// Whether it is isolated.
+	Isolated pulumi.BoolInput `pulumi:"isolated"`
+	// Repair task information.
+	RepairTaskInfo GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoInput `pulumi:"repairTaskInfo"`
+	// Billing item alias.
+	SpecAlias pulumi.StringInput `pulumi:"specAlias"`
+	// Billing item feature list. Note: this field may return null, indicating that no valid values can be obtained.
+	SpecFeatures pulumi.StringArrayInput `pulumi:"specFeatures"`
+	// Billing item ID.
+	SpecId pulumi.StringInput `pulumi:"specId"`
+	// Creator.
+	SubUin pulumi.StringInput `pulumi:"subUin"`
+	// Total resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+	TotalResource GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceInput `pulumi:"totalResource"`
+	// Used resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+	UsedResource GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceInput `pulumi:"usedResource"`
+	// Node availability zone name.
+	ZoneName pulumi.StringInput `pulumi:"zoneName"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetOutput)
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetArrayInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetArray and GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetArrayInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetArray{ GetBillingResourceGroupsResourceGroupSetInstanceSetArgs{...} }
+type GetBillingResourceGroupsResourceGroupSetInstanceSetArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetArray []GetBillingResourceGroupsResourceGroupSetInstanceSetInput
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetInstanceSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetArray) ToGetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetArray) ToGetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetOutput {
+	return o
+}
+
+// Whether to auto renew. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) AutoRenew() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) bool { return v.AutoRenew }).(pulumi.BoolOutput)
+}
+
+// Auto renewal flag. Valid values: NOTIFY_AND_MANUAL_RENEW: manual renewal (auto renewal disabled) with expiration notification, NOTIFY_AND_AUTO_RENEW: auto renewal with expiration notification, DISABLE_NOTIFY_AND_MANUAL_RENEW: manual renewal (auto renewal disabled) without expiration notification. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) AutoRenewFlag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.AutoRenewFlag }).(pulumi.StringOutput)
+}
+
+// Available resources of the node. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) AvailableResource() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource {
+		return v.AvailableResource
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput)
+}
+
+// Creation time. Note: Beijing time, for example: 2021-12-01 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Managed CVM id.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) CvmInstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.CvmInstanceId }).(pulumi.StringOutput)
+}
+
+// CVM instance type. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) CvmInstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.CvmInstanceType }).(pulumi.StringOutput)
+}
+
+// Deployment failure error code. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) ErrCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.ErrCode }).(pulumi.StringOutput)
+}
+
+// Deployment failure error message. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) ErrMsg() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.ErrMsg }).(pulumi.StringOutput)
+}
+
+// Expiration time. Note: Beijing time, for example: 2021-12-11 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) ExpireTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.ExpireTime }).(pulumi.StringOutput)
+}
+
+// Resource group node id.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// IP of the resource group node. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) InstanceIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.InstanceIp }).(pulumi.StringOutput)
+}
+
+// Name of the resource group node. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) InstanceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.InstanceName }).(pulumi.StringOutput)
+}
+
+// Node status. Valid values: DEPLOYING: deploying, RUNNING: running, DEPLOY_FAILED: deployment failed, RELEASING: releasing, RELEASED: released, EXCEPTION: exception, DEBT_OR_EXPIRED: overdue or expired. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) InstanceStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.InstanceStatus }).(pulumi.StringOutput)
+}
+
+// Whether it is isolated.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) Isolated() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) bool { return v.Isolated }).(pulumi.BoolOutput)
+}
+
+// Repair task information.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) RepairTaskInfo() GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo {
+		return v.RepairTaskInfo
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput)
+}
+
+// Billing item alias.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) SpecAlias() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.SpecAlias }).(pulumi.StringOutput)
+}
+
+// Billing item feature list. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) SpecFeatures() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) []string { return v.SpecFeatures }).(pulumi.StringArrayOutput)
+}
+
+// Billing item ID.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) SpecId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.SpecId }).(pulumi.StringOutput)
+}
+
+// Creator.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) SubUin() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.SubUin }).(pulumi.StringOutput)
+}
+
+// Total resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) TotalResource() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource {
+		return v.TotalResource
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput)
+}
+
+// Used resources of the resource group. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) UsedResource() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource {
+		return v.UsedResource
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput)
+}
+
+// Node availability zone name.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetOutput) ZoneName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSet) string { return v.ZoneName }).(pulumi.StringOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetInstanceSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsResourceGroupSetInstanceSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsResourceGroupSetInstanceSet {
+		return vs[0].([]GetBillingResourceGroupsResourceGroupSetInstanceSet)[vs[1].(int)]
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu int `pulumi:"cpu"`
+	// Data disk size (GB).
+	DataDisk int `pulumi:"dataDisk"`
+	// Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+	EnableRdma bool `pulumi:"enableRdma"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu int `pulumi:"gpu"`
+	// GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+	GpuType string `pulumi:"gpuType"`
+	// Memory, in MB.
+	Memory int `pulumi:"memory"`
+	// rdma. Value range: [0, 99].
+	Rdma int `pulumi:"rdma"`
+	// rdma number.
+	RdmaNumber int `pulumi:"rdmaNumber"`
+	// It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+	RealGpu int `pulumi:"realGpu"`
+	// It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+	RealGpuDetailSets []GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet `pulumi:"realGpuDetailSets"`
+	// Root disk size (GB).
+	RootDisk int `pulumi:"rootDisk"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceArgs and GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceArgs{...}
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceArgs struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Data disk size (GB).
+	DataDisk pulumi.IntInput `pulumi:"dataDisk"`
+	// Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+	EnableRdma pulumi.BoolInput `pulumi:"enableRdma"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu pulumi.IntInput `pulumi:"gpu"`
+	// GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+	GpuType pulumi.StringInput `pulumi:"gpuType"`
+	// Memory, in MB.
+	Memory pulumi.IntInput `pulumi:"memory"`
+	// rdma. Value range: [0, 99].
+	Rdma pulumi.IntInput `pulumi:"rdma"`
+	// rdma number.
+	RdmaNumber pulumi.IntInput `pulumi:"rdmaNumber"`
+	// It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+	RealGpu pulumi.IntInput `pulumi:"realGpu"`
+	// It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+	RealGpuDetailSets GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayInput `pulumi:"realGpuDetailSets"`
+	// Root disk size (GB).
+	RootDisk pulumi.IntInput `pulumi:"rootDisk"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput {
+	return o
+}
+
+// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Data disk size (GB).
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) DataDisk() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) int { return v.DataDisk }).(pulumi.IntOutput)
+}
+
+// Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) EnableRdma() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) bool { return v.EnableRdma }).(pulumi.BoolOutput)
+}
+
+// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) Gpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) int { return v.Gpu }).(pulumi.IntOutput)
+}
+
+// GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) GpuType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) string { return v.GpuType }).(pulumi.StringOutput)
+}
+
+// Memory, in MB.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) Memory() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) int { return v.Memory }).(pulumi.IntOutput)
+}
+
+// rdma. Value range: [0, 99].
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) Rdma() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) int { return v.Rdma }).(pulumi.IntOutput)
+}
+
+// rdma number.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) RdmaNumber() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) int { return v.RdmaNumber }).(pulumi.IntOutput)
+}
+
+// It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) RealGpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) int { return v.RealGpu }).(pulumi.IntOutput)
+}
+
+// It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) RealGpuDetailSets() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) []GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet {
+		return v.RealGpuDetailSets
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput)
+}
+
+// Root disk size (GB).
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput) RootDisk() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResource) int { return v.RootDisk }).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name string `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value int `pulumi:"value"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArgs and GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArgs{...}
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArgs struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name pulumi.StringInput `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value pulumi.IntInput `pulumi:"value"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput)
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArray and GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArray{ GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArgs{...} }
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArray []GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetInput
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput {
+	return o
+}
+
+// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput) Value() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet) int {
+		return v.Value
+	}).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet {
+		return vs[0].([]GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSet)[vs[1].(int)]
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo struct {
+	// Creation time. Note: Beijing time, for example: 2021-12-01 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+	CreateTime string `pulumi:"createTime"`
+	// Product type. Valid values: CVM: cloud server, CDH: dedicated host, CPM2.0: bare metal cloud server.
+	Product string `pulumi:"product"`
+	// Task details.
+	TaskDetail string `pulumi:"taskDetail"`
+	// Repair task ID.
+	TaskId string `pulumi:"taskId"`
+	// Task type ID. Valid values: 101: instance running risk, 102: instance running exception, 103: instance disk exception, 104: instance network connection exception, 105: instance running alert, 106: instance disk alert, 107: instance maintenance and upgrade.
+	TaskTypeId int `pulumi:"taskTypeId"`
+	// Chinese name of the task type.
+	TaskTypeName string `pulumi:"taskTypeName"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoArgs and GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoArgs{...}
+type GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoArgs struct {
+	// Creation time. Note: Beijing time, for example: 2021-12-01 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// Product type. Valid values: CVM: cloud server, CDH: dedicated host, CPM2.0: bare metal cloud server.
+	Product pulumi.StringInput `pulumi:"product"`
+	// Task details.
+	TaskDetail pulumi.StringInput `pulumi:"taskDetail"`
+	// Repair task ID.
+	TaskId pulumi.StringInput `pulumi:"taskId"`
+	// Task type ID. Valid values: 101: instance running risk, 102: instance running exception, 103: instance disk exception, 104: instance network connection exception, 105: instance running alert, 106: instance disk alert, 107: instance maintenance and upgrade.
+	TaskTypeId pulumi.IntInput `pulumi:"taskTypeId"`
+	// Chinese name of the task type.
+	TaskTypeName pulumi.StringInput `pulumi:"taskTypeName"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput {
+	return o
+}
+
+// Creation time. Note: Beijing time, for example: 2021-12-01 12:00:00. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// Product type. Valid values: CVM: cloud server, CDH: dedicated host, CPM2.0: bare metal cloud server.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput) Product() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo) string { return v.Product }).(pulumi.StringOutput)
+}
+
+// Task details.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput) TaskDetail() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo) string { return v.TaskDetail }).(pulumi.StringOutput)
+}
+
+// Repair task ID.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput) TaskId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo) string { return v.TaskId }).(pulumi.StringOutput)
+}
+
+// Task type ID. Valid values: 101: instance running risk, 102: instance running exception, 103: instance disk exception, 104: instance network connection exception, 105: instance running alert, 106: instance disk alert, 107: instance maintenance and upgrade.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput) TaskTypeId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo) int { return v.TaskTypeId }).(pulumi.IntOutput)
+}
+
+// Chinese name of the task type.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput) TaskTypeName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfo) string {
+		return v.TaskTypeName
+	}).(pulumi.StringOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu int `pulumi:"cpu"`
+	// Data disk size (GB).
+	DataDisk int `pulumi:"dataDisk"`
+	// Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+	EnableRdma bool `pulumi:"enableRdma"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu int `pulumi:"gpu"`
+	// GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+	GpuType string `pulumi:"gpuType"`
+	// Memory, in MB.
+	Memory int `pulumi:"memory"`
+	// rdma. Value range: [0, 99].
+	Rdma int `pulumi:"rdma"`
+	// rdma number.
+	RdmaNumber int `pulumi:"rdmaNumber"`
+	// It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+	RealGpu int `pulumi:"realGpu"`
+	// It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+	RealGpuDetailSets []GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet `pulumi:"realGpuDetailSets"`
+	// Root disk size (GB).
+	RootDisk int `pulumi:"rootDisk"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceArgs and GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceArgs{...}
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceArgs struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Data disk size (GB).
+	DataDisk pulumi.IntInput `pulumi:"dataDisk"`
+	// Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+	EnableRdma pulumi.BoolInput `pulumi:"enableRdma"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu pulumi.IntInput `pulumi:"gpu"`
+	// GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+	GpuType pulumi.StringInput `pulumi:"gpuType"`
+	// Memory, in MB.
+	Memory pulumi.IntInput `pulumi:"memory"`
+	// rdma. Value range: [0, 99].
+	Rdma pulumi.IntInput `pulumi:"rdma"`
+	// rdma number.
+	RdmaNumber pulumi.IntInput `pulumi:"rdmaNumber"`
+	// It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+	RealGpu pulumi.IntInput `pulumi:"realGpu"`
+	// It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+	RealGpuDetailSets GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayInput `pulumi:"realGpuDetailSets"`
+	// Root disk size (GB).
+	RootDisk pulumi.IntInput `pulumi:"rootDisk"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput {
+	return o
+}
+
+// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Data disk size (GB).
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) DataDisk() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) int { return v.DataDisk }).(pulumi.IntOutput)
+}
+
+// Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) EnableRdma() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) bool { return v.EnableRdma }).(pulumi.BoolOutput)
+}
+
+// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) Gpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) int { return v.Gpu }).(pulumi.IntOutput)
+}
+
+// GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) GpuType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) string { return v.GpuType }).(pulumi.StringOutput)
+}
+
+// Memory, in MB.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) Memory() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) int { return v.Memory }).(pulumi.IntOutput)
+}
+
+// rdma. Value range: [0, 99].
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) Rdma() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) int { return v.Rdma }).(pulumi.IntOutput)
+}
+
+// rdma number.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) RdmaNumber() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) int { return v.RdmaNumber }).(pulumi.IntOutput)
+}
+
+// It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) RealGpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) int { return v.RealGpu }).(pulumi.IntOutput)
+}
+
+// It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) RealGpuDetailSets() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) []GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet {
+		return v.RealGpuDetailSets
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput)
+}
+
+// Root disk size (GB).
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput) RootDisk() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResource) int { return v.RootDisk }).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name string `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value int `pulumi:"value"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArgs and GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArgs{...}
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArgs struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name pulumi.StringInput `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value pulumi.IntInput `pulumi:"value"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput)
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArray and GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArray{ GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArgs{...} }
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArray []GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetInput
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput {
+	return o
+}
+
+// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput) Value() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet) int {
+		return v.Value
+	}).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet {
+		return vs[0].([]GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSet)[vs[1].(int)]
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu int `pulumi:"cpu"`
+	// Data disk size (GB).
+	DataDisk int `pulumi:"dataDisk"`
+	// Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+	EnableRdma bool `pulumi:"enableRdma"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu int `pulumi:"gpu"`
+	// GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+	GpuType string `pulumi:"gpuType"`
+	// Memory, in MB.
+	Memory int `pulumi:"memory"`
+	// rdma. Value range: [0, 99].
+	Rdma int `pulumi:"rdma"`
+	// rdma number.
+	RdmaNumber int `pulumi:"rdmaNumber"`
+	// It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+	RealGpu int `pulumi:"realGpu"`
+	// It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+	RealGpuDetailSets []GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet `pulumi:"realGpuDetailSets"`
+	// Root disk size (GB).
+	RootDisk int `pulumi:"rootDisk"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceArgs and GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceArgs{...}
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceArgs struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Data disk size (GB).
+	DataDisk pulumi.IntInput `pulumi:"dataDisk"`
+	// Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+	EnableRdma pulumi.BoolInput `pulumi:"enableRdma"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu pulumi.IntInput `pulumi:"gpu"`
+	// GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+	GpuType pulumi.StringInput `pulumi:"gpuType"`
+	// Memory, in MB.
+	Memory pulumi.IntInput `pulumi:"memory"`
+	// rdma. Value range: [0, 99].
+	Rdma pulumi.IntInput `pulumi:"rdma"`
+	// rdma number.
+	RdmaNumber pulumi.IntInput `pulumi:"rdmaNumber"`
+	// It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+	RealGpu pulumi.IntInput `pulumi:"realGpu"`
+	// It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+	RealGpuDetailSets GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayInput `pulumi:"realGpuDetailSets"`
+	// Root disk size (GB).
+	RootDisk pulumi.IntInput `pulumi:"rootDisk"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput {
+	return o
+}
+
+// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Data disk size (GB).
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) DataDisk() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) int { return v.DataDisk }).(pulumi.IntOutput)
+}
+
+// Indicates whether to enable RDMA. Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) EnableRdma() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) bool { return v.EnableRdma }).(pulumi.BoolOutput)
+}
+
+// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) Gpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) int { return v.Gpu }).(pulumi.IntOutput)
+}
+
+// GPU card model. Valid values: T4 and V100. It only displays the current GPU card model. If multiple types of cards are used simultaneously, see the value of RealGpuDetailSet.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) GpuType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) string { return v.GpuType }).(pulumi.StringOutput)
+}
+
+// Memory, in MB.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) Memory() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) int { return v.Memory }).(pulumi.IntOutput)
+}
+
+// rdma. Value range: [0, 99].
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) Rdma() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) int { return v.Rdma }).(pulumi.IntOutput)
+}
+
+// rdma number.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) RdmaNumber() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) int { return v.RdmaNumber }).(pulumi.IntOutput)
+}
+
+// It is not required for creation or update operations. This field is used for display only.The actual GPU card resources for postpaid instances using fractional GPU cards. This value represents the total number of actual physical GPU cards consumed.RealGpu=100 indicates the consumption of 1 GPU card. Depending on the actual instance type, this may represent: 4 instances each using a 1/4 card, 2 instances each using a 1/2 card, or 1 instance using a full card.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) RealGpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) int { return v.RealGpu }).(pulumi.IntOutput)
+}
+
+// It is not required for creation or update operations. This field is used for display only. It involves detailed GPU usage information.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) RealGpuDetailSets() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) []GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet {
+		return v.RealGpuDetailSets
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput)
+}
+
+// Root disk size (GB).
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput) RootDisk() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResource) int { return v.RootDisk }).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name string `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value int `pulumi:"value"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArgs and GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArgs{...}
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArgs struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name pulumi.StringInput `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value pulumi.IntInput `pulumi:"value"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput)
+}
+
+// GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArray and GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArray{ GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArgs{...} }
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput
+	ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArray []GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetInput
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput {
+	return o
+}
+
+// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet) string {
+		return v.Name
+	}).(pulumi.StringOutput)
+}
+
+// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput) Value() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet) int {
+		return v.Value
+	}).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet {
+		return vs[0].([]GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSet)[vs[1].(int)]
+	}).(GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetTagSet struct {
+	// Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+	TagKey string `pulumi:"tagKey"`
+	// Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+	TagValue string `pulumi:"tagValue"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetTagSetInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetTagSetArgs and GetBillingResourceGroupsResourceGroupSetTagSetOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetTagSetInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetTagSetArgs{...}
+type GetBillingResourceGroupsResourceGroupSetTagSetInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetTagSetOutput() GetBillingResourceGroupsResourceGroupSetTagSetOutput
+	ToGetBillingResourceGroupsResourceGroupSetTagSetOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetTagSetOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetTagSetArgs struct {
+	// Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+	TagKey pulumi.StringInput `pulumi:"tagKey"`
+	// Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+	TagValue pulumi.StringInput `pulumi:"tagValue"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetTagSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTagSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTagSetArgs) ToGetBillingResourceGroupsResourceGroupSetTagSetOutput() GetBillingResourceGroupsResourceGroupSetTagSetOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetTagSetOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTagSetArgs) ToGetBillingResourceGroupsResourceGroupSetTagSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTagSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetTagSetOutput)
+}
+
+// GetBillingResourceGroupsResourceGroupSetTagSetArrayInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetTagSetArray and GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetTagSetArrayInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetTagSetArray{ GetBillingResourceGroupsResourceGroupSetTagSetArgs{...} }
+type GetBillingResourceGroupsResourceGroupSetTagSetArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetTagSetArrayOutput() GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput
+	ToGetBillingResourceGroupsResourceGroupSetTagSetArrayOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetTagSetArray []GetBillingResourceGroupsResourceGroupSetTagSetInput
+
+func (GetBillingResourceGroupsResourceGroupSetTagSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetTagSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTagSetArray) ToGetBillingResourceGroupsResourceGroupSetTagSetArrayOutput() GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetTagSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTagSetArray) ToGetBillingResourceGroupsResourceGroupSetTagSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetTagSetOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetTagSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTagSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTagSetOutput) ToGetBillingResourceGroupsResourceGroupSetTagSetOutput() GetBillingResourceGroupsResourceGroupSetTagSetOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTagSetOutput) ToGetBillingResourceGroupsResourceGroupSetTagSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTagSetOutput {
+	return o
+}
+
+// Tag key.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetTagSetOutput) TagKey() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetTagSet) string { return v.TagKey }).(pulumi.StringOutput)
+}
+
+// Tag value.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetTagSetOutput) TagValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetTagSet) string { return v.TagValue }).(pulumi.StringOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetTagSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetTagSetArrayOutput() GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetTagSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsResourceGroupSetTagSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsResourceGroupSetTagSet {
+		return vs[0].([]GetBillingResourceGroupsResourceGroupSetTagSet)[vs[1].(int)]
+	}).(GetBillingResourceGroupsResourceGroupSetTagSetOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetTotalResource struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu int `pulumi:"cpu"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu int `pulumi:"gpu"`
+	// GPU details. Note: this field may return null, indicating that no valid values can be obtained.
+	GpuDetailSets []GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet `pulumi:"gpuDetailSets"`
+	// Memory, in MB.
+	Memory int `pulumi:"memory"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetTotalResourceInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetTotalResourceArgs and GetBillingResourceGroupsResourceGroupSetTotalResourceOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetTotalResourceInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetTotalResourceArgs{...}
+type GetBillingResourceGroupsResourceGroupSetTotalResourceInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetTotalResourceOutput() GetBillingResourceGroupsResourceGroupSetTotalResourceOutput
+	ToGetBillingResourceGroupsResourceGroupSetTotalResourceOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetTotalResourceOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetTotalResourceArgs struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu pulumi.IntInput `pulumi:"gpu"`
+	// GPU details. Note: this field may return null, indicating that no valid values can be obtained.
+	GpuDetailSets GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayInput `pulumi:"gpuDetailSets"`
+	// Memory, in MB.
+	Memory pulumi.IntInput `pulumi:"memory"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetTotalResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTotalResource)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTotalResourceArgs) ToGetBillingResourceGroupsResourceGroupSetTotalResourceOutput() GetBillingResourceGroupsResourceGroupSetTotalResourceOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetTotalResourceOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTotalResourceArgs) ToGetBillingResourceGroupsResourceGroupSetTotalResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTotalResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetTotalResourceOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetTotalResourceOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetTotalResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTotalResource)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceOutput) ToGetBillingResourceGroupsResourceGroupSetTotalResourceOutput() GetBillingResourceGroupsResourceGroupSetTotalResourceOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceOutput) ToGetBillingResourceGroupsResourceGroupSetTotalResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTotalResourceOutput {
+	return o
+}
+
+// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetTotalResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceOutput) Gpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetTotalResource) int { return v.Gpu }).(pulumi.IntOutput)
+}
+
+// GPU details. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceOutput) GpuDetailSets() GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetTotalResource) []GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet {
+		return v.GpuDetailSets
+	}).(GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput)
+}
+
+// Memory, in MB.
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceOutput) Memory() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetTotalResource) int { return v.Memory }).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name string `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value int `pulumi:"value"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArgs and GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArgs{...}
+type GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput
+	ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArgs struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name pulumi.StringInput `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value pulumi.IntInput `pulumi:"value"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput)
+}
+
+// GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArray and GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArray{ GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArgs{...} }
+type GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput
+	ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArray []GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetInput
+
+func (GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput {
+	return o
+}
+
+// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput) Value() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet) int { return v.Value }).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet {
+		return vs[0].([]GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSet)[vs[1].(int)]
+	}).(GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetUsedResource struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu int `pulumi:"cpu"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu int `pulumi:"gpu"`
+	// GPU details. Note: this field may return null, indicating that no valid values can be obtained.
+	GpuDetailSets []GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet `pulumi:"gpuDetailSets"`
+	// Memory, in MB.
+	Memory int `pulumi:"memory"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetUsedResourceInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetUsedResourceArgs and GetBillingResourceGroupsResourceGroupSetUsedResourceOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetUsedResourceInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetUsedResourceArgs{...}
+type GetBillingResourceGroupsResourceGroupSetUsedResourceInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetUsedResourceOutput() GetBillingResourceGroupsResourceGroupSetUsedResourceOutput
+	ToGetBillingResourceGroupsResourceGroupSetUsedResourceOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetUsedResourceOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetUsedResourceArgs struct {
+	// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+	Gpu pulumi.IntInput `pulumi:"gpu"`
+	// GPU details. Note: this field may return null, indicating that no valid values can be obtained.
+	GpuDetailSets GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayInput `pulumi:"gpuDetailSets"`
+	// Memory, in MB.
+	Memory pulumi.IntInput `pulumi:"memory"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetUsedResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetUsedResource)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetUsedResourceArgs) ToGetBillingResourceGroupsResourceGroupSetUsedResourceOutput() GetBillingResourceGroupsResourceGroupSetUsedResourceOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetUsedResourceOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetUsedResourceArgs) ToGetBillingResourceGroupsResourceGroupSetUsedResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetUsedResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetUsedResourceOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetUsedResourceOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetUsedResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetUsedResource)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceOutput) ToGetBillingResourceGroupsResourceGroupSetUsedResourceOutput() GetBillingResourceGroupsResourceGroupSetUsedResourceOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceOutput) ToGetBillingResourceGroupsResourceGroupSetUsedResourceOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetUsedResourceOutput {
+	return o
+}
+
+// Number of CPU cores, in 1/1000 core. For example, 100 indicates 0.1 core.
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetUsedResource) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// Total number of cards, which is the sum of the card counts in GpuDetail, in 1/100 card. For example, 100 represents 1 card. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceOutput) Gpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetUsedResource) int { return v.Gpu }).(pulumi.IntOutput)
+}
+
+// GPU details. Note: this field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceOutput) GpuDetailSets() GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetUsedResource) []GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet {
+		return v.GpuDetailSets
+	}).(GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput)
+}
+
+// Memory, in MB.
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceOutput) Memory() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetUsedResource) int { return v.Memory }).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name string `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value int `pulumi:"value"`
+}
+
+// GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArgs and GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArgs{...}
+type GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput
+	ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArgs struct {
+	// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+	Name pulumi.StringInput `pulumi:"name"`
+	// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+	Value pulumi.IntInput `pulumi:"value"`
+}
+
+func (GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArgs) ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput)
+}
+
+// GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayInput is an input type that accepts GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArray and GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayInput` via:
+//
+//	GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArray{ GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArgs{...} }
+type GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput
+	ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutputWithContext(context.Context) GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput
+}
+
+type GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArray []GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetInput
+
+func (GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput {
+	return i.ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArray) ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput() GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput) ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput {
+	return o
+}
+
+// GPU card type. Enumeration values: V100, A100, T4.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// GPU card quantity, in 1/100 cards. For example, 100 represents 1 card.Note: This field may return null, indicating that no valid values can be obtained.
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput) Value() pulumi.IntOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet) int { return v.Value }).(pulumi.IntOutput)
+}
+
+type GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput() GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput) ToGetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet {
+		return vs[0].([]GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSet)[vs[1].(int)]
+	}).(GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput)
+}
+
+type GetBillingResourceGroupsTagFilter struct {
+	// Tag key.
+	TagKey *string `pulumi:"tagKey"`
+	// Multiple tag values.
+	TagValues []string `pulumi:"tagValues"`
+}
+
+// GetBillingResourceGroupsTagFilterInput is an input type that accepts GetBillingResourceGroupsTagFilterArgs and GetBillingResourceGroupsTagFilterOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsTagFilterInput` via:
+//
+//	GetBillingResourceGroupsTagFilterArgs{...}
+type GetBillingResourceGroupsTagFilterInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsTagFilterOutput() GetBillingResourceGroupsTagFilterOutput
+	ToGetBillingResourceGroupsTagFilterOutputWithContext(context.Context) GetBillingResourceGroupsTagFilterOutput
+}
+
+type GetBillingResourceGroupsTagFilterArgs struct {
+	// Tag key.
+	TagKey pulumi.StringPtrInput `pulumi:"tagKey"`
+	// Multiple tag values.
+	TagValues pulumi.StringArrayInput `pulumi:"tagValues"`
+}
+
+func (GetBillingResourceGroupsTagFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsTagFilter)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsTagFilterArgs) ToGetBillingResourceGroupsTagFilterOutput() GetBillingResourceGroupsTagFilterOutput {
+	return i.ToGetBillingResourceGroupsTagFilterOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsTagFilterArgs) ToGetBillingResourceGroupsTagFilterOutputWithContext(ctx context.Context) GetBillingResourceGroupsTagFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsTagFilterOutput)
+}
+
+// GetBillingResourceGroupsTagFilterArrayInput is an input type that accepts GetBillingResourceGroupsTagFilterArray and GetBillingResourceGroupsTagFilterArrayOutput values.
+// You can construct a concrete instance of `GetBillingResourceGroupsTagFilterArrayInput` via:
+//
+//	GetBillingResourceGroupsTagFilterArray{ GetBillingResourceGroupsTagFilterArgs{...} }
+type GetBillingResourceGroupsTagFilterArrayInput interface {
+	pulumi.Input
+
+	ToGetBillingResourceGroupsTagFilterArrayOutput() GetBillingResourceGroupsTagFilterArrayOutput
+	ToGetBillingResourceGroupsTagFilterArrayOutputWithContext(context.Context) GetBillingResourceGroupsTagFilterArrayOutput
+}
+
+type GetBillingResourceGroupsTagFilterArray []GetBillingResourceGroupsTagFilterInput
+
+func (GetBillingResourceGroupsTagFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsTagFilter)(nil)).Elem()
+}
+
+func (i GetBillingResourceGroupsTagFilterArray) ToGetBillingResourceGroupsTagFilterArrayOutput() GetBillingResourceGroupsTagFilterArrayOutput {
+	return i.ToGetBillingResourceGroupsTagFilterArrayOutputWithContext(context.Background())
+}
+
+func (i GetBillingResourceGroupsTagFilterArray) ToGetBillingResourceGroupsTagFilterArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsTagFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetBillingResourceGroupsTagFilterArrayOutput)
+}
+
+type GetBillingResourceGroupsTagFilterOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsTagFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetBillingResourceGroupsTagFilter)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsTagFilterOutput) ToGetBillingResourceGroupsTagFilterOutput() GetBillingResourceGroupsTagFilterOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsTagFilterOutput) ToGetBillingResourceGroupsTagFilterOutputWithContext(ctx context.Context) GetBillingResourceGroupsTagFilterOutput {
+	return o
+}
+
+// Tag key.
+func (o GetBillingResourceGroupsTagFilterOutput) TagKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsTagFilter) *string { return v.TagKey }).(pulumi.StringPtrOutput)
+}
+
+// Multiple tag values.
+func (o GetBillingResourceGroupsTagFilterOutput) TagValues() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetBillingResourceGroupsTagFilter) []string { return v.TagValues }).(pulumi.StringArrayOutput)
+}
+
+type GetBillingResourceGroupsTagFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (GetBillingResourceGroupsTagFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetBillingResourceGroupsTagFilter)(nil)).Elem()
+}
+
+func (o GetBillingResourceGroupsTagFilterArrayOutput) ToGetBillingResourceGroupsTagFilterArrayOutput() GetBillingResourceGroupsTagFilterArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsTagFilterArrayOutput) ToGetBillingResourceGroupsTagFilterArrayOutputWithContext(ctx context.Context) GetBillingResourceGroupsTagFilterArrayOutput {
+	return o
+}
+
+func (o GetBillingResourceGroupsTagFilterArrayOutput) Index(i pulumi.IntInput) GetBillingResourceGroupsTagFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetBillingResourceGroupsTagFilter {
+		return vs[0].([]GetBillingResourceGroupsTagFilter)[vs[1].(int)]
+	}).(GetBillingResourceGroupsTagFilterOutput)
 }
 
 type GetEventsEvent struct {
@@ -13663,6 +27467,142 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ModelServiceVolumeMountCfsConfigPtrInput)(nil)).Elem(), ModelServiceVolumeMountCfsConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ModelServiceVolumeMountPublicDataSourceInput)(nil)).Elem(), ModelServiceVolumeMountPublicDataSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ModelServiceVolumeMountPublicDataSourcePtrInput)(nil)).Elem(), ModelServiceVolumeMountPublicDataSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigInput)(nil)).Elem(), NotebookDataConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigArrayInput)(nil)).Elem(), NotebookDataConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigCbsSourceInput)(nil)).Elem(), NotebookDataConfigCbsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigCbsSourcePtrInput)(nil)).Elem(), NotebookDataConfigCbsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigCfsSourceInput)(nil)).Elem(), NotebookDataConfigCfsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigCfsSourcePtrInput)(nil)).Elem(), NotebookDataConfigCfsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigCfsTurboSourceInput)(nil)).Elem(), NotebookDataConfigCfsTurboSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigCfsTurboSourcePtrInput)(nil)).Elem(), NotebookDataConfigCfsTurboSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigCosSourceInput)(nil)).Elem(), NotebookDataConfigCosSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigCosSourcePtrInput)(nil)).Elem(), NotebookDataConfigCosSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigDataSetSourceInput)(nil)).Elem(), NotebookDataConfigDataSetSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigDataSetSourcePtrInput)(nil)).Elem(), NotebookDataConfigDataSetSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigGooseFsSourceInput)(nil)).Elem(), NotebookDataConfigGooseFsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigGooseFsSourcePtrInput)(nil)).Elem(), NotebookDataConfigGooseFsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigHdfsSourceInput)(nil)).Elem(), NotebookDataConfigHdfsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigHdfsSourcePtrInput)(nil)).Elem(), NotebookDataConfigHdfsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigHostPathSourceInput)(nil)).Elem(), NotebookDataConfigHostPathSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigHostPathSourcePtrInput)(nil)).Elem(), NotebookDataConfigHostPathSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigLocalDiskSourceInput)(nil)).Elem(), NotebookDataConfigLocalDiskSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigLocalDiskSourcePtrInput)(nil)).Elem(), NotebookDataConfigLocalDiskSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigPreloadFileSourceInput)(nil)).Elem(), NotebookDataConfigPreloadFileSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigPreloadFileSourcePtrInput)(nil)).Elem(), NotebookDataConfigPreloadFileSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigPublicDataSourceInput)(nil)).Elem(), NotebookDataConfigPublicDataSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookDataConfigPublicDataSourcePtrInput)(nil)).Elem(), NotebookDataConfigPublicDataSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookEnvInput)(nil)).Elem(), NotebookEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookEnvArrayInput)(nil)).Elem(), NotebookEnvArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookExposePortConfigInput)(nil)).Elem(), NotebookExposePortConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookExposePortConfigPtrInput)(nil)).Elem(), NotebookExposePortConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookExposePortConfigPortElementInput)(nil)).Elem(), NotebookExposePortConfigPortElementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookExposePortConfigPortElementArrayInput)(nil)).Elem(), NotebookExposePortConfigPortElementArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookImageInfoInput)(nil)).Elem(), NotebookImageInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookImageInfoPtrInput)(nil)).Elem(), NotebookImageInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookImageInfoImageSecretInput)(nil)).Elem(), NotebookImageInfoImageSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookImageInfoImageSecretPtrInput)(nil)).Elem(), NotebookImageInfoImageSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookIsaacSimConfigInput)(nil)).Elem(), NotebookIsaacSimConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookIsaacSimConfigPtrInput)(nil)).Elem(), NotebookIsaacSimConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookLogConfigInput)(nil)).Elem(), NotebookLogConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookLogConfigPtrInput)(nil)).Elem(), NotebookLogConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookResourceConfInput)(nil)).Elem(), NotebookResourceConfArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookResourceConfPtrInput)(nil)).Elem(), NotebookResourceConfArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookResourceSupplyAttributeInput)(nil)).Elem(), NotebookResourceSupplyAttributeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookResourceSupplyAttributePtrInput)(nil)).Elem(), NotebookResourceSupplyAttributeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookSshConfigInput)(nil)).Elem(), NotebookSshConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookSshConfigPtrInput)(nil)).Elem(), NotebookSshConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookSshConfigPodSshInfoInput)(nil)).Elem(), NotebookSshConfigPodSshInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookSshConfigPodSshInfoPtrInput)(nil)).Elem(), NotebookSshConfigPodSshInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookSystemDiskConfigInput)(nil)).Elem(), NotebookSystemDiskConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookSystemDiskConfigPtrInput)(nil)).Elem(), NotebookSystemDiskConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookSystemDiskConfigCbsDiskInput)(nil)).Elem(), NotebookSystemDiskConfigCbsDiskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookSystemDiskConfigCbsDiskPtrInput)(nil)).Elem(), NotebookSystemDiskConfigCbsDiskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookTagInput)(nil)).Elem(), NotebookTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookTagArrayInput)(nil)).Elem(), NotebookTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookTimeoutsInput)(nil)).Elem(), NotebookTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookTimeoutsPtrInput)(nil)).Elem(), NotebookTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookVolumeSourceCfsInput)(nil)).Elem(), NotebookVolumeSourceCfsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookVolumeSourceCfsPtrInput)(nil)).Elem(), NotebookVolumeSourceCfsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookVolumeSourceGooseFsInput)(nil)).Elem(), NotebookVolumeSourceGooseFsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookVolumeSourceGooseFsPtrInput)(nil)).Elem(), NotebookVolumeSourceGooseFsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookWorkerConfigInput)(nil)).Elem(), NotebookWorkerConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NotebookWorkerConfigPtrInput)(nil)).Elem(), NotebookWorkerConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskCodePackagePathInput)(nil)).Elem(), TrainingTaskCodePackagePathArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskCodePackagePathPtrInput)(nil)).Elem(), TrainingTaskCodePackagePathArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskCodeRepoInput)(nil)).Elem(), TrainingTaskCodeRepoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskCodeRepoArrayInput)(nil)).Elem(), TrainingTaskCodeRepoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigInput)(nil)).Elem(), TrainingTaskDataConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigArrayInput)(nil)).Elem(), TrainingTaskDataConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigCbsSourceInput)(nil)).Elem(), TrainingTaskDataConfigCbsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigCbsSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigCbsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigCfsSourceInput)(nil)).Elem(), TrainingTaskDataConfigCfsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigCfsSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigCfsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigCfsTurboSourceInput)(nil)).Elem(), TrainingTaskDataConfigCfsTurboSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigCfsTurboSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigCfsTurboSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigCosSourceInput)(nil)).Elem(), TrainingTaskDataConfigCosSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigCosSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigCosSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigDataSetSourceInput)(nil)).Elem(), TrainingTaskDataConfigDataSetSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigDataSetSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigDataSetSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigGooseFsSourceInput)(nil)).Elem(), TrainingTaskDataConfigGooseFsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigGooseFsSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigGooseFsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigHdfsSourceInput)(nil)).Elem(), TrainingTaskDataConfigHdfsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigHdfsSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigHdfsSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigHostPathSourceInput)(nil)).Elem(), TrainingTaskDataConfigHostPathSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigHostPathSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigHostPathSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigLocalDiskSourceInput)(nil)).Elem(), TrainingTaskDataConfigLocalDiskSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigLocalDiskSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigLocalDiskSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigPreloadFileSourceInput)(nil)).Elem(), TrainingTaskDataConfigPreloadFileSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigPreloadFileSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigPreloadFileSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigPublicDataSourceInput)(nil)).Elem(), TrainingTaskDataConfigPublicDataSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskDataConfigPublicDataSourcePtrInput)(nil)).Elem(), TrainingTaskDataConfigPublicDataSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskEncodedStartCmdInfoInput)(nil)).Elem(), TrainingTaskEncodedStartCmdInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskEncodedStartCmdInfoPtrInput)(nil)).Elem(), TrainingTaskEncodedStartCmdInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskEnvInput)(nil)).Elem(), TrainingTaskEnvArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskEnvArrayInput)(nil)).Elem(), TrainingTaskEnvArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigPtrInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigExposePortConfigInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigExposePortConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigExposePortConfigPtrInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigExposePortConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigExposePortConfigPortElementInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigExposePortConfigPortElementArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigExposePortConfigPortElementArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigSshConfigInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigSshConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigSshConfigPtrInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigSshConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigSshConfigPodSshInfoInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrInput)(nil)).Elem(), TrainingTaskExposeNetworkConfigSshConfigPodSshInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskImageInfoInput)(nil)).Elem(), TrainingTaskImageInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskImageInfoPtrInput)(nil)).Elem(), TrainingTaskImageInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskImageInfoImageSecretInput)(nil)).Elem(), TrainingTaskImageInfoImageSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskImageInfoImageSecretPtrInput)(nil)).Elem(), TrainingTaskImageInfoImageSecretArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskLogConfigInput)(nil)).Elem(), TrainingTaskLogConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskLogConfigPtrInput)(nil)).Elem(), TrainingTaskLogConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskOutputTypeInput)(nil)).Elem(), TrainingTaskOutputTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskOutputTypePtrInput)(nil)).Elem(), TrainingTaskOutputTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskResourceConfigInfoInput)(nil)).Elem(), TrainingTaskResourceConfigInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskResourceConfigInfoArrayInput)(nil)).Elem(), TrainingTaskResourceConfigInfoArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskResourceConfigInfoRdmaConfigInput)(nil)).Elem(), TrainingTaskResourceConfigInfoRdmaConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskResourceConfigInfoRdmaConfigPtrInput)(nil)).Elem(), TrainingTaskResourceConfigInfoRdmaConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskResourceSupplyAttributeInput)(nil)).Elem(), TrainingTaskResourceSupplyAttributeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskResourceSupplyAttributePtrInput)(nil)).Elem(), TrainingTaskResourceSupplyAttributeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskSchedulePolicyInput)(nil)).Elem(), TrainingTaskSchedulePolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskSchedulePolicyPtrInput)(nil)).Elem(), TrainingTaskSchedulePolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskSchedulePolicyResourceReservationConfigInput)(nil)).Elem(), TrainingTaskSchedulePolicyResourceReservationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskSchedulePolicyResourceReservationConfigPtrInput)(nil)).Elem(), TrainingTaskSchedulePolicyResourceReservationConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskStartCmdInfoInput)(nil)).Elem(), TrainingTaskStartCmdInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskStartCmdInfoPtrInput)(nil)).Elem(), TrainingTaskStartCmdInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskTagInput)(nil)).Elem(), TrainingTaskTagArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskTagArrayInput)(nil)).Elem(), TrainingTaskTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskTimeoutsInput)(nil)).Elem(), TrainingTaskTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskTimeoutsPtrInput)(nil)).Elem(), TrainingTaskTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskTrainToolConfigInput)(nil)).Elem(), TrainingTaskTrainToolConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TrainingTaskTrainToolConfigPtrInput)(nil)).Elem(), TrainingTaskTrainToolConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceInput)(nil)).Elem(), GetBillingResourceGroupAttachedWorkspacesWorkspaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayInput)(nil)).Elem(), GetBillingResourceGroupAttachedWorkspacesWorkspaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInput)(nil)).Elem(), GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayInput)(nil)).Elem(), GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetInput)(nil)).Elem(), GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayInput)(nil)).Elem(), GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoInput)(nil)).Elem(), GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayInput)(nil)).Elem(), GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupFilterInput)(nil)).Elem(), GetBillingResourceGroupFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupFilterArrayInput)(nil)).Elem(), GetBillingResourceGroupFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupInstanceSetInput)(nil)).Elem(), GetBillingResourceGroupInstanceSetArgs{})
@@ -13677,6 +27617,32 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupInstanceSetUsedResourceInput)(nil)).Elem(), GetBillingResourceGroupInstanceSetUsedResourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSetInput)(nil)).Elem(), GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSetArrayInput)(nil)).Elem(), GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsFilterInput)(nil)).Elem(), GetBillingResourceGroupsFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsFilterArrayInput)(nil)).Elem(), GetBillingResourceGroupsFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetArrayInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetArrayInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTagSetInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetTagSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTagSetArrayInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetTagSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTotalResourceInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetTotalResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetUsedResourceInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetUsedResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayInput)(nil)).Elem(), GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsTagFilterInput)(nil)).Elem(), GetBillingResourceGroupsTagFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetBillingResourceGroupsTagFilterArrayInput)(nil)).Elem(), GetBillingResourceGroupsTagFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEventsEventInput)(nil)).Elem(), GetEventsEventArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEventsEventArrayInput)(nil)).Elem(), GetEventsEventArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEventsFilterInput)(nil)).Elem(), GetEventsFilterArgs{})
@@ -13820,6 +27786,142 @@ func init() {
 	pulumi.RegisterOutputType(ModelServiceVolumeMountCfsConfigPtrOutput{})
 	pulumi.RegisterOutputType(ModelServiceVolumeMountPublicDataSourceOutput{})
 	pulumi.RegisterOutputType(ModelServiceVolumeMountPublicDataSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigArrayOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigCbsSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigCbsSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigCfsSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigCfsSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigCfsTurboSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigCfsTurboSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigCosSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigCosSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigDataSetSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigDataSetSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigGooseFsSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigGooseFsSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigHdfsSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigHdfsSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigHostPathSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigHostPathSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigLocalDiskSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigLocalDiskSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigPreloadFileSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigPreloadFileSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigPublicDataSourceOutput{})
+	pulumi.RegisterOutputType(NotebookDataConfigPublicDataSourcePtrOutput{})
+	pulumi.RegisterOutputType(NotebookEnvOutput{})
+	pulumi.RegisterOutputType(NotebookEnvArrayOutput{})
+	pulumi.RegisterOutputType(NotebookExposePortConfigOutput{})
+	pulumi.RegisterOutputType(NotebookExposePortConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotebookExposePortConfigPortElementOutput{})
+	pulumi.RegisterOutputType(NotebookExposePortConfigPortElementArrayOutput{})
+	pulumi.RegisterOutputType(NotebookImageInfoOutput{})
+	pulumi.RegisterOutputType(NotebookImageInfoPtrOutput{})
+	pulumi.RegisterOutputType(NotebookImageInfoImageSecretOutput{})
+	pulumi.RegisterOutputType(NotebookImageInfoImageSecretPtrOutput{})
+	pulumi.RegisterOutputType(NotebookIsaacSimConfigOutput{})
+	pulumi.RegisterOutputType(NotebookIsaacSimConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotebookLogConfigOutput{})
+	pulumi.RegisterOutputType(NotebookLogConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotebookResourceConfOutput{})
+	pulumi.RegisterOutputType(NotebookResourceConfPtrOutput{})
+	pulumi.RegisterOutputType(NotebookResourceSupplyAttributeOutput{})
+	pulumi.RegisterOutputType(NotebookResourceSupplyAttributePtrOutput{})
+	pulumi.RegisterOutputType(NotebookSshConfigOutput{})
+	pulumi.RegisterOutputType(NotebookSshConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotebookSshConfigPodSshInfoOutput{})
+	pulumi.RegisterOutputType(NotebookSshConfigPodSshInfoPtrOutput{})
+	pulumi.RegisterOutputType(NotebookSystemDiskConfigOutput{})
+	pulumi.RegisterOutputType(NotebookSystemDiskConfigPtrOutput{})
+	pulumi.RegisterOutputType(NotebookSystemDiskConfigCbsDiskOutput{})
+	pulumi.RegisterOutputType(NotebookSystemDiskConfigCbsDiskPtrOutput{})
+	pulumi.RegisterOutputType(NotebookTagOutput{})
+	pulumi.RegisterOutputType(NotebookTagArrayOutput{})
+	pulumi.RegisterOutputType(NotebookTimeoutsOutput{})
+	pulumi.RegisterOutputType(NotebookTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(NotebookVolumeSourceCfsOutput{})
+	pulumi.RegisterOutputType(NotebookVolumeSourceCfsPtrOutput{})
+	pulumi.RegisterOutputType(NotebookVolumeSourceGooseFsOutput{})
+	pulumi.RegisterOutputType(NotebookVolumeSourceGooseFsPtrOutput{})
+	pulumi.RegisterOutputType(NotebookWorkerConfigOutput{})
+	pulumi.RegisterOutputType(NotebookWorkerConfigPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskCodePackagePathOutput{})
+	pulumi.RegisterOutputType(TrainingTaskCodePackagePathPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskCodeRepoOutput{})
+	pulumi.RegisterOutputType(TrainingTaskCodeRepoArrayOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigArrayOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigCbsSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigCbsSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigCfsSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigCfsSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigCfsTurboSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigCfsTurboSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigCosSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigCosSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigDataSetSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigDataSetSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigGooseFsSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigGooseFsSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigHdfsSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigHdfsSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigHostPathSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigHostPathSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigLocalDiskSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigLocalDiskSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigPreloadFileSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigPreloadFileSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigPublicDataSourceOutput{})
+	pulumi.RegisterOutputType(TrainingTaskDataConfigPublicDataSourcePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskEncodedStartCmdInfoOutput{})
+	pulumi.RegisterOutputType(TrainingTaskEncodedStartCmdInfoPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskEnvOutput{})
+	pulumi.RegisterOutputType(TrainingTaskEnvArrayOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigExposePortConfigOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigExposePortConfigPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigExposePortConfigPortElementOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigExposePortConfigPortElementArrayOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigSshConfigOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigSshConfigPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigSshConfigPodSshInfoOutput{})
+	pulumi.RegisterOutputType(TrainingTaskExposeNetworkConfigSshConfigPodSshInfoPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskImageInfoOutput{})
+	pulumi.RegisterOutputType(TrainingTaskImageInfoPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskImageInfoImageSecretOutput{})
+	pulumi.RegisterOutputType(TrainingTaskImageInfoImageSecretPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskLogConfigOutput{})
+	pulumi.RegisterOutputType(TrainingTaskLogConfigPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskOutputTypeOutput{})
+	pulumi.RegisterOutputType(TrainingTaskOutputTypePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskResourceConfigInfoOutput{})
+	pulumi.RegisterOutputType(TrainingTaskResourceConfigInfoArrayOutput{})
+	pulumi.RegisterOutputType(TrainingTaskResourceConfigInfoRdmaConfigOutput{})
+	pulumi.RegisterOutputType(TrainingTaskResourceConfigInfoRdmaConfigPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskResourceSupplyAttributeOutput{})
+	pulumi.RegisterOutputType(TrainingTaskResourceSupplyAttributePtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskSchedulePolicyOutput{})
+	pulumi.RegisterOutputType(TrainingTaskSchedulePolicyPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskSchedulePolicyResourceReservationConfigOutput{})
+	pulumi.RegisterOutputType(TrainingTaskSchedulePolicyResourceReservationConfigPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskStartCmdInfoOutput{})
+	pulumi.RegisterOutputType(TrainingTaskStartCmdInfoPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskTagOutput{})
+	pulumi.RegisterOutputType(TrainingTaskTagArrayOutput{})
+	pulumi.RegisterOutputType(TrainingTaskTimeoutsOutput{})
+	pulumi.RegisterOutputType(TrainingTaskTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(TrainingTaskTrainToolConfigOutput{})
+	pulumi.RegisterOutputType(TrainingTaskTrainToolConfigPtrOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupAttachedWorkspacesWorkspaceOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupAttachedWorkspacesWorkspaceArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobInstanceSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupAttachedWorkspacesWorkspaceRunningJobTaskResourceInfoArrayOutput{})
 	pulumi.RegisterOutputType(GetBillingResourceGroupFilterOutput{})
 	pulumi.RegisterOutputType(GetBillingResourceGroupFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetBillingResourceGroupInstanceSetOutput{})
@@ -13834,6 +27936,32 @@ func init() {
 	pulumi.RegisterOutputType(GetBillingResourceGroupInstanceSetUsedResourceOutput{})
 	pulumi.RegisterOutputType(GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSetOutput{})
 	pulumi.RegisterOutputType(GetBillingResourceGroupInstanceSetUsedResourceRealGpuDetailSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsFilterOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsFilterArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetAvailableResourceRealGpuDetailSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetRepairTaskInfoOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetTotalResourceRealGpuDetailSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetInstanceSetUsedResourceRealGpuDetailSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetTagSetOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetTagSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetTotalResourceOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetTotalResourceGpuDetailSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetUsedResourceOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsResourceGroupSetUsedResourceGpuDetailSetArrayOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsTagFilterOutput{})
+	pulumi.RegisterOutputType(GetBillingResourceGroupsTagFilterArrayOutput{})
 	pulumi.RegisterOutputType(GetEventsEventOutput{})
 	pulumi.RegisterOutputType(GetEventsEventArrayOutput{})
 	pulumi.RegisterOutputType(GetEventsFilterOutput{})

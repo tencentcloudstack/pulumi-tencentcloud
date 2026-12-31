@@ -3,6 +3,7 @@
 
 import builtins as _builtins
 import sys
+from collections.abc import Sequence
 from typing import Optional
 
 import pulumi
@@ -33,7 +34,7 @@ __all__ = [
 class InstanceBeSpecArgsDict(TypedDict):
     count: pulumi.Input[_builtins.int]
     """
-    Quantities.
+    Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
     """
     disk_size: pulumi.Input[_builtins.int]
     """
@@ -41,7 +42,11 @@ class InstanceBeSpecArgsDict(TypedDict):
     """
     spec_name: pulumi.Input[_builtins.str]
     """
-    Specification name.
+    Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
+    """
+    del_hosts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
     """
 
 @pulumi.input_type
@@ -49,21 +54,25 @@ class InstanceBeSpecArgs:
     def __init__(__self__, *,
                  count: pulumi.Input[_builtins.int],
                  disk_size: pulumi.Input[_builtins.int],
-                 spec_name: pulumi.Input[_builtins.str]):
+                 spec_name: pulumi.Input[_builtins.str],
+                 del_hosts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.int] count: Quantities.
+        :param pulumi.Input[_builtins.int] count: Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
         :param pulumi.Input[_builtins.int] disk_size: Cloud disk size.
-        :param pulumi.Input[_builtins.str] spec_name: Specification name.
+        :param pulumi.Input[_builtins.str] spec_name: Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] del_hosts: Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
         """
         pulumi.set(__self__, "count", count)
         pulumi.set(__self__, "disk_size", disk_size)
         pulumi.set(__self__, "spec_name", spec_name)
+        if del_hosts is not None:
+            pulumi.set(__self__, "del_hosts", del_hosts)
 
     @_builtins.property
     @pulumi.getter
     def count(self) -> pulumi.Input[_builtins.int]:
         """
-        Quantities.
+        Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
         """
         return pulumi.get(self, "count")
 
@@ -87,13 +96,25 @@ class InstanceBeSpecArgs:
     @pulumi.getter(name="specName")
     def spec_name(self) -> pulumi.Input[_builtins.str]:
         """
-        Specification name.
+        Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
         """
         return pulumi.get(self, "spec_name")
 
     @spec_name.setter
     def spec_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "spec_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="delHosts")
+    def del_hosts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "del_hosts")
+
+    @del_hosts.setter
+    def del_hosts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "del_hosts", value)
 
 
 class InstanceChargePropertiesArgsDict(TypedDict):
@@ -188,7 +209,7 @@ class InstanceChargePropertiesArgs:
 class InstanceFeSpecArgsDict(TypedDict):
     count: pulumi.Input[_builtins.int]
     """
-    Quantities.
+    Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
     """
     disk_size: pulumi.Input[_builtins.int]
     """
@@ -196,7 +217,11 @@ class InstanceFeSpecArgsDict(TypedDict):
     """
     spec_name: pulumi.Input[_builtins.str]
     """
-    Specification name.
+    Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
+    """
+    del_hosts: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
     """
 
 @pulumi.input_type
@@ -204,21 +229,25 @@ class InstanceFeSpecArgs:
     def __init__(__self__, *,
                  count: pulumi.Input[_builtins.int],
                  disk_size: pulumi.Input[_builtins.int],
-                 spec_name: pulumi.Input[_builtins.str]):
+                 spec_name: pulumi.Input[_builtins.str],
+                 del_hosts: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.int] count: Quantities.
+        :param pulumi.Input[_builtins.int] count: Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
         :param pulumi.Input[_builtins.int] disk_size: Cloud disk size.
-        :param pulumi.Input[_builtins.str] spec_name: Specification name.
+        :param pulumi.Input[_builtins.str] spec_name: Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] del_hosts: Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
         """
         pulumi.set(__self__, "count", count)
         pulumi.set(__self__, "disk_size", disk_size)
         pulumi.set(__self__, "spec_name", spec_name)
+        if del_hosts is not None:
+            pulumi.set(__self__, "del_hosts", del_hosts)
 
     @_builtins.property
     @pulumi.getter
     def count(self) -> pulumi.Input[_builtins.int]:
         """
-        Quantities.
+        Quantities. Mutable after creation: increase triggers `ScaleOutInstance`, decrease triggers `ReduceInstance` scale-in.
         """
         return pulumi.get(self, "count")
 
@@ -242,13 +271,25 @@ class InstanceFeSpecArgs:
     @pulumi.getter(name="specName")
     def spec_name(self) -> pulumi.Input[_builtins.str]:
         """
-        Specification name.
+        Specification name. Mutable after creation, modified by `ScaleUpInstance` (product docs 102606).
         """
         return pulumi.get(self, "spec_name")
 
     @spec_name.setter
     def spec_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "spec_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="delHosts")
+    def del_hosts(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        Node IP list to delete on scale-in, only valid when `count` decreases. If set, the specified nodes are removed directly by `ReduceInstance`; if not set, `DescribeInstanceNodes` is called to fetch node IPs and the nodes exceeding the new `count` are removed. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "del_hosts")
+
+    @del_hosts.setter
+    def del_hosts(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "del_hosts", value)
 
 
 class InstanceTagArgsDict(TypedDict):

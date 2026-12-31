@@ -4,19 +4,867 @@
 import builtins as _builtins
 import sys
 from collections.abc import Sequence
+from typing import Optional
 
 import pulumi
 import pulumi.runtime
 
 if sys.version_info >= (3, 11):
-    from typing import TypedDict
+    from typing import NotRequired, TypedDict
 else:
-    from typing_extensions import TypedDict
+    from typing_extensions import NotRequired, TypedDict
 
 __all__ = [
+    'EtcdInstanceAdvancedSettingsArgs',
+    'EtcdInstanceAdvancedSettingsArgsDict',
+    'EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs',
+    'EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgsDict',
+    'EtcdInstanceAdvancedSettingsBackupSettingsArgs',
+    'EtcdInstanceAdvancedSettingsBackupSettingsArgsDict',
+    'EtcdInstanceAdvancedSettingsMonitorSettingsArgs',
+    'EtcdInstanceAdvancedSettingsMonitorSettingsArgsDict',
+    'EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs',
+    'EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgsDict',
+    'EtcdInstanceAdvancedSettingsSecuritySettingsArgs',
+    'EtcdInstanceAdvancedSettingsSecuritySettingsArgsDict',
+    'EtcdInstanceChargePrepaidArgs',
+    'EtcdInstanceChargePrepaidArgsDict',
+    'EtcdInstanceMemberArgs',
+    'EtcdInstanceMemberArgsDict',
+    'EtcdInstanceTagArgs',
+    'EtcdInstanceTagArgsDict',
+    'EtcdInstanceTimeoutsArgs',
+    'EtcdInstanceTimeoutsArgsDict',
+    'EtcdSnapshotPolicyBackupSettingsArgs',
+    'EtcdSnapshotPolicyBackupSettingsArgsDict',
     'GetInstancesFilterArgs',
     'GetInstancesFilterArgsDict',
 ]
+
+class EtcdInstanceAdvancedSettingsArgsDict(TypedDict):
+    auto_compaction_settings: NotRequired[pulumi.Input[Optional['EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgsDict']]]
+    """
+    Automatic compaction settings.
+    """
+    backup_settings: NotRequired[pulumi.Input[Optional['EtcdInstanceAdvancedSettingsBackupSettingsArgsDict']]]
+    """
+    Backup related settings.
+    """
+    custom_domains: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom domains.
+    """
+    custom_ips: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Custom ip addresses.
+    """
+    monitor_settings: NotRequired[pulumi.Input[Optional['EtcdInstanceAdvancedSettingsMonitorSettingsArgsDict']]]
+    """
+    Monitoring settings.
+    """
+    security_settings: NotRequired[pulumi.Input[Optional['EtcdInstanceAdvancedSettingsSecuritySettingsArgsDict']]]
+    """
+    Security related settings.
+    """
+
+@pulumi.input_type
+class EtcdInstanceAdvancedSettingsArgs:
+    def __init__(__self__, *,
+                 auto_compaction_settings: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs']] = None,
+                 backup_settings: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsBackupSettingsArgs']] = None,
+                 custom_domains: pulumi.Input[Optional[_builtins.str]] = None,
+                 custom_ips: pulumi.Input[Optional[_builtins.str]] = None,
+                 monitor_settings: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsMonitorSettingsArgs']] = None,
+                 security_settings: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsSecuritySettingsArgs']] = None):
+        """
+        :param pulumi.Input['EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs'] auto_compaction_settings: Automatic compaction settings.
+        :param pulumi.Input['EtcdInstanceAdvancedSettingsBackupSettingsArgs'] backup_settings: Backup related settings.
+        :param pulumi.Input[_builtins.str] custom_domains: Custom domains.
+        :param pulumi.Input[_builtins.str] custom_ips: Custom ip addresses.
+        :param pulumi.Input['EtcdInstanceAdvancedSettingsMonitorSettingsArgs'] monitor_settings: Monitoring settings.
+        :param pulumi.Input['EtcdInstanceAdvancedSettingsSecuritySettingsArgs'] security_settings: Security related settings.
+        """
+        if auto_compaction_settings is not None:
+            pulumi.set(__self__, "auto_compaction_settings", auto_compaction_settings)
+        if backup_settings is not None:
+            pulumi.set(__self__, "backup_settings", backup_settings)
+        if custom_domains is not None:
+            pulumi.set(__self__, "custom_domains", custom_domains)
+        if custom_ips is not None:
+            pulumi.set(__self__, "custom_ips", custom_ips)
+        if monitor_settings is not None:
+            pulumi.set(__self__, "monitor_settings", monitor_settings)
+        if security_settings is not None:
+            pulumi.set(__self__, "security_settings", security_settings)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCompactionSettings")
+    def auto_compaction_settings(self) -> pulumi.Input[Optional['EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs']]:
+        """
+        Automatic compaction settings.
+        """
+        return pulumi.get(self, "auto_compaction_settings")
+
+    @auto_compaction_settings.setter
+    def auto_compaction_settings(self, value: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs']]):
+        pulumi.set(self, "auto_compaction_settings", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupSettings")
+    def backup_settings(self) -> pulumi.Input[Optional['EtcdInstanceAdvancedSettingsBackupSettingsArgs']]:
+        """
+        Backup related settings.
+        """
+        return pulumi.get(self, "backup_settings")
+
+    @backup_settings.setter
+    def backup_settings(self, value: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsBackupSettingsArgs']]):
+        pulumi.set(self, "backup_settings", value)
+
+    @_builtins.property
+    @pulumi.getter(name="customDomains")
+    def custom_domains(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom domains.
+        """
+        return pulumi.get(self, "custom_domains")
+
+    @custom_domains.setter
+    def custom_domains(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "custom_domains", value)
+
+    @_builtins.property
+    @pulumi.getter(name="customIps")
+    def custom_ips(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Custom ip addresses.
+        """
+        return pulumi.get(self, "custom_ips")
+
+    @custom_ips.setter
+    def custom_ips(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "custom_ips", value)
+
+    @_builtins.property
+    @pulumi.getter(name="monitorSettings")
+    def monitor_settings(self) -> pulumi.Input[Optional['EtcdInstanceAdvancedSettingsMonitorSettingsArgs']]:
+        """
+        Monitoring settings.
+        """
+        return pulumi.get(self, "monitor_settings")
+
+    @monitor_settings.setter
+    def monitor_settings(self, value: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsMonitorSettingsArgs']]):
+        pulumi.set(self, "monitor_settings", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securitySettings")
+    def security_settings(self) -> pulumi.Input[Optional['EtcdInstanceAdvancedSettingsSecuritySettingsArgs']]:
+        """
+        Security related settings.
+        """
+        return pulumi.get(self, "security_settings")
+
+    @security_settings.setter
+    def security_settings(self, value: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsSecuritySettingsArgs']]):
+        pulumi.set(self, "security_settings", value)
+
+
+class EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgsDict(TypedDict):
+    auto_compaction_mode: pulumi.Input[_builtins.str]
+    """
+    Automatic compaction mode.
+    """
+    auto_compaction_retention: pulumi.Input[_builtins.str]
+    """
+    Automatic compaction retention time / revision count.
+    """
+
+@pulumi.input_type
+class EtcdInstanceAdvancedSettingsAutoCompactionSettingsArgs:
+    def __init__(__self__, *,
+                 auto_compaction_mode: pulumi.Input[_builtins.str],
+                 auto_compaction_retention: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] auto_compaction_mode: Automatic compaction mode.
+        :param pulumi.Input[_builtins.str] auto_compaction_retention: Automatic compaction retention time / revision count.
+        """
+        pulumi.set(__self__, "auto_compaction_mode", auto_compaction_mode)
+        pulumi.set(__self__, "auto_compaction_retention", auto_compaction_retention)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCompactionMode")
+    def auto_compaction_mode(self) -> pulumi.Input[_builtins.str]:
+        """
+        Automatic compaction mode.
+        """
+        return pulumi.get(self, "auto_compaction_mode")
+
+    @auto_compaction_mode.setter
+    def auto_compaction_mode(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "auto_compaction_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCompactionRetention")
+    def auto_compaction_retention(self) -> pulumi.Input[_builtins.str]:
+        """
+        Automatic compaction retention time / revision count.
+        """
+        return pulumi.get(self, "auto_compaction_retention")
+
+    @auto_compaction_retention.setter
+    def auto_compaction_retention(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "auto_compaction_retention", value)
+
+
+class EtcdInstanceAdvancedSettingsBackupSettingsArgsDict(TypedDict):
+    backup_interval: pulumi.Input[_builtins.int]
+    """
+    Backup interval, in seconds.
+    """
+    max_backup_count: pulumi.Input[_builtins.int]
+    """
+    Maximum number of backups.
+    """
+    cos_bucket_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    COS bucket name.
+    """
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Password.
+    """
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    User name.
+    """
+
+@pulumi.input_type
+class EtcdInstanceAdvancedSettingsBackupSettingsArgs:
+    def __init__(__self__, *,
+                 backup_interval: pulumi.Input[_builtins.int],
+                 max_backup_count: pulumi.Input[_builtins.int],
+                 cos_bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] backup_interval: Backup interval, in seconds.
+        :param pulumi.Input[_builtins.int] max_backup_count: Maximum number of backups.
+        :param pulumi.Input[_builtins.str] cos_bucket_name: COS bucket name.
+        :param pulumi.Input[_builtins.str] password: Password.
+        :param pulumi.Input[_builtins.str] user: User name.
+        """
+        pulumi.set(__self__, "backup_interval", backup_interval)
+        pulumi.set(__self__, "max_backup_count", max_backup_count)
+        if cos_bucket_name is not None:
+            pulumi.set(__self__, "cos_bucket_name", cos_bucket_name)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter(name="backupInterval")
+    def backup_interval(self) -> pulumi.Input[_builtins.int]:
+        """
+        Backup interval, in seconds.
+        """
+        return pulumi.get(self, "backup_interval")
+
+    @backup_interval.setter
+    def backup_interval(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "backup_interval", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxBackupCount")
+    def max_backup_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        Maximum number of backups.
+        """
+        return pulumi.get(self, "max_backup_count")
+
+    @max_backup_count.setter
+    def max_backup_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_backup_count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cosBucketName")
+    def cos_bucket_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        COS bucket name.
+        """
+        return pulumi.get(self, "cos_bucket_name")
+
+    @cos_bucket_name.setter
+    def cos_bucket_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cos_bucket_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Password.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        User name.
+        """
+        return pulumi.get(self, "user")
+
+    @user.setter
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user", value)
+
+
+class EtcdInstanceAdvancedSettingsMonitorSettingsArgsDict(TypedDict):
+    existed_prometheus_instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Prometheus ID.
+    """
+    prometheus_creation_param: NotRequired[pulumi.Input[Optional['EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgsDict']]]
+    """
+    Prometheus creation parameters.
+    """
+
+@pulumi.input_type
+class EtcdInstanceAdvancedSettingsMonitorSettingsArgs:
+    def __init__(__self__, *,
+                 existed_prometheus_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 prometheus_creation_param: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] existed_prometheus_instance_id: Prometheus ID.
+        :param pulumi.Input['EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs'] prometheus_creation_param: Prometheus creation parameters.
+        """
+        if existed_prometheus_instance_id is not None:
+            pulumi.set(__self__, "existed_prometheus_instance_id", existed_prometheus_instance_id)
+        if prometheus_creation_param is not None:
+            pulumi.set(__self__, "prometheus_creation_param", prometheus_creation_param)
+
+    @_builtins.property
+    @pulumi.getter(name="existedPrometheusInstanceId")
+    def existed_prometheus_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Prometheus ID.
+        """
+        return pulumi.get(self, "existed_prometheus_instance_id")
+
+    @existed_prometheus_instance_id.setter
+    def existed_prometheus_instance_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "existed_prometheus_instance_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="prometheusCreationParam")
+    def prometheus_creation_param(self) -> pulumi.Input[Optional['EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs']]:
+        """
+        Prometheus creation parameters.
+        """
+        return pulumi.get(self, "prometheus_creation_param")
+
+    @prometheus_creation_param.setter
+    def prometheus_creation_param(self, value: pulumi.Input[Optional['EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs']]):
+        pulumi.set(self, "prometheus_creation_param", value)
+
+
+class EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgsDict(TypedDict):
+    data_retention: pulumi.Input[_builtins.int]
+    """
+    Retention duration, in days only (12d = 12 days).
+    """
+    grafana_password: pulumi.Input[_builtins.str]
+    """
+    Grafana password.
+    """
+    grafana_user_name: pulumi.Input[_builtins.str]
+    """
+    Grafana user name.
+    """
+    subnet_id: pulumi.Input[_builtins.str]
+    """
+    Subnet ID.
+    """
+
+@pulumi.input_type
+class EtcdInstanceAdvancedSettingsMonitorSettingsPrometheusCreationParamArgs:
+    def __init__(__self__, *,
+                 data_retention: pulumi.Input[_builtins.int],
+                 grafana_password: pulumi.Input[_builtins.str],
+                 grafana_user_name: pulumi.Input[_builtins.str],
+                 subnet_id: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.int] data_retention: Retention duration, in days only (12d = 12 days).
+        :param pulumi.Input[_builtins.str] grafana_password: Grafana password.
+        :param pulumi.Input[_builtins.str] grafana_user_name: Grafana user name.
+        :param pulumi.Input[_builtins.str] subnet_id: Subnet ID.
+        """
+        pulumi.set(__self__, "data_retention", data_retention)
+        pulumi.set(__self__, "grafana_password", grafana_password)
+        pulumi.set(__self__, "grafana_user_name", grafana_user_name)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+
+    @_builtins.property
+    @pulumi.getter(name="dataRetention")
+    def data_retention(self) -> pulumi.Input[_builtins.int]:
+        """
+        Retention duration, in days only (12d = 12 days).
+        """
+        return pulumi.get(self, "data_retention")
+
+    @data_retention.setter
+    def data_retention(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "data_retention", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grafanaPassword")
+    def grafana_password(self) -> pulumi.Input[_builtins.str]:
+        """
+        Grafana password.
+        """
+        return pulumi.get(self, "grafana_password")
+
+    @grafana_password.setter
+    def grafana_password(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "grafana_password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="grafanaUserName")
+    def grafana_user_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        Grafana user name.
+        """
+        return pulumi.get(self, "grafana_user_name")
+
+    @grafana_user_name.setter
+    def grafana_user_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "grafana_user_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        Subnet ID.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @subnet_id.setter
+    def subnet_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "subnet_id", value)
+
+
+class EtcdInstanceAdvancedSettingsSecuritySettingsArgsDict(TypedDict):
+    client_cert_auth: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable client certificate authentication.
+    """
+    https: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to enable https.
+    """
+
+@pulumi.input_type
+class EtcdInstanceAdvancedSettingsSecuritySettingsArgs:
+    def __init__(__self__, *,
+                 client_cert_auth: pulumi.Input[Optional[_builtins.bool]] = None,
+                 https: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] client_cert_auth: Whether to enable client certificate authentication.
+        :param pulumi.Input[_builtins.bool] https: Whether to enable https.
+        """
+        if client_cert_auth is not None:
+            pulumi.set(__self__, "client_cert_auth", client_cert_auth)
+        if https is not None:
+            pulumi.set(__self__, "https", https)
+
+    @_builtins.property
+    @pulumi.getter(name="clientCertAuth")
+    def client_cert_auth(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable client certificate authentication.
+        """
+        return pulumi.get(self, "client_cert_auth")
+
+    @client_cert_auth.setter
+    def client_cert_auth(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "client_cert_auth", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def https(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to enable https.
+        """
+        return pulumi.get(self, "https")
+
+    @https.setter
+    def https(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "https", value)
+
+
+class EtcdInstanceChargePrepaidArgsDict(TypedDict):
+    period: pulumi.Input[_builtins.int]
+    """
+    Prepaid purchase period, in months.
+    """
+    renew_flag: pulumi.Input[_builtins.str]
+    """
+    Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+    """
+
+@pulumi.input_type
+class EtcdInstanceChargePrepaidArgs:
+    def __init__(__self__, *,
+                 period: pulumi.Input[_builtins.int],
+                 renew_flag: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.int] period: Prepaid purchase period, in months.
+        :param pulumi.Input[_builtins.str] renew_flag: Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+        """
+        pulumi.set(__self__, "period", period)
+        pulumi.set(__self__, "renew_flag", renew_flag)
+
+    @_builtins.property
+    @pulumi.getter
+    def period(self) -> pulumi.Input[_builtins.int]:
+        """
+        Prepaid purchase period, in months.
+        """
+        return pulumi.get(self, "period")
+
+    @period.setter
+    def period(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "period", value)
+
+    @_builtins.property
+    @pulumi.getter(name="renewFlag")
+    def renew_flag(self) -> pulumi.Input[_builtins.str]:
+        """
+        Prepaid auto-renewal setting. Valid values: `NOTIFY_AND_MANUAL_RENEW` (default state, the user has not set it, i.e. the initial state), `NOTIFY_AND_AUTO_RENEW` (auto-renewal), `DISABLE_NOTIFY_AND_MANUAL_RENEW` (explicitly no auto-renewal, set by the user).
+        """
+        return pulumi.get(self, "renew_flag")
+
+    @renew_flag.setter
+    def renew_flag(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "renew_flag", value)
+
+
+class EtcdInstanceMemberArgsDict(TypedDict):
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Etcd instance name.
+    """
+    status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Instance status.
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Etcd version reported by the cloud.
+    """
+    zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Availability zone.
+    """
+
+@pulumi.input_type
+class EtcdInstanceMemberArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[Optional[_builtins.str]] = None,
+                 status: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None,
+                 zone: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: Etcd instance name.
+        :param pulumi.Input[_builtins.str] status: Instance status.
+        :param pulumi.Input[_builtins.str] version: Etcd version reported by the cloud.
+        :param pulumi.Input[_builtins.str] zone: Availability zone.
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+        if zone is not None:
+            pulumi.set(__self__, "zone", zone)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Etcd instance name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Instance status.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "status", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Etcd version reported by the cloud.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def zone(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Availability zone.
+        """
+        return pulumi.get(self, "zone")
+
+    @zone.setter
+    def zone(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "zone", value)
+
+
+class EtcdInstanceTagArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    Tag key.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    Tag value.
+    """
+
+@pulumi.input_type
+class EtcdInstanceTagArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] key: Tag key.
+        :param pulumi.Input[_builtins.str] value: Tag value.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        Tag key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        Tag value.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+
+class EtcdInstanceTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+    """
+
+@pulumi.input_type
+class EtcdInstanceTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        :param pulumi.Input[_builtins.str] delete: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        :param pulumi.Input[_builtins.str] update: A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous creation task. Default is `30m`.
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous deletion task. Default is `30m`.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be parsed as a duration (https://pkg.go.dev/time#ParseDuration), e.g. `30m`. It limits how long to wait for the asynchronous update task. Default is `30m`.
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class EtcdSnapshotPolicyBackupSettingsArgsDict(TypedDict):
+    backup_interval: pulumi.Input[_builtins.int]
+    """
+    Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    max_backup_count: pulumi.Input[_builtins.int]
+    """
+    Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    cos_bucket_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    password: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Password. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+    user: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Username. Note: This field may return null, indicating that no valid values can be obtained.
+    """
+
+@pulumi.input_type
+class EtcdSnapshotPolicyBackupSettingsArgs:
+    def __init__(__self__, *,
+                 backup_interval: pulumi.Input[_builtins.int],
+                 max_backup_count: pulumi.Input[_builtins.int],
+                 cos_bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 password: pulumi.Input[Optional[_builtins.str]] = None,
+                 user: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.int] backup_interval: Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.int] max_backup_count: Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] cos_bucket_name: COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] password: Password. Note: This field may return null, indicating that no valid values can be obtained.
+        :param pulumi.Input[_builtins.str] user: Username. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        pulumi.set(__self__, "backup_interval", backup_interval)
+        pulumi.set(__self__, "max_backup_count", max_backup_count)
+        if cos_bucket_name is not None:
+            pulumi.set(__self__, "cos_bucket_name", cos_bucket_name)
+        if password is not None:
+            pulumi.set(__self__, "password", password)
+        if user is not None:
+            pulumi.set(__self__, "user", user)
+
+    @_builtins.property
+    @pulumi.getter(name="backupInterval")
+    def backup_interval(self) -> pulumi.Input[_builtins.int]:
+        """
+        Backup interval (s). Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "backup_interval")
+
+    @backup_interval.setter
+    def backup_interval(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "backup_interval", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxBackupCount")
+    def max_backup_count(self) -> pulumi.Input[_builtins.int]:
+        """
+        Maximum number of backups. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "max_backup_count")
+
+    @max_backup_count.setter
+    def max_backup_count(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_backup_count", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cosBucketName")
+    def cos_bucket_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        COS bucket name. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "cos_bucket_name")
+
+    @cos_bucket_name.setter
+    def cos_bucket_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cos_bucket_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def password(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Password. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "password")
+
+    @password.setter
+    def password(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def user(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Username. Note: This field may return null, indicating that no valid values can be obtained.
+        """
+        return pulumi.get(self, "user")
+
+    @user.setter
+    def user(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user", value)
+
 
 class GetInstancesFilterArgsDict(TypedDict):
     name: _builtins.str

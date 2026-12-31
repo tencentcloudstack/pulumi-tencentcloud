@@ -92,6 +92,8 @@ import (
 type ReadonlyInstance struct {
 	pulumi.CustomResourceState
 
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	AutoVoucher pulumi.IntPtrOutput `pulumi:"autoVoucher"`
 	// Cluster ID which the readonly instance belongs to.
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
 	// Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both `PREPAID` and `POSTPAID_BY_HOUR` cluster.
@@ -154,6 +156,8 @@ func GetReadonlyInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ReadonlyInstance resources.
 type readonlyInstanceState struct {
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	AutoVoucher *int `pulumi:"autoVoucher"`
 	// Cluster ID which the readonly instance belongs to.
 	ClusterId *string `pulumi:"clusterId"`
 	// Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both `PREPAID` and `POSTPAID_BY_HOUR` cluster.
@@ -181,6 +185,8 @@ type readonlyInstanceState struct {
 }
 
 type ReadonlyInstanceState struct {
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	AutoVoucher pulumi.IntPtrInput
 	// Cluster ID which the readonly instance belongs to.
 	ClusterId pulumi.StringPtrInput
 	// Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both `PREPAID` and `POSTPAID_BY_HOUR` cluster.
@@ -212,6 +218,8 @@ func (ReadonlyInstanceState) ElementType() reflect.Type {
 }
 
 type readonlyInstanceArgs struct {
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	AutoVoucher *int `pulumi:"autoVoucher"`
 	// Cluster ID which the readonly instance belongs to.
 	ClusterId string `pulumi:"clusterId"`
 	// Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both `PREPAID` and `POSTPAID_BY_HOUR` cluster.
@@ -236,6 +244,8 @@ type readonlyInstanceArgs struct {
 
 // The set of arguments for constructing a ReadonlyInstance resource.
 type ReadonlyInstanceArgs struct {
+	// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+	AutoVoucher pulumi.IntPtrInput
 	// Cluster ID which the readonly instance belongs to.
 	ClusterId pulumi.StringInput
 	// Indicate whether to delete readonly instance directly or not. Default is false. If set true, instance will be deleted instead of staying recycle bin. Note: works for both `PREPAID` and `POSTPAID_BY_HOUR` cluster.
@@ -343,6 +353,11 @@ func (o ReadonlyInstanceOutput) ToReadonlyInstanceOutput() ReadonlyInstanceOutpu
 
 func (o ReadonlyInstanceOutput) ToReadonlyInstanceOutputWithContext(ctx context.Context) ReadonlyInstanceOutput {
 	return o
+}
+
+// Whether to automatically select a voucher. 1: Yes; 0: No. Default is 0.
+func (o ReadonlyInstanceOutput) AutoVoucher() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ReadonlyInstance) pulumi.IntPtrOutput { return v.AutoVoucher }).(pulumi.IntPtrOutput)
 }
 
 // Cluster ID which the readonly instance belongs to.

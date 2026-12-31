@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **Note:** Exactly one of `secretBinary`, `secretString` or `secretStringWo` must be set. A maximum of 10 versions can exist under one credential. Only credentials in the enabled or disabled state can have new versions added.
  *
+ * > **Note:** A version referenced by a `VersionStage` cannot be deleted. To delete it, first migrate the `Stage_Current` stage to another existing version, then retry the deletion.
+ *
  * ## Example Usage
  *
  * ### Text-type credential, plaintext
@@ -29,6 +31,7 @@ import * as utilities from "../utilities";
  *     secretName: example.secretName,
  *     versionId: "v1",
  *     secretString: "this is secret string",
+ *     versionStage: "Stage_Current",
  * });
  * ```
  *
@@ -75,6 +78,7 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * SSM secret version (v2) can be imported using `secretName#versionId`, e.g.
+ *
  * ```sh
  * $ pulumi import tencentcloud:Ssm/secretVersionV2:SecretVersionV2 v1 test#v1
  * ```
@@ -128,6 +132,10 @@ export class SecretVersionV2 extends pulumi.CustomResource {
      * Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
      */
     declare public readonly versionId: pulumi.Output<string>;
+    /**
+     * Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+     */
+    declare public readonly versionStage: pulumi.Output<string>;
 
     /**
      * Create a SecretVersionV2 resource with the given unique name, arguments, and options.
@@ -147,6 +155,7 @@ export class SecretVersionV2 extends pulumi.CustomResource {
             resourceInputs["secretString"] = state?.secretString;
             resourceInputs["secretStringWo"] = state?.secretStringWo;
             resourceInputs["versionId"] = state?.versionId;
+            resourceInputs["versionStage"] = state?.versionStage;
         } else {
             const args = argsOrState as SecretVersionV2Args | undefined;
             if (args?.secretName === undefined && !opts.urn) {
@@ -160,6 +169,7 @@ export class SecretVersionV2 extends pulumi.CustomResource {
             resourceInputs["secretString"] = args?.secretString ? pulumi.secret(args.secretString) : undefined;
             resourceInputs["secretStringWo"] = args?.secretStringWo ? pulumi.secret(args.secretStringWo) : undefined;
             resourceInputs["versionId"] = args?.versionId;
+            resourceInputs["versionStage"] = args?.versionStage;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["secretBinary", "secretString", "secretStringWo"] };
@@ -193,6 +203,10 @@ export interface SecretVersionV2State {
      * Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
      */
     versionId?: pulumi.Input<string | undefined>;
+    /**
+     * Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+     */
+    versionStage?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -220,4 +234,8 @@ export interface SecretVersionV2Args {
      * Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
      */
     versionId: pulumi.Input<string>;
+    /**
+     * Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+     */
+    versionStage?: pulumi.Input<string | undefined>;
 }

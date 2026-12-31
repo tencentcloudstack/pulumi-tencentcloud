@@ -113,6 +113,10 @@ export class SecretVersion extends pulumi.CustomResource {
      * Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
      */
     declare public readonly versionId: pulumi.Output<string>;
+    /**
+     * Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+     */
+    declare public readonly versionStage: pulumi.Output<string>;
 
     /**
      * Create a SecretVersion resource with the given unique name, arguments, and options.
@@ -131,6 +135,7 @@ export class SecretVersion extends pulumi.CustomResource {
             resourceInputs["secretName"] = state?.secretName;
             resourceInputs["secretString"] = state?.secretString;
             resourceInputs["versionId"] = state?.versionId;
+            resourceInputs["versionStage"] = state?.versionStage;
         } else {
             const args = argsOrState as SecretVersionArgs | undefined;
             if (args?.secretName === undefined && !opts.urn) {
@@ -143,6 +148,7 @@ export class SecretVersion extends pulumi.CustomResource {
             resourceInputs["secretName"] = args?.secretName;
             resourceInputs["secretString"] = args?.secretString;
             resourceInputs["versionId"] = args?.versionId;
+            resourceInputs["versionStage"] = args?.versionStage;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(SecretVersion.__pulumiType, name, resourceInputs, opts);
@@ -169,6 +175,10 @@ export interface SecretVersionState {
      * Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
      */
     versionId?: pulumi.Input<string | undefined>;
+    /**
+     * Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+     */
+    versionStage?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -191,4 +201,8 @@ export interface SecretVersionArgs {
      * Specifies the version ID for the newly added version. It can be up to 64 bytes in length and must consist of a combination of letters, numbers, and the characters `-`, `_`, or `.`, starting with a letter or a number.
      */
     versionId: pulumi.Input<string>;
+    /**
+     * Sets a version tag for the new version. Only Stage_Current is supported, and it is case-sensitive. This API supports custom secrets only. Input limits: You must specify a non-empty value for either SecretString or SecretBinary, but not both.
+     */
+    versionStage?: pulumi.Input<string | undefined>;
 }

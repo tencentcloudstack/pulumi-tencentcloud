@@ -289,6 +289,8 @@ type ProductSecret struct {
 
 	// Credential creation time in UNIX timestamp format.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	DeleteMode pulumi.IntPtrOutput `pulumi:"deleteMode"`
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Domain name of the account in the form of IP. You can enter `%`.
@@ -369,6 +371,8 @@ func GetProductSecret(ctx *pulumi.Context,
 type productSecretState struct {
 	// Credential creation time in UNIX timestamp format.
 	CreateTime *int `pulumi:"createTime"`
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	DeleteMode *int `pulumi:"deleteMode"`
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
 	Description *string `pulumi:"description"`
 	// Domain name of the account in the form of IP. You can enter `%`.
@@ -402,6 +406,8 @@ type productSecretState struct {
 type ProductSecretState struct {
 	// Credential creation time in UNIX timestamp format.
 	CreateTime pulumi.IntPtrInput
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	DeleteMode pulumi.IntPtrInput
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
 	Description pulumi.StringPtrInput
 	// Domain name of the account in the form of IP. You can enter `%`.
@@ -437,6 +443,8 @@ func (ProductSecretState) ElementType() reflect.Type {
 }
 
 type productSecretArgs struct {
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	DeleteMode *int `pulumi:"deleteMode"`
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
 	Description *string `pulumi:"description"`
 	// Domain name of the account in the form of IP. You can enter `%`.
@@ -467,6 +475,8 @@ type productSecretArgs struct {
 
 // The set of arguments for constructing a ProductSecret resource.
 type ProductSecretArgs struct {
+	// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+	DeleteMode pulumi.IntPtrInput
 	// Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
 	Description pulumi.StringPtrInput
 	// Domain name of the account in the form of IP. You can enter `%`.
@@ -585,6 +595,11 @@ func (o ProductSecretOutput) ToProductSecretOutputWithContext(ctx context.Contex
 // Credential creation time in UNIX timestamp format.
 func (o ProductSecretOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ProductSecret) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
+}
+
+// Deletion mode Valid values: 0: Deletes only the credential.; 1: Deletes both the credential and the account.
+func (o ProductSecretOutput) DeleteMode() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ProductSecret) pulumi.IntPtrOutput { return v.DeleteMode }).(pulumi.IntPtrOutput)
 }
 
 // Description, which is used to describe the purpose in detail and can contain up to 2,048 bytes.
